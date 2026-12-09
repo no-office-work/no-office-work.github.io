@@ -135,6 +135,15 @@
   .formout{margin-top:12px;font-size:12.5px;color:var(--mut)}
   textarea#composed{background:#f8fafc;font-size:12.5px;min-height:130px;margin-top:8px}
 
+  /* 1분 셀프 진단 */
+  input[type=range]{padding:0;height:34px;accent-color:var(--teal);background:transparent;border:0}
+  input[type=range]:focus{outline:2px solid #b9e6e0}
+  .calcres{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:600px){.calcres{grid-template-columns:1fr}}
+  .calcres .kpi{background:#fff}
+  .calcres .kpi .v{font-size:24px}
+  .calcnote{font-size:12px;color:var(--mut);margin:12px 0 0;line-height:1.65}
+
   footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:12.5px;color:var(--mut)}
   footer .biz{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px;color:var(--ink2)}
   footer .demo-note{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:12px;line-height:1.6}
@@ -147,6 +156,7 @@
   <div class="navin">
     <div class="logo"><span class="sq">자</span> 업무 자동화 세팅</div>
     <div class="navlinks">
+      <a href="#calc">1분 진단</a>
       <a href="#demo1">데모 1 · 엑셀</a>
       <a href="#demo2">데모 2 · 콘텐츠</a>
       <a href="#pricing">상품·가격</a>
@@ -195,6 +205,48 @@
       <div class="card soft">
         <h3>콘텐츠는 자동화가 어렵습니다</h3>
         <p class="muted" style="margin:0">플랫폼은 자동 게시를 제한하는 경우가 많고, 약관을 어기면 계정 제한으로 돌아올 수 있습니다. 그래서 <b>초안·점검·예약까지만</b> 자동화하는 게 안전합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── 1분 셀프 진단 ─────────────────────────── -->
+<section id="calc" style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">1분 셀프 진단</div>
+    <h2>지금 반복하는 일, 1년에 몇 시간인지 계산해 보세요</h2>
+    <p class="lead" style="max-width:720px">
+      숫자 세 개만 넣으면 됩니다. 계산은 지금 보고 있는 브라우저 안에서만 하고, 어디에도 저장하지 않습니다.
+    </p>
+
+    <div class="grid g2" style="margin-top:24px;align-items:start">
+      <div class="card">
+        <div class="f2">
+          <div><label class="f" for="cMin">1회 걸리는 시간 (분)</label>
+            <input id="cMin" type="number" min="0" max="600" step="1" value="30" inputmode="numeric"></div>
+          <div><label class="f" for="cFreq">주 몇 회 반복하나요</label>
+            <input id="cFreq" type="number" min="0" max="50" step="1" value="5" inputmode="numeric"></div>
+        </div>
+        <div class="f2" style="margin-top:12px">
+          <div><label class="f" for="cWage">내 시간의 시급 (원)</label>
+            <input id="cWage" type="number" min="0" max="1000000" step="1000" value="12000" inputmode="numeric"></div>
+          <div><label class="f" for="cRate">자동화로 줄어드는 비율 — <b id="cRateTxt">70%</b></label>
+            <input id="cRate" type="range" min="10" max="100" step="5" value="70"></div>
+        </div>
+        <p class="calcnote">기본값은 “매일 30분, 주 5회”입니다. 자동화 비율 70%는 데모 1에서 1,330행 중 사람이 볼 행이 50건만 남은 것을 참고한 값이고, 업무마다 다르니 직접 움직여 보세요.</p>
+      </div>
+
+      <div class="card soft">
+        <div class="calcres">
+          <div class="kpi"><div class="l">지금 쓰는 시간</div><div class="v" id="rNow">0<small> 시간/년</small></div><div class="n">48주 기준</div></div>
+          <div class="kpi"><div class="l">자동화로 아끼는 시간</div><div class="v" id="rSave">0<small> 시간/년</small></div><div class="n" id="rDays">근무일 0일</div></div>
+          <div class="kpi"><div class="l">그 시간의 값 (참고)</div><div class="v" id="rMoney">0<small> 원/년</small></div><div class="n">시급 × 아끼는 시간</div></div>
+        </div>
+        <div class="btns" style="margin-top:16px">
+          <a class="btn p" id="calcMail" href="mailto:212000@naver.com">이 숫자로 문의하기</a>
+          <a class="btn s" href="#apply">상담 신청 폼으로</a>
+        </div>
+        <p class="calcnote">이 계산은 단순 산수입니다. 실제로 줄어드는 시간은 업무 구조와 파일 상태에 따라 다르고, <b>저는 절감액을 보장하지 않습니다.</b> 상담에서 실제 파일로 어디까지 자동이 되는지 확인합니다.</p>
       </div>
     </div>
   </div>
@@ -595,6 +647,41 @@
     setTimeout(function(){ b.textContent = old; }, 1600);
   }
   refresh();
+})();
+
+/* 1분 셀프 진단 — 브라우저 안에서만 계산 (서버 전송·저장 없음) */
+(function(){
+  var min=document.getElementById("cMin"), freq=document.getElementById("cFreq"),
+      wage=document.getElementById("cWage"), rate=document.getElementById("cRate"),
+      txt=document.getElementById("cRateTxt"), mail=document.getElementById("calcMail");
+  if(!min || !mail) return;
+  var WEEKS=48;
+  var MAILBASE=(mail.getAttribute("href")||"").split("?")[0].replace(/^mailto:/,"");
+  function n(e){ var v=parseFloat(e.value); return (isFinite(v) && v>0) ? v : 0; }
+  function fmt(x,d){ var p=d?10:1; return (Math.round(x*p)/p).toLocaleString("ko-KR"); }
+  function calc(){
+    var m=n(min), f=n(freq), w=n(wage), r=parseFloat(rate.value)||0;
+    var now=m*f*WEEKS/60, save=now*r/100, money=save*w;
+    document.getElementById("rNow").innerHTML=fmt(now,1)+"<small> 시간/년</small>";
+    document.getElementById("rSave").innerHTML=fmt(save,1)+"<small> 시간/년</small>";
+    document.getElementById("rMoney").innerHTML=fmt(money)+"<small> 원/년</small>";
+    document.getElementById("rDays").textContent="8시간 근무일 "+fmt(save/8,1)+"일 분량";
+    txt.textContent=Math.round(r)+"%";
+    var body="[1분 셀프 진단 결과]\n"
+      +"반복 업무: 1회 "+m+"분 · 주 "+f+"회\r\n"
+      +"지금 쓰는 시간: 연 "+fmt(now,1)+"시간\r\n"
+      +"자동화로 아끼는 시간(자동화 "+Math.round(r)+"% 가정): 연 "+fmt(save,1)+"시간\r\n"
+      +"참고 금액: 연 "+fmt(money)+"원 (시급 "+fmt(w)+"원 기준)\r\n\r\n"
+      +"이 업무를 자동화할 수 있는지 상담하고 싶습니다.\r\n"
+      +"하는 일: \r\n"
+      +"결과물을 두고 싶은 곳(시트·엑셀·메일): \r\n";
+    mail.href="mailto:"+MAILBASE+"?subject="+encodeURIComponent("[업무 자동화 상담] 1분 진단 결과")+"&body="+encodeURIComponent(body);
+  }
+  [min,freq,wage,rate].forEach(function(e){
+    e.addEventListener("input",calc);
+    e.addEventListener("change",calc);
+  });
+  calc();
 })();
 </script>
 </body>
