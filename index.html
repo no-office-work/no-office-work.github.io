@@ -142,6 +142,14 @@
   @media(max-width:600px){.calcres{grid-template-columns:1fr}}
   .calcres .kpi{background:#fff}
   .calcres .kpi .v{font-size:24px}
+  .cbig{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .cbig .l{font-size:12.5px;color:var(--mut)}
+  .cbig .big{font-size:44px;font-weight:800;letter-spacing:-2px;line-height:1.1;margin:4px 0 2px}
+  .cbig .big small{font-size:15px;font-weight:700;color:var(--mut);letter-spacing:0}
+  .cbig .n{font-size:12px;color:var(--mut)}
+  .crows{display:grid;gap:0;margin-top:10px}
+  .cr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding:9px 2px}
+  .cr b{font-weight:800;color:var(--ink);font-size:14px;white-space:nowrap}
   .calcnote{font-size:12px;color:var(--mut);margin:12px 0 0;line-height:1.65}
 
   footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:12.5px;color:var(--mut)}
@@ -237,10 +245,15 @@
       </div>
 
       <div class="card soft">
-        <div class="calcres">
-          <div class="kpi"><div class="l">지금 쓰는 시간</div><div class="v" id="rNow">0<small> 시간/년</small></div><div class="n">48주 기준</div></div>
-          <div class="kpi"><div class="l">자동화로 아끼는 시간</div><div class="v" id="rSave">0<small> 시간/년</small></div><div class="n" id="rDays">근무일 0일</div></div>
-          <div class="kpi"><div class="l">그 시간의 값 (참고)</div><div class="v" id="rMoney">0<small> 원/년</small></div><div class="n">시급 × 아끼는 시간</div></div>
+        <div class="cbig">
+          <div class="l">1년에 아끼는 시간</div>
+          <div class="big" id="rSave">0<small> 시간</small></div>
+          <div class="n" id="rDays">8시간 근무일 0일 분량</div>
+        </div>
+        <div class="crows">
+          <div class="cr"><span>지금 쓰는 시간 (48주)</span><b id="rNow">0시간/년</b></div>
+          <div class="cr"><span>그 시간의 값 (참고)</span><b id="rMoney">0원/년</b></div>
+          <div class="cr"><span>계산 기준</span><b id="rBasis">30분 · 주 5회</b></div>
         </div>
         <div class="btns" style="margin-top:16px">
           <a class="btn p" id="calcMail" href="mailto:212000@naver.com">이 숫자로 문의하기</a>
@@ -662,10 +675,11 @@
   function calc(){
     var m=n(min), f=n(freq), w=n(wage), r=parseFloat(rate.value)||0;
     var now=m*f*WEEKS/60, save=now*r/100, money=save*w;
-    document.getElementById("rNow").innerHTML=fmt(now,1)+"<small> 시간/년</small>";
-    document.getElementById("rSave").innerHTML=fmt(save,1)+"<small> 시간/년</small>";
-    document.getElementById("rMoney").innerHTML=fmt(money)+"<small> 원/년</small>";
+    document.getElementById("rSave").innerHTML=fmt(save,1)+"<small> 시간</small>";
+    document.getElementById("rNow").textContent=fmt(now,1)+"시간/년";
+    document.getElementById("rMoney").textContent=fmt(money)+"원/년";
     document.getElementById("rDays").textContent="8시간 근무일 "+fmt(save/8,1)+"일 분량";
+    document.getElementById("rBasis").textContent=m+"분 · 주 "+f+"회 · 자동화 "+Math.round(r)+"%";
     txt.textContent=Math.round(r)+"%";
     var body="[1분 셀프 진단 결과]\n"
       +"반복 업무: 1회 "+m+"분 · 주 "+f+"회\r\n"
