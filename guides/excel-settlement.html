@@ -88,7 +88,7 @@
 
     <div class="kpis">
       <div class="kpi"><div class="l">합친 원본</div><div class="v">1,330<small> 행</small></div><div class="n">스마트스토어 760 · 쿠팡 373 · 자사몰 197</div></div>
-      <div class="kpi"><div class="l">정리 실행 시간</div><div class="v">0.14<small> 초</small></div><div class="n">실측 (원본 읽기 포함)</div></div>
+      <div class="kpi"><div class="l">정리 실행 시간</div><div class="v">0.14<small> 초</small></div><div class="n">실측 (파일 읽기~결과 저장)</div></div>
       <div class="kpi"><div class="l">확인이 필요한 행</div><div class="v">50<small> 건</small></div><div class="n">전체의 3.8%만 사람이 봄</div></div>
       <div class="kpi"><div class="l">정산 차액 합계</div><div class="v">158,492<small> 원</small></div><div class="n">정산 896행 대조에서 12건</div></div>
     </div>
@@ -106,7 +106,7 @@
     <div class="steps">
       <div class="st"><div class="n">실수 1</div><div class="t">중복·취소·반품을<br>나누지 않고 합계부터</div><div class="d">재다운로드로 같은 주문이 두 줄, 취소·반품이 매출에 섞입니다. 매출이 부풀고 마진이 틀어집니다.</div></div>
       <div class="st"><div class="n">실수 2</div><div class="t">배송비·상품코드를<br>눈으로 넘김</div><div class="d">배송비 빈칸이 0원으로 처리되고, 옵션명이 붙은 상품명이 원가표와 연결되지 않습니다.</div></div>
-      <div class="st"><div class="n">실수 3</div><div class="t">정산 대조를<br>합계로만 함</div><div class="d">총액이 비슷하면 넘어갑니다. 행 단위로 보면 3,000~4,900원씩 빠진 건이 남습니다.</div></div>
+      <div class="st"><div class="n">실수 3</div><div class="t">정산 대조를<br>합계로만 함</div><div class="d">총액이 비슷하면 넘어갑니다. 행 단위로 보면 1,000~4,900원씩 빠진 건이 남습니다.</div></div>
     </div>
 
     <div class="tip">
@@ -196,7 +196,7 @@
       <table>
         <thead><tr><th>항목</th><th class="num">건수</th><th>의미</th></tr></thead>
         <tbody>
-          <tr><td>정산 차액</td><td class="num">12</td><td>정산예정금이 기대값보다 3,000~4,900원 적음. 합계 <b>158,492원</b></td></tr>
+          <tr><td>정산 차액</td><td class="num">12</td><td>정산예정금이 기대값보다 1,000~4,900원 적음. 합계 <b>158,492원</b></td></tr>
           <tr><td>정산 누락</td><td class="num">11</td><td>배송완료인데 정산서에 행이 없음</td></tr>
           <tr><td>정산만 있음</td><td class="num">4</td><td>주문 파일에는 없는데 정산서에만 있음</td></tr>
           <tr><td>대조한 정산 행</td><td class="num">896</td><td>스마트스토어·쿠팡 정산서</td></tr>
@@ -226,7 +226,7 @@
       <li><b>상태를 표준화하고 중복을 뺀다</b> 상태는 <code>배송완료 / 취소 / 반품 / 교환 / 결제완료</code> 다섯 개로 통일합니다.</li>
       <li><b>상품명을 코드로 바꾼다</b> 별칭표로 매칭하고, 안 되는 건은 미매칭 목록으로 뺍니다. 원가표와 조인해 마진을 계산합니다.</li>
       <li><b>정산서와 행 단위로 대조한다</b> 키는 주문번호+상품코드, 허용 오차 10원. 네 가지(차액·누락·정산만 있음·미매칭)를 모두 남깁니다.</li>
-      <li><b>확인 필요 목록만 출력한다</b> 심각도 순으로 정렬합니다. 이번 실행의 50건은 <b>높음 24건</b>(차액 12·정산 누락 11·0원 결제 1)과 <b>보통 26건</b>(배송비 18·코드 미매칭 3·정산만 있음 4·판매가 이상 1)으로 나뉘었습니다.</li>
+      <li><b>확인 필요 목록만 출력한다</b> 심각도 순으로 정렬합니다. 이번 실행의 50건은 <b>높음 18건</b>(정산 누락 11·차액 3,000원 이상 6·0원 결제 1)과 <b>보통 32건</b>(배송비 18·차액 3,000원 미만 6·정산만 있음 4·코드 미매칭 3·판매가 이상 1)으로 나뉘었습니다.</li>
     </ol>
 
     <h3>결과물은 3개면 충분합니다</h3>
