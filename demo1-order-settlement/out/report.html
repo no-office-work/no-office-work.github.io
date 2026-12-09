@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주문·정산 자동 정리 리포트 — 2026년 11월</title>
+<style>
+  :root { --ink:#111827; --mut:#6b7280; --line:#e5e7eb; --navy:#1f3864; --acc:#0f766e; --warn:#b91c1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f3f4f6; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.55; }
+  .page { max-width:1000px; margin:0 auto; background:#fff; padding:40px 36px 56px; }
+  .demo-badge { display:inline-block; background:#fff7ed; color:#c2410c; border:1px solid #fed7aa;
+    font-size:12px; padding:3px 10px; border-radius:999px; margin-bottom:14px; }
+  h1 { font-size:24px; margin:0 0 6px; letter-spacing:-.4px; }
+  .sub { color:var(--mut); font-size:13px; margin-bottom:28px; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:32px; }
+  .kpi { border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .kpi .l { font-size:12px; color:var(--mut); }
+  .kpi .v { font-size:22px; font-weight:700; margin-top:4px; letter-spacing:-.5px; }
+  .kpi .v small { font-size:12px; font-weight:500; color:var(--mut); }
+  .kpi.hl { border-color:#99f6e4; background:#f0fdfa; }
+  .kpi.warn { border-color:#fecaca; background:#fef2f2; }
+  h2 { font-size:15px; margin:34px 0 10px; padding-bottom:8px; border-bottom:2px solid var(--navy); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { background:#f9fafb; text-align:left; padding:9px 10px; font-weight:600; color:#374151;
+    border-bottom:1px solid var(--line); font-size:12px; }
+  td { padding:9px 10px; border-bottom:1px solid #f1f1f1; vertical-align:top; }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; }
+  td.code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:#374151; }
+  td.detail { color:#4b5563; font-size:12.5px; }
+  .sev { font-size:11px; padding:1px 7px; border-radius:4px; white-space:nowrap; }
+  .sev.높음 { background:#fee2e2; color:#b91c1c; }
+  .sev.보통 { background:#fef3c7; color:#92400e; }
+  .sev.낮음 { background:#e5e7eb; color:#4b5563; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+  .chip { font-size:12px; background:#f9fafb; border:1px solid var(--line); border-radius:6px; padding:4px 9px; color:#374151; }
+  .chip b { color:var(--navy); }
+  .foot { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--mut); font-size:12px; }
+  .note { background:#f8fafc; border-left:3px solid var(--acc); padding:10px 14px; font-size:12.5px; color:#334155; margin-top:8px; }
+  @media (max-width:720px) { .page { padding:24px 16px 40px; } .kpis { grid-template-columns:repeat(2,1fr); }
+    table { font-size:12px; } td.detail { font-size:11.5px; } }
+  @media print { body { background:#fff; } .page { max-width:none; padding:0; } }
+</style></head><body><div class="page">
+  <span class="demo-badge">데모 · 가상 데이터로 실제 실행한 결과</span>
+  <h1>주문·정산 자동 정리 리포트</h1>
+  <div class="sub">대상 기간 2026-11-01 ~ 2026-11-30 · 채널 3곳(스마트스토어 · 쿠팡 · 자사몰) · 원본 1330행 → 정리 1321행 ·
+    자동 처리 실측 <b>0.14초</b> · 생성 2026-12-09 13:04</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="l">총 매출(결제금액)</div><div class="v">35,670,200<small> 원</small></div></div>
+    <div class="kpi"><div class="l">추정 마진 / 마진율</div><div class="v">16,493,870<small> 원 · 46.2%</small></div></div>
+    <div class="kpi hl"><div class="l">예상 정산금</div><div class="v">33,259,891<small> 원</small></div></div>
+    <div class="kpi warn"><div class="l">확인필요 항목</div><div class="v">50<small> 건</small></div></div>
+  </div>
+
+  <h2>1. 채널별</h2>
+  <table><thead><tr><th>채널</th><th class="n">주문 행</th><th class="n">매출</th><th class="n">추정 마진</th>
+  <th class="n">마진율</th><th class="n">예상 정산금</th></tr></thead><tbody><tr><td>스마트스토어</td><td class='n'>657</td><td class='n'>20,138,200</td><td class='n'>9,175,360</td><td class='n'>45.6%</td><td class='n'>19,004,419</td></tr><tr><td>쿠팡</td><td class='n'>335</td><td class='n'>10,186,300</td><td class='n'>4,685,350</td><td class='n'>46.0%</td><td class='n'>9,086,180</td></tr><tr><td>자사몰</td><td class='n'>174</td><td class='n'>5,345,700</td><td class='n'>2,633,160</td><td class='n'>49.3%</td><td class='n'>5,169,292</td></tr></tbody></table>
+  <div class="note">정산 기준: 스마트스토어 5.63% · 쿠팡 10.80% ·
+    자사몰 PG 3.30% (실제 요율표로 바꿔 쓰는 자리입니다).</div>
+
+  <h2>2. 상품별 (코드 + 한글명) · 시세 비교</h2>
+  <table><thead><tr><th>SKU</th><th>상품명</th><th class="n">판매 수량</th><th class="n">매출</th>
+  <th class="n">평균 판매가</th><th class="n">시세 최저</th><th class="n">시세 평균</th></tr></thead>
+  <tbody><tr><td class='code'>C-301</td><td>충전식 캠핑 랜턴</td><td class='n'>262</td><td class='n'>9,253,300</td><td class='n'>34,913</td><td class='n'>29,900</td><td class='n'>33,900</td></tr><tr><td class='code'>A-101</td><td>무선 미니 가습기 300ml</td><td class='n'>268</td><td class='n'>8,863,300</td><td class='n'>32,754</td><td class='n'>27,900</td><td class='n'>31,500</td></tr><tr><td class='code'>A-102</td><td>접이식 노트북 거치대</td><td class='n'>278</td><td class='n'>7,035,700</td><td class='n'>24,838</td><td class='n'>19,900</td><td class='n'>23,800</td></tr><tr><td class='code'>B-202</td><td>스테인리스 텀블러 500ml</td><td class='n'>268</td><td class='n'>5,983,200</td><td class='n'>21,913</td><td class='n'>17,500</td><td class='n'>20,900</td></tr><tr><td class='code'>B-201</td><td>실리콘 주방 매트 세트 2P</td><td class='n'>275</td><td class='n'>4,487,000</td><td class='n'>15,900</td><td class='n'>12,900</td><td class='n'>15,400</td></tr><tr><td class='code'>미매칭</td><td>확인 필요</td><td class='n'>3</td><td class='n'>47,700</td><td class='n'>12,900</td><td class='n'>0</td><td class='n'>0</td></tr></tbody></table>
+
+  <h2>3. 확인이 필요한 항목 (상위 25건)</h2>
+  <div class="chips"><span class='chip'>배송비 누락 <b>18</b></span><span class='chip'>정산 차액 <b>12</b></span><span class='chip'>정산 누락 <b>11</b></span><span class='chip'>정산만 있음 <b>4</b></span><span class='chip'>상품 코드 미매칭 <b>3</b></span><span class='chip'>결제금액 0원 <b>1</b></span><span class='chip'>판매가 이상 <b>1</b></span></div>
+  <table><thead><tr><th>구분</th><th>심각도</th><th>채널</th><th>주문번호</th><th>상품</th><th>내용</th></tr></thead>
+  <tbody><tr><td>결제금액 0원</td><td><span class='sev 높음'>높음</span></td><td>쿠팡</td><td class='code'>591707891629</td><td>무선 미니 가습기 300ml</td><td class='detail'>결제금액이 0원 이하로 기록됨</td></tr><tr><td>정산 누락</td><td><span class='sev 높음'>높음</span></td><td>스마트스토어</td><td class='code'>202611281088718</td><td>스테인리스 텀블러 500ml</td><td class='detail'>배송완료인데 정산 파일에 없습니다</td></tr><tr><td>정산 누락</td><td><span class='sev 높음'>높음</span></td><td>스마트스토어</td><td class='code'>202611149177252</td><td>충전식 캠핑 랜턴</td><td class='detail'>배송완료인데 정산 파일에 없습니다</td></tr><tr><td>정산 누락</td><td><span class='sev 높음'>높음</span></td><td>스마트스토어</td><td class='code'>202611118390379</td><td>무선 미니 가습기 300ml</td><td class='detail'>배송완료인데 정산 파일에 없습니다</td></tr><tr><td>정산 누락</td><td><span class='sev 높음'>높음</span></td><td>쿠팡</td><td class='code'>723400335077</td><td>스테인리스 텀블러 500ml</td><td class='detail'>배송완료인데 정산 파일에 없습니다</td></tr><tr><td>정산 누락</td><td><span class='sev 높음'>높음</span></td><td>쿠팡</td><td class='code'>307272598401</td><td>접이식 노트북 거치대</td><td class='detail'>배송완료인데 정산 파일에 없습니다</td></tr><tr><td>정산 누락</td><td><span class='sev 높음'>높음</span></td><td>쿠팡</td><td class='code'>592681249694</td><td>[D-401] 미니 선풍기 USB</td><td class='detail'>배송완료인데 정산 파일에 없습니다</td></tr><tr><td>정산 누락</td><td><span class='sev 높음'>높음</span></td><td>쿠팡</td><td class='code'>937238280358</td><td>스테인리스 텀블러 500ml</td><td class='detail'>배송완료인데 정산 파일에 없습니다</td></tr><tr><td>정산 누락</td><td><span class='sev 높음'>높음</span></td><td>쿠팡</td><td class='code'>596428484996</td><td>[D-401] 미니 선풍기 USB</td><td class='detail'>배송완료인데 정산 파일에 없습니다</td></tr><tr><td>정산 누락</td><td><span class='sev 높음'>높음</span></td><td>쿠팡</td><td class='code'>591707891629</td><td>무선 미니 가습기 300ml</td><td class='detail'>배송완료인데 정산 파일에 없습니다</td></tr><tr><td>정산 누락</td><td><span class='sev 높음'>높음</span></td><td>쿠팡</td><td class='code'>596710701714</td><td>접이식 노트북 거치대</td><td class='detail'>배송완료인데 정산 파일에 없습니다</td></tr><tr><td>정산 누락</td><td><span class='sev 높음'>높음</span></td><td>쿠팡</td><td class='code'>597521350110</td><td>[D-401] 미니 선풍기 USB</td><td class='detail'>배송완료인데 정산 파일에 없습니다</td></tr><tr><td>정산 차액</td><td><span class='sev 높음'>높음</span></td><td>스마트스토어</td><td class='code'>202611279573880</td><td>접이식 노트북 거치대</td><td class='detail'>정산예정 20,498원 vs 기대 23,498원 (차액 -3,000원)</td></tr><tr><td>정산 차액</td><td><span class='sev 높음'>높음</span></td><td>스마트스토어</td><td class='code'>202611170308237</td><td>스테인리스 텀블러 500ml</td><td class='detail'>정산예정 15,767원 vs 기대 20,667원 (차액 -4,900원)</td></tr><tr><td>정산 차액</td><td><span class='sev 높음'>높음</span></td><td>스마트스토어</td><td class='code'>202611254221058</td><td>접이식 노트북 거치대</td><td class='detail'>정산예정 18,598원 vs 기대 23,498원 (차액 -4,900원)</td></tr><tr><td>정산 차액</td><td><span class='sev 높음'>높음</span></td><td>스마트스토어</td><td class='code'>202611240814932</td><td>무선 미니 가습기 300ml</td><td class='detail'>정산예정 28,048원 vs 기대 31,048원 (차액 -3,000원)</td></tr><tr><td>정산 차액</td><td><span class='sev 높음'>높음</span></td><td>쿠팡</td><td class='code'>396746635562</td><td>스테인리스 텀블러 500ml</td><td class='detail'>정산예정 14,635원 vs 기대 19,535원 (차액 -4,900원)</td></tr><tr><td>정산 차액</td><td><span class='sev 높음'>높음</span></td><td>쿠팡</td><td class='code'>555251895665</td><td>실리콘 주방 매트 세트 2P</td><td class='detail'>정산예정 9,283원 vs 기대 14,183원 (차액 -4,900원)</td></tr><tr><td>배송비 누락</td><td><span class='sev 보통'>보통</span></td><td>스마트스토어</td><td class='code'>202611188238260</td><td>충전식 캠핑 랜턴 (블랙)</td><td class='detail'>배송비 칸이 비어 있어 0원으로 처리</td></tr><tr><td>배송비 누락</td><td><span class='sev 보통'>보통</span></td><td>스마트스토어</td><td class='code'>202611159842570</td><td>충전식 캠핑 랜턴 (블랙)</td><td class='detail'>배송비 칸이 비어 있어 0원으로 처리</td></tr><tr><td>배송비 누락</td><td><span class='sev 보통'>보통</span></td><td>스마트스토어</td><td class='code'>202611115189145</td><td>충전식 캠핑 랜턴 (블랙)</td><td class='detail'>배송비 칸이 비어 있어 0원으로 처리</td></tr><tr><td>배송비 누락</td><td><span class='sev 보통'>보통</span></td><td>스마트스토어</td><td class='code'>202611170184969</td><td>충전식 캠핑 랜턴 (블랙)</td><td class='detail'>배송비 칸이 비어 있어 0원으로 처리</td></tr><tr><td>배송비 누락</td><td><span class='sev 보통'>보통</span></td><td>스마트스토어</td><td class='code'>202611128057394</td><td>접이식 노트북 거치대 (알루미늄)</td><td class='detail'>배송비 칸이 비어 있어 0원으로 처리</td></tr><tr><td>배송비 누락</td><td><span class='sev 보통'>보통</span></td><td>스마트스토어</td><td class='code'>202611281088718</td><td>스테인리스 텀블러 500ml (실버)</td><td class='detail'>배송비 칸이 비어 있어 0원으로 처리</td></tr><tr><td>배송비 누락</td><td><span class='sev 보통'>보통</span></td><td>스마트스토어</td><td class='code'>202611246861442</td><td>무선 미니 가습기 300ml (화이트)</td><td class='detail'>배송비 칸이 비어 있어 0원으로 처리</td></tr></tbody></table>
+
+  <h2>4. 처리 기록</h2>
+  <table><tbody><tr><td>스마트스토어 주문 원본 760행 읽음</td></tr><tr><td>쿠팡 주문 원본 373행 읽음</td></tr><tr><td>자사몰 주문 원본 197행 읽음</td></tr><tr><td>완전 중복 행 9행 제거 (재다운로드·복붙 사고)</td></tr><tr><td>정산 원본 896행 읽음 (스마트스토어·쿠팡)</td></tr></tbody></table>
+
+  <div class="foot">이 리포트는 데모용 가상 데이터(2026년 11월 기준)로 실제 스크립트를 실행해 자동 생성한 결과입니다.
+    실제 납품 시 고객 계정의 파일을 같은 방식으로 읽어 생성합니다. 원본 파일은 수정하지 않습니다.</div>
+</div></body></html>

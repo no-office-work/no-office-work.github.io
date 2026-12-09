@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반복 업무 자동화 세팅 — 엑셀 정리·콘텐츠 예약</title>
+<meta name="description" content="매달 반복하는 주문·정산 엑셀 정리와 콘텐츠 원고·예약을 자동화합니다. 원고는 자동, 발행은 사람이 최종 승인. 실제 동작 데모 2종 공개.">
+<!-- 배포본: 계좌·이메일·사업자 정보 반영 (2026-12-09) -->
+<style>
+  :root{
+    --ink:#0b1220; --ink2:#334155; --mut:#64748b; --line:#e6eaf0;
+    --navy:#0f2540; --teal:#0d8a7d; --teal2:#0f766e; --soft:#f7f9fb;
+    --amber:#b45309; --red:#b91c1c;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#fff;color:var(--ink);line-height:1.65;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;font-size:15px}
+  a{color:inherit}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  section{padding:64px 0}
+  section.tight{padding:44px 0}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--teal2);text-transform:uppercase}
+  h2{font-size:26px;line-height:1.35;letter-spacing:-.6px;margin:10px 0 12px;font-weight:800}
+  h3{font-size:16px;margin:0 0 6px;letter-spacing:-.3px}
+  p{margin:0 0 12px}
+  .lead{font-size:16px;color:var(--ink2)}
+  .muted{color:var(--mut);font-size:13.5px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .navin{max-width:1060px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.4px}
+  .logo .sq{width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px}
+  .navlinks{margin-left:auto;display:flex;gap:18px;font-size:13.5px;color:var(--ink2)}
+  .navlinks a{text-decoration:none}
+  .navlinks a:hover{color:var(--teal2)}
+  .navcta{background:var(--navy);color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+  @media(max-width:760px){.navlinks{display:none}}
+
+  /* hero */
+  .hero{padding:72px 0 56px;background:linear-gradient(180deg,#fbfcfd 0%,#fff 100%);border-bottom:1px solid var(--line)}
+  .hero h1{font-size:40px;line-height:1.28;letter-spacing:-1.4px;margin:14px 0 16px;font-weight:800}
+  .hero h1 span{color:var(--teal2)}
+  .hero .lead{font-size:17px;max-width:640px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:13px 20px;border-radius:10px;font-weight:700;font-size:14.5px;text-decoration:none;border:1px solid transparent}
+  .btn.p{background:var(--teal2);color:#fff}
+  .btn.p:hover{background:#115e59}
+  .btn.s{background:#fff;border-color:#cfd8e3;color:var(--ink)}
+  .btn.s:hover{background:var(--soft)}
+  .trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font-size:13px;color:var(--ink2)}
+  .trust div{display:flex;gap:6px;align-items:center}
+  .tick{color:var(--teal2);font-weight:900}
+  @media(max-width:640px){.hero h1{font-size:30px;letter-spacing:-1px} .hero{padding:48px 0 40px}}
+
+  /* cards & blocks */
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:860px){.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+  .card.soft{background:var(--soft);border-color:#e9eef4}
+  .kpi{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+  .kpi .l{font-size:12.5px;color:var(--mut)}
+  .kpi .v{font-size:23px;font-weight:800;letter-spacing:-.8px;margin-top:2px}
+  .kpi .v small{font-size:12.5px;font-weight:600;color:var(--mut)}
+  .kpi .n{font-size:12px;color:var(--mut);margin-top:2px}
+
+  .demo{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  @media(max-width:860px){.demo{grid-template-columns:1fr}}
+  .tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .tag{font-size:11.5px;padding:3px 9px;border-radius:999px;background:#eef6f5;color:var(--teal2);border:1px solid #d3ece8;font-weight:600}
+  .tag.gray{background:#f4f6f9;color:var(--ink2);border-color:var(--line)}
+  .mock{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(15,37,64,.04)}
+  .mockbar{display:flex;gap:5px;align-items:center;padding:9px 12px;background:#f8fafc;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--mut)}
+  .dot{width:8px;height:8px;border-radius:50%;background:#d7dee7}
+  .mockbody{padding:16px}
+  .rowline{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px dashed #eef1f5}
+  .rowline:last-child{border-bottom:0}
+  .rowline b{font-variant-numeric:tabular-nums}
+
+  ol.flow{counter-reset:s;list-style:none;padding:0;margin:0}
+  ol.flow li{counter-increment:s;position:relative;padding:0 0 16px 34px;font-size:14px;color:var(--ink2)}
+  ol.flow li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;
+    background:#eef6f5;color:var(--teal2);font-size:12px;font-weight:800;display:grid;place-items:center;border:1px solid #d3ece8}
+  ol.flow li b{color:var(--ink);display:block}
+
+  /* pricing */
+  .price{border:1px solid var(--line);border-radius:16px;padding:24px;background:#fff;position:relative;display:flex;flex-direction:column}
+  .price.rec{border:2px solid var(--navy);box-shadow:0 10px 30px rgba(15,37,64,.07)}
+  .recbadge{position:absolute;top:-11px;left:24px;background:var(--navy);color:#fff;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+  .price .code{font-size:12px;font-weight:800;color:var(--teal2);letter-spacing:.08em}
+  .price h3{font-size:18px;margin:4px 0 4px;letter-spacing:-.4px}
+  .amount{font-size:30px;font-weight:800;letter-spacing:-1.2px;margin:10px 0 0}
+  .amount small{font-size:14px;font-weight:700;color:var(--ink2)}
+  .vat{font-size:12px;color:var(--mut);margin-bottom:14px}
+  .price ul{list-style:none;padding:0;margin:0 0 16px;font-size:13.5px;color:var(--ink2)}
+  .price li{padding:5px 0 5px 20px;position:relative;border-bottom:1px dashed #f0f3f7}
+  .price li:last-child{border-bottom:0}
+  .price li::before{content:"·";position:absolute;left:8px;color:var(--teal2);font-weight:900}
+  .price .who{font-size:12.5px;color:var(--mut);margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+
+  .note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;font-size:13.5px;color:#7c2d12}
+  .warnbox{background:#fdf2f2;border:1px solid #f6d5d5;border-radius:12px;padding:16px 18px}
+  .warnbox h3{color:var(--red)}
+  .warnbox ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:#7f1d1d}
+
+  .steps-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  @media(max-width:860px){.steps-grid{grid-template-columns:1fr 1fr}}
+  .st{border:1px solid var(--line);border-radius:12px;padding:14px}
+  .st .n{font-size:11px;color:var(--mut);font-weight:700}
+  .st .t{font-size:13.5px;font-weight:700;margin:3px 0 3px}
+  .st .d{font-size:12px;color:var(--mut);line-height:1.5}
+
+  /* faq */
+  details{border-bottom:1px solid var(--line);padding:14px 0}
+  summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--mut);font-weight:400}
+  details[open] summary::after{content:"−"}
+  details p{margin:10px 0 0;font-size:13.5px;color:var(--ink2)}
+
+  /* form */
+  form{display:grid;gap:12px}
+  .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:600px){.f2{grid-template-columns:1fr}}
+  label.f{font-size:12.5px;font-weight:700;color:var(--ink2);display:block;margin-bottom:5px}
+  input,select,textarea{width:100%;font-family:inherit;font-size:14px;padding:11px 12px;border:1px solid #d7dee7;border-radius:9px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid #b9e6e0;border-color:var(--teal)}
+  textarea{min-height:84px;resize:vertical}
+  .formout{margin-top:12px;font-size:12.5px;color:var(--mut)}
+  textarea#composed{background:#f8fafc;font-size:12.5px;min-height:130px;margin-top:8px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:12.5px;color:var(--mut)}
+  footer .biz{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px;color:var(--ink2)}
+  footer .demo-note{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:12px;line-height:1.6}
+  .ph{background:#fff5f5;color:#b91c1c;border:1px dashed #f3b4b4;border-radius:4px;padding:0 4px;font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <div class="logo"><span class="sq">자</span> 업무 자동화 세팅</div>
+    <div class="navlinks">
+      <a href="#demo1">데모 1 · 엑셀</a>
+      <a href="#demo2">데모 2 · 콘텐츠</a>
+      <a href="#pricing">상품·가격</a>
+      <a href="#process">진행 방식</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </div>
+    <a class="navcta" href="#apply">상담 신청</a>
+  </div>
+</nav>
+
+<!-- ─────────────────────────── HERO ─────────────────────────── -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">소상공인 · 1인 사업자 업무 자동화</div>
+    <h1>매달 반복하는 엑셀 정리와<br>콘텐츠 발행, <span>사람이 판단할 것만</span> 남깁니다</h1>
+    <p class="lead">
+      세 개 채널의 주문 파일을 합치고, 정산과 대조하고, 원고를 쓰고, 발행 시간을 맞추는 일.
+      자동으로 돌릴 수 있는 부분은 돌리고, <b>최종 판단과 발행 버튼은 대표님이</b> 누르는 구조로 만들어 드립니다.
+    </p>
+    <div class="btns">
+      <a class="btn p" href="#demo1">실제 동작 데모 보기</a>
+      <a class="btn s" href="#pricing">상품·가격 보기</a>
+      <a class="btn s" href="mailto:212000@naver.com?subject=%5B%EC%97%85%EB%AC%B4%20%EC%9E%90%EB%8F%99%ED%99%94%20%EC%83%81%EB%8B%B4%5D">이메일로 문의</a>
+    </div>
+    <div class="trust">
+      <div><span class="tick">✓</span> 데모 2종 실제 실행 결과 공개</div>
+      <div><span class="tick">✓</span> 도구 구독료는 대표님 계정으로 (원가 전가 없음)</div>
+      <div><span class="tick">✓</span> 원본 파일은 수정하지 않음</div>
+      <div><span class="tick">✓</span> 약관 위반 자동화는 만들지 않음</div>
+    </div>
+  </div>
+</header>
+
+<!-- ─────────────────────────── 문제 ─────────────────────────── -->
+<section class="tight">
+  <div class="wrap">
+    <div class="grid g3">
+      <div class="card soft">
+        <h3>매달 같은 시간이 사라집니다</h3>
+        <p class="muted" style="margin:0">주문 파일 세 개를 열고, 금액 서식을 맞추고, 중복을 지우고, 정산과 맞춰 보는 일. 담당자가 바뀌면 방법도 바뀝니다.</p>
+      </div>
+      <div class="card soft">
+        <h3>새는 돈은 눈에 안 보입니다</h3>
+        <p class="muted" style="margin:0">정산 예정금이 계산과 3,000원씩 다른 행, 배송비가 비어 있는 행, 카탈로그에 없는 상품명. 손으로 하면 대개 지나갑니다.</p>
+      </div>
+      <div class="card soft">
+        <h3>콘텐츠는 자동화가 어렵습니다</h3>
+        <p class="muted" style="margin:0">플랫폼은 자동 게시를 제한하는 경우가 많고, 약관을 어기면 계정 제한으로 돌아올 수 있습니다. 그래서 <b>초안·점검·예약까지만</b> 자동화하는 게 안전합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── DEMO 1 ─────────────────────────── -->
+<section id="demo1" style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">데모 1 · 이커머스 주문·정산</div>
+    <h2>채널 3곳 주문 파일 → 정리된 리포트 1장</h2>
+    <p class="lead" style="max-width:720px">
+      스마트스토어 CSV, 쿠팡 CSV, 자사몰 엑셀처럼 <b>형식이 전부 다른 원본</b>을 한 번에 읽어
+      매출·마진·정산 예정금을 계산하고, <b>확인이 필요한 행만</b> 골라 냅니다.
+      아래는 가상 데이터로 <b>실제 실행한 결과</b>입니다.
+    </p>
+
+    <div class="grid g4" style="margin:24px 0 26px">
+      <div class="kpi"><div class="l">처리한 원본</div><div class="v">1,330<small> 행</small></div><div class="n">채널 3곳 · 파일 7개</div></div>
+      <div class="kpi"><div class="l">자동 처리 시간</div><div class="v">0.2<small> 초</small></div><div class="n">파일 읽기 ~ 엑셀·리포트 저장 (실측 0.13~0.19초)</div></div>
+      <div class="kpi"><div class="l">자동으로 걸러낸 확인 대상</div><div class="v">50<small> 건</small></div><div class="n">정산 차액 12건 · 정산 누락 11건 등</div></div>
+      <div class="kpi"><div class="l">정산서와 대조해 찾은 차액</div><div class="v">158,492<small> 원</small></div><div class="n">데모 데이터 기준 합계</div></div>
+    </div>
+
+    <div class="demo">
+      <div>
+        <div class="tagrow"><span class="tag">실제 실행 결과</span><span class="tag gray">가상 데이터</span><span class="tag gray">엑셀 7시트 + HTML 리포트</span></div>
+        <h3>결과물 미리보기</h3>
+        <div class="mock">
+          <div class="mockbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            &nbsp;주문정산_자동정리_202611.xlsx</div>
+          <div class="mockbody">
+            <div class="rowline"><span>총 매출 (취소·반품 제외)</span><b>35,670,200원</b></div>
+            <div class="rowline"><span>추정 마진 (매입+포장+출고비 반영)</span><b>16,493,870원 · 46.2%</b></div>
+            <div class="rowline"><span>예상 정산금 (채널 수수료 반영)</span><b>33,259,891원</b></div>
+            <div class="rowline"><span>취소 86건 · 반품 69건</span><b>매출에서 제외</b></div>
+            <div class="rowline"><span>확인필요 목록</span><b>50건 (심각도순)</b></div>
+          </div>
+        </div>
+        <div class="btns" style="margin-top:16px">
+          <a class="btn p" href="demo1-order-settlement/out/report.html" target="_blank" rel="noopener">1장 리포트 열기 →</a>
+          <a class="btn s" href="demo1-order-settlement/out/before-after.html" target="_blank" rel="noopener">수작업 vs 자동 비교 →</a>
+        </div>
+        <p class="muted" style="margin-top:12px"><a href="demo1-order-settlement/out/%EC%A3%BC%EB%AC%B8%EC%A0%95%EC%82%B0_%EC%9E%90%EB%8F%99%EC%A0%95%EB%A6%AC_202611.xlsx">결과 엑셀 7시트 내려받기</a> (가상 데이터)</p>
+      </div>
+
+      <div>
+        <h3>무엇을 자동으로 하고, 무엇을 남기는가</h3>
+        <ol class="flow">
+          <li><b>형식 정규화</b> "32,900" · "32900원" · 32900 → 같은 숫자로. 날짜 4가지 형식도 한 가지로.</li>
+          <li><b>상품 코드 매칭</b> 채널마다 다른 상품명을 별칭표로 코드에 붙임. 못 붙인 건 따로 표시.</li>
+          <li><b>중복 제거 · 상태 구분</b> 재다운로드로 생긴 중복 행 제거, 취소·반품은 매출에서 제외.</li>
+          <li><b>집계 · 정산 대조</b> 채널·상품·일별 매출과 마진, 정산 예정금과 실제 정산서의 차액.</li>
+          <li><b>남기는 것</b> 판단이 필요한 행 50건. 자동화는 결정을 대신하지 않고, 볼 것만 모읍니다.</li>
+        </ol>
+        <div class="note" style="margin-top:8px">
+          <b>정직하게:</b> 자동 실행은 0.2초 남짓이지만, 이상한 행을 사람이 확인하는 2~3분은 남습니다.
+          수작업 6단계(약 40분 추정)에서 줄어드는 건 <b>합치고 계산하는 시간</b>이고, 판단은 남습니다.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── DEMO 2 ─────────────────────────── -->
+<section id="demo2">
+  <div class="wrap">
+    <div class="eyebrow">데모 2 · 멀티채널 콘텐츠</div>
+    <h2>원고 생성 → 자동 점검 → <span style="color:var(--teal2)">사람 승인</span> → 예약 → 발행 확인</h2>
+    <p class="lead" style="max-width:760px">
+      네이버·인스타그램의 자동 로그인·무단 자동 게시는 플랫폼 약관에 어긋나는 경우가 많고, 계정 제한으로 이어질 수 있습니다.
+      그래서 판매하는 구조는 <b>사람이 마지막에 승인하는 파이프라인</b>입니다.
+      승인 기록이 없으면 예약 단계로 넘어가지 않게 만듭니다.
+    </p>
+
+    <div class="steps-grid" style="margin:26px 0 26px">
+      <div class="st"><div class="n">STEP 1</div><div class="t">원고 생성</div><div class="d">채널별 템플릿과 프롬프트로 초안 생성</div></div>
+      <div class="st"><div class="n">STEP 2</div><div class="t">자동 점검</div><div class="d">금지어·과장 표현·글자수·대가성 문구</div></div>
+      <div class="st" style="background:#f0fdfa;border-color:#b8e6e0"><div class="n" style="color:var(--teal2)">STEP 3</div><div class="t" style="color:var(--teal2)">사람 승인</div><div class="d">대표님이 읽고 승인 / 수정 요청 / 반려</div></div>
+      <div class="st"><div class="n">STEP 4</div><div class="t">예약</div><div class="d">승인된 원고만 정해진 시각에 대기열 등록</div></div>
+      <div class="st"><div class="n">STEP 5</div><div class="t">발행 확인</div><div class="d">게시물 ID·URL을 다시 확인해 기록</div></div>
+    </div>
+
+    <div class="demo">
+      <div>
+        <div class="mock">
+          <div class="mockbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            &nbsp;콘텐츠 원고 · 예약 대시보드 (데모)</div>
+          <div class="mockbody">
+            <div class="rowline"><span>검토 대기</span><b>4건</b></div>
+            <div class="rowline"><span>승인 · 예약</span><b>2건</b></div>
+            <div class="rowline"><span>발행 완료</span><b>2건</b></div>
+            <div class="rowline"><span>자동 점검이 잡아낸 예</span><b>"최저가" · "100%" · 가격 선두 배치</b></div>
+            <div class="rowline"><span>승인 없이 예약되는 경로</span><b>없음</b></div>
+          </div>
+        </div>
+        <div class="btns" style="margin-top:16px">
+          <a class="btn p" href="demo2-content-dashboard.html" target="_blank" rel="noopener">대시보드 직접 만져보기 →</a>
+        </div>
+        <p class="muted" style="margin-top:12px">승인·반려 버튼이 실제로 동작하고, 처리 이력에 누가·언제 승인했는지 남습니다. (데모라 실제 발행은 하지 않습니다)</p>
+      </div>
+      <div>
+        <h3>실제 구축에서 붙는 것</h3>
+        <ul style="font-size:14px;color:var(--ink2);padding-left:18px;margin:0 0 14px">
+          <li>채널별 원고 템플릿 3~5종과 프롬프트 세트 (대표님 말투 반영)</li>
+          <li>금지어·과장 표현·대가성 문구·글자수 자동 점검 규칙</li>
+          <li>승인 이력이 남는 예약 대기열 (구글시트 또는 관리 화면)</li>
+          <li>발행 결과 확인 후 기록 — "발행됐다"를 로그가 아니라 게시물로 확인</li>
+          <li>오류·실패 시 알림 (메일 또는 카톡)</li>
+        </ul>
+        <div class="note">
+          <b>하지 않는 것:</b> 로그인 우회, 무단 자동 게시, 대량 수집, 티켓팅·선착순 매크로.
+          플랫폼 약관을 어기는 자동화는 만들지 않고, 요청받아도 범위에서 뺍니다.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── 상품 ─────────────────────────── -->
+<section id="pricing" style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">상품 · 가격</div>
+    <h2>작게 시작하고, 쓸 만하면 늘리는 3단계</h2>
+    <p class="lead" style="max-width:720px">먼저 1건으로 결과를 확인하고, 잘 돌아가면 3건짜리 표준으로 넓히는 구성입니다.</p>
+
+    <div class="grid g3" style="margin-top:26px">
+      <div class="price">
+        <div class="code">B1</div>
+        <h3>자동화 1건 파일럿</h3>
+        <div class="amount">129,000<small>원</small></div>
+        <div class="vat">부가세 포함 · 계좌이체</div>
+        <ul>
+          <li>자동화 1건 (엑셀 취합·보고서 / 정해진 시간 수집 / 메일·시트 알림 중 1개)</li>
+          <li>사용 안내서 (다시 돌리는 방법)</li>
+          <li>납품 후 14일 하자 수정</li>
+          <li>화상 또는 통화 1회 (30분)</li>
+        </ul>
+        <div class="who">이런 분께 · <b>처음 자동화를 시도</b>하고 결과부터 확인하고 싶은 분<br>진행 · 3영업일</div>
+      </div>
+
+      <div class="price rec">
+        <div class="recbadge">가장 많이 선택하는 구성</div>
+        <div class="code">B2</div>
+        <h3>자동화 3건 표준</h3>
+        <div class="amount">290,000<small>원</small></div>
+        <div class="vat">부가세 포함 · 계좌이체</div>
+        <ul>
+          <li>자동화 3건 + 정해진 시간 자동 실행</li>
+          <li>오류 발생 시 알림</li>
+          <li>원본 스크립트·시트·주석 (대표님 소유로 이전)</li>
+          <li>운영 안내서 + 통화 2회</li>
+          <li>납품 후 30일 하자 수정</li>
+        </ul>
+        <div class="who">이런 분께 · 매달 반복 업무가 <b>2가지 이상</b>인 소상공인·1인 사업자<br>진행 · 5영업일</div>
+      </div>
+
+      <div class="price">
+        <div class="code">B3</div>
+        <h3>콘텐츠 파이프라인</h3>
+        <div class="amount">390,000<small>원</small></div>
+        <div class="vat">부가세 포함 · 계좌이체</div>
+        <ul>
+          <li>원고 템플릿·프롬프트 세트 (채널 2~3곳)</li>
+          <li>자동 점검 규칙 (금지어·글자수·대가성 문구)</li>
+          <li><b>사람 최종 승인</b> 구조의 예약 대기열 + 운영 매뉴얼</li>
+          <li>발행 결과 확인·기록 세팅</li>
+          <li>납품 후 30일 하자 수정</li>
+        </ul>
+        <div class="who">이런 분께 · 블로그·스레드·인스타를 <b>꾸준히</b> 운영하는 사업자<br>진행 · 7영업일</div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>추가 옵션 (합의 후에만)</h3>
+        <div class="rowline"><span>자동화 1건 추가</span><b>+50,000원</b></div>
+        <div class="rowline"><span>유지보수 (월)</span><b>50,000원</b></div>
+        <div class="rowline"><span>사이트 구조 변경 대응</span><b>유지보수에 포함</b></div>
+        <div class="rowline"><span>긴급 납품 (3일 이내)</span><b>별도 협의</b></div>
+        <p class="muted" style="margin:10px 0 0">범위는 계약서에 항목으로 적습니다. "이것도 되나요?"가 반복되면 그때 견적을 냅니다.</p>
+      </div>
+      <div class="card">
+        <h3>3만 원대 자동화와 무엇이 다른가</h3>
+        <p class="muted" style="margin:0 0 8px">저가 상품은 대개 <b>한 번 돌려 주고 끝</b>입니다. 이 상품은 다음이 포함됩니다.</p>
+        <div class="rowline"><span>정해진 시간 자동 실행 + 실패 알림</span><b>포함</b></div>
+        <div class="rowline"><span>소스·주석·운영 안내서 (인수인계 가능)</span><b>포함</b></div>
+        <div class="rowline"><span>납품 후 하자 수정 기간</span><b>14~30일</b></div>
+        <div class="rowline"><span>도구 구독료</span><b>대표님 계정으로 (원가 전가 없음)</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── 진행 ─────────────────────────── -->
+<section id="process">
+  <div class="wrap">
+    <div class="eyebrow">진행 방식</div>
+    <h2>신청부터 인수까지 5단계</h2>
+    <div class="steps-grid" style="margin-top:22px">
+      <div class="st"><div class="n">01</div><div class="t">상담 (20분)</div><div class="d">지금 반복하는 일을 듣고, 자동화 가능/불가능을 나눕니다.</div></div>
+      <div class="st"><div class="n">02</div><div class="t">질문지 회신</div><div class="d">파일·계정·업무 순서를 확인합니다. 원본은 복사본으로 받습니다.</div></div>
+      <div class="st"><div class="n">03</div><div class="t">확정 견적</div><div class="d">항목·금액·납기를 문서로 확정. 착수금 50% 입금 후 시작.</div></div>
+      <div class="st"><div class="n">04</div><div class="t">구축·검수</div><div class="d">대표님 데이터로 실제 실행해 보고 결과를 함께 확인합니다.</div></div>
+      <div class="st"><div class="n">05</div><div class="t">인수·잔금</div><div class="d">소스·안내서 이전, 하자 수정 기간 안내, 잔금 정산.</div></div>
+    </div>
+    <div class="note" style="margin-top:18px">
+      <b>원본 보호:</b> 주문·정산 파일은 복사본으로 받고, 작업 목적 외에 쓰지 않으며, 인수 후 파기합니다.
+      필요하면 비밀유지 확인서(NDA)를 먼저 주고받습니다.
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── 결제 ─────────────────────────── -->
+<section id="pay" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">결제 · 증빙</div>
+    <h2>계좌이체 · 현금영수증 (또는 세금계산서)</h2>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">
+        <h3>결제</h3>
+        <div class="rowline"><span>입금 계좌</span><b id="acct">NH농협 352-1586-6962-33</b></div>
+        <div class="rowline"><span>예금주</span><b>함가영(인우샵)</b></div>
+        <div class="rowline"><span>결제 조건</span><b>착수금 50% → 납품 확인 후 잔금 3일 내</b></div>
+        <div class="rowline"><span>입금자명</span><b>상품코드 함께 (예: 홍길동B2)</b></div>
+        <p class="muted" style="margin:10px 0 0">카드·간편결제는 준비되어 있지 않습니다. 계좌이체로 진행하고, 입금 확인 후 증빙을 발행합니다.</p>
+      </div>
+      <div class="card">
+        <h3>증빙</h3>
+        <div class="rowline"><span>사업자 고객</span><b>지출증빙용 현금영수증 (사업자번호)</b></div>
+        <div class="rowline"><span>개인 고객</span><b>소득공제용 현금영수증 (휴대폰번호)</b></div>
+        <div class="rowline"><span>세금계산서</span><b>발행 가능 여부 확인 후 안내</b></div>
+        <div class="rowline"><span>발행 시점</span><b>입금 확인 후 1영업일 내</b></div>
+        <p class="muted" style="margin:10px 0 0">상품 금액이 부가세 포함이므로, 입금받은 금액 그대로 증빙을 발행합니다(공급가액과 부가세를 나눠 기재). 현금영수증 가맹 승인 전에는 발행 가능한 증빙을 신청 전에 확인해 안내드립니다.</p>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)">
+          <b style="display:block;margin-bottom:6px">증빙 신청 흐름</b>
+          ① 신청할 때 증빙 종류와 번호를 적어 주세요 (사업자등록번호 또는 휴대폰번호)<br>
+          ② 입금 확인 후 1영업일 내 발행<br>
+          ③ 발행 결과를 문자·메일로 보내드립니다
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>환불 규정</h3>
+        <div class="rowline"><span>착수 전</span><b>100% 환불</b></div>
+        <div class="rowline"><span>착수 후</span><b>50% 환불</b></div>
+        <div class="rowline"><span>납품 후</span><b>환불 불가 · 하자 시 무상 수정</b></div>
+        <p class="muted" style="margin:10px 0 0">용역의 청약철회 제한은 계약 전에 고지하며, 계약서에 같은 내용을 적습니다.</p>
+      </div>
+      <div class="warnbox">
+        <h3>만들지 않는 자동화</h3>
+        <ul>
+          <li>로그인 우회·보안 우회·캡차 회피</li>
+          <li>플랫폼 약관이 금지한 자동 게시·자동 수집</li>
+          <li>타인 개인정보 수집, 대량 광고성 메시지 발송</li>
+          <li>티켓팅·선착순·재고 선점 매크로</li>
+          <li>구매 후기·평점 자동 작성</li>
+        </ul>
+        <p style="font-size:13px;margin:10px 0 0;color:#7f1d1d">요청하셔도 이 범위는 넣지 않습니다. 대신 같은 목적을 약관 안에서 달성할 방법을 찾습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── FAQ ─────────────────────────── -->
+<section id="faq" style="background:var(--soft);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">자주 묻는 질문</div>
+    <h2>결정 전에 확인하실 것</h2>
+    <div style="margin-top:16px">
+      <details open>
+        <summary>도구 구독료(AI·자동화 툴)는 누가 내나요?</summary>
+        <p>대표님 계정으로 결제하십니다. 원가를 얹지 않고, 무료 요금제로 되는지 먼저 확인해서 알려드립니다. 유료가 필요하면 월 얼마인지 먼저 말씀드리고 결정하시게 합니다.</p>
+      </details>
+      <details>
+        <summary>제가 쓰는 프로그램이 낯설어도 운영할 수 있나요?</summary>
+        <p>안내서를 "누가 봐도 다시 돌릴 수 있게" 쓰고, 인수 통화에서 직접 한 번 돌려 보십니다. 버튼 하나로 끝나는 형태를 우선하고, 필요하면 구글시트 화면으로 감싸 드립니다.</p>
+      </details>
+      <details>
+        <summary>결과가 안 나오면 어떻게 되나요?</summary>
+        <p>자동화는 "입력이 같으면 결과가 같다"까지 책임집니다. 절감액이나 매출 같은 사업 결과는 보장하지 않습니다. 대신 안 되는 이유와 대안을 문서로 남깁니다.</p>
+      </details>
+      <details>
+        <summary>사이트가 바뀌면 망가지나요?</summary>
+        <p>수집 대상 사이트 구조가 바뀌면 깨질 수 있습니다. 그래서 실패 시 알림을 붙이고, 30일 안의 하자 수정과 유지보수(월 5만 원)를 선택지로 둡니다. 시트 기반 자동화는 사이트 변경에 영향이 적습니다.</p>
+      </details>
+      <details>
+        <summary>자료(주문·정산 파일)를 그대로 줘야 하나요?</summary>
+        <p>복사본으로 받고, 컬럼 이름을 가린 상태로도 대부분 진행됩니다. 필요한 최소 항목만 정해서 요청드립니다. 작업 목적 외 사용·제3자 제공은 하지 않습니다.</p>
+      </details>
+      <details>
+        <summary>세금계산서 발행이 되나요?</summary>
+        <p>사업자 과세 유형에 따라 다릅니다. 발행 가능하면 전자세금계산서로, 어려우면 지출증빙용 현금영수증으로 안내드립니다. 신청 전에 확인해서 먼저 말씀드립니다.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── 신청 ─────────────────────────── -->
+<section id="apply">
+  <div class="wrap" style="max-width:820px">
+    <div class="eyebrow">상담 신청</div>
+    <h2>지금 반복하는 일 한 가지만 적어 주세요</h2>
+    <p class="lead">상담은 20분, 비용은 없습니다. 자동화가 안 맞으면 그렇다고 말씀드립니다.</p>
+
+    <form id="f" onsubmit="return false;">
+      <div class="f2">
+        <div><label class="f">이름 / 상호</label><input id="name" placeholder="홍길동 / 우아" required></div>
+        <div><label class="f">연락 방법</label><input id="contact" placeholder="이메일 또는 카카오톡 ID" required></div>
+      </div>
+      <div class="f2">
+        <div><label class="f">관심 상품</label>
+          <select id="item">
+            <option>B1 · 자동화 1건 파일럿 (129,000원)</option>
+            <option selected>B2 · 자동화 3건 표준 (290,000원)</option>
+            <option>B3 · 콘텐츠 파이프라인 (390,000원)</option>
+            <option>아직 모르겠음 · 상담 먼저</option>
+          </select></div>
+        <div><label class="f">업종</label>
+          <input id="biz" placeholder="예: 생활용품 스마트스토어"></div>
+      </div>
+      <div><label class="f">필요한 증빙 (계좌이체로 진행할 경우)</label>
+        <select id="proof">
+          <option>지출증빙용 현금영수증 (사업자등록번호)</option>
+          <option>소득공제용 현금영수증 (휴대폰번호)</option>
+          <option>세금계산서 (발행 가능 여부 확인 필요)</option>
+          <option>나중에 정하겠음</option>
+        </select></div>
+      <div><label class="f">지금 반복하는 일 (하나만)</label>
+        <textarea id="job" placeholder="예: 매달 스마트스토어·쿠팡 주문 파일을 합쳐 정산표를 만들고, 정산서와 맞춰 보는 데 반나절이 걸립니다."></textarea></div>
+      <div class="btns" style="margin-top:4px">
+        <a class="btn p" id="mailbtn" href="#">신청 내용을 메일로 보내기</a>
+        <a class="btn s" id="copybtn" href="#">내용 복사</a>
+      </div>
+      <div class="formout">보내실 곳: <a href="mailto:212000@naver.com"><b>212000@naver.com</b></a> · 문의도 같은 메일로 받습니다</div>
+      <textarea id="composed" readonly></textarea>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>상호 <b>우아</b></span>
+      <span>대표 <b>함가영</b></span>
+      <span>사업자등록번호 <b>738-05-03771</b></span>
+      <span>문의 <a href="mailto:212000@naver.com"><b>212000@naver.com</b></a></span>
+    </div>
+    <div>표시된 금액은 부가세 포함 금액입니다. 계좌이체 시 같은 금액으로 입금하시고 현금영수증(또는 세금계산서)을 발행합니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
+    <div class="demo-note">
+      <b>이 페이지의 데모에 대하여</b> — 데모 1·2는 실제로 동작하는 프로그램과 화면이며, 들어 있는 주문·정산·원고는 전부
+      <b>가상 데이터</b>입니다. 데모 1의 실행 시간·건수는 2026-12-09에 실제 실행해 자동 기록한 값입니다.
+      데모 2는 실제 발행을 하지 않습니다(버튼 동작과 기록만 시연).
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var MAIL = "212000@naver.com";          /* 배포 시 실제 주소로 교체 */
+  function val(id){ var e=document.getElementById(id); return e ? e.value.trim() : ""; }
+  function compose(){
+    var t = "[업무 자동화 상담 신청]\n"
+      + "이름/상호: " + val("name") + "\n"
+      + "연락: " + val("contact") + "\n"
+      + "관심 상품: " + val("item") + "\n"
+      + "업종: " + val("biz") + "\n"
+      + "증빙: " + val("proof") + "\n"
+      + "반복하는 일: " + (val("job") || "(작성 안 함)") + "\n";
+    return t;
+  }
+  function refresh(){
+    var t = compose();
+    document.getElementById("composed").value = t;
+    var subj = encodeURIComponent("[업무 자동화 상담] " + (val("name")||"상담 신청"));
+    var body = encodeURIComponent(t);
+    document.getElementById("mailbtn").href = "mailto:" + MAIL + "?subject=" + subj + "&body=" + body;
+  }
+  ["name","contact","item","biz","proof","job"].forEach(function(id){
+    var e=document.getElementById(id);
+    if(e) e.addEventListener("input", refresh);
+    if(e) e.addEventListener("change", refresh);
+  });
+  document.getElementById("copybtn").addEventListener("click", function(ev){
+    ev.preventDefault();
+    var ta = document.getElementById("composed");
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e) {}
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(function(){ flash("복사했습니다"); });
+    } else { flash(ok ? "복사했습니다" : "아래 내용을 길게 눌러 복사해 주세요"); }
+  });
+  function flash(msg){
+    var b = document.getElementById("copybtn");
+    var old = b.textContent; b.textContent = msg;
+    setTimeout(function(){ b.textContent = old; }, 1600);
+  }
+  refresh();
+})();
+</script>
+</body>
+</html>
