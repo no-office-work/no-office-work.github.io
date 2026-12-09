@@ -93,6 +93,21 @@
   .note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;font-size:13.5px;color:#7c2d12}
   .note b{color:#7c2d12}
 
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+
+  section{scroll-margin-top:112px}
+  .chk{scroll-margin-top:130px}
+
+  @media(max-width:620px){
+    h1{font-size:27px}
+    h2{font-size:20px}
+    .hero{padding:38px 0 30px}
+    .kpis,.two{grid-template-columns:1fr}
+    .ask{padding:22px}
+    section{padding:40px 0}
+  }
+
   /* 진단표 */
   table.diag{width:100%;border-collapse:collapse;margin-top:18px;font-size:13.5px}
   table.diag th{text-align:left;font-size:12px;letter-spacing:.06em;color:var(--mut);
@@ -332,7 +347,7 @@
       </tbody>
     </table>
 
-    <div class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px">
+    <div class="kpis">
       <div class="card" style="padding:14px 16px;background:#fff"><div class="small">입력</div><div style="font-size:20px;font-weight:800;letter-spacing:-.6px">1,330행</div><div class="small">채널 3곳 · 파일 7개</div></div>
       <div class="card" style="padding:14px 16px;background:#fff"><div class="small">자동 처리</div><div style="font-size:20px;font-weight:800;letter-spacing:-.6px">0.14초</div><div class="small">파일 읽기 ~ 엑셀·리포트 저장 (실측)</div></div>
       <div class="card" style="padding:14px 16px;background:#fff"><div class="small">사람이 볼 것</div><div style="font-size:20px;font-weight:800;letter-spacing:-.6px">50건</div><div class="small">1,330행 중 판단이 필요한 행</div></div>
@@ -374,7 +389,7 @@
   <div class="wrap">
     <div class="eyebrow">정직하게</div>
     <h2>이 체크리스트로도 줄지 않는 시간</h2>
-    <div class="grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+    <div class="two">
       <div class="card">
         <h3>자동화해도 남는 일</h3>
         <p class="muted" style="margin:0">
