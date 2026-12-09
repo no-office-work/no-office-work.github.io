@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월말 주문·정산 5분 체크리스트 (무료) — 업무 자동화 세팅</title>
+<meta name="description" content="월말에 주문·정산 정리할 때 놓치기 쉬운 6가지를 5분 안에 확인하는 무료 체크리스트. 중복 주문, 취소·반품 분리, 배송비 누락, 정산 차액 대조까지. 인쇄해서 쓰고, 자동화할 수 있는 구간과 사람이 남아야 하는 구간을 함께 표시했습니다.">
+<link rel="canonical" href="https://no-office-work.github.io/checklist.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:title" content="월말 주문·정산 5분 체크리스트 (무료)">
+<meta property="og:description" content="중복 주문·취소·반품·배송비·정산 차액 — 놓치기 쉬운 6가지를 5분 안에 확인하는 무료 점검표. 자동화 가능 구간 진단표 포함.">
+<meta property="og:image" content="https://no-office-work.github.io/og-checklist.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="월말 주문·정산 5분 체크리스트 — 무료 배포">
+<meta property="og:url" content="https://no-office-work.github.io/checklist.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="월말 주문·정산 5분 체크리스트 (무료)">
+<meta name="twitter:description" content="중복 주문·취소·반품·배송비·정산 차액을 5분 안에 확인하는 무료 점검표. 자동화 가능 구간 진단표 포함.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-checklist.png">
+<style>
+  :root{
+    --ink:#0b1220; --ink2:#334155; --mut:#64748b; --line:#e6eaf0;
+    --navy:#0f2540; --teal:#0d8a7d; --teal2:#0f766e; --soft:#f7f9fb;
+    --amber:#b45309; --red:#b91c1c;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#fff;color:var(--ink);line-height:1.7;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;font-size:15px}
+  a{color:inherit}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+  section{padding:52px 0}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--teal2);text-transform:uppercase}
+  h1,h2,h3{letter-spacing:-.5px}
+  h1{font-size:34px;line-height:1.32;margin:12px 0 14px;font-weight:800}
+  h2{font-size:23px;line-height:1.4;margin:10px 0 10px;font-weight:800}
+  h3{font-size:16px;margin:0 0 6px;letter-spacing:-.3px}
+  p{margin:0 0 12px}
+  .lead{font-size:16px;color:var(--ink2)}
+  .muted{color:var(--mut);font-size:13.5px}
+  .small{font-size:12.5px;color:var(--mut)}
+
+  nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .navin{max-width:880px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:16px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.4px;text-decoration:none}
+  .logo .sq{width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px}
+  .navlinks{margin-left:auto;display:flex;gap:16px;font-size:13.5px;color:var(--ink2)}
+  .navlinks a{text-decoration:none}
+  .navlinks a:hover{color:var(--teal2)}
+  .navcta{background:var(--navy);color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+  @media(max-width:720px){.navlinks{display:none}}
+
+  .hero{padding:52px 0 40px;background:linear-gradient(180deg,#fbfcfd 0%,#fff 100%);border-bottom:1px solid var(--line)}
+  .badge{display:inline-flex;align-items:center;gap:7px;background:#eef6f5;color:var(--teal2);
+    border:1px solid #d3ece8;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:12px 18px;border-radius:10px;font-weight:700;
+    font-size:14.5px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+  .btn.p{background:var(--teal2);color:#fff}
+  .btn.p:hover{background:#115e59}
+  .btn.s{background:#fff;border-color:#cfd8e3;color:var(--ink)}
+  .btn.s:hover{background:var(--soft)}
+  .meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;font-size:13px;color:var(--ink2)}
+
+  .progbar{position:sticky;top:53px;z-index:15;background:#fff;border-bottom:1px solid var(--line)}
+  .progin{max-width:880px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:12px}
+  .progtrack{flex:1;height:8px;border-radius:999px;background:#eef1f5;overflow:hidden}
+  .progfill{height:100%;width:0;background:var(--teal2);transition:width .25s}
+  .progtxt{font-size:13px;font-weight:700;color:var(--ink2);white-space:nowrap}
+
+  .card{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+  .card.soft{background:var(--soft);border-color:#e9eef4}
+
+  .chk{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px;background:#fff;transition:border-color .2s,background .2s}
+  .chk.done{background:#f6fbfa;border-color:#bfe6e0}
+  .chk .head{display:flex;gap:12px;align-items:flex-start}
+  .num{flex:0 0 28px;height:28px;border-radius:50%;background:#eef6f5;border:1px solid #d3ece8;
+    color:var(--teal2);display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:2px}
+  .chk h3{font-size:16.5px}
+  .kv{margin:10px 0 0;font-size:14px;color:var(--ink2)}
+  .kv b{color:var(--ink)}
+  .kv div{padding:4px 0}
+  .kv .k{display:inline-block;min-width:74px;color:var(--teal2);font-weight:700;font-size:12.5px}
+  .demo{background:#f8fafc;border:1px dashed #dde4ec;border-radius:10px;padding:9px 12px;margin-top:10px;font-size:12.5px;color:var(--mut)}
+  .tickline{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid #eef1f5}
+  .tickline input{width:20px;height:20px;accent-color:var(--teal2);cursor:pointer;flex:0 0 auto}
+  .tickline label{font-size:14px;font-weight:700;color:var(--ink2);cursor:pointer}
+
+  .note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;font-size:13.5px;color:#7c2d12}
+  .note b{color:#7c2d12}
+
+  /* 진단표 */
+  table.diag{width:100%;border-collapse:collapse;margin-top:18px;font-size:13.5px}
+  table.diag th{text-align:left;font-size:12px;letter-spacing:.06em;color:var(--mut);
+    border-bottom:2px solid var(--line);padding:10px 12px;text-transform:uppercase}
+  table.diag td{border-bottom:1px solid #eef1f5;padding:12px;vertical-align:top;color:var(--ink2)}
+  table.diag td:first-child{font-weight:700;color:var(--ink);width:32%}
+  table.diag .auto{color:var(--teal2);font-weight:700}
+  table.diag tr:last-child td{border-bottom:0}
+  @media(max-width:640px){
+    table.diag,table.diag tbody,table.diag tr,table.diag td{display:block;width:100%}
+    table.diag thead{display:none}
+    table.diag tr{border:1px solid var(--line);border-radius:12px;padding:6px 4px;margin-bottom:10px;background:#fff}
+    table.diag td{border:0;padding:6px 12px}
+    table.diag td:first-child{font-size:15px;width:auto}
+    table.diag td::before{content:attr(data-l);display:block;font-size:11.5px;letter-spacing:.05em;color:var(--mut);font-weight:700;margin-bottom:1px}
+  }
+
+  ol.reasons{counter-reset:r;list-style:none;padding:0;margin:14px 0 0}
+  ol.reasons li{counter-increment:r;position:relative;padding:0 0 16px 40px;font-size:14px;color:var(--ink2)}
+  ol.reasons li::before{content:counter(r);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;
+    background:#eef6f5;border:1px solid #d3ece8;color:var(--teal2);font-weight:800;font-size:13px;display:grid;place-items:center}
+  ol.reasons b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+
+  .ask{background:var(--navy);color:#fff;border-radius:16px;padding:28px;margin-top:8px}
+  .ask h2{color:#fff;margin-top:0}
+  .ask p{color:#c9d6e5;font-size:14.5px}
+  .ask .btn.p{background:#13857a}
+  .ask .btn.s{background:transparent;border-color:#3b577a;color:#fff}
+  .ask .btn.s:hover{background:#16304f}
+  .ask .fine{font-size:12.5px;color:#93a7bf;margin:14px 0 0}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 48px;font-size:12.5px;color:var(--mut)}
+  footer .biz{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px;color:var(--ink2)}
+
+  @media print{
+    nav,.progbar,.btns,.noprint{display:none !important}
+    body{font-size:11.5pt}
+    section{padding:10px 0;page-break-inside:avoid}
+    .hero{padding:0 0 10px;border:0}
+    .chk{page-break-inside:avoid;border-color:#bbb}
+    .ask{display:none}
+    a{text-decoration:none;color:#000}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="index.html"><span class="sq">자</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a href="#check">체크리스트</a>
+      <a href="#diag">자동화 구간</a>
+      <a href="#diff">차액 원인</a>
+      <a href="index.html#demo1">데모 결과</a>
+      <a href="index.html">랜딩으로</a>
+    </div>
+    <a class="navcta" id="navMail" href="mailto:212000@naver.com?subject=%5B%EC%B2%B4%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8%5D%20%EB%A7%9E%EC%B6%A4%20%EC%84%B8%ED%8C%85%20%EB%AC%B8%EC%9D%98">문의</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">무료 · 인쇄용</span>
+    <h1>월말 주문·정산 5분 체크리스트</h1>
+    <p class="lead" style="max-width:640px">
+      스마트스토어·쿠팡·자사몰 주문을 합쳐 정산표를 만들 때, 매달 같은 자리에서 새는 돈이 있습니다.
+      손으로 하면 대개 그냥 지나갑니다. 아래 6개만 순서대로 보면 그 자리를 찾을 수 있습니다.
+    </p>
+    <div class="btns">
+      <a class="btn p" href="#check">체크리스트 시작</a>
+      <button class="btn s" type="button" id="printBtn">인쇄 · PDF로 저장</button>
+    </div>
+    <div class="meta">
+      <span>✓ 6개 항목 · 5분 안팎</span>
+      <span>✓ 체크 상태는 이 브라우저에만 저장</span>
+      <span>✓ 회원가입·이메일 입력 없음</span>
+    </div>
+  </div>
+</header>
+
+<div class="progbar noprint">
+  <div class="progin">
+    <span class="progtxt" id="progTxt">0 / 6 확인</span>
+    <div class="progtrack"><div class="progfill" id="progFill"></div></div>
+    <button class="btn s" type="button" id="resetBtn" style="padding:5px 10px;font-size:12px">초기화</button>
+  </div>
+</div>
+
+<section class="tight" style="padding-top:34px;padding-bottom:10px">
+  <div class="wrap">
+    <div class="card soft">
+      <h3>쓰는 법</h3>
+      <p class="muted" style="margin:0">
+        ① 이번 달 주문 파일과 정산서를 연다 &nbsp;→&nbsp; ② 위에서부터 6개 항목을 본다 &nbsp;→&nbsp; ③ 걸린 항목만 표시해 둔다.
+        항목마다 <b>“무엇을 보나”</b>와 <b>“왜 중요한가”</b>를 한 줄씩 적었습니다. 모르는 수수료율은 추측하지 말고 채널 고지 기준으로 확인하세요.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="check" style="padding-top:26px">
+  <div class="wrap">
+    <div class="eyebrow">체크리스트</div>
+    <h2>월말에 이 6개만 보세요</h2>
+    <p class="muted" style="margin-bottom:20px">
+      아래 “데모에서 나온 건수”는 이 페이지와 함께 공개한 데모 1(가상 데이터 1,330행)을 실제로 돌렸을 때 자동으로 잡힌 값입니다.
+      대표님 데이터의 건수는 다르고, 같은 종류의 문제가 실제로 생긴다는 근거로만 보시면 됩니다.
+    </p>
+
+    <div class="chk" id="c1">
+      <div class="head"><span class="num">1</span><div><h3>같은 주문이 두 줄로 들어와 있지 않은가</h3></div></div>
+      <div class="kv">
+        <div><span class="k">무엇을 보나</span> 주문번호 + 상품 + 주문일시가 같은 행이 두 번 이상 있는지</div>
+        <div><span class="k">왜 중요한가</span> 파일을 다시 내려받으면 앞서 받은 행이 그대로 남습니다. 매출이 두 배로 잡히고, 마진율이 실제와 달라집니다.</div>
+        <div><span class="k">이렇게 하면</span> 주문번호·상품·일시 세 개를 기준으로 정렬해 위아래가 같은 행을 지웁니다. 주문번호만으로 지우면 한 주문에 상품이 여러 개일 때 진짜 주문이 지워집니다.</div>
+      </div>
+      <div class="demo">데모 1 실측 — 1,330행에서 중복 <b>9행</b> 제거</div>
+      <div class="tickline"><input type="checkbox" id="k1"><label for="k1">확인했다</label></div>
+    </div>
+
+    <div class="chk" id="c2">
+      <div class="head"><span class="num">2</span><div><h3>취소·반품이 매출에서 빠져 있는가</h3></div></div>
+      <div class="kv">
+        <div><span class="k">무엇을 보나</span> 상태 열이 취소·반품인 행, 결제금액이 0원이거나 마이너스인 행</div>
+        <div><span class="k">왜 중요한가</span> 상태를 안 보고 합계를 내면 팔리지 않은 것이 매출로 남습니다. 정산서와 대조할 때도 이 행들이 차액으로 튀어나옵니다.</div>
+        <div><span class="k">이렇게 하면</span> 매출로 인정할 상태(배송완료·배송중 등)를 먼저 정하고, 나머지는 따로 세어 둡니다. 취소와 반품은 숫자를 따로 봐야 원인이 보입니다.</div>
+      </div>
+      <div class="demo">데모 1 실측 — 취소 <b>86건</b> · 반품 <b>69건</b>을 매출에서 분리</div>
+      <div class="tickline"><input type="checkbox" id="k2"><label for="k2">확인했다</label></div>
+    </div>
+
+    <div class="chk" id="c3">
+      <div class="head"><span class="num">3</span><div><h3>배송비 칸이 비어 있는 행이 있는가</h3></div></div>
+      <div class="kv">
+        <div><span class="k">무엇을 보나</span> 배송완료인데 배송비가 비어 있거나 0으로 적힌 행</div>
+        <div><span class="k">왜 중요한가</span> 마진이 실제보다 좋아 보이고, 정산에서 배송비가 빠지면 다음 달에 차액으로 나타납니다. 무료배송 쿠폰을 쓴 건지, 입력이 빠진 건지 구분이 안 됩니다.</div>
+        <div><span class="k">이렇게 하면</span> 빈칸을 0으로 채우지 말고 “확인 필요”로 따로 모읍니다. 채널마다 배송비를 주문 단위로 넣는 곳과 상품 단위로 넣는 곳이 다릅니다.</div>
+      </div>
+      <div class="demo">데모 1 실측 — 배송비 누락 <b>18건</b></div>
+      <div class="tickline"><input type="checkbox" id="k3"><label for="k3">확인했다</label></div>
+    </div>
+
+    <div class="chk" id="c4">
+      <div class="head"><span class="num">4</span><div><h3>같은 상품이 채널마다 다른 이름으로 들어오는가</h3></div></div>
+      <div class="kv">
+        <div><span class="k">무엇을 보나</span> 같은 상품인데 채널별 상품명이 다른 경우. 예: “곰보배추 시럽 500ml” / “[우아]곰보배추시럽 500ml+사은품”</div>
+        <div><span class="k">왜 중요한가</span> 이름으로 묶으면 상품별 집계에서 빠지거나, 같은 상품이 두 줄로 나뉘어 재고·마진 판단이 틀립니다.</div>
+        <div><span class="k">이렇게 하면</span> 상품 코드(관리용 SKU)를 하나 정하고, 채널별 이름을 코드에 붙이는 표를 만들어 둡니다. 새 상품이 나올 때만 한 줄 추가하면 됩니다.</div>
+      </div>
+      <div class="demo">데모 1 실측 — 이름이 안 맞아 집계에서 빠진 행 <b>3건</b></div>
+      <div class="tickline"><input type="checkbox" id="k4"><label for="k4">확인했다</label></div>
+    </div>
+
+    <div class="chk" id="c5">
+      <div class="head"><span class="num">5</span><div><h3>정산서와 계산이 맞는가 (차액·누락)</h3></div></div>
+      <div class="kv">
+        <div><span class="k">무엇을 보나</span> ① 정산예정금이 계산값과 다른 행 ② 배송완료인데 정산서에 없는 주문 ③ 정산서에만 있는 주문번호(전월 이월)</div>
+        <div><span class="k">왜 중요한가</span> 이 세 가지가 실제로 새는 돈입니다. 합계만 보면 상쇄되어 안 보이고, 행 단위로 대조해야 나옵니다.</div>
+        <div><span class="k">이렇게 하면</span> 주문번호를 기준으로 정산서와 주문을 1:1로 붙이고, 수수료·배송비를 뺀 기대값과 비교합니다. 수수료율은 채널 고지 기준을 쓰고, 요율이 바뀌면 표를 갱신합니다.</div>
+      </div>
+      <div class="demo">데모 1 실측 — 차액 <b>12건</b>(합계 158,492원) · 정산 누락 <b>11건</b> · 정산서에만 있는 주문 <b>4건</b></div>
+      <div class="tickline"><input type="checkbox" id="k5"><label for="k5">확인했다</label></div>
+    </div>
+
+    <div class="chk" id="c6">
+      <div class="head"><span class="num">6</span><div><h3>금액·날짜 형식이 섞여 있지 않은가</h3></div></div>
+      <div class="kv">
+        <div><span class="k">무엇을 보나</span> 금액이 “32,900” / “32900원” / 32900으로 섞여 있는지, 날짜가 2026.11.03 / 2026-11-03 / 20261103으로 섞여 있는지</div>
+        <div><span class="k">왜 중요한가</span> 섞인 채로 합계를 내면 일부가 0으로 잡히거나 정렬이 깨집니다. 원인을 찾기 어려운 “합계가 안 맞는” 상황의 절반이 여기서 나옵니다.</div>
+        <div><span class="k">이렇게 하면</span> 합치기 전에 금액은 숫자만 남기고, 날짜는 한 형식으로 바꿉니다. 이 한 단계만 해도 나머지 5개가 훨씬 빨라집니다.</div>
+      </div>
+      <div class="tickline"><input type="checkbox" id="k6"><label for="k6">확인했다</label></div>
+    </div>
+
+    <div class="note" style="margin-top:18px">
+      <b>6개 다 통과했는데도 숫자가 이상하다면</b> — 정산 주기(월 마감일)가 채널마다 다를 수 있습니다.
+      마감일 이후 주문이 다음 달 정산으로 넘어가면 이번 달 표에서는 빠져 보입니다. 이건 오류가 아니라 일정 차이이니, 채널별 마감일을 적어 두고 다음 달에 다시 확인하세요.
+    </div>
+  </div>
+</section>
+
+<section id="diag" style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">자동화 가능 구간 진단표</div>
+    <h2>어디까지 자동이 되고, 무엇이 사람에게 남는가</h2>
+    <p class="lead" style="max-width:680px">
+      자동화를 “다 해 주는 것”으로 생각하면 실망합니다. 실제로는 <b>같은 규칙을 매번 정확히 적용하는 일</b>이 자동이 되고,
+      <b>이 숫자가 이상한 이유를 판단하는 일</b>이 남습니다. 아래 표가 그 경계입니다.
+    </p>
+
+    <table class="diag">
+      <thead>
+        <tr><th>단계</th><th>자동으로 되는 일</th><th>사람에게 남는 일</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-l="단계">① 원본 내려받기</td>
+          <td data-l="자동">채널별 양식이 정해져 있으면, 정한 시간에 받아 옵니다</td>
+          <td data-l="사람">채널 화면이 바뀌면 양식을 다시 맞추는 일(가끔)</td>
+        </tr>
+        <tr>
+          <td data-l="단계">② 형식 통일</td>
+          <td data-l="자동"><span class="auto">전부 자동</span> — 금액·날짜·상태값을 한 가지로</td>
+          <td data-l="사람">없음</td>
+        </tr>
+        <tr>
+          <td data-l="단계">③ 중복 제거</td>
+          <td data-l="자동"><span class="auto">전부 자동</span> — 주문번호+상품+일시 기준</td>
+          <td data-l="사람">중복 판단 기준을 한 번 정하는 일</td>
+        </tr>
+        <tr>
+          <td data-l="단계">④ 상품 코드 매칭</td>
+          <td data-l="자동">별칭표에 있는 이름은 자동으로 코드에 연결</td>
+          <td data-l="사람">새 상품이 나올 때 별칭 한 줄 추가</td>
+        </tr>
+        <tr>
+          <td data-l="단계">⑤ 취소·반품 분리</td>
+          <td data-l="자동"><span class="auto">전부 자동</span> — 상태값 기준</td>
+          <td data-l="사람">사유가 비어 있거나 이상한 행 확인</td>
+        </tr>
+        <tr>
+          <td data-l="단계">⑥ 집계·마진</td>
+          <td data-l="자동">채널별·상품별·일별 매출과 마진 계산</td>
+          <td data-l="사람">원가표·포장비가 최신인지 확인</td>
+        </tr>
+        <tr>
+          <td data-l="단계">⑦ 정산 대조</td>
+          <td data-l="자동">차액·누락·정산서에만 있는 주문을 골라 냄</td>
+          <td data-l="사람">차액이 난 이유를 판단하고 채널에 문의</td>
+        </tr>
+        <tr>
+          <td data-l="단계">⑧ 리포트</td>
+          <td data-l="자동">정해진 양식으로 1장 요약 생성</td>
+          <td data-l="사람">읽고 이번 달에 뭘 할지 정하기</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px">
+      <div class="card" style="padding:14px 16px;background:#fff"><div class="small">입력</div><div style="font-size:20px;font-weight:800;letter-spacing:-.6px">1,330행</div><div class="small">채널 3곳 · 파일 7개</div></div>
+      <div class="card" style="padding:14px 16px;background:#fff"><div class="small">자동 처리</div><div style="font-size:20px;font-weight:800;letter-spacing:-.6px">0.14초</div><div class="small">파일 읽기 ~ 엑셀·리포트 저장 (실측)</div></div>
+      <div class="card" style="padding:14px 16px;background:#fff"><div class="small">사람이 볼 것</div><div style="font-size:20px;font-weight:800;letter-spacing:-.6px">50건</div><div class="small">1,330행 중 판단이 필요한 행</div></div>
+    </div>
+    <p class="small" style="margin-top:12px">
+      위 수치는 <b>가상 데이터</b>로 데모 1을 실제 실행해 자동 기록한 값입니다(2026-12-09). 실제 업무에서는 행 수·소요 시간이 다릅니다.
+      수작업 소요(약 40분)는 6단계 표준 절차를 기준으로 한 <b>추정치</b>이고, 0.14초는 <b>실측치</b>입니다. 둘을 섞어 “40분이 0.14초”라고 말하지 않습니다 —
+      남는 확인 시간 2~3분이 따로 있습니다.
+    </p>
+  </div>
+</section>
+
+<section id="diff">
+  <div class="wrap">
+    <div class="eyebrow">정산 차액</div>
+    <h2>차액이 생겼을 때, 확인하는 순서</h2>
+    <p class="lead" style="max-width:680px">
+      차액은 대개 아래 네 가지 중 하나입니다. 위에서부터 확인하면 대부분 1~2번에서 끝납니다.
+      채널별 요율·규정은 계속 바뀌므로, 숫자는 반드시 해당 채널의 최신 고지로 확인하세요.
+    </p>
+    <ol class="reasons">
+      <li><b>반품·취소가 한쪽에만 반영된 경우</b>
+        주문 표에서는 뺐는데 정산서에도 안 들어갔거나, 반대로 정산서에서만 빠진 경우입니다. 해당 주문번호로 양쪽을 각각 찾아보면 바로 보입니다.</li>
+      <li><b>배송비가 정산에 안 들어간 경우</b>
+        무료배송 쿠폰, 제주·도서산간 추가배송비, 묶음배송처럼 주문 단위로 붙는 금액이 정산서에서 다르게 잡힙니다. 배송비 칸이 비어 있던 행부터 보세요.</li>
+      <li><b>수수료율이 다른 경우</b>
+        카테고리별 요율, 프로모션·광고 수수료, 부가세 처리 방식이 주문마다 다를 수 있습니다. 요율표를 하나로 가정하고 계산하면 차액이 규칙적으로 반복됩니다 — 반복되는 차액은 거의 이 경우입니다.</li>
+      <li><b>정산 주기가 다른 경우</b>
+        월 마감일 이후 주문이 다음 달로 넘어갑니다. 이건 차액이 아니라 일정 차이이므로, “정산서에만 있는 주문번호”로 따로 모아 두고 다음 달에 지우면 됩니다.</li>
+    </ol>
+    <div class="note" style="margin-top:16px">
+      <b>주의</b> — 위 순서는 원인을 좁히는 방법이지, 특정 채널의 요율을 알려주는 자료가 아닙니다.
+      실제 수수료·정산 규정은 판매 채널의 최신 고지와 계약 내용으로 확인해야 합니다.
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--soft);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">정직하게</div>
+    <h2>이 체크리스트로도 줄지 않는 시간</h2>
+    <div class="grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="card">
+        <h3>자동화해도 남는 일</h3>
+        <p class="muted" style="margin:0">
+          차액이 난 이유를 판단하는 일, 채널에 문의하는 일, 원가표를 갱신하는 일, 새 채널 양식을 맞추는 일.
+          이건 규칙으로 바꿀 수 없어서 자동화 대상이 아닙니다.
+        </p>
+      </div>
+      <div class="card">
+        <h3>손으로 하는 게 나은 경우</h3>
+        <p class="muted" style="margin:0">
+          월 주문이 적고 채널이 한 곳이면, 이 체크리스트만으로 충분합니다.
+          자동화는 채널 2곳 이상이거나 매달 같은 작업을 반복할 때 값을 합니다.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ask">
+  <div class="wrap">
+    <div class="ask">
+      <div class="eyebrow" style="color:#60cabd">맞춤 세팅 문의</div>
+      <h2>체크하다 걸린 항목이 3개 이상이면</h2>
+      <p>
+        어디까지 자동이 되는지, 안 되는 건 왜 안 되는지 20분 상담에서 확인해 드립니다.
+        상담은 무료이고, 자동화가 안 맞으면 그렇다고 말씀드립니다.
+        아래 버튼을 누르면 <b>이 페이지에서 체크한 항목이 메일에 그대로 적혀</b> 열립니다 — 그대로 보내주시면 됩니다.
+      </p>
+      <div class="btns">
+        <a class="btn p" id="askMail" href="mailto:212000@naver.com">체크 결과로 문의하기</a>
+        <a class="btn s" href="index.html#demo1">데모 결과 먼저 보기</a>
+      </div>
+      <p class="fine">
+        보내실 곳 212000@naver.com · 문의도 같은 메일로 받습니다. 계좌·상품 정보는 상담 후에 안내드립니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>상호 <b>우아</b></span>
+      <span>대표 <b>함가영</b></span>
+      <span>사업자등록번호 <b>738-05-03771</b></span>
+      <span>문의 <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+    </div>
+    <div>
+      이 페이지는 무료로 배포하는 점검표입니다. 수치는 데모 1(가상 데이터)을 실제 실행해 기록한 값이며,
+      대표님 업무의 절감 효과를 보장하지 않습니다. 체크 상태는 브라우저에만 저장되고 서버로 전송되지 않습니다.
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEYS = ["k1","k2","k3","k4","k5","k6"];
+  var TITLES = {
+    k1:"1. 같은 주문이 두 줄로 들어와 있지 않은가",
+    k2:"2. 취소·반품이 매출에서 빠져 있는가",
+    k3:"3. 배송비 칸이 비어 있는 행이 있는가",
+    k4:"4. 같은 상품이 채널마다 다른 이름으로 들어오는가",
+    k5:"5. 정산서와 계산이 맞는가 (차액·누락)",
+    k6:"6. 금액·날짜 형식이 섞여 있지 않은가"
+  };
+  var STORE = "checklist-2026-12";
+  var MAIL = "212000@naver.com";
+
+  function load(){
+    try { return JSON.parse(localStorage.getItem(STORE) || "{}"); } catch(e){ return {}; }
+  }
+  function save(o){
+    try { localStorage.setItem(STORE, JSON.stringify(o)); } catch(e){}
+  }
+
+  function refresh(){
+    var n = 0;
+    KEYS.forEach(function(k){
+      var box = document.getElementById(k);
+      if(!box) return;
+      var card = box.closest(".chk");
+      if(box.checked){ n++; card.classList.add("done"); } else { card.classList.remove("done"); }
+    });
+    document.getElementById("progTxt").textContent = n + " / 6 확인";
+    document.getElementById("progFill").style.width = (n/6*100) + "%";
+    buildMail(n);
+  }
+
+  function buildMail(n){
+    var lines = [];
+    KEYS.forEach(function(k){
+      var box = document.getElementById(k);
+      if(box && box.checked) lines.push("· " + TITLES[k]);
+    });
+    var body = "[체크리스트 문의]\n"
+      + "월말 주문·정산 체크리스트에서 아래 항목이 걸렸습니다.\n\n"
+      + (lines.length ? lines.join("\n") : "· (아직 체크한 항목이 없습니다)")
+      + "\n\n"
+      + "이 항목들을 자동화할 수 있는지, 어디까지 되는지 상담하고 싶습니다.\n"
+      + "· 업종/채널: \n"
+      + "· 월 주문 건수(대략): \n"
+      + "· 지금 걸리는 시간: \n";
+    var subj = "[체크리스트] 맞춤 세팅 문의 (" + n + "개 항목)";
+    var href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+    document.getElementById("askMail").href = href;
+  }
+
+  var state = load();
+  KEYS.forEach(function(k){
+    var box = document.getElementById(k);
+    if(!box) return;
+    if(state[k]) box.checked = true;
+    box.addEventListener("change", function(){
+      var s = load(); s[k] = box.checked; save(s); refresh();
+    });
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    KEYS.forEach(function(k){ var b = document.getElementById(k); if(b) b.checked = false; });
+    save({}); refresh();
+  });
+  document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
