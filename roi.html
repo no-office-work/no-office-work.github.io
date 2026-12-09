@@ -95,7 +95,7 @@
   ol.flow li{counter-increment:s;position:relative;padding:0 0 14px 32px;font-size:14px;color:var(--ink2)}
   ol.flow li::before{content:counter(s);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;
     background:#eef6f5;color:var(--teal2);font-size:12px;font-weight:800;display:grid;place-items:center;border:1px solid #d3ece8}
-  ol.flow li b{color:var(--ink)}
+  ol.flow li b{color:var(--ink);display:block}
 
   .note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;font-size:13.5px;color:#7c2d12}
   .scenario .n{font-size:12px;color:var(--mut);font-weight:700}
@@ -187,8 +187,8 @@
     <div class="note" style="margin-top:18px">
       <b>계산식 (숨기지 않습니다)</b> — ① 월 절감 시간 = 1회 시간 × 월 횟수 × (1 − 남는 몫)
       ② 연 절감 시간 = ① × 12 ③ 금액 환산 = ② × 시간당 값
-      ④ 회수 개월 = 구축비 ÷ (① × 시간당 값). 12개월을 48주가 아니라 12개월로 계산하는 등, 단순하게 잡았습니다.
-      실제로는 광고비·도구 구독료·유지보수(월 5만 원) 같은 고정비가 더 붙습니다.
+      ④ 회수 개월 = 구축비 ÷ (① × 시간당 값). 단순하게 잡았습니다 — 연 52주·월 4주 같은 미세 조정은 하지 않았습니다.
+      실제로는 도구 구독료와 유지보수(월 5만 원) 같은 고정비가 더 붙습니다.
     </div>
   </div>
 </section>
