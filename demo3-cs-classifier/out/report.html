@@ -84,6 +84,12 @@
     table.conf { font-size:10px; } table.conf th { padding:5px 2px; font-size:9.5px; }
     table.list .qcell { max-width:150px; }
   }
+  @media (max-width:640px) {
+    /* 좁은 화면에서는 채널·신뢰도 열을 접어 문의 내용이 보이게 */
+    table.list th:nth-child(2), table.list td:nth-child(2),
+    table.list th:nth-child(6), table.list td:nth-child(6) { display:none; }
+    table.list .qcell { max-width:190px; }
+  }
   @media print { body { background:#fff; } .page { max-width:none; padding:0; } .toolbar { display:none; } }
 </style></head><body><div class="page">
 <div class="banner"><b>가상 고객 문의 샘플 120건 기반 시연 결과</b> — 문의·리뷰 문장과 고객 이름·주문번호는 전부 가상입니다.
@@ -91,15 +97,15 @@
 정확도는 <b>규칙을 만든 80건과 검증용 40건을 나눠</b> 기록했습니다.</div>
 
 <h1>CS 문의·리뷰 자동 분류 · 1차 답변 초안</h1>
-<div class="sub">입력 120건(스마트스토어·쿠팡·자사몰 문의/리뷰) · 유형 8종 · 생성 2026-12-09 20:30:09</div>
+<div class="sub">입력 120건(스마트스토어·쿠팡·자사몰 문의/리뷰) · 유형 8종 · 생성 2026-12-09 20:34:16</div>
 
 <div class="kpis">
   <div class="kpi"><div class="l">처리한 문의</div><div class="v">120<small> 건</small></div>
     <div class="l" style="margin-top:4px">문의 97 · 리뷰 23 · 8개 유형</div></div>
   <div class="kpi hl"><div class="l">검증 표본 분류 정확도</div><div class="v">92.5<small> %</small></div>
     <div class="l" style="margin-top:4px">새 문의 40건 기준 · 규칙 개발 80건은 100%</div></div>
-  <div class="kpi"><div class="l">분류+초안 생성 시간</div><div class="v">1.8<small> ms</small></div>
-    <div class="l" style="margin-top:4px">120건 전체 · 건당 0.01ms</div></div>
+  <div class="kpi"><div class="l">분류+초안 생성 시간</div><div class="v">1.9<small> ms</small></div>
+    <div class="l" style="margin-top:4px">120건 전체 · 건당 0.02ms</div></div>
   <div class="kpi warn"><div class="l">긴급 분리</div><div class="v">37<small> 건</small></div>
     <div class="l" style="margin-top:4px">초안 99건 · 사람 확인 21건</div></div>
 </div>
@@ -185,7 +191,7 @@
   <li>욕설·비방 리뷰는 자동 응대 대신 <b>대표 확인</b>으로 넘깁니다. 삭제 요청·법적 대응은 사람이 판단합니다.</li>
 </ul>
 
-<div class="foot">가상 데이터 120건(규칙 개발 80 + 검증 40)으로 실제 스크립트를 실행해 자동 생성한 결과입니다(2026-12-09 20:30:09).
+<div class="foot">가상 데이터 120건(규칙 개발 80 + 검증 40)으로 실제 스크립트를 실행해 자동 생성한 결과입니다(2026-12-09 20:34:16).
 분류기는 외부 API·유료 모델 없이 도는 키워드 규칙 기반이며, 같은 입력이면 같은 결과가 나옵니다.
 실제 납품 시 고객님 계정의 문의 내보내기 파일을 같은 방식으로 읽고, 유형·신호어는 고객 업종에 맞춰 다시 조정합니다.</div>
 
