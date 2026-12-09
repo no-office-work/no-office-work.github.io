@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쇼핑몰 주문·정산 엑셀 합칠 때 가장 많이 틀리는 3가지와 자동 점검법</title>
+<meta name="description" content="스마트스토어·쿠팡·자사몰 주문 파일을 합쳐 정산표를 만들 때 매달 반복되는 3가지 실수와, 1,330행을 0.14초에 점검해 확인필요 50건·정산 차액 158,492원을 찾아낸 자동 점검 절차를 순서대로 정리했습니다. 엑셀 수식과 파워쿼리로 오늘 바로 해볼 수 있는 방법 포함.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/excel-settlement.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="쇼핑몰 주문·정산 엑셀 합칠 때 가장 많이 틀리는 3가지">
+<meta property="og:description" content="중복·취소·반품 정리, 배송비·상품코드 매칭, 정산서 행 단위 대조. 1,330행 자동 점검에서 확인필요 50건·차액 158,492원이 나온 실제 절차.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/excel-settlement.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쇼핑몰 주문·정산 엑셀 합칠 때 가장 많이 틀리는 3가지">
+<meta name="twitter:description" content="1,330행 자동 점검에서 확인필요 50건·정산 차액 158,492원. 매달 반복되는 실수 3가지와 점검 순서.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "쇼핑몰 주문·정산 엑셀 합칠 때 가장 많이 틀리는 3가지와 자동 점검법",
+      "description": "스마트스토어·쿠팡·자사몰 주문 파일을 합쳐 정산표를 만들 때 반복되는 3가지 실수와 자동 점검 절차.",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "ko-KR",
+      "author": {"@type": "Organization", "name": "우아", "url": "https://no-office-work.github.io/"},
+      "publisher": {"@type": "Organization", "name": "우아", "url": "https://no-office-work.github.io/"},
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/excel-settlement.html"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "파워쿼리만으로 충분한가요?", "acceptedAnswer": {"@type": "Answer", "text": "한 채널의 형식이 매달 같고 정산서 대조를 하지 않는다면 파워쿼리만으로 충분합니다. 채널이 3곳 이상이고 정산서와 행 단위로 맞춰야 한다면 중복 제거·상태 표준화·차액 계산을 스크립트로 두는 편이 매달 반복하기 쉽습니다."}},
+        {"@type": "Question", "name": "채널 수수료율이 매달 바뀌면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "요율표를 코드에 넣지 말고 별도 파일(CSV·시트)로 분리하세요. 파일이 없거나 값이 비어 있으면 계산하지 않고 '확인 필요'로 남깁니다. 요율을 추정해서 채우면 차액이 사라진 것처럼 보이기 때문에 가장 위험합니다."}},
+        {"@type": "Question", "name": "원본 주문 파일을 고쳐도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "고치지 않는 것을 권합니다. 원본은 읽기 전용으로 두고 사본에서 작업하세요. 원본을 고치면 다음 달에 무엇이 달라졌는지 비교할 수 없고, 정산서와 어긋났을 때 원인을 찾을 수 없습니다."}},
+        {"@type": "Question", "name": "자동화하면 사람이 아예 안 봐도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 1,330행 기준으로도 확인이 필요한 행이 50건 남았습니다. 자동화가 줄이는 것은 전 행을 훑는 시간이고, 남은 50건을 판단하는 시간은 사람 몫입니다. 다만 볼 대상이 50건으로 좁혀지면 5분 안에 끝낼 수 있습니다."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="/"><span class="sq">자</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a href="/">홈</a>
+      <a href="/#demo1">데모 1 · 엑셀</a>
+      <a href="/#demo2">데모 2 · 콘텐츠</a>
+      <a href="/#demo3">데모 3 · CS</a>
+      <a href="/checklist.html">무료 체크리스트</a>
+    </div>
+    <a class="navcta" href="/#apply">상담 신청</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">홈</a><span>›</span>실전 가이드<span>›</span>주문·정산 엑셀</div>
+    <div class="eyebrow" style="margin-top:12px">실전 가이드 · 주문·정산</div>
+    <h1>쇼핑몰 주문·정산 엑셀 합칠 때<br>가장 많이 틀리는 3가지와 자동 점검법</h1>
+    <p class="lead">
+      매달 같은 파일을 열고, 같은 자리에서 멈춥니다. 채널마다 열 이름이 다르고, 취소·반품이 섞여 있고,
+      정산서와의 총 합계는 비슷해 보입니다. 이 글은 <b>합치는 순서</b>와 <b>어디를 자동으로 걸러야 하는지</b>를
+      실제로 돌려 본 결과와 함께 정리했습니다.
+    </p>
+    <div class="meta">
+      <span>✓ 2026-12-09 실행 기록</span>
+      <span>✓ 가상 데이터 1,330행</span>
+      <span>✓ 읽는 데 약 9분</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="kpis">
+      <div class="kpi"><div class="l">합친 원본</div><div class="v">1,330<small> 행</small></div><div class="n">스마트스토어 760 · 쿠팡 373 · 자사몰 197</div></div>
+      <div class="kpi"><div class="l">정리 실행 시간</div><div class="v">0.14<small> 초</small></div><div class="n">실측 (원본 읽기 포함)</div></div>
+      <div class="kpi"><div class="l">확인이 필요한 행</div><div class="v">50<small> 건</small></div><div class="n">전체의 3.8%만 사람이 봄</div></div>
+      <div class="kpi"><div class="l">정산 차액 합계</div><div class="v">158,492<small> 원</small></div><div class="n">정산 896행 대조에서 12건</div></div>
+    </div>
+
+    <p class="lead-in">
+      아래 수치는 전부 <b>가상 주문 데이터</b>로 실제 스크립트를 돌려 자동 기록한 값입니다. 대표님 매장의 숫자와는 다르고,
+      절감 시간을 보장하는 값도 아닙니다. 다만 <b>어떤 종류의 오류가 얼마나 나오는지</b>는 실제와 비슷한 분포를 따릅니다.
+    </p>
+
+    <h2>결론부터: 3가지 실수</h2>
+    <p>
+      주문 파일을 합치는 일은 크게 세 단계입니다. 합치고, 계산하고, 정산서와 맞춘다.
+      매달 틀리는 자리도 이 셋에 하나씩 있습니다.
+    </p>
+    <div class="steps">
+      <div class="st"><div class="n">실수 1</div><div class="t">중복·취소·반품을<br>나누지 않고 합계부터</div><div class="d">재다운로드로 같은 주문이 두 줄, 취소·반품이 매출에 섞입니다. 매출이 부풀고 마진이 틀어집니다.</div></div>
+      <div class="st"><div class="n">실수 2</div><div class="t">배송비·상품코드를<br>눈으로 넘김</div><div class="d">배송비 빈칸이 0원으로 처리되고, 옵션명이 붙은 상품명이 원가표와 연결되지 않습니다.</div></div>
+      <div class="st"><div class="n">실수 3</div><div class="t">정산 대조를<br>합계로만 함</div><div class="d">총액이 비슷하면 넘어갑니다. 행 단위로 보면 3,000~4,900원씩 빠진 건이 남습니다.</div></div>
+    </div>
+
+    <div class="tip">
+      <b>시간을 줄이는 핵심</b>
+      1,330행을 다 읽는 시간을 줄이는 게 아니라, <b>사람이 볼 행을 50건으로 좁히는 것</b>이 핵심입니다.
+      자동 점검은 “다 맞다”고 말해 주는 게 아니라 <b>“여기 50개만 보세요”</b>라고 알려 주는 도구입니다.
+    </div>
+
+    <h2 id="m1">실수 1 — 합치기 전에 중복·취소·반품을 정리하지 않는다</h2>
+    <h3>증상</h3>
+    <ul>
+      <li>같은 주문번호가 두 줄로 들어와 있습니다. 대개 <b>같은 기간을 두 번 내려받았거나</b>, 채널 파일을 복사·붙여넣는 과정에서 생깁니다.</li>
+      <li>취소·반품 주문이 결제완료 행과 함께 남아 있어 매출이 실제보다 큽니다.</li>
+      <li>상태값이 채널마다 다릅니다. 스마트스토어는 <code>배송완료</code>, 쿠팡은 <code>DELIVERED</code>, 자사몰은 <code>4</code>처럼 숫자일 수도 있습니다.</li>
+    </ul>
+    <h3>이번 실행에서 나온 값</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>구분</th><th class="num">행</th><th>처리</th></tr></thead>
+        <tbody>
+          <tr><td>합친 원본</td><td class="num">1,330</td><td>3개 채널 주문 파일 7개</td></tr>
+          <tr><td>완전 중복 제거</td><td class="num">−9</td><td>주문번호·상품·금액이 모두 같은 행</td></tr>
+          <tr><td>정리된 행</td><td class="num">1,321</td><td>이후 계산 기준</td></tr>
+          <tr><td>취소</td><td class="num">86</td><td>매출에서 제외, 별도 시트</td></tr>
+          <tr><td>반품</td><td class="num">69</td><td>매출에서 제외, 별도 시트</td></tr>
+          <tr><td><b>집계 대상 주문</b></td><td class="num"><b>1,166</b></td><td>매출·마진 계산에 쓰는 행</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>어떻게 확인하나 (엑셀)</h3>
+    <p>
+      주문번호가 <code>A</code>열 2행부터 1,331행까지 있다면, 중복을 뺀 고유 주문 수는 아래 식으로 나옵니다.
+      전체 행 수와 이 값의 차이가 곧 중복 행 수입니다.
+    </p>
+    <pre><code>=COUNTA(A2:A1331)
+=SUMPRODUCT((A2:A1331&lt;&gt;"")/COUNTIF(A2:A1331,A2:A1331&amp;""))   ← 고유 주문 수</code></pre>
+    <p>
+      더 간단한 방법은 <b>데이터 → 중복된 항목 제거</b>입니다. 다만 지우기 전에 <b>어떤 행이 지워지는지 먼저 눈으로 확인</b>하세요.
+      같은 주문번호인데 금액이 다른 행은 중복이 아니라 <b>부분 취소·추가 결제</b>일 수 있습니다. 이건 지우면 안 되고, 확인 대상으로 빼야 합니다.
+    </p>
+    <div class="note">
+      <b>규칙으로 정해 두면 매달 고민이 줄어듭니다</b>
+      “주문번호+상품코드+결제금액이 모두 같으면 중복” / “상태가 취소·반품이면 매출에서 제외” /
+      “같은 주문번호인데 금액이 다르면 확인 필요”. 이 세 줄을 문서에 적어 두는 것만으로 담당자가 바뀌어도 결과가 같아집니다.
+    </div>
+
+    <h2 id="m2">실수 2 — 배송비·상품코드·상품명 매칭을 눈으로 넘긴다</h2>
+    <p>
+      이 부분이 가장 조용합니다. 오류가 나도 화면이 멈추지 않고, 합계도 그럴듯하게 나옵니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>오류 종류</th><th class="num">건수</th><th>실제로 벌어지는 일</th></tr></thead>
+        <tbody>
+          <tr><td>배송비 누락</td><td class="num">18</td><td>배송비 칸이 비어 있어 0원으로 계산. 매출이 그만큼 적게 잡힘</td></tr>
+          <tr><td>상품 코드 미매칭</td><td class="num">3</td><td>상품명에 옵션·대괄호가 붙어 원가표와 연결 실패</td></tr>
+          <tr><td>결제금액 0원</td><td class="num">1</td><td>0원 주문이 매출 0으로 정상 집계됨</td></tr>
+          <tr><td>판매가 이상</td><td class="num">1</td><td>시세 대비 크게 벗어난 단가가 그대로 마진에 반영</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>상품명이 아니라 코드로 맞춘다</h3>
+    <p>
+      채널마다 상품명이 다릅니다. 같은 물건이 <code>스테인리스 텀블러 500ml</code>, <code>스테인리스 텀블러 500ml (실버)</code>,
+      <code>[B-202] 텀블러 500 실버</code>로 들어옵니다. 사람은 같은 물건인 걸 알지만 <code>VLOOKUP</code>은 모릅니다.
+    </p>
+    <p>
+      그래서 <b>상품명 별칭표</b>를 하나 둡니다. 원본 상품명 → 상품코드로 바꿔 주는 두 열짜리 파일입니다.
+      별칭표에 없는 이름이 나오면 계산하지 말고 <b>미매칭 목록</b>으로 빼서 사장님이 코드를 붙이게 합니다.
+      이번 실행에서는 3건이 여기로 빠졌고, 그 3건의 매출 47,700원은 “미매칭”으로 따로 표시했습니다.
+    </p>
+    <pre><code>=IFERROR(VLOOKUP(E2, 별칭표!A:B, 2, FALSE), "미매칭")   ← 정확 일치(FALSE) 필수</code></pre>
+    <h3>빈칸은 0이 아니라 “모름”이다</h3>
+    <p>
+      배송비 빈칸을 0으로 채우면 계산은 되지만 사실은 아닙니다. 무료배송일 수도 있고, 입력이 빠진 것일 수도 있습니다.
+      빈칸은 <code>COUNTBLANK</code>로 먼저 세고, 계산에서는 <b>“확인 필요”</b>로 남기세요.
+    </p>
+    <pre><code>=COUNTBLANK(F2:F1331)                        ← 배송비 빈칸 수
+=IF(F2="","확인 필요",F2)                     ← 계산용 임시값</code></pre>
+
+    <h2 id="m3">실수 3 — 정산서 대조를 ‘합계’로만 한다</h2>
+    <p>
+      정산서와 주문 합계를 비교해 “비슷하네” 하고 넘어가는 경우가 많습니다. 그런데 총액이 맞아도
+      <b>행 하나에서 빠지고 다른 행에서 더해지면</b> 합계는 맞습니다. 실제로 이번 대조에서는 이렇게 나왔습니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>항목</th><th class="num">건수</th><th>의미</th></tr></thead>
+        <tbody>
+          <tr><td>정산 차액</td><td class="num">12</td><td>정산예정금이 기대값보다 3,000~4,900원 적음. 합계 <b>158,492원</b></td></tr>
+          <tr><td>정산 누락</td><td class="num">11</td><td>배송완료인데 정산서에 행이 없음</td></tr>
+          <tr><td>정산만 있음</td><td class="num">4</td><td>주문 파일에는 없는데 정산서에만 있음</td></tr>
+          <tr><td>대조한 정산 행</td><td class="num">896</td><td>스마트스토어·쿠팡 정산서</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>행 단위로 맞추는 순서</h3>
+    <ol class="flow">
+      <li><b>키를 정한다</b> 주문번호 하나로는 부족합니다. 같은 주문에 상품이 여러 개면 행이 나뉘기 때문입니다. <code>주문번호 + 상품코드</code>를 키로 씁니다.</li>
+      <li><b>기대 정산금을 계산한다</b> 결제금액 − 채널 수수료 − 쿠폰·포인트 부담. 수수료율은 채널·카테고리마다 다르므로 <b>요율표 파일</b>에서 읽습니다.</li>
+      <li><b>정산서와 붙인다</b> 왼쪽 조인(left join)으로 붙여서, 주문은 있는데 정산이 없는 행(누락)과 그 반대(정산만 있음)를 모두 남깁니다.</li>
+      <li><b>허용 오차를 정한다</b> 반올림·부가세 계산 차이로 10원 안쪽은 정상입니다. 10원을 넘으면 차액으로 표시합니다.</li>
+      <li><b>차액만 사람이 본다</b> 이번 실행에서는 896행 중 12건. 12건이면 하나씩 열어 보는 데 5분이면 됩니다.</li>
+    </ol>
+    <div class="warn">
+      <b>요율을 추정해서 채우지 마세요</b>
+      이번 데모에서는 스마트스토어 5.63%, 쿠팡 10.80%, 자사몰 PG 3.30%를 <b>예시 값</b>으로 넣었습니다.
+      실제 매장은 카테고리·등급·결제수단에 따라 다릅니다. 실제 요율표 없이 계산하면 차액이 “없는 것처럼” 보이는
+      가장 위험한 결과가 나옵니다. 요율표가 없으면 <b>차액을 계산하지 말고 확인 대상으로</b> 두세요.
+    </div>
+
+    <h2 id="auto">자동 점검 6단계</h2>
+    <p>매달 반복할 거라면 아래 순서를 그대로 고정해 두는 게 좋습니다. 순서를 바꾸면 앞 단계 오류가 뒤에서 다른 문제로 보입니다.</p>
+    <ol class="flow">
+      <li><b>원본은 읽기만 한다</b> 다운로드한 파일은 그대로 두고, 작업은 사본이나 새 파일에서 합니다. 원본을 고치면 다음 달 비교가 안 됩니다.</li>
+      <li><b>채널별 열 매핑표를 만든다</b> 주문번호·상태·상품코드·수량·결제금액·배송비·주문일곱 개를 채널마다 어느 열인지 적어 둡니다. 이 표만 있으면 새 채널이 늘어도 같은 방식으로 붙일 수 있습니다.</li>
+      <li><b>상태를 표준화하고 중복을 뺀다</b> 상태는 <code>배송완료 / 취소 / 반품 / 교환 / 결제완료</code> 다섯 개로 통일합니다.</li>
+      <li><b>상품명을 코드로 바꾼다</b> 별칭표로 매칭하고, 안 되는 건은 미매칭 목록으로 뺍니다. 원가표와 조인해 마진을 계산합니다.</li>
+      <li><b>정산서와 행 단위로 대조한다</b> 키는 주문번호+상품코드, 허용 오차 10원. 네 가지(차액·누락·정산만 있음·미매칭)를 모두 남깁니다.</li>
+      <li><b>확인 필요 목록만 출력한다</b> 심각도 순으로 정렬합니다. 이번 실행의 50건은 <b>높음 24건</b>(차액 12·정산 누락 11·0원 결제 1)과 <b>보통 26건</b>(배송비 18·코드 미매칭 3·정산만 있음 4·판매가 이상 1)으로 나뉘었습니다.</li>
+    </ol>
+
+    <h3>결과물은 3개면 충분합니다</h3>
+    <ul>
+      <li><b>정리된 엑셀</b> — 채널별·상품별·일별 요약, 취소·반품 별도 시트, 확인필요 시트</li>
+      <li><b>1장 리포트</b> — 이번 달 매출·마진·예상 정산금과 확인필요 건수만</li>
+      <li><b>확인필요 목록</b> — 주문번호와 사유가 한 줄씩, 심각도 순</li>
+    </ul>
+
+    <h2 id="manual">오늘 엑셀만으로 해볼 수 있는 것</h2>
+    <p>자동화를 붙이기 전에, 손으로 하던 사람이 먼저 바꿔야 하는 습관이 있습니다.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>지금 하는 일</th><th>바꿀 것</th><th>도구</th></tr></thead>
+        <tbody>
+          <tr><td>파일을 열어 복사·붙여넣기</td><td>폴더에 넣고 <b>새로 고침</b>만 누르기</td><td>파워쿼리(데이터 → 데이터 가져오기 → 폴더)</td></tr>
+          <tr><td>중복을 찾아 지우기</td><td>지우기 전에 <b>개수부터 세기</b></td><td><code>SUMPRODUCT</code>·<code>COUNTIF</code></td></tr>
+          <tr><td>배송비 빈칸을 0으로 채우기</td><td>빈칸 수를 세고 <b>확인 필요</b>로 표시</td><td><code>COUNTBLANK</code>·조건부 서식</td></tr>
+          <tr><td>합계끼리 비교</td><td>행 단위로 붙여 <b>차액만</b> 보기</td><td><code>XLOOKUP</code>·피벗</td></tr>
+          <tr><td>정산서를 눈으로 대조</td><td>키(주문번호+상품코드)로 조인</td><td>파워쿼리 병합</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      파워쿼리는 <b>한 번 만들어 두면 다음 달에 새로 고침 한 번</b>으로 끝납니다. 다만 조건 분기(취소·반품·차액 허용 오차)가
+      많아지면 수식이 길어지고, 실수도 늘어납니다. 그 지점부터는 스크립트가 편합니다.
+    </p>
+
+    <h2 id="limit">자동화해도 줄지 않는 시간</h2>
+    <p>정직하게 적습니다. 자동화가 없애 주는 건 <b>전체를 훑는 시간</b>입니다. 아래는 남습니다.</p>
+    <ul>
+      <li>확인필요 50건을 하나씩 판단하는 시간 (이번 실행 기준 5~10분)</li>
+      <li>요율표·원가표가 바뀌었는지 확인하는 시간 (월 1회)</li>
+      <li>새 상품이 늘었을 때 별칭표에 코드를 추가하는 시간</li>
+      <li>정산서가 늦게 올 때 기다리는 시간 (도구로 줄일 수 없음)</li>
+    </ul>
+    <p class="muted">
+      데모 1의 수작업 40분은 6단계 표준 절차를 사람이 직접 할 때를 가정한 <b>추정치</b>이고, 자동 실행 0.14초는 <b>실측치</b>입니다.
+      두 값을 같은 표에 섞어 “40분이 0.14초가 됐다”고 말하지 않습니다. 실제로는 <b>40분 → 점검·판단 10분 안팎</b>이 현실적인 모습입니다.
+    </p>
+
+    <h2 id="faq">자주 묻는 질문</h2>
+    <details>
+      <summary>파워쿼리만으로 충분한가요?</summary>
+      <p>한 채널의 형식이 매달 같고 정산서 대조를 하지 않는다면 파워쿼리만으로 충분합니다. 채널이 3곳 이상이고 정산서와 행 단위로 맞춰야 한다면 중복 제거·상태 표준화·차액 계산을 스크립트로 두는 편이 매달 반복하기 쉽습니다.</p>
+    </details>
+    <details>
+      <summary>채널 수수료율이 매달 바뀌면 어떻게 하나요?</summary>
+      <p>요율표를 코드에 넣지 말고 별도 파일(CSV·시트)로 분리하세요. 파일이 없거나 값이 비어 있으면 계산하지 않고 ‘확인 필요’로 남깁니다. 요율을 추정해서 채우면 차액이 사라진 것처럼 보이기 때문에 가장 위험합니다.</p>
+    </details>
+    <details>
+      <summary>원본 주문 파일을 고쳐도 되나요?</summary>
+      <p>고치지 않는 것을 권합니다. 원본은 읽기 전용으로 두고 사본에서 작업하세요. 원본을 고치면 다음 달에 무엇이 달라졌는지 비교할 수 없고, 정산서와 어긋났을 때 원인을 찾을 수 없습니다.</p>
+    </details>
+    <details>
+      <summary>자동화하면 사람이 아예 안 봐도 되나요?</summary>
+      <p>아닙니다. 1,330행 기준으로도 확인이 필요한 행이 50건 남았습니다. 자동화가 줄이는 것은 전 행을 훑는 시간이고, 남은 50건을 판단하는 시간은 사람 몫입니다. 다만 볼 대상이 50건으로 좁혀지면 5분 안에 끝낼 수 있습니다.</p>
+    </details>
+
+    <div class="cta">
+      <div class="eyebrow">무료 · 회원가입 없음</div>
+      <h3>이 글의 점검 순서를 5분 체크리스트로</h3>
+      <p>중복 주문·취소·반품·배송비 누락·정산 차액 6개 항목과, 자동화해도 되는 구간/안 되는 구간 진단표를 인쇄용으로 만들었습니다.</p>
+      <div class="btns">
+        <a class="btn p" href="/checklist.html">무료 6항목 체크리스트 보기</a>
+        <a class="btn s" href="/#diagnose">1분 셀프 진단하기</a>
+      </div>
+    </div>
+
+    <div class="related">
+      <div class="h">실전 가이드 더 보기</div>
+      <div class="rgrid">
+        <a class="rcard" href="/guides/cs-classification.html"><div class="k">CS · 리뷰</div><div class="t">문의·리뷰 120건을 8가지 유형으로 자동 분류하는 법</div></a>
+        <a class="rcard" href="/guides/content-approval.html"><div class="k">콘텐츠</div><div class="t">원고 검수, 카톡 대신 승인 대시보드로 끝내는 5단계</div></a>
+        <a class="rcard" href="/#demo1"><div class="k">데모 1</div><div class="t">주문·정산 자동 정리 실제 실행 결과 보기</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>상호 <b>우아</b></span>
+      <span>대표 <b>함가영</b></span>
+      <span>사업자등록번호 <b>738-05-03771</b></span>
+      <span>문의 <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+    </div>
+    <div>표시된 금액은 부가세 포함 금액입니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
+    <div class="demo-note">
+      <b>이 글의 수치에 대하여</b> — 이 글의 1,330행·50건·158,492원·0.14초는 2026-12-09에 <b>가상 주문 데이터</b>로
+      실제 스크립트를 실행해 자동 기록한 값입니다. 채널 수수료율은 데모용 예시 값이며 실제 요율과 다릅니다.
+      대표님 매장의 절감 효과나 오류 건수를 보장하지 않습니다.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
