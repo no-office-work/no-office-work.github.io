@@ -75,6 +75,7 @@ pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
 .warn{background:#fdf2f2;border:1px solid #f6d5d5;color:#7f1d1d}
 .tip{background:#f0fdfa;border:1px solid #cdeee9;color:#134e4a}
 .note b,.warn b,.tip b{display:block;margin-bottom:4px;font-size:13px;letter-spacing:.02em}
+.note strong,.warn strong,.tip strong{font-weight:700}
 
 /* tables */
 .tablewrap{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:12px;background:#fff}
