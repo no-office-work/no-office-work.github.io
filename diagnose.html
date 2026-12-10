@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 진단 — 내 파일 1개로 결과물 1장 | 업무 자동화 세팅</title>
+<meta name="description" content="주문·정산 또는 문의·리뷰 CSV 1개와 한 줄 상황을 보내면, 영업일 2일 안에 1쪽 진단 리포트를 무료로 만들어 보내드립니다. 1인 1회, 하루 3건. 계정·비밀번호·주민번호·카드번호는 받지 않습니다.">
+<link rel="canonical" href="https://no-office-work.github.io/diagnose.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="내 파일 1개로 결과물 1장 — 무료 진단">
+<meta property="og:description" content="주문·정산(또는 문의·리뷰) CSV 1개와 한 줄 상황 → 1쪽 리포트. 1인 1회, 영업일 2일, 하루 3건. 계정·비밀번호·주민번호·카드번호는 받지 않습니다.">
+<meta property="og:url" content="https://no-office-work.github.io/diagnose.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="내 파일 1개로 결과물 1장 — 무료 진단">
+<meta name="twitter:description" content="CSV 1개 + 한 줄 상황 → 1쪽 진단 리포트. 1인 1회, 영업일 2일, 하루 3건.">
+<style>
+:root{
+  --ink:#0b1220; --ink2:#334155; --body:#4a5568; --mut:#64748b;
+  --line:#e6eaf0; --line2:#cfd8e3; --soft:#f7f9fb;
+  --navy:#0f2540; --teal:#0f766e; --teal-soft:#eef6f5;
+  --amber:#b45309; --red:#b91c1c; --amber-bg:#fffbeb; --amber-line:#fde68a;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);line-height:1.72;font-size:16px;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--teal)}
+a:hover{color:#115e59}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px}
+.wide{max-width:1040px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+
+h1,h2,h3{margin:0;letter-spacing:-.6px}
+h1{font-size:clamp(26px,3.4vw,36px);line-height:1.3;font-weight:800;letter-spacing:-1px}
+h2{font-size:clamp(20px,2.4vw,24px);line-height:1.4;font-weight:800;letter-spacing:-.7px}
+h3{font-size:16px;font-weight:700;letter-spacing:-.3px}
+p{margin:0 0 14px}
+.lead{font-size:16.5px;color:var(--ink2)}
+.muted{color:var(--mut);font-size:13.5px}
+.small{font-size:12.5px;color:var(--mut);line-height:1.66}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--teal);text-transform:uppercase}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navin{max-width:1040px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.4px;font-size:14.5px;
+  text-decoration:none;color:var(--ink);white-space:nowrap}
+.logo .sq{width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.navlinks{margin-left:auto;display:flex;gap:18px;font-size:13.5px;color:var(--ink2)}
+.navlinks a{text-decoration:none;color:inherit;white-space:nowrap}
+.navlinks a:hover{color:var(--teal)}
+.navlinks a.on{color:var(--teal);font-weight:700}
+.navcta{background:var(--navy);color:#fff;padding:9px 15px;border-radius:8px;font-size:13px;font-weight:700;
+  text-decoration:none;white-space:nowrap}
+.navcta:hover{color:#fff;background:#16375c}
+@media(max-width:820px){.navlinks{display:none}.navcta{margin-left:auto}}
+
+/* hero */
+header.hero{padding:34px 0 40px;background:linear-gradient(180deg,#fbfcfd 0%,#fff 100%);border-bottom:1px solid var(--line)}
+header.hero .lead{max-width:640px;margin:14px 0 0}
+.hero-badges{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--teal-soft);
+  color:var(--teal);border:1px solid #d3ece8;white-space:nowrap}
+.pill.g{background:var(--soft);color:var(--ink2);border-color:var(--line)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:10px;
+  font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;line-height:1.3;letter-spacing:-.2px}
+.btn.p{background:var(--teal);color:#fff}
+.btn.p:hover{background:#115e59;color:#fff}
+.btn.s{background:#fff;border-color:var(--line2);color:var(--ink)}
+.btn.s:hover{background:var(--soft);color:var(--ink)}
+.btn.on-dark{background:#fff;color:var(--navy);border-color:#fff}
+.btn.line-dark{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.micro{font-size:13px;color:var(--mut);margin:14px 0 0;line-height:1.62}
+.micro b{color:var(--ink2)}
+.honest{display:flex;gap:10px;max-width:700px;margin:18px 0 0;padding:13px 15px;background:var(--amber-bg);
+  border:1px solid var(--amber-line);border-radius:10px;font-size:13px;line-height:1.66;color:#6a4a0e}
+.honest b{color:#553a08}
+
+/* sections */
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+section[id]{scroll-margin-top:70px}
+.sec-head{margin-bottom:24px}
+.sec-head h2{margin:8px 0 8px}
+.sec-head p{margin:0;color:var(--ink2);font-size:14.5px;max-width:680px}
+
+/* cards / facts */
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);
+  border-radius:var(--r);overflow:hidden}
+.fact{background:#fff;padding:20px 22px}
+.fact .n{display:block;font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.08em;margin-bottom:6px}
+.fact h3{margin-bottom:5px}
+.fact p{margin:0;font-size:13.5px;color:var(--body);line-height:1.7}
+@media(max-width:720px){.facts{grid-template-columns:1fr}}
+
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{position:relative;padding:7px 0 7px 20px;font-size:14px;color:var(--ink2);border-top:1px solid var(--line)}
+ul.plain li:first-child{border-top:0}
+ul.plain li::before{content:"·";position:absolute;left:4px;color:var(--teal);font-weight:800}
+ul.plain li b{color:var(--ink)}
+
+.note,.warn,.tip{border-radius:12px;padding:15px 18px;margin:16px 0 0;font-size:13.5px;line-height:1.72}
+.note{background:var(--soft);border:1px solid var(--line);color:var(--ink2)}
+.tip{background:var(--teal-soft);border:1px solid #cdeee9;color:#134e4a}
+.warn{background:#fdf2f2;border:1px solid #f6d5d5;color:#7f1d1d}
+.note b,.warn b,.tip b{color:inherit}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0}
+.st{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.st .n{font-size:11px;font-weight:800;color:var(--mut);letter-spacing:.07em}
+.st .t{font-size:14.5px;font-weight:800;margin:4px 0 4px;letter-spacing:-.3px}
+.st .d{font-size:13px;color:var(--mut);line-height:1.62}
+@media(max-width:720px){.steps{grid-template-columns:1fr}}
+
+pre{background:var(--navy);color:#e8eef7;border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.75}
+pre code{font:inherit;white-space:pre}
+
+/* sample */
+.shot{border:1px solid var(--line2);border-radius:var(--r);background:#fff;overflow:hidden;
+  box-shadow:0 16px 34px rgba(15,37,64,.09);margin:0}
+.shotbar{display:flex;align-items:center;gap:7px;padding:9px 13px;background:#f7f9fc;border-bottom:1px solid var(--line);
+  font-size:11.5px;color:var(--mut);font-family:ui-monospace,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;background:#d5dde7;flex:0 0 auto}
+.shot .fig{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.shot .fig img{width:100%;max-width:none}
+.scrollhint{display:none;font-size:12.5px;color:var(--mut);margin:8px 0 0}
+@media(max-width:700px){.shot .fig img{width:auto;min-width:660px}.scrollhint{display:block}}
+figcaption{font-size:12.5px;color:var(--mut);line-height:1.66;margin-top:10px}
+.kpis3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);
+  border-radius:12px;overflow:hidden;margin:0 0 16px}
+.kpis3 div{background:#fff;padding:12px 14px}
+.kpis3 .l{font-size:11.5px;color:var(--mut)}
+.kpis3 .v{font-size:19px;font-weight:800;letter-spacing:-.6px;line-height:1.25;margin-top:2px}
+.kpis3 .v small{font-size:11.5px;font-weight:700;color:var(--mut);letter-spacing:0}
+@media(max-width:600px){.kpis3{grid-template-columns:1fr}}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:15px 0}
+details:first-of-type{border-top:1px solid var(--line);margin-top:6px}
+summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:14px;letter-spacing:-.2px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mut);font-weight:400;font-size:19px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.75;max-width:760px}
+
+/* final */
+section.final{background:var(--navy);color:#fff;border-bottom:0;padding:56px 0}
+section.final .eyebrow{color:#8fb3ab}
+section.final h2{color:#fff;margin:8px 0 10px}
+section.final p{color:#c3cfdd;font-size:14.5px;max-width:640px}
+section.final .btns{margin-top:20px}
+section.final .mail{font-size:13px;color:#a8b6c6;margin:14px 0 0}
+section.final .mail b{color:#fff}
+
+footer{padding:30px 0 46px;font-size:12.5px;color:var(--mut);line-height:1.8}
+footer .biz{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px;color:var(--ink2)}
+footer a{color:inherit}
+footer .flinks{margin-top:6px}
+footer .fnote{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:12px;line-height:1.65}
+
+/* 모바일 하단 고정 신청 바 */
+.mobilebar{display:none}
+@media(max-width:640px){
+  body{padding-bottom:76px}
+  .mobilebar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:10px;align-items:center;
+    background:#fff;border-top:1px solid var(--line);padding:10px 14px;box-shadow:0 -8px 22px rgba(15,37,64,.08)}
+  .mobilebar .p{flex:1;display:flex;flex-direction:column;line-height:1.3;min-width:0}
+  .mobilebar .p b{font-size:14px;letter-spacing:-.3px}
+  .mobilebar .p span{font-size:12px;color:var(--mut)}
+  .mobilebar .btn{padding:11px 14px;font-size:14px;border-radius:9px;flex:0 0 auto}
+}
+
+@media print{
+  nav,.btns,section.final{display:none!important}
+  body{font-size:11pt}
+  section{padding:18pt 0;page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="index.html"><span class="sq">AI</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a class="on" href="diagnose.html">무료 진단</a>
+      <a href="try.html">내 파일 체험</a>
+      <a href="index.html#pricing">가격</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="navcta" href="mailto:212000@naver.com?subject=%EB%AC%B4%EB%A3%8C%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD">메일로 신청</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-badges">
+      <span class="pill">무료</span>
+      <span class="pill g">1인 1회</span>
+      <span class="pill g">영업일 2일</span>
+      <span class="pill g">하루 3건</span>
+    </div>
+    <h1>내 파일 1개로,<br>결과물 1장 무료 진단</h1>
+    <p class="lead">
+      주문·정산(또는 문의·리뷰) <b>CSV 1개</b>와 <b>한 줄 상황</b>을 보내 주시면,
+      영업일 2일 안에 <b>1쪽짜리 진단 리포트</b>를 만들어 보내드립니다.
+      파일은 제 PC에서만 열고, 30일 안에 파기합니다.
+    </p>
+    <div class="btns">
+      <a class="btn p" href="mailto:212000@naver.com?subject=%EB%AC%B4%EB%A3%8C%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD">메일로 무료 진단 신청</a>
+      <a class="btn s" href="#sample">샘플 리포트 먼저 보기</a>
+    </div>
+    <p class="micro">
+      메일 앱이 열리고 <b>제목·받을 곳</b>이 채워집니다 · 받는 것은 <b>파일 1개와 한 줄</b>뿐
+      · 계정·비밀번호·주민번호·카드번호는 받지 않습니다
+    </p>
+    <div class="honest">
+      <span><b>미리 적습니다.</b> 진단은 지금 파일에서 <b>확인한 숫자</b>만 정리합니다.
+      매출이 늘어난다거나 몇 시간이 줄어든다고 <b>보장하지 않습니다.</b> 자동화가 필요 없는 파일이면 그렇게 적어 보냅니다.</span>
+    </div>
+  </div>
+</header>
+
+<!-- 무엇을 받나 -->
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">받는 것</p>
+      <h2>보내실 것은 두 가지, 받으실 것은 한 장</h2>
+      <p>상담 예약도, 회원가입도 없습니다. 파일과 한 줄만 메일로 보내 주시면 됩니다.</p>
+    </div>
+
+    <div class="facts">
+      <div class="fact">
+        <span class="n">01 · 필수</span>
+        <h3>파일 1개 (CSV)</h3>
+        <p>주문·정산 내역 또는 문의·리뷰 내역. 최근 1개월치면 충분합니다.
+          엑셀(.xlsx)이라면 <b>CSV로 저장</b>해서 보내 주세요.</p>
+      </div>
+      <div class="fact">
+        <span class="n">02 · 필수</span>
+        <h3>한 줄 상황</h3>
+        <p>"스마트스토어랑 쿠팡 둘 다 하는데 정산이 자꾸 달라요" 정도면 됩니다.
+          어디를 먼저 볼지 정하는 데 씁니다.</p>
+      </div>
+      <div class="fact">
+        <span class="n">03 · 결과물</span>
+        <h3>1쪽 리포트 1장 (HTML/PDF)</h3>
+        <p>핵심 숫자 4개, 상위 패턴 3개, 사람이 봐야 할 항목, 다음 단계,
+          그리고 <b>이 리포트가 확인하지 못한 것</b>까지 한 장에 담습니다.</p>
+      </div>
+      <div class="fact">
+        <span class="n">04 · 조건</span>
+        <h3>1인 1회 · 영업일 2일</h3>
+        <p>같은 분은 1회까지 받으실 수 있습니다. 주말·공휴일에 보내신 건은
+          <b>다음 영업일</b>부터 셉니다. 비용은 없고, 진단 후 <b>계약 의무도 없습니다.</b></p>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>리포트 1장에 담기는 것</b> — ① 총 주문·확인 필요 건수 같은 핵심 숫자 4개
+      ② 상위 패턴 3개(예: 미정산, 차액, 정산 0원) ③ 사람이 직접 봐야 할 항목 목록(주문번호 포함)
+      ④ 다음 단계에서 할 일 ⑤ 이 파일만으로는 확인할 수 없는 것.
+    </div>
+  </div>
+</section>
+
+<!-- 받지 않는 것 -->
+<section id="privacy" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">받지 않는 것</p>
+      <h2>계산에 쓰지 않는 정보는 받지 않습니다</h2>
+      <p>아래가 들어 있으면 <b>진단하지 않고 돌려보내며</b>, 지운 사본을 다시 부탁드립니다.</p>
+    </div>
+
+    <div class="warn">
+      <b>받지 않는 것</b> — 계정 아이디·비밀번호, 주민등록번호·외국인등록번호, 카드번호·계좌번호·결제 승인번호,
+      고객 이름·수령인·연락처·이메일·주소·배송메시지, 고객 전체 DB 덤프.
+    </div>
+
+    <h3 style="margin:26px 0 10px">보내기 전에 지우는 방법 3줄</h3>
+    <div class="steps">
+      <div class="st">
+        <div class="n">STEP 1</div>
+        <div class="t">열 자체를 삭제</div>
+        <div class="d">엑셀에서 해당 열 머리글을 클릭 → 우클릭 → <b>삭제</b>.
+          '숨기기'는 파일 안에 남아 있으니 삭제로 해주세요.</div>
+      </div>
+      <div class="st">
+        <div class="n">STEP 2</div>
+        <div class="t">CSV로 저장</div>
+        <div class="d">파일 → 다른 이름으로 저장 → 파일 형식 <b>CSV(쉼표로 분리)</b>.</div>
+      </div>
+      <div class="st">
+        <div class="n">STEP 3</div>
+        <div class="t">메일에는 파일과 한 줄만</div>
+        <div class="d">본문에 계정·비밀번호·주민번호를 적지 마세요.
+          필요한 건 <b>한 줄 상황</b>뿐입니다.</div>
+      </div>
+    </div>
+
+    <p class="small" style="margin-top:14px">
+      남겨 두시면 좋은 열 — 주문번호, 주문일, 채널, 상품명, 수량, 결제금액, 배송비, 주문상태, 정산(예정)금액, 수수료(율).
+    </p>
+  </div>
+</section>
+
+<!-- 파일 처리 -->
+<section id="handling">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">받은 파일은 이렇게 다룹니다</p>
+      <h2>진단에만 쓰고, 30일 안에 지웁니다</h2>
+    </div>
+
+    <ul class="plain">
+      <li><b>진단 목적 외 사용 없음</b> — 리포트를 만드는 데만 쓰고, 다른 고객 리포트에 재사용하지 않습니다.</li>
+      <li><b>외부 업로드 없음</b> — 파일은 제 PC 안에서만 열고, 클라우드·메신저로 다시 올려 보관하지 않습니다.</li>
+      <li><b>30일 안에 파기</b> — 원본과 중간 파일을 지우고 파기 기록을 남깁니다. 먼저 지워 달라고 하시면 바로 지웁니다.</li>
+      <li><b>리포트에 이름을 쓰지 않음</b> — 고객 이름·연락처·주소는 리포트에 옮기지 않고, 문의 원문에 섞인 전화·이메일·주민번호 모양은 가립니다.</li>
+      <li><b>NDA 먼저</b> — 필요하시면 비밀유지 확인서를 먼저 주고받은 뒤 파일을 받습니다.</li>
+    </ul>
+
+    <div class="tip">
+      <b>파일을 아예 보내기 어려우신가요?</b> 파일 없이 상황만 메일로 주셔도 됩니다.
+      다만 그때는 숫자가 아니라 <b>방향 안내</b>만 드릴 수 있습니다.
+      내 파일을 브라우저에서 직접 돌려 보시려면 <a href="try.html">내 파일 체험</a>을 쓰시면 됩니다(파일이 서버로 전송되지 않습니다).
+    </div>
+  </div>
+</section>
+
+<!-- 신청 방법 -->
+<section id="apply">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">신청 방법</p>
+      <h2>메일 한 통이면 끝납니다</h2>
+      <p>아래 버튼을 누르면 메일 앱에 받을 곳과 제목이 채워집니다. 본문 예시를 그대로 쓰셔도 됩니다.</p>
+    </div>
+
+    <div class="steps" style="margin-bottom:20px">
+      <div class="st">
+        <div class="n">01 · 3분</div>
+        <div class="t">메일 쓰기</div>
+        <div class="d">한 줄 상황을 적고, 개인정보 열을 지운 CSV를 첨부합니다.</div>
+      </div>
+      <div class="st">
+        <div class="n">02 · 영업일 1일</div>
+        <div class="t">접수 확인 회신</div>
+        <div class="d">받았다는 답장과 함께 <b>순번</b>을 알려드립니다.
+          파일에 문제가 있으면 이때 다시 부탁드립니다.</div>
+      </div>
+      <div class="st">
+        <div class="n">03 · 영업일 2일</div>
+        <div class="t">1쪽 리포트 회신</div>
+        <div class="d">리포트를 만들고 숫자를 검산한 뒤 보냅니다(작업 20~30분).
+          필요하면 한 줄 코멘트를 붙입니다.</div>
+      </div>
+    </div>
+
+    <div class="btns" style="margin-top:0">
+      <a class="btn p" href="mailto:212000@naver.com?subject=%EB%AC%B4%EB%A3%8C%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD">메일로 무료 진단 신청</a>
+      <a class="btn s" href="mailto:212000@naver.com?subject=%EB%AC%B4%EB%A3%8C%20%EC%A7%84%EB%8B%A8%20%EB%AC%B8%EC%9D%98">파일 없이 질문만 보내기</a>
+    </div>
+
+    <h3 style="margin:26px 0 10px">본문 예시 (그대로 쓰셔도 됩니다)</h3>
+    <pre><code>제목: 무료 진단 신청
+
+1) 상황 한 줄
+   예) 스마트스토어·쿠팡 둘 다 하는데 정산 금액이 자꾸 달라요.
+
+2) 파일
+   - 첨부: 11월_주문내역.csv (1개)
+   - 주민번호·카드번호·고객 이름/연락처/주소 열은 삭제했습니다.
+
+3) 기간·채널 (선택)
+   예) 2026년 11월, 스마트스토어 + 쿠팡
+
+4) 받으실 메일 주소
+   (리포트를 받으실 주소)</code></pre>
+    <p class="small" style="margin-top:10px">
+      첨부가 어려우면 파일 없이 보내 주세요. 한 줄 상황만으로도 어디부터 볼지 답장드립니다.
+    </p>
+  </div>
+</section>
+
+<!-- 샘플 -->
+<section id="sample" style="background:var(--soft)">
+  <div class="wrap wide">
+    <div class="sec-head">
+      <p class="eyebrow">샘플 리포트</p>
+      <h2>이런 1장이 나옵니다 — 가상 데이터</h2>
+      <p>아래는 생성기로 실제 만든 리포트입니다. 입력은 <b>가상 주문 26행</b>(스마트스토어·쿠팡·11번가)이고,
+        실제 고객 정보는 들어 있지 않습니다. 2026-12-10 21:43 생성.</p>
+    </div>
+
+    <div class="kpis3">
+      <div><div class="l">샘플 주문</div><div class="v">23<small>건</small></div><div class="l">취소·반품 2 · 중복 1행 제외</div></div>
+      <div><div class="l">확인 필요</div><div class="v">8<small>건</small></div><div class="l">미정산 2 · 차액 2 · 0원 2 · 정산 전 1 + 중복 1행</div></div>
+      <div><div class="l">미정산 의심 금액</div><div class="v">38,800<small>원</small></div><div class="l">2건 (배송중이라 정산 전인 1건과는 따로)</div></div>
+    </div>
+
+    <figure style="margin:0">
+      <div class="shot">
+        <div class="shotbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          &nbsp;무료 진단 리포트 · 1장 — 11월 주문·정산 파일 (가상 샘플)</div>
+        <div class="fig">
+          <img src="img/diagnosis-sample.png" width="880" height="973"
+            alt="무료 진단 리포트 샘플 앞부분: 샘플 주문 23건, 확인 필요 8건, 미정산 의심 금액 38,800원, 정산 차액 합 3,400원. 이어서 상위 패턴 3개 표와 사람이 봐야 할 항목 8건 표가 주문번호·금액·차액·이유와 함께 나옵니다." loading="lazy">
+        </div>
+      </div>
+      <p class="scrollhint">리포트가 작게 보이면 옆으로 넘겨 보세요.</p>
+      <figcaption>
+        위 이미지는 <b>1장 리포트의 앞부분</b>(핵심 숫자 · 상위 패턴 · 사람이 봐야 할 항목)입니다.
+        뒤에 '숫자를 읽는 법', '다음 단계', '확인하지 못한 것'이 이어집니다. 숫자는 모두 <b>가상 데이터</b>이고,
+        실제 주문 파일을 넣으면 같은 형식으로 그 파일의 숫자가 나옵니다.
+        <a href="img/diagnosis-sample-full.png" target="_blank" rel="noopener">전체 1장 이미지로 보기</a>
+      </figcaption>
+    </figure>
+
+    <div class="note" style="margin-top:18px">
+      <b>샘플에서 확인할 수 있는 것</b> — 리포트는 ① 숫자 ② 패턴 ③ 사람이 볼 목록 ④ 다음 단계
+      ⑤ <b>확인하지 못한 것</b> 순서로 되어 있습니다. 마지막 항목을 지우지 않는 이유는,
+      이 리포트가 못 하는 일(원가·마진, 채널 2곳 이상 합치기, 정산서 세부 항목)을 먼저 아셔야
+      유료 작업의 범위를 정할 수 있기 때문입니다.
+    </div>
+  </div>
+</section>
+
+<!-- 운영 한계 -->
+<section id="limits">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">운영 한계 — 숨기지 않고 적습니다</p>
+      <h2>하루 3건, 건당 20~30분입니다</h2>
+      <p>생성기로 만들고 사람이 검산하는 무료 작업이라, 하루에 받을 수 있는 양이 정해져 있습니다.</p>
+    </div>
+
+    <ul class="plain">
+      <li><b>하루 3건</b> — 20~30분 × 3건이 하루에 낼 수 있는 양입니다. 4건째부터는 <b>다음 영업일</b>로 넘기고 순번을 알려드립니다.</li>
+      <li><b>주말·공휴일</b> — 그날 보내신 건은 다음 영업일부터 셉니다. 영업일 2일은 그때부터입니다.</li>
+      <li><b>신청이 몰릴 때</b> — 3건이 차 있으면 회신이 하루 더 늦어질 수 있습니다. 접수 답장에 실제 예상일을 적어 보냅니다.</li>
+      <li><b>30분을 넘길 것 같을 때</b> — 리포트를 먼저 보내고, 원인 분석은 유료 1단계로 안내합니다. 무료는 1파일 1장까지입니다.</li>
+      <li><b>받지 않는 파일</b> — 파일 2개 이상, 시트 여러 개, 고객 전체 DB(수천 건), 암호 걸린 압축 파일. 1개월·1파일로 잘라서 다시 부탁드립니다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">자주 묻는 질문</p>
+      <h2>보내기 전에 확인하실 것</h2>
+    </div>
+
+    <details open>
+      <summary>정말 무료인가요? 나중에 비용을 청구하나요?</summary>
+      <p>무료입니다. 진단 리포트 1장까지 비용이 없고, 진단을 받았다고 해서 계약할 의무도 없습니다.
+        이후 유료 작업은 별도 견적으로 안내하며, 원하실 때만 진행합니다.</p>
+    </details>
+    <details>
+      <summary>어떤 파일을 보내야 하나요?</summary>
+      <p>주문·정산 내역(주문번호·금액·상태·정산금액이 있는 파일) 또는 문의·리뷰 내역이면 됩니다.
+        스마트스토어·쿠팡·11번가·자체몰 어디서 내려받은 파일이든 괜찮습니다. 최근 1개월치 1개 파일이면 충분합니다.</p>
+    </details>
+    <details>
+      <summary>엑셀(.xlsx) 파일만 있는데요?</summary>
+      <p>엑셀에서 <b>파일 → 다른 이름으로 저장 → CSV(쉼표로 분리)</b>로 저장해 주세요.
+        브라우저·생성기는 엑셀 파일을 직접 열지 않습니다(파일이 밖으로 나갈 여지를 줄이기 위해 일부러 뺐습니다).</p>
+    </details>
+    <details>
+      <summary>개인정보가 걱정됩니다. 꼭 지워야 하나요?</summary>
+      <p>계산에 쓰지 않는 열은 지우고 보내 주세요. 이름·연락처·주소·주민번호·카드번호가 들어 있으면
+        진단하지 않고 돌려보내며, 지운 사본을 다시 부탁드립니다. 이름·연락처로 보이는 열은
+        생성기가 자동으로 찾아 경고만 하고 계산·리포트에는 쓰지 않습니다.</p>
+    </details>
+    <details>
+      <summary>얼마나 걸리나요?</summary>
+      <p>영업일 2일 안에 보내드립니다. 접수 확인은 보통 영업일 1일 안에 답장드리고, 그 답장에 예상일을 적습니다.
+        하루 3건이 차 있으면 하루 더 걸릴 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>진단 결과로 매출이 늘어나나요?</summary>
+      <p>보장하지 않습니다. 진단은 지금 파일에서 <b>확인한 숫자</b>(건수·금액)만 정리합니다.
+        매출·절감액을 추정해 약속하지 않습니다. 원가·마진 계산은 원가표가 있어야 해서 무료 범위에 없습니다.</p>
+    </details>
+    <details>
+      <summary>파일을 보내기 어렵습니다. 상담만 받을 수 있나요?</summary>
+      <p>됩니다. 한 줄 상황만 메일로 보내 주시면 됩니다. 다만 그때는 숫자가 아니라
+        어디부터 볼지에 대한 방향 안내만 드릴 수 있습니다. 내 파일을 직접 돌려 보시려면
+        <a href="try.html">내 파일 체험</a>을 쓰시면 됩니다.</p>
+    </details>
+    <details>
+      <summary>무료 진단 뒤에 무엇을 사야 하나요?</summary>
+      <p>아무것도 사지 않으셔도 됩니다. 이어서 진행하실 경우 유료 1단계(주문·정산 자동 취합)가
+        <b>49,000원</b>부터이고, 채널 2곳까지·3영업일입니다. 가격과 범위는
+        <a href="index.html#pricing">가격표</a>에 그대로 적어 두었습니다.</p>
+    </details>
+  </div>
+</section>
+
+<section class="final" id="apply-final">
+  <div class="wrap">
+    <p class="eyebrow">무료 진단 신청</p>
+    <h2>지금 쓰는 파일 하나만 보내 주세요</h2>
+    <p>한 줄 상황과 CSV 1개. 영업일 2일 안에 1쪽 리포트로 답장드립니다.
+      개인정보 열은 지우고 보내 주세요 — 계산에 쓰지 않습니다.</p>
+    <div class="btns">
+      <a class="btn on-dark" href="mailto:212000@naver.com?subject=%EB%AC%B4%EB%A3%8C%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD">메일로 무료 진단 신청</a>
+      <a class="btn line-dark" href="try.html">먼저 내 파일로 체험</a>
+    </div>
+    <p class="mail">보내실 곳 <b>212000@naver.com</b> · 본문에 <b>한 줄 상황</b>과 <b>파일 1개</b>만 있으면 됩니다.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>상호 <b>우아</b></span>
+      <span>대표 <b>함가영</b></span>
+      <span>사업자등록번호 <b>738-05-03771</b></span>
+      <span>문의 <a href="mailto:212000@naver.com"><b>212000@naver.com</b></a></span>
+    </div>
+    <div class="flinks">
+      <a href="index.html">홈</a> · <a href="try.html">내 파일 체험</a> ·
+      <a href="index.html#pricing">가격</a> · <a href="index.html#faq">FAQ</a> ·
+      <a href="checklist.html">월말 정산 체크리스트</a> · <a href="guides/excel-settlement.html">주문·정산 가이드</a>
+    </div>
+    <div class="fnote">
+      <b>이 페이지의 숫자에 대하여</b> — 샘플 리포트는 가상 주문 26행(2026-12-10 21:43 생성)으로 만든 결과이며,
+      실제 고객의 파일·이름·연락처는 포함되어 있지 않습니다. 무료 진단은 확인한 건수·금액만 정리하고
+      매출·절감액을 보장하지 않습니다. 리포트는 규칙을 고정한 생성기로 만들고, 발송 전에 숫자를 사람이 검산합니다.
+    </div>
+  </div>
+</footer>
+
+<div class="mobilebar">
+  <div class="p"><b>무료 진단</b><span>파일 1개 → 1쪽 리포트 · 영업일 2일</span></div>
+  <a class="btn p" href="mailto:212000@naver.com?subject=%EB%AC%B4%EB%A3%8C%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD">메일로 신청</a>
+</div>
+
+</body>
+</html>
