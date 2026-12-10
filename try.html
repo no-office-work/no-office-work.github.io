@@ -2684,7 +2684,7 @@
       tds += '<td class="num" data-label="기대 지급">' + (r.st === '구매확정' ? fmt(r.payExp) : '—') + '</td>';
       tds += '<td class="num" data-label="실제 지급">' + (r.paid ? fmt(r.paid) : '없음') + '</td>';
       tds += '<td class="num" data-label="지급 차액">' + (r.st === '구매확정' ? signed4(r.payDiff) : '—') + '</td>';
-      tds += '<td class="num" data-label="수수료 차이">' + (r.st === '구매확정' ? signed4(r.feeDiff) : '—') + '</td>';
+      tds += '<td class="num" data-label="수수료 차이">' + (r.st === '구매확정' && r.why !== '미정산' ? signed4(r.feeDiff) : '—') + '</td>';
       if (full) tds += '<td class="num" data-label="적용 요율">' + (r.applied === null ? '—' : (r.applied * 100).toFixed(2) + '%') + '</td>';
       tds += '<td class="whycell" data-label="판정"><span class="why ' + whyClass4(r.why) + '">' + esc(r.why) + '</span></td>';
       return '<tr>' + tds + '</tr>';
@@ -2765,13 +2765,23 @@
       $('#msg4').innerHTML = '<div class="note err" style="margin-top:12px">' + (which === 'orders' ? '① 주문 상세: ' : '② 정산서: ') + r.err + '</div>';
       return false;
     }
+    /* 샘플이 화면에 남아 있으면 반대쪽 파일과 섞이지 않도록 먼저 비웁니다 */
+    if (S4.sampleKey){
+      S4.or = []; S4.sr = []; S4.oName = ''; S4.sName = '';
+      S4.sampleKey = ''; S4.out = null;
+      $('#res4').classList.add('hidden');
+    }
     if (which === 'orders'){ S4.or = r.rows; S4.oName = name || ''; }
     else { S4.sr = r.rows; S4.sName = name || ''; }
-    S4.sampleKey = '';
     Array.prototype.forEach.call(document.querySelectorAll('#samplebar4 .sbtn'), function(b){ b.setAttribute('aria-pressed', 'false'); });
     $('#sampleDesc4').innerHTML = '내 파일로 계산 중입니다. 다른 파일로 바꾸려면 위 <b>① 주문 상세</b>·<b>② 정산서</b>를 다시 눌러 올려 주세요. <span class="muted">엑셀 파일은 CSV로 저장한 뒤 올리면 됩니다.</span>';
     $('#fileNote4').innerHTML = '읽은 파일: 주문 상세 <b>' + esc(S4.oName || '—') + '</b> (' + S4.or.length + '행) · 정산서 <b>' + esc(S4.sName || '—') + '</b> (' + S4.sr.length + '행). 두 파일 다 서버로 전송되지 않았습니다.';
-    if (!S4.sr.length && !S4.or.length) return false;
+    if (!S4.or.length || !S4.sr.length){
+      $('#msg4').innerHTML = '<div class="note" style="margin-top:12px">' +
+        (S4.or.length ? '<b>② 정산서</b> 파일을 올려 주세요.' : '<b>① 주문 상세</b> 파일을 올려 주세요.') +
+        ' 두 파일이 모두 있어야 대조합니다. 한쪽만 올린 상태에서는 결과를 계산하지 않습니다.</div>';
+      return true;
+    }
     render4();
     document.getElementById('res4').scrollIntoView({ behavior: 'smooth', block: 'start' });
     return true;
