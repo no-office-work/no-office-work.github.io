@@ -127,21 +127,21 @@
   }
 
   /* ── 간이 계산기 (#calc, 2026-12-10) ─────────────────────────────
-     서브페이지 다크테마와 겹쳐도 깨지지 않도록:
-     · 색은 :root 변수만 쓴다. 새로 쓰는 두 값은 --panelbg(패널·입력창 배경),
-       --fieldline(입력창 테두리)이고, 정의되지 않으면 라이트 기본값으로 떨어진다.
+     서브페이지 테마(라이트/올블랙)와 겹쳐도 깨지지 않도록:
+     · 색은 변수만 쓰고, 이 페이지 :root에 없는 값은 라이트 기본값으로 떨어뜨린다.
+       (--card·--line2·--amber-line·--brand·--ink-on-brand는 테마가 정의하면 그 색을 따른다)
      · 클래스·구조는 전부 #calc 안에만 두어 페이지 다른 섹션에 영향을 주지 않는다. */
   #calc{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   #calc .calcgrid{display:grid;grid-template-columns:0.92fr 1.08fr;gap:16px;margin-top:24px;align-items:start}
   @media(max-width:860px){#calc .calcgrid{grid-template-columns:1fr}}
-  #calc .panel{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;background:var(--panelbg,#fff)}
+  #calc .panel{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;background:var(--card,#fff)}
   #calc .phead{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;margin-bottom:5px}
   #calc .phint{font-size:11.5px;color:var(--mut);margin:0 0 14px;line-height:1.55}
   #calc .fld{margin-bottom:13px}
   #calc label.f{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:5px;letter-spacing:-.1px}
   #calc input{display:block;width:100%;max-width:100%;font-family:inherit;font-size:15px;font-weight:700;
-    padding:11px 12px;border:1px solid var(--fieldline,#d7dee7);border-radius:9px;
-    background:var(--panelbg,#fff);color:var(--ink);font-variant-numeric:tabular-nums}
+    padding:11px 12px;border:1px solid var(--line2,#d7dee7);border-radius:9px;
+    background:var(--card2,#fff);color:var(--ink);font-variant-numeric:tabular-nums}
   #calc input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
   #calc .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media(max-width:430px){#calc .f2{grid-template-columns:1fr}}
@@ -154,14 +154,14 @@
   #calc .kpis{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
   #calc .kpi{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--soft)}
   #calc .kpi .l{font-size:11.5px;color:var(--mut);line-height:1.4}
-  #calc .kpi .v{font-size:16px;font-weight:800;letter-spacing:-.5px;margin-top:1px;font-variant-numeric:tabular-nums}
+  #calc .kpi .v{font-size:16px;font-weight:800;letter-spacing:-.5px;margin-top:1px;font-variant-numeric:tabular-nums;color:var(--ink)}
   #calc .chk{display:grid;gap:9px;margin-top:16px}
   #calc .chkitem{border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:10px;
-    padding:11px 13px;background:var(--panelbg,#fff)}
-  #calc .chkitem .t{font-size:13px;font-weight:800;letter-spacing:-.2px}
-  #calc .chkitem .v{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+    padding:11px 13px;background:var(--card,#fff)}
+  #calc .chkitem .ct{font-size:13px;font-weight:800;letter-spacing:-.2px;color:var(--ink);background:none;border:0}
+  #calc .chkitem .v{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px;color:var(--ink)}
   #calc .chkitem .f{font-size:11.5px;color:var(--mut);margin-top:3px;line-height:1.55}
-  #calc .band{border:1px solid #f3e0c0;background:var(--amberbg);border-radius:12px;padding:13px 15px;margin-top:14px}
+  #calc .band{border:1px solid var(--amber-line,#f3e0c0);background:var(--amberbg);border-radius:12px;padding:13px 15px;margin-top:14px}
   #calc .bl{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--amber);text-transform:uppercase}
   #calc .bv{font-size:21px;font-weight:800;letter-spacing:-.7px;margin-top:2px;
     font-variant-numeric:tabular-nums;color:var(--ink);word-break:keep-all}
@@ -170,8 +170,13 @@
   #calc .abtns{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px;align-items:center}
   #calc .abtn{font-family:inherit;font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--soft);
     border:1px solid var(--line);border-radius:9px;padding:9px 13px;cursor:pointer}
-  #calc a.mailbtn{background:var(--navy);color:#fff;font-weight:800;font-size:13.5px;text-decoration:none;
-    padding:12px 16px;border-radius:10px;display:inline-block}
+  #calc .scope{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+  #calc .sh{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--mut);text-transform:uppercase;margin-bottom:6px}
+  #calc .sl{margin:0;padding-left:16px}
+  #calc .sl li{font-size:12.5px;color:var(--ink2);margin:3px 0}
+  #calc .sn{font-size:11.5px;color:var(--mut);margin:9px 0 0;line-height:1.6}
+  #calc a.mailbtn{background:var(--brand,var(--navy));color:var(--ink-on-brand,#fff);font-weight:800;
+    font-size:13.5px;text-decoration:none;padding:12px 16px;border-radius:10px;display:inline-block}
   #calc a.lnk{font-size:12.5px;color:var(--teal2);text-decoration:underline;text-underline-offset:2px}
   #calc .foot{font-size:11.5px;color:var(--mut);margin-top:16px;line-height:1.7}
   #calc details.assume{margin-top:14px;background:var(--soft)}
@@ -394,6 +399,17 @@
           <button class="abtn" type="button" id="lcReset">예시 값으로 되돌리기</button>
           <button class="abtn" type="button" id="lcCopy">결과 복사</button>
         </div>
+
+        <div class="scope">
+          <div class="sh">이 계산기가 보는 것</div>
+          <ul class="sl">
+            <li>규격 구간이 한 칸 올라간 건</li>
+            <li>복수물품 할인이 빠진 건</li>
+            <li>반품에서 판매자가 떠안은 왕복·추가비</li>
+            <li>도서산간 추가비 차액</li>
+          </ul>
+          <p class="sn">보지 않는 것: 절감액 보장, 운송사 단가 비교·중개·대리 협상. 그 부분은 청구서 3축 진단에서 행 단위로 확인합니다.</p>
+        </div>
       </div>
 
       <!-- 결과 -->
@@ -412,22 +428,22 @@
 
         <div class="chk">
           <div class="chkitem">
-            <div class="t">① 규격 구간 재분류</div>
+            <div class="ct">① 규격 구간 재분류</div>
             <div class="v" id="lcA">—</div>
             <div class="f" id="lcAf">가벼운데 박스가 커서 상위 구간으로 잡히는 건.</div>
           </div>
           <div class="chkitem">
-            <div class="t">② 복수물품 할인 미반영</div>
+            <div class="ct">② 복수물품 할인 미반영</div>
             <div class="v" id="lcB">—</div>
             <div class="f" id="lcBf">한 주문이 박스 2개 이상인데 할인이 빠진 건.</div>
           </div>
           <div class="chkitem">
-            <div class="t">③ 반품 왕복 · 미청구</div>
+            <div class="ct">③ 반품 왕복 · 미청구</div>
             <div class="v" id="lcC">—</div>
             <div class="f" id="lcCf">반품 화면 금액이 전액이 아니어서 판매자가 떠안는 건.</div>
           </div>
           <div class="chkitem">
-            <div class="t">④ 도서산간 추가비 차액</div>
+            <div class="ct">④ 도서산간 추가비 차액</div>
             <div class="v" id="lcD">—</div>
             <div class="f" id="lcDf">도선료·항공료가 고객 부담분과 어긋나는 건.</div>
           </div>
