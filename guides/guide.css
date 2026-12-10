@@ -149,3 +149,89 @@ footer .demo-note{background:var(--soft);border:1px solid var(--line);border-rad
   header.hero{background:#fff}
   article h2{page-break-after:avoid}
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   올블랙 테마 — index.html과 같은 색 토큰 (2026-12-10)
+   바탕 #0b0d10 · 카드 #141a20 · 선 #232b34 · 액센트 1색 #4ade80
+   화면에서만 덮고, 인쇄는 종이용 흰 바탕을 되돌린다.
+   ══════════════════════════════════════════════════════════════════ */
+@media screen{
+  :root{
+    --ink:#e9edf1; --ink2:#b7bfc9; --body:#b7bfc9; --mut:#98a1ac;
+    --line:#232b34; --line2:#2f3843; --soft:#10151a;
+    --navy:#171f28; --teal:#4ade80; --teal2:#4ade80;
+    --amber:#e6bf72; --red:#f19a9a;
+    --card:#141a20; --card2:#11161b; --paper:#0b0d10;
+    --brand:#4ade80; --brand-hover:#57e88c; --brand-line:rgba(74,222,128,.28);
+    --ink-on-brand:#08120c; --amber-bg:#1c1a12; --amber-line:#3a3320; --amber-ink:#ecd9a8;
+  }
+  html{background:var(--paper)}
+  body{background:var(--paper);color:var(--ink)}
+  ::selection{background:rgba(74,222,128,.28);color:#fff}
+
+  nav{background:rgba(11,13,16,.86);border-bottom:1px solid #1b2229;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .logo{color:var(--ink)}
+  .logo .sq{background:var(--brand);color:var(--ink-on-brand)}
+  .navlinks{color:#a7b0bb}
+  .navlinks a{color:#a7b0bb}
+  .navlinks a:hover,.navlinks a.on{color:var(--brand)}
+  .navcta{background:var(--brand);color:var(--ink-on-brand)}
+  .navcta:hover{background:var(--brand-hover);color:var(--ink-on-brand)}
+
+  header.hero{background:radial-gradient(1100px 520px at 50% -8%,#151b22 0%,#0d1115 52%,#0b0d10 100%);
+    border-bottom:1px solid #1b2229}
+  header.hero h1{color:#f3f6f9}
+  .eyebrow{color:var(--brand)}
+  .crumbs,.crumbs a{color:var(--mut)}
+  .crumbs a:hover{color:var(--brand)}
+  .crumbs span{color:#3b4652}
+
+  article code{background:#1a2129;border-color:var(--line);color:#d5dbe2}
+  pre{background:#080b0e;color:#e8eef7;border:1px solid var(--line)}
+
+  .kpi,.kpi>div{background:var(--card);border-color:var(--line)}
+  .kpis{background:var(--line)}
+
+  .note{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber-ink)}
+  .warn{background:#1b1315;border-color:#3a2427;color:#e7b9b9}
+  .tip{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25);color:#c8e7d3}
+
+  .tablewrap{background:var(--card);border-color:var(--line)}
+  th{background:var(--card2);color:var(--ink2)}
+  th,td{border-bottom-color:var(--line)}
+  .tag{background:rgba(74,222,128,.12);color:var(--brand);border-color:var(--brand-line)}
+  .tag.g{background:#1a2129;color:var(--ink2);border-color:#29323c}
+  .tag.r{background:#1b1315;color:#e7b9b9;border-color:#3a2427}
+  .tag.a{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+
+  ol.flow>li::before{background:rgba(74,222,128,.12);color:var(--brand);border-color:var(--brand-line)}
+  .st{background:var(--card);border-color:var(--line)}
+
+  .cta{background:linear-gradient(120deg,rgba(74,222,128,.10),#141a20);border-color:rgba(74,222,128,.28)}
+  .btn.p{background:var(--brand);color:var(--ink-on-brand)}
+  .btn.p:hover{background:var(--brand-hover);color:var(--ink-on-brand)}
+  .btn.s{background:var(--card);border-color:var(--line2);color:var(--ink)}
+  .btn.s:hover{background:#1a2129;color:var(--ink)}
+
+  .rcard{background:var(--card);border-color:var(--line)}
+  .rcard:hover{border-color:var(--brand-line);background:#171e26}
+  .rcard .k{color:var(--brand)}
+  details{border-bottom-color:var(--line)}
+  details:first-of-type{border-top-color:var(--line)}
+  summary::after{color:var(--mut)}
+
+  footer{border-top-color:var(--line);color:var(--mut)}
+  footer .biz{color:var(--body)}
+  footer .demo-note{background:var(--card2);border-color:var(--line)}
+  a{color:var(--brand)}
+  a:hover{color:var(--brand-hover)}
+}
+@media print{
+  :root{--ink:#0b1220;--ink2:#334155;--body:#334155;--mut:#64748b;
+    --line:#e6eaf0;--line2:#cfd8e3;--soft:#f7f9fb}
+  html,body{background:#fff!important;color:#0b1220!important}
+  header.hero{background:#fff!important}
+  .note,.warn,.tip,.kpi,.tablewrap,.st,.rcard{background:#fff!important}
+  a{color:#0b1220}
+}

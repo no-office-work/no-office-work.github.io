@@ -184,6 +184,98 @@ footer .fnote{background:var(--soft);border:1px solid var(--line);border-radius:
   section{padding:18pt 0;page-break-inside:avoid}
 }
 </style>
+<style id="theme-dark">
+  /* ══════════════════════════════════════════════════════════════════
+     올블랙 테마 — index.html과 같은 색 토큰 (2026-12-10)
+     바탕 #0b0d10 · 카드 #141a20 · 선 #232b34 · 액센트 1색 #4ade80
+     흰 화면 캡처는 반전하지 않고 테두리(#333d48)+그림자로 '창'처럼 얹는다.
+     ══════════════════════════════════════════════════════════════════ */
+  :root{
+    --ink:#e9edf1; --ink2:#b7bfc9; --body:#b7bfc9; --mut:#98a1ac;
+    --line:#232b34; --line2:#2f3843; --soft:#10151a; --tint:#10151a;
+    --navy:#0f1a24; --deep:#0f1a24;
+    --teal:#4ade80; --teal2:#4ade80; --teal-soft:rgba(74,222,128,.12);
+    --amber:#e6bf72; --amber-bg:#1c1a12; --amber-line:#3a3320; --amber-ink:#ecd9a8;
+    --red:#f19a9a;
+    --card:#141a20; --card2:#11161b; --paper:#0b0d10;
+    --brand:#4ade80; --brand-hover:#57e88c; --brand-soft:rgba(74,222,128,.12);
+    --brand-line:rgba(74,222,128,.28); --ink-on-brand:#08120c;
+    --warn-bg:#1c1a12; --warn-line:#3a3320; --warn-ink:#ecd9a8;
+  }
+  html{background:var(--paper)}
+  body{background:var(--paper);color:var(--ink)}
+  a{color:var(--brand)}
+  a:hover{color:var(--brand-hover)}
+  ::selection{background:rgba(74,222,128,.28);color:#fff}
+
+  nav{background:rgba(11,13,16,.86);border-bottom:1px solid #1b2229;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .logo{color:var(--ink)}
+  .logo .sq{background:var(--brand);color:var(--ink-on-brand)}
+  .navlinks{color:#a7b0bb}
+  .navlinks a{color:#a7b0bb}
+  .navlinks a:hover,.navlinks a.on{color:var(--brand)}
+  .navcta{background:var(--brand);color:var(--ink-on-brand)}
+  .navcta:hover{background:var(--brand-hover);color:var(--ink-on-brand)}
+
+  header.hero{background:radial-gradient(1100px 520px at 50% -8%,#151b22 0%,#0d1115 52%,#0b0d10 100%);
+    border-bottom:1px solid #1b2229}
+  header.hero h1{color:#f3f6f9}
+  .eyebrow{color:var(--brand)}
+  .pill{background:rgba(74,222,128,.12);color:var(--brand);border-color:var(--brand-line)}
+  .pill.g{background:#1a2129;color:var(--ink2);border-color:#29323c}
+
+  .btn.p{background:var(--brand);color:var(--ink-on-brand)}
+  .btn.p:hover{background:var(--brand-hover);color:var(--ink-on-brand)}
+  .btn.s{background:var(--card);border-color:var(--line2);color:var(--ink)}
+  .btn.s:hover{background:#1a2129;color:var(--ink)}
+  .btn.on-dark{background:var(--brand);color:var(--ink-on-brand);border-color:var(--brand)}
+  .btn.line-dark{background:transparent;color:#e9edf1;border-color:rgba(255,255,255,.3)}
+  :focus-visible{outline-color:var(--brand)}
+
+  section{border-bottom-color:var(--line)}
+  .fact,.kpis3 div{background:var(--card)}
+  .facts,.kpis3{background:var(--line);border-color:var(--line)}
+  ul.plain li{border-top-color:var(--line)}
+  ul.plain li::before{color:var(--brand)}
+  .note{background:var(--card2);border-color:var(--line);color:var(--body)}
+  .tip{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25);color:#c8e7d3}
+  .warn{background:#1b1315;border-color:#3a2427;color:#e7b9b9}
+  .honest{background:rgba(255,214,102,.06);border-color:rgba(255,214,102,.22);border-left:3px solid #c9a24d;color:#e8d7ab}
+  .honest b{color:#f5e3b6}
+  .st{background:var(--card)}
+  pre{background:#080b0e;color:#e8eef7;border:1px solid var(--line)}
+  details{border-bottom-color:var(--line)}
+  summary::after{color:var(--mut)}
+
+  /* 캡처 — 흰 화면을 창처럼 */
+  .shot{background:#fff;border:1px solid #333d48;
+    box-shadow:0 0 0 1px rgba(255,255,255,.05),0 30px 70px -24px rgba(0,0,0,.85)}
+  .shotbar{background:#171d24;border-bottom:1px solid #29323d;color:#9aa4af}
+  .dot{background:#3a4551}
+
+  section.final{background:#111a22;border-top:1px solid #1b2229}
+  section.final .eyebrow{color:#8fd8c8}
+  section.final h2{color:#fff}
+  section.final p{color:#c3cfdd}
+  section.final .mail{color:#a8b6c6}
+  section.final .mail b{color:#fff}
+
+  footer{border-top-color:var(--line);color:var(--mut)}
+  footer .biz{color:var(--body)}
+  footer a{color:#c2cad3}
+  .fnote{background:var(--card2);border-color:var(--line)}
+
+  .mobilebar{background:#10161c;border-top:1px solid var(--line);box-shadow:0 -10px 26px rgba(0,0,0,.55)}
+  .mobilebar .p b{color:var(--ink)}
+
+  @media print{
+    :root{--ink:#0b1220;--ink2:#334155;--body:#334155;--mut:#64748b;
+      --line:#e6eaf0;--line2:#cfd8e3;--soft:#f7f9fb;--card:#fff;--card2:#fff;--paper:#fff}
+    html,body{background:#fff!important;color:#0b1220!important}
+    .fact,.kpis3 div,.st,.note,.fnote,.shotbar{background:#fff!important;border-color:#cfd8e3!important}
+  }
+</style>
 </head>
 <body>
 

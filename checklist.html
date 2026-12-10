@@ -161,6 +161,145 @@
     a{text-decoration:none;color:#000}
   }
 </style>
+<style id="theme-dark">
+  /* ══════════════════════════════════════════════════════════════════
+     올블랙 테마 — index.html과 같은 색 토큰 (2026-12-10)
+     바탕 #0b0d10 · 카드 #141a20 · 선 #232b34
+     제목 #e9edf1 · 본문 #b7bfc9 · 보조 #98a1ac · 액센트 1색 #4ade80
+     액센트 위 글자는 #08120c. 원본 규칙은 그대로 두고 여기서만 덮어쓴다.
+     ══════════════════════════════════════════════════════════════════ */
+  :root{
+    --ink:#e9edf1; --ink2:#b7bfc9; --body:#b7bfc9; --mut:#98a1ac;
+    --line:#232b34; --line2:#2f3843; --soft:#10151a;
+    --navy:#171f28;
+    --teal:#4ade80; --teal2:#4ade80; --teal-soft:rgba(74,222,128,.12);
+    --amber:#e6bf72; --amber-bg:#1c1a12; --amber-line:#3a3320; --amber-ink:#ecd9a8;
+    --amberbg:#1c1a12; --redbg:#1b1315;
+    --red:#f19a9a; --red-ink:#f2c3c3;
+    --card:#141a20; --card2:#11161b; --paper:#0b0d10;
+    --brand:#4ade80; --brand-hover:#57e88c; --brand-soft:rgba(74,222,128,.12);
+    --brand-line:rgba(74,222,128,.28); --ink-on-brand:#08120c;
+    --deep:#0f1a24; --warn-bg:#1c1a12; --warn-line:#3a3320; --warn-ink:#ecd9a8;
+  }
+  html{background:var(--paper)}
+  body{background:var(--paper);color:var(--ink)}
+  ::selection{background:rgba(74,222,128,.28);color:#fff}
+
+  /* ── 내비게이션 ───────────────────────────────────────── */
+  nav{background:rgba(11,13,16,.86);border-bottom:1px solid #1b2229;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .logo,.logo a{color:var(--ink)}
+  .logo .sq{background:var(--brand);color:var(--ink-on-brand)}
+  .navlinks{color:#a7b0bb}
+  .navlinks a{color:#a7b0bb}
+  .navlinks a:hover,.navlinks a.on{color:var(--brand)}
+  .navcta{background:var(--brand);color:var(--ink-on-brand)}
+  .navcta:hover{background:var(--brand-hover);color:var(--ink-on-brand)}
+
+  /* ── 첫 화면 ──────────────────────────────────────────── */
+  .hero{background:radial-gradient(1100px 520px at 50% -8%,#151b22 0%,#0d1115 52%,#0b0d10 100%);
+    border-bottom:1px solid #1b2229}
+  .hero h1{color:#f3f6f9}
+  .hero h1 span,.hero h1 em{color:var(--brand)}
+  .hero .lead{color:var(--body)}
+  .eyebrow{color:var(--brand)}
+  .lead{color:var(--body)}
+
+  /* ── 버튼 ─────────────────────────────────────────────── */
+  .btn.p{background:var(--brand);color:var(--ink-on-brand)}
+  .btn.p:hover{background:var(--brand-hover);color:var(--ink-on-brand)}
+  .btn.s{background:var(--card);border-color:var(--line2);color:var(--ink)}
+  .btn.s:hover{background:#1a2129;color:var(--ink)}
+  .btn.primary{color:var(--ink-on-brand)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+  .btn.ghost:hover{background:#171d24;color:var(--ink)}
+  :focus-visible{outline-color:var(--brand)}
+
+  /* ── 표면: 카드·표·입력 ───────────────────────────────── */
+  .card,.price,.kpi,.item,.pcard,.step,.tab,.sbtn,.st,.fact,
+  details,details.map,details[open],.stat,.box{background:var(--card)}
+  .card.soft{background:var(--soft);border-color:var(--line)}
+  .recbadge{background:var(--brand);color:var(--ink-on-brand)}
+  .price.rec{border:2px solid rgba(74,222,128,.55);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+  .price.hot{border-color:rgba(74,222,128,.55);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .rowline,.price li,.tickline,.cr,.tblwrap th,.tblwrap td,tbody tr,table.diag td,table.diag tr{
+    border-bottom-color:var(--line)}
+  .cr{border-top-color:var(--line)}
+  .cr.total{border-top-color:#3a4552}
+  code{background:#1a2129;color:#d5dbe2;border:1px solid var(--line)}
+  pre{background:#080b0e;color:#e8eef7;border:1px solid var(--line)}
+  th{background:var(--card2);color:var(--ink2)}
+  th,td{border-bottom-color:var(--line)}
+  .tblwrap{border-color:var(--line)}
+  input,select,textarea,
+  input[type=number],input[type=text],input[type=email],input[type=tel]{
+    background:#0f141a;border-color:var(--line2);color:var(--ink)}
+  input::placeholder,textarea::placeholder{color:#7e8794}
+  input:focus,select:focus,textarea:focus,
+  input[type=number]:focus{outline-color:rgba(74,222,128,.35);border-color:var(--brand)}
+  input[type=range]{accent-color:var(--brand)}
+  input[type=checkbox]{accent-color:var(--brand)}
+
+  /* ── 꼬리표·배지 ──────────────────────────────────────── */
+  .tag,.badge,.t,.pill,.step .k,.tab .n,.num,.why,.flag{
+    background:rgba(74,222,128,.12);border-color:var(--brand-line);color:var(--brand)}
+  .tag.gray,.badge.g,.chip,.pill.g,.tag.g{
+    background:#1a2129;border-color:#29323c;color:var(--ink2)}
+
+  /* ── 안내 상자 ────────────────────────────────────────── */
+  .note{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber-ink)}
+  .note b,.note strong{color:#f5e3b6}
+  .info,.tip,.privacy{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25);color:#c8e7d3}
+  .info b{color:var(--brand)}
+  .warn{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber-ink)}
+  .danger,.warnbox{background:var(--redbg);border-color:#3a2427}
+  .danger b,.warnbox h3{color:var(--red-ink)}
+  .warnbox ul{color:#e7b9b9}
+
+  /* ── 단계 번호·푸터·기타 ─────────────────────────────── */
+  ol.flow li::before,.reasons li::before{background:rgba(74,222,128,.12);border-color:var(--brand-line);color:var(--brand)}
+  footer{border-top-color:var(--line);color:var(--mut)}
+  footer .biz{color:var(--body)}
+  footer a{color:#c2cad3}
+  .demo-note{background:var(--card2);border-color:var(--line)}
+  summary::after{color:var(--mut)}
+  .tick{color:var(--brand)}
+  .yes{color:var(--brand)}
+  .no{color:var(--amber)}
+
+  /* checklist — 진행 바·체크 카드·진단표 */
+  .progbar{background:rgba(11,13,16,.92);border-bottom:1px solid #1b2229;backdrop-filter:blur(12px)}
+  .progtrack{background:#1c242d}
+  .progfill{background:var(--brand)}
+  .num{background:rgba(74,222,128,.12);border-color:var(--brand-line);color:var(--brand)}
+  .chk{background:var(--card)}
+  .chk.done{background:rgba(74,222,128,.07);border-color:rgba(74,222,128,.32)}
+  .demo{background:var(--card2);border-color:var(--line2);border-style:dashed;color:var(--mut)}
+  .tickline{border-top-color:var(--line)}
+  table.diag th{border-bottom-color:#3a4552;color:var(--mut)}
+  table.diag td{border-bottom-color:var(--line)}
+  table.diag .auto{color:var(--brand)}
+  .kv .k{color:var(--brand)}
+  .ask{background:#111a22;border:1px solid #22303b;color:#fff}
+  .ask h2{color:#fff}
+  .ask p{color:#c3cfdd}
+  .ask .btn.p{background:var(--brand);color:var(--ink-on-brand)}
+  .ask .btn.s{background:transparent;border-color:rgba(255,255,255,.28);color:#e9edf1}
+  .ask .btn.s:hover{background:#1b242e;color:#fff}
+  .ask .fine{color:var(--mut)}
+  ol.reasons li::before{background:rgba(74,222,128,.12);border-color:var(--brand-line);color:var(--brand)}
+
+  /* 종이로 뽑을 때는 흰 바탕·검정 글씨로 되돌린다 */
+  @media print{
+    :root{--ink:#0b1220;--ink2:#334155;--body:#334155;--mut:#64748b;
+      --line:#e6eaf0;--line2:#cfd8e3;--soft:#f7f9fb;--card:#fff;--card2:#fff;--paper:#fff}
+    html,body{background:#fff!important;color:#0b1220!important}
+    .chk,.card,.demo,.num,.badge,table.diag tr{background:#fff!important;border-color:#bbb!important}
+    .chk.done{background:#f6fbfa!important;border-color:#bfe6e0!important}
+    .note{background:#fffbeb!important;border-color:#fde68a!important;color:#7c2d12!important}
+    code{background:#f1f5f9!important;color:#0b1220!important;border-color:#e6eaf0!important}
+  }
+</style>
 </head>
 <body>
 
