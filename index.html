@@ -260,8 +260,8 @@
         <div>
           <div class="eyebrow">무료 · 엑셀 파일 (xlsx)</div>
           <h3 style="font-size:18px;margin:6px 0 4px">셀러 정산 대조 샘플</h3>
-          <p class="muted" style="margin:0">가상 주문 20건으로 채널별 판매·수수료·입금액 <b>차액</b>과 <b>확인 필요</b> 건수를 수식으로 집계하는 표. 표준 함수(SUMIFS·COUNTIFS·IF)만 써서 엑셀·구글시트에서 그대로 열립니다.</p>
-          <p class="muted" style="margin:8px 0 0;font-size:12.5px">샘플 데이터는 전부 가상입니다. 받은 뒤 계약 요율만 본인 것으로 바꾸면 바로 씁니다.</p>
+          <p class="muted" style="margin:0">가상 주문 20건이 들어 있는 <b>11컬럼 통합 양식</b>입니다. 채널별 판매·수수료·입금액 <b>차액</b>과 <b>확인 필요</b> 건수를 수식으로 집계합니다. 표준 함수(SUMIFS·COUNTIFS·IF)만 써서 엑셀·구글시트에서 그대로 열립니다.</p>
+          <p class="muted" style="margin:8px 0 0;font-size:12.5px">다만 이건 <b>수식 검증용 양식</b>입니다. 스마트스토어(주문·정산 파일 분리)·쿠팡 Wing에서 내려받는 실제 원본은 컬럼 구조가 달라, 이 표에 넣으려면 매번 복사·정리하는 수고가 생깁니다. <b>그 원본 파일을 그대로 넣으면 자동으로 취합·차액 추출까지 해 주는 것이 129,000원 세팅</b>입니다.</p>
         </div>
         <div style="margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
           <a class="btn p" href="templates/settlement-sample.xlsx" download>엑셀 파일 받기 (xlsx, 25KB)</a>
@@ -554,6 +554,8 @@
         <div class="vat">부가세 포함 · 계좌이체</div>
         <ul>
           <li>자동화 1건 (엑셀 취합·보고서 / 정해진 시간 수집 / 메일·시트 알림 중 1개)</li>
+          <li><b>내 PC에서 원클릭 실행</b> — 바탕화면 실행 아이콘 더블클릭, 또는 엑셀 버튼·구글시트 메뉴 클릭</li>
+          <li>파이썬 별도 설치 없이 동작 (실행 파일·매크로·시트 메뉴로 만들어 드립니다)</li>
           <li>사용 안내서 (다시 돌리는 방법)</li>
           <li>납품 후 14일 하자 수정</li>
           <li>화상 또는 통화 1회 (30분)</li>
@@ -568,8 +570,9 @@
         <div class="amount">290,000<small>원</small></div>
         <div class="vat">부가세 포함 · 계좌이체</div>
         <ul>
-          <li>자동화 3건 + 정해진 시간 자동 실행</li>
-          <li>오류 발생 시 알림</li>
+          <li>자동화 3건 + <b>정기 자동 실행</b> (구글시트 시간 트리거 또는 윈도우 작업 스케줄러)</li>
+          <li>PC가 꺼져 있어도 도는 방식(구글시트 + Apps Script) / PC에서 도는 방식(작업 스케줄러 원격 세팅) 중 선택</li>
+          <li>오류 발생 시 알림 (이메일 · 슬랙)</li>
           <li>원본 스크립트·시트·주석 (대표님 소유로 이전)</li>
           <li>운영 안내서 + 통화 2회</li>
           <li>납품 후 30일 하자 수정</li>
@@ -605,11 +608,39 @@
       <div class="card">
         <h3>3만 원대 자동화와 무엇이 다른가</h3>
         <p class="muted" style="margin:0 0 8px">저가 상품은 대개 <b>한 번 돌려 주고 끝</b>입니다. 이 상품은 다음이 포함됩니다.</p>
-        <div class="rowline"><span>정해진 시간 자동 실행 + 실패 알림</span><b>포함</b></div>
+        <div class="rowline"><span>정기 자동 실행 + 실패 알림</span><b>B2·B3 포함</b></div>
         <div class="rowline"><span>소스·주석·운영 안내서 (인수인계 가능)</span><b>포함</b></div>
         <div class="rowline"><span>납품 후 하자 수정 기간</span><b>14~30일</b></div>
         <div class="rowline"><span>도구 구독료</span><b>대표님 계정으로 (원가 전가 없음)</b></div>
       </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>실행은 실제로 어떻게 되나 — 두 가지 방식</h3>
+      <p class="muted" style="margin:0 0 10px">"자동 실행"이라고만 적으면 오해가 생깁니다. 납품 형태는 아래 둘 중 하나로 정해지고, 계약서에 같은 문장으로 적습니다.</p>
+      <div class="grid g2">
+        <div style="border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff">
+          <div class="eyebrow">단발·수동 실행형 · 129,000원</div>
+          <h3 style="font-size:15.5px;margin:6px 0 8px">필요할 때 대표님이 버튼 한 번</h3>
+          <ul style="font-size:13.5px;color:var(--ink2);padding-left:18px;margin:0">
+            <li>바탕화면 <b>실행 아이콘 더블클릭</b>, 또는 <b>엑셀 버튼·구글시트 메뉴</b> 클릭</li>
+            <li><b>파이썬·프로그램을 따로 설치하지 않아도</b> 됩니다 (실행 파일 또는 시트 안 매크로로 넣습니다)</li>
+            <li>정해진 시간에 알아서 돌지는 않습니다. 돌리는 시점은 사람이 정합니다</li>
+            <li>실행 결과는 지정한 폴더의 엑셀·구글시트로 떨어집니다</li>
+          </ul>
+        </div>
+        <div style="border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff">
+          <div class="eyebrow">정기 자동 실행형 · 290,000원~</div>
+          <h3 style="font-size:15.5px;margin:6px 0 8px">매일·매주 정해진 시각에 알아서</h3>
+          <ul style="font-size:13.5px;color:var(--ink2);padding-left:18px;margin:0">
+            <li><b>구글시트 + Apps Script 시간 기반 트리거</b> — <b>PC가 꺼져 있어도</b> 실행되고, 끝나면 이메일·슬랙으로 알림</li>
+            <li>또는 <b>대표님 윈도우 PC 작업 스케줄러 원격 세팅</b> — 원격 1회 접속으로 등록하고 화면으로 보여드립니다</li>
+            <li>실패하면 알림이 오고, 실행 로그가 한 줄씩 남습니다</li>
+            <li>고객 계정·도구 구독료는 대표님 명의로 (원가 전가 없음)</li>
+          </ul>
+        </div>
+      </div>
+      <p class="muted" style="margin:12px 0 0;font-size:12.5px">둘 다 <b>엑셀·구글시트로 끝나는 반복 작업</b>이 대상입니다. 사이트 수집이 섞이면 사이트 구조 변경 대응이 필요해 유지보수(월 50,000원)를 선택지로 둡니다.</p>
     </div>
   </div>
 </section>
@@ -699,6 +730,10 @@
       <details>
         <summary>제가 쓰는 프로그램이 낯설어도 운영할 수 있나요?</summary>
         <p>안내서를 "누가 봐도 다시 돌릴 수 있게" 쓰고, 인수 통화에서 직접 한 번 돌려 보십니다. 버튼 하나로 끝나는 형태를 우선하고, 필요하면 구글시트 화면으로 감싸 드립니다.</p>
+      </details>
+      <details>
+        <summary>"자동 실행"이 정확히 어떻게 도나요? 파이썬을 설치해야 하나요?</summary>
+        <p>두 가지 방식 중에서 정합니다. ① <b>단발·수동 실행형(129,000원)</b>은 바탕화면 실행 아이콘을 더블클릭하거나 엑셀 버튼·구글시트 메뉴를 누르면 돌아갑니다. 실행 파일이나 시트 매크로로 만들어 드리므로 <b>파이썬을 따로 설치하지 않아도</b> 됩니다. ② <b>정기 자동 실행형(290,000원~)</b>은 구글시트 + Apps Script 시간 트리거로 <b>PC가 꺼져 있어도</b> 정해진 시각에 돌고, 실패하면 이메일·슬랙으로 알려 줍니다. PC에서 돌려야 하는 작업이면 윈도우 작업 스케줄러를 원격으로 1회 세팅해 드립니다.</p>
       </details>
       <details>
         <summary>결과가 안 나오면 어떻게 되나요?</summary>
