@@ -315,6 +315,7 @@
             <span><em style="background:#94a3b8"></em>광고</span>
             <span><em style="background:#0d8a7d"></em>순이익</span>
           </div>
+          <div class="muted" id="barNote" style="font-size:11.5px;margin-top:6px"></div>
         </div>
 
         <p class="calcnote" id="verdict" style="margin-top:14px">값을 바꾸면 바로 다시 계산됩니다.</p>
@@ -504,6 +505,14 @@
   function setHTML(id, html) { var el = $(id); if (el) el.innerHTML = html; }
   function setW(id, w) { var el = $(id); if (el) el.style.width = Math.max(0, Math.min(100, w)) + "%"; }
   function setText(id, t) { var el = $(id); if (el) el.textContent = t; }
+  function shift(id, v) {
+    var el = $(id);
+    if (!el) return;
+    var positive = v > 0.5;
+    el.textContent = positive ? "-" + won(v) : won(0);
+    var row = el.closest ? el.closest(".cr") : null;
+    if (row) row.classList.toggle("minus", positive);
+  }
 
   function calc() {
     var price = num("price");
@@ -555,13 +564,13 @@
     setHTML("rMonthRev", units === null ? "—" : won(pay * units));
 
     setText("bPay", won(pay));
-    setText("bVat", "-" + won(vatOut).replace("-", ""));
+    shift("bVat", vatOut);
     setText("bRev", won(revenue));
-    setText("bFee", "-" + won(fee));
-    setText("bCost", "-" + won(cost));
-    setText("bShip", "-" + won(ship));
-    setText("bPack", "-" + won(pack));
-    setText("bAd", "-" + won(ad));
+    shift("bFee", fee);
+    shift("bCost", cost);
+    shift("bShip", ship);
+    shift("bPack", pack);
+    shift("bAd", ad);
     setText("bProfit", won(profit));
 
     // 구성 막대 — 매출(공급가액) 기준, 순이익이 음수면 초과분을 빨갛게 덧붙임
@@ -575,6 +584,9 @@
       used += w;
     }
     setW("segProfit", profit > 0 ? (profit / base) * 100 : 0);
+    setText("barNote", profit < 0
+      ? "비용 합계가 매출보다 커서 막대가 100%를 넘습니다 — 초과분 " + won(-profit) + "."
+      : "");
 
     // 판정문
     var st = $("status");
@@ -596,7 +608,7 @@
       verdict.textContent = "한 건 팔면 남는 돈이 0원입니다. 광고비를 줄이거나 판매가·원가를 다시 확인해 보세요.";
     } else {
       st.className = "status bad";
-      st.textContent = "적자 · 한 건당 " + won(profit);
+      st.textContent = "적자 · 한 건당 " + won(-profit) + " 손해";
       verdict.innerHTML = "이 조건에서는 <b>팔수록 손해</b>입니다. 광고비를 끄고 다시 계산해 보세요(광고비 0원일 때 한 건당 " +
         won(revenue - (cost + ship + pack + fee)) + ")." + (beAd > 0 ? "" : " 광고 없이도 적자라면 판매가·원가·배송비를 먼저 바꿔야 합니다.");
     }
