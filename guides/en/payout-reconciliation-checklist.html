@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payout reconciliation checklist — how to match marketplace payouts to your order log (Etsy, Shopify, Amazon, eBay)</title>
+<meta name="description" content="A month-end procedure for Etsy, Shopify, Amazon and eBay sellers: which two exports to download, why to match on order ID instead of date, the exact fee math per platform, seven codes that explain every gap, and a 12-step checklist that leaves a handful of rows to read instead of a thousand.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/en/payout-reconciliation-checklist.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="no-office-work">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Payout reconciliation checklist — match payouts to your order log">
+<meta property="og:description" content="Orders ≠ payouts. Which exports to pull, how to match them on order ID, the fee math for Etsy, Shopify, Amazon and eBay, and a 12-step month-end checklist.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/en/payout-reconciliation-checklist.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Payout reconciliation checklist for marketplace sellers">
+<meta name="twitter:description" content="Fees taken at source, payouts that cross months, refunds and reserves. Match orders to payouts on order ID and read only the rows that need a person.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="../guide.css">
+<style>
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+pre{white-space:pre-wrap}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Payout reconciliation checklist — how to match marketplace payouts to your order log",
+      "description": "A month-end procedure for Etsy, Shopify, Amazon and eBay sellers: which exports to download, why to match on order ID, the fee math per platform, seven codes, and a 12-step checklist.",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "en-US",
+      "author": {"@type": "Organization", "name": "no-office-work", "url": "https://no-office-work.github.io/en.html"},
+      "publisher": {"@type": "Organization", "name": "no-office-work", "url": "https://no-office-work.github.io/en.html"},
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/en/payout-reconciliation-checklist.html"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Why is my payout lower than my sales total?", "acceptedAnswer": {"@type": "Answer", "text": "Four things sit between the two numbers: platform fees taken before the money moves, refunds and adjustments, shipping labels or ad spend charged to the same balance, and timing — orders sold near the end of the period are paid in the next payout while orders from last month land in this one."}},
+        {"@type": "Question", "name": "Should I reconcile by month or by payout period?", "acceptedAnswer": {"@type": "Answer", "text": "Reconcile the payout, then explain the month with it. Download both exports for the same date range, match on order ID, and carry a short list of orders sold in the period but not yet paid into the next period."}},
+        {"@type": "Question", "name": "Why match on order ID instead of date or amount?", "acceptedAnswer": {"@type": "Answer", "text": "Order ID is the only value that survives both exports unchanged. The date in the order export is the order date and the date in the payout export is the payout date, and the amount changes by the fee, so both produce false mismatches."}},
+        {"@type": "Question", "name": "An order was paid in two separate payouts. How do I handle that?", "acceptedAnswer": {"@type": "Answer", "text": "Sum every payout line that carries the same order ID before comparing. Split payouts are normal when part of an order ships later or when a refund is applied; adding the lines together turns them back into one number to test."}},
+        {"@type": "Question", "name": "What if the platform changed its fees mid-month?", "acceptedAnswer": {"@type": "Answer", "text": "Keep one rate row per period and note the date the rate changed. Recalculate the rows after that date with the new rate, or you will chase a legitimate difference as if it were an error."}},
+        {"@type": "Question", "name": "Does this work in Google Sheets and Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paste values only, keep one row per order, and use SUMIF or SUMIFS to add split payouts by order ID. No macros, no add-ons and no API access are needed for a monthly reconciliation."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="/en.html"><span class="sq">n</span> no-office-work</a>
+    <div class="navlinks">
+      <a href="/en.html#how">How it works</a>
+      <a href="/en.html#demo">Try it</a>
+      <a href="/en.html#pricing">Pricing</a>
+      <a href="/guides/en/" class="on">Guides</a>
+    </div>
+    <a class="navcta" href="/en.html#demo">Try the demo</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/en.html">Home</a><span>›</span><a href="/guides/en/">Guides</a><span>›</span>Payout reconciliation</div>
+    <div class="eyebrow" style="margin-top:12px">Field guide · Payout reconciliation</div>
+    <h1>Your order log says $8,420.<br>Your bank says $7,190.</h1>
+    <p class="lead">
+      Nothing is broken. The difference is fees taken before the money ever moved, a refund that landed in the
+      next payout, one order that crossed the month boundary, ad spend billed to the same balance, and possibly
+      one duplicate nobody noticed. This is the procedure for finding out which of those it is —
+      <b>order by order, with two exports you can download today.</b>
+    </p>
+    <div class="meta">
+      <span>✓ Rates checked 2026-12-11 (US)</span>
+      <span>✓ 4 platforms</span>
+      <span>✓ About 11 minutes</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="tip">
+      <b>The short version</b>
+      ① A gap between orders and payouts is <strong>normal in three places</strong>: fees taken at source, timing across the period boundary, and refunds or adjustments. Only what is left after those three is a question.<br>
+      ② <strong>Match on order ID</strong>, never on date or amount. Both of those change between the two exports.<br>
+      ③ <strong>Reconcile the payout, then explain the month with it.</strong> A calendar month never lines up with a payout cycle, and chasing that is where most of the wasted evenings go.
+    </div>
+
+    <h2 id="toc" style="margin-top:26px">Contents</h2>
+    <ul class="toc">
+      <li><a href="#why">1. Why the two numbers never match</a></li>
+      <li><a href="#exports">2. The two files, and where to download them</a></li>
+      <li><a href="#period">3. Set the period first — the payout period, not the month</a></li>
+      <li><a href="#match">4. Match on order ID, then sum the splits</a></li>
+      <li><a href="#fees">5. The fee math, per platform</a></li>
+      <li><a href="#codes">6. Seven codes that explain every row</a></li>
+      <li><a href="#checklist">7. The month-end checklist (12 steps)</a></li>
+      <li><a href="#errors">8. The nine ways this goes wrong</a></li>
+      <li><a href="#example">9. Worked example — the $1,230 gap</a></li>
+      <li><a href="#tools">10. Do it in a browser, free</a></li>
+      <li><a href="#faq">11. Questions</a></li>
+      <li><a href="#source">Sources</a></li>
+    </ul>
+
+    <h2 id="why">1. Why the two numbers never match</h2>
+    <p>
+      A marketplace payout is not your sales. It is your sales, minus every fee and refund the platform processed
+      in that payout period, plus or minus whatever the period boundary moved. Five things sit in between.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>What happened</th><th>How it shows up</th><th>Where to confirm it</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Fees taken at source</b></td>
+            <td>A percentage and a fixed amount missing from each line, before you ever see the money</td>
+            <td>The fee table in your payment account, or the settlement report's fee lines</td>
+          </tr>
+          <tr>
+            <td><b>Refunds and adjustments</b></td>
+            <td>A negative line in a <em>later</em> payout, sometimes with the processing fee credited back</td>
+            <td>Refund list for the period + the payout that absorbed it</td>
+          </tr>
+          <tr>
+            <td><b>Timing</b></td>
+            <td>Orders sold near the end of the period paid next time; orders from last month landing in this one</td>
+            <td>Payout date per order ID, not the order date</td>
+          </tr>
+          <tr>
+            <td><b>Charges to the same balance</b></td>
+            <td>Shipping labels, ad spend, subscriptions deducted from the payout instead of your card</td>
+            <td>The balance or statement view for the period</td>
+          </tr>
+          <tr>
+            <td><b>Reserves and holds</b></td>
+            <td>Money that is yours but not yet deposit-eligible — no error, no explanation on the bank statement</td>
+            <td>Reserve section of the payment account, or the reserve line of a settlement</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The first three account for most of the gap, and all three are normal. The point of reconciliation is not to
+      prove the platform wrong — it is to <b>name</b> the gap. A difference you can name is a fee. A difference you
+      cannot name is a question, and questions are the only rows worth your afternoon.
+    </p>
+    <div class="note">
+      <b>Sales tax is not revenue and not a fee</b>
+      On Etsy, Amazon and eBay, tax collected from the buyer is passed through and nets to roughly zero in the
+      payout. If you compare gross order value including tax against a payout net of tax, you manufacture a gap
+      that is exactly the size of the tax. Strip it before you start.
+    </div>
+
+    <h2 id="exports">2. The two files, and where to download them</h2>
+    <p>
+      Every reconciliation needs one file that lists <b>what sold</b> and one that lists <b>what was paid</b>.
+      Amazon is the exception: one settlement report contains both sides plus the fees.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Platform</th><th>What sold</th><th>What was paid</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Etsy</b></td>
+            <td>Order items CSV (one row per item)</td>
+            <td>Etsy Payments sales / deposits CSV</td>
+            <td>Shop Manager → Settings → Options → Download Data → Orders. Pick the CSV type, month and year. Four types exist: order items, orders, Etsy Payments sales, Etsy Payments deposits.</td>
+          </tr>
+          <tr>
+            <td><b>Shopify</b></td>
+            <td>Orders export CSV</td>
+            <td>Payouts CSV, or the transaction CSV for one payout</td>
+            <td>Finance → Payouts → Export (one row per payout), or View transactions → Export (one row per transaction, with Order, Amount, Fee, Net and Payout ID). Finance → Documents → Shopify Payments activity report gives period totals.</td>
+          </tr>
+          <tr>
+            <td><b>Amazon</b></td>
+            <td colspan="2">Both, in one file: the settlement report</td>
+            <td>Seller Central → Payments → Statements → Download Flat File V2. The first row is the settlement summary (settlement id, start and end date, deposit date, total amount); every other row is one movement of money.</td>
+          </tr>
+          <tr>
+            <td><b>eBay</b></td>
+            <td>Orders report</td>
+            <td>Payout / transactions report</td>
+            <td>Seller Hub → Payments → Reports. Download both for the same range; the payout report shows what reached the bank, the transaction report shows the fees behind it.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      Menu names change. The path is here so you can find it once; after that, bookmark the page. Download both
+      files at the same moment and put the download date in the filename.
+    </p>
+
+    <h2 id="period">3. Set the period first — the payout period, not the month</h2>
+    <p>
+      A calendar month and a payout cycle are different shapes. Etsy pays on a schedule you choose (new shops
+      default to weekly on Monday), Shopify pays daily, weekly or monthly depending on your setting, and Amazon
+      settles roughly every two weeks. Any of those can straddle a month end.
+    </p>
+    <p>
+      So do it in this order:
+    </p>
+    <ol class="flow">
+      <li><b>Pick the payout period</b> you are reconciling — for example the payouts that arrived between the 1st and the 31st.</li>
+      <li><b>Pull the order export for the same date range</b>, plus a few days on either side so nothing near the boundary is missing.</li>
+      <li><b>Match on order ID</b> (next section). Every order that has a payout line inside the period is settled. Every order that does not is either paid later or genuinely unpaid.</li>
+      <li><b>Carry the leftovers forward</b> as a one-line list — order ID, amount, expected payout. Next period, that list is the first thing you check, and it usually empties itself.</li>
+    </ol>
+    <div class="warn">
+      <b>The mistake that wastes the most time</b>
+      Comparing "November sales" to "November payouts". The two are not supposed to be equal, and no amount of
+      spreadsheet work will make them so. Compare <strong>orders to the payout lines that reference those orders</strong>,
+      and use the month only as the reporting frame.
+    </div>
+
+    <h2 id="match">4. Match on order ID, then sum the splits</h2>
+    <p>
+      Order ID is the one value that survives both exports unchanged. Date does not: the order export carries the
+      order date, the payout export carries the payout date, and the two can be two weeks apart. Amount does not:
+      it changes by the fee. Matching on either produces false mismatches that look like real ones.
+    </p>
+    <p>
+      Two things to handle before you trust the match:
+    </p>
+    <h3>Split payouts</h3>
+    <p>
+      One order can be paid in two or three lines — a partial shipment, a later refund, a per-item payout. Sum
+      every payout line carrying the same order ID first, then compare that total to the order. In a spreadsheet:
+      <code>SUMIF(payouts!B:B, A2, payouts!C:C)</code>, where column B is the order ID and column C the amount.
+      Do not eyeball the first matching line.
+    </p>
+    <h3>Duplicate rows in your own file</h3>
+    <p>
+      Running the same export twice, or exporting overlapping date ranges, duplicates rows. Sort by order ID,
+      count occurrences, and drop the extra copies before matching. A duplicate in your order file looks exactly
+      like a duplicate <em>payout</em>, which is a much scarier conclusion than the truth.
+    </p>
+    <div class="tip">
+      <b>A 500-row month takes about 20 minutes</b>
+      Paste values only, keep one row per order, add three columns — expected fee, payout sum, difference — and
+      sort by difference. You are not building a system. You are answering one question: which rows need a person?
+    </div>
+
+    <h2 id="fees">5. The fee math, per platform</h2>
+    <p>
+      You cannot find a "wrong" payout without knowing the right one. These are the published US rates, checked
+      on 2026-12-11. Your own payout report is still the authority — rates change, categories differ, and
+      negotiated or grandfathered terms exist.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Platform</th><th>What is charged</th><th>Rate (published, US)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Etsy</b></td>
+            <td>Transaction fee on the order total, including shipping and gift wrap</td>
+            <td>6.5%</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>Payment processing, per order</td>
+            <td>3% + $0.25</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>Listing, and again when an auto-renewed listing sells or an extra quantity sells</td>
+            <td>$0.20</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>Offsite Ads, orders attributed to an off-site ad</td>
+            <td>15% under $10,000 a year, 12% above; capped at $100 per order</td>
+          </tr>
+          <tr>
+            <td><b>Shopify</b></td>
+            <td>Shopify Payments, online card, per plan</td>
+            <td>2.9% + $0.30 Basic · 2.7% + $0.30 Grow · 2.5% + $0.30 Advanced</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>Third-party gateway fee if you do not use Shopify Payments</td>
+            <td>2% Basic · 1% Grow · 0.6% Advanced</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>International cards on top of the card rate</td>
+            <td>+1%</td>
+          </tr>
+          <tr>
+            <td><b>Amazon</b></td>
+            <td>Referral fee on the sale price, by category</td>
+            <td>15% for most categories (range 8–45%, $0.30 minimum)</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>FBA fulfilment fee per unit, by size tier and weight</td>
+            <td>Charged per unit, shown as its own line in the settlement</td>
+          </tr>
+          <tr>
+            <td><b>eBay</b></td>
+            <td>Final value fee on the total amount of the sale, plus a per-order fee</td>
+            <td>13.6% up to $7,500 per item, 2.35% on the portion above; $0.30 per order up to $10, $0.40 above</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>One order, worked out</h3>
+    <p>
+      A $42.00 order on Etsy, shipping included in the price, ordinary listing, no off-site ad:
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Line</th><th class="num">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Order total</td><td class="num">$42.00</td></tr>
+          <tr><td>Transaction fee 6.5%</td><td class="num">−$2.73</td></tr>
+          <tr><td>Payment processing 3% + $0.25</td><td class="num">−$1.51</td></tr>
+          <tr><td>Listing fee</td><td class="num">−$0.20</td></tr>
+          <tr><td><b>Expected payout</b></td><td class="num"><b>$37.56</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Now compare that to the payout line for the same order ID. A few cents of difference is rounding. A
+      difference near 15% or 12% of the order total is an off-site ad you did not expect. A difference of the
+      whole order with no payout line at all is <em>timing</em> until proven otherwise — check the payout date
+      before you write "unpaid".
+    </p>
+    <div class="note">
+      <b>Rates change; your table should not</b>
+      Keep one row per platform with the rate and the date it applied. When a platform raises a fee, you change
+      one number instead of re-learning the arithmetic, and historic rows still reconcile against the rate that
+      was live at the time.
+    </div>
+
+    <h2 id="codes">6. Seven codes that explain every row</h2>
+    <p>
+      A reconciliation is only useful if each row ends in a conclusion. Stamp one code on every row, then filter.
+      This is the scheme we use in the workbook, and it maps to any platform.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Code</th><th>Means</th><th>What you do</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag">MATCHED</span></td><td>Payout equals the order minus the expected fee, within tolerance</td><td>Nothing. This is the bulk of the month.</td></tr>
+          <tr><td><span class="tag a">FEE DIFF</span></td><td>Short or over by more than the tolerance</td><td>Read the adjustment and fee lines before blaming the rate table</td></tr>
+          <tr><td><span class="tag r">UNPAID</span></td><td>Order exists, no payout line yet</td><td>Check the payout date; usually next period, occasionally a real hold</td></tr>
+          <tr><td><span class="tag">DUPLICATE</span></td><td>Same order ID twice in one file</td><td>Confirm the buyer was charged once, then remove the extra row</td></tr>
+          <tr><td><span class="tag">REFUND</span></td><td>Refunded; the refund lands in a later payout</td><td>Check the fee credit and which payout absorbed it</td></tr>
+          <tr><td><span class="tag g">ROUNDING</span></td><td>Difference under your tolerance</td><td>Sweep it at the period end; do not chase cents</td></tr>
+          <tr><td><span class="tag g">EXCLUDED</span></td><td>Cancelled, test or free order</td><td>Out of the totals. Never let them into the gross figure</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Out of a thousand orders, the codes that need a person are usually a few dozen: a handful of fee differences,
+      some unpaid rows that clear themselves, and one duplicate. That is the real work of the month end.
+    </p>
+
+    <h2 id="checklist">7. The month-end checklist (12 steps)</h2>
+    <ol class="flow">
+      <li><b>Freeze the period.</b> Write down the payout period and the export date. Name both files with that date.</li>
+      <li><b>Download both exports for the same range</b>, plus a few days on either side of the boundary.</li>
+      <li><b>Strip tax and pass-through lines</b> so gross sales mean what you think they mean.</li>
+      <li><b>Deduplicate</b> your order file by order ID before anything else.</li>
+      <li><b>Sum payouts by order ID</b> so split payouts become one number.</li>
+      <li><b>Calculate the expected fee</b> from your rate row — not from memory.</li>
+      <li><b>Stamp the seven codes.</b> Every row gets one; no blanks allowed.</li>
+      <li><b>Work UNPAID first.</b> Most of them are simply next period's payout.</li>
+      <li><b>Then FEE DIFF.</b> Read the adjustment column before you conclude anything about the rate.</li>
+      <li><b>Check refunds against the payout that absorbed them</b>, including any processing-fee credit.</li>
+      <li><b>Agree the totals</b> with the platform's own period summary — the Shopify payments activity report, the Etsy deposit total, or the Amazon settlement total. Three numbers should agree: orders − fees − refunds ± timing = payouts.</li>
+      <li><b>Carry forward a one-line list</b> of unmatched and unpaid orders, and note any rate change with its date. Next period starts with that list.</li>
+    </ol>
+    <p class="small">
+      This takes 20–40 minutes for a normal month the first time and about 15 after that. Exporting at the same
+      moment every period matters more than any formula.
+    </p>
+
+    <h2 id="errors">8. The nine ways this goes wrong</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>What you see</th><th>What actually happened</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>Everything is off by exactly the tax</td><td>Gross order value includes sales tax, payout does not</td><td>Strip tax from the order side first</td></tr>
+          <tr><td>Dozens of unmatched rows at the end of the month</td><td>Orders sold near the boundary, paid next period</td><td>Move them to the carry-forward list, not to "error"</td></tr>
+          <tr><td>One order counted twice</td><td>The same export ran twice</td><td>Deduplicate by order ID before matching</td></tr>
+          <tr><td>One order looks half-paid</td><td>Split payout: partial shipment or later refund</td><td>Sum by order ID, then compare</td></tr>
+          <tr><td>A row is short by about 12–15%</td><td>Off-site or promoted listing fee on that order</td><td>Check the ad attribution line for that order</td></tr>
+          <tr><td>Refunds are double-counted</td><td>Counted in the month of the order and again when the payout absorbed it</td><td>Count a refund in the payout that carried it</td></tr>
+          <tr><td>Fee difference appears only after a certain date</td><td>A rate changed mid-period</td><td>Two rate rows, split by date</td></tr>
+          <tr><td>The payout is smaller than everything above explains</td><td>Labels or ad spend charged to the same balance</td><td>Look at the balance activity, not just the sales</td></tr>
+          <tr><td>Money is missing but nothing is wrong</td><td>A reserve: yours, not yet deposit-eligible</td><td>Read the reserve line before opening a ticket</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="example">9. Worked example — the $1,230 gap</h2>
+    <p>
+      One month on Etsy: 312 orders, $8,420 of order value, $7,190 deposited. Every line below is a conclusion from
+      the procedure above. The numbers are illustrative, but the shape is the one you will find.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Line</th><th>Why it is there</th><th class="num">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Order value, tax stripped</td><td>312 orders</td><td class="num">$8,420.00</td></tr>
+          <tr><td>Transaction fee 6.5%</td><td>Charged on the order total</td><td class="num">−$547.30</td></tr>
+          <tr><td>Payment processing</td><td>3% + $0.25 × 312 orders</td><td class="num">−$330.60</td></tr>
+          <tr><td>Listings and auto-renew</td><td>320 × $0.20</td><td class="num">−$64.00</td></tr>
+          <tr><td>Off-site ads</td><td>9 attributed orders, $812 of order value at 15%</td><td class="num">−$121.80</td></tr>
+          <tr><td>Shipping labels bought on Etsy</td><td>Charged to the same balance</td><td class="num">−$245.00</td></tr>
+          <tr><td>Refunds, net of the processing credit</td><td>Two refunds; part of the processing fee came back</td><td class="num">−$152.52</td></tr>
+          <tr><td>Paid last period, deposited this period</td><td>Timing, in your favour</td><td class="num">+$310.20</td></tr>
+          <tr><td>Sold this period, still pending</td><td>Timing, against you</td><td class="num">−$78.98</td></tr>
+          <tr><td><b>Should have been deposited</b></td><td></td><td class="num"><b>$7,190.00</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The gap is fully named, and none of it is an error. What the same procedure would have surfaced, if it existed,
+      is one row that does not fit: an order with no payout line three periods later, a fee difference that matches
+      no rate you have, or a duplicate that charged the buyer twice. <b>Those</b> are the rows to act on — and there
+      are usually between zero and three of them.
+    </p>
+
+    <h2 id="tools">10. Do it in a browser, free</h2>
+    <p>
+      Paste two exports — orders and payouts — into the demo on our landing page and it runs the same matching
+      logic in your browser: sums split payouts, applies a platform fee preset, and stamps the seven codes on
+      every row. Nothing is uploaded, nothing is stored, no account.
+    </p>
+    <div class="rgrid" style="margin-bottom:18px">
+      <a class="rcard" href="/en.html#demo"><div class="k">Free demo</div><div class="t">Paste two exports, get the seven codes — in your browser</div></a>
+      <a class="rcard" href="/guides/en/true-margin-roas-guide.html"><div class="k">Next</div><div class="t">True margin and the break-even ROAS after fees and shipping</div></a>
+      <a class="rcard" href="/en.html#pricing"><div class="k">Workbook</div><div class="t">Payout Reconciler — 7 tabs, 500 orders, month-end checklist</div></a>
+    </div>
+
+    <div class="cta">
+      <div class="eyebrow">Two workbooks · Excel and Google Sheets</div>
+      <h3>If you would rather not build this in a blank sheet</h3>
+      <p>
+        The <b>Payout Reconciler</b> ($19) does the matching, the split payouts and the seven codes for 500 orders,
+        with a 12-step month-end checklist on the summary tab. The <b>True Profit Calculator</b> ($9) answers the
+        other question — what each product actually keeps. Both together are <b>$24</b>. One .xlsx plus a PDF quick
+        start, no subscription, no account, your file never leaves your machine.
+      </p>
+      <div class="btns">
+        <a class="btn p" href="/en.html#pricing">See the three options</a>
+        <a class="btn s" href="/en.html#demo">Try the demo first</a>
+        <a class="btn s" href="mailto:212000@naver.com?subject=Order%20-%20Payout%20Reconciler%20(%2419)">Order by email</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        Checkout is not live yet: email us and we send the file plus an invoice, usually the same day.
+      </p>
+    </div>
+
+    <h2 id="faq">11. Questions</h2>
+    <details>
+      <summary>Why is my payout lower than my sales total?</summary>
+      <p>Four things sit between the two numbers: platform fees taken before the money moves, refunds and adjustments, shipping labels or ad spend charged to the same balance, and timing — orders sold near the end of the period are paid in the next payout while orders from last month land in this one.</p>
+    </details>
+    <details>
+      <summary>Should I reconcile by month or by payout period?</summary>
+      <p>Reconcile the payout, then explain the month with it. Download both exports for the same date range, match on order ID, and carry a short list of orders sold in the period but not yet paid into the next period.</p>
+    </details>
+    <details>
+      <summary>Why match on order ID instead of date or amount?</summary>
+      <p>Order ID is the only value that survives both exports unchanged. The date in the order export is the order date and the date in the payout export is the payout date, and the amount changes by the fee, so both produce false mismatches.</p>
+    </details>
+    <details>
+      <summary>An order was paid in two separate payouts. How do I handle that?</summary>
+      <p>Sum every payout line that carries the same order ID before comparing. Split payouts are normal when part of an order ships later or when a refund is applied; adding the lines together turns them back into one number to test.</p>
+    </details>
+    <details>
+      <summary>What if the platform changed its fees mid-month?</summary>
+      <p>Keep one rate row per period and note the date the rate changed. Recalculate the rows after that date with the new rate, or you will chase a legitimate difference as if it were an error.</p>
+    </details>
+    <details>
+      <summary>Does this work in Google Sheets and Excel?</summary>
+      <p>Yes. Paste values only, keep one row per order, and use SUMIF or SUMIFS to add split payouts by order ID. No macros, no add-ons and no API access are needed for a monthly reconciliation.</p>
+    </details>
+    <details>
+      <summary>Is this accounting or tax advice?</summary>
+      <p>No. It is a reconciliation procedure. Gross sales before fees is the figure your tax return usually wants; payouts received is the figure your bank wants; this page is about explaining the difference between them, not about filing anything.</p>
+    </details>
+
+    <h2 id="source">Sources</h2>
+    <ul class="small">
+      <li>Etsy Help — fees and taxes for selling on Etsy (6.5% transaction fee on the order total including shipping and gift wrap; $0.20 listing fee; $10,000 off-site ads threshold and $100 cap) https://help.etsy.com/hc/en-us/articles/115014483627 (checked 2026-12-11)</li>
+      <li>Etsy Help — payment processing fees (United States: 3% + $0.25 per order) https://help.etsy.com/hc/en-us/articles/115015628847 (checked 2026-12-11)</li>
+      <li>Etsy Help — receiving your Etsy Payments deposit (default weekly for new sellers; deposit schedule; USD 25 daily minimum; 1–5 business days to the bank) https://help.etsy.com/hc/en-us/articles/360046998234 (checked 2026-12-11)</li>
+      <li>Etsy Help — managing your payment account (new sellers' funds eligible 14 days after a sale; reserves) https://help.etsy.com/hc/en-us/articles/115015747228 (checked 2026-12-11)</li>
+      <li>Etsy Help — downloading a spreadsheet of your sold transactions (Shop Manager → Settings → Options → Download Data → Orders; four CSV types) https://help.etsy.com/hc/en-us/articles/360000343328 (checked 2026-12-11)</li>
+      <li>Shopify Help — viewing and exporting Shopify Payments payout details (payouts CSV and transaction CSV columns; Finance → Payouts) https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details (checked 2026-12-11)</li>
+      <li>Shopify Help — Shopify Payments activity report (starting balance, fees, payouts, ending balance) https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payouts-activity-report (checked 2026-12-11)</li>
+      <li>Shopify — card rates (US online: 2.9% + 30¢ Basic, with lower rates on higher plans; third-party gateway 2%/1%/0.6%; +1% international) https://www.shopify.com/pricing (checked 2026-12-11)</li>
+      <li>Sell on Amazon — how Amazon seller payments work (settlements about every two weeks, reserve, up to five business days to the bank, DD+7 deferred transactions) https://sell.amazon.com/blog/amazon-seller-payments (checked 2026-12-11)</li>
+      <li>Amazon settlement report — download the flat file from Payments → Statements; referral fee and FBA fee lines per order https://www.myprofit.co/guides/amazon-settlement-report-explained (checked 2026-12-11)</li>
+      <li>eBay — store selling fees (13.6% final value fee up to $7,500 per item, 2.35% above, $0.30/$0.40 per order) https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4809 (checked 2026-12-11)</li>
+    </ul>
+    <p class="small">
+      Rates shown are published US rates as of 2026-12-11 and may change without notice. Every order, product and
+      price on this page is a fictional example. This page is not financial, accounting or tax advice, and it does
+      not promise savings or recoveries.
+    </p>
+
+    <div class="related">
+      <div class="h">More guides</div>
+      <div class="rgrid">
+        <a class="rcard" href="/guides/en/true-margin-roas-guide.html"><div class="k">Margin</div><div class="t">True net margin and break-even ROAS after fees and shipping</div></a>
+        <a class="rcard" href="/en.html#demo"><div class="k">Demo</div><div class="t">Run the match in your browser — nothing is uploaded</div></a>
+        <a class="rcard" href="/guides/en/"><div class="k">Guides</div><div class="t">All English guides</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>no-office-work</span>
+      <span>Wooa · Business Registration No. 738-05-03771</span>
+      <span>Contact <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+    </div>
+    <div class="demo-note">
+      <b>About the numbers on this page</b> — fee rates are the published US rates we could read on 2026-12-11 and
+      may change; every order, product and amount in the examples is fictional. This page describes a workbook and
+      a procedure, and is not financial, accounting or tax advice.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

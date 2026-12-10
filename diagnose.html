@@ -121,6 +121,66 @@ ul.plain li b{color:var(--ink)}
 .st .d{font-size:13px;color:var(--mut);line-height:1.62}
 @media(max-width:720px){.steps{grid-template-columns:1fr}}
 
+/* 보내기 전 정리 — 지울 열 시각 안내 (2026-12-11 보강) */
+.wipe{margin:0;border:1px solid var(--line2);border-radius:var(--r);background:#fff;overflow:hidden;
+  box-shadow:0 14px 30px rgba(15,37,64,.07)}
+.wipebar{display:flex;align-items:center;gap:8px;padding:9px 13px;background:var(--soft);border-bottom:1px solid var(--line);
+  font-size:11.5px;color:var(--mut);font-family:ui-monospace,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wipe .sheet{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.wt{border-collapse:collapse;width:100%;min-width:700px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.wt th,.wt td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 10px;
+  text-align:left;white-space:nowrap;color:var(--ink2)}
+.wt th{background:#f4f7fa;font-size:11.5px;font-weight:800;letter-spacing:-.1px;color:var(--ink2)}
+.wt td.num,.wt th.num{text-align:right}
+.wt tr:last-child td{border-bottom:0}
+.wt th:last-child,.wt td:last-child{border-right:0}
+.wt .delcol{background:#fdf3f3;color:#9b2c2c}
+.wt th.delcol{background:#fbe9e9;color:#8f2626;text-decoration:line-through;text-decoration-thickness:1.5px}
+.wt th.delcol small{margin-left:5px;font-size:10px;font-weight:800;color:#b03a3a;letter-spacing:0;text-decoration:none;display:inline-block}
+.wipesrc{display:flex;gap:6px 16px;flex-wrap:wrap;padding:11px 13px;border-top:1px solid var(--line);
+  background:var(--soft);font-size:12px;color:var(--mut);line-height:1.66}
+.wipesrc span{min-width:0}
+.wipesrc b{color:var(--ink2)}
+.scrollhint2{display:none;font-size:12px;color:var(--mut);margin:7px 0 0}
+@media(max-width:700px){.scrollhint2{display:block}}
+
+.csteps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 0}
+.cst{border:1px solid var(--line);border-radius:12px;padding:15px 16px 14px;background:#fff}
+.cst .n{font-size:11px;font-weight:800;color:var(--teal);letter-spacing:.09em}
+.cst .t{font-size:14.5px;font-weight:800;margin:5px 0 6px;letter-spacing:-.3px}
+.cst .d{font-size:12.5px;color:var(--mut);line-height:1.7}
+.cst .d b{color:var(--ink2)}
+.kbd{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;line-height:1.5;
+  padding:1px 6px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;background:var(--soft);color:var(--ink2)}
+@media(max-width:760px){.csteps{grid-template-columns:1fr}}
+
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:18px 0 0;font-size:12.5px;color:var(--mut)}
+.flow a{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border:1px solid var(--line2);border-radius:999px;
+  background:#fff;color:var(--ink2);text-decoration:none;font-weight:700;line-height:1.5}
+.flow a:hover{border-color:var(--teal);color:var(--teal)}
+.flow a b{color:var(--teal);font-weight:800}
+.flow .ar{color:var(--line2);font-weight:700}
+
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0}
+.tool{border:1px solid var(--line);border-radius:12px;padding:16px 17px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.tool .h{display:flex;align-items:center;gap:8px}
+.tool .h i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--teal-soft);
+  color:var(--teal);font-size:11.5px;font-weight:800;font-style:normal;flex:0 0 auto}
+.tool h3{font-size:14.5px;letter-spacing:-.3px}
+.tool p{margin:0;font-size:12.5px;color:var(--mut);line-height:1.68}
+.tool p b{color:var(--ink2)}
+.tool a{margin-top:auto;padding-top:4px;font-size:12.5px;font-weight:800;text-decoration:none;color:var(--teal)}
+.tool a:hover{color:#115e59}
+@media(max-width:720px){.tools{grid-template-columns:1fr}}
+
+.nextsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0}
+.ns{display:block;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;text-decoration:none;color:inherit}
+.ns:hover{border-color:var(--teal);color:inherit}
+.ns .k{font-size:11px;font-weight:800;color:var(--teal);letter-spacing:.09em}
+.ns .t{font-size:14px;font-weight:800;margin:4px 0 3px;letter-spacing:-.3px}
+.ns .d{font-size:12px;color:var(--mut);line-height:1.62}
+@media(max-width:760px){.nextsteps{grid-template-columns:1fr}}
+
 pre{background:var(--navy);color:#e8eef7;border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0;
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.75}
 pre code{font:inherit;white-space:pre}
@@ -271,11 +331,35 @@ footer .fnote{background:var(--soft);border:1px solid var(--line);border-radius:
   .mobilebar{background:#10161c;border-top:1px solid var(--line);box-shadow:0 -10px 26px rgba(0,0,0,.55)}
   .mobilebar .p b{color:var(--ink)}
 
+  /* 보내기 전 정리 — 표·단계 카드 (2026-12-11) */
+  .wipe{background:var(--card);border-color:var(--line2);box-shadow:0 0 0 1px rgba(255,255,255,.04),0 26px 60px -22px rgba(0,0,0,.8)}
+  .wipebar{background:var(--card2);border-bottom-color:var(--line);color:var(--mut)}
+  .wt th{background:#171d24;color:var(--ink2)}
+  .wt th,.wt td{border-color:var(--line)}
+  .wt .delcol{background:#1b1315;color:#e7b9b9}
+  .wt th.delcol{background:#241719;color:#f0b3b3}
+  .wt th.delcol small{color:#e09292}
+  .wipesrc{background:var(--card2);border-top-color:var(--line);color:var(--mut)}
+  .wipesrc b{color:var(--ink2)}
+  .cst,.tool,.ns{background:var(--card);border-color:var(--line)}
+  .cst .n,.ns .k,.tool .h i,.flow a b{color:var(--brand)}
+  .tool .h i{background:rgba(74,222,128,.12)}
+  .kbd{background:#0f141a;border-color:var(--line2);color:var(--ink2)}
+  .flow a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .flow a:hover{border-color:var(--brand);color:var(--brand)}
+  .flow .ar{color:#3a4552}
+  .ns:hover{border-color:var(--brand-line)}
+  .tool a:hover{color:var(--brand-hover)}
+
   @media print{
     :root{--ink:#0b1220;--ink2:#334155;--body:#334155;--mut:#64748b;
       --line:#e6eaf0;--line2:#cfd8e3;--soft:#f7f9fb;--card:#fff;--card2:#fff;--paper:#fff}
     html,body{background:#fff!important;color:#0b1220!important}
     .fact,.kpis3 div,.st,.note,.fnote,.shotbar{background:#fff!important;border-color:#cfd8e3!important}
+    .wipe,.wipebar,.wipesrc,.cst,.tool,.ns{background:#fff!important;border-color:#cfd8e3!important;box-shadow:none!important}
+    .wt th{background:#f4f7fa!important;color:#334155!important}
+    .wt th,.wt td{border-color:#cfd8e3!important}
+    .wt .delcol,.wt th.delcol{background:#fff!important;color:#8f2626!important}
   }
 </style>
 </head>
@@ -286,6 +370,7 @@ footer .fnote{background:var(--soft);border:1px solid var(--line);border-radius:
     <a class="logo" href="index.html"><span class="sq">AI</span> 업무 자동화 세팅</a>
     <div class="navlinks">
       <a class="on" href="diagnose.html">무료 진단</a>
+      <a href="#clean">지우는 법</a>
       <a href="try.html">내 파일 체험</a>
       <a href="index.html#pricing">가격</a>
       <a href="#faq">FAQ</a>
@@ -320,8 +405,96 @@ footer .fnote{background:var(--soft);border:1px solid var(--line);border-radius:
       <span><b>미리 적습니다.</b> 진단은 지금 파일에서 <b>확인한 숫자</b>만 정리합니다.
       매출이 늘어난다거나 몇 시간이 줄어든다고 <b>보장하지 않습니다.</b> 자동화가 필요 없는 파일이면 그렇게 적어 보냅니다.</span>
     </div>
+    <div class="flow" aria-label="진행 순서">
+      <a href="#clean"><b>①</b> 지울 열 3개</a><span class="ar">→</span>
+      <a href="#sample"><b>②</b> 샘플 리포트 1장</a><span class="ar">→</span>
+      <a href="#apply"><b>③</b> 메일로 신청</a>
+    </div>
   </div>
 </header>
+
+<!-- 보내기 전 정리 — 지울 열 3개 -->
+<section id="clean">
+  <div class="wrap wide">
+    <div class="sec-head">
+      <p class="eyebrow">보내기 전 10초</p>
+      <h2>지울 열은 세 개뿐입니다 — 수취인명 · 전화번호 · 주소</h2>
+      <p>계산에 쓰는 숫자는 그대로 두고, 고객을 알아볼 수 있는 세 열만 지우시면 됩니다.
+        엑셀에서 클릭 몇 번이면 끝나고, 지운다고 해서 진단에 필요한 값이 줄지도 않습니다.</p>
+    </div>
+
+    <figure style="margin:0">
+      <div class="wipe">
+        <div class="wipebar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          &nbsp;11월_주문내역.csv — 가상 주문 4행 예시 (빨간 열 3개는 지우고 보냅니다)</div>
+        <div class="sheet">
+          <table class="wt">
+            <thead>
+              <tr>
+                <th>주문번호</th><th>주문일</th><th>채널</th><th>상품명</th>
+                <th class="num">수량</th><th class="num">결제금액</th><th class="num">정산금액</th>
+                <th class="delcol">수취인명<small>삭제</small></th>
+                <th class="delcol">전화번호<small>삭제</small></th>
+                <th class="delcol">주소<small>삭제</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>2026-0001</td><td>11-03</td><td>스마트스토어</td><td>무선 충전 스탠드</td>
+                <td class="num">1</td><td class="num">29,900</td><td class="num">29,000</td>
+                <td class="delcol">김○○</td><td class="delcol">010-****-1234</td><td class="delcol">서울 ○○구 ○○로 12</td></tr>
+              <tr><td>2026-0002</td><td>11-03</td><td>쿠팡</td><td>무선 충전 스탠드</td>
+                <td class="num">2</td><td class="num">59,800</td><td class="num">52,700</td>
+                <td class="delcol">이○○</td><td class="delcol">010-****-8842</td><td class="delcol">경기 ○○시 ○○동 3-1</td></tr>
+              <tr><td>2026-0003</td><td>11-07</td><td>쿠팡</td><td>케이블 1m</td>
+                <td class="num">3</td><td class="num">17,700</td><td class="num">정산 전</td>
+                <td class="delcol">박○○</td><td class="delcol">010-****-5567</td><td class="delcol">부산 ○○구 ○○로 88</td></tr>
+              <tr><td>2026-0004</td><td>11-12</td><td>11번가</td><td>무선 충전 스탠드</td>
+                <td class="num">1</td><td class="num">28,900</td><td class="num">24,900</td>
+                <td class="delcol">최○○</td><td class="delcol">010-****-2210</td><td class="delcol">인천 ○○구 ○○로 7</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="wipesrc">
+          <span><b>남기는 열</b> — 주문번호·주문일·채널·상품명·수량·결제금액·정산금액 (수수료율·주문상태가 있으면 함께)</span>
+          <span><b>지우는 열</b> — 수취인명·전화번호·주소 (+배송메시지)</span>
+        </div>
+      </div>
+      <p class="scrollhint2">표가 잘려 보이면 옆으로 넘겨 보세요.</p>
+    </figure>
+
+    <div class="csteps">
+      <div class="cst">
+        <div class="n">STEP 1 · 열 머리글 세 개 선택</div>
+        <div class="t">떨어져 있어도 한 번에</div>
+        <div class="d">수취인명 열 머리글을 클릭한 뒤 <span class="kbd">Ctrl</span>을 누른 채
+          전화번호·주소 머리글도 클릭합니다. 세 열이 같이 잡힙니다.</div>
+      </div>
+      <div class="cst">
+        <div class="n">STEP 2 · 우클릭 → 열 삭제</div>
+        <div class="t">'숨기기'는 안 됩니다</div>
+        <div class="d">선택한 머리글에서 우클릭 → <b>삭제</b>(<span class="kbd">Ctrl</span>+<span class="kbd">-</span>도 같습니다).
+          <b>Delete 키는 내용만 지우고 열은 남고, 숨기기는 파일 안에 그대로 남습니다.</b></div>
+      </div>
+      <div class="cst">
+        <div class="n">STEP 3 · CSV로 저장해 첨부</div>
+        <div class="t">파일 1개 + 한 줄</div>
+        <div class="d">파일 → 다른 이름으로 저장 → <b>CSV(쉼표로 분리)</b>.
+          메일에는 <b>파일 1개와 한 줄 상황</b>만 적습니다. 본문에 주민번호·비밀번호는 쓰지 않습니다.</div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>지운 뒤 10초 확인</b> — 저장한 CSV를 메모장으로 열고 <span class="kbd">Ctrl</span>+<span class="kbd">F</span>로
+      <b>010-</b>를 찾아보세요. 하나도 안 나오면 끝입니다. 이메일이 섞였으면 <b>@</b>도 같이 찾아보시면 됩니다.
+    </div>
+
+    <div class="note">
+      <b>이름을 지우면 진단이 안 되지 않나요?</b> 아닙니다. 리포트는 주문번호·금액·상태·정산금액으로만 만들고,
+      고객 이름·연락처·주소는 어차피 리포트에 옮기지 않습니다. 그래서 세 열을 지워도 결과는 같고, 대신 파일이 밖으로 나갈 때
+      새어 나갈 것이 줄어듭니다.
+    </div>
+  </div>
+</section>
 
 <!-- 무엇을 받나 -->
 <section id="what">
@@ -381,25 +554,9 @@ footer .fnote{background:var(--soft);border:1px solid var(--line);border-radius:
       고객 이름·수령인·연락처·이메일·주소·배송메시지, 고객 전체 DB 덤프.
     </div>
 
-    <h3 style="margin:26px 0 10px">보내기 전에 지우는 방법 3줄</h3>
-    <div class="steps">
-      <div class="st">
-        <div class="n">STEP 1</div>
-        <div class="t">열 자체를 삭제</div>
-        <div class="d">엑셀에서 해당 열 머리글을 클릭 → 우클릭 → <b>삭제</b>.
-          '숨기기'는 파일 안에 남아 있으니 삭제로 해주세요.</div>
-      </div>
-      <div class="st">
-        <div class="n">STEP 2</div>
-        <div class="t">CSV로 저장</div>
-        <div class="d">파일 → 다른 이름으로 저장 → 파일 형식 <b>CSV(쉼표로 분리)</b>.</div>
-      </div>
-      <div class="st">
-        <div class="n">STEP 3</div>
-        <div class="t">메일에는 파일과 한 줄만</div>
-        <div class="d">본문에 계정·비밀번호·주민번호를 적지 마세요.
-          필요한 건 <b>한 줄 상황</b>뿐입니다.</div>
-      </div>
+    <div class="tip" style="margin-top:16px">
+      <b>지우는 방법은 세 단계뿐입니다.</b> 수취인명·전화번호·주소 열을 한 번에 선택해 삭제하고 CSV로 저장하면 끝입니다.
+      클릭 순서와 화면 예시는 <a href="#clean">보내기 전 10초</a>에 정리해 두었습니다.
     </div>
 
     <p class="small" style="margin-top:14px">
@@ -527,11 +684,69 @@ footer .fnote{background:var(--soft);border:1px solid var(--line);border-radius:
       이 리포트가 못 하는 일(원가·마진, 채널 2곳 이상 합치기, 정산서 세부 항목)을 먼저 아셔야
       유료 작업의 범위를 정할 수 있기 때문입니다.
     </div>
+
+    <div class="nextsteps">
+      <a class="ns" href="try.html">
+        <div class="k">다음 ①</div>
+        <div class="t">내 파일로 직접 돌려보기</div>
+        <div class="d">체험 탭 4개에 내 CSV를 넣으면 같은 형식으로 숫자가 나옵니다. 파일은 서버로 가지 않습니다.</div>
+      </a>
+      <a class="ns" href="#apply">
+        <div class="k">다음 ②</div>
+        <div class="t">메일로 무료 진단 신청</div>
+        <div class="d">개인정보 열 3개를 지우고 지웠는지 확인한 뒤 보내주세요.</div>
+      </a>
+      <a class="ns" href="checklist.html">
+        <div class="k">다음 ③</div>
+        <div class="t">월말 정산 체크리스트</div>
+        <div class="d">진단 전에 혼자 점검해 볼 6항목. 인쇄용 PDF도 있습니다.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 내 파일로 직접 — try.html 4개 탭 바로가기 -->
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">샘플로 본 뒤에는</p>
+      <h2>같은 화면에 내 파일을 넣어 바로 확인하실 수 있습니다</h2>
+      <p>네 탭 모두 설치·회원가입이 없고, 파일이 서버로 전송되지 않은 채 브라우저 안에서만 계산됩니다.
+        가상 샘플로 먼저 해보고, 같은 자리에 내 파일을 넣으면 됩니다.</p>
+    </div>
+
+    <div class="tools">
+      <div class="tool">
+        <div class="h"><i>1</i><h3>주문·정산 대조</h3></div>
+        <p>주문 CSV 1개를 넣으면 합계를 내고 <b>확인이 필요한 행</b>만 골라 냅니다. 결과는 CSV로 내려받습니다.</p>
+        <a href="try.html#orders">샘플 5종으로 해보기 →</a>
+      </div>
+      <div class="tool">
+        <div class="h"><i>2</i><h3>CS·리뷰 8유형 분류</h3></div>
+        <p>문의·리뷰 문장을 붙여넣으면 <b>유형·우선순위·답변 초안</b>까지 나옵니다. 자동 발송은 하지 않습니다.</p>
+        <a href="try.html#cs">내 문의로 해보기 →</a>
+      </div>
+      <div class="tool">
+        <div class="h"><i>3</i><h3>예약·안내 대상 추출</h3></div>
+        <p>예약 대장을 넣으면 <b>오늘~모레 보낼 안내 대상</b>과 문자 문구를 뽑습니다. 중복·취소는 빼집니다.</p>
+        <a href="try.html#reserve">샘플 3종으로 해보기 →</a>
+      </div>
+      <div class="tool">
+        <div class="h"><i>4</i><h3>쿠팡 정산 대조</h3></div>
+        <p>주문 상세와 정산서 <b>두 파일</b>을 넣으면 미정산·차액·수수료 과다만 남깁니다(70%·30% 분할 정산 포함).</p>
+        <a href="try.html#coupang">두 파일로 해보기 →</a>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:16px">
+      체험 화면은 올린 파일 <b>한 개</b> 기준으로 숫자만 맞춰 봅니다. 실제 작업은 채널 2곳 이상의 다른 형식을 합치고,
+      상품 코드 별칭표·배송비·반품 차감까지 넣어 파일 구조에 맞춰 세팅합니다. 그래서 같은 파일이라도 숫자가 조금 달라질 수 있습니다.
+    </div>
   </div>
 </section>
 
 <!-- 운영 한계 -->
-<section id="limits">
+<section id="limits" style="background:var(--soft)">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">운영 한계 — 숨기지 않고 적습니다</p>

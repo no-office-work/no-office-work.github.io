@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True net margin and break-even ROAS — the calculation after platform fees, shipping and returns</title>
+<meta name="description" content="Break-even ROAS is 1 divided by the margin you keep before ad spend. A worked calculation for Etsy, Shopify and Amazon: which costs belong in the margin, which do not, how to budget returns and discounts, and why a 2.4× ROAS can still lose money.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/en/true-margin-roas-guide.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="no-office-work">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="True net margin and break-even ROAS after fees and shipping">
+<meta property="og:description" content="A 2.4× ROAS can still lose money. Build the per-order margin that includes fees, shipping and returns, then turn it into the ad floor you cannot go under.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/en/true-margin-roas-guide.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="True net margin and break-even ROAS">
+<meta name="twitter:description" content="Which costs belong in the margin, which do not, and how to turn one product's numbers into a break-even ROAS and break-even CPA.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="../guide.css">
+<style>
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+pre{white-space:pre-wrap}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "True net margin and break-even ROAS — after platform fees, shipping and returns",
+      "description": "Break-even ROAS = 1 ÷ contribution margin. A worked calculation for Etsy, Shopify and Amazon, which costs belong in the margin, and why a 2.4× ROAS can still lose money.",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "en-US",
+      "author": {"@type": "Organization", "name": "no-office-work", "url": "https://no-office-work.github.io/en.html"},
+      "publisher": {"@type": "Organization", "name": "no-office-work", "url": "https://no-office-work.github.io/en.html"},
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/en/true-margin-roas-guide.html"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "What is break-even ROAS?", "acceptedAnswer": {"@type": "Answer", "text": "The return on ad spend at which the margin from ad-driven orders exactly covers the ad spend, so profit from those ads is zero. It equals revenue per order divided by the contribution per order, or 1 divided by the contribution margin expressed as a decimal."}},
+        {"@type": "Question", "name": "Should I use gross margin or contribution margin?", "acceptedAnswer": {"@type": "Answer", "text": "Contribution margin. Gross margin only subtracts product cost, so it overstates the cushion and produces a break-even ROAS that is too low. Contribution margin also subtracts shipping, packaging, payment and platform fees, and the expected cost of returns."}},
+        {"@type": "Question", "name": "Do fixed costs belong in the calculation?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rent, salaries, software and other fixed costs do not change with one more order, so they belong in the profit target you set above break-even, not in the break-even line itself. Including them makes the floor unnecessarily high and hides the real per-order economics."}},
+        {"@type": "Question", "name": "How do I budget returns?", "acceptedAnswer": {"@type": "Answer", "text": "Use your own refund rate per product line: refunded revenue plus the shipping and handling you do not recover, divided by revenue. If you have no history yet, a small allowance is better than none — online return rates are high enough that a zero-return assumption is almost always wrong."}},
+        {"@type": "Question", "name": "How does ACoS relate to ROAS?", "acceptedAnswer": {"@type": "Answer", "text": "ACoS is the reciprocal of ROAS: ACoS = 1 ÷ ROAS. A break-even ROAS of 2.77 is the same statement as a break-even ACoS of about 36%. Amazon reports ACoS, most other platforms report ROAS; the underlying number is the same."}},
+        {"@type": "Question", "name": "Why is a store-wide ROAS not enough?", "acceptedAnswer": {"@type": "Answer", "text": "A blended figure averages a high-margin product with a low-margin one. The low-margin product can run far below its own break-even while the store reports a healthy number overall, which is how ads end up scaling the product that loses the most per order."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="/en.html"><span class="sq">n</span> no-office-work</a>
+    <div class="navlinks">
+      <a href="/en.html#how">How it works</a>
+      <a href="/en.html#demo">Try it</a>
+      <a href="/en.html#pricing">Pricing</a>
+      <a href="/guides/en/" class="on">Guides</a>
+    </div>
+    <a class="navcta" href="/en.html#demo">Try the demo</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/en.html">Home</a><span>›</span><a href="/guides/en/">Guides</a><span>›</span>True margin and ROAS</div>
+    <div class="eyebrow" style="margin-top:12px">Field guide · Margin and ads</div>
+    <h1>Your ads break even at 2.48×.<br>Your dashboard says 2.4×.</h1>
+    <p class="lead">
+      That is not a rounding problem, it is a loss on every order — and it is invisible because most dashboards
+      compare ad spend to <b>revenue</b>, not to the money an order actually leaves behind. This is how to build
+      that number once per product, and turn it into the two figures that decide whether a campaign is allowed to
+      keep running: <b>break-even ROAS and break-even CPA.</b>
+    </p>
+    <div class="meta">
+      <span>✓ Rates checked 2026-12-11 (US)</span>
+      <span>✓ 3 worked examples</span>
+      <span>✓ About 10 minutes</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="tip">
+      <b>The short version</b>
+      ① Break-even ROAS = <strong>1 ÷ the margin you keep before ad spend</strong>. No other input changes it.<br>
+      ② The margin has to include <strong>shipping, fees and a returns allowance</strong>, not just product cost. Gross margin gives a floor that is too low.<br>
+      ③ It is a <strong>floor, not a target</strong>. At break-even the ads pay for themselves and nothing else — rent, salaries and software still have to come out of whatever is above it.
+    </div>
+
+    <h2 id="toc" style="margin-top:26px">Contents</h2>
+    <ul class="toc">
+      <li><a href="#three">1. Three margins, and only one of them sets your ad floor</a></li>
+      <li><a href="#formula">2. The formula, and what each part means</a></li>
+      <li><a href="#build">3. Build the per-order number</a></li>
+      <li><a href="#examples">4. Three worked examples — Etsy, Shopify, Amazon</a></li>
+      <li><a href="#returns">5. Returns: the cost most calculations leave out</a></li>
+      <li><a href="#discounts">6. Discounts move the floor, not the price</a></li>
+      <li><a href="#blended">7. Blended ROAS hides the product that loses money</a></li>
+      <li><a href="#errors">8. Eight ways this number goes wrong</a></li>
+      <li><a href="#tools">9. Run it on your own numbers</a></li>
+      <li><a href="#faq">10. Questions</a></li>
+      <li><a href="#source">Sources</a></li>
+    </ul>
+
+    <h2 id="three">1. Three margins, and only one of them sets your ad floor</h2>
+    <p>
+      "Margin" is used for at least three different numbers, and picking the wrong one is why campaigns that look
+      profitable are not.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Margin</th><th>What it subtracts</th><th>What it is good for</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Gross margin</b></td>
+            <td>Product cost only</td>
+            <td>Comparing suppliers and product lines. <b>Not</b> for ad decisions — it ignores the fees and shipping that scale with every order.</td>
+          </tr>
+          <tr>
+            <td><b>Contribution margin</b></td>
+            <td>Product cost, shipping and fulfilment, packaging, payment and platform fees, returns allowance</td>
+            <td><b>The ad floor.</b> This is the money an order leaves before ad spend, and it is what break-even ROAS is built from.</td>
+          </tr>
+          <tr>
+            <td><b>Net margin</b></td>
+            <td>Contribution, minus ad spend, minus fixed costs</td>
+            <td>What you actually keep. The number to report at the end of the month, not the one to set campaign limits with.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The difference is not academic. On a $100 order with a 55% gross margin and a 45% contribution margin, the ad
+      floor is 1.82× on the first number and 2.22× on the second. Run at 2.0× and gross margin says you made $5;
+      contribution margin says you lost $5. Same order, opposite conclusion.
+    </p>
+
+    <h2 id="formula">2. The formula, and what each part means</h2>
+<pre><code>contribution per order = revenue per order
+                       − product cost
+                       − shipping and fulfilment you pay
+                       − packaging
+                       − platform and payment fees
+                       − returns allowance
+
+contribution margin    = contribution per order ÷ revenue per order
+
+break-even ROAS        = revenue per order ÷ contribution per order
+                       = 1 ÷ contribution margin
+
+break-even CPA         = contribution per order</code></pre>
+    <p>
+      Why the formula works: ads break even when <b>revenue × margin = ad spend</b>. Divide both sides by ad spend
+      and by margin, and you get <b>revenue ÷ ad spend = 1 ÷ margin</b> — which is ROAS. There is nothing else in
+      it: not the platform, not the campaign type, not the bidding strategy.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Contribution margin</th><th class="num">Break-even ROAS</th><th class="num">Break-even CPA on a $50 order</th><th class="num">Same as ACoS</th></tr></thead>
+        <tbody>
+          <tr><td>20%</td><td class="num">5.00</td><td class="num">$10.00</td><td class="num">20%</td></tr>
+          <tr><td>30%</td><td class="num">3.33</td><td class="num">$15.00</td><td class="num">30%</td></tr>
+          <tr><td>40%</td><td class="num">2.50</td><td class="num">$20.00</td><td class="num">40%</td></tr>
+          <tr><td>45%</td><td class="num">2.22</td><td class="num">$22.50</td><td class="num">45%</td></tr>
+          <tr><td>50%</td><td class="num">2.00</td><td class="num">$25.00</td><td class="num">50%</td></tr>
+          <tr><td>60%</td><td class="num">1.67</td><td class="num">$30.00</td><td class="num">60%</td></tr>
+          <tr><td>70%</td><td class="num">1.43</td><td class="num">$35.00</td><td class="num">70%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The curve is steep at the low end. Going from a 25% margin to 30% lowers the floor by 0.67; going from 60% to
+      65% lowers it by 0.13. That is why a carrier rate rise, a fee change or a deeper discount hurts a thin-margin
+      product far more than a fat one — and why the calculation belongs <b>per product line</b>, not per store.
+    </p>
+    <div class="note">
+      <b>Set a target above the floor</b>
+      Break-even covers the order and the ad, nothing else. Decide what profit you want per order and add it as
+      spend: target ROAS = revenue ÷ (contribution − desired profit per order). Write both numbers down, because
+      the floor tells you when to pause and the target tells you what to bid for.
+    </div>
+
+    <h2 id="build">3. Build the per-order number</h2>
+    <p>
+      Seven lines, all findable from documents you already have. Do it once per product line, then re-check when a
+      cost changes.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Line</th><th>Where to find it</th><th>Common mistake</th></tr></thead>
+        <tbody>
+          <tr><td>Revenue per order</td><td>Your order export: item price less discounts, plus shipping charged, excluding sales tax</td><td>Using the list price during a sale</td></tr>
+          <tr><td>Product cost</td><td>Supplier invoice, landed (including freight and duty where you pay it)</td><td>Using last year's cost after a price rise</td></tr>
+          <tr><td>Shipping and fulfilment</td><td>Carrier or 3PL invoice per order</td><td>Counting only the shipping you charged the buyer</td></tr>
+          <tr><td>Packaging</td><td>Supplier invoice, per unit</td><td>Left out because it feels small — it is about 1–2% of price on many products</td></tr>
+          <tr><td>Platform and payment fees</td><td>The payout or settlement report: Etsy 6.5% + 3% + $0.25; Shopify 2.9% + $0.30; Amazon referral 15% plus FBA; eBay 13.6% + per-order fee</td><td>Forgetting the fixed per-order part on small orders</td></tr>
+          <tr><td>Returns allowance</td><td>Your refund report: refunded revenue + unrecovered shipping, divided by revenue</td><td>Assuming zero because "we rarely get returns"</td></tr>
+          <tr><td>Per-order app or transaction costs</td><td>App billing, subscription apps charged per order</td><td>Missing usage-based charges</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      Rates are the published US rates checked on 2026-12-11; your own payout or settlement report is the authority
+      for what you were actually charged.
+    </p>
+
+    <h2 id="examples">4. Three worked examples — Etsy, Shopify, Amazon</h2>
+    <p>
+      The same product sold three ways. Numbers are illustrative; the structure is what matters.
+    </p>
+
+    <h3>A · Etsy, $42 item plus $6 shipping</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Line</th><th class="num">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Revenue per order (item + shipping charged)</td><td class="num">$48.00</td></tr>
+          <tr><td>Product cost</td><td class="num">−$11.20</td></tr>
+          <tr><td>Packaging</td><td class="num">−$0.90</td></tr>
+          <tr><td>Shipping label</td><td class="num">−$7.40</td></tr>
+          <tr><td>Etsy transaction fee 6.5% of $48</td><td class="num">−$3.12</td></tr>
+          <tr><td>Payment processing 3% + $0.25</td><td class="num">−$1.69</td></tr>
+          <tr><td>Listing fee</td><td class="num">−$0.20</td></tr>
+          <tr><td>Returns allowance, 4% of revenue</td><td class="num">−$1.92</td></tr>
+          <tr><td><b>Contribution before ads</b></td><td class="num"><b>$21.57</b></td></tr>
+          <tr><td><b>Contribution margin</b></td><td class="num"><b>44.9%</b></td></tr>
+          <tr><td><b>Break-even ROAS</b></td><td class="num"><b>2.23×</b></td></tr>
+          <tr><td><b>Break-even CPA</b></td><td class="num"><b>$21.57</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      At a 2.0× ROAS this product loses about $2.43 per order, even though "revenue is double the ad spend" sounds
+      healthy. At 2.23× it is exactly break-even. Every campaign below that line is paying for the privilege of
+      shipping someone else's order.
+    </p>
+
+    <h3>B · Shopify, $64 item with free shipping</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Line</th><th class="num">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Revenue per order</td><td class="num">$64.00</td></tr>
+          <tr><td>Product cost</td><td class="num">−$19.50</td></tr>
+          <tr><td>Shipping label</td><td class="num">−$8.10</td></tr>
+          <tr><td>Packaging</td><td class="num">−$1.10</td></tr>
+          <tr><td>Shopify Payments 2.9% + $0.30 (Basic, US online)</td><td class="num">−$2.16</td></tr>
+          <tr><td>Returns allowance, 5% of revenue</td><td class="num">−$3.20</td></tr>
+          <tr><td>Per-order app fee</td><td class="num">−$0.30</td></tr>
+          <tr><td><b>Contribution before ads</b></td><td class="num"><b>$29.64</b></td></tr>
+          <tr><td><b>Break-even ROAS / CPA</b></td><td class="num"><b>2.16× / $29.64</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Note that "free shipping" is not free: it moves $8.10 from the buyer's side to yours and lands directly in
+      the contribution, which is why the floor sits at 2.16× rather than something nearer 1.7×.
+    </p>
+
+    <h3>C · Amazon FBA, $29.99 item</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Line</th><th class="num">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Revenue per order</td><td class="num">$29.99</td></tr>
+          <tr><td>Referral fee 15%</td><td class="num">−$4.50</td></tr>
+          <tr><td>FBA fulfilment fee</td><td class="num">−$5.12</td></tr>
+          <tr><td>Product cost</td><td class="num">−$7.20</td></tr>
+          <tr><td>Inbound freight per unit</td><td class="num">−$0.40</td></tr>
+          <tr><td>Storage per unit</td><td class="num">−$0.15</td></tr>
+          <tr><td>Returns allowance, 6% of revenue</td><td class="num">−$1.80</td></tr>
+          <tr><td><b>Contribution before ads</b></td><td class="num"><b>$10.82</b></td></tr>
+          <tr><td><b>Break-even ROAS</b></td><td class="num"><b>2.77×</b></td></tr>
+          <tr><td><b>Break-even ACoS</b></td><td class="num"><b>36.1%</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Amazon reports ACoS instead of ROAS: ACoS = 1 ÷ ROAS, so a 2.77× floor is the same statement as a 36% ACoS
+      ceiling. If a campaign sits at 45% ACoS on this product, it is 9 points below break-even — that is, it is
+      paying you nothing and charging you for the pleasure.
+    </p>
+
+    <h2 id="returns">5. Returns: the cost most calculations leave out</h2>
+    <p>
+      A return costs more than the refund. You lose the outbound label, the packaging, part of the processing fee
+      (platform terms vary), and the labour on both ends, and the unit comes back as open-box stock. Leaving all of
+      that at zero is the single most common reason a "profitable" product is not.
+    </p>
+    <p>
+      For scale: the National Retail Federation and Happy Returns estimated in their 2025 returns study that
+      <b>19.3% of online sales</b> would be returned that year, against 15.8% across all retail, and that about
+      9% of returns were fraudulent. Your own rate will be different by category — apparel and footwear run far
+      higher than consumables — which is exactly why the allowance has to come from your data, per product line.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Input</th><th>How to get it</th></tr></thead>
+        <tbody>
+          <tr><td>Refund rate</td><td>Refunded orders ÷ orders, last 3–6 months, per product line</td></tr>
+          <tr><td>Lost shipping</td><td>Outbound label (plus any return label you pay) per returned order</td></tr>
+          <tr><td>Unrecovered fees</td><td>Which processing fees the platform credits back, from a past refund's payout</td></tr>
+          <tr><td>Resale loss</td><td>Share of returns you discount or write off</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <pre><code>returns allowance per order = (refund rate × (revenue + lost shipping + resale loss))
+                              + (1 − refund rate) × 0</code></pre>
+    <p>
+      In example A, a 4% rate on a $48 order is a $1.92 allowance. It looks small — until you notice that it is
+      nearly 9% of the $21.57 contribution, and that ignoring it would have put the ad floor at 2.05× instead of
+      2.23×. That gap is a campaign that looks fine and quietly loses money.
+    </p>
+
+    <h2 id="discounts">6. Discounts move the floor, not the price</h2>
+    <p>
+      A discount cuts revenue and leaves most costs where they were, so it hits contribution harder than it hits
+      price. On the Etsy example, with the fixed costs held flat and the percentage fees recalculated:
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Discount on the $48 order</th><th class="num">Revenue</th><th class="num">Contribution</th><th class="num">Margin</th><th class="num">Break-even ROAS</th></tr></thead>
+        <tbody>
+          <tr><td>None</td><td class="num">$48.00</td><td class="num">$21.57</td><td class="num">44.9%</td><td class="num">2.23×</td></tr>
+          <tr><td>10% ($4.80)</td><td class="num">$43.20</td><td class="num">$17.41</td><td class="num">40.3%</td><td class="num">2.48×</td></tr>
+          <tr><td>20% ($9.60)</td><td class="num">$38.40</td><td class="num">$13.26</td><td class="num">34.5%</td><td class="num">2.90×</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      A 20% discount does not cost 20% of profit; here it costs about 39% of contribution and moves the ad floor
+      from 2.23× to 2.90×. If the campaign was running at 2.5×, the discount turned a winner into a loser
+      overnight — and the discount code is usually blamed on "conversion", not on this arithmetic.
+    </p>
+    <div class="tip">
+      <b>Maximum discount, in one line</b>
+      The deepest discount you can give and still clear zero on an order is the contribution itself. On example A
+      that is $21.57 of a $48 order — about 45%. Anything deeper needs a shipping, packaging or product-cost saving
+      to go with it.
+    </div>
+
+    <h2 id="blended">7. Blended ROAS hides the product that loses money</h2>
+    <p>
+      A store-wide ("blended") ROAS averages a 60%-margin product with a 25%-margin one. The average can look
+      healthy while the low-margin product is running far below its own floor — and because ads usually push the
+      bestseller hardest, the low-margin product is often the one being scaled.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Product</th><th class="num">Contribution margin</th><th class="num">Break-even ROAS</th><th class="num">Actual ROAS</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>Candle</td><td class="num">44.9%</td><td class="num">2.23×</td><td class="num">3.10×</td><td>Above the floor</td></tr>
+          <tr><td>Furniture piece</td><td class="num">18.0%</td><td class="num">5.56×</td><td class="num">3.10×</td><td>Far below its own floor</td></tr>
+          <tr><td><b>Blended</b></td><td class="num">—</td><td class="num">—</td><td class="num">3.10×</td><td><b>Hides the second row</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Two related figures are worth keeping next to it: <b>MER</b> (total revenue ÷ total ad spend, across all
+      channels) for the business as a whole, and per-campaign ROAS for decisions. MER tells you whether the month
+      worked; per-product break-even tells you what to do about it.
+    </p>
+
+    <h2 id="errors">8. Eight ways this number goes wrong</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>What happened</th><th>Effect on the floor</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>Gross margin used instead of contribution</td><td>Too low — you run ads that lose money</td><td>Add shipping, fees, packaging and returns</td></tr>
+          <tr><td>Fixed fee per order ignored</td><td>Too low, worst on cheap products</td><td>Include the $0.25 / $0.30 / $0.40 part</td></tr>
+          <tr><td>Returns left at zero</td><td>Too low by several percent of contribution</td><td>Use your own refund rate per line</td></tr>
+          <tr><td>Last year's product cost</td><td>Too low after any supplier increase</td><td>Re-check landed cost each quarter</td></tr>
+          <tr><td>Shipping charged to the buyer treated as profit</td><td>Too high if you also ignore the label cost</td><td>Put both sides of shipping in the same calculation</td></tr>
+          <tr><td>Sales tax counted as revenue</td><td>Flatters the margin</td><td>Calculate on net revenue, excluding tax</td></tr>
+          <tr><td>Fixed costs divided into every order</td><td>Too high — nothing ever clears the bar</td><td>Keep them above break-even, in the target</td></tr>
+          <tr><td>One calculation for the whole catalogue</td><td>Wrong in both directions</td><td>One row per product line, dated</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="tools">9. Run it on your own numbers</h2>
+    <p>
+      The demo on our landing page runs the order-to-payout half in your browser — nothing is uploaded. For the
+      margin half, the <b>True Profit Calculator</b> workbook takes 60 products: price, cost, shipping, ads,
+      returns, and returns contribution, margin, break-even ROAS, allowed ad spend and the deepest discount that
+      still clears. One tab is a live single-product simulator, so you can move the ad spend and watch the verdict
+      flip at the break-even line.
+    </p>
+    <div class="rgrid" style="margin-bottom:18px">
+      <a class="rcard" href="/en.html#demo"><div class="k">Free demo</div><div class="t">Match orders to payouts in your browser</div></a>
+      <a class="rcard" href="/guides/en/payout-reconciliation-checklist.html"><div class="k">Related</div><div class="t">Payout reconciliation: the 12-step month-end checklist</div></a>
+      <a class="rcard" href="/en.html#pricing"><div class="k">Workbook</div><div class="t">True Profit Calculator — $9, 7 tabs, 60 products</div></a>
+    </div>
+
+    <div class="cta">
+      <div class="eyebrow">True Profit Calculator · $9</div>
+      <h3>If you would rather not rebuild the sheet</h3>
+      <p>
+        Sixty products, six platform fee presets, a returns line, and the break-even ROAS, allowed ad spend and
+        maximum discount worked out per product. Excel 2016 or newer, Google Sheets, LibreOffice — standard
+        functions only, no macros. One .xlsx plus a PDF quick start; your file never leaves your machine. The
+        Payout Reconciler is $19, both together $24.
+      </p>
+      <div class="btns">
+        <a class="btn p" href="/en.html#pricing">See the three options</a>
+        <a class="btn s" href="/en.html#demo">Try the demo first</a>
+        <a class="btn s" href="mailto:212000@naver.com?subject=Order%20-%20True%20Profit%20Calculator%20(%249)">Order by email</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        Checkout is not live yet: email us and we send the file plus an invoice, usually the same day.
+      </p>
+    </div>
+
+    <h2 id="faq">10. Questions</h2>
+    <details>
+      <summary>What is break-even ROAS?</summary>
+      <p>The return on ad spend at which the margin from ad-driven orders exactly covers the ad spend, so profit from those ads is zero. It equals revenue per order divided by the contribution per order, or 1 divided by the contribution margin as a decimal.</p>
+    </details>
+    <details>
+      <summary>Should I use gross margin or contribution margin?</summary>
+      <p>Contribution margin. Gross margin only subtracts product cost, so it overstates the cushion and produces a break-even ROAS that is too low. Contribution margin also subtracts shipping, packaging, payment and platform fees, and the expected cost of returns.</p>
+    </details>
+    <details>
+      <summary>Do fixed costs belong in the calculation?</summary>
+      <p>No. Rent, salaries, software and other fixed costs do not change with one more order, so they belong in the profit target you set above break-even, not in the break-even line itself. Including them makes the floor unnecessarily high and hides the real per-order economics.</p>
+    </details>
+    <details>
+      <summary>How do I budget returns?</summary>
+      <p>Use your own refund rate per product line: refunded revenue plus the shipping and handling you do not recover, divided by revenue. If you have no history yet, a small allowance is better than none — online return rates are high enough that a zero-return assumption is almost always wrong.</p>
+    </details>
+    <details>
+      <summary>How does ACoS relate to ROAS?</summary>
+      <p>ACoS is the reciprocal of ROAS: ACoS = 1 ÷ ROAS. A break-even ROAS of 2.77 is the same statement as a break-even ACoS of about 36%. Amazon reports ACoS, most other platforms report ROAS; the underlying number is the same.</p>
+    </details>
+    <details>
+      <summary>Why is a store-wide ROAS not enough?</summary>
+      <p>A blended figure averages a high-margin product with a low-margin one. The low-margin product can run far below its own break-even while the store reports a healthy number overall, which is how ads end up scaling the product that loses the most per order.</p>
+    </details>
+    <details>
+      <summary>Is this financial or tax advice?</summary>
+      <p>No. It is arithmetic on your own order and cost data. It does not decide anything for you and it does not file anything.</p>
+    </details>
+
+    <h2 id="source">Sources</h2>
+    <ul class="small">
+      <li>Break-even ROAS = 1 ÷ contribution margin, and which costs belong in it — worked explanations from several calculators and agencies: https://www.productmetrics.io/break-even-roas-calculator · https://www.circlify.ai/blog/break-even-roas · https://blufire.com.au/resources/glossary/break-even-roas (checked 2026-12-11)</li>
+      <li>NRF and Happy Returns — 2025 Retail Returns Landscape (19.3% of online sales returned in 2025, 15.8% of all retail sales, 9% of returns fraudulent) https://nrf.com/research/2025-retail-returns-landscape (checked 2026-12-11)</li>
+      <li>Etsy Help — fees and taxes (6.5% transaction fee, $0.20 listing, payment processing by country) https://help.etsy.com/hc/en-us/articles/115014483627 (checked 2026-12-11)</li>
+      <li>Shopify — pricing and card rates (US online 2.9% + 30¢ on Basic; lower on higher plans; +1% international) https://www.shopify.com/pricing (checked 2026-12-11)</li>
+      <li>Amazon settlement report — referral fee and FBA fee as their own lines: https://www.myprofit.co/guides/amazon-settlement-report-explained (checked 2026-12-11)</li>
+      <li>eBay — store selling fees (13.6% up to $7,500 per item, 2.35% above; $0.30/$0.40 per order) https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4809 (checked 2026-12-11)</li>
+    </ul>
+    <p class="small">
+      Rates shown are published US rates as of 2026-12-11 and may change without notice. Every product, price and
+      order on this page is a fictional example. This page is not financial, accounting or tax advice, and it does
+      not promise any savings or return.
+    </p>
+
+    <div class="related">
+      <div class="h">More guides</div>
+      <div class="rgrid">
+        <a class="rcard" href="/guides/en/payout-reconciliation-checklist.html"><div class="k">Reconciliation</div><div class="t">Match marketplace payouts to your order log — 12-step checklist</div></a>
+        <a class="rcard" href="/en.html#pricing"><div class="k">Workbooks</div><div class="t">True Profit Calculator $9 · Payout Reconciler $19 · both $24</div></a>
+        <a class="rcard" href="/guides/en/"><div class="k">Guides</div><div class="t">All English guides</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>no-office-work</span>
+      <span>Wooa · Business Registration No. 738-05-03771</span>
+      <span>Contact <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+    </div>
+    <div class="demo-note">
+      <b>About the numbers on this page</b> — fee rates are the published US rates we could read on 2026-12-11 and
+      may change; every product, order and amount in the examples is fictional. This page describes a workbook and
+      a calculation, and is not financial, accounting or tax advice.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
