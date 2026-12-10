@@ -553,6 +553,8 @@
 
   function analyze(){
     var map = S1.map, rows = S1.rows, headers = S1.headers;
+    var hasSettleCol = map.settle !== undefined && map.settle >= 0;
+    var hasAmtCol = map.amount !== undefined && map.amount >= 0;
     var get = function(r, f){ var i = map[f]; return (i === undefined || i < 0) ? '' : (r[i] === undefined ? '' : r[i]); };
     var seen = {}, dupCount = 0, dupExcluded = 0;
     var valid = [], canceled = [];
@@ -589,7 +591,7 @@
       if (isNaN(rec.amount)) rec.flags.push({ level: 1, text: '금액 읽기 실패' });
       else if (rec.amount === 0) rec.flags.push({ level: 1, text: '결제금액 0원' });
 
-      if (!isNaN(rec.amount) && rec.amount > 0){
+      if (!isNaN(rec.amount) && rec.amount > 0 && hasSettleCol){
         if (isNaN(rec.settle)) rec.flags.push({ level: 1, text: '정산금액 없음' });
         else if (rec.settle === 0) rec.flags.push({ level: 1, text: '정산 0원' });
         else {
@@ -611,7 +613,7 @@
         sum.settle += r.settle;
         sum.settleRows++;
         if (!isNaN(r.expected)) sum.expected += r.expected;
-      } else if (!isNaN(r.amount) && r.amount > 0){
+      } else if (hasSettleCol && !isNaN(r.amount) && r.amount > 0){
         missingRows.push(r);
         sum.missingAmt += r.amount;
       }
@@ -634,7 +636,7 @@
     return {
       headers: headers, map: map, valid: valid, counted: counted, canceled: canceled,
       flags: flags, sum: sum, dupCount: dupCount, dupExcluded: dupExcluded,
-      diffSum: diffSum, missCount: missCount
+      diffSum: diffSum, missCount: missCount, hasSettleCol: hasSettleCol, hasAmtCol: hasAmtCol
     };
   }
 
@@ -694,7 +696,8 @@
     if (o.dupExcluded) ch.push('<span class="chip">합계에서 뺀 중복 <b>' + fmt(o.dupExcluded) + '행</b></span>');
     ch.push('<span class="chip">정산금액이 있는 행 <b>' + fmt(o.sum.settleRows) + '</b></span>');
     ch.push('<span class="chip">금액 열 <b>' + esc(S1.headers[o.map.amount] || '—') + '</b></span>');
-    if (o.map.settle !== undefined) ch.push('<span class="chip">정산 열 <b>' + esc(S1.headers[o.map.settle] || '—') + '</b></span>');
+    if (o.hasSettleCol) ch.push('<span class="chip">정산 열 <b>' + esc(S1.headers[o.map.settle] || '—') + '</b></span>');
+    else ch.push('<span class="chip">정산금액 열 없음 — 합계만 계산</span>');
     if (o.map.status !== undefined) ch.push('<span class="chip">상태 열 <b>' + esc(S1.headers[o.map.status] || '—') + '</b></span>');
     $('#chips1').innerHTML = ch.join('');
 
@@ -712,7 +715,7 @@
           '<td data-label="상품명">' + esc(r.product || '—') + '</td>' +
           '<td class="num" data-label="주문금액">' + (isNaN(r.amount) ? '—' : fmt(r.amount)) + '</td>' +
           '<td class="num" data-label="정산금액">' + (isNaN(r.settle) ? '비어 있음' : fmt(r.settle)) + '</td>' +
-          '<td class="num" data-label="예상 정산">' + (isNaN(r.expected) ? '—' : fmt(r.expected)) + '</td>' +
+          '<td class="num" data-label="예상 정산">' + ((r.expected === null || isNaN(r.expected)) ? '—' : fmt(r.expected)) + '</td>' +
           '<td class="num" data-label="차액">' + diffTxt + '</td>' +
           '<td class="whycell">' + why + '</td>' +
         '</tr>';
@@ -731,6 +734,7 @@
     if (/[",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
     return s;
   }
+  function numOr(v){ return (v === null || v === undefined || isNaN(v)) ? '' : Math.round(v); }
   function download1(){
     var o = S1.out;
     if (!o || !o.counted.length) return;
@@ -739,11 +743,7 @@
     o.counted.concat(o.canceled).forEach(function(r){
       lines.push([
         r.order, r.date, r.channel, r.product,
-        isNaN(r.qty) ? '' : r.qty,
-        isNaN(r.amount) ? '' : Math.round(r.amount),
-        isNaN(r.settle) ? '' : Math.round(r.settle),
-        isNaN(r.expected) ? '' : Math.round(r.expected),
-        (r.diff === null || isNaN(r.diff)) ? '' : Math.round(r.diff),
+        numOr(r.qty), numOr(r.amount), numOr(r.settle), numOr(r.expected), numOr(r.diff),
         r.status,
         r.flags.map(function(f){ return f.text; }).join(' / ')
       ].map(csvCell).join(','));
