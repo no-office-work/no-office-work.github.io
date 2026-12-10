@@ -146,6 +146,7 @@
     tbody td.whycell{order:-1;justify-content:flex-start;gap:6px;flex-wrap:wrap;margin-bottom:4px}
     tbody td.whycell::before{display:none}
     tbody td.whycell .why{white-space:normal}
+    tbody td[data-label="차액"]{display:none}
   }
 
   .textarea-wrap{margin-top:16px}
@@ -768,7 +769,7 @@
     S1.rows = table.slice(1);
     S1.map = autoMap(headers);
     S1.fileName = name || '';
-    $('#fileNote1').innerHTML = '읽은 파일: <b>' + esc(name || '가상 샘플') + '</b> · ' + (S1.rows.length) + '행 · 열 ' + headers.length + '개. 모든 계산은 이 브라우저 안에서 끝났습니다.';
+    $('#fileNote1').innerHTML = '읽은 파일: <b>' + esc(name || '가상 샘플') + '</b> · ' + (S1.rows.length) + '행 · 열 ' + headers.length + '개. 모든 계산은 이 브라우저 안에서 끝났습니다.' + (name ? '<br>다른 파일로 바꾸려면 위의 <b>내 파일 올리기</b>를 다시 누르세요. 엑셀 파일은 CSV로 저장한 뒤 올리면 됩니다.' : '');
     render1();
     document.getElementById('res1').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
