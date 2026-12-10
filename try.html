@@ -235,7 +235,7 @@
       <span class="badge">🔒 파일은 서버로 전송되지 않습니다</span>
       <span class="badge g">내 브라우저 안에서만 계산</span>
       <span class="badge g">결과 CSV 내려받기</span>
-      <span class="badge g">가상 데이터 · 체험용</span>
+      <span class="badge g">가상 샘플 5종 · 업종 5종</span>
     </div>
   </div>
 </header>
@@ -287,6 +287,17 @@
     <div id="res1" class="hidden">
       <div class="kpis" id="kpi1"></div>
       <div class="chiprow" id="chips1"></div>
+      <div class="row" style="margin-top:10px">
+        <label class="muted" for="rateSel1" style="font-size:12.5px;margin:0">채널 열이 없을 때 적용할 수수료</label>
+        <select id="rateSel1" style="width:auto;min-width:250px;max-width:100%">
+          <option value="">자동 — 채널 이름으로, 없으면 기타 5%</option>
+          <option value="스마트스토어">스마트스토어 3% (2.73%+VAT)</option>
+          <option value="쿠팡">쿠팡 11.9% (10.8%+VAT)</option>
+          <option value="11번가">11번가 14.3% (13%+VAT)</option>
+          <option value="자사몰">자사몰 PG 3.3%</option>
+        </select>
+        <span class="muted" style="font-size:11.5px">한 채널 파일이면 여기서 골라 두면 차액 계산이 정확해집니다.</span>
+      </div>
 
       <h3 style="margin-top:26px">확인이 필요한 행 <span class="muted" id="flagCount1"></span></h3>
       <div class="tblwrap" id="tbl1"></div>
@@ -300,6 +311,7 @@
         <summary>읽은 열 맞추기 — 자동으로 찾은 열이 틀렸다면 여기서 바꾸세요</summary>
         <div class="body">
           <div class="mapgrid" id="map1"></div>
+
           <p class="muted" style="margin:12px 0 0">
             <b>수수료 가정:</b> 채널 이름으로만 판단할 때는 스마트스토어 3%(2.73%+VAT) · 쿠팡 11.9%(10.8%+VAT) · 11번가 14.3%(13%+VAT) · 자사몰 PG 3.3% · 그 외 5%를 적용합니다.
             파일에 <code>판매수수료</code>·<code>수수료</code> 열이 있으면 <b>그 값을 우선</b>하고(금액이면 주문금액으로 나눠 요율로 환산), <code>수수료율</code>·<code>요율</code> 열이면 그대로 씁니다.
@@ -370,7 +382,9 @@
     <div class="note" style="margin-top:22px">
       <b>정직하게:</b> 이 분류는 LLM이 아니라 <b>가중치 키워드 규칙</b>입니다. 그래서 똑같은 문장은 항상 같은 결과가 나오고, 비용도 0원입니다.
       대신 <b>비꼬는 표현이나 처음 보는 문장은 약합니다.</b> 그래서 신뢰도가 낮은 건과 악성·비방은 초안을 그대로 보내지 않고
-      <b>‘사람 확인’</b>으로 따로 뺍니다. 실제 세팅에서는 대표님 문의 100건으로 규칙을 다시 조정합니다.
+      <b>‘사람 확인’</b>으로 따로 뺍니다. 실제 세팅에서는 그 사업장 문의 100건으로 규칙을 다시 조정합니다.
+      업종마다 8유형과 신호어가 다르고, <b>의원의 증상·치료 상담, 부동산의 대출·세금</b>처럼 단정하면 안 되는 문의는
+      초안 대신 사람 확인으로 넘깁니다(의료법상 온라인 진단·처방 불가, 대출 한도는 심사 결과에 따라 달라짐).
     </div>
   </section>
 </main>
@@ -734,7 +748,7 @@
     return out;
   }
 
-  var S1 = { headers: [], rows: [], map: {}, fileName: '', out: null, sampleKey: '', ch: '' };
+  var S1 = { headers: [], rows: [], map: {}, fileName: '', out: null, sampleKey: '', ch: '', chOverride: '' };
 
   function analyze(){
     var map = S1.map, rows = S1.rows, headers = S1.headers;
@@ -757,7 +771,7 @@
         raw: r,
         order: String(get(r,'order')).trim(),
         date: String(get(r,'date')).trim(),
-        channel: String(get(r,'channel')).trim() || S1.ch || '기타',
+        channel: String(get(r,'channel')).trim() || S1.chOverride || S1.ch || '기타',
         product: String(get(r,'product')).trim(),
         qty: toNum(get(r,'qty')),
         amount: amt,
@@ -909,6 +923,7 @@
     if (o.hasSettleCol) ch.push('<span class="chip">정산 열 <b>' + esc(S1.headers[o.map.settle] || '—') + '</b></span>');
     else ch.push('<span class="chip">정산금액 열 없음 — 합계만 계산</span>');
     if (o.feeHeader) ch.push('<span class="chip">수수료 근거 <b>' + (o.feeIsRate ? '파일 수수료율' : '파일 수수료금액') + '</b></span>');
+    else if (S1.chOverride) ch.push('<span class="chip">수수료 근거 <b>선택값 — ' + esc(S1.chOverride) + '</b></span>');
     else ch.push('<span class="chip">수수료 근거 <b>채널 가정값</b></span>');
     $('#chips1').innerHTML = ch.join('');
 
@@ -994,6 +1009,10 @@
     S1.fileName = name || '';
     S1.sampleKey = (sampleIdx === undefined) ? '' : ORDER_SAMPLES[sampleIdx].key;
     S1.ch = (sampleIdx === undefined) ? '' : (ORDER_SAMPLES[sampleIdx].ch || '');
+    if (sampleIdx !== undefined){
+      S1.chOverride = '';
+      var rs = $('#rateSel1'); if (rs) rs.value = '';
+    }
     $('#fileNote1').innerHTML = '읽은 파일: <b>' + esc(name || '가상 샘플') + '</b> · ' + (S1.rows.length) + '행 · 열 ' + headers.length + '개. 모든 계산은 이 브라우저 안에서 끝났습니다.' + (name ? '<br>다른 파일로 바꾸려면 위의 <b>내 파일 올리기</b>를 다시 누르세요. 엑셀 파일은 CSV로 저장한 뒤 올리면 됩니다.' : '');
     Array.prototype.forEach.call(document.querySelectorAll('#samplebar1 .sbtn'), function(b, idx){
       b.setAttribute('aria-pressed', String(idx === sampleIdx));
@@ -1037,6 +1056,10 @@
     });
   });
   $('#file1').addEventListener('change', function(e){ readFile(e.target.files && e.target.files[0]); });
+  $('#rateSel1').addEventListener('change', function(e){
+    S1.chOverride = e.target.value || '';
+    if (S1.headers.length) render1();
+  });
   $('#btnDl1').addEventListener('click', download1);
   $('#btnTop1').addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
