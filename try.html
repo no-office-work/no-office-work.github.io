@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>무료 체험 — 내 주문 파일·CS 문의·예약 대장으로 직접 돌려보기 (서버 전송 없음)</title>
-<meta name="description" content="주문·정산 CSV를 올리면 미정산·차액 의심 건을, 예약 대장을 올리면 오늘~모레 보낼 안내 대상과 문자 문구를 브라우저 안에서 바로 뽑고 결과 CSV로 내려받습니다. CS 문의는 8유형으로 분류합니다. 파일은 서버로 전송되지 않고 내 PC 브라우저에서만 계산됩니다.">
+<title>무료 체험 — 쿠팡 정산 대조·주문 파일·CS 문의·예약 대장 직접 돌려보기 (서버 전송 없음)</title>
+<meta name="description" content="쿠팡 주문 상세와 정산서를 올리면 미정산·차액·수수료 과다 줄을, 정산 CSV를 올리면 채널별 미정산·차액 의심 건을, 예약 대장을 올리면 오늘~모레 보낼 안내 대상과 문자 문구를 브라우저 안에서 바로 뽑고 결과 CSV로 내려받습니다. CS 문의는 8유형으로 분류합니다. 파일은 서버로 전송되지 않고 내 PC 브라우저에서만 계산됩니다.">
 <link rel="canonical" href="https://no-office-work.github.io/try.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="업무 자동화 세팅">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="내 주문 파일·예약 대장으로 직접 체험 — 무료 (파일은 서버로 전송되지 않음)">
-<meta property="og:description" content="주문·정산 CSV를 올리면 미정산·차액 의심 건을, 예약 대장을 올리면 오늘~모레 보낼 안내 대상과 문자 문구 초안을 브라우저 안에서 뽑아 결과 CSV로 내려받습니다. 설치·회원가입 없음.">
+<meta property="og:title" content="쿠팡 정산서·주문 파일·예약 대장으로 직접 체험 — 무료 (파일은 서버로 전송되지 않음)">
+<meta property="og:description" content="쿠팡 주문 상세와 정산서 두 파일을 올리면 미정산·차액·수수료 과다만, 예약 대장을 올리면 오늘~모레 보낼 안내 대상과 문자 문구 초안을 브라우저 안에서 뽑아 결과 CSV로 내려받습니다. 설치·회원가입 없음.">
 <meta property="og:image" content="https://no-office-work.github.io/og-image.png">
 <meta property="og:url" content="https://no-office-work.github.io/try.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="내 주문 파일·예약 대장으로 직접 체험 — 무료">
-<meta name="twitter:description" content="서버 전송 없이 브라우저 안에서 미정산·차액 의심 건, CS 8유형 분류, 오늘~모레 예약 안내 대상을 바로 확인합니다.">
+<meta name="twitter:title" content="쿠팡 정산서·주문 파일로 직접 체험 — 무료">
+<meta name="twitter:description" content="서버 전송 없이 브라우저 안에서 쿠팡 미정산·차액·수수료 과다, CS 8유형 분류, 오늘~모레 예약 안내 대상을 바로 확인합니다.">
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <style>
   :root{
@@ -369,6 +369,13 @@
   .note.ok{background:#121c14;border-color:#2c5136;color:#bfe8c9}
   .note.err{background:var(--redbg);border-color:#3a2427;color:var(--red-ink)}
 </style>
+<style>
+  /* 탭 4 — 쿠팡 정산 대조 (2026-12-11 추가) */
+  .ratebox .mapgrid label{font-size:11.5px;line-height:1.4}
+  .ratebox input[type=number]{padding:7px 9px;font-size:13px}
+  #panel4 .runbar .drop{flex:1 1 320px}
+  #panel4 .kpi .n{word-break:keep-all}
+</style>
 </head>
 <body>
 
@@ -391,16 +398,16 @@
 <header class="hero">
   <div class="wrap">
     <div class="eyebrow">무료 체험 · 설치 없음 · 회원가입 없음</div>
-    <h1>내 주문 파일·예약 대장을 올려서<br><span>확인해야 할 건</span>이 바로 뽑히는지 보세요</h1>
+    <h1>내 주문 파일·쿠팡 정산서·예약 대장을 올려서<br><span>확인해야 할 건</span>이 바로 뽑히는지 보세요</h1>
     <p class="lead">
-      아래 세 탭은 <b>가상 샘플</b>로 먼저 돌려 보고, 같은 화면에 <b>내 CSV 파일</b>·<b>내 CS 문의 문장</b>·<b>내 예약 대장</b>을 넣어
+      아래 네 탭은 <b>가상 샘플</b>로 먼저 돌려 보고, 같은 화면에 <b>내 CSV 파일</b>·<b>내 쿠팡 정산서</b>·<b>내 CS 문의 문장</b>·<b>내 예약 대장</b>을 넣어
       그대로 확인할 수 있습니다. 미리 만들어 둔 리포트를 보는 데모가 아니라, 지금 입력한 데이터로 계산합니다.
     </p>
     <div class="badges">
       <span class="badge">🔒 파일은 서버로 전송되지 않습니다</span>
       <span class="badge g">내 브라우저 안에서만 계산</span>
       <span class="badge g">결과 CSV 내려받기</span>
-      <span class="badge g">가상 샘플 13종 · 전부 가상 데이터</span>
+      <span class="badge g">가상 샘플 15종 · 전부 가상 데이터</span>
     </div>
   </div>
 </header>
@@ -410,6 +417,7 @@
     <button class="tab" id="tabbtn1" role="tab" aria-selected="true" aria-controls="panel1"><span class="n">1</span>주문·정산 대조 체험</button>
     <button class="tab" id="tabbtn2" role="tab" aria-selected="false" aria-controls="panel2"><span class="n">2</span>CS·리뷰 8유형 분류 체험</button>
     <button class="tab" id="tabbtn3" role="tab" aria-selected="false" aria-controls="panel3"><span class="n">3</span>예약·안내 대상 추출 체험</button>
+    <button class="tab" id="tabbtn4" role="tab" aria-selected="false" aria-controls="panel4"><span class="n">4</span>쿠팡 정산 대조 체험</button>
   </div>
 
   <!-- ══════════════════ 탭 1 ══════════════════ -->
@@ -490,6 +498,7 @@
         <b>체험 결과와 실제 납품의 차이:</b> 이 화면은 올린 파일 한 개를 기준으로 숫자만 맞춰 봅니다.
         실제 세팅은 채널 2곳 이상의 서로 다른 형식 합치기, 상품 코드 별칭표, 배송비·쿠폰·반품 차감의 정산 반영, 시트·리포트 저장까지 포함해
         <b>대표님 파일 구조에 맞춰</b> 맞춥니다. 그래서 같은 파일이라도 결과가 조금 달라질 수 있습니다.
+        <br><b>쿠팡 정산서가 따로 있으신가요?</b> <a href="#coupang" data-tab="4" style="color:inherit"><b>④ 쿠팡 정산 대조 탭</b></a>에서 주문 상세와 정산서 두 파일을 올리면 70%·30% 분할 정산까지 한 주문으로 합쳐 판정합니다.
       </div>
     </div>
   </section>
@@ -661,6 +670,106 @@
       </div>
     </div>
   </section>
+
+  <!-- ══════════════════ 탭 4 ══════════════════ -->
+  <section class="panel hidden" id="panel4" role="tabpanel" aria-labelledby="tabbtn4">
+    <div class="phead">
+      <div>
+        <h2>4. 쿠팡 정산 대조 — 미정산·차액·수수료 과다만</h2>
+        <p class="lead" style="margin-bottom:0">쿠팡 윙에서 내려받은 <b>주문 상세</b>와 <b>정산서</b>를 주문번호로 맞춰, 기대 지급액과 실제 지급액이 어긋난 줄만 뽑습니다. 70%·30%로 나눠 들어온 정산은 <b>한 주문으로 합쳐</b> 봅니다.</p>
+      </div>
+      <div class="privacy">🔒 두 파일 모두 서버로 전송되지 않고<br>이 브라우저 안에서만 계산됩니다</div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><span class="k">1</span>아래 <b>샘플 2종</b> 중 하나를 고르거나, 내 <b>주문 상세·정산서 CSV</b> 두 개를 끌어다 놓기</div>
+      <div class="step"><span class="k">2</span>정산 방식(주정산 70% / 월정산 100%)과 카테고리 요율을 내 계정 값으로</div>
+      <div class="step"><span class="k">3</span>미정산·차액·수수료 과다 줄만 확인하고 결과 CSV 내려받기</div>
+    </div>
+
+    <div class="samplebar" id="samplebar4" role="group" aria-label="가상 정산 샘플 선택">
+      <span class="lbl">샘플</span>
+      <button class="sbtn" type="button" data-s="0" aria-pressed="false">① 주정산(70%) 18건</button>
+      <button class="sbtn" type="button" data-s="1" aria-pressed="false">② 월정산(100%) 14건</button>
+    </div>
+    <p class="sampledesc" id="sampleDesc4">샘플을 고르면 주문 상세와 정산서가 함께 만들어져 바로 대조합니다. 샘플은 모두 <b>가상 데이터</b>이고, 일치하는 줄과 일부러 어긋나게 만든 줄(미정산·차액·수수료 과다)이 섞여 있습니다.</p>
+
+    <div class="row" style="margin-top:6px">
+      <label class="muted" for="mode4" style="font-size:12.5px;margin:0">정산 방식</label>
+      <select id="mode4" style="width:auto;min-width:230px;max-width:100%">
+        <option value="weekly">주정산 70% + 최종 30% (기본)</option>
+        <option value="monthly">월정산 100%</option>
+      </select>
+      <span class="muted" style="font-size:11.5px;line-height:1.5">내 계정 방식과 다르면 모든 줄이 차액으로 보입니다. 쿠팡 윙 <b>정산현황</b>에서 확인해 맞춰 주세요.</span>
+    </div>
+
+    <div class="runbar">
+      <label class="drop" id="drop4a" for="file4a">
+        <input type="file" id="file4a" accept=".csv,.tsv,.txt,.CSV">
+        <span>📄 <b>① 주문 상세</b> — 매출내역 상세 CSV·TSV</span>
+      </label>
+      <label class="drop" id="drop4b" for="file4b">
+        <input type="file" id="file4b" accept=".csv,.tsv,.txt,.CSV">
+        <span>📄 <b>② 정산서</b> — 정산관리 엑셀 CSV·TSV</span>
+      </label>
+    </div>
+    <p class="muted" id="fileNote4" style="margin-top:8px">
+      주문 상세에 필요한 열: <b>주문번호</b> · <b>판매금액</b>(배송비 제외) · <b>배송비</b> · <b>카테고리</b> · <b>상태</b> · 주문일 · 상품명.<br>
+      정산서에 필요한 열: <b>주문번호</b> · <b>판매수수료</b>(수수료+부가세 합계) · <b>배송비수수료</b> · <b>기타차감</b> · <b>지급액</b>.
+      열 이름이 조금 달라도 자동으로 찾습니다. 엑셀 파일(.xlsx)은 <b>다른 이름으로 저장 → CSV</b>로 저장한 뒤 올려 주세요(파일이 밖으로 나가지 않도록 브라우저에서 엑셀을 직접 읽지는 않습니다).
+    </p>
+    <div id="msg4"></div>
+
+    <div id="res4" class="hidden">
+      <div class="kpis" id="kpi4"></div>
+      <div class="chiprow" id="chips4"></div>
+
+      <h3 style="margin-top:26px">확인이 필요한 줄 <span class="muted" id="flagCount4"></span></h3>
+      <div class="tblwrap" id="tbl4"></div>
+      <div class="row">
+        <button class="btn p" id="btnDl4" type="button">결과 CSV 내려받기</button>
+        <button class="btn s small" id="btnTop4" type="button">맨 위로</button>
+        <span class="count" id="dlNote4"></span>
+      </div>
+
+      <details class="map">
+        <summary>판정별 전체 목록 — 일치·제외 줄까지 보기</summary>
+        <div class="body">
+          <p class="muted" style="margin:0 0 8px">판정 순서는 <b>제외 → 미정산 → 수수료 과다·과소 → 차액 → 일치(100%) → 일치</b>입니다. 위에서부터 걸리는 것이 우선입니다.</p>
+          <div class="tblwrap" id="tbl4all"></div>
+        </div>
+      </details>
+
+      <details class="map">
+        <summary>요율·허용오차 바꾸기 — 내 계정 값으로</summary>
+        <div class="body">
+          <div class="ratebox" id="rates4"></div>
+          <p class="muted" style="margin:12px 0 0">
+            판매수수료율은 <b>부가세 별도</b> 값입니다(부가세는 아래 부가세율로 따로 계산). 정산서의 <b>판매수수료</b> 칸에는 수수료와 수수료 부가세를 <b>합쳐</b> 넣습니다.
+            목록에 없는 카테고리는 ‘기타’ 요율로 계산하고, 그 건수를 위 칩에 표시합니다. 실제 요율은 카테고리·매출 구간·쿠폰 분담에 따라 달라지므로 쿠팡 윙 화면의 내 값을 넣어 주세요.
+          </p>
+        </div>
+      </details>
+
+      <div class="card" style="margin-top:18px;display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+        <div style="flex:1;min-width:260px">
+          <div class="tagrow"><span class="tag">쿠팡 셀러 · 정산</span><span class="tag gray">세팅 포함 49,000원 · 파일만 19,000원</span></div>
+          <h3 style="font-size:17px;margin:2px 0 6px">내 1개월 파일로 한 번 돌려 드리고, 결과 1쪽을 해석해 드립니다</h3>
+          <p class="muted" style="margin:0">엑셀 시트 + 1쪽 가이드 + 스크립트 + <b>세팅 1회</b> + 결과 해석. 쿠팡 윙 로그인 정보는 받지 않고, 가린 사본으로만 봅니다. 사기 전에 <b>무료 진단 1장</b>(파일 1개 → 1쪽 리포트)으로 먼저 확인하셔도 됩니다.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:214px">
+          <a class="btn p" href="index.html#coupang-settlement">쿠팡 정산 대조 미니팩 49,000원</a>
+          <a class="btn s" href="diagnose.html">무료 진단 1장 받기</a>
+          <a class="btn s js-mail" href="mailto:212000@naver.com" data-subject="[쿠팡 정산 대조] 49,000원 세팅 포함 문의">메일로 문의</a>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:16px">
+        <b>체험 결과와 실제 납품의 차이:</b> 이 화면은 올린 두 파일로 계산만 합니다. 실제 세팅은 카테고리 요율·정산 방식·배송비 수수료를 대표님 계정 값으로 맞추고, 로켓그로스처럼 따로 받는 정산은 분리하며, 1개월 파일로 1회 대조 실행 + 결과 1쪽 해석까지 포함합니다. 그래서 같은 파일이라도 결과가 조금 달라질 수 있습니다.
+        <br><b>단정하지 않는 것:</b> 차액의 원인(카테고리 요율 차이·쿠폰 분담·반품 배송비 등)은 <b>후보만</b> 짚고 확정하지 않습니다. 정산 금액을 돌려받거나 비용이 줄어드는 것을 <b>보장하지 않습니다</b>. 통장 입금 대조·세금 신고 금액은 다루지 않습니다.
+      </div>
+    </div>
+  </section>
 </main>
 
 <section class="cta">
@@ -780,8 +889,8 @@
   function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 
   /* ───────────── 탭 전환 ───────────── */
-  var TAB_BTNS = ['#tabbtn1', '#tabbtn2', '#tabbtn3'].map(function(s){ return $(s); });
-  var TAB_PANELS = ['#panel1', '#panel2', '#panel3'].map(function(s){ return $(s); });
+  var TAB_BTNS = ['#tabbtn1', '#tabbtn2', '#tabbtn3', '#tabbtn4'].map(function(s){ return $(s); });
+  var TAB_PANELS = ['#panel1', '#panel2', '#panel3', '#panel4'].map(function(s){ return $(s); });
   function showTab(n){
     TAB_BTNS.forEach(function(b, i){ b.setAttribute('aria-selected', i === n - 1 ? 'true' : 'false'); });
     TAB_PANELS.forEach(function(p, i){ p.classList.toggle('hidden', i !== n - 1); });
@@ -789,9 +898,11 @@
   TAB_BTNS.forEach(function(b, i){ b.addEventListener('click', function(){ showTab(i + 1); }); });
   if (/^#cs/.test(location.hash)) { showTab(2); }
   if (/^#reserve/.test(location.hash)) { showTab(3); }
+  if (/^#(coupang|settle|panel4)/.test(location.hash)) { showTab(4); }
   window.addEventListener('hashchange', function(){
     if (/^#cs/.test(location.hash)) showTab(2);
     else if (/^#reserve/.test(location.hash)) showTab(3);
+    else if (/^#(coupang|settle|panel4)/.test(location.hash)) showTab(4);
     else if (/^#(orders?|panel1)/.test(location.hash)) showTab(1);
   });
   Array.prototype.forEach.call(document.querySelectorAll('a[data-tab]'), function(a){
@@ -2270,6 +2381,507 @@
     if (f) readFile3(f);
   });
 
+  /* ═══════════════════════════════════════════════
+     탭 4 · 쿠팡 정산 대조
+     coupang-settlement/offer.md · coupang-settlement-check.py 와 같은 계산입니다.
+     주문 상세와 정산서를 주문번호로 묶고, 카테고리 요율·부가세·배송비 수수료로 기대 지급액을
+     만들어 미정산 / 차액 / 수수료 과다·과소인 줄만 남깁니다. 전부 이 브라우저 안에서 계산합니다.
+     ═══════════════════════════════════════════════ */
+  var RATES4 = {
+    '주방용품': 10.8, '생활용품': 7.8, '가전/디지털': 7.8, '패션': 10.5,
+    '뷰티': 9.6, '출산/유아': 10.0, '문구/사무용품': 10.8, '기타': 10.8
+  };
+  var WHY_ORDER4 = { '미정산': 1, '수수료 과다': 2, '수수료 과소': 3, '차액': 4, '일치(100%)': 5, '일치': 6, '제외': 7 };
+  var SVC4 = { base: 1000000, fee: 55000 };
+
+  var S4 = {
+    or: [], sr: [],
+    oName: '', sName: '', mode: 'weekly', sampleKey: '',
+    rates: JSON.parse(JSON.stringify(RATES4)),
+    cfg: { vat: 10.0, shipFee: 3.3, diffTol: 100, feeTol: 100 },
+    out: null
+  };
+
+  function xround4(x){ return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5); }
+  function num4(v){
+    if (v === null || v === undefined) return 0;
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var s = String(v).trim();
+    if (!s) return 0;
+    var neg = /^\(.*\)$/.test(s);
+    s = s.replace(/[\u20a9\uc6d0\s,]/g, '').replace(/[^0-9.\-]/g, '');
+    if (!s || s === '-' || s === '.') return 0;
+    var n = parseFloat(s);
+    if (!isFinite(n)) return 0;
+    return neg ? -n : n;
+  }
+  function addDays4(iso, n){
+    var p = String(iso).split('-');
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  function find4(headers, aliases){
+    var best = -1, bestScore = 0;
+    headers.forEach(function(h, i){
+      var nh = normHeader(h);
+      if (!nh) return;
+      aliases.forEach(function(a){
+        var na = normHeader(a);
+        if (!na) return;
+        var sc = 0;
+        if (nh === na) sc = 100;
+        else if (nh.indexOf(na) === 0) sc = 80 - (nh.length - na.length) * 0.1;
+        else if (nh.indexOf(na) >= 0) sc = 60 - (nh.length - na.length) * 0.1;
+        if (sc > bestScore){ bestScore = sc; best = i; }
+      });
+    });
+    return best;
+  }
+  function signed4(v){
+    if (v === null || v === undefined || isNaN(v)) return '—';
+    if (Math.abs(v) < 0.5) return '0';
+    return (v > 0 ? '+' : '−') + fmt(Math.abs(v));
+  }
+
+  /* ── 가상 샘플 (offer.md의 30건 샘플을 18·14건으로 줄이고, 판정이 골고루 섞이게 구성) ── */
+  var CP_SAMPLE_A = [ /* 주정산 70% — 미정산 2 · 차액 2 · 수수료 과다 1 · 일치 11 · 제외 2 */
+    { d:'2026-11-01', no:'2026110100012341', p:'스테인리스 텀블러 500ml', c:'주방용품', amt:24500, ship:0, st:'구매확정', k:'ok' },
+    { d:'2026-11-01', no:'2026110100012342', p:'실리콘 밀폐용기 3종', c:'주방용품', amt:18900, ship:3000, st:'구매확정', k:'ok' },
+    { d:'2026-11-02', no:'2026110200012343', p:'무선 미니 가습기', c:'가전/디지털', amt:32900, ship:0, st:'구매확정', k:'ok' },
+    { d:'2026-11-02', no:'2026110200012344', p:'주방 저울 5kg', c:'주방용품', amt:19900, ship:0, st:'구매확정', k:'none' },
+    { d:'2026-11-03', no:'2026110300012345', p:'논슬립 옷걸이 20개', c:'생활용품', amt:15900, ship:3000, st:'구매확정', k:'ok' },
+    { d:'2026-11-03', no:'2026110300012346', p:'미니 전기포트 0.8L', c:'가전/디지털', amt:24900, ship:0, st:'구매확정', k:'ok' },
+    { d:'2026-11-04', no:'2026110400012347', p:'접이식 수납 바구니 3P', c:'생활용품', amt:26700, ship:0, st:'구매확정', k:'ok' },
+    { d:'2026-11-04', no:'2026110400012348', p:'무선 마우스', c:'가전/디지털', amt:23900, ship:0, st:'구매확정', k:'split' },
+    { d:'2026-11-05', no:'2026110500012349', p:'캠핑 체어 경량', c:'생활용품', amt:38900, ship:0, st:'구매확정', k:'none' },
+    { d:'2026-11-05', no:'2026110500012350', p:'주방 후드 필터 2P', c:'주방용품', amt:8900, ship:0, st:'구매확정', k:'penny' },
+    { d:'2026-11-06', no:'2026110600012351', p:'휴대용 접이식 우산', c:'생활용품', amt:15900, ship:3000, st:'구매확정', k:'ok' },
+    { d:'2026-11-06', no:'2026110600012352', p:'스테인리스 텀블러 500ml', c:'주방용품', amt:24500, ship:0, st:'구매확정', k:'ok' },
+    { d:'2026-11-07', no:'2026110700012353', p:'무선 미니 가습기', c:'가전/디지털', amt:33900, ship:0, st:'구매확정', k:'diff', dv:-4500 },
+    { d:'2026-11-07', no:'2026110700012354', p:'실리콘 밀폐용기 3종', c:'주방용품', amt:18900, ship:0, st:'취소완료' },
+    { d:'2026-11-08', no:'2026110800012355', p:'미니 전기포트 0.8L', c:'가전/디지털', amt:24900, ship:0, st:'구매확정', k:'ok' },
+    { d:'2026-11-08', no:'2026110800012356', p:'빨래건조대 접이식', c:'생활용품', amt:19900, ship:0, st:'구매확정', k:'fee', fv:3.0 },
+    { d:'2026-11-09', no:'2026110900012357', p:'핸드크림 세트 3종', c:'뷰티', amt:21900, ship:0, st:'구매확정', k:'diff', dv:3000 },
+    { d:'2026-11-14', no:'2026111400012368', p:'아기 목욕타월', c:'출산/유아', amt:16900, ship:0, st:'반품완료' }
+  ];
+  var CP_SAMPLE_B = [ /* 월정산 100% — 미정산 1 · 차액 1 · 수수료 과다 1 · 수수료 과소 1 · 일치 9 · 제외 1 */
+    { d:'2026-12-01', no:'2026120100013101', p:'스테인리스 텀블러 600ml', c:'주방용품', amt:21900, ship:0, st:'구매확정', k:'ok' },
+    { d:'2026-12-01', no:'2026120100013102', p:'실리콘 조리도구 5종', c:'주방용품', amt:32900, ship:3000, st:'구매확정', k:'ok' },
+    { d:'2026-12-02', no:'2026120200013103', p:'무선 청소기 필터 2P', c:'생활용품', amt:12900, ship:0, st:'구매확정', k:'ok' },
+    { d:'2026-12-02', no:'2026120200013104', p:'휴대용 보조배터리', c:'가전/디지털', amt:27900, ship:0, st:'구매확정', k:'none' },
+    { d:'2026-12-03', no:'2026120300013105', p:'아기 담요 2P', c:'출산/유아', amt:17900, ship:0, st:'구매확정', k:'ok' },
+    { d:'2026-12-03', no:'2026120300013106', p:'문구 세트 6종', c:'문구/사무용품', amt:11900, ship:0, st:'구매확정', k:'ok' },
+    { d:'2026-12-04', no:'2026120400013107', p:'캠핑 랜턴 충전식', c:'가전/디지털', amt:34900, ship:0, st:'구매확정', k:'diff', dv:-2500 },
+    { d:'2026-12-04', no:'2026120400013108', p:'헤어브러시', c:'뷰티', amt:13900, ship:0, st:'구매확정', k:'fee', fv:3.0 },
+    { d:'2026-12-05', no:'2026120500013109', p:'니트 머플러', c:'패션', amt:25900, ship:0, st:'구매확정', k:'fee', fv:-2.0 },
+    { d:'2026-12-05', no:'2026120500013110', p:'주방 저울 5kg', c:'주방용품', amt:18900, ship:0, st:'구매확정', k:'ok' },
+    { d:'2026-12-06', no:'2026120600013111', p:'강아지 배변패드 100매', c:'생활용품', amt:24900, ship:0, st:'구매확정', k:'ok' },
+    { d:'2026-12-06', no:'2026120600013112', p:'어린이 칫솔 4개입', c:'출산/유아', amt:9900, ship:2500, st:'구매확정', k:'ok' },
+    { d:'2026-12-07', no:'2026120700013113', p:'휴대용 접이식 우산', c:'생활용품', amt:15900, ship:0, st:'취소완료' },
+    { d:'2026-12-08', no:'2026120800013114', p:'원목 도마 1호', c:'주방용품', amt:17500, ship:0, st:'구매확정', k:'ok' }
+  ];
+
+  function cpSettleRows4(list, ratio){
+    var rows = [], vat = S4.cfg.vat / 100, shipR = S4.cfg.shipFee / 100;
+    list.forEach(function(o, i){
+      if (o.st !== '구매확정' || o.k === 'none') return;
+      var ratePct = (S4.rates[o.c] === undefined) ? S4.rates['기타'] : S4.rates[o.c];
+      var rate = ratePct / 100;
+      function calc(r){
+        var fee = xround4(o.amt * r);
+        var feeVat = xround4(fee * vat);
+        var sf = xround4(o.ship * shipR);
+        var base = o.amt + o.ship - fee - feeVat - sf;
+        return { fee: fee, feeVat: feeVat, sf: sf, base: base, pay: xround4(base * ratio) };
+      }
+      var day = addDays4(o.d < '2026-12-01' ? '2026-11-19' : '2026-12-17', i % 7);
+      var c = calc(rate), k = o.k || 'ok';
+      if (k === 'split' && ratio < 0.999){
+        rows.push({ d: day, kind: '주정산', no: o.no, amt: o.amt, fee: c.fee + c.feeVat, sf: c.sf, adj: 0, paid: c.pay });
+        rows.push({ d: day, kind: '최종정산', no: o.no, amt: o.amt, fee: 0, sf: 0, adj: 0, paid: c.base - c.pay });
+        return;
+      }
+      var paid = c.pay;
+      if (k === 'diff') paid = c.pay + (o.dv || 0);
+      else if (k === 'penny') paid = c.pay - 1;
+      else if (k === 'fee'){ c = calc(rate + (o.fv || 0) / 100); paid = c.pay; }
+      rows.push({ d: day, kind: (ratio < 0.999 ? '주정산' : '월정산'), no: o.no, amt: o.amt, fee: c.fee + c.feeVat, sf: c.sf, adj: 0, paid: paid });
+    });
+    return rows;
+  }
+  function ordersCsv4(list){
+    var lines = ['주문일,주문번호,상품명,카테고리,판매금액,배송비,상태'];
+    list.forEach(function(o){ lines.push([o.d, o.no, o.p, o.c, o.amt, o.ship, o.st].map(csvCell).join(',')); });
+    return lines.join('\r\n');
+  }
+  function settlesCsv4(list){
+    var rows = cpSettleRows4(list, S4.mode === 'monthly' ? 1 : 0.7);
+    var lines = ['정산일,정산유형,주문번호,판매금액,판매수수료,배송비수수료,기타차감,지급액'];
+    rows.forEach(function(r){ lines.push([r.d, r.kind, r.no, r.amt, r.fee, r.sf, r.adj, r.paid].map(csvCell).join(',')); });
+    return lines.join('\r\n');
+  }
+
+  /* ── 파일 읽기 / 열 찾기 ── */
+  function parseOrders4(text){
+    var t = parseDelimited(text);
+    if (t.length < 2) return { err: '주문 상세 파일에서 읽을 행이 없습니다. 첫 줄이 열 이름, 둘째 줄부터 데이터인지 확인해 주세요.' };
+    var h = t[0].map(function(x){ return String(x).trim(); });
+    var iNo = find4(h, ['주문번호', '주문코드', '상품주문번호', '주문no', '주문일련번호']);
+    var iAmt = find4(h, ['판매금액', '매출금액', '주문금액', '결제금액', '상품금액', '판매가', '매출']);
+    var iShip = find4(h, ['배송비', '배송료', '배송비용']);
+    var iCat = find4(h, ['카테고리', '상품분류', '분류']);
+    var iSt = find4(h, ['주문상태', '진행상태', '상태']);
+    var iP = find4(h, ['상품명', '품목명', '품명']);
+    var iD = find4(h, ['주문일시', '주문일자', '주문일', '결제일', '일자']);
+    if (iNo < 0) return { err: '주문 상세에서 <b>주문번호</b> 열을 찾지 못했습니다. 첫 줄의 열 이름을 확인해 주세요.' };
+    if (iAmt < 0) return { err: '주문 상세에서 <b>판매금액</b>(주문금액·결제금액) 열을 찾지 못했습니다.' };
+    var rows = [];
+    t.slice(1).forEach(function(r){
+      var no = String(r[iNo] === undefined ? '' : r[iNo]).trim();
+      if (!no) return;
+      rows.push({
+        no: no,
+        d: iD >= 0 ? String(r[iD] || '').trim() : '',
+        p: iP >= 0 ? String(r[iP] || '').trim() : '',
+        c: iCat >= 0 ? String(r[iCat] || '').trim() : '',
+        amt: iAmt >= 0 ? num4(r[iAmt]) : 0,
+        ship: iShip >= 0 ? num4(r[iShip]) : 0,
+        st: iSt >= 0 ? (String(r[iSt] || '').trim() || '구매확정') : '구매확정'
+      });
+    });
+    return { rows: rows, cols: { no: h[iNo], amt: h[iAmt], ship: iShip >= 0 ? h[iShip] : '', cat: iCat >= 0 ? h[iCat] : '', st: iSt >= 0 ? h[iSt] : '' } };
+  }
+  function parseSettle4(text){
+    var t = parseDelimited(text);
+    if (t.length < 2) return { err: '정산서 파일에서 읽을 행이 없습니다. 첫 줄이 열 이름, 둘째 줄부터 데이터인지 확인해 주세요.' };
+    var h = t[0].map(function(x){ return String(x).trim(); });
+    var iNo = find4(h, ['주문번호', '주문코드', '상품주문번호', '주문no', '주문일련번호']);
+    var iPaid = find4(h, ['지급액', '지급금액', '정산금액', '입금액', '정산액']);
+    var iFee = -1, iSf = -1, iAmt = find4(h, ['판매금액', '주문금액', '매출금액']);
+    h.forEach(function(x, i){
+      var n = normHeader(x);
+      if (n.indexOf('수수료') < 0) return;
+      if (n.indexOf('배송') >= 0){ if (iSf < 0) iSf = i; }
+      else if (iFee < 0) iFee = i;
+    });
+    var iAdj = find4(h, ['기타차감', '차감', '공제']);
+    if (iNo < 0) return { err: '정산서에서 <b>주문번호</b> 열을 찾지 못했습니다. 첫 줄의 열 이름을 확인해 주세요.' };
+    if (iPaid < 0) return { err: '정산서에서 <b>지급액</b>(정산금액·입금액) 열을 찾지 못했습니다.' };
+    var rows = [];
+    t.slice(1).forEach(function(r){
+      var no = String(r[iNo] === undefined ? '' : r[iNo]).trim();
+      if (!no) return;
+      rows.push({
+        no: no,
+        d: '', kind: '',
+        amt: iAmt >= 0 ? num4(r[iAmt]) : 0,
+        fee: iFee >= 0 ? num4(r[iFee]) : 0,
+        sf: iSf >= 0 ? num4(r[iSf]) : 0,
+        adj: iAdj >= 0 ? num4(r[iAdj]) : 0,
+        paid: num4(r[iPaid])
+      });
+    });
+    return { rows: rows, cols: { no: h[iNo], paid: h[iPaid], fee: iFee >= 0 ? h[iFee] : '', sf: iSf >= 0 ? h[iSf] : '', adj: iAdj >= 0 ? h[iAdj] : '' } };
+  }
+
+  /* ── 대조 ── */
+  function reconcile4(){
+    var agg = {};
+    S4.sr.forEach(function(r){
+      var no = String(r.no || '').trim();
+      if (!no) return;
+      var a = agg[no] || (agg[no] = { paid: 0, fee: 0, adj: 0, rows: 0 });
+      a.paid += num4(r.paid); a.fee += num4(r.fee) + num4(r.sf); a.adj += num4(r.adj); a.rows++;
+    });
+    var ratio = S4.mode === 'monthly' ? 1 : 0.7;
+    var vat = S4.cfg.vat / 100, shipR = S4.cfg.shipFee / 100;
+    var rows = [], unknownCat = 0, settledN = 0;
+
+    S4.or.forEach(function(o){
+      var st = String(o.st || '').trim() || '구매확정';
+      var cat = String(o.c || '').trim();
+      var known = (S4.rates[cat] !== undefined);
+      if (!known && st === '구매확정') unknownCat++;
+      var ratePct = known ? S4.rates[cat] : S4.rates['기타'];
+      var rate = ratePct / 100;
+      var amt = num4(o.amt), ship = num4(o.ship);
+      var fee = xround4(amt * rate), feeVat = xround4(fee * vat), sf = xround4(ship * shipR);
+      var base = amt + ship - fee - feeVat - sf;
+      var a = agg[String(o.no).trim()] || { paid: 0, fee: 0, adj: 0, rows: 0 };
+      var payExp = xround4(base * ratio) - a.adj;
+      var paid = a.paid, feeAct = a.fee;
+      var payDiff = null, feeDiff = null, why;
+
+      if (st !== '구매확정'){
+        why = '제외';
+      } else {
+        if (a.rows) settledN++;
+        payDiff = paid - payExp;
+        feeDiff = feeAct - (fee + feeVat + sf);
+        if (paid <= 0) why = '미정산';
+        else if (Math.abs(feeDiff) > S4.cfg.feeTol) why = feeDiff > 0 ? '수수료 과다' : '수수료 과소';
+        else if (Math.abs(payDiff) <= S4.cfg.diffTol) why = '일치';
+        else if (Math.abs(paid - base) <= S4.cfg.diffTol) why = '일치(100%)';
+        else why = '차액';
+      }
+      rows.push({
+        no: String(o.no).trim(), d: o.d || '', p: o.p || '', c: cat,
+        amt: amt, ship: ship, st: st, ratePct: ratePct, known: known,
+        fee: fee, feeVat: feeVat, sf: sf, base: base,
+        paid: paid, feeAct: feeAct, payExp: payExp,
+        payDiff: payDiff, feeDiff: feeDiff,
+        applied: (st === '구매확정' && amt > 0) ? ((feeAct - sf) / (1 + vat) / amt) : null,
+        why: why, check: (why !== '일치' && why !== '일치(100%)' && why !== '제외')
+      });
+    });
+
+    var buy = rows.filter(function(r){ return r.st === '구매확정'; });
+    var sum = {
+      total: rows.length, buy: buy.length, excl: rows.length - buy.length,
+      amt: 0, base: 0, paid: 0,
+      miss: 0, missAmt: 0, diff: 0, diffAmt: 0,
+      feeOver: 0, feeOverAmt: 0, feeUnder: 0, ok: 0, open: 0
+    };
+    buy.forEach(function(r){
+      sum.amt += r.amt; sum.base += r.base; sum.paid += r.paid;
+      if (r.why === '미정산'){ sum.miss++; sum.missAmt += r.base; }
+      else if (r.why === '차액'){ sum.diff++; sum.diffAmt += r.payDiff; }
+      else if (r.why === '수수료 과다'){ sum.feeOver++; sum.feeOverAmt += r.feeDiff; }
+      else if (r.why === '수수료 과소'){ sum.feeUnder++; }
+      else { sum.ok++; }
+    });
+    sum.open = sum.miss + sum.diff + sum.feeOver + sum.feeUnder;
+    sum.svc = sum.amt >= SVC4.base ? SVC4.fee : 0;
+
+    var flags = rows.filter(function(r){ return r.check; });
+    flags.sort(function(a, b){
+      var d = (WHY_ORDER4[a.why] || 9) - (WHY_ORDER4[b.why] || 9);
+      if (d) return d;
+      return Math.abs((b.payDiff || 0) + (b.feeDiff || 0)) - Math.abs((a.payDiff || 0) + (a.feeDiff || 0));
+    });
+    var all = rows.slice().sort(function(a, b){ return (WHY_ORDER4[a.why] || 9) - (WHY_ORDER4[b.why] || 9); });
+    return { rows: rows, flags: flags, all: all, sum: sum, settledN: settledN, unknownCat: unknownCat };
+  }
+
+  /* ── 화면 ── */
+  function whyClass4(w){
+    if (w === '미정산') return 's1';
+    if (w === '차액' || w === '수수료 과다') return 's2';
+    return 's3';
+  }
+  function tbl4Html(rows, full){
+    if (!rows.length) return '<div style="padding:16px" class="muted">해당하는 줄이 없습니다.</div>';
+    var head = full
+      ? ['주문번호', '카테고리', '판매금액', '기대 정산대상', '기대 지급', '실제 지급', '지급 차액', '수수료 차이', '적용 요율', '판정']
+      : ['주문번호', '카테고리', '판매금액', '기대 지급', '실제 지급', '지급 차액', '수수료 차이', '판정'];
+    var body = rows.map(function(r){
+      var tds = '';
+      tds += '<td data-label="주문번호">' + esc(r.no) + '</td>';
+      tds += '<td data-label="카테고리">' + esc(r.c || '—') + (r.known === false ? ' <span class="muted">(기타 적용)</span>' : '') + '</td>';
+      tds += '<td class="num" data-label="판매금액">' + fmt(r.amt) + '</td>';
+      if (full) tds += '<td class="num" data-label="기대 정산대상">' + fmt(r.base) + '</td>';
+      tds += '<td class="num" data-label="기대 지급">' + (r.st === '구매확정' ? fmt(r.payExp) : '—') + '</td>';
+      tds += '<td class="num" data-label="실제 지급">' + (r.paid ? fmt(r.paid) : '없음') + '</td>';
+      tds += '<td class="num" data-label="지급 차액">' + (r.st === '구매확정' ? signed4(r.payDiff) : '—') + '</td>';
+      tds += '<td class="num" data-label="수수료 차이">' + (r.st === '구매확정' ? signed4(r.feeDiff) : '—') + '</td>';
+      if (full) tds += '<td class="num" data-label="적용 요율">' + (r.applied === null ? '—' : (r.applied * 100).toFixed(2) + '%') + '</td>';
+      tds += '<td class="whycell" data-label="판정"><span class="why ' + whyClass4(r.why) + '">' + esc(r.why) + '</span></td>';
+      return '<tr>' + tds + '</tr>';
+    }).join('');
+    return '<table><thead><tr>' + head.map(function(x){ return '<th>' + x + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + body + '</tbody></table>';
+  }
+
+  function render4(){
+    var o = S4.out = reconcile4();
+    var s = o.sum;
+    $('#res4').classList.remove('hidden');
+
+    var msg = '';
+    if (!S4.sr.length){
+      msg += '<div class="note" style="margin-top:12px"><b>정산서에서 읽은 행이 0건입니다.</b> 정산 전이면 모든 구매확정 주문이 미정산으로 보입니다. 정산서 파일을 올리거나 샘플로 먼저 확인해 보세요.</div>';
+    }
+    if (o.settledN > 0 && s.diff === o.settledN && S4.mode === 'weekly'){
+      msg += '<div class="note" style="margin-top:12px"><b>정산서가 있는 줄이 전부 ‘차액’입니다.</b> 내 계정이 <b>월정산(100%)</b>인데 주정산(70%)으로 계산하면 30%가 늘 모자라 보입니다. 위 정산 방식을 바꿔 보세요.</div>';
+    }
+    $('#msg4').innerHTML = msg;
+
+    $('#kpi4').innerHTML =
+      '<div class="kpi"><div class="l">구매확정 주문</div><div class="v">' + fmt(s.buy) + '<small>건</small></div>' +
+        '<div class="n">전체 ' + fmt(s.total) + '건 · 취소·반품 ' + fmt(s.excl) + '건 제외</div></div>' +
+      '<div class="kpi"><div class="l">기대 정산대상액</div><div class="v">' + fmt(s.base) + '<small>원</small></div>' +
+        '<div class="n">판매금액 ' + fmt(s.amt) + '원 − 수수료·배송비 수수료</div></div>' +
+      '<div class="kpi hl"><div class="l">실제 지급액 합계</div><div class="v">' + fmt(s.paid) + '<small>원</small></div>' +
+        '<div class="n">아직 안 들어온 돈 ' + fmt(s.base - s.paid) + '원 (미정산 + 주정산 잔액 + 차액)</div></div>' +
+      '<div class="kpi warn"><div class="l">확인 필요</div><div class="v">' + fmt(s.open) + '<small>건</small></div>' +
+        '<div class="n">미정산 ' + fmt(s.miss) + ' · 차액 ' + fmt(s.diff) + ' · 수수료 ' + fmt(s.feeOver + s.feeUnder) + '</div></div>';
+
+    var ch = [];
+    ch.push('<span class="chip">정산 방식 <b>' + (S4.mode === 'monthly' ? '월정산 100%' : '주정산 70%') + '</b></span>');
+    ch.push('<span class="chip">주문 <b>' + fmt(s.total) + '행</b> · 정산서 <b>' + fmt(S4.sr.length) + '행</b></span>');
+    if (o.unknownCat) ch.push('<span class="chip">카테고리 미확인 <b>' + fmt(o.unknownCat) + '건</b> — 기타 ' + S4.rates['기타'] + '% 적용</span>');
+    ch.push('<span class="chip">서비스 이용료 <b>' + (s.svc ? won(s.svc) : '0원') + '</b>' + (s.svc ? '' : ' (판매금액 100만원 미만)') + '</span>');
+    ch.push('<span class="chip">허용오차 지급 <b>' + fmt(S4.cfg.diffTol) + '원</b> · 수수료 <b>' + fmt(S4.cfg.feeTol) + '원</b></span>');
+    $('#chips4').innerHTML = ch.join('');
+
+    $('#flagCount4').textContent = o.flags.length ? ('— ' + o.flags.length + '건 (볼 순서대로)') : '— 없습니다';
+    $('#tbl4').innerHTML = tbl4Html(o.flags, false);
+    $('#tbl4all').innerHTML = tbl4Html(o.all, true);
+    $('#dlNote4').textContent = '전체 ' + fmt(s.total) + '행 + 기대 지급·실제 지급·차액·수수료 차이·판정 열이 들어간 CSV입니다.';
+  }
+
+  function describeSample4(idx){
+    var a = (idx === 0);
+    $('#sampleDesc4').innerHTML = a
+      ? '<b>① 주정산(70%) 가상 18건</b> — 구매확정 16건 중 <b>미정산 2건 · 차액 2건 · 수수료 과다 1건</b>, 70%·30%로 나뉘어 들어온 주문 1건(합쳐서 일치), 1원 차이 1건, 취소·반품 2건이 섞여 있습니다. 정산서는 정산일 2026-11-19부터 7일 안에 흩어져 들어온 것으로 만들었습니다.'
+      : '<b>② 월정산(100%) 가상 14건</b> — 구매확정 13건 중 <b>미정산 1건 · 차액 1건 · 수수료 과다 1건 · 수수료 과소 1건</b>, 나머지 9건은 일치, 취소 1건은 제외입니다. 월정산은 회차 하나에 100%가 들어오므로 주정산과 판정이 달라집니다.';
+  }
+
+  function loadSample4(idx, keepMode){
+    var list = idx === 0 ? CP_SAMPLE_A : CP_SAMPLE_B;
+    if (!keepMode){
+      S4.mode = idx === 0 ? 'weekly' : 'monthly';
+      $('#mode4').value = S4.mode;
+    }
+    var po = parseOrders4(ordersCsv4(list));
+    var ps = parseSettle4(settlesCsv4(list));
+    if (po.err || ps.err){ $('#msg4').innerHTML = '<div class="note err" style="margin-top:12px">' + (po.err || ps.err) + '</div>'; return; }
+    S4.or = po.rows; S4.sr = ps.rows;
+    S4.sampleKey = idx === 0 ? 'a' : 'b';
+    S4.oName = ''; S4.sName = '';
+    Array.prototype.forEach.call(document.querySelectorAll('#samplebar4 .sbtn'), function(b, i){
+      b.setAttribute('aria-pressed', String(i === idx));
+    });
+    describeSample4(idx);
+    $('#fileNote4').innerHTML = '읽은 데이터: <b>가상 샘플</b> · 주문 ' + S4.or.length + '행 · 정산서 ' + S4.sr.length + '행 (실제 판매 실적 아님). 모든 계산은 이 브라우저 안에서 끝났습니다.';
+    render4();
+    document.getElementById('res4').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function loadText4(text, which, name){
+    var r = (which === 'orders') ? parseOrders4(text) : parseSettle4(text);
+    if (r.err){
+      $('#msg4').innerHTML = '<div class="note err" style="margin-top:12px">' + (which === 'orders' ? '① 주문 상세: ' : '② 정산서: ') + r.err + '</div>';
+      return false;
+    }
+    if (which === 'orders'){ S4.or = r.rows; S4.oName = name || ''; }
+    else { S4.sr = r.rows; S4.sName = name || ''; }
+    S4.sampleKey = '';
+    Array.prototype.forEach.call(document.querySelectorAll('#samplebar4 .sbtn'), function(b){ b.setAttribute('aria-pressed', 'false'); });
+    $('#sampleDesc4').innerHTML = '내 파일로 계산 중입니다. 다른 파일로 바꾸려면 위 <b>① 주문 상세</b>·<b>② 정산서</b>를 다시 눌러 올려 주세요. <span class="muted">엑셀 파일은 CSV로 저장한 뒤 올리면 됩니다.</span>';
+    $('#fileNote4').innerHTML = '읽은 파일: 주문 상세 <b>' + esc(S4.oName || '—') + '</b> (' + S4.or.length + '행) · 정산서 <b>' + esc(S4.sName || '—') + '</b> (' + S4.sr.length + '행). 두 파일 다 서버로 전송되지 않았습니다.';
+    if (!S4.sr.length && !S4.or.length) return false;
+    render4();
+    document.getElementById('res4').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return true;
+  }
+
+  function readFile4(file, which){
+    if (!file) return;
+    if (/\.(xlsx|xls)$/i.test(file.name)){
+      $('#msg4').innerHTML = '<div class="note err" style="margin-top:12px"><b>엑셀 파일은 직접 열 수 없습니다.</b> 엑셀에서 <b>파일 → 다른 이름으로 저장 → CSV(쉼표로 분리)</b>로 저장한 뒤 올려 주세요. (파일이 밖으로 나가지 않도록 브라우저에서 엑셀을 직접 읽지는 않습니다)</div>';
+      return;
+    }
+    var fr = new FileReader();
+    fr.onload = function(){
+      var buf = fr.result, text = '';
+      try {
+        text = new TextDecoder('utf-8').decode(buf);
+        if (text.indexOf('\uFFFD') >= 0){
+          try { text = new TextDecoder('euc-kr').decode(buf); } catch (e) { /* utf-8 유지 */ }
+        }
+      } catch (e){ text = new TextDecoder('utf-8').decode(buf); }
+      loadText4(text, which, file.name);
+    };
+    fr.onerror = function(){ $('#msg4').innerHTML = '<div class="note err" style="margin-top:12px">파일을 읽지 못했습니다. 다른 파일로 다시 시도해 주세요.</div>'; };
+    fr.readAsArrayBuffer(file);
+  }
+
+  function download4(){
+    var o = S4.out;
+    if (!o || !o.all.length) return;
+    var head = ['주문일', '주문번호', '상품명', '카테고리', '판매금액', '배송비', '상태', '적용요율(%)',
+      '기대판매수수료', '기대수수료부가세', '기대배송비수수료', '기대정산대상액', '실제지급액', '실제수수료',
+      '기대지급액', '지급차액', '수수료차이', '판정'];
+    var lines = [head.map(csvCell).join(',')];
+    o.all.forEach(function(r){
+      lines.push([
+        r.d, r.no, r.p, r.c, Math.round(r.amt), Math.round(r.ship), r.st,
+        (r.applied === null ? '' : (r.applied * 100).toFixed(2)),
+        r.fee, r.feeVat, r.sf, r.base, Math.round(r.paid), Math.round(r.feeAct),
+        (r.st === '구매확정' ? r.payExp : ''),
+        (r.payDiff === null ? '' : Math.round(r.payDiff)),
+        (r.feeDiff === null ? '' : Math.round(r.feeDiff)),
+        r.why
+      ].map(csvCell).join(','));
+    });
+    var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '쿠팡정산대조_체험_' + today() + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+  }
+
+  function renderRates4(){
+    var box = $('#rates4');
+    if (!box) return;
+    var html = '<div class="mapgrid">';
+    Object.keys(S4.rates).forEach(function(k){
+      html += '<div><label>' + esc(k) + ' 판매수수료율 (%)</label>' +
+        '<input type="number" step="0.1" min="0" max="60" data-k="rate:' + esc(k) + '" value="' + S4.rates[k] + '"></div>';
+    });
+    html += '<div><label>수수료 부가세율 (%)</label><input type="number" step="0.1" min="0" max="30" data-k="cfg:vat" value="' + S4.cfg.vat + '"></div>';
+    html += '<div><label>배송비 수수료율 (%)</label><input type="number" step="0.1" min="0" max="30" data-k="cfg:shipFee" value="' + S4.cfg.shipFee + '"></div>';
+    html += '<div><label>지급 차액 허용오차 (원)</label><input type="number" step="10" min="0" data-k="cfg:diffTol" value="' + S4.cfg.diffTol + '"></div>';
+    html += '<div><label>수수료 차이 허용오차 (원)</label><input type="number" step="10" min="0" data-k="cfg:feeTol" value="' + S4.cfg.feeTol + '"></div>';
+    html += '</div>';
+    box.innerHTML = html;
+    Array.prototype.forEach.call(box.querySelectorAll('input'), function(inp){
+      inp.addEventListener('change', function(){
+        var p = inp.getAttribute('data-k').split(':');
+        var v = parseFloat(inp.value);
+        if (!isFinite(v) || v < 0) v = 0;
+        if (p[0] === 'rate') S4.rates[p[1]] = v;
+        else S4.cfg[p[1]] = v;
+        if (S4.sampleKey) loadSample4(S4.sampleKey === 'a' ? 0 : 1, true);
+        else if (S4.or.length) render4();
+      });
+    });
+  }
+
+  renderRates4();
+  Array.prototype.forEach.call(document.querySelectorAll('#samplebar4 .sbtn'), function(btn){
+    btn.addEventListener('click', function(){
+      loadSample4(parseInt(btn.getAttribute('data-s'), 10));
+    });
+  });
+  $('#mode4').addEventListener('change', function(e){
+    S4.mode = e.target.value;
+    if (S4.sampleKey) loadSample4(S4.sampleKey === 'a' ? 0 : 1, true);
+    else if (S4.or.length || S4.sr.length) render4();
+  });
+  $('#file4a').addEventListener('change', function(e){ readFile4(e.target.files && e.target.files[0], 'orders'); });
+  $('#file4b').addEventListener('change', function(e){ readFile4(e.target.files && e.target.files[0], 'settlement'); });
+  $('#btnDl4').addEventListener('click', download4);
+  $('#btnTop4').addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  ['#drop4a', '#drop4b'].forEach(function(sel, i){
+    var d4 = $(sel);
+    if (!d4) return;
+    ['dragenter', 'dragover'].forEach(function(ev){
+      d4.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); d4.classList.add('over'); });
+    });
+    ['dragleave', 'dragend', 'drop'].forEach(function(ev){
+      d4.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); d4.classList.remove('over'); });
+    });
+    d4.addEventListener('drop', function(e){
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) readFile4(f, i === 0 ? 'orders' : 'settlement');
+    });
+  });
+
   window.TRY_DEBUG = {
     classify: classify, analyze: analyze, loadOrdersText: loadOrdersText,
     ORDER_SAMPLES: ORDER_SAMPLES, INDUSTRIES: INDUSTRIES, IND_ORDER: IND_ORDER,
@@ -2286,7 +2898,15 @@
     base3: function(){ return S3.base; },
     setBase3: function(iso){ S3.base = iso; $('#base3').value = iso; if (S3.headers.length) render3(); },
     setTpl3: function(v){ S3.tpl = v; $('#tpl3').value = v; if (S3.headers.length) render3(); return S3.tpl; },
-    getTpl3: function(){ return S3.tpl; }
+    getTpl3: function(){ return S3.tpl; },
+    /* 탭 4 */
+    loadSample4: loadSample4, reconcile4: reconcile4, download4: download4,
+    out4: function(){ return S4.out; },
+    CP_SAMPLE_A: CP_SAMPLE_A, CP_SAMPLE_B: CP_SAMPLE_B,
+    ordersCsv4: ordersCsv4, settlesCsv4: settlesCsv4, loadText4: loadText4,
+    setMode4: function(m){ S4.mode = m; $('#mode4').value = m; if (S4.sampleKey) loadSample4(S4.sampleKey === 'a' ? 0 : 1, true); else if (S4.or.length) render4(); return S4.out.sum; },
+    setRate4: function(k, v){ S4.rates[k] = v; if (S4.sampleKey) loadSample4(S4.sampleKey === 'a' ? 0 : 1, true); return S4.out ? S4.out.sum : null; },
+    state4: function(){ return { or: S4.or.length, sr: S4.sr.length, mode: S4.mode, sample: S4.sampleKey }; }
   };
 })();
 </script>
