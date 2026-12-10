@@ -54,9 +54,10 @@
   .navlinks a{color:var(--ink2)}
   .navlinks a:hover{color:var(--accent);text-decoration:none}
   .navcta{background:var(--accent);color:#07120c !important;padding:8px 14px;border-radius:8px;
-    font-weight:700;font-size:13.5px}
+    font-weight:700;font-size:13.5px;white-space:nowrap}
   .navcta:hover{text-decoration:none;opacity:.92}
-  @media (max-width:760px){.navlinks a:not(.navcta){display:none}}
+  .navlang{font-size:13px;opacity:.85;white-space:nowrap}
+  @media (max-width:760px){.navlinks a:not(.navcta):not(.navlang){display:none}}
 
   header.hero{padding:clamp(48px,7vw,86px) 0 clamp(36px,5vw,60px);border-bottom:1px solid var(--line);
     background:radial-gradient(900px 340px at 18% -10%,rgba(74,222,128,.12),transparent 70%)}
@@ -144,6 +145,14 @@
 
   .inside{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   @media (max-width:800px){.inside{grid-template-columns:1fr}}
+
+  .guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .guide-card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;color:var(--ink)}
+  .guide-card:hover{border-color:var(--accent-line);text-decoration:none}
+  .guide-card .k{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .guide-card .t{font-size:16.5px;font-weight:700;margin:7px 0 7px;line-height:1.35}
+  .guide-card .d{font-size:13.5px;color:var(--mut);line-height:1.6}
   .tabs{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
   .tabs ol{margin:10px 0 0;padding-left:20px;color:var(--ink2);font-size:14px}
   .tabs li{margin-bottom:6px}
@@ -170,6 +179,8 @@
       <a href="#how">How it works</a>
       <a href="#demo">Try it</a>
       <a href="#pricing">Pricing</a>
+      <a href="/guides/en/">Guides</a>
+      <a class="navlang" href="/" hreflang="ko" lang="ko">한국어</a>
       <a class="navcta" href="#pricing">Get the kit</a>
     </div>
   </div>
@@ -384,6 +395,31 @@
   </div>
 </section>
 
+<section id="guides">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Free guides</p>
+      <h2>Two calculations, written out in full.</h2>
+      <p class="lead">The same logic as the workbooks, as two long reads — the month-end procedure for matching
+        orders to payouts, and the margin arithmetic behind break-even ROAS. No email, no account.</p>
+    </div>
+    <div class="guides">
+      <a class="guide-card" href="/guides/en/payout-reconciliation-checklist.html">
+        <div class="k">Payout reconciliation</div>
+        <div class="t">Your order log says $8,420. Your bank says $7,190.</div>
+        <div class="d">Which two exports to pull on Etsy, Shopify, Amazon and eBay, how to match them on order ID,
+          the fee math per platform, seven codes and a 12-step checklist.</div>
+      </a>
+      <a class="guide-card" href="/guides/en/true-margin-roas-guide.html">
+        <div class="k">Margin &amp; ads</div>
+        <div class="t">The break-even ROAS after fees, shipping and returns.</div>
+        <div class="d">Contribution margin per order, three worked examples, a returns allowance, and why a blended
+          3.0&times; hides the product that loses money.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap">
     <div class="section-head">
@@ -430,10 +466,16 @@
         <div style="font-weight:800;color:var(--ink);font-size:15px;margin-bottom:6px">no-office-work</div>
         <div>Spreadsheets for people who sell things.</div>
         <div style="margin-top:8px">Wooa · Business Registration No. 738-05-03771 · Representative: Ham Gayoung</div>
+        <div style="margin-top:10px">
+          <a href="/guides/en/payout-reconciliation-checklist.html">Payout reconciliation</a> ·
+          <a href="/guides/en/true-margin-roas-guide.html">True margin &amp; ROAS</a> ·
+          <a href="/guides/en/">All guides</a> ·
+          <a href="/" hreflang="ko" lang="ko">한국어</a>
+        </div>
       </div>
       <div style="text-align:right">
         <div><a href="mailto:212000@naver.com">212000@naver.com</a></div>
-        <div style="margin-top:6px">v1.0 · 2026-12-10</div>
+        <div style="margin-top:6px">v1.1 · 2026-12-11</div>
       </div>
     </div>
     <p class="small" style="margin-top:22px;max-width:70ch">This page describes digital spreadsheets. Every order,
