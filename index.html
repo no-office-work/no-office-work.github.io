@@ -7,7 +7,7 @@
 <meta name="description" content="스마트스토어·쿠팡 주문 파일을 원본 그대로 넣으면 매출·마진·정산표 1장과 확인이 필요한 50건만 남습니다. 원본은 복사본만, 실행은 대표님 PC에서. 1회 세팅 49,000원부터 · 완성본 키트 19,000원. 데모 3종 실제 실행 결과 공개.">
 <link rel="canonical" href="https://no-office-work.github.io/">
 
-<!-- 공유 카드(카카오톡·스레드·네이버·X) -->
+<!-- 공유 카드(SNS 미리보기) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="업무 자동화 세팅">
 <meta property="og:locale" content="ko_KR">
@@ -39,6 +39,8 @@
   a{color:inherit}
   img{display:block;max-width:100%;height:auto}
   .wrap{max-width:1042px;margin:0 auto;padding:0 20px}
+  /* 그리드·플렉스 자식의 min-width:auto 때문에 390px에서 2px 넘침 → 0으로 고정 */
+  .hero-grid>*, .shots2>*, .pgrid>*, .proof>*, .how>*, .kpis>*, .prob>*, .midcta .inner>*, .btns>*, .flowline>*{min-width:0}
   section{padding:72px 0}
   .tight{padding:56px 0}
   .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.12em;color:var(--teal);text-transform:uppercase}
