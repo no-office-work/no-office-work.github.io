@@ -185,7 +185,7 @@ footer .demo-note{background:var(--soft);border:1px solid var(--line);border-rad
   .eyebrow{color:var(--brand)}
   .crumbs,.crumbs a{color:var(--mut)}
   .crumbs a:hover{color:var(--brand)}
-  .crumbs span{color:#6f7a87}
+  .crumbs span{color:var(--mut)}
 
   article code{background:#1a2129;border-color:var(--line);color:#d5dbe2}
   pre{background:#080b0e;color:#e8eef7;border:1px solid var(--line)}
