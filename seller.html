@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>스마트스토어·쿠팡 셀러 주문·정산 자동화 — 월초 40분을 확인 50건으로</title>
-<meta name="description" content="스마트스토어·쿠팡·자사몰 주문 파일을 한 표로 합치고, 정산서와 대조해 차액·누락만 남깁니다. 가상 데이터 1,330행으로 실제 돌린 결과와 3단계 가격(12.9만 원부터) 공개. 확인은 사람이, 반복은 자동으로.">
+<meta name="description" content="스마트스토어·쿠팡·자사몰 주문 파일을 한 표로 합치고, 정산서와 대조해 차액·누락만 남깁니다. 가상 데이터 1,330행으로 실제 돌린 결과와 3단계 가격(4.9만 원부터) 공개. 확인은 사람이, 반복은 자동으로.">
 <link rel="canonical" href="https://no-office-work.github.io/seller.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="업무 자동화 세팅">
@@ -224,7 +224,7 @@
         <p class="muted" style="margin:10px 0 0;font-size:12.5px">
           <b>다만 이건 수식이 맞는지 확인하는 데 쓰는 양식입니다.</b> 스마트스토어 내려받기(주문·정산 파일 분리)·쿠팡 Wing 원본은
           컬럼 구성과 날짜·금액 표기가 달라서, 이 표에 넣으려면 매번 복사하며 맞추는 수고가 생깁니다.
-          <b>그 원본 파일을 손대지 않고 그대로 넣으면 자동으로 취합하고 정산 차액까지 뽑아 주는 것이 129,000원 세팅</b>입니다.
+          <b>그 원본 파일을 손대지 않고 그대로 넣으면 자동으로 취합하고 정산 차액까지 뽑아 주는 것이 49,000원 세팅</b>입니다.
         </p>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;min-width:220px">
@@ -346,18 +346,19 @@
 <section id="price" style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
     <div class="eyebrow">상품 · 가격</div>
-    <h2>1건으로 확인하고, 쓸 만하면 넓히는 3단계</h2>
+    <h2>1개 문제부터 확인하고, 쓸 만하면 정기 실행까지 넓히는 3단계</h2>
     <p class="lead" style="max-width:720px">먼저 작은 1건으로 결과를 보고 정하는 구성입니다. 부가세 포함 금액이며 계좌이체로 진행합니다.</p>
 
     <div class="grid g3" style="margin-top:24px">
-      <div class="price">
-        <div class="code">B1</div>
-        <h3>주문 정리 1건 파일럿</h3>
-        <div class="amount">129,000<small>원</small></div>
+      <div class="price rec">
+        <div class="recbadge">여기서 시작합니다</div>
+        <div class="code">1단계</div>
+        <h3>주문·정산 엑셀 자동 취합</h3>
+        <div class="amount">49,000<small>원</small></div>
         <div class="vat">부가세 포함 · 3영업일</div>
         <ul>
-          <li>채널 2곳 주문 취합 + 표준표 1개</li>
-          <li>중복·취소·반품 분리</li>
+          <li>채널 2곳 주문을 한 표로 취합 + 표준표 1개</li>
+          <li>중복·취소·반품 분리, 정산서 대조 차액·누락 추출</li>
           <li><b>내 PC에서 원클릭 실행</b> (실행 아이콘 더블클릭 / 엑셀 버튼 / 구글시트 메뉴 · 파이썬 설치 없음)</li>
           <li>결과 엑셀 또는 구글시트</li>
           <li>운영 안내서 + 통화 1회</li>
@@ -365,43 +366,44 @@
         </ul>
         <div class="who">이런 분께 · <b>정산이 안 맞는 이유</b>부터 확인하고 싶은 분</div>
       </div>
-      <div class="price rec">
-        <div class="recbadge">가장 많이 선택하는 구성</div>
-        <div class="code">B2</div>
-        <h3>자동화 3건 표준</h3>
-        <div class="amount">290,000<small>원</small></div>
+      <div class="price">
+        <div class="code">2단계</div>
+        <h3>문의·리뷰 자동 분류 + 답변 초안</h3>
+        <div class="amount">99,000<small>원</small></div>
         <div class="vat">부가세 포함 · 5영업일</div>
         <ul>
-          <li>취합 · 정산 대조 · 요약 리포트</li>
-          <li><b>정기 자동 실행</b> — 구글시트 시간 트리거(PC 꺼도 실행) 또는 윈도우 작업 스케줄러</li>
-          <li>실패 시 이메일·슬랙 알림</li>
-          <li>소스·주석·안내서 (대표님 소유)</li>
-          <li>통화 2회 · 납품 후 30일 하자 수정</li>
+          <li>문의·리뷰 <b>8유형</b> 분류 + 긴급·보통·낮음 우선순위</li>
+          <li>고객명·상품명·주문번호를 채운 <b>1차 답변 초안</b></li>
+          <li><b>자동 발송 없음</b> — 보내는 버튼은 대표님이 누릅니다</li>
+          <li>악성·비방은 초안 없이 사람 확인 목록으로</li>
+          <li>1개 채널 · 문의·리뷰 100건으로 규칙 조정</li>
+          <li>통화 1회 · 납품 후 30일 하자 수정</li>
         </ul>
-        <div class="who">이런 분께 · 매달 <b>2가지 이상</b> 반복하는 셀러</div>
+        <div class="who">이런 분께 · 같은 답장을 <b>매일 다시 쓰는</b> 셀러</div>
       </div>
 
       <div class="price">
-        <div class="code">B3</div>
-        <h3>콘텐츠 파이프라인</h3>
-        <div class="amount">390,000<small>원</small></div>
-        <div class="vat">부가세 포함 · 7영업일</div>
+        <div class="code">3단계</div>
+        <h3>정기 자동 실행 + 실패 알림</h3>
+        <div class="amount">190,000<small>원~</small></div>
+        <div class="vat">부가세 포함 · 5영업일</div>
         <ul>
-          <li>원고 템플릿·프롬프트 세트 (채널 2~3곳)</li>
-          <li>금지어·글자수·대가성 문구 자동 점검</li>
-          <li>사람 승인 구조의 예약 대기열</li>
+          <li>정해진 시각에 <b>알아서 실행</b> (작업 1개 기준)</li>
+          <li>구글시트 시간 트리거(PC 꺼도 실행) 또는 윈도우 작업 스케줄러</li>
+          <li>실패 시 이메일·슬랙 알림 + 실행 로그</li>
+          <li>소스·주석·안내서 (대표님 소유)</li>
           <li>통화 2회 · 납품 후 30일 하자 수정</li>
         </ul>
-        <div class="who">이런 분께 · 스토어 공지·블로그·SNS를 <b>꾸준히</b> 쓰는 셀러</div>
+        <div class="who">이런 분께 · 돌리는 걸 <b>자꾸 잊는</b> 반복 업무가 있는 셀러</div>
       </div>
     </div>
 
     <div class="card" style="margin-top:16px">
       <h3>실행 방식 — 어느 쪽으로 받으실지 정합니다</h3>
       <p class="muted" style="margin:0 0 8px">"자동 실행"이라는 말만 적으면 오해가 생깁니다. 아래 중 하나로 정하고, 같은 문장을 계약서(작업범위 확인서)에 적습니다.</p>
-      <div class="rowline"><span><b>단발·수동 실행형</b> (129,000원)</span><b>바탕화면 아이콘 더블클릭 · 엑셀 버튼 · 구글시트 메뉴</b></div>
+      <div class="rowline"><span><b>단발·수동 실행형</b> (1·2단계 · 49,000 / 99,000원)</span><b>바탕화면 아이콘 더블클릭 · 엑셀 버튼 · 구글시트 메뉴</b></div>
       <div class="rowline"><span>파이썬·프로그램 별도 설치</span><b>필요 없음 (실행 파일·매크로로 세팅)</b></div>
-      <div class="rowline"><span><b>정기 자동 실행형</b> (290,000원~)</span><b>구글시트 + Apps Script 트리거 (PC 꺼도 실행)</b></div>
+      <div class="rowline"><span><b>정기 자동 실행형</b> (3단계 · 190,000원~)</span><b>구글시트 + Apps Script 트리거 (PC 꺼도 실행)</b></div>
       <div class="rowline"><span>PC에서 돌려야 하는 작업</span><b>윈도우 작업 스케줄러 원격 세팅</b></div>
       <div class="rowline"><span>실패했을 때</span><b>이메일·슬랙 알림 + 실행 로그 한 줄</b></div>
     </div>
@@ -413,7 +415,7 @@
         <div class="rowline"><span>증빙</span><b>지출증빙용 현금영수증</b></div>
         <div class="rowline"><span>세금계산서</span><b>발행 가능 여부 확인 후 안내</b></div>
         <div class="rowline"><span>환불</span><b>착수 전 100% · 착수 후 50%</b></div>
-        <p class="muted" style="margin:10px 0 0">결제는 착수금과 잔금으로 나눕니다. 처음이라 부담되면 <b>B1 파일럿</b>으로 시작하세요.</p>
+        <p class="muted" style="margin:10px 0 0">결제는 착수금과 잔금으로 나눕니다. 처음이라 부담되면 <b>1단계(49,000원)</b>로 시작하세요.</p>
       </div>
       <div class="warnbox">
         <h3>만들지 않는 자동화</h3>
@@ -468,7 +470,7 @@
       </details>
       <details>
         <summary>"자동 실행"이 정확히 어떻게 도나요? 파이썬을 설치해야 하나요?</summary>
-        <p>두 가지 중에서 정합니다. <b>단발·수동 실행형(129,000원)</b>은 바탕화면 실행 아이콘을 더블클릭하거나 엑셀 버튼·구글시트 메뉴를 누르면 돌아가고, 실행 파일·매크로로 만들어 드리므로 <b>파이썬을 따로 설치하지 않아도</b> 됩니다. <b>정기 자동 실행형(290,000원~)</b>은 구글시트 + Apps Script 시간 트리거로 <b>PC가 꺼져 있어도</b> 정해진 시각에 돌고, 실패하면 이메일·슬랙으로 알려 줍니다. 주문 파일이 대표님 PC 폴더에만 있으면 윈도우 작업 스케줄러를 원격으로 세팅합니다.</p>
+        <p>두 가지 중에서 정합니다. <b>단발·수동 실행형(1·2단계)</b>은 바탕화면 실행 아이콘을 더블클릭하거나 엑셀 버튼·구글시트 메뉴를 누르면 돌아가고, 실행 파일·매크로로 만들어 드리므로 <b>파이썬을 따로 설치하지 않아도</b> 됩니다. <b>정기 자동 실행형(3단계 · 190,000원~)</b>은 구글시트 + Apps Script 시간 트리거로 <b>PC가 꺼져 있어도</b> 정해진 시각에 돌고, 실패하면 이메일·슬랙으로 알려 줍니다. 주문 파일이 대표님 PC 폴더에만 있으면 윈도우 작업 스케줄러를 원격으로 세팅합니다.</p>
       </details>
       <details>
         <summary>스마트스토어 화면이 바뀌면 망가지나요?</summary>

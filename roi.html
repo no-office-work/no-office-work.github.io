@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>업무 자동화 도입 판단 — 구축비가 몇 달이면 본전인지 계산</title>
-<meta name="description" content="반복 업무 시간을 넣으면 월·연 절감 시간과 구축비 회수 개월을 계산합니다. 3개월 안에 회수되지 않으면 파일럿만 권합니다. 소상공인·1인 사업자용 도입 판단 페이지.">
+<meta name="description" content="반복 업무 시간을 넣으면 월·연 절감 시간과 구축비 회수 개월을 계산합니다. 3개월 안에 회수되지 않으면 1단계만 권합니다. 소상공인·1인 사업자용 도입 판단 페이지.">
 <link rel="canonical" href="https://no-office-work.github.io/roi.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="업무 자동화 세팅">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="자동화 구축비, 몇 달이면 본전인가 — 3분 계산">
-<meta property="og:description" content="1회 소요 시간·반복 횟수·시간 가치를 넣으면 회수 개월이 나옵니다. 3개월 규칙으로 파일럿/표준/보류를 판단합니다.">
+<meta property="og:description" content="1회 소요 시간·반복 횟수·시간 가치를 넣으면 회수 개월이 나옵니다. 3개월 규칙으로 1단계·3단계·보류를 판단합니다.">
 <meta property="og:image" content="https://no-office-work.github.io/og-image.png">
 <meta property="og:url" content="https://no-office-work.github.io/roi.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -127,7 +127,7 @@
 <header class="hero">
   <div class="wrap">
     <div class="eyebrow">도입 판단 · ROI</div>
-    <h1>구축비 29만 원,<br><span>몇 달이면 본전</span>인지 먼저 계산합니다</h1>
+    <h1>구축비 19만 원,<br><span>몇 달이면 본전</span>인지 먼저 계산합니다</h1>
     <p class="lead">
       자동화는 “하면 좋은 것”이 아니라 <b>계산이 맞을 때만</b> 하는 일입니다.
       지금 반복하는 일의 시간과 횟수만 넣으면, 아끼는 시간과 구축비 회수 개월이 나옵니다.
@@ -178,7 +178,7 @@
         <div class="rowline"><span>지금 쓰는 시간</span><b id="rNow">0시간/월</b></div>
         <div class="rowline"><span>아끼는 시간</span><b id="rSaveYear">0시간/년</b></div>
         <div class="rowline"><span>그 시간의 값 (참고)</span><b id="rMoney">0원/년</b></div>
-        <div class="rowline"><span>표준 구성(29만 원) 회수</span><b id="rPayback">—</b></div>
+        <div class="rowline"><span>3단계 구성(19만 원) 회수</span><b id="rPayback">—</b></div>
         <div class="verdict" id="rVerdict">
           <b>—</b>
         </div>
@@ -230,8 +230,8 @@
 <section style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
     <div class="eyebrow">예시 계산</div>
-    <h2>같은 29만 원이라도, 상황에 따라 답이 갈립니다</h2>
-    <p class="muted" style="max-width:720px">아래는 설명을 위한 예시 계산입니다. 실제 수치가 아니라, 어떤 경우에 큰 상품을 권하고 어떤 경우에 파일럿만 권하는지 보여 주기 위한 값입니다.</p>
+    <h2>같은 19만 원이라도, 상황에 따라 답이 갈립니다</h2>
+    <p class="muted" style="max-width:720px">아래는 설명을 위한 예시 계산입니다. 실제 수치가 아니라, 어떤 경우에 3단계를 권하고 어떤 경우에 1단계만 권하는지 보여 주기 위한 값입니다.</p>
     <div class="grid g3" style="margin-top:20px">
       <div class="card scenario">
         <div class="n">예시 A</div>
@@ -240,8 +240,8 @@
         <div class="r">
           월 절감 1.9시간 · 연 22.4시간<br>
           연 환산 336,000원<br>
-          <b>29만 원 회수 약 10.4개월</b><br>
-          <span class="muted">→ 3개월 규칙에 걸립니다. <b>B1 파일럿(12.9만 원)</b>부터.</span>
+          <b>19만 원 회수 약 6.8개월</b><br>
+          <span class="muted">→ 3개월 규칙에 걸립니다. <b>1단계(4.9만 원)</b>로는 약 1.8개월이라 그것부터.</span>
         </div>
       </div>
       <div class="card scenario">
@@ -251,8 +251,8 @@
         <div class="r">
           월 절감 12시간 · 연 144시간<br>
           연 환산 1,728,000원<br>
-          <b>29만 원 회수 약 2.0개월</b><br>
-          <span class="muted">→ 3개월 안에 회수. <b>B2 표준</b>이 맞습니다.</span>
+          <b>9.9만 원 회수 1개월 이내</b><br>
+          <span class="muted">→ 3개월 안에 회수. <b>2단계</b>가 맞습니다.</span>
         </div>
       </div>
       <div class="card scenario">
@@ -262,7 +262,7 @@
         <div class="r">
           월 절감 9시간 · 연 108시간<br>
           연 환산 2,700,000원<br>
-          <b>39만 원 회수 약 1.7개월</b><br>
+          <b>19만 원 회수 1개월 이내</b><br>
           <span class="muted">→ 회수는 빠르지만, 발행은 사람이 눌러야 합니다. 자동 발행은 넣지 않습니다.</span>
         </div>
       </div>
@@ -278,8 +278,8 @@
     <div class="grid g2" style="margin-top:18px">
       <div class="card">
         <ol class="flow">
-          <li><b>월 절감이 2시간 미만이면 파일럿만</b>구축비를 크게 쓰기 전에 1건으로 결과부터 봅니다.</li>
-          <li><b>3개월 안에 회수되지 않으면 보류</b>또는 파일럿으로 범위를 좁힙니다. 억지로 맞추지 않습니다.</li>
+          <li><b>월 절감이 2시간 미만이면 1단계만</b>구축비를 크게 쓰기 전에 1건으로 결과부터 봅니다.</li>
+          <li><b>3개월 안에 회수되지 않으면 보류</b>또는 1단계로 범위를 좁힙니다. 억지로 맞추지 않습니다.</li>
           <li><b>오류가 돈으로 이어지는 일이면 시간과 따로 봅니다</b>정산 누락·환불 오처리처럼 건당 손실이 큰 일은 절감 시간이 적어도 검토할 값이 있습니다.</li>
         </ol>
       </div>
@@ -340,7 +340,7 @@
       wage=document.getElementById("iWage"), left=document.getElementById("iLeft"),
       leftTxt=document.getElementById("leftTxt");
   if(!min || !left) return;
-  var COST=290000, COST_B1=129000;
+  var COST=190000, COST_B1=49000;
   function n(el){ var v=parseFloat(el.value); return (isFinite(v)&&v>0)?v:0; }
   function f(x,d){ var p=d?10:1; return (Math.round(x*p)/p).toLocaleString("ko-KR"); }
   function calc(){
@@ -364,14 +364,14 @@
       cls="v-low"; head="계산이 되지 않습니다";
       body="시간이나 횟수, 시간당 값을 넣어 주세요.";
     } else if(payback <= 3){
-      cls="v-good"; head="기준을 넘습니다 — 표준 구성(B2·29만 원)을 검토할 만합니다";
+      cls="v-good"; head="기준을 넘습니다 — 3단계 구성(19만 원)을 검토할 만합니다";
       body="3개월 안에 회수가 되는 계산입니다. 다만 먼저 1건을 실제 파일로 검증하고, 그 결과를 보고 범위를 넓히는 순서를 권합니다.";
     } else if(payback <= 6){
-      cls="v-mid"; head="애매합니다 — 파일럿(B1·12.9만 원)부터";
-      body="회수 " + f(payback,1) + "개월은 3개월 기준을 넘습니다. 1건만 먼저 자동화해 결과를 보고, 남는 반복이 2가지 이상일 때 넓히는 편이 안전합니다. 파일럿 기준으로는 약 " + (paybackB1? f(paybackB1,1) : "—") + "개월입니다.";
+      cls="v-mid"; head="애매합니다 — 1단계(4.9만 원)부터";
+      body="회수 " + f(payback,1) + "개월은 3개월 기준을 넘습니다. 1건만 먼저 자동화해 결과를 보고, 남는 반복이 2가지 이상일 때 넓히는 편이 안전합니다. 1단계 기준으로는 약 " + (paybackB1? f(paybackB1,1) : "—") + "개월입니다.";
     } else {
       cls="v-low"; head="지금은 크게 쓰지 않는 게 맞습니다";
-      body="회수 " + f(payback,1) + "개월은 이 일 하나로 구축비를 정당화하기 어렵습니다. 파일럿 기준 " + (paybackB1? f(paybackB1,1) : "—") + "개월이니, 12.9만 원 1건으로만 확인하거나 다른 반복 업무와 묶어서 다시 계산해 보세요.";
+      body="회수 " + f(payback,1) + "개월은 이 일 하나로 구축비를 정당화하기 어렵습니다. 1단계 기준 " + (paybackB1? f(paybackB1,1) : "—") + "개월이니, 4.9만 원 1건으로만 확인하거나 다른 반복 업무와 묶어서 다시 계산해 보세요.";
     }
     box.className = "verdict " + cls;
     box.innerHTML = "<b>"+head+"</b>"+body;
