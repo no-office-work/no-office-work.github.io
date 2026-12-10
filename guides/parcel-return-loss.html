@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반품·교환 왕복 택배비, 어디서 새는지 점검하는 방법 (월 1회 30분)</title>
+<meta name="description" content="반품 한 건에 실제로 드는 비용은 왕복 운임만이 아닙니다. 반품 원장 9칸으로 청구금액과 실제 운임의 차이를 모으고, 표본 20건으로 누수 지점 6곳을 확인하는 절차. 계산 예시 2건과 반품률을 마진에 넣는 식까지 정리했습니다.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/parcel-return-loss.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="반품·교환 왕복 택배비, 어디서 새는지 점검하는 방법">
+<meta property="og:description" content="반품 원장 9칸 + 표본 20건. 청구되지 않은 추가비와 재발송 운임을 찾는 순서.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/parcel-return-loss.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="반품·교환 왕복 택배비, 어디서 새는지 점검하는 방법">
+<meta name="twitter:description" content="반품 화면 금액이 받아야 할 전액이 아닐 수 있습니다. 6개 지점과 점검 순서.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="guide.css">
+<style>
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "반품·교환 왕복 택배비, 어디서 새는지 점검하는 방법 (월 1회 30분)",
+      "description": "반품 원장으로 청구금액과 실제 운임의 차이를 모으고 표본 대조로 누수 지점을 확인하는 절차.",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "ko-KR",
+      "author": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
+      "publisher": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/parcel-return-loss.html"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "반품 배송비는 누가 부담하나요?", "acceptedAnswer": {"@type": "Answer", "text": "단순변심이면 반환에 필요한 비용은 소비자 부담이고(전자상거래법 제18조 제9항), 상품 하자·오배송이면 통신판매업자 부담입니다(같은 조 제10항). 플랫폼은 접수 사유로 부담 주체를 나누고, 구매자 부담 건만 반품배송비를 자동 청구합니다."}},
+        {"@type": "Question", "name": "반품 화면에 뜬 금액을 그대로 받으면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 제주·도서산간 추가 배송비와 수량별·구간별 배송비는 자동 청구 대상이 아닙니다. 자동 청구액과 내가 설정한 배송비를 대조해 차액을 기타반품비용으로 청구하거나 구매자와 협의해야 합니다."}},
+        {"@type": "Question", "name": "교환은 반품과 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "교환은 회수 운임과 재발송 운임이 각각 발생합니다. 판매자 귀책이면 둘 다 판매자 부담이고, 구매자 귀책이면 왕복 기준으로 청구합니다. 재발송 운임을 빠뜨리면 한 건당 운임 한 번을 그대로 부담하게 됩니다."}},
+        {"@type": "Question", "name": "반품률은 어떻게 마진에 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "건당 기대비용으로 계산합니다. 반품률 × 왕복 운임 + 반품률 × 재판매 감액률을 건당 마진에서 빼면 됩니다. 예를 들어 반품률 5%, 왕복 운임 6,000원이면 건당 300원이 반품 비용으로 미리 빠집니다."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="/"><span class="sq">자</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a href="/">홈</a>
+      <a href="/office.html">사무·소상공인</a>
+      <a href="/logistics.html">택배비 진단</a>
+      <a href="/guides/">실전 가이드</a>
+      <a href="/checklist.html">무료 체크리스트</a>
+    </div>
+    <a class="navcta" href="/logistics.html#calc">무료 간이 점검</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>반품 택배비 누수</div>
+    <div class="eyebrow" style="margin-top:12px">실전 가이드 · 물류·반품</div>
+    <h1>반품 한 건에 드는 돈은<br>왕복 운임만이 아닙니다</h1>
+    <p class="lead">
+      반품 화면에 뜬 금액을 그대로 받고 있다면, 받을 수 있었던 돈을 매달 조금씩 놓치고 있을 수 있습니다.
+      이 글은 <b>반품 원장 9칸</b>을 만들어 <b>청구된 금액과 실제 발생 운임의 차이</b>를 모으고,
+      표본 20건으로 어디서 새는지 확인하는 절차를 다룹니다. 월 1회 30분이면 됩니다.
+    </p>
+    <div class="meta">
+      <span>✓ 원장 9칸 + 표본 20건</span>
+      <span>✓ 계산 예시 2건</span>
+      <span>✓ 읽는 데 약 7분</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="tip">
+      <b>결론 3줄</b>
+      ① 반품 비용은 <b>회수 운임 · 재발송 운임 · 도서산간 차액 · 재판매 감액</b> 네 가지로 나뉩니다. 왕복 운임만 보면 나머지 셋을 놓칩니다.<br>
+      ② 반품 화면의 자동 청구액은 <b>받아야 할 전액이 아닙니다.</b> 제주·도서산간 추가비, 수량별·구간별 배송비는 자동 청구에서 빠집니다.<br>
+      ③ 전 건을 계산하지 말고 <b>표본 20건</b>만 대조하세요. 유형과 건수가 보이면 어디를 고칠지 정해집니다.
+    </div>
+
+    <h2 id="toc" style="margin-top:26px">목차</h2>
+    <ul class="toc">
+      <li><a href="#cost">1. 반품 한 건의 비용 네 가지</a></li>
+      <li><a href="#who">2. 누가 내는지는 사유로 갈립니다</a></li>
+      <li><a href="#ledger">3. 반품 원장 9칸</a></li>
+      <li><a href="#sample">4. 표본 20건 대조 순서</a></li>
+      <li><a href="#example">5. 계산 예시 2건</a></li>
+      <li><a href="#leak">6. 새는 지점 6곳</a></li>
+      <li><a href="#rate">7. 반품률을 마진에 넣는 식</a></li>
+      <li><a href="#routine">8. 월 1회 30분 점검 루틴</a></li>
+      <li><a href="#free">9. 무료 점검과 진단</a></li>
+      <li><a href="#faq">10. 자주 묻는 질문</a></li>
+      <li><a href="#source">출처</a></li>
+    </ul>
+
+    <h2 id="cost">1. 반품 한 건의 비용 네 가지</h2>
+    <p>
+      “반품 배송비 3,000원”이라고 적혀 있어도, 그 반품으로 실제 나가는 돈은 그보다 큽니다.
+      네 가지를 따로 계산해야 진짜 비용이 보입니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>항목</th><th>무엇인가</th><th>누가 부담하나</th><th>놓치기 쉬운 이유</th></tr></thead>
+        <tbody>
+          <tr><td><b>회수 운임</b></td><td>판매자가 고객에게서 상품을 받아오는 운임</td><td>사유에 따라 구매자/판매자</td><td>청구서에 별도 행으로 안 보일 때가 있음</td></tr>
+          <tr><td><b>재발송 운임</b></td><td>교환으로 다시 보내는 운임</td><td>판매자 귀책이면 판매자</td><td>교환 건에서 가장 자주 빠짐</td></tr>
+          <tr><td><b>도서산간 차액</b></td><td>제주·섬에서 오가는 추가 항공료·도선료</td><td>구매자 귀책이면 회수 대상</td><td>자동 청구에서 빠짐</td></tr>
+          <tr><td><b>재판매 감액</b></td><td>개봉·사용 흔적으로 다시 팔 때 깎이는 금액, 또는 폐기</td><td>판매자</td><td>표에 안 적혀 “비용”으로 안 보임</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      이 넷 중 <b>회수·재발송·도서산간</b>은 청구서와 반품 화면에 흔적이 남습니다. 반면 <b>재판매 감액</b>은
+      아무 데도 적히지 않아 “이번 달 택배비”에는 안 나오고 “이번 달 마진”에서만 사라집니다.
+      그래서 반품 점검은 청구서만 봐서는 절반밖에 안 됩니다.
+    </p>
+
+    <h2 id="who">2. 누가 내는지는 사유로 갈립니다</h2>
+    <p>
+      반품비를 정할 때 기준은 두 층입니다. 법이 정한 최소선과, 플랫폼이 정한 청구 절차입니다.
+      법을 넘는 청구는 약관으로도 정당화되지 않고, 플랫폼 절차를 모르면 받을 수 있는 돈도 못 받습니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>구분</th><th>내용</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>청약철회 기간</td><td>계약 내용을 받은 날부터 <b>7일</b></td><td>전자상거래법 제17조 제1항</td></tr>
+          <tr><td>표시·광고와 다른 경우</td><td>공급받은 날부터 3개월, 안 날부터 30일</td><td>전자상거래법 제17조 제3항</td></tr>
+          <tr><td>단순변심</td><td>반환에 필요한 비용은 <b>소비자 부담</b>. 위약금·손해배상 청구 불가</td><td>전자상거래법 제18조 제9항</td></tr>
+          <tr><td>하자·오배송</td><td>반환에 필요한 비용은 <b>판매자 부담</b></td><td>전자상거래법 제18조 제10항</td></tr>
+          <tr><td>청구 범위</td><td>반환에 필요한 <b>배송비용만</b>. 인건비·포장비·검수비 명목 공제 불가</td><td>공정위 답변(소비자24)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      플랫폼은 접수 사유로 부담 주체를 나눕니다. 스마트스토어 기준으로 <b>구매자 부담</b>은
+      구매의사 취소·색상·사이즈 변경·단순 변심이고, 이때 상품에 등록된 반품배송비가 자동 청구됩니다.
+      <b>판매자 부담</b>은 파손·불량·오배송·배송지연 등이고, 이때는 자동 청구되지 않습니다.
+    </p>
+    <div class="note">
+      <b>사유가 잘못 접수되면 청구가 열리지 않습니다</b>
+      판매자 부담 사유로 접수된 건은 반품배송비가 자동 청구되지 않습니다. 구매자 부담으로 바꾸면 청구가 열리지만,
+      구매자에게 알림이 가고 협의가 필요합니다. 사유를 바꾸는 일은 <b>사실관계가 분명할 때만</b> 해야 합니다.
+    </div>
+
+    <h2 id="ledger">3. 반품 원장 9칸</h2>
+    <p>
+      반품 점검이 매번 처음부터 시작되는 이유는 <b>기록이 없기 때문</b>입니다. 아래 9칸짜리 표를 한 장 만들어 두면,
+      다음 달부터는 새 행만 추가하면 됩니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>열</th><th>무엇을 적나</th><th>어디서 가져오나</th></tr></thead>
+        <tbody>
+          <tr><td>① 주문번호</td><td>플랫폼 주문번호</td><td>주문 관리 화면</td></tr>
+          <tr><td>② 상품·옵션</td><td>어떤 상품이 반품됐는지</td><td>주문 상세</td></tr>
+          <tr><td>③ 반품 사유</td><td>접수된 사유 그대로</td><td>반품 관리 화면</td></tr>
+          <tr><td>④ 부담 주체</td><td>구매자 / 판매자</td><td>사유 기준으로 판정</td></tr>
+          <tr><td>⑤ 청구 방식</td><td>지금결제함·환불금 공제·직접 송금</td><td>구매자가 선택한 값</td></tr>
+          <tr><td>⑥ 청구 금액</td><td>실제로 청구된 반품 배송비</td><td>반품 관리 화면</td></tr>
+          <tr><td>⑦ 실제 운임</td><td>회수 + (교환이면) 재발송</td><td>택배 청구서</td></tr>
+          <tr><td>⑧ 차액</td><td>⑦ − ⑥ (수식)</td><td>계산</td></tr>
+          <tr><td>⑨ 재판매</td><td>정상 판매 / 감액 판매 / 폐기</td><td>검수 결과</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <pre><code>H2  차액   =IFERROR(G2-F2,"")          ← 양수면 내가 더 부담한 금액
+I2  재판매 = 목록에서 선택            ← 정상 / 감액 / 폐기
+요약        =SUMIFS(H:H, D:D, "구매자") ← 구매자 귀책에서 못 받은 합계</code></pre>
+    <p>
+      차액이 <b>양수</b>면 청구한 금액보다 실제로 나간 운임이 크다는 뜻입니다. <b>음수</b>면 더 받은 것이니
+      그대로 두면 나중에 분쟁이 됩니다. 반품 원장의 목적은 <b>양수 행을 찾는 것</b>입니다.
+    </p>
+    <p class="small">
+      반품 사유·청구 방식의 화면 이름은 서비스 개편에 따라 바뀔 수 있습니다. 청구 전에 판매자센터의 반품관리 화면에서
+      그 주문의 사유와 결제 방식을 직접 확인하세요.
+    </p>
+
+    <h2 id="sample">4. 표본 20건 대조 순서</h2>
+    <div class="steps">
+      <div class="st"><div class="n">1</div><div class="t">표본 20건</div><div class="d">구매자 귀책 10건 + 판매자 귀책 5건 + 제주·도서 5건으로 일부러 섞습니다.</div></div>
+      <div class="st"><div class="n">2</div><div class="t">운임 확인</div><div class="d">택배 청구서에서 그 주문의 회수·재발송 운임을 찾습니다.</div></div>
+      <div class="st"><div class="n">3</div><div class="t">차액 계산</div><div class="d">청구 금액과 비교해 차액을 적고, 유형을 붙입니다.</div></div>
+    </div>
+    <ol class="flow">
+      <li><b>구매자 귀책 10건</b> — 자동 청구액이 설정한 반품배송비와 같은지 봅니다. 다르면 설정 문제입니다.</li>
+      <li><b>판매자 귀책 5건</b> — 회수·재발송 운임이 실제로 나갔는지 확인합니다. 나갔는데 청구할 수 없는 건이면, 원인(포장·검수)을 적습니다.</li>
+      <li><b>제주·도서 5건</b> — 추가비가 청구서에 있고, 고객에게 청구되지 않았는지 봅니다. 여기가 가장 자주 비는 곳입니다.</li>
+      <li><b>교환 건</b> — 회수만 계산하고 재발송을 빠뜨리지 않았는지 확인합니다.</li>
+      <li><b>유형별로 건수를 셉니다</b> — 금액보다 건수가 먼저입니다. 건수가 보이면 고칠 곳이 정해집니다.</li>
+    </ol>
+    <div class="warn">
+      <b>표본 결과를 “업체 잘못”으로 단정하지 마세요</b>
+      차액의 상당 부분은 청구 오류가 아니라 <b>내 배송비 설정</b>과 <b>자동 청구 제외 항목</b>에서 생깁니다.
+      원인을 나눠 보지 않으면, 업체에 문의했다가 “설정대로 청구했습니다”라는 답만 받게 됩니다.
+    </div>
+
+    <h2 id="example">5. 계산 예시 2건</h2>
+    <p>아래는 구조를 보여 주기 위한 <b>예시</b>입니다. 실제 금액은 주문 조건과 계약에 따라 다릅니다.</p>
+    <h3>예시 A — 구매자 귀책 전체 반품, 제주 주소</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>항목</th><th class="num">금액</th><th>처리</th></tr></thead>
+        <tbody>
+          <tr><td>상품가</td><td class="num">25,000원</td><td>환불 대상</td></tr>
+          <tr><td>최초 배송비</td><td class="num">3,000원</td><td>회수 대상(왕복 1)</td></tr>
+          <tr><td>반품 배송비</td><td class="num">3,000원</td><td>회수 대상(왕복 2)</td></tr>
+          <tr><td>제주 추가 배송비</td><td class="num">4,000원</td><td><b>자동 청구 안 됨</b> → 기타반품비용/협의</td></tr>
+          <tr><td>자동 회수액</td><td class="num">6,000원</td><td>28,000 − 6,000 = <b>22,000원 환불</b></td></tr>
+          <tr><td>추가 회수 시</td><td class="num">최대 10,000원</td><td>제주 4,000원까지 받으면 <b>18,000원 환불</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">제주 4,000원을 청구하지 못하면, 그 반품 한 건으로 줄어드는 마진은 왕복 6,000원 + 4,000원입니다.</p>
+
+    <h3>예시 B — 판매자 귀책 파손, 교환</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>항목</th><th class="num">금액</th><th>부담</th><th>원장에 적는 곳</th></tr></thead>
+        <tbody>
+          <tr><td>회수 운임</td><td class="num">3,000원</td><td>판매자</td><td>⑦ 실제 운임</td></tr>
+          <tr><td>재발송 운임</td><td class="num">3,000원</td><td>판매자</td><td>⑦ 실제 운임</td></tr>
+          <tr><td>합계</td><td class="num">6,000원</td><td>회수 불가</td><td>⑥ 청구 금액 0원 → ⑧ 차액 6,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      판매자 귀책은 받을 수 없으니 <b>판단 기준</b>이 필요합니다. 같은 상품에서 파손이 반복되면
+      포장·검수 절차를 고치는 것이 유일한 해법이고, 반품비를 구매자에게 돌리는 방식은 법에서 막힙니다.
+      원장에 이 유형을 쌓아 두면 “어느 상품의 포장을 먼저 고칠지”가 숫자로 보입니다.
+    </p>
+
+    <h2 id="leak">6. 새는 지점 6곳</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>지점</th><th>왜 새는가</th><th>확인</th><th>조치</th></tr></thead>
+        <tbody>
+          <tr><td>① 도서산간 추가비</td><td>자동 청구에서 빠짐</td><td>제주·섬 주문의 청구서 행</td><td>기타반품비용 설정 또는 협의</td></tr>
+          <tr><td>② 수량별·구간별 배송비</td><td>자동 청구 대상이 아님</td><td>설정 방식과 청구액 대조</td><td>차액을 별도 청구</td></tr>
+          <tr><td>③ 무료배송 반품</td><td>최초 배송비를 내가 대신 낸 것</td><td>부분 반품 주문의 차감액</td><td>배송비 정책에 반영</td></tr>
+          <tr><td>④ 교환 재발송</td><td>회수만 계산하고 재발송을 잊음</td><td>교환 건의 실제 운임 2회</td><td>원장 ⑦에 두 번 적기</td></tr>
+          <tr><td>⑤ 사유 오접수</td><td>판매자 부담으로 접수돼 청구 자체가 안 열림</td><td>접수 사유와 실제 원인</td><td>사실관계 확인 후 사유 정정</td></tr>
+          <tr><td>⑥ 순서 실수</td><td>환불보류 해제·반품 완료 후 금액 변경 불가</td><td>처리 순서</td><td>완료 전에 청구액 확정</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      여섯 중 <b>⑤·⑥</b>은 되돌릴 수 없는 실수입니다. 환불보류를 해제하면 기존 반품배송비가 0원으로 바뀔 수 있고,
+      반품 완료 처리 후에는 금액을 다시 설정할 수 없습니다. 결제 방식은 구매자가 고르는 값이라
+      판매자가 임의로 환불금 공제로 바꿀 수도 없습니다.
+    </p>
+    <div class="tip">
+      <b>기타반품비용에도 한도가 있습니다</b>
+      스마트스토어 기준으로 기타반품비용은 상품주문번호별 <b>배송비 제외 결제금액의 50%</b>를 넘길 수 없고,
+      구매자 귀책일 때만 보류 설정이 가능합니다. 회수 목적으로 반품비를 크게 잡는 접근은 이 한도에서 막힙니다.
+    </div>
+
+    <h2 id="rate">7. 반품률을 마진에 넣는 식</h2>
+    <p>
+      반품은 “가끔 나는 사고”가 아니라 <b>건당 기대비용</b>입니다. 반품률을 곱해 마진에서 미리 빼 두면,
+      반품이 몰리는 달에도 가격을 급하게 고치지 않아도 됩니다.
+    </p>
+    <pre><code>건당 반품 비용 = 반품률 × 왕복 운임 + 반품률 × 재판매 감액
+건당 실마진   = 판매가 − 원가 − 수수료 − 배송비 − 건당 반품 비용
+
+예) 반품률 5% · 왕복 운임 6,000원 · 감액 8,000원
+    → 0.05 × 6,000 + 0.05 × 8,000 = 700원/건</code></pre>
+    <p>
+      이 계산에서 중요한 것은 <b>반품률을 실제 값으로 쓰는 것</b>입니다. 체감으로 “10%쯤”이라고 잡으면
+      실제보다 크거나 작아져서, 가격을 잘못 정하게 됩니다. 반품 원장이 있으면 이 값이 자동으로 나옵니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>반품률</th><th class="num">왕복 6,000원일 때 건당</th><th class="num">왕복 10,000원일 때 건당</th></tr></thead>
+        <tbody>
+          <tr><td>2%</td><td class="num">120원</td><td class="num">200원</td></tr>
+          <tr><td>5%</td><td class="num">300원</td><td class="num">500원</td></tr>
+          <tr><td>10%</td><td class="num">600원</td><td class="num">1,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      위 표는 왕복 운임만 계산한 값입니다. 재판매 감액을 넣으면 더 커집니다.
+      반품률을 낮추는 일은 상품·포장·상세페이지의 문제이고, 회수하는 일은 청구 절차의 문제입니다. 둘을 섞으면 어느 쪽도 개선되지 않습니다.
+    </p>
+
+    <h2 id="routine">8. 월 1회 30분 점검 루틴</h2>
+    <ol class="flow">
+      <li><b>지난달 반품 목록을 내려받습니다 (5분)</b> — 반품 원장 9칸에 옮겨 적거나 붙여 넣습니다.</li>
+      <li><b>차액 양수 행만 골라냅니다 (5분)</b> — <code>SUMIFS</code>로 유형별 합계를 봅니다.</li>
+      <li><b>표본 20건을 대조합니다 (10분)</b> — 구매자 귀책 10 · 판매자 귀책 5 · 제주·도서 5.</li>
+      <li><b>유형별 건수를 적습니다 (5분)</b> — “도서산간 미청구 3건”, “교환 재발송 2건”처럼.</li>
+      <li><b>이번 달에 고칠 것 하나를 정합니다 (5분)</b> — 전부 고치려 하면 아무것도 안 고쳐집니다.</li>
+    </ol>
+    <p>
+      매달 같은 표를 쓰면 <b>지난달과 비교</b>할 수 있습니다. 비교가 시작되면 “이번 달이 왜 늘었나”라는 질문에
+      감이 아니라 숫자로 답할 수 있습니다.
+    </p>
+
+    <h2 id="free">9. 무료 점검과 진단</h2>
+    <p>
+      월 출고 건수·평균 운임·반품 건수를 넣으면, 반품 축에서 점검할 여지가 얼마쯤인지 범위로 보여 줍니다.
+      파일을 서버로 보내지 않고 브라우저 안에서만 계산하며, 결과는 <b>점검 지점</b>이지 절감액이 아닙니다.
+    </p>
+    <div class="rgrid" style="margin-bottom:18px">
+      <a class="rcard" href="/logistics.html#calc"><div class="k">무료 계산기</div><div class="t">택배비 3축 간이 점검 (반품 포함)</div></a>
+      <a class="rcard" href="/checklist.html"><div class="k">무료 체크리스트</div><div class="t">월말 주문·정산·배송 점검표</div></a>
+      <a class="rcard" href="/margin.html"><div class="k">무료 계산기</div><div class="t">건당 순이익 계산</div></a>
+    </div>
+
+    <div class="cta">
+      <div class="eyebrow">상품 안내 · 부가세 포함</div>
+      <h3>반품·도서산간 축까지 한 번에 정리한다면</h3>
+      <p>
+        단가·반품/도서산간·정산 <b>3축 전체</b>를 보는 <b>택배비 3축 진단 390,000원</b>(7영업일)이 기준 상품입니다.
+        청구서 검산만 필요하면 <b>190,000원</b>(3영업일, 1개월분)부터 시작할 수 있습니다.
+      </p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>상품</th><th class="num">가격</th><th>무엇을 하나</th></tr></thead>
+          <tbody>
+            <tr><td>청구서 검산</td><td class="num">190,000원</td><td>1개월 청구서 + 요율표 대조, 검산표 1장, 20분 통화</td></tr>
+            <tr><td>택배비 3축 진단</td><td class="num">390,000원</td><td>3축 전체 리포트(A4 8~12쪽) + 시나리오 3안 + 30분 통화</td></tr>
+            <tr><td>진단 + 재계약 준비</td><td class="num">890,000원</td><td>물량·규격 프로파일, 운송사 비교표, 계약서 점검표</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btns">
+        <a class="btn p" href="/logistics.html">택배비 진단 보기</a>
+        <a class="btn s" href="/logistics.html#calc">무료 간이 점검</a>
+        <a class="btn s" href="mailto:212000@naver.com?subject=%5B%EB%B0%98%ED%92%88%20%ED%83%9D%EB%B0%B0%EB%B9%84%20%EC%A0%90%EA%B2%80%5D%20%EB%AC%B8%EC%9D%98">메일로 문의</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        운송사 추천·중개·대리 협상은 하지 않습니다. 계약 단가 협상 자리에 대신 나가지 않고,
+        직접 협상하실 수 있는 재료만 만듭니다.
+      </p>
+    </div>
+
+    <h2 id="faq">10. 자주 묻는 질문</h2>
+    <details>
+      <summary>반품 배송비는 누가 부담하나요?</summary>
+      <p>단순변심이면 반환에 필요한 비용은 소비자 부담이고(전자상거래법 제18조 제9항), 상품 하자·오배송이면 통신판매업자 부담입니다(같은 조 제10항). 플랫폼은 접수 사유로 부담 주체를 나누고, 구매자 부담 건만 반품배송비를 자동 청구합니다.</p>
+    </details>
+    <details>
+      <summary>반품 화면에 뜬 금액을 그대로 받으면 되나요?</summary>
+      <p>아닙니다. 제주·도서산간 추가 배송비와 수량별·구간별 배송비는 자동 청구 대상이 아닙니다. 자동 청구액과 내가 설정한 배송비를 대조해 차액을 기타반품비용으로 청구하거나 구매자와 협의해야 합니다.</p>
+    </details>
+    <details>
+      <summary>교환은 반품과 무엇이 다른가요?</summary>
+      <p>교환은 회수 운임과 재발송 운임이 각각 발생합니다. 판매자 귀책이면 둘 다 판매자 부담이고, 구매자 귀책이면 왕복 기준으로 청구합니다. 재발송 운임을 빠뜨리면 한 건당 운임 한 번을 그대로 부담하게 됩니다.</p>
+    </details>
+    <details>
+      <summary>반품률은 어떻게 마진에 넣나요?</summary>
+      <p>건당 기대비용으로 계산합니다. 반품률 × 왕복 운임 + 반품률 × 재판매 감액률을 건당 마진에서 빼면 됩니다. 예를 들어 반품률 5%, 왕복 운임 6,000원이면 건당 300원이 반품 비용으로 미리 빠집니다.</p>
+    </details>
+    <details>
+      <summary>반품률을 낮추는 방법도 알려 주나요?</summary>
+      <p>포장·검수·상세페이지처럼 원인이 되는 부분을 짚어 드릴 수는 있지만, 반품률이 몇 % 줄어든다고 보장하지는 않습니다. 진단에서는 <b>어느 상품·어느 사유에서 반품이 몰리는지</b>까지만 숫자로 정리합니다.</p>
+    </details>
+
+    <h2 id="source">출처</h2>
+    <ul class="small">
+      <li>전자상거래 등에서의 소비자보호에 관한 법률 제17조(청약철회 등)·제18조(청약철회 등의 효과) — 국가법령정보센터 https://www.law.go.kr (2026-12-10 열람)</li>
+      <li>공정거래위원회 소비자24 — 반품 비용 관련 답변(반환에 필요한 배송비용만 청구 가능) https://www.consumer.go.kr (2026-12-10 열람)</li>
+      <li>스마트스토어 고객센터 — 반품관리(사유별 부담 주체, 자동 청구 제외 항목, 기타반품비용 한도) https://help.sell.smartstore.naver.com (2026-12-10 열람)</li>
+      <li>한진 택배 요금안내(도선료·항공료) https://www.hanjin.com/kor/CMS/Contents/Contents.do?mCode=MN130 (2026-12-10 열람)</li>
+    </ul>
+    <p class="small">
+      화면 이름·정책·요율은 서비스 개편에 따라 바뀝니다. 청구 전에 판매자센터의 반품관리 화면에서 해당 주문의 사유와 결제 방식을 확인하세요.
+      이 글은 법률·세무 자문이 아닙니다.
+    </p>
+
+    <div class="related">
+      <div class="h">실전 가이드 더 보기</div>
+      <div class="rgrid">
+        <a class="rcard" href="/guides/parcel-invoice-check.html"><div class="k">청구서</div><div class="t">택배 청구서에서 먼저 볼 3가지</div></a>
+        <a class="rcard" href="/guides/return-cost.html"><div class="k">반품 비용</div><div class="t">반품·교환 비용이 새는 곳 5가지</div></a>
+        <a class="rcard" href="/guides/shipping-cost-calculation.html"><div class="k">요금 구조</div><div class="t">택배비 계산 방식 — 규격·권역·추가요금</div></a>
+        <a class="rcard" href="/logistics.html"><div class="k">택배비 진단</div><div class="t">단가·반품·정산 3축 진단</div></a>
+        <a class="rcard" href="/guides/"><div class="k">가이드 목록</div><div class="t">실전 가이드 14편 한 번에 보기</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div>문의 <a href="mailto:212000@naver.com">212000@naver.com</a> · 표시된 금액은 부가세 포함 금액입니다. 계좌이체 시 같은 금액으로 입금하시고 현금영수증(지출증빙)을 발행합니다. 간이과세 사업자라 세금계산서는 발행할 수 없습니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
+    <div class="demo-note">
+      <b>이 글의 예시에 대하여</b> — 표에 나온 금액·건수는 구조 설명을 위한 가상 값입니다.
+      실제 반품 비용은 주문 조건·계약·플랫폼 정책에 따라 다르며, 이 글은 절감액이나 반품률 개선을 보장하지 않습니다.
+      법률·세무 자문이 아닙니다.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

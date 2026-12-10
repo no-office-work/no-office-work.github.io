@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>무료 체험 — 내 주문 파일·CS 문의로 직접 돌려보기 (서버 전송 없음)</title>
-<meta name="description" content="주문·정산 CSV를 올리면 미정산·차액 의심 건을 브라우저 안에서 바로 뽑고 결과 CSV로 내려받습니다. CS 문의는 8유형으로 분류하고 답변 초안까지. 파일은 서버로 전송되지 않고 내 PC 브라우저에서만 계산됩니다.">
+<title>무료 체험 — 내 주문 파일·CS 문의·예약 대장으로 직접 돌려보기 (서버 전송 없음)</title>
+<meta name="description" content="주문·정산 CSV를 올리면 미정산·차액 의심 건을, 예약 대장을 올리면 오늘~모레 보낼 안내 대상과 문자 문구를 브라우저 안에서 바로 뽑고 결과 CSV로 내려받습니다. CS 문의는 8유형으로 분류합니다. 파일은 서버로 전송되지 않고 내 PC 브라우저에서만 계산됩니다.">
 <link rel="canonical" href="https://no-office-work.github.io/try.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="업무 자동화 세팅">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="내 주문 파일로 직접 체험 — 무료 (파일은 서버로 전송되지 않음)">
-<meta property="og:description" content="주문·정산 CSV를 올리면 미정산·차액 의심 건을 브라우저 안에서 뽑아 결과 CSV로 내려받습니다. CS 문의 8유형 분류 + 답변 초안. 설치·회원가입 없음.">
+<meta property="og:title" content="내 주문 파일·예약 대장으로 직접 체험 — 무료 (파일은 서버로 전송되지 않음)">
+<meta property="og:description" content="주문·정산 CSV를 올리면 미정산·차액 의심 건을, 예약 대장을 올리면 오늘~모레 보낼 안내 대상과 문자 문구 초안을 브라우저 안에서 뽑아 결과 CSV로 내려받습니다. 설치·회원가입 없음.">
 <meta property="og:image" content="https://no-office-work.github.io/og-image.png">
 <meta property="og:url" content="https://no-office-work.github.io/try.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="내 주문 파일로 직접 체험 — 무료">
-<meta name="twitter:description" content="서버 전송 없이 브라우저 안에서 미정산·차액 의심 건과 CS 8유형 분류를 바로 확인합니다.">
+<meta name="twitter:title" content="내 주문 파일·예약 대장으로 직접 체험 — 무료">
+<meta name="twitter:description" content="서버 전송 없이 브라우저 안에서 미정산·차액 의심 건, CS 8유형 분류, 오늘~모레 예약 안내 대상을 바로 확인합니다.">
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <style>
   :root{
@@ -188,6 +188,29 @@
   .item pre{white-space:pre-wrap;word-break:break-word;background:#f8fafc;border:1px solid #eef1f5;border-radius:10px;
     padding:12px 14px;font-size:12.5px;line-height:1.7;font-family:inherit;color:var(--ink2);margin:8px 0 0}
 
+  /* 탭 3 — 예약·안내 대상 추출 */
+  .daychip{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap;
+    background:rgba(74,222,128,.12);color:var(--brand,#0f766e);border:1px solid var(--brand-line,#b8e6e0)}
+  .daychip.d1{background:rgba(74,222,128,.06);color:var(--brand,#0f766e);border-color:var(--line,#e6eaf0)}
+  .daychip.d2{background:#f4f6f9;color:#475569;border-color:var(--line,#e6eaf0)}
+  .msgtext{font-size:12.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;font-family:inherit;
+    background:var(--soft,#f7f9fb);border:1px solid var(--line,#e6eaf0);border-radius:9px;padding:9px 11px;color:var(--ink2,#334155);max-width:420px}
+  .msgtext .gap{color:var(--amber,#b45309);border-bottom:1px dashed currentColor}
+  .copybtn{margin-top:7px;border:1px solid var(--line2,#cfd8e3);background:var(--card,#fff);color:var(--ink2,#334155);
+    border-radius:7px;padding:4px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  .copybtn:hover{border-color:var(--brand,#0f766e);color:var(--brand,#0f766e)}
+  .copybtn.done{border-color:var(--brand,#0f766e);color:var(--brand,#0f766e)}
+  .baseline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 0}
+  .baseline input[type=date]{width:auto;min-width:160px}
+  .baseline .lbl{font-size:12.5px;font-weight:700;color:var(--ink2,#334155)}
+  .tplrow{display:grid;gap:8px;margin-top:4px}
+  .tplrow textarea{min-height:96px;font-size:13px}
+  @media(max-width:640px){
+    tbody td.msgcell{display:block;padding:8px 0 2px}
+    tbody td.msgcell::before{display:none}
+    .msgtext{max-width:none}
+  }
+
   .cta{border-top:1px solid var(--line);background:var(--soft);padding:48px 0}
   .cta-grid{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:20px}
   @media(max-width:760px){.cta-grid{grid-template-columns:1fr}}
@@ -336,6 +359,13 @@
   .bar{background:#1c242d}
   .item.human{border-color:rgba(255,214,102,.45);background:#191713}
   .item pre{background:#0f141a;border-color:var(--line);color:var(--body)}
+  .daychip{background:rgba(74,222,128,.12);border-color:var(--brand-line);color:var(--brand)}
+  .daychip.d1{background:rgba(74,222,128,.05);border-color:var(--line);color:var(--brand)}
+  .daychip.d2{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .msgtext{background:#0f141a;border-color:var(--line);color:var(--body)}
+  .copybtn{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .copybtn:hover,.copybtn.done{border-color:var(--brand);color:var(--brand)}
+  .tplrow textarea{background:#0f141a;border-color:var(--line2);color:var(--ink)}
   .note.ok{background:#121c14;border-color:#2c5136;color:#bfe8c9}
   .note.err{background:var(--redbg);border-color:#3a2427;color:var(--red-ink)}
 </style>
@@ -350,6 +380,7 @@
       <a href="margin.html">마진 계산기</a>
       <a href="checklist.html">무료 체크리스트</a>
       <a href="seller.html">셀러 자동화</a>
+      <a href="office.html">사무·예약 자동화</a>
       <a href="demo1-order-settlement/out/report.html">데모 결과</a>
       <a href="index.html#pricing">상품·가격</a>
     </div>
@@ -360,16 +391,16 @@
 <header class="hero">
   <div class="wrap">
     <div class="eyebrow">무료 체험 · 설치 없음 · 회원가입 없음</div>
-    <h1>내 주문 파일을 올려서<br><span>미정산·차액 의심 건</span>이 바로 뽑히는지 보세요</h1>
+    <h1>내 주문 파일·예약 대장을 올려서<br><span>확인해야 할 건</span>이 바로 뽑히는지 보세요</h1>
     <p class="lead">
-      아래 두 탭은 <b>가상 샘플</b>로 먼저 돌려 보고, 같은 화면에 <b>내 CSV 파일</b>이나 <b>내 CS 문의 문장</b>을 넣어
+      아래 세 탭은 <b>가상 샘플</b>로 먼저 돌려 보고, 같은 화면에 <b>내 CSV 파일</b>·<b>내 CS 문의 문장</b>·<b>내 예약 대장</b>을 넣어
       그대로 확인할 수 있습니다. 미리 만들어 둔 리포트를 보는 데모가 아니라, 지금 입력한 데이터로 계산합니다.
     </p>
     <div class="badges">
       <span class="badge">🔒 파일은 서버로 전송되지 않습니다</span>
       <span class="badge g">내 브라우저 안에서만 계산</span>
       <span class="badge g">결과 CSV 내려받기</span>
-      <span class="badge g">가상 샘플 5종 · 업종 5종</span>
+      <span class="badge g">가상 샘플 13종 · 전부 가상 데이터</span>
     </div>
   </div>
 </header>
@@ -378,6 +409,7 @@
   <div class="tabs" role="tablist" aria-label="체험 도구 선택">
     <button class="tab" id="tabbtn1" role="tab" aria-selected="true" aria-controls="panel1"><span class="n">1</span>주문·정산 대조 체험</button>
     <button class="tab" id="tabbtn2" role="tab" aria-selected="false" aria-controls="panel2"><span class="n">2</span>CS·리뷰 8유형 분류 체험</button>
+    <button class="tab" id="tabbtn3" role="tab" aria-selected="false" aria-controls="panel3"><span class="n">3</span>예약·안내 대상 추출 체험</button>
   </div>
 
   <!-- ══════════════════ 탭 1 ══════════════════ -->
@@ -521,6 +553,114 @@
       초안 대신 사람 확인으로 넘깁니다(의료법상 온라인 진단·처방 불가, 대출 한도는 심사 결과에 따라 달라짐).
     </div>
   </section>
+
+  <!-- ══════════════════ 탭 3 ══════════════════ -->
+  <section class="panel hidden" id="panel3" role="tabpanel" aria-labelledby="tabbtn3">
+    <div class="phead">
+      <div>
+        <h2>3. 예약·안내 대상 추출 — 오늘~모레 보낼 안내만</h2>
+        <p class="lead" style="margin-bottom:0">예약 대장을 올리면 <b>오늘·내일·모레</b> 예약 중 <b>확정·변경</b>이고 <b>안내를 아직 안 보낸</b> 건만 골라 순서대로 세우고, 보낼 <b>문자 문구 초안</b>까지 붙입니다.</p>
+      </div>
+      <div class="privacy">🔒 예약 대장은 서버로 전송되지 않고<br>이 브라우저 안에서만 계산됩니다</div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><span class="k">1</span>아래 <b>업종 샘플 3종</b> 중 하나를 고르거나 <b>내 예약 대장 CSV</b>를 끌어다 놓기</div>
+      <div class="step"><span class="k">2</span>오늘·내일·모레 대상과 <b>빠진 건·빠진 이유</b> 확인</div>
+      <div class="step"><span class="k">3</span>문구 복사 또는 결과 CSV 내려받기</div>
+    </div>
+
+    <div class="samplebar" id="samplebar3" role="group" aria-label="가상 예약 대장 선택">
+      <span class="lbl">샘플</span>
+      <button class="sbtn" type="button" data-s="0" aria-pressed="false">① 학원·교습소</button>
+      <button class="sbtn" type="button" data-s="1" aria-pressed="false">② 의원·한의원</button>
+      <button class="sbtn" type="button" data-s="2" aria-pressed="false">③ 매장·음식점</button>
+    </div>
+    <p class="sampledesc" id="sampleDesc3">샘플을 고르면 바로 추출합니다. 세 샘플 모두 <b>가상 예약 15건</b>이고 이름·연락처는 <b>가림 표시(○○·****)</b>로 만든 데이터입니다. 취소·노쇼·방문완료·발송완료·중복·지난 예약이 섞여 있어, 무엇이 왜 빠지는지 함께 볼 수 있습니다.</p>
+
+    <div class="baseline">
+      <label class="lbl" for="base3">기준일</label>
+      <input type="date" id="base3" aria-label="기준일">
+      <button class="btn s small" id="btnToday3" type="button">오늘로</button>
+      <span class="muted" style="font-size:11.5px">무료 엑셀 샘플의 <b>기준일</b> 칸과 같습니다. 바꾸면 대상이 바로 다시 계산됩니다(연도 없는 날짜는 이 기준일의 연도로 읽습니다).</span>
+    </div>
+
+    <div class="runbar">
+      <label class="drop" id="drop3" for="file3">
+        <input type="file" id="file3" accept=".csv,.tsv,.txt,.CSV">
+        <span>📄 <b>내 예약 대장 올리기</b> — CSV·TSV를 끌어다 놓거나 눌러서 선택</span>
+      </label>
+    </div>
+    <p class="muted" id="fileNote3" style="margin-top:8px">
+      필요한 열: <b>예약일시</b> · <b>상태</b>(확정/변경/취소/노쇼/방문완료) · <b>안내발송</b>(미발송/발송완료) · 고객 · 연락처 · 상담항목 · 담당 · 창구.
+      열 이름이 조금 달라도 자동으로 찾고, 틀리면 아래 <b>읽은 열 맞추기</b>에서 바꿀 수 있습니다. 엑셀 파일(.xlsx)은 <b>CSV로 저장한 뒤</b> 올려 주세요 — 파일이 밖으로 나가지 않도록 브라우저에서 엑셀을 직접 읽지는 않습니다.
+    </p>
+    <div id="msg3"></div>
+
+    <div id="res3" class="hidden">
+      <div class="kpis" id="kpi3"></div>
+      <div class="chiprow" id="chips3"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn p" id="btnDl3" type="button">결과 CSV 내려받기</button>
+        <button class="btn s small" id="btnCopyAll3" type="button">문구만 전체 복사</button>
+        <span class="count" id="dlNote3"></span>
+      </div>
+
+      <h3 style="margin-top:24px">보낼 대상 <span class="muted" id="targetCount3"></span></h3>
+      <div class="tblwrap" id="tbl3"></div>
+
+      <details class="map">
+        <summary>대상에서 빠진 건과 이유 <span class="muted" id="exclCount3"></span></summary>
+        <div class="body">
+          <p class="muted" style="margin:0 0 8px">취소·노쇼·방문완료·발송완료·중복·지난 예약·기간 밖은 일부러 뺐습니다. 무언가 빠졌다고 느끼면 이 목록에서 이유를 먼저 보세요.</p>
+          <div class="tblwrap" id="tblExcl3"></div>
+        </div>
+      </details>
+
+      <details class="map">
+        <summary>읽은 열 맞추기 — 자동으로 찾은 열이 틀렸다면 여기서 바꾸세요</summary>
+        <div class="body">
+          <div class="mapgrid" id="map3"></div>
+          <p class="muted" style="margin:12px 0 0">
+            <b>추출 규칙(무료 엑셀 샘플 3번 시트와 같습니다):</b> 예약일이 <b>기준일~기준일+2일</b> · 상태가 <b>확정 또는 변경</b> · 안내발송이 <b>미발송</b> · 연락처+예약일시가 앞 줄과 같은 <b>중복은 제외</b>.
+            상태·안내발송 칸이 비어 있으면 대상에서 빼고 위 목록에 이유를 적습니다(빈 칸을 ‘보냈다’로 넘기지 않습니다).
+          </p>
+        </div>
+      </details>
+
+      <details class="map">
+        <summary>문자 문구 틀 바꾸기 — 기본 틀은 무료 엑셀 샘플과 같습니다</summary>
+        <div class="body">
+          <div class="tplrow">
+            <textarea id="tpl3" aria-label="문자 문구 틀" spellcheck="false"></textarea>
+            <div class="row" style="margin-top:0">
+              <button class="btn s small" id="btnTplReset3" type="button">기본 틀으로 되돌리기</button>
+              <span class="muted" style="font-size:11.5px">쓸 수 있는 값: <code>{고객}</code> <code>{월}</code> <code>{일}</code> <code>{요일}</code> <code>{시간}</code> <code>{항목}</code> <code>{담당}</code> <code>{창구}</code> <code>{기준일}</code></span>
+            </div>
+          </div>
+          <p class="muted" style="margin:10px 0 0">문구는 <b>초안</b>입니다. 실제 발송은 이 화면이 하지 않습니다 — 복사해서 쓰시고, 환자·학부모에게 단정하면 안 되는 내용은 직접 확인하세요.</p>
+        </div>
+      </details>
+
+      <div class="card" style="margin-top:18px;display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+        <div style="flex:1;min-width:260px">
+          <div class="tagrow"><span class="tag">병원·학원·부동산·사무실</span><span class="tag gray">1회 세팅 49,000원부터</span></div>
+          <h3 style="font-size:17px;margin:2px 0 6px">이 추출을 매일 아침 정해진 시각에 돌리고 싶다면</h3>
+          <p class="muted" style="margin:0">예약 대장 취합·안내 대상 추출·일일보고를 한 장으로 합치는 구성은 <b>사무·예약 자동화</b> 페이지에 정리해 두었습니다. 우리 가게 파일로 어디부터 손대면 되는지는 <b>무료 진단 1장</b>으로 먼저 확인하실 수 있습니다.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:210px">
+          <a class="btn p" href="office.html">사무·예약 자동화 보기</a>
+          <a class="btn s" href="diagnose.html">무료 진단 1장 보기</a>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:16px">
+        <b>체험 결과와 실제 납품의 차이:</b> 이 화면은 올린 파일 한 개를 기준으로 계산합니다.
+        실제 세팅은 전화·카톡·네이버 예약에서 받은 대장을 한 형식으로 합치고, 담당자별 발송 여부를 다시 확인하고,
+        매일 정해진 시각에 실행해 시트·문자 목록으로 남기는 데까지 포함합니다. 그래서 같은 대장이라도 결과가 조금 달라질 수 있습니다.
+      </div>
+    </div>
+  </section>
 </main>
 
 <section class="cta">
@@ -556,6 +696,21 @@
         <a class="btn p js-mail" href="mailto:212000@naver.com" data-subject="[업무 자동화] 2단계 CS 자동 분류 문의">이 결과로 2단계 문의하기</a>
       </div>
     </div>
+    <!-- 사무·예약 자동화 연결 CTA (탭 3과 같은 흐름) -->
+    <div class="card" style="margin-top:16px;display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+      <div style="flex:1;min-width:260px">
+        <div class="tagrow"><span class="tag">병원·의원·학원·부동산·사무실</span><span class="tag gray">예약·안내·일일보고</span></div>
+        <h3 style="font-size:17.5px;margin:2px 0 6px">셀러가 아니어도, 매일 같은 순서로 반복하는 일은 같습니다</h3>
+        <p class="muted" style="margin:0 0 10px">예약 확인과 안내 문자, 지점이 보낸 엑셀 취합, 저녁 일일보고를 한 장으로 합치는 구성입니다. 원본은 복사본만 받고 실행은 사장님 PC에서 합니다.</p>
+        <div class="rowline"><span>무료로 보실 수 있는 것</span><b>예약 엑셀 샘플 · 결과물 미리보기</b></div>
+        <div class="rowline"><span>1회 세팅</span><b>49,000원부터 (부가세 포함)</b></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:210px">
+        <a class="btn p" href="office.html">사무·예약 자동화 보기</a>
+        <a class="btn s" href="diagnose.html">내 파일로 무료 진단</a>
+      </div>
+    </div>
+
     <!-- 직접 쓰는 완성본 키트 · 19,000원 -->
     <div class="card" id="kit" style="margin-top:16px;border:1px solid rgba(74,222,128,.28);background:linear-gradient(120deg,rgba(74,222,128,.10) 0%,#141a20 70%);display:flex;gap:26px;flex-wrap:wrap">
       <div style="flex:1;min-width:280px">
@@ -597,6 +752,8 @@
     <span>·</span>
     <a href="index.html">서비스 소개</a>
     <a href="seller.html">셀러 자동화</a>
+    <a href="office.html">사무·예약 자동화</a>
+    <a href="diagnose.html">무료 진단</a>
     <a href="margin.html">마진 계산기</a>
     <a href="checklist.html">무료 체크리스트</a>
     <span>·</span>
@@ -623,17 +780,20 @@
   function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 
   /* ───────────── 탭 전환 ───────────── */
-  var tab1 = $('#tabbtn1'), tab2 = $('#tabbtn2'), p1 = $('#panel1'), p2 = $('#panel2');
+  var TAB_BTNS = ['#tabbtn1', '#tabbtn2', '#tabbtn3'].map(function(s){ return $(s); });
+  var TAB_PANELS = ['#panel1', '#panel2', '#panel3'].map(function(s){ return $(s); });
   function showTab(n){
-    var on1 = n === 1;
-    tab1.setAttribute('aria-selected', on1 ? 'true' : 'false');
-    tab2.setAttribute('aria-selected', on1 ? 'false' : 'true');
-    p1.classList.toggle('hidden', !on1);
-    p2.classList.toggle('hidden', on1);
+    TAB_BTNS.forEach(function(b, i){ b.setAttribute('aria-selected', i === n - 1 ? 'true' : 'false'); });
+    TAB_PANELS.forEach(function(p, i){ p.classList.toggle('hidden', i !== n - 1); });
   }
-  tab1.addEventListener('click', function(){ showTab(1); });
-  tab2.addEventListener('click', function(){ showTab(2); });
+  TAB_BTNS.forEach(function(b, i){ b.addEventListener('click', function(){ showTab(i + 1); }); });
   if (/^#cs/.test(location.hash)) { showTab(2); }
+  if (/^#reserve/.test(location.hash)) { showTab(3); }
+  window.addEventListener('hashchange', function(){
+    if (/^#cs/.test(location.hash)) showTab(2);
+    else if (/^#reserve/.test(location.hash)) showTab(3);
+    else if (/^#(orders?|panel1)/.test(location.hash)) showTab(1);
+  });
   Array.prototype.forEach.call(document.querySelectorAll('a[data-tab]'), function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); showTab(+a.getAttribute('data-tab')); });
   });
@@ -1597,6 +1757,519 @@
 
   describeIndustry();
 
+  /* ═══════════════════════════════════════════════
+     탭 3 · 예약·안내 대상 추출
+     규칙은 무료 엑셀 샘플 free-template/office-sample.xlsx 의
+     「3_안내대상_자동추출」 시트와 같습니다.
+       · 예약일이 기준일 ~ 기준일+2일
+       · 상태가 확정 또는 변경
+       · 안내발송이 미발송
+       · 연락처+예약일시가 앞 줄과 같은 중복은 제외
+     ═══════════════════════════════════════════════ */
+  var DEFAULT_TPL3 = '안녕하세요 {고객}님, {월}월 {일}일({요일}) {시간} {항목} 예약 안내드립니다. 오시는 길이나 준비물 문의는 이 번호로 답장 주세요. — {담당}';
+  var GENERIC_DESC3 = '샘플을 고르면 바로 추출합니다. 세 샘플 모두 <b>가상 예약 15건</b>이고 이름·연락처는 <b>가림 표시(○○·****)</b>로 만든 데이터입니다. 취소·노쇼·방문완료·발송완료·중복·지난 예약이 섞여 있어, 무엇이 왜 빠지는지 함께 볼 수 있습니다.';
+  var WD3 = ['일', '월', '화', '수', '목', '금', '토'];
+  var DAY3 = ['오늘', '내일', '모레'];
+  var S3 = { headers: [], rows: [], map: {}, out: null, base: today(), fileName: '', sampleKey: '', tpl: DEFAULT_TPL3 };
+
+  var FIELDS3 = [
+    { k: 'dt', label: '예약일시', alias: ['예약일시', '예약일', '방문일시', '방문일', '진료일시', '일시', '날짜'] },
+    { k: 'time', label: '시간(따로 있는 경우)', alias: ['예약시간', '시간', '시각', '방문시간'] },
+    { k: 'status', label: '상태', alias: ['상태', '진행상태', '예약상태'] },
+    { k: 'sent', label: '안내발송', alias: ['안내발송', '발송여부', '안내여부', '문자발송', '발송'] },
+    { k: 'name', label: '고객', alias: ['고객', '고객명', '이름', '성명', '손님', '환자', '학생', '예약자'] },
+    { k: 'phone', label: '연락처', alias: ['연락처', '전화번호', '휴대폰', '핸드폰', '전화', '연락'] },
+    { k: 'item', label: '상담·예약 항목', alias: ['상담항목', '예약항목', '진료항목', '상담내용', '항목', '내용', '서비스', '시술'] },
+    { k: 'staff', label: '담당', alias: ['담당', '담당자', '직원', '선생님'] },
+    { k: 'chan', label: '창구·채널', alias: ['창구', '채널', '접수경로', '경로', '유입'] },
+    { k: 'memo', label: '메모', alias: ['메모', '비고', '참고'] }
+  ];
+
+  function pad2(n){ n = Number(n); return (n < 10 ? '0' : '') + n; }
+  function baseMs(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return null;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  }
+  function isoFromMs(ms){
+    var d = new Date(ms);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+  function mdLabel(ms){
+    var d = new Date(ms);
+    return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '(' + WD3[d.getUTCDay()] + ')';
+  }
+  function clock3(s){
+    s = String(s == null ? '' : s);
+    var pm = /오후|PM|pm/.test(s), am = /오전|AM|am/.test(s);
+    var m = s.match(/(\d{1,2})\s*[:시]\s*(\d{1,2})?/);
+    if (!m) return null;
+    var h = +m[1], mi = m[2] ? +m[2] : 0;
+    if (mi > 59) mi = 0;
+    if (pm && h < 12) h += 12;
+    if (am && h === 12) h = 0;
+    if (h > 23) h = h % 24;
+    return { h: h, mi: mi };
+  }
+  function parseDt3(v, baseISO){
+    var s = String(v == null ? '' : v).trim();
+    if (!s) return null;
+    var y, mo, d, m = s.match(/(\d{4})\s*[-.\/년]\s*(\d{1,2})\s*[-.\/월]\s*(\d{1,2})/);
+    if (m){ y = +m[1]; mo = +m[2]; d = +m[3]; }
+    else {
+      m = s.match(/(\d{1,2})\s*[-.\/]\s*(\d{1,2})/);
+      if (!m) return null;
+      y = +(String(baseISO || today()).slice(0, 4)); mo = +m[1]; d = +m[2];
+    }
+    if (!(mo >= 1 && mo <= 12) || !(d >= 1 && d <= 31)) return null;
+    var c = clock3(s);
+    return { y: y, mo: mo, d: d, h: c ? c.h : 0, mi: c ? c.mi : 0 };
+  }
+  function normPhone3(s){ return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
+
+  function autoMap3(headers){
+    var norm = headers.map(normHeader);
+    var map = {};
+    FIELDS3.forEach(function(f){
+      var hit = -1, i;
+      for (i = 0; i < norm.length; i++){
+        if (f.alias.some(function(a){ return norm[i] === normHeader(a); })){ hit = i; break; }
+      }
+      if (hit < 0){
+        for (i = 0; i < norm.length; i++){
+          if (f.alias.some(function(a){ var na = normHeader(a); return na && norm[i].indexOf(na) >= 0; })){ hit = i; break; }
+        }
+      }
+      if (hit >= 0) map[f.k] = hit;
+    });
+    return map;
+  }
+
+  function buildRecords3(){
+    var bm = baseMs(S3.base);
+    if (bm === null) bm = baseMs(today());
+    var seen = {}, out = [];
+    S3.rows.forEach(function(cells, i){
+      var g = function(k){
+        var idx = S3.map[k];
+        return (idx === undefined || idx === null || idx < 0) ? '' : String(cells[idx] == null ? '' : cells[idx]).trim();
+      };
+      var rawDt = g('dt');
+      var p = parseDt3(rawDt, S3.base);
+      var timeCell = g('time');
+      if (p && timeCell && S3.map.time !== S3.map.dt){
+        var tc = clock3(timeCell);
+        if (tc){ p.h = tc.h; p.mi = tc.mi; }
+      }
+      var r = {
+        row: i + 2, raw: rawDt, dt: p,
+        status: g('status'), sent: g('sent'), name: g('name'), phone: g('phone'),
+        item: g('item'), staff: g('staff'), chan: g('chan'), memo: g('memo'),
+        dup: false, reasons: [], target: false, diff: null, wd: '', hhmm: ''
+      };
+      if (p){
+        r.ms = Date.UTC(p.y, p.mo - 1, p.d);
+        r.diff = Math.round((r.ms - bm) / 86400000);
+        r.wd = WD3[new Date(r.ms).getUTCDay()];
+        r.hhmm = pad2(p.h) + ':' + pad2(p.mi);
+        var ph = normPhone3(r.phone);
+        if (ph){
+          var key = ph + '|' + p.y + '-' + pad2(p.mo) + '-' + pad2(p.d) + ' ' + r.hhmm;
+          if (seen[key]) r.dup = true;
+          seen[key] = true;
+        }
+      }
+      out.push(r);
+    });
+    return out;
+  }
+
+  function eval3(recs){
+    var targets = [], excl = [];
+    recs.forEach(function(r){
+      var rs = [];
+      if (!r.dt){
+        rs.push({ code: 'nodate', group: '예약일시 없음', text: '예약일시가 비었거나 날짜를 읽지 못함' });
+      } else if (r.diff < 0){
+        rs.push({ code: 'past', group: '지난 예약', text: (-r.diff) + '일 전 예약' });
+      } else if (r.diff > 2){
+        rs.push({ code: 'far', group: '기간 밖(D+3~)', text: 'D+' + r.diff + ' — 기준일+2일까지만 뽑습니다' });
+      }
+      var st = String(r.status || '').replace(/\s/g, '');
+      var stOk = /확정|변경/.test(st) && !/취소/.test(st);
+      if (!stOk){
+        rs.push({ code: 'status', group: st ? '상태 ' + st : '상태 빈칸',
+          text: st ? '상태가 ‘' + r.status + '’ — 확정·변경만 대상' : '상태 칸이 비었습니다(확정·변경만 대상)' });
+      }
+      var sn = String(r.sent || '').replace(/\s/g, '');
+      var sentOk = /^(미발송|미전송|발송안함|안보냄)$/.test(sn);
+      if (!sentOk){
+        rs.push({ code: 'sent', group: sn ? '안내 ' + sn : '안내발송 빈칸',
+          text: sn ? '안내발송이 ‘' + r.sent + '’' : '안내발송 칸이 비었습니다(보냈다고 넘기지 않음)' });
+      }
+      if (r.dup) rs.push({ code: 'dup', group: '중복 접수', text: '연락처+예약일시가 앞 줄과 같음' });
+      r.reasons = rs;
+      r.target = rs.length === 0;
+      if (r.target) targets.push(r); else { r.primary = rs[0]; excl.push(r); }
+    });
+    targets.sort(function(a, b){ return (a.ms - b.ms) || ((a.dt.h * 60 + a.dt.mi) - (b.dt.h * 60 + b.dt.mi)); });
+    targets.forEach(function(t, i){ t.seq = i + 1; });
+    return { targets: targets, excl: excl };
+  }
+
+  function message3(t){
+    var map = {
+      '{고객}': t.name || '고객', '{월}': String(t.dt.mo), '{일}': String(t.dt.d), '{요일}': t.wd,
+      '{시간}': t.hhmm, '{항목}': t.item || '예약', '{담당}': t.staff || '', '{창구}': t.chan || '',
+      '{기준일}': S3.base
+    };
+    var s = String(S3.tpl || DEFAULT_TPL3);
+    Object.keys(map).forEach(function(k){ s = s.split(k).join(map[k]); });
+    return s.replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+\n/g, '\n').replace(/\s*—\s*$/, '')
+      .replace(/예약\s*예약/g, '예약').trim();
+  }
+
+  function describeSample3(i){
+    var s = RES_SAMPLES[i];
+    if (!s) return;
+    $('#sampleDesc3').innerHTML = '<b>' + esc(s.full) + '</b> — ' + s.desc;
+  }
+
+  function loadRes3(text, name, sampleIdx){
+    var table = parseDelimited(text);
+    if (table.length < 2){
+      $('#msg3').innerHTML = '<div class="note err" style="margin-top:12px"><b>읽을 내용이 없습니다.</b> 머리글 1줄 + 데이터 1줄 이상이 필요합니다.</div>';
+      return;
+    }
+    var headers = table[0].map(function(h){ return String(h).trim(); });
+    var rows = table.slice(1);
+    var capped = false;
+    if (rows.length > 1000){ rows = rows.slice(0, 1000); capped = true; }
+    S3.headers = headers;
+    S3.rows = rows;
+    S3.map = autoMap3(headers);
+    S3.fileName = name || '';
+    S3.sampleKey = (sampleIdx === undefined) ? '' : RES_SAMPLES[sampleIdx].key;
+    var msg = '';
+    if (capped) msg += '<div class="note" style="margin-top:12px">한 번에 1,000행까지만 처리합니다. 앞 1,000행 결과입니다.</div>';
+    if (S3.map.dt === undefined){
+      msg += '<div class="note err" style="margin-top:12px"><b>예약일시 열을 찾지 못했습니다.</b> 아래 <b>읽은 열 맞추기</b>에서 ‘예약일시’에 해당하는 열을 지정하고, 기준일을 확인해 주세요.</div>';
+    }
+    $('#msg3').innerHTML = msg;
+    $('#fileNote3').innerHTML = '읽은 파일: <b>' + esc(name || '가상 샘플') + '</b> · ' + fmt(S3.rows.length) + '행 · 열 ' + headers.length + '개. 모든 계산은 이 브라우저 안에서 끝났습니다.' +
+      (name ? '<br>다른 파일로 바꾸려면 위의 <b>내 예약 대장 올리기</b>를 다시 누르세요.' : '');
+    Array.prototype.forEach.call(document.querySelectorAll('#samplebar3 .sbtn'), function(b, idx){
+      b.setAttribute('aria-pressed', String(idx === sampleIdx));
+    });
+    if (sampleIdx !== undefined) describeSample3(sampleIdx);
+    else $('#sampleDesc3').innerHTML = GENERIC_DESC3;
+    render3();
+    document.getElementById('res3').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function render3(){
+    if (!S3.headers.length) return;
+    var recs = buildRecords3();
+    var res = eval3(recs);
+    var targets = res.targets, excl = res.excl;
+    S3.out = { recs: recs, targets: targets, excl: excl };
+
+    var bm = baseMs(S3.base);
+    if (bm === null) bm = baseMs(today());
+    var cnt = [0, 0, 0];
+    targets.forEach(function(t){ if (t.diff >= 0 && t.diff <= 2) cnt[t.diff]++; });
+
+    var kpi = '';
+    for (var i = 0; i < 3; i++){
+      kpi += '<div class="kpi"><div class="l">' + DAY3[i] + ' <span class="muted" style="font-size:11px">' + mdLabel(bm + i * 86400000) + '</span></div>' +
+        '<div class="v">' + cnt[i] + '<small>건</small></div><div class="n">' + DAY3[i] + ' 예약 중 보낼 건</div></div>';
+    }
+    kpi += '<div class="kpi hl"><div class="l">보낼 대상 합계</div><div class="v">' + targets.length + '<small>건</small></div>' +
+      '<div class="n">검토 ' + fmt(recs.length) + '행 중</div></div>';
+    $('#kpi3').innerHTML = kpi;
+
+    var groups = {}, order = [];
+    excl.forEach(function(r){
+      if (!r.primary) return;
+      if (groups[r.primary.group] === undefined){ groups[r.primary.group] = 0; order.push(r.primary.group); }
+      groups[r.primary.group]++;
+    });
+    var chips = ['<span class="chip">검토 <b>' + fmt(recs.length) + '</b>행</span>',
+                 '<span class="chip">대상 <b>' + targets.length + '</b>건</span>'];
+    order.forEach(function(g){ chips.push('<span class="chip">' + esc(g) + ' <b>' + groups[g] + '</b></span>'); });
+    $('#chips3').innerHTML = chips.join('');
+
+    if (!targets.length){
+      $('#tbl3').innerHTML = '<div style="padding:14px 16px" class="note ok"><b>이 기준일에서는 보낼 대상이 없습니다.</b> 대상은 예약일이 기준일~기준일+2일이면서 상태가 확정·변경, 안내발송이 미발송인 건입니다. 아래 <b>대상에서 빠진 건과 이유</b>를 펼쳐 확인하세요.</div>';
+    } else {
+      $('#tbl3').innerHTML = '<table><thead><tr><th>순번</th><th>구분</th><th>예약</th><th>고객</th><th>상담·예약 항목</th><th>창구</th><th>담당</th><th>보낼 문구 (초안)</th></tr></thead><tbody>' +
+        targets.map(function(t, i){
+          t.msg = message3(t);
+          return '<tr>' +
+            '<td class="num" data-label="순번">' + (i + 1) + '</td>' +
+            '<td data-label="구분"><span class="daychip d' + t.diff + '">' + DAY3[t.diff] + '</span></td>' +
+            '<td data-label="예약">' + t.dt.mo + '/' + t.dt.d + '(' + t.wd + ') ' + t.hhmm + '</td>' +
+            '<td data-label="고객">' + esc(t.name || '-') + '</td>' +
+            '<td data-label="상담·예약 항목">' + esc(t.item || '-') + '</td>' +
+            '<td data-label="창구">' + esc(t.chan || '-') + '</td>' +
+            '<td data-label="담당">' + esc(t.staff || '-') + '</td>' +
+            '<td class="msgcell" data-label="보낼 문구 (초안)"><div class="msgtext">' + esc(t.msg) + '</div>' +
+              '<button class="copybtn" type="button" data-copy="' + i + '">문구 복사</button></td>' +
+          '</tr>';
+        }).join('') + '</tbody></table>';
+    }
+
+    $('#targetCount3').textContent = targets.length + '건 · 예약 시간 순';
+    $('#dlNote3').textContent = targets.length
+      ? '대상 ' + targets.length + '건 + 순번·구분·요일·시간·보낼 문구 열이 들어간 CSV입니다. 엑셀에서 바로 열립니다.'
+      : '내려받을 대상이 없습니다.';
+    $('#btnDl3').disabled = !targets.length;
+    $('#btnCopyAll3').disabled = !targets.length;
+
+    $('#exclCount3').textContent = excl.length ? '— ' + excl.length + '건' : '';
+    $('#tblExcl3').innerHTML = excl.length
+      ? '<table><thead><tr><th>원본 행</th><th>예약일시</th><th>고객</th><th>상태</th><th>안내발송</th><th>빠진 이유</th></tr></thead><tbody>' +
+        excl.map(function(r){
+          var when = r.dt ? (r.dt.mo + '/' + r.dt.d + '(' + r.wd + ') ' + r.hhmm) : (r.raw ? esc(r.raw) : '-');
+          return '<tr><td class="num" data-label="원본 행">' + r.row + '</td>' +
+            '<td data-label="예약일시">' + when + '</td>' +
+            '<td data-label="고객">' + esc(r.name || '-') + '</td>' +
+            '<td data-label="상태">' + esc(r.status || '(빈칸)') + '</td>' +
+            '<td data-label="안내발송">' + esc(r.sent || '(빈칸)') + '</td>' +
+            '<td class="whycell" data-label="빠진 이유"><span class="why s3">' + esc(r.primary.group) + '</span> ' +
+              '<span class="muted" style="font-size:11.5px">' + esc(r.reasons.map(function(x){ return x.text; }).join(' · ')) + '</span></td></tr>';
+        }).join('') + '</tbody></table>'
+      : '<div style="padding:12px 16px" class="muted">빠진 건이 없습니다.</div>';
+
+    renderMap3();
+    $('#res3').classList.remove('hidden');
+  }
+
+  function renderMap3(){
+    var h = S3.headers;
+    $('#map3').innerHTML = FIELDS3.map(function(f){
+      var cur = (S3.map[f.k] === undefined) ? -1 : S3.map[f.k];
+      var opts = ['<option value="-1">(없음)</option>'].concat(h.map(function(name, i){
+        return '<option value="' + i + '"' + (i === cur ? ' selected' : '') + '>' + esc(name || ('열 ' + (i + 1))) + '</option>';
+      }));
+      return '<div><label for="map3-' + f.k + '">' + f.label + '</label><select id="map3-' + f.k + '" data-k="' + f.k + '">' + opts.join('') + '</select></div>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('#map3 select'), function(sel){
+      sel.addEventListener('change', function(){
+        var k = sel.getAttribute('data-k'), v = parseInt(sel.value, 10);
+        if (v >= 0) S3.map[k] = v; else delete S3.map[k];
+        render3();
+      });
+    });
+  }
+
+  function fallbackCopy3(txt){
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  }
+  function copy3(txt, btn){
+    var done = function(){
+      if (!btn) return;
+      var o = btn.getAttribute('data-label-orig') || btn.textContent;
+      btn.setAttribute('data-label-orig', o);
+      btn.textContent = '복사됨';
+      btn.classList.add('done');
+      setTimeout(function(){ btn.textContent = o; btn.classList.remove('done'); }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy3(txt); done(); });
+    } else { fallbackCopy3(txt); done(); }
+  }
+
+  function download3(){
+    var o = S3.out;
+    if (!o || !o.targets.length) return;
+    var head = ['순번', '구분', '예약일', '요일', '시간', '고객', '연락처', '상담항목', '창구', '담당', '상태', '보낼 문구'];
+    var lines = [head.map(csvCell).join(',')];
+    o.targets.forEach(function(t){
+      lines.push([t.seq, DAY3[t.diff], t.dt.y + '-' + pad2(t.dt.mo) + '-' + pad2(t.dt.d), t.wd, t.hhmm,
+        t.name, t.phone, t.item, t.chan, t.staff, t.status, t.msg].map(csvCell).join(','));
+    });
+    var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '예약안내대상_체험_' + S3.base + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+  }
+
+  function readFile3(file){
+    if (!file) return;
+    if (/\.(xlsx|xls)$/i.test(file.name)){
+      $('#msg3').innerHTML = '<div class="note err" style="margin-top:12px"><b>엑셀 파일은 직접 열 수 없습니다.</b> 엑셀에서 <b>파일 → 다른 이름으로 저장 → CSV(쉼표로 분리)</b>로 저장한 뒤 그 파일을 올려 주세요. (브라우저에서 엑셀을 읽으려면 외부 라이브러리를 불러와야 해서, 파일이 밖으로 나가지 않도록 일부러 넣지 않았습니다)</div>';
+      return;
+    }
+    var fr = new FileReader();
+    fr.onload = function(){
+      var buf = fr.result, text = '';
+      try {
+        text = new TextDecoder('utf-8').decode(buf);
+        if (text.indexOf('\uFFFD') >= 0){
+          try { text = new TextDecoder('euc-kr').decode(buf); } catch (e) { /* utf-8 유지 */ }
+        }
+      } catch (e) { text = new TextDecoder('utf-8').decode(buf); }
+      loadRes3(text, file.name);
+    };
+    fr.onerror = function(){
+      $('#msg3').innerHTML = '<div class="note err" style="margin-top:12px">파일을 읽지 못했습니다. 다른 파일로 다시 시도해 주세요.</div>';
+    };
+    fr.readAsArrayBuffer(file);
+  }
+
+  /* ── 가상 예약 대장 3종 (15건씩) — 이름·연락처는 가림 표시로 만든 가상 데이터 ──
+     off: 기준일로부터 며칠 뒤 예약인지(0=오늘, 1=내일, 2=모레, 음수=지난 예약) */
+  var RES_SAMPLES = [
+    {
+      key: 'academy', full: '학원·교습소 — 예약 15건',
+      desc: '수학·영어 상담 예약입니다. 같은 학부모가 전화와 카톡으로 두 번 접수한 건, 취소·방문완료·노쇼, 안내를 이미 보낸 건이 섞여 있습니다.',
+      rows: [
+        { rec: -3, off: 0, time: '13:30', name: '임○○', phone: '010-****-1076', item: '초6 수학 상담', chan: '카톡', staff: '실장', status: '확정', sent: '미발송' },
+        { rec: -2, off: 0, time: '15:00', name: '오○○', phone: '010-****-1182', item: '중3 수학 상담', chan: '전화', staff: '원장', status: '확정', sent: '미발송' },
+        { rec: -4, off: 0, time: '17:40', name: '서○○', phone: '010-****-1290', item: '초2 영어 상담', chan: '네이버예약', staff: '담임B', status: '확정', sent: '발송완료' },
+        { rec: -1, off: 0, time: '19:00', name: '문○○', phone: '010-****-1311', item: '고2 수학 상담', chan: '전화', staff: '원장', status: '취소', sent: '미발송', memo: '학부모 일정 변경' },
+        { rec: -3, off: 1, time: '10:00', name: '장○○', phone: '010-****-1408', item: '초5 수학 상담', chan: '전화', staff: '원장', status: '확정', sent: '미발송' },
+        { rec: -3, off: 1, time: '10:00', name: '장○○', phone: '010-****-1408', item: '초5 수학 상담', chan: '카톡', staff: '원장', status: '확정', sent: '미발송', memo: '같은 건이 카톡으로 한 번 더 접수됨' },
+        { rec: -2, off: 1, time: '14:00', name: '이○○', phone: '010-****-1522', item: '고1 수학 레벨테스트', chan: '네이버예약', staff: '담임A', status: '확정', sent: '미발송' },
+        { rec: -5, off: 1, time: '16:30', name: '조○○', phone: '010-****-1637', item: '초2 영어 상담', chan: '방문', staff: '원장', status: '변경', sent: '미발송', memo: '시간 30분 미룸' },
+        { rec: -6, off: 1, time: '18:00', name: '윤○○', phone: '010-****-1744', item: '중1 수학 상담', chan: '카톡', staff: '담임A', status: '방문완료', sent: '발송완료' },
+        { rec: -2, off: 2, time: '09:00', name: '백○○', phone: '010-****-1855', item: '중3 수학 상담', chan: '카톡', staff: '실장', status: '확정', sent: '미발송' },
+        { rec: -1, off: 2, time: '10:30', name: '허○○', phone: '010-****-1966', item: '초1 수학 상담', chan: '전화', staff: '원장', status: '확정', sent: '미발송' },
+        { rec: -3, off: 2, time: '13:00', name: '남○○', phone: '010-****-2077', item: '고3 수학 상담', chan: '네이버예약', staff: '실장', status: '노쇼', sent: '발송완료' },
+        { rec: -6, off: -1, time: '11:00', name: '홍○○', phone: '010-****-2188', item: '초4 수학 상담', chan: '전화', staff: '원장', status: '확정', sent: '미발송' },
+        { rec: -1, off: 4, time: '15:30', name: '유○○', phone: '010-****-2299', item: '중2 영어 상담', chan: '카톡', staff: '담임B', status: '확정', sent: '미발송' },
+        { rec: 0, off: null, time: '', name: '황○○', phone: '010-****-2300', item: '상담 항목 미정', chan: '전화', staff: '원장', status: '확정', sent: '미발송', memo: '날짜는 다음 통화에서 정하기로 함' }
+      ]
+    },
+    {
+      key: 'clinic', full: '의원·한의원 — 예약 15건',
+      desc: '진료·상담 예약입니다. 예약 변경과 내원완료·노쇼가 섞여 있고, 접수 담당이 다르게 적힌 같은 건(중복)도 들어 있습니다.',
+      rows: [
+        { rec: -2, off: 0, time: '09:30', name: '김○○', phone: '010-****-2101', item: '어깨 통증 상담', chan: '전화', staff: '실장', status: '확정', sent: '미발송' },
+        { rec: -3, off: 0, time: '11:00', name: '박○○', phone: '010-****-2212', item: '한약 상담(소화)', chan: '방문', staff: '원장', status: '변경', sent: '미발송', memo: '오전으로 당김' },
+        { rec: -5, off: 0, time: '14:20', name: '최○○', phone: '010-****-2323', item: '정형 진료', chan: '네이버예약', staff: '데스크', status: '확정', sent: '발송완료' },
+        { rec: -1, off: 0, time: '16:00', name: '정○○', phone: '010-****-2434', item: '피부 상담', chan: '카톡', staff: '데스크', status: '취소', sent: '미발송', memo: '환자 사정' },
+        { rec: -3, off: 1, time: '09:00', name: '한○○', phone: '010-****-2545', item: '도수치료 예약', chan: '전화', staff: '실장', status: '확정', sent: '미발송' },
+        { rec: -3, off: 1, time: '09:00', name: '한○○', phone: '010-****-2545', item: '도수치료 예약', chan: '카톡', staff: '실장', status: '확정', sent: '미발송', memo: '문자로도 같은 예약이 접수됨' },
+        { rec: -2, off: 1, time: '13:30', name: '서○○', phone: '010-****-2656', item: '임신 중 한약 상담', chan: '네이버예약', staff: '원장', status: '확정', sent: '미발송' },
+        { rec: -6, off: 1, time: '15:00', name: '임○○', phone: '010-****-2767', item: '척추 MRI 상담', chan: '방문', staff: '원장', status: '방문완료', sent: '발송완료' },
+        { rec: -1, off: 1, time: '17:30', name: '강○○', phone: '010-****-2878', item: '소아 진료', chan: '전화', staff: '데스크', status: '내원완료', sent: '발송완료' },
+        { rec: -2, off: 2, time: '10:00', name: '윤○○', phone: '010-****-2989', item: '체형 상담', chan: '카톡', staff: '원장', status: '확정', sent: '미발송' },
+        { rec: -4, off: 2, time: '11:30', name: '장○○', phone: '010-****-3090', item: '한방 다이어트 상담', chan: '네이버예약', staff: '실장', status: '확정', sent: '미발송' },
+        { rec: -3, off: 2, time: '14:00', name: '노○○', phone: '010-****-3101', item: '정형 진료', chan: '전화', staff: '데스크', status: '노쇼', sent: '발송완료' },
+        { rec: -7, off: -2, time: '10:00', name: '오○○', phone: '010-****-3212', item: '어깨 통증 상담', chan: '전화', staff: '원장', status: '확정', sent: '미발송' },
+        { rec: -1, off: 3, time: '09:30', name: '문○○', phone: '010-****-3323', item: '피부 상담', chan: '카톡', staff: '데스크', status: '확정', sent: '미발송' },
+        { rec: -2, off: 1, time: '16:00', name: '배○○', phone: '010-****-3434', item: '한약 상담', chan: '카톡', staff: '원장', status: '확정', sent: '' , memo: '발송 여부를 아무도 적지 않음' }
+      ]
+    },
+    {
+      key: 'store', full: '매장·음식점 — 예약 15건',
+      desc: '홀 예약·픽업 예약입니다. 인스타DM·네이버예약·전화로 들어온 건이 섞여 있고, 단체 예약 변경과 지난 예약도 들어 있습니다.',
+      rows: [
+        { rec: -2, off: 0, time: '12:00', name: '이○○', phone: '010-****-4001', item: '창가 4인 예약', chan: '전화', staff: '홀매니저', status: '확정', sent: '미발송' },
+        { rec: -4, off: 0, time: '18:30', name: '김○○', phone: '010-****-4012', item: '단체 8인 예약', chan: '네이버예약', staff: '홀매니저', status: '변경', sent: '미발송', memo: '6인에서 8인으로 변경' },
+        { rec: -3, off: 0, time: '19:00', name: '박○○', phone: '010-****-4023', item: '2인 예약', chan: '카톡', staff: '홀매니저', status: '확정', sent: '발송완료' },
+        { rec: -1, off: 0, time: '20:00', name: '송○○', phone: '010-****-4034', item: '생일 6인 예약', chan: '인스타DM', staff: '사장', status: '취소', sent: '미발송', memo: '다른 날로 미룸' },
+        { rec: -2, off: 1, time: '11:30', name: '정○○', phone: '010-****-4045', item: '브런치 2인', chan: '네이버예약', staff: '홀매니저', status: '확정', sent: '미발송' },
+        { rec: -2, off: 1, time: '11:30', name: '정○○', phone: '010-****-4045', item: '브런치 2인', chan: '전화', staff: '홀매니저', status: '확정', sent: '미발송', memo: '네이버예약 건을 전화로 한 번 더 받음' },
+        { rec: -5, off: 1, time: '17:00', name: '최○○', phone: '010-****-4056', item: '저녁 4인 예약', chan: '카톡', staff: '사장', status: '확정', sent: '미발송' },
+        { rec: -6, off: 1, time: '18:00', name: '한○○', phone: '010-****-4067', item: '단체 10인 예약', chan: '전화', staff: '사장', status: '변경', sent: '미발송', memo: '룸 배정 변경' },
+        { rec: -1, off: 1, time: '19:30', name: '유○○', phone: '010-****-4078', item: '2인 예약', chan: '카톡', staff: '홀매니저', status: '방문완료', sent: '발송완료' },
+        { rec: -2, off: 2, time: '12:00', name: '남○○', phone: '010-****-4089', item: '점심 3인', chan: '네이버예약', staff: '홀매니저', status: '확정', sent: '미발송' },
+        { rec: -3, off: 2, time: '18:00', name: '강○○', phone: '010-****-4090', item: '저녁 6인', chan: '카톡', staff: '사장', status: '확정', sent: '미발송' },
+        { rec: -4, off: 2, time: '19:00', name: '권○○', phone: '010-****-4101', item: '2인 예약', chan: '전화', staff: '홀매니저', status: '확정', sent: '미발송' },
+        { rec: -5, off: -1, time: '12:00', name: '홍○○', phone: '010-****-4112', item: '점심 2인', chan: '전화', staff: '홀매니저', status: '확정', sent: '미발송' },
+        { rec: -1, off: 5, time: '13:00', name: '서○○', phone: '010-****-4123', item: '주말 브런치 4인', chan: '네이버예약', staff: '홀매니저', status: '확정', sent: '미발송' },
+        { rec: 0, off: null, time: '', name: '정○○', phone: '010-****-4134', item: '케이크 픽업 문의', chan: '카톡', staff: '사장', status: '확정', sent: '미발송', memo: '픽업 날짜 미정' }
+      ]
+    }
+  ];
+
+  function sampleToCsv3(s){
+    var head = ['접수일', '창구', '예약일시', '고객', '연락처', '상담항목', '담당', '상태', '안내발송', '메모'];
+    var bm = baseMs(S3.base);
+    if (bm === null) bm = baseMs(today());
+    var lines = [head.join(',')];
+    s.rows.forEach(function(r){
+      var rec = isoFromMs(bm + (r.rec || 0) * 86400000);
+      var when = (r.off === null) ? '' : (isoFromMs(bm + r.off * 86400000) + (r.time ? ' ' + r.time : ''));
+      lines.push([rec, r.chan || '', when, r.name || '', r.phone || '', r.item || '', r.staff || '', r.status || '', r.sent || '', r.memo || ''].map(csvCell).join(','));
+    });
+    return lines.join('\r\n');
+  }
+
+  $('#base3').value = S3.base;
+  $('#tpl3').value = S3.tpl;
+
+  Array.prototype.forEach.call(document.querySelectorAll('#samplebar3 .sbtn'), function(btn){
+    btn.addEventListener('click', function(){
+      var idx = parseInt(btn.getAttribute('data-s'), 10);
+      var s = RES_SAMPLES[idx];
+      loadRes3(sampleToCsv3(s), '가상 샘플 — ' + s.full + ' (실제 고객 정보 아님)', idx);
+    });
+  });
+  $('#file3').addEventListener('change', function(e){ readFile3(e.target.files && e.target.files[0]); });
+  $('#base3').addEventListener('change', function(e){
+    var v = e.target.value;
+    S3.base = baseMs(v) === null ? today() : v;
+    e.target.value = S3.base;
+    if (S3.headers.length){
+      render3();
+      if (S3.sampleKey){
+        var i = RES_SAMPLES.map(function(s){ return s.key; }).indexOf(S3.sampleKey);
+        if (i >= 0) describeSample3(i);
+      }
+    }
+  });
+  $('#btnToday3').addEventListener('click', function(){
+    S3.base = today();
+    $('#base3').value = S3.base;
+    if (S3.headers.length) render3();
+  });
+  $('#btnDl3').addEventListener('click', download3);
+  $('#btnCopyAll3').addEventListener('click', function(){
+    var o = S3.out;
+    if (!o || !o.targets.length) return;
+    copy3(o.targets.map(function(t){ return t.msg; }).join('\n\n'), this);
+  });
+  $('#tpl3').addEventListener('input', function(e){
+    S3.tpl = e.target.value;
+    if (S3.headers.length) render3();
+  });
+  $('#btnTplReset3').addEventListener('click', function(){
+    S3.tpl = DEFAULT_TPL3;
+    $('#tpl3').value = S3.tpl;
+    if (S3.headers.length) render3();
+  });
+  $('#tbl3').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.copybtn') : null;
+    if (!b || !S3.out) return;
+    var i = parseInt(b.getAttribute('data-copy'), 10);
+    var t = S3.out.targets[i];
+    if (t) copy3(t.msg, b);
+  });
+
+  var drop3 = $('#drop3');
+  ['dragenter', 'dragover'].forEach(function(ev){
+    drop3.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); drop3.classList.add('over'); });
+  });
+  ['dragleave', 'dragend', 'drop'].forEach(function(ev){
+    drop3.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); drop3.classList.remove('over'); });
+  });
+  drop3.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) readFile3(f);
+  });
+
   window.TRY_DEBUG = {
     classify: classify, analyze: analyze, loadOrdersText: loadOrdersText,
     ORDER_SAMPLES: ORDER_SAMPLES, INDUSTRIES: INDUSTRIES, IND_ORDER: IND_ORDER,
@@ -1604,7 +2277,16 @@
     runClassify: runClassify, loadIndustrySamples: loadIndustrySamples,
     setIndustry: function(k){ IND = INDUSTRIES[k]; describeIndustry(); },
     getIndustry: function(){ return IND.key; },
-    lastRun: function(){ return lastRun; }
+    lastRun: function(){ return lastRun; },
+    /* 탭 3 */
+    loadRes3: loadRes3, RES_SAMPLES: RES_SAMPLES, sampleToCsv3: sampleToCsv3,
+    parseDt3: parseDt3, message3: message3, buildRecords3: buildRecords3, eval3: eval3,
+    DEFAULT_TPL3: DEFAULT_TPL3,
+    out3: function(){ return S3.out; },
+    base3: function(){ return S3.base; },
+    setBase3: function(iso){ S3.base = iso; $('#base3').value = iso; if (S3.headers.length) render3(); },
+    setTpl3: function(v){ S3.tpl = v; $('#tpl3').value = v; if (S3.headers.length) render3(); return S3.tpl; },
+    getTpl3: function(){ return S3.tpl; }
   };
 })();
 </script>
