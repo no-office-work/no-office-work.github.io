@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>택배비 계산 방식 — 크기·중량 중 큰 값, 세 변 합 구간, 제주 항공료와 도선료</title>
+<meta name="description" content="택배비가 정해지는 순서를 공개 요금표 기준으로 정리했습니다. 세 변 합(가로+세로+높이)과 중량 중 큰 값으로 규격을 정하고, 동일·타·제주 권역에 따라 기본요금이 달라지며, 도선료·항공료가 따로 붙는 구조. 예시 상자 3개로 계산 과정과 계약 단가와의 차이까지 설명합니다.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/shipping-cost-calculation.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="택배비 계산 방식 — 크기·중량 중 큰 값, 세 변 합, 제주 항공료">
+<meta property="og:description" content="규격 판정 → 권역 → 추가요금. 공개 요금표로 계산 과정을 예시 상자 3개로 따라갑니다.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/shipping-cost-calculation.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="택배비 계산 방식 — 크기·중량 중 큰 값, 세 변 합, 제주 항공료">
+<meta name="twitter:description" content="같은 상자도 권역에 따라, 규격에 따라 요금이 달라집니다. 공개 요금표 기준 계산 순서.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="guide.css">
+<style>
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "택배비 계산 방식 — 크기·중량 중 큰 값, 세 변 합 구간, 제주 항공료와 도선료",
+      "description": "공개 요금표 기준으로 택배비가 정해지는 순서(규격 판정·권역·추가요금)와 예시 계산.",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "ko-KR",
+      "author": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
+      "publisher": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/shipping-cost-calculation.html"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "택배비는 무게로만 정해지나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 국내 택배는 가로·세로·높이를 더한 세 변 합과 중량을 각각 구간으로 나누고, 둘 중 높은(비싼) 구간을 적용합니다. 우체국은 '중량·크기 중 높은 단계를 기준으로 요금을 적용한다'고 안내하고, CJ대한통운도 '크기와 중량 중 큰 값을 기준으로 적용한다'고 밝히고 있습니다."}},
+        {"@type": "Question", "name": "제주는 왜 비싼가요?", "acceptedAnswer": {"@type": "Answer", "text": "권역이 다르기 때문입니다. 요금표가 동일권역·타권역·제주권으로 나뉘어 있고, 제주권 행의 요금이 더 높습니다. 여기에 서비스에 따라 항공료가 별도 항목으로 안내되기도 합니다."}},
+        {"@type": "Question", "name": "도선료와 항공료는 같은 건가요?", "acceptedAnswer": {"@type": "Answer", "text": "다릅니다. 한진 요금안내는 도서지역을 '섬지역', 도선료를 '도서지역 배송을 위한 선편 운임 추가 비용'으로 설명하고, 제주권에는 항공료를 안내합니다. 즉 배로 들어가는 곳은 도선료, 항공편으로 넘어가는 구간은 항공료입니다."}},
+        {"@type": "Question", "name": "요금표에 있는 제주권 금액에 항공료를 또 더해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "중복 가산에 주의해야 합니다. 요금표에 제주권 행이 따로 있으면 그 금액을 쓰고, 추가요금 안내가 별도로 붙은 서비스인지 먼저 확인하세요. 같은 항목을 두 번 더하면 실제 접수 금액보다 크게 계산됩니다."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="/"><span class="sq">자</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a href="/">홈</a>
+      <a href="/#demo1">데모 1 · 엑셀</a>
+      <a href="/#demo2">데모 2 · 콘텐츠</a>
+      <a href="/#demo3">데모 3 · CS</a>
+      <a href="/checklist.html">무료 체크리스트</a>
+    </div>
+    <a class="navcta" href="/#apply">상담 신청</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">홈</a><span>›</span>실전 가이드<span>›</span>택배비 계산</div>
+    <div class="eyebrow" style="margin-top:12px">실전 가이드 · 배송비</div>
+    <h1>택배비가 계산되는 방식<br>크기·중량·권역·추가요금</h1>
+    <p class="lead">
+      같은 상자도 어디로 보내느냐에 따라, 상자를 어떻게 포장하느냐에 따라 요금이 달라집니다.
+      이 글은 <b>공개 요금표에 적힌 규칙</b>만으로 택배비가 정해지는 순서를 따라갑니다.
+      계약 단가는 회사마다 다르므로 다루지 않습니다.
+    </p>
+    <div class="meta">
+      <span>✓ 2026-12-10 요금표 확인</span>
+      <span>✓ 예시 상자 3개</span>
+      <span>✓ 읽는 데 약 4분</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="tip">
+      <b>결론 3줄</b>
+      ① 요금은 <b>세 변 합(가로+세로+높이) 구간</b>과 <b>중량 구간</b> 중 <b>비싼 쪽</b>으로 정해집니다.<br>
+      ② 같은 규격이라도 <b>동일권역·타권역·제주권</b>에서 기본요금이 달라집니다.<br>
+      ③ <b>도선료(섬·선편)</b>와 <b>항공료(제주)</b>는 별도 항목입니다. 요금표에 이미 들어 있는 금액에 또 더하지 않도록 확인하세요.
+    </div>
+
+    <h2 id="toc" style="margin-top:26px">목차</h2>
+    <ul class="toc">
+      <li><a href="#step">1. 요금이 정해지는 3단계</a></li>
+      <li><a href="#size">2. 규격 판정 — 세 변 합과 중량</a></li>
+      <li><a href="#zone">3. 권역표 읽기 (한진·우체국 공개 요금표)</a></li>
+      <li><a href="#extra">4. 도선료·항공료는 어디에 붙나</a></li>
+      <li><a href="#example">5. 예시 상자 3개로 계산</a></li>
+      <li><a href="#contract">6. 계약 단가와 표준요금은 다릅니다</a></li>
+      <li><a href="#check">7. 배송비를 가격에 넣기 전 체크 5가지</a></li>
+      <li><a href="#free">8. 무료 도구·상품 안내</a></li>
+      <li><a href="#faq">9. 자주 묻는 질문</a></li>
+      <li><a href="#source">출처</a></li>
+    </ul>
+
+    <h2 id="step">1. 요금이 정해지는 3단계</h2>
+    <div class="steps">
+      <div class="st"><div class="n">1단계</div><div class="t">규격 판정</div><div class="d">세 변 합과 중량을 각각 구간으로 나누고 <b>높은 쪽</b>을 고릅니다. 최장변 제한도 함께 봅니다.</div></div>
+      <div class="st"><div class="n">2단계</div><div class="t">권역 확인</div><div class="d">보내는 곳과 받는 곳이 같은 권역인지, 다른 권역인지, 제주권인지로 기본요금 행이 달라집니다.</div></div>
+      <div class="st"><div class="n">3단계</div><div class="t">추가요금</div><div class="d">도서지역 도선료, 제주 항공료, 포장비·하역료 같은 실비 항목이 붙습니다.</div></div>
+    </div>
+    <p>
+      이 순서를 모르면 “왜 이 상자가 저 요금인가”를 설명할 수 없습니다.
+      특히 1단계에서 <b>중량만 보고</b> 규격을 정하는 실수가 가장 흔합니다. 옷·침구처럼 가볍고 부피가 큰 상품은
+      중량 구간보다 크기 구간이 위로 올라갑니다.
+    </p>
+
+    <h2 id="size">2. 규격 판정 — 세 변 합과 중량</h2>
+    <p>
+      택배사마다 구간 경계는 다르지만 <b>규칙은 같습니다.</b>
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>택배사</th><th>규격 구간(세 변 합 · 중량)</th><th>제한</th><th>근거 문장</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>CJ대한통운</td>
+            <td>극소형 80cm·2kg / 소형 100cm·5kg / 중형 120cm·10kg / 대형 140cm·15kg / 특대형 160cm·20kg</td>
+            <td>최장변 100cm 이내, 상품가액 300만 원 초과 취급 불가</td>
+            <td>“크기와 중량 중 큰 값을 기준으로 적용”</td>
+          </tr>
+          <tr>
+            <td>한진</td>
+            <td>초소형 80cm·3kg / 소형 100cm·5kg / 중형 120cm·15kg / 대형 160cm·20kg</td>
+            <td>최장변 120cm, 20kg 이하</td>
+            <td>“세 변(가로+세로+높이)의 길이 합”</td>
+          </tr>
+          <tr>
+            <td>우체국(방문접수)</td>
+            <td>5kg·80cm / 5~10kg·80~100cm / 10~20kg·100~120cm / 20~30kg·120~160cm</td>
+            <td>최대 30kg, 한 변 100cm 이내, 최소 세 변 합 35cm</td>
+            <td>“중량/크기 중 큰 값을 기준하여 요금 적용”</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <b>계산 전에 재야 하는 것</b>
+      포장을 <b>완전히 끝낸 뒤</b> 가로·세로·높이를 cm로 재고, 같은 저울로 무게를 잽니다. 완충재를 더 넣거나 박스를 한 겹 더 씌우면
+      구간이 한 단계 올라갈 수 있습니다. 경계값(예: 세 변 합 100cm, 5kg)에 가까운 상자는 특히 다시 재세요.
+    </div>
+    <p class="small">
+      참고: 국제특송에서 쓰는 ‘부피무게(체적 환산)’와 국내 택배의 ‘세 변 합’은 다른 개념입니다.
+      국내 택배 요금표에는 부피무게 항목이 없고, 위의 규격·중량 구간으로 판정합니다.
+    </p>
+
+    <h2 id="zone">3. 권역표 읽기</h2>
+    <h3>한진 일반택배 표준요금 (1상자 기준)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>구분</th><th class="num">초소형<br>80cm·3kg</th><th class="num">소형·중형<br>100~120cm·5~15kg</th><th class="num">대형<br>160cm·20kg</th></tr></thead>
+        <tbody>
+          <tr><td>동일권역</td><td class="num">5,000원</td><td class="num">6,000원</td><td class="num">7,000원</td></tr>
+          <tr><td>타권역</td><td class="num">6,000원</td><td class="num">7,000원</td><td class="num">8,000원</td></tr>
+          <tr><td>제주권</td><td class="num">8,000원</td><td class="num">9,000원</td><td class="num">10,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      원문 요금표에서 소형과 중형은 같은 금액 칸으로 묶여 있습니다(초소형 5,000 / 소형·중형 6,000 / 대형 7,000, 동일권역 기준).
+      별도 안내된 금액표가 있으면 그 표를 우선하세요.
+    </p>
+    <h3>우체국 소포 방문접수 (부가세 포함)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>구분</th><th class="num">5kg·80cm</th><th class="num">10kg·100cm</th><th class="num">20kg·120cm</th><th class="num">30kg·160cm</th></tr></thead>
+        <tbody>
+          <tr><td>익일배달</td><td class="num">5,000원</td><td class="num">8,000원</td><td class="num">10,000원</td><td class="num">14,000원</td></tr>
+          <tr><td>제주 익일(제주→육지)</td><td class="num">7,500원</td><td class="num">10,500원</td><td class="num">12,500원</td><td class="num">16,500원</td></tr>
+          <tr><td>제주 D+2(제주⇄육지)</td><td class="num">5,000원</td><td class="num">8,000원</td><td class="num">10,000원</td><td class="num">14,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      우체국은 <b>제주행(육지→제주)이 D+2</b>, 제주발(제주→육지)은 접수 시간에 따라 익일 또는 D+2로 나뉩니다.
+      같은 제주라도 방향과 속도에 따라 요금이 다르다는 뜻입니다. 이 구조는 다른 택배사 견적을 비교할 때도 그대로 나옵니다.
+    </p>
+
+    <h2 id="extra">4. 도선료·항공료는 어디에 붙나</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>항목</th><th>뜻</th><th>안내된 금액 (한진 요금안내)</th><th>붙는 경우</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>도선료</b></td>
+            <td>도서지역(섬) 배송을 위한 <b>선편 운임</b> 추가 비용</td>
+            <td>박스당 5,000원</td>
+            <td>도서지역으로 보낼 때(타권역 요금 외)</td>
+          </tr>
+          <tr>
+            <td><b>항공료</b></td>
+            <td>항공편으로 넘어가는 구간의 추가 비용</td>
+            <td>3,000원</td>
+            <td>제주권으로 보낼 때(안내된 서비스 기준)</td>
+          </tr>
+          <tr>
+            <td>제주 안의 섬</td>
+            <td>추자도·우도 등 제주권 내 도서지역</td>
+            <td>도선료 추가(안내상 총 8,000원 추가 발생)</td>
+            <td>제주권 요금에 도선료가 더해질 때</td>
+          </tr>
+          <tr>
+            <td>포장비·하역료</td>
+            <td>고객 요청에 의한 실비</td>
+            <td>실비 정산</td>
+            <td>포장을 맡기거나 하역이 필요할 때</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn">
+      <b>같은 돈을 두 번 더하지 마세요</b>
+      요금표에 <b>제주권 행</b>이 따로 있는 서비스라면 그 금액을 그대로 씁니다. 위의 항공료·도선료 안내는
+      요금표에 추가요금으로 <b>별도 표기된 서비스</b>(예: 한진의 당일 방문택배·취급점택배·무인함택배) 기준입니다.
+      “제주권 9,000원 + 항공료 3,000원”처럼 표와 안내를 겹쳐 더하면 접수 금액과 달라집니다.
+      <b>어느 표의 금액인지 먼저 확인</b>하세요.
+    </div>
+    <p>
+      롯데글로벌로지스 요금표는 아예 <b>“제주권역(항공료 포함)”</b>이라고 표기합니다. 택배사마다 표기 방식이 다르므로,
+      견적을 비교할 때는 <b>금액에 무엇이 포함됐는지</b>를 함께 적어 두어야 합니다.
+    </p>
+
+    <h2 id="example">5. 예시 상자 3개로 계산</h2>
+    <p>아래 계산은 <b>한진 일반택배 표준요금표</b>를 기준으로 한 예시입니다. 실제 접수 금액은 주소·계약 조건에 따라 다릅니다.</p>
+    <h3>예시 A — 세 변 합 118cm · 4kg, 서울 → 부산</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>판정</th><th>계산</th><th>결과</th></tr></thead>
+        <tbody>
+          <tr><td>크기 구간</td><td>118cm → 120cm 이하</td><td>중형</td></tr>
+          <tr><td>중량 구간</td><td>4kg → 5kg 이하</td><td>소형</td></tr>
+          <tr><td><b>적용</b></td><td>둘 중 높은 구간</td><td><b>중형, 타권역 7,000원</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">중량만 봤다면 소형(6,000원, 동일권역 기준)으로 계산해 1,000원을 놓칩니다.</p>
+
+    <h3>예시 B — 같은 상자, 서울 → 제주</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>판정</th><th>계산</th><th>결과</th></tr></thead>
+        <tbody>
+          <tr><td>규격</td><td>중형</td><td>중형</td></tr>
+          <tr><td>권역</td><td>제주권 행</td><td>9,000원</td></tr>
+          <tr><td>추가</td><td>표에 별도 추가요금 안내가 있는지 확인</td><td>안내가 없으면 추가 없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>예시 C — 세 변 합 75cm · 4kg (작지만 무거운 상자)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>판정</th><th>계산</th><th>결과</th></tr></thead>
+        <tbody>
+          <tr><td>크기 구간</td><td>75cm → 80cm 이하</td><td>초소형</td></tr>
+          <tr><td>중량 구간</td><td>4kg → 5kg 이하</td><td>소형</td></tr>
+          <tr><td><b>적용</b></td><td>둘 중 높은 구간</td><td><b>소형, 동일권역 6,000원</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">책처럼 작고 무거운 상자는 크기만 보고 초소형으로 계산하면 실제 접수 금액과 달라집니다.</p>
+
+    <div class="tip">
+      <b>계산은 이렇게 한 줄로 정리하세요</b>
+      <code>요금 = max(크기 구간 요금, 중량 구간 요금) + 권역 추가 + 도선료·항공료(해당 시)</code><br>
+      이 한 줄을 시트에 넣어 두면 상품별 배송비를 다시 계산할 일이 줄어듭니다.
+    </div>
+
+    <h2 id="contract">6. 계약 단가와 표준요금은 다릅니다</h2>
+    <p>
+      위 금액은 <b>공개된 표준요금</b>입니다. 실제 셀러가 쓰는 금액은 택배사·대리점과의 계약(물량, 규격, 집하 방식)에 따라 다르고,
+      같은 택배사라도 계약에 따라 부가 항목이 달라집니다. 그래서 아래 두 가지를 구분해야 합니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>구분</th><th>쓰는 곳</th><th>주의</th></tr></thead>
+        <tbody>
+          <tr><td>표준요금표</td><td>요금 구조를 이해하고, 고객에게 안내할 배송비를 정할 때</td><td>내 계약 단가와 다름. 이 금액으로 마진을 계산하면 틀어짐</td></tr>
+          <tr><td>계약 운임</td><td>실제 원가·마진 계산</td><td>제주·도서 추가비, 반품 회수비, 부피 할증이 계약서에 어떻게 적혔는지 확인</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      <b>표준요금표로 내 원가를 검증하지 마세요.</b> 반대로, 고객에게 받을 배송비를 계약 단가 그대로 설정하면
+      실제 발생 비용(반품·재배송)을 못 덮습니다. 두 숫자를 각각의 파일에 분리해 두는 것이 안전합니다.
+    </p>
+
+    <h2 id="check">7. 배송비를 가격에 넣기 전 체크 5가지</h2>
+    <ol class="flow">
+      <li><b>무료배송도 비용이 0이 아닙니다.</b> 판매가나 마진 안에 이미 들어 있습니다. 반품이 오면 왕복으로 두 번 나갑니다.</li>
+      <li><b>제주·도서산간을 따로 설정했는지 확인합니다.</b> 설정이 없으면 그 주문은 전액 내가 부담합니다.</li>
+      <li><b>합포장 가능 여부를 정합니다.</b> 합칠 수 있는 상품에 수량별 배송비를 붙이면 실제 배송 횟수보다 많이 받는 셈이 됩니다.</li>
+      <li><b>규격 상한을 넘는 상품을 표시합니다.</b> 160cm·20~30kg을 넘거나 최장변 제한을 넘으면 접수 자체가 안 되거나 별도 문의가 필요합니다.</li>
+      <li><b>반품 배송비를 같은 표에 넣습니다.</b> 배송비만 정하고 반품비를 비워 두면, 반품 한 건에 그 주문의 마진이 사라집니다.</li>
+    </ol>
+
+    <h2 id="free">8. 무료 도구·상품 안내</h2>
+    <p>아래 도구는 파일을 서버로 보내지 않고 브라우저 안에서만 계산합니다.</p>
+    <div class="rgrid" style="margin-bottom:18px">
+      <a class="rcard" href="/margin.html"><div class="k">무료 계산기</div><div class="t">배송비·수수료 넣은 건당 순이익</div></a>
+      <a class="rcard" href="/checklist.html"><div class="k">무료 체크리스트</div><div class="t">월말 주문·정산·배송 점검표</div></a>
+      <a class="rcard" href="/try.html"><div class="k">무료 체험</div><div class="t">내 주문 파일로 미정산·차액 의심 건 확인</div></a>
+    </div>
+
+    <div class="cta">
+      <div class="eyebrow">상품 안내 · 부가세 포함</div>
+      <h3>배송비·반품비를 주문마다 손으로 계산하고 있다면</h3>
+      <p>주문 파일에 규격·권역·반품 여부를 붙여 배송비를 자동으로 계산하고, 마진이 남는지까지 한 표에서 보는 세팅입니다.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>상품</th><th class="num">가격</th><th>무엇을 하나</th></tr></thead>
+          <tbody>
+            <tr><td>완성본 키트</td><td class="num">19,000원</td><td>엑셀 2종 + 세팅 가이드 PDF. 내 데이터를 직접 넣어 사용</td></tr>
+            <tr><td>1단계 · 주문·정산 엑셀 자동 취합</td><td class="num">49,000원</td><td>채널 원본 → 한 표, 배송비·반품 분리</td></tr>
+            <tr><td>2단계 · 문의·리뷰 분류</td><td class="num">99,000원</td><td>문의·리뷰 8유형 분류와 1차 답변 초안</td></tr>
+            <tr><td>3단계 · 정기 자동 실행</td><td class="num">190,000원~</td><td>정해진 시각 자동 실행 + 실패 알림</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btns">
+        <a class="btn p" href="mailto:212000@naver.com?subject=%5B%EB%B0%B0%EC%86%A1%EB%B9%84%20%EA%B3%84%EC%82%B0%5D%20%EB%AC%B8%EC%9D%98">문의하기 (212000@naver.com)</a>
+        <a class="btn s" href="/margin.html">마진 계산기 열기</a>
+      </div>
+      <p class="small" style="margin-top:12px">택배사 계약·단가 협상은 다루지 않습니다. 요금 구조와 계산·집계 자동화를 돕습니다.</p>
+    </div>
+
+    <h2 id="faq">9. 자주 묻는 질문</h2>
+    <details>
+      <summary>무게로만 정해지나요?</summary>
+      <p>아닙니다. 세 변 합과 중량을 각각 구간으로 나누고 둘 중 높은 구간을 적용합니다. 우체국과 CJ대한통운 모두 같은 규칙을 안내하고 있습니다.</p>
+    </details>
+    <details>
+      <summary>제주는 왜 비싼가요?</summary>
+      <p>요금표가 동일권역·타권역·제주권으로 나뉘어 있고 제주권 행이 더 높습니다. 서비스에 따라 항공료가 별도 안내되기도 합니다.</p>
+    </details>
+    <details>
+      <summary>도선료와 항공료는 같은 건가요?</summary>
+      <p>다릅니다. 도선료는 섬으로 가는 선편 운임, 항공료는 항공 구간 비용입니다. 한진 요금안내가 두 항목을 따로 설명하고 있습니다.</p>
+    </details>
+    <details>
+      <summary>표의 제주권 금액에 항공료를 또 더하나요?</summary>
+      <p>더하지 않는 경우가 많습니다. 요금표에 제주권 행이 있으면 그 금액을 쓰고, 추가요금 안내가 별도로 붙은 서비스인지 먼저 확인하세요.</p>
+    </details>
+
+    <h2 id="source">출처</h2>
+    <ul class="small">
+      <li>CJ대한통운 배송운임검색 — https://www.cjlogistics.com/ko/utility/parcel-price (규격 5단계·최장변 100cm·“크기와 중량 중 큰 값” 기준, 2026-12-10 열람)</li>
+      <li>한진 택배 요금안내 — https://www.hanjin.com/kor/CMS/Contents/Contents.do?mCode=MN130 (일반택배·당일 방문택배 요금표, 도선료·항공료 안내, 2026-12-10 열람)</li>
+      <li>우체국 소포 요금안내 — https://www.koreapost.go.kr/kpost/subIndex/201.do · https://parcel.epost.go.kr/parcel/use_guide/charge_1.jsp (방문접수 요금표·제주 익일/D+2, 2026-12-10 열람)</li>
+      <li>롯데글로벌로지스 택배요금 안내 — https://www.lotteglogis.com/home/reservation/feeinfo/write (제주권역 항공료 포함 표기·도선료 실비, 2026-12-10 열람)</li>
+    </ul>
+
+    <div class="related">
+      <div class="h">실전 가이드 더 보기</div>
+      <div class="rgrid">
+        <a class="rcard" href="/guides/return-cost.html"><div class="k">반품</div><div class="t">반품·교환 비용이 새는 곳 5가지</div></a>
+        <a class="rcard" href="/guides/coupang-settlement-check.html"><div class="k">쿠팡</div><div class="t">쿠팡 정산서와 주문 내역이 안 맞을 때</div></a>
+        <a class="rcard" href="/guides/excel-settlement.html"><div class="k">주문·정산</div><div class="t">주문·정산 엑셀 합칠 때 가장 많이 틀리는 3가지</div></a>
+        <a class="rcard" href="/guides/inventory-excel.html"><div class="k">재고</div><div class="t">재고 관리 엑셀, 처음 만들 때 기준 3개</div></a>
+        <a class="rcard" href="/margin.html"><div class="k">무료 도구</div><div class="t">셀러 마진·수수료 계산기</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div>표시된 금액은 부가세 포함 금액입니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
+    <div class="demo-note">
+      <b>이 글의 숫자에 대하여</b> — 요금표는 2026-12-10에 각사 공개 페이지에서 확인한 <b>표준요금</b>이며, 예고 없이 바뀔 수 있습니다.
+      실제 접수 금액은 주소·계약·포장 상태에 따라 달라지고, 이 글은 특정 금액을 보장하지 않습니다.
+      예시 상자의 계산은 요금 구조를 보여 주기 위한 것입니다. 문의 <a href="mailto:212000@naver.com">212000@naver.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
