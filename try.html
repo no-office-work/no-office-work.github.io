@@ -1891,7 +1891,7 @@
       if (!r.dt){
         rs.push({ code: 'nodate', group: '예약일시 없음', text: '예약일시가 비었거나 날짜를 읽지 못함' });
       } else if (r.diff < 0){
-        rs.push({ code: 'past', group: '지난 예약', text: (-r.diff) + '일 전 예약' });
+        rs.push({ code: 'past', group: '지난 예약', text: (-r.diff) + '일 전' });
       } else if (r.diff > 2){
         rs.push({ code: 'far', group: '기간 밖(D+3~)', text: 'D+' + r.diff + ' — 기준일+2일까지만 뽑습니다' });
       }
