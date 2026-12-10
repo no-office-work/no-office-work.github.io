@@ -134,6 +134,20 @@
   .why.s2{background:#fffbeb;color:#92400e}
   .why.s3{background:#f1f5f9;color:#475569}
 
+  /* 모바일: 표를 카드 목록으로 */
+  @media(max-width:640px){
+    table{min-width:0}
+    thead{display:none}
+    tbody tr{display:block;border-bottom:1px solid #eef1f5;padding:10px 12px}
+    tbody tr:last-child{border-bottom:0}
+    tbody td{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border:0;padding:3px 0;text-align:left;white-space:normal}
+    tbody td::before{content:attr(data-label);color:var(--mut);font-size:12px;font-weight:700;flex:0 0 auto}
+    tbody td.num{text-align:right}
+    tbody td.whycell{order:-1;justify-content:flex-start;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+    tbody td.whycell::before{display:none}
+    tbody td.whycell .why{white-space:normal}
+  }
+
   .textarea-wrap{margin-top:16px}
   textarea{min-height:150px;line-height:1.6;resize:vertical}
   .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
@@ -693,14 +707,14 @@
         var why = r.flags.map(function(f){ return '<span class="why ' + flagClass(f.level) + '">' + esc(f.text) + '</span>'; }).join(' ');
         var diffTxt = (r.diff === null || isNaN(r.diff)) ? '—' : ((r.diff > 0 ? '+' : (r.diff < 0 ? '−' : '')) + fmt(Math.abs(r.diff)));
         return '<tr>' +
-          '<td>' + esc(r.order || '—') + '</td>' +
-          '<td>' + esc(r.channel) + '</td>' +
-          '<td>' + esc(r.product || '—') + '</td>' +
-          '<td class="num">' + (isNaN(r.amount) ? '—' : fmt(r.amount)) + '</td>' +
-          '<td class="num">' + (isNaN(r.settle) ? '비어 있음' : fmt(r.settle)) + '</td>' +
-          '<td class="num">' + (isNaN(r.expected) ? '—' : fmt(r.expected)) + '</td>' +
-          '<td class="num">' + diffTxt + '</td>' +
-          '<td>' + why + '</td>' +
+          '<td data-label="주문번호">' + esc(r.order || '—') + '</td>' +
+          '<td data-label="채널">' + esc(r.channel) + '</td>' +
+          '<td data-label="상품명">' + esc(r.product || '—') + '</td>' +
+          '<td class="num" data-label="주문금액">' + (isNaN(r.amount) ? '—' : fmt(r.amount)) + '</td>' +
+          '<td class="num" data-label="정산금액">' + (isNaN(r.settle) ? '비어 있음' : fmt(r.settle)) + '</td>' +
+          '<td class="num" data-label="예상 정산">' + (isNaN(r.expected) ? '—' : fmt(r.expected)) + '</td>' +
+          '<td class="num" data-label="차액">' + diffTxt + '</td>' +
+          '<td class="whycell">' + why + '</td>' +
         '</tr>';
       }).join('');
       $('#tbl1').innerHTML =
