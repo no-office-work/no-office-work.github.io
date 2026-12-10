@@ -205,24 +205,24 @@
         <div class="fld">
           <label class="f" for="market">마켓 (참고 요율 불러오기)</label>
           <select id="market">
-            <option value="smartstore">스마트스토어 — 참고 2% (카테고리 1~5%)</option>
+            <option value="smartstore">스마트스토어 — 참고 2.73% + 부가세 별도 (정산 시 3%)</option>
             <option value="coupang">쿠팡 — 참고 10.8% + 부가세 별도</option>
             <option value="eleven">11번가 — 참고 13% + 부가세 별도</option>
             <option value="own">자사몰 PG — 참고 3.3%</option>
             <option value="etc">직접 입력</option>
           </select>
-          <div class="hint">요율은 카테고리·계약·결제수단에 따라 다릅니다. 판매자센터에 찍힌 <b>실제 요율</b>로 고쳐 쓰세요.</div>
+          <div class="hint">요율은 카테고리·계약·결제수단에 따라 다릅니다. 판매자센터에 찍힌 <b>실제 요율</b>로 고쳐 쓰세요. 스마트스토어는 판매수수료 외에 결제수수료가 따로 부과됩니다(2025-06 공지 기준).</div>
         </div>
 
         <div class="f2">
           <div class="fld">
             <label class="f" for="fee">수수료율 (%)</label>
-            <input id="fee" type="number" min="0" max="60" step="0.1" value="2" inputmode="decimal">
+            <input id="fee" type="number" min="0" max="60" step="0.1" value="2.73" inputmode="decimal">
           </div>
           <div class="fld" style="display:flex;flex-direction:column;justify-content:flex-end">
             <label class="check" for="feeVat">
-              <input id="feeVat" type="checkbox">
-              <span>수수료에 부가세 10% 별도 가산<br><span class="muted" style="font-size:11px">쿠팡처럼 수수료에 VAT가 붙는 경우</span></span>
+              <input id="feeVat" type="checkbox" checked>
+              <span>수수료에 부가세 10% 별도 가산<br><span class="muted" style="font-size:11px">스마트스토어·쿠팡처럼 수수료에 VAT가 붙는 경우</span></span>
             </label>
           </div>
         </div>
@@ -435,7 +435,7 @@
       </details>
       <details>
         <summary>이 계산기와 자동화 세팅은 무슨 관계인가요?</summary>
-        <p>계산기는 무료이고, 그다음 단계인 주문·정산 대조 자동화가 유료 서비스입니다. 무료 정산 대조 엑셀(<a href="templates/settlement-sample.xlsx" download>내려받기</a>)과 <a href="seller.html">셀러 자동화 안내</a>를 먼저 보세요. 자동화가 안 맞으면 그렇다고 말씀드립니다.</p>
+        <p>계산기는 무료이고, 그다음 단계인 주문·정산 대조 자동화가 유료 서비스입니다. 무료 정산 대조 엑셀(<a href="templates/settlement-sample.xlsx" download>내려받기</a>)과 <a href="seller.html">셀러 자동화 안내</a>를 먼저 보세요. 정산서 금액이 계산과 다른 이유는 <a href="guides/margin-settlement.html">가이드 5가지</a>에, 매일 아침 자동 실행은 <a href="guides/apps-script-trigger.html">구글시트 세팅법</a>에 정리해 두었습니다. 자동화가 안 맞으면 그렇다고 말씀드립니다.</p>
       </details>
     </div>
   </div>
@@ -456,7 +456,8 @@
     </div>
     <div style="margin-top:12px">
       <a href="index.html">서비스 소개</a> · <a href="seller.html">셀러 자동화</a> · <a href="roi.html">도입 판단 계산</a> ·
-      <a href="checklist.html">무료 체크리스트</a> · <a href="guides/excel-settlement.html">엑셀 정산 가이드</a>
+      <a href="checklist.html">무료 체크리스트</a> · <a href="guides/excel-settlement.html">엑셀 정산 가이드</a> ·
+      <a href="guides/margin-settlement.html">정산이 다른 5가지 이유</a> · <a href="guides/apps-script-trigger.html">매일 아침 자동 실행</a>
     </div>
   </div>
 </footer>
@@ -476,9 +477,9 @@
 
 <script>
 (function () {
-  var DEFAULTS = { price: 29900, cost: 12000, ship: 3000, pack: 500, ad: 2000, fee: 2, goal: 1000000 };
+  var DEFAULTS = { price: 29900, cost: 12000, ship: 3000, pack: 500, ad: 2000, fee: 2.73, goal: 1000000 };
   var PRESET = {
-    smartstore: { rate: 2, vat: false },
+    smartstore: { rate: 2.73, vat: true },
     coupang: { rate: 10.8, vat: true },
     eleven: { rate: 13, vat: true },
     own: { rate: 3.3, vat: false }
@@ -664,7 +665,7 @@
     Object.keys(DEFAULTS).forEach(function (k) { $(k).value = DEFAULTS[k]; });
     $("market").value = "smartstore";
     $("vatmode").value = "included";
-    $("feeVat").checked = false;
+    $("feeVat").checked = true;
     calc();
   });
   $("copy").addEventListener("click", copyResult);

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스마트스토어·쿠팡 정산 금액이 내 계산과 다른 이유 5가지</title>
+<meta name="description" content="수수료 부가세 10%, 배송비 정산 시점, 쿠폰·할인 분담, 반품·교환 차감, 정산 주기와 기준일. 스마트스토어와 쿠팡 정산서의 금액이 내 엑셀 계산과 어긋나는 5가지 이유와, 정산서에서 확인할 항목을 순서대로 정리했습니다. 무료 마진 계산기와 정산 대조 엑셀 포함.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/margin-settlement.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="스마트스토어·쿠팡 정산 금액이 내 계산과 다른 이유는 5가지입니다">
+<meta property="og:description" content="수수료에 붙는 부가세, 배송비 정산 시점, 쿠폰 분담, 반품 차감, 정산 기준일. 정산서에서 어디를 봐야 하는지 실제 항목 이름으로 정리했습니다.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/margin-settlement.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="스마트스토어·쿠팡 정산 금액이 내 계산과 다른 이유 5가지">
+<meta name="twitter:description" content="수수료 부가세 10%, 배송비 정산 시점, 쿠폰·할인 분담, 반품 차감, 정산 주기. 정산서에서 확인할 순서.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "스마트스토어·쿠팡 정산 금액이 내 계산과 다른 이유 5가지",
+      "description": "수수료 부가세, 배송비 정산 시점, 쿠폰·할인 분담, 반품 차감, 정산 주기와 기준일 — 정산서 금액이 내 계산과 어긋나는 5가지 이유.",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "ko-KR",
+      "author": {"@type": "Organization", "name": "우아", "url": "https://no-office-work.github.io/"},
+      "publisher": {"@type": "Organization", "name": "우아", "url": "https://no-office-work.github.io/"},
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/margin-settlement.html"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "수수료율 그대로 곱했는데 왜 금액이 다르죠?", "acceptedAnswer": {"@type": "Answer", "text": "공지에 적힌 판매수수료율은 대개 부가세 제외 금액입니다. 스마트스토어는 2025년 6월 2일 결제분부터 정산할 때 부가세를 포함한 요율(예: 표기 2.73% → 정산 3%)로 계산한다고 공지하고 있고, 쿠팡도 판매수수료에 부가세 10%가 별도로 붙습니다. 표기 요율에 1.1을 곱한 값으로 계산해 보세요."}},
+        {"@type": "Question", "name": "배송비를 받았는데 정산에 안 들어왔어요", "acceptedAnswer": {"@type": "Answer", "text": "스마트스토어는 주문번호 안의 모든 상품이 끝나야(구매확정·반품완료·교환완료) 배송비가 정산됩니다. 같은 주문의 다른 상품이 아직 구매확정 전이라면 배송비도 다음 정산으로 넘어갑니다. 그리고 고객이 낸 배송비에도 수수료가 붙고, 내가 택배사에 지급한 실제 배송비는 정산서에 나오지 않습니다."}},
+        {"@type": "Question", "name": "쿠팡은 매주 정산이라는데 입금이 적어요", "acceptedAnswer": {"@type": "Answer", "text": "주정산은 구매확정된 주문의 정산 금액 중 70%만 먼저 지급하고, 나머지 30%는 환불 등에 대비해 보관했다가 월 단위로 합산해 지급합니다. 회차 하나만 보면 매출보다 적게 보이는 게 정상이고, 월 단위로 합산해 확인해야 맞습니다."}},
+        {"@type": "Question", "name": "정산서 금액과 부가세 신고 금액이 다른 이유는요?", "acceptedAnswer": {"@type": "Answer", "text": "세금 신고 기준일(구매확정·반품완료·교환완료일)과 실제 입금일이 다르고, 부가세 신고 자료는 수수료를 공제하기 전 결제금액을 기준으로 만들어지기 때문입니다. 매출은 정산 입금액이 아니라 수수료 공제 전 판매금액으로 잡아야 합니다."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="/"><span class="sq">자</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a href="/">홈</a>
+      <a href="/#demo1">데모 1 · 엑셀</a>
+      <a href="/#demo2">데모 2 · 콘텐츠</a>
+      <a href="/#demo3">데모 3 · CS</a>
+      <a href="/checklist.html">무료 체크리스트</a>
+    </div>
+    <a class="navcta" href="/#apply">상담 신청</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">홈</a><span>›</span>실전 가이드<span>›</span>정산 금액이 다른 이유</div>
+    <div class="eyebrow" style="margin-top:12px">실전 가이드 · 정산</div>
+    <h1>스마트스토어·쿠팡 정산 금액이<br>내 계산과 다른 이유 5가지</h1>
+    <p class="lead">
+      엑셀에서 29,900원 × 100건 하면 299만 원인데, 통장에 찍힌 금액은 그보다 작습니다.
+      계산이 틀린 게 아닙니다. <b>정산서는 내가 만든 계산식과 기준이 다릅니다.</b>
+      이 글은 그 차이가 생기는 다섯 자리를, 정산서에 실제로 찍히는 항목 이름으로 하나씩 짚습니다.
+    </p>
+    <div class="meta">
+      <span>✓ 2026-12-10 기준 공개 안내 확인</span>
+      <span>✓ 스마트스토어 · 쿠팡</span>
+      <span>✓ 읽는 데 약 10분</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="kpis">
+      <div class="kpi"><div class="l">수수료 부가세</div><div class="v">10<small>%</small></div><div class="n">공지 요율은 대개 부가세 제외</div></div>
+      <div class="kpi"><div class="l">스마트스토어 정산</div><div class="v">+1<small>영업일</small></div><div class="n">구매확정일 다음 영업일</div></div>
+      <div class="kpi"><div class="l">쿠팡 주정산</div><div class="v">70<small>%</small></div><div class="n">나머지 30%는 월 단위 합산</div></div>
+      <div class="kpi"><div class="l">내 계산과 다른 이유</div><div class="v">5<small>가지</small></div><div class="n">요율·배송비·할인·차감·시점</div></div>
+    </div>
+
+    <p class="lead-in">
+      이 글의 요율과 정산 기준은 2026-12-10에 확인한 <b>네이버 스마트스토어 고객센터와 쿠팡 마켓플레이스의 공개 안내</b>를
+      바탕으로 정리했습니다. 실제 적용 요율은 판매자 등급·카테고리·계약·유입 경로에 따라 다르고, 정책도 바뀝니다.
+      확정 금액은 항상 <b>내 판매자센터 정산 화면</b>에서 확인하세요. 아래의 계산 예시는 설명을 위한 가상 값입니다.
+    </p>
+
+    <h2>결론부터: 다섯 군데에서 어긋납니다</h2>
+    <p>
+      정산서를 읽는 순서는 <b>판매금액 → 수수료 → 부가세 → 할인·차감 → 입금액</b>입니다.
+      내 계산과 틀어지는 자리도 이 순서 안에 다 있습니다.
+    </p>
+    <div class="steps">
+      <div class="st"><div class="n">이유 1</div><div class="t">수수료에<br>부가세가 붙는다</div><div class="d">공지의 2.73%는 부가세 제외. 정산은 3%로 계산됩니다. 쿠팡도 수수료에 10% 별도.</div></div>
+      <div class="st"><div class="n">이유 2</div><div class="t">배송비는<br>마지막 상품에서</div><div class="d">같은 주문의 모든 상품이 끝나야 배송비가 정산됩니다. 배송비에도 수수료가 붙습니다.</div></div>
+      <div class="st"><div class="n">이유 3</div><div class="t">쿠폰·적립을<br>내가 부담한다</div><div class="d">내가 만든 쿠폰은 100% 내 부담, 구매·리뷰 적립 포인트도 다음 정산에서 빠집니다.</div></div>
+      <div class="st"><div class="n">이유 4</div><div class="t">반품·취소가<br>나중에 빠진다</div><div class="d">정산 후 취소, 반품 배송비, 전주 손실 차감은 다음 회차에서 깎입니다.</div></div>
+      <div class="st"><div class="n">이유 5</div><div class="t">기준일과<br>입금일이 다르다</div><div class="d">구매확정 기준으로 잡히고, 주정산은 70%만 먼저 들어옵니다. 월이 바뀝니다.</div></div>
+    </div>
+
+    <div class="tip">
+      <b>시간을 줄이는 핵심</b>
+      정산서와 내 계산을 <b>총액으로 비교하면 원인을 못 찾습니다.</b> 총액이 비슷해도 한 행에서 빠지고 다른 행에서 더해지면
+      합계는 맞습니다. <b>주문번호+상품코드 단위로 붙여서</b> 차이가 나는 행만 보는 것이 유일하게 빠른 방법입니다.
+    </div>
+
+    <h2 id="m1">이유 1 — 공지된 수수료율에는 부가세가 빠져 있다</h2>
+    <p>
+      가장 많이 어긋나는 자리입니다. 공지에 적힌 요율은 <b>부가세 제외 금액</b>인 경우가 많고,
+      정산할 때는 부가세 10%가 더해집니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>구분</th><th class="num">표기 요율</th><th class="num">정산 시(VAT 포함)</th></tr></thead>
+        <tbody>
+          <tr><td>스마트스토어 판매수수료</td><td class="num">2.73%</td><td class="num">3%</td></tr>
+          <tr><td>스마트스토어 판매자 마케팅 수수료</td><td class="num">0.91%</td><td class="num">1%</td></tr>
+          <tr><td>쿠팡 판매수수료 (카테고리별)</td><td class="num">예: 10.8%</td><td class="num">11.88%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      스마트스토어는 2025-06-02 결제분부터 바뀐 수수료 체계를 공지하고 있으며, 공지 요율은 소수점 셋째 자리에서 올림한 값입니다.
+      결제수수료(결제수단·사업자 등급별)는 별도로 부과됩니다. 쿠팡 판매수수료율은 카테고리에 따라 다릅니다.
+    </p>
+    <h3>숫자로 보면 (가상 예시)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>항목</th><th class="num">내 계산</th><th class="num">정산서</th></tr></thead>
+        <tbody>
+          <tr><td>판매금액 (29,900원 1건)</td><td class="num">29,900</td><td class="num">29,900</td></tr>
+          <tr><td>판매수수료 10.8%</td><td class="num">−3,229</td><td class="num">−3,229</td></tr>
+          <tr><td>수수료 부가세 10%</td><td class="num">—</td><td class="num">−323</td></tr>
+          <tr><td><b>남는 금액</b></td><td class="num"><b>26,671</b></td><td class="num"><b>26,348</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      한 건에 323원입니다. 100건이면 32,300원, 1,000건이면 323,000원이 내 계산에서 사라집니다.
+      마진율이 10% 안팎인 상품이라면 이 차이만으로 <b>흑자였던 달이 본전</b>이 될 수 있습니다.
+    </p>
+    <div class="warn">
+      <b>같은 상품이라도 유입 경로에 따라 요율이 다릅니다</b>
+      스마트스토어는 검색·스토어 앱을 통한 주문과, 내가 만든 마케팅 링크를 통한 주문의 판매수수료율이 다릅니다.
+      정산서의 수수료를 평균으로 뭉뚱그리면 다음 달 예상이 또 틀립니다. 주문별로 어느 요율이 적용됐는지 확인하세요.
+    </div>
+
+    <h2 id="m2">이유 2 — 배송비는 ‘마지막 상품’이 끝나야 정산된다</h2>
+    <p>
+      고객이 배송비 3,000원을 냈는데 이번 정산에 안 보이는 경우, 대개 같은 주문의 다른 상품이 아직 구매확정 전입니다.
+      스마트스토어는 <b>주문번호 안의 모든 상품이 종료(구매확정·반품완료·교환완료)된 다음 영업일</b>에 배송비를 정산합니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>구분</th><th>어디에 반영되나</th></tr></thead>
+        <tbody>
+          <tr><td>고객이 낸 배송비</td><td>판매금액에 더해지고, <b>배송비에도 판매수수료</b>가 붙습니다</td></tr>
+          <tr><td>내가 택배사에 낸 실제 배송비</td><td>정산서에 나오지 않습니다. 별도 비용으로 직접 계산해야 합니다</td></tr>
+          <tr><td>무료배송</td><td>고객 부담 배송비가 없으니 배송비 수수료도 없고, 택배비는 전액 내 부담입니다</td></tr>
+          <tr><td>제주·도서산간 추가비</td><td>받은 금액과 실제 지급액이 달라 차액이 생깁니다</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      즉 <b>배송비는 매출이 아니라 통과 항목</b>입니다. 3,000원을 받아도 수수료가 붙고, 택배비로 다시 나갑니다.
+      마진 계산에서 배송비를 “받은 돈”으로 넣으면 실제보다 좋아 보입니다.
+    </p>
+    <div class="note">
+      <b>무료 마진 계산기로 먼저 확인해 보세요</b>
+      판매가·원가·내가 부담하는 배송비·포장비·광고비·수수료율을 넣으면 <b>건당 순이익과 손익분기 광고비</b>가 바로 나옵니다.
+      수수료율 칸 옆의 <b>‘수수료에 부가세 10% 가산’</b>을 체크하면 위의 이유 1까지 반영됩니다.
+      <a href="/margin.html">무료 마진 계산기 열기 →</a>
+    </div>
+
+    <h2 id="m3">이유 3 — 쿠폰·할인·적립은 내 몫이 따로 있다</h2>
+    <p>
+      “할인해서 팔았으니 그만큼 덜 들어오겠지”에서 끝나면 안 됩니다. 누가 부담한 할인인지에 따라
+      <b>매출도, 수수료 기준금액도</b> 달라집니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>항목</th><th>누가 부담</th><th>정산서에서</th></tr></thead>
+        <tbody>
+          <tr><td>내가 만든 스토어 할인 쿠폰</td><td>판매자 100%</td><td>주문 종료 다음 영업일에 정산(차감 반영)</td></tr>
+          <tr><td>쿠팡 판매자 할인쿠폰</td><td>판매자 100%</td><td>최종지급액에서 공제</td></tr>
+          <tr><td>플랫폼 프로모션 분담금</td><td>계약에 따라 일부</td><td>이벤트·프로모션 분담 항목으로 차감</td></tr>
+          <tr><td>구매 적립·리뷰 적립 포인트</td><td>판매자</td><td>적립 완료일·리뷰 작성일 다음 영업일 정산에서 차감</td></tr>
+          <tr><td>네이버 할인지원금(플랫폼 부담)</td><td>플랫폼</td><td>수수료 산정 기준금액에 포함될 수 있음</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      특히 <b>적립 포인트</b>는 눈에 잘 안 띕니다. 판매자가 건 구매 적립은 적립이 완료된 다음 영업일 정산에서 빠지고,
+      리뷰 적립은 리뷰가 작성된 날을 기준으로 빠집니다. 이번 달에 판 적이 없는데 정산이 줄었다면 여기를 보세요.
+    </p>
+    <p>
+      반대로 플랫폼이 부담하는 할인은 내 매출이 아닙니다. 다만 수수료를 계산하는 기준금액에 포함되는 경우가 있어
+      “수수료가 왜 이렇게 크지” 싶을 때 원인이 되기도 합니다.
+    </p>
+
+    <h2 id="m4">이유 4 — 반품·교환·취소는 다음 회차에서 깎인다</h2>
+    <p>
+      반품이 많았던 주는 정산서가 매출보다 훨씬 적게 찍힙니다. 어떤 항목이 어느 시점에 빠지는지가 핵심입니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>상황</th><th>정산서 표시</th><th>내 계산에서 놓치는 것</th></tr></thead>
+        <tbody>
+          <tr><td>정산 전 취소·반품</td><td>‘정산 전 취소’로 표시, 정산 대상에서 제외</td><td>매출에서 빼지 않아 매출이 부풀려짐</td></tr>
+          <tr><td>구매확정 후 취소</td><td>‘정산 후 취소’로 다음 정산에서 차감</td><td>이번 달 매출에 그대로 남아 있음</td></tr>
+          <tr><td>반품 수거 배송비</td><td>지정택배사 이용 시 판매자 정산금에서 공제</td><td>반품 배송비를 비용으로 안 넣음</td></tr>
+          <tr><td>빠른정산 후 클레임</td><td>‘빠른정산 회수’로 다시 차감</td><td>이미 받은 돈이라 차감을 예상 못 함</td></tr>
+          <tr><td>쿠팡 전주 손실·반품 이월</td><td>최종지급액에서 공제, 부족분은 다음 회차로 이월</td><td>입금이 0원인 회차를 오류로 오해</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn">
+      <b>입금이 비었는데 ‘보류’ 표시도 없다면</b>
+      대개 그 회차의 반품·취소 차감이 매출보다 큰 경우입니다. 그 밖에 계좌·사업자 정보 불일치, 휴·폐업 상태도
+      지급을 멈추게 합니다. 화면에 사유가 안 보이면 주문번호와 회차를 적어 판매자 문의로 확인하는 편이 빠릅니다.
+    </div>
+
+    <h2 id="m5">이유 5 — 기준일과 입금일이 다르고, 주기는 두 갈래다</h2>
+    <p>
+      “이번 달에 팔았는데 왜 안 들어왔지”의 답은 대부분 날짜입니다. 정산서에는 최소 네 개의 날짜가 나옵니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>날짜</th><th>뜻</th></tr></thead>
+        <tbody>
+          <tr><td>결제일</td><td>구매자가 결제한 날</td></tr>
+          <tr><td>정산기준일</td><td>구매확정일 (빠른정산은 집화처리일)</td></tr>
+          <tr><td>세금신고기준일</td><td>구매확정·반품완료·교환완료일 — 부가세 신고 기준</td></tr>
+          <tr><td>정산예정일</td><td>정산기준일 +1영업일 — 실제 입금 예정일</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>채널</th><th>정산 기준</th><th>입금</th></tr></thead>
+        <tbody>
+          <tr><td>스마트스토어</td><td>구매확정 +1영업일 (배송비는 주문 전체 종료 후)</td><td>일 단위로 순차 지급</td></tr>
+          <tr><td>쿠팡 주정산</td><td>월~일 구매확정분</td><td>정산금의 <b>70%</b>를 주 단위, 나머지 30%는 월 단위 합산</td></tr>
+          <tr><td>쿠팡 월정산</td><td>월간 구매확정분</td><td>말일부터 <b>영업일 15일 후</b>에 100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      구매확정조차 자동입니다. 고객이 확정 버튼을 누르지 않으면 배송완료 후 일정 기간이 지나 자동 확정되고
+      (쿠팡은 배송완료 후 7일 기준으로 안내), 그날부터 정산 시계가 돌아갑니다. 그래서 <b>송장 입력이 늦으면 정산도 같이 밀립니다.</b>
+    </p>
+    <div class="note">
+      <b>매출과 입금액은 같아질 수 없습니다</b>
+      부가세 신고 때 매출은 ‘통장에 들어온 정산금’이 아니라 <b>수수료를 공제하기 전 판매금액</b>입니다.
+      정산금으로 신고하면 매출 과소신고가 됩니다. 이 글은 세무 자문이 아니므로, 신고 금액은 세무사와 확인하세요.
+    </div>
+
+    <h2 id="check">내 계산과 정산서를 맞추는 5단계</h2>
+    <ol class="flow">
+      <li><b>기준일을 먼저 맞춘다</b> 주문일이 아니라 구매확정일(또는 정산기준일)로 기간을 자릅니다. 이 한 줄만 고쳐도 절반은 맞습니다.</li>
+      <li><b>수수료를 요율별로 나눈다</b> 판매수수료·결제수수료·마케팅 수수료를 한 덩어리로 보지 말고, 각각 요율과 부가세를 따로 적습니다.</li>
+      <li><b>배송비를 분리한다</b> 고객이 낸 배송비와 내가 택배사에 낸 배송비를 다른 칸에 둡니다. 같은 칸에 넣으면 마진이 왜곡됩니다.</li>
+      <li><b>할인·적립·차감을 한 칸씩 만든다</b> 쿠폰, 프로모션 분담, 적립 포인트, 반품 배송비, 전주 차감. 항목 이름을 정산서와 똑같이 쓰면 다음 달에 덜 헷갈립니다.</li>
+      <li><b>행 단위로 붙인다</b> <code>주문번호 + 상품코드</code>를 키로 정산서와 주문 파일을 왼쪽 조인합니다. 허용 오차(예: 10원)를 넘는 행만 사람이 봅니다.</li>
+    </ol>
+
+    <h2 id="tools">바로 써 볼 수 있는 무료 도구 2개</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>도구</th><th>무엇을 해 주나</th><th>한계</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/margin.html">마진 계산기</a></td><td>건당 순이익·실제 마진율·정산 실수령액·손익분기 광고비·월 목표 판매량</td><td>한 건 기준. 반품·쿠폰은 직접 넣어야 함</td></tr>
+          <tr><td><a href="/templates/settlement-sample.xlsx" download>정산 대조 엑셀</a></td><td>가상 20건으로 채널별 판매·수수료·입금·차액과 확인필요 건수를 수식으로 집계</td><td>11컬럼 통합 양식. 실제 내려받기 원본은 열을 맞춰야 함</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <b>무료 파일과 유료 세팅의 차이를 분명히 해 두겠습니다</b>
+      무료 엑셀은 <strong>수식 검증용 양식</strong>입니다. 스마트스토어 내려받기 파일(주문·정산이 따로 나옵니다)과
+      쿠팡 Wing 원본은 컬럼 구성·날짜·금액 표기가 달라서, 그대로 넣으면 매번 복사하고 열을 맞추는 작업이 남습니다.
+      <strong>원본 파일을 그대로 넣으면 자동으로 취합하고 정산 차액까지 뽑는 것이 129,000원 맞춤 세팅</strong>입니다.
+      <a href="/seller.html">셀러 자동화 안내 보기 →</a>
+    </div>
+
+    <h2 id="faq">자주 묻는 질문</h2>
+    <details>
+      <summary>수수료율 그대로 곱했는데 왜 금액이 다르죠?</summary>
+      <p>공지에 적힌 판매수수료율은 대개 부가세 제외 금액입니다. 스마트스토어는 2025년 6월 2일 결제분부터 정산할 때 부가세를 포함한 요율(예: 표기 2.73% → 정산 3%)로 계산한다고 공지하고 있고, 쿠팡도 판매수수료에 부가세 10%가 별도로 붙습니다. 표기 요율에 1.1을 곱한 값으로 계산해 보세요.</p>
+    </details>
+    <details>
+      <summary>배송비를 받았는데 정산에 안 들어왔어요</summary>
+      <p>스마트스토어는 주문번호 안의 모든 상품이 끝나야(구매확정·반품완료·교환완료) 배송비가 정산됩니다. 같은 주문의 다른 상품이 아직 구매확정 전이라면 배송비도 다음 정산으로 넘어갑니다. 그리고 고객이 낸 배송비에도 수수료가 붙고, 내가 택배사에 지급한 실제 배송비는 정산서에 나오지 않습니다.</p>
+    </details>
+    <details>
+      <summary>쿠팡은 매주 정산이라는데 입금이 적어요</summary>
+      <p>주정산은 구매확정된 주문의 정산 금액 중 70%만 먼저 지급하고, 나머지 30%는 환불 등에 대비해 보관했다가 월 단위로 합산해 지급합니다. 회차 하나만 보면 매출보다 적게 보이는 게 정상이고, 월 단위로 합산해 확인해야 맞습니다. 정산 유형은 판매자센터에서 확인·변경할 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>정산서 금액과 부가세 신고 금액이 다른 이유는요?</summary>
+      <p>세금 신고 기준일(구매확정·반품완료·교환완료일)과 실제 입금일이 다르고, 부가세 신고 자료는 수수료를 공제하기 전 결제금액을 기준으로 만들어지기 때문입니다. 매출은 정산 입금액이 아니라 수수료 공제 전 판매금액으로 잡아야 합니다. 신고 방식은 세무사와 확인하세요.</p>
+    </details>
+
+    <div class="cta">
+      <div class="eyebrow">무료 · 회원가입 없음</div>
+      <h3>내 상품 기준으로 먼저 계산해 보세요</h3>
+      <p>수수료에 부가세를 더한 실제 정산액과, 그 상태에서 남는 건당 이익·손익분기 광고비를 30초 안에 확인할 수 있습니다.</p>
+      <div class="btns">
+        <a class="btn p" href="/margin.html">무료 마진 계산기</a>
+        <a class="btn s" href="/templates/settlement-sample.xlsx" download>정산 대조 엑셀 받기</a>
+        <a class="btn s" href="/checklist.html">무료 6항목 체크리스트</a>
+      </div>
+    </div>
+
+    <h2 id="source">확인한 공개 자료</h2>
+    <ul class="small">
+      <li>네이버 스마트스토어 고객센터 — 정산 시기·배송비 정산 기준: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3630" rel="nofollow noopener" target="_blank">help.sell.smartstore.naver.com</a></li>
+      <li>네이버 스마트스토어 고객센터 — 판매수수료율(2025-06-02 결제분부터): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=15759" rel="nofollow noopener" target="_blank">수수료 체계 안내</a></li>
+      <li>네이버 스마트스토어 고객센터 — 항목별 정산 내역(적립·쿠폰·공제): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=4503" rel="nofollow noopener" target="_blank">항목별 정산 내역</a></li>
+      <li>네이버페이센터 — 정산지급·수수료: <a href="https://help.admin.pay.naver.com/faq/content.help?faqId=1133" rel="nofollow noopener" target="_blank">정산금액 안내</a></li>
+      <li>쿠팡 마켓플레이스 — 주정산·월정산 안내: <a href="https://marketplace.coupang.com/information-center/salesnews4-20250729" rel="nofollow noopener" target="_blank">쿠팡 정산 안내</a></li>
+    </ul>
+
+    <div class="related">
+      <div class="h">실전 가이드 더 보기</div>
+      <div class="rgrid">
+        <a class="rcard" href="/guides/excel-settlement.html"><div class="k">주문·정산</div><div class="t">주문·정산 엑셀 합칠 때 가장 많이 틀리는 3가지</div></a>
+        <a class="rcard" href="/guides/apps-script-trigger.html"><div class="k">자동 실행</div><div class="t">PC를 꺼 둬도 매일 아침 정산표가 메일로 오게 하기</div></a>
+        <a class="rcard" href="/guides/cs-classification.html"><div class="k">CS · 리뷰</div><div class="t">문의·리뷰 120건을 8가지 유형으로 자동 분류하는 법</div></a>
+        <a class="rcard" href="/margin.html"><div class="k">무료 도구</div><div class="t">셀러 마진·수수료 계산기</div></a>
+        <a class="rcard" href="/seller.html"><div class="k">셀러용</div><div class="t">스마트스토어·쿠팡 셀러 자동화 안내</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>상호 <b>우아</b></span>
+      <span>대표 <b>함가영</b></span>
+      <span>사업자등록번호 <b>738-05-03771</b></span>
+      <span>문의 <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+    </div>
+    <div>표시된 금액은 부가세 포함 금액입니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
+    <div class="demo-note">
+      <b>이 글의 수치에 대하여</b> — 요율·정산 기준은 2026-12-10에 확인한 네이버 스마트스토어 고객센터·네이버페이센터·쿠팡 마켓플레이스
+      공개 안내를 바탕으로 정리한 일반 정보입니다. 계산 예시(29,900원·10.8% 등)는 설명을 위한 가상 값이며 실제 정산 금액이 아닙니다.
+      실제 요율과 지급 일정은 판매자 등급·카테고리·계약에 따라 다르고 바뀔 수 있으니 판매자센터에서 확인하세요. 세무·회계 자문이 아닙니다.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
