@@ -375,6 +375,8 @@
   .ratebox input[type=number]{padding:7px 9px;font-size:13px}
   #panel4 .runbar .drop{flex:1 1 320px}
   #panel4 .kpi .n{word-break:keep-all}
+  /* 자동 스크롤로 결과가 붙어 있는 내비에 가리지 않게 */
+  #res4{scroll-margin-top:72px}
 </style>
 </head>
 <body>
@@ -444,7 +446,7 @@
       <button class="sbtn" type="button" data-s="3" aria-pressed="false">④ 자체몰(카페24)</button>
       <button class="sbtn" type="button" data-s="4" aria-pressed="false">⑤ 채널 혼합</button>
     </div>
-    <p class="sampledesc" id="sampleDesc1">샘플을 고르면 바로 계산됩니다. 다섯 샘플은 <b>정산 구조가 서로 다른 상황</b>이라, 나오는 “확인 필요” 건수도 각각 다릅니다. 내 파일이 있으면 아래에서 올리세요.</p>
+    <p class="sampledesc" id="sampleDesc1">샘플을 고르면 바로 계산됩니다. 다섯 샘플은 <b>정산 구조가 서로 다른 상황</b>이라, 나오는 “확인 필요” 건수도 각각 다릅니다. 내 파일이 있으면 아래에서 올리세요.<br>쿠팡 <b>정산서가 따로</b> 있으시면 <a href="#coupang" data-tab="4" style="color:inherit"><b>④ 쿠팡 정산 대조 탭</b></a>에서 주문 상세와 정산서 두 파일을 올리면 70%·30% 분할 정산까지 한 주문으로 합쳐 판정합니다.</p>
 
     <div class="runbar">
       <label class="drop" id="drop1" for="file1">
@@ -498,7 +500,6 @@
         <b>체험 결과와 실제 납품의 차이:</b> 이 화면은 올린 파일 한 개를 기준으로 숫자만 맞춰 봅니다.
         실제 세팅은 채널 2곳 이상의 서로 다른 형식 합치기, 상품 코드 별칭표, 배송비·쿠폰·반품 차감의 정산 반영, 시트·리포트 저장까지 포함해
         <b>대표님 파일 구조에 맞춰</b> 맞춥니다. 그래서 같은 파일이라도 결과가 조금 달라질 수 있습니다.
-        <br><b>쿠팡 정산서가 따로 있으신가요?</b> <a href="#coupang" data-tab="4" style="color:inherit"><b>④ 쿠팡 정산 대조 탭</b></a>에서 주문 상세와 정산서 두 파일을 올리면 70%·30% 분할 정산까지 한 주문으로 합쳐 판정합니다.
       </div>
     </div>
   </section>
@@ -2702,8 +2703,11 @@
     if (!S4.sr.length){
       msg += '<div class="note" style="margin-top:12px"><b>정산서에서 읽은 행이 0건입니다.</b> 정산 전이면 모든 구매확정 주문이 미정산으로 보입니다. 정산서 파일을 올리거나 샘플로 먼저 확인해 보세요.</div>';
     }
-    if (o.settledN > 0 && s.diff === o.settledN && S4.mode === 'weekly'){
-      msg += '<div class="note" style="margin-top:12px"><b>정산서가 있는 줄이 전부 ‘차액’입니다.</b> 내 계정이 <b>월정산(100%)</b>인데 주정산(70%)으로 계산하면 30%가 늘 모자라 보입니다. 위 정산 방식을 바꿔 보세요.</div>';
+    var mism = s.diff + s.feeOver + s.feeUnder;
+    if (o.settledN >= 3 && mism >= o.settledN - 1){
+      msg += '<div class="note" style="margin-top:12px"><b>정산서가 있는 줄이 거의 전부 ‘차액’입니다.</b> 내 계정의 정산 방식이 지금 선택한 것과 다를 수 있습니다. ' +
+        (S4.mode === 'weekly' ? '월정산(100%)이면 30%가 늘 모자라 보입니다.' : '주정산(70%)이면 30%를 기대한 것이라 늘 남아 보입니다.') +
+        ' 쿠팡 윙 <b>정산현황</b>을 확인해 위 정산 방식을 바꿔 보세요.</div>';
     }
     $('#msg4').innerHTML = msg;
 
@@ -2870,8 +2874,8 @@
   });
   $('#mode4').addEventListener('change', function(e){
     S4.mode = e.target.value;
-    if (S4.sampleKey) loadSample4(S4.sampleKey === 'a' ? 0 : 1, true);
-    else if (S4.or.length || S4.sr.length) render4();
+    /* 샘플이라도 정산서를 다시 만들지 않는다 — 방식이 틀렸을 때 ‘전부 차액’이 보이는 게 이 도구의 쓰임이다 */
+    if (S4.or.length || S4.sr.length) render4();
   });
   $('#file4a').addEventListener('change', function(e){ readFile4(e.target.files && e.target.files[0], 'orders'); });
   $('#file4b').addEventListener('change', function(e){ readFile4(e.target.files && e.target.files[0], 'settlement'); });
@@ -2914,7 +2918,7 @@
     out4: function(){ return S4.out; },
     CP_SAMPLE_A: CP_SAMPLE_A, CP_SAMPLE_B: CP_SAMPLE_B,
     ordersCsv4: ordersCsv4, settlesCsv4: settlesCsv4, loadText4: loadText4,
-    setMode4: function(m){ S4.mode = m; $('#mode4').value = m; if (S4.sampleKey) loadSample4(S4.sampleKey === 'a' ? 0 : 1, true); else if (S4.or.length) render4(); return S4.out.sum; },
+    setMode4: function(m){ S4.mode = m; $('#mode4').value = m; if (S4.or.length || S4.sr.length) render4(); return S4.out ? S4.out.sum : null; },
     setRate4: function(k, v){ S4.rates[k] = v; if (S4.sampleKey) loadSample4(S4.sampleKey === 'a' ? 0 : 1, true); return S4.out ? S4.out.sum : null; },
     state4: function(){ return { or: S4.or.length, sr: S4.sr.length, mode: S4.mode, sample: S4.sampleKey }; }
   };
