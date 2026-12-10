@@ -310,7 +310,38 @@
         <p class="muted" style="margin:8px 0 0">1,330행 점검에서 확인필요 50건까지 줄인 절차. 중복·취소·반품, 코드 매칭, 정산 대조.</p>
         <div style="margin-top:12px;color:var(--teal2);font-weight:700;font-size:13.5px">읽기 →</div>
       </a>
+      <a class="card" href="guides/coupang-settlement-check.html" style="text-decoration:none;display:block">
+        <div class="tagrow"><span class="tag">쿠팡 정산</span><span class="tag gray">약 5분</span></div>
+        <h3 style="font-size:17px;line-height:1.45">쿠팡 정산서가 안 맞을 때<br>확인 순서 7단계</h3>
+        <p class="muted" style="margin:8px 0 0">주정산 70%·잔액 30%, 월정산 15영업일, 이용료 55,000원. 기준일 3개로 차이를 좁힙니다.</p>
+        <div style="margin-top:12px;color:var(--teal2);font-weight:700;font-size:13.5px">읽기 →</div>
+      </a>
+      <a class="card" href="guides/inventory-excel.html" style="text-decoration:none;display:block">
+        <div class="tagrow"><span class="tag">재고</span><span class="tag gray">약 8분</span></div>
+        <h3 style="font-size:17px;line-height:1.45">재고 관리 엑셀, 처음<br>기준 3개</h3>
+        <p class="muted" style="margin:8px 0 0">안전재고·재주문점·과재고 판단. 28일 판매로 일평균과 표준편차 잡는 법.</p>
+        <div style="margin-top:12px;color:var(--teal2);font-weight:700;font-size:13.5px">읽기 →</div>
+      </a>
+      <a class="card" href="guides/shipping-cost-calculation.html" style="text-decoration:none;display:block">
+        <div class="tagrow"><span class="tag">배송비</span><span class="tag gray">약 7분</span></div>
+        <h3 style="font-size:17px;line-height:1.45">택배비 계산 방식<br>크기·중량 중 큰 값</h3>
+        <p class="muted" style="margin:8px 0 0">세 변 합 구간, 제주 항공료와 도선료까지. 청구서와 내 계산이 어긋나는 지점.</p>
+        <div style="margin-top:12px;color:var(--teal2);font-weight:700;font-size:13.5px">읽기 →</div>
+      </a>
+      <a class="card" href="guides/return-cost.html" style="text-decoration:none;display:block">
+        <div class="tagrow"><span class="tag">반품</span><span class="tag gray">약 6분</span></div>
+        <h3 style="font-size:17px;line-height:1.45">반품·교환 비용이<br>새는 곳 5가지</h3>
+        <p class="muted" style="margin:8px 0 0">반품 배송비·도서산간 미청구·반품비 한도. 한 달에 몇 건인지 세는 방법.</p>
+        <div style="margin-top:12px;color:var(--teal2);font-weight:700;font-size:13.5px">읽기 →</div>
+      </a>
+      <a class="card" href="guides/sheet-automation-first-step.html" style="text-decoration:none;display:block">
+        <div class="tagrow"><span class="tag">자동화</span><span class="tag gray">약 8분</span></div>
+        <h3 style="font-size:17px;line-height:1.45">구글시트로 처음 자동화할 때<br>순서 4단계</h3>
+        <p class="muted" style="margin:8px 0 0">수동 1회 → 규칙 고정 → 트리거 → 실패 알림. 순서를 바꾸면 대개 다시 만듭니다.</p>
+        <div style="margin-top:12px;color:var(--teal2);font-weight:700;font-size:13.5px">읽기 →</div>
+      </a>
     </div>
+    <p class="muted" style="margin-top:16px">가이드 10편 전체는 <a href="guides/index.html">가이드 목록</a>에서 한 번에 볼 수 있습니다.</p>
   </div>
 </section>
 
@@ -459,6 +490,79 @@
   </div>
 </section>
 
+<!-- 단품 9,900원 -->
+<section style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">9,900원 단품</div>
+    <h2>지금 있는 문제 하나만, 9,900원</h2>
+    <p class="lead" style="max-width:720px">통합 키트를 사기엔 부담스러울 때 쓰는 한 가지. 넷 다 <b>엑셀 파일(xlsx) 1개 + 1쪽 사용설명(PDF)</b>이고, 매크로·설치가 없습니다. 수식 오류 0건으로 검증했고, 샘플 데이터는 가상입니다.</p>
+    <div class="grid g4" style="margin-top:20px">
+      <div class="card">
+        <div class="tagrow"><span class="tag">정산 대조</span><span class="tag gray">9,900원</span></div>
+        <h3 style="font-size:15.5px">m1 · 정산 대조</h3>
+        <p class="muted" style="margin:6px 0 0">주문표와 정산서를 주문번호로 맞춰 <b>입금없음·차액</b>만 뽑습니다. 주문 60건·정산 80줄, 70%/30% 부분 정산 합산.</p>
+        <div style="margin-top:12px"><a class="btn s" href="index.html#m1" style="padding:9px 14px;font-size:13.5px">자세히 · 신청</a></div>
+      </div>
+      <div class="card">
+        <div class="tagrow"><span class="tag">마진·ROAS</span><span class="tag gray">9,900원</span></div>
+        <h3 style="font-size:15.5px">m2 · 마진·ROAS 계산기</h3>
+        <p class="muted" style="margin:6px 0 0">수수료·부가세·배송·반품·광고비를 넣으면 마진율과 <b>손익분기 ROAS</b>. 상품 30개, 부가세 방식 전환.</p>
+        <div style="margin-top:12px"><a class="btn s" href="index.html#m2" style="padding:9px 14px;font-size:13.5px">자세히 · 신청</a></div>
+      </div>
+      <div class="card">
+        <div class="tagrow"><span class="tag">CS 8유형</span><span class="tag gray">9,900원</span></div>
+        <h3 style="font-size:15.5px">m3 · 문의·리뷰 8유형 분류</h3>
+        <p class="muted" style="margin:6px 0 0">AI에 올리지 않고 키워드로 분류. 주문번호·연락처가 <b>파일 밖으로 나가지 않습니다</b>. 문의 40건.</p>
+        <div style="margin-top:12px"><a class="btn s" href="index.html#m3" style="padding:9px 14px;font-size:13.5px">자세히 · 신청</a></div>
+      </div>
+      <div class="card">
+        <div class="tagrow"><span class="tag">원고 검수</span><span class="tag gray">9,900원</span></div>
+        <h3 style="font-size:15.5px">m4 · 원고 검수 5단계</h3>
+        <p class="muted" style="margin:6px 0 0">발행 전 <b>20항목 O/X</b>로 점수와 판정(발행가능·보류·반려). 치명 4항목은 자동 반려, 원고 20편.</p>
+        <div style="margin-top:12px"><a class="btn s" href="index.html#m4" style="padding:9px 14px;font-size:13.5px">자세히 · 신청</a></div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:16px"><b>두 종 이상 필요하면 통합 키트(19,000원)가 낫습니다.</b> 단품 2개는 19,800원이고, 키트는 범위가 더 넓습니다(주문 500행·상품 80개 + 가이드 PDF). 단품을 먼저 사셨다면 이미 낸 금액을 뺀 차액만 받습니다.</div>
+  </div>
+</section>
+
+<!-- 전문 팩 2종 -->
+<section style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">정산 · 재고</div>
+    <h2>정산은 정산, 재고는 재고 — 전문 팩 2종</h2>
+    <p class="lead" style="max-width:720px">엑셀 파일 + 1쪽 가이드 + 스크립트에 <b>세팅 1회</b>를 붙인 상품입니다. 내 파일은 가린 사본으로 받고, 채널 로그인 정보는 받지 않습니다. 무료 진단(파일 1개 → 1쪽 리포트)으로 먼저 확인하셔도 됩니다.</p>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">
+        <div class="tagrow"><span class="tag">쿠팡 셀러 · 정산</span><span class="tag gray">세팅 포함</span></div>
+        <h3>쿠팡 정산 대조 — 미정산·차액·수수료 과다만</h3>
+        <p class="muted" style="margin:6px 0 10px">주문 상세와 정산서를 주문번호로 맞춰 <b>미정산·차액·수수료 과다</b>만 뽑는 <b>엑셀</b>입니다. 70%·30% 분할 정산도 합쳐서 봅니다.</p>
+        <div class="rowline"><span>가격</span><b>49,000원 (세팅 포함)</b></div>
+        <div class="rowline"><span>파일만</span><b>19,000원</b></div>
+        <div class="rowline"><span>납기</span><b>영업일 2일</b></div>
+        <div class="btns" style="margin-top:14px">
+          <a class="btn s" href="index.html#coupang-settlement">자세히 보기</a>
+          <a class="btn s" href="diagnose.html">내 정산서로 무료 진단</a>
+        </div>
+        <p class="muted" style="margin:10px 0 0">쿠팡 로그인 정보는 받지 않습니다 · 절감을 보장하지 않습니다</p>
+      </div>
+      <div class="card">
+        <div class="tagrow"><span class="tag">재고 · 발주</span><span class="tag gray">세팅 포함</span></div>
+        <h3>재고 취합 · 안전재고 알림 — 발주할 것만 매일</h3>
+        <p class="muted" style="margin:6px 0 10px">스마트스토어·쿠팡·카페24 판매를 한 표로 모아 <b>안전재고·재주문점</b>을 계산하고, <b>품절 위험·발주 필요</b>만 뽑는 <b>엑셀</b>입니다.</p>
+        <div class="rowline"><span>가격</span><b>59,000원 (세팅 포함)</b></div>
+        <div class="rowline"><span>파일만</span><b>19,000원</b></div>
+        <div class="rowline"><span>납기</span><b>영업일 2일</b></div>
+        <div class="btns" style="margin-top:14px">
+          <a class="btn s" href="index.html#inventory">자세히 보기</a>
+          <a class="btn s" href="diagnose.html">내 판매 파일로 무료 진단</a>
+        </div>
+        <p class="muted" style="margin:10px 0 0">채널 로그인 정보는 받지 않습니다 · 수요예측 AI가 아닙니다</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 진행 -->
 <section>
   <div class="wrap">
@@ -547,12 +651,20 @@
       절감 시간 추정은 6단계 표준 절차를 기준으로 한 추정치입니다.
     </div>
     <div style="margin-top:12px">
-      <a href="index.html">서비스 소개</a> · <a href="try.html">무료 체험</a> · <a href="margin.html">마진 계산기</a> · <a href="checklist.html">무료 체크리스트</a> ·
-      <a href="guides/excel-settlement.html">엑셀 정산 가이드</a> ·
-      <a href="guides/cs-classification.html">CS 분류 가이드</a> ·
-      <a href="guides/content-approval.html">콘텐츠 승인 가이드</a> ·
+      <a href="index.html">서비스 소개</a> · <a href="try.html">무료 체험</a> · <a href="margin.html">마진 계산기</a> · <a href="checklist.html">무료 체크리스트</a>
+    </div>
+    <div class="flinks" style="margin-top:8px;line-height:2">
+      실전 가이드 · <a href="guides/index.html"><b>10편 전체</b></a> ·
+      <a href="guides/excel-settlement.html">엑셀 정산</a> ·
+      <a href="guides/cs-classification.html">CS 분류</a> ·
+      <a href="guides/content-approval.html">콘텐츠 승인</a> ·
       <a href="guides/margin-settlement.html">정산이 다른 5가지 이유</a> ·
-      <a href="guides/apps-script-trigger.html">매일 아침 자동 실행</a>
+      <a href="guides/apps-script-trigger.html">매일 아침 자동 실행</a> ·
+      <a href="guides/coupang-settlement-check.html">쿠팡 정산 확인 7단계</a> ·
+      <a href="guides/inventory-excel.html">재고 엑셀 기준 3개</a> ·
+      <a href="guides/shipping-cost-calculation.html">택배비 계산</a> ·
+      <a href="guides/return-cost.html">반품비가 새는 곳</a> ·
+      <a href="guides/sheet-automation-first-step.html">구글시트 첫 자동화</a>
     </div>
   </div>
 </footer>

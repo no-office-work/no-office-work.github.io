@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실전 가이드 10편 — 정산·재고·택배비·반품·자동화 (무료)</title>
+<meta name="description" content="스마트스토어·쿠팡 셀러 업무 자동화 실전 가이드 10편. 쿠팡 정산서 확인 순서 7단계, 재고 관리 엑셀 기준 3개, 택배비 계산 방식, 반품비가 새는 곳 5가지, 구글시트 첫 자동화 4단계. 전부 무료, 회원가입 없음.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="실전 가이드 10편 — 정산·재고·택배비·반품·자동화">
+<meta property="og:description" content="쿠팡 정산 확인 7단계, 재고 엑셀 기준 3개, 택배비 계산, 반품비 5곳, 구글시트 첫 자동화까지. 직접 확인한 기준으로 쓴 무료 가이드 10편.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:url" content="https://no-office-work.github.io/guides/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="실전 가이드 10편 — 정산·재고·택배비·반품·자동화">
+<meta name="twitter:description" content="쿠팡 정산 확인 7단계, 재고 엑셀 기준 3개, 택배비 계산, 반품비 5곳, 구글시트 첫 자동화.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="guide.css">
+<style>
+/* 목록 페이지 전용 — 공통 CSS는 건드리지 않는다 */
+.gsec{margin:30px 0 0}
+.gsec .h{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+.gsec .h h2{font-size:19px;margin:0}
+.gsec .h span{font-size:12.5px;color:var(--mut)}
+.rcard .d{font-size:12.5px;color:var(--mut);line-height:1.6;margin-top:5px}
+.rcard .k{display:inline-block}
+.rcard .t{font-size:14.5px}
+.gnote{font-size:12.5px;color:var(--mut);margin-top:8px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="/"><span class="sq">자</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a href="/">홈</a>
+      <a href="/#pricing">상품·가격</a>
+      <a href="/#mini">9,900원 단품</a>
+      <a href="/#packs">쿠팡 정산·재고 팩</a>
+      <a href="/checklist.html">무료 체크리스트</a>
+    </div>
+    <a class="navcta" href="/#apply">상담 신청</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="crumbs"><a href="/">홈</a><span>›</span>실전 가이드</div>
+    <div class="eyebrow" style="margin-top:12px">실전 가이드 · 무료</div>
+    <h1>셀러 업무 자동화,<br>직접 확인한 기준으로 쓴 10편</h1>
+    <p class="lead">
+      정산서가 왜 안 맞는지, 재고를 언제 발주해야 하는지, 택배비와 반품비가 어디서 새는지 —
+      공식 자료와 실제 실행으로 확인한 것만 적었습니다. 확인되지 않은 값은 만들지 않고
+      “판매자센터 공지 확인”으로 남겼습니다.
+    </p>
+    <div class="meta">
+      <span>✓ 전부 무료 · 회원가입 없음</span>
+      <span>✓ 2026-12-10 기준 확인</span>
+      <span>✓ 한 편당 5~10분</span>
+    </div>
+  </div>
+</header>
+
+<article class="wrap wide">
+
+  <div class="gsec">
+    <div class="h"><h2>정산 · 주문</h2><span>3편</span></div>
+    <div class="rgrid">
+      <a class="rcard" href="/guides/coupang-settlement-check.html">
+        <div class="k">쿠팡 정산</div>
+        <div class="t">쿠팡 정산서와 주문 내역이 안 맞을 때 확인 순서 7단계</div>
+        <div class="d">주정산 70%·잔액 30% 월 합산, 월정산 15영업일, 서비스 이용료 55,000원. 기준일 3개와 공제 항목 순서로 차이를 좁힙니다.</div>
+      </a>
+      <a class="rcard" href="/guides/margin-settlement.html">
+        <div class="k">정산</div>
+        <div class="t">정산 금액이 내 계산과 다른 이유 5가지</div>
+        <div class="d">수수료 부가세 10%, 배송비 정산 시점, 쿠폰 분담, 반품 차감, 정산 주기. 스마트스토어와 쿠팡의 차이.</div>
+      </a>
+      <a class="rcard" href="/guides/excel-settlement.html">
+        <div class="k">주문·정산 엑셀</div>
+        <div class="t">주문·정산 엑셀 합칠 때 가장 많이 틀리는 3가지</div>
+        <div class="d">1,330행 점검에서 확인필요 50건까지 줄인 절차. 중복·취소·반품, 코드 매칭, 정산 대조를 엑셀 수식과 파워쿼리로.</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="gsec">
+    <div class="h"><h2>재고 · 배송 · 반품</h2><span>3편</span></div>
+    <div class="rgrid">
+      <a class="rcard" href="/guides/inventory-excel.html">
+        <div class="k">재고</div>
+        <div class="t">재고 관리 엑셀, 처음 만들 때 기준 3개</div>
+        <div class="d">안전재고(일수법·표준편차법), 재주문점, 가용재고. AVERAGE·STDEV.S·NORM.S.INV·SUMIFS 수식과 품절·과재고 판단.</div>
+      </a>
+      <a class="rcard" href="/guides/shipping-cost-calculation.html">
+        <div class="k">배송비</div>
+        <div class="t">택배비 계산 방식 — 크기·중량 중 큰 값, 세 변 합 구간</div>
+        <div class="d">세 변 합과 중량 중 큰 값으로 규격을 정하고, 권역별 기본요금과 제주 항공료·도선료가 붙는 구조. 예시 상자 3개.</div>
+      </a>
+      <a class="rcard" href="/guides/return-cost.html">
+        <div class="k">반품</div>
+        <div class="t">반품·교환 비용이 새는 곳 5가지</div>
+        <div class="d">단순변심 왕복 배송비, 도서산간 추가비 미청구, 수량별·구간별 배송비, 기타반품비용 50% 한도. 계산 예시와 체크리스트.</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="gsec">
+    <div class="h"><h2>CS · 콘텐츠</h2><span>2편</span></div>
+    <div class="rgrid">
+      <a class="rcard" href="/guides/cs-classification.html">
+        <div class="k">CS</div>
+        <div class="t">CS 문의·리뷰, 120건 기준 8가지 유형으로 분류하는 법</div>
+        <div class="d">배송지연·파손·재입고·환불·악성 리뷰까지 8유형. 120건 실측 정확도 92.5%, 긴급 37건·자동 발송 0건.</div>
+      </a>
+      <a class="rcard" href="/guides/content-approval.html">
+        <div class="k">원고 승인</div>
+        <div class="t">블로그·인스타 원고 검수, 승인 대시보드로 끝내는 5단계</div>
+        <div class="d">카톡으로 주고받으면 남지 않는 최종본·승인자·반려 사유를 남기는 5단계. 구글시트·노션으로 만드는 법.</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="gsec">
+    <div class="h"><h2>자동화</h2><span>2편</span></div>
+    <div class="rgrid">
+      <a class="rcard" href="/guides/sheet-automation-first-step.html">
+        <div class="k">첫 자동화</div>
+        <div class="t">구글시트로 처음 자동화할 때 순서 4단계</div>
+        <div class="d">수동 1회 → 규칙 고정 → 트리거 → 실패 알림. 순서를 바꾸면 대개 다시 만듭니다. 실행 한도와 자주 깨지는 5가지.</div>
+      </a>
+      <a class="rcard" href="/guides/apps-script-trigger.html">
+        <div class="k">정기 실행</div>
+        <div class="t">PC를 꺼 둬도 매일 아침 정산표가 메일로 오게</div>
+        <div class="d">구글시트 시간 기반 트리거 7단계, 실패 알림·중복 방지, 실행 한도(6분·90분·메일 100명).</div>
+      </a>
+    </div>
+  </div>
+
+  <p class="gnote">
+    이 글들은 일반 정보이며 세무·회계 자문이 아닙니다. 요율·지급 일정·화면은 판매자 등급·카테고리·계약에 따라 다르고 예고 없이 바뀔 수 있으니 판매자센터에서 확인하세요.
+    계산 예시의 숫자는 설명을 위한 가상 값입니다.
+  </p>
+
+  <div class="cta" style="margin-top:34px">
+    <div class="eyebrow">가이드대로 해도 시간이 없을 때</div>
+    <h3>그 한 가지를 대신 만듭니다</h3>
+    <p>
+      정산 대조·마진 계산은 <b>9,900원 단품 엑셀</b>로, 쿠팡 정산과 재고는 <b>세팅 포함 팩</b>(49,000원 / 59,000원)으로 이어집니다.
+      먼저 무료로 확인하려면 파일 1개로 1쪽 진단을 받아 보세요.
+    </p>
+    <div class="btns">
+      <a class="btn p" href="/#mini">9,900원 단품 보기</a>
+      <a class="btn s" href="/#packs">쿠팡 정산·재고 팩</a>
+      <a class="btn s" href="/try.html">내 파일로 무료 체험</a>
+      <a class="btn s" href="mailto:212000@naver.com">메일로 문의</a>
+    </div>
+  </div>
+
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>상호 <b>우아</b></span>
+      <span>대표 <b>함가영</b></span>
+      <span>사업자등록번호 <b>738-05-03771</b></span>
+      <span>문의 <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+    </div>
+    <div>표시된 금액은 부가세 포함 금액입니다. 계좌이체 시 같은 금액으로 입금하시고 현금영수증(지출증빙)을 발행합니다. 간이과세 사업자라 세금계산서는 발행할 수 없습니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
+    <div class="demo-note">
+      <b>이 목록의 글에 대하여</b> — 요율·정산 기준·요금표는 2026-12-10에 확인한 공개 자료를 바탕으로 정리한 일반 정보입니다.
+      계산 예시는 설명을 위한 가상 값이며 실제 정산·청구 금액이 아닙니다. 세무·회계 자문이 아닙니다.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
