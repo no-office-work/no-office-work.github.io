@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주문·정산 엑셀 자동 취합 — 버튼 한 번, 1회 세팅 49,000원부터</title>
-<meta name="description" content="스마트스토어·쿠팡 주문 파일을 원본 그대로 넣으면 매출·마진·정산표 1장과 확인이 필요한 50건만 남습니다. 원본은 복사본만, 실행은 대표님 PC에서. 1회 세팅 49,000원부터 · 완성본 키트 19,000원. 데모 3종 실제 실행 결과 공개.">
+<meta name="description" content="스마트스토어·쿠팡 주문 파일을 원본 그대로 넣으면 매출·마진·정산표 1장과 확인할 50건만 남습니다. 1회 세팅 49,000원부터 · 완성본 키트 19,000원 · 단품 9,900원 · 쿠팡 정산 49,000원 · 재고 59,000원. 데모 실행 결과와 무료 가이드 10편 공개.">
 <link rel="canonical" href="https://no-office-work.github.io/">
 
 <!-- 공유 카드(SNS 미리보기) -->
@@ -287,6 +287,128 @@
     .mobilebar .btn{padding:11px 16px;font-size:var(--t3);border-radius:9px}
   }
 </style>
+<style id="theme-dark">
+  /* ════════════════════════════════════════════════════════════
+     시안 A — 올블랙 (theme-dark) 2026-12-10
+     · 바탕 #0b0d10 / 카드 #141a20 / 선 #232b34
+     · 본문 #b7bfc9(대비 10.5:1) · 보조 #98a1ac(7.4:1) · 제목 #e9edf1(16.5:1)
+     · 액센트 1색 #4ade80 — 버튼·체크·강조에만. 버튼 위 글자는 #08120c(10.9:1)
+     · 흰 캡처는 반전하지 않고 '창'처럼 테두리+그림자로 얹는다.
+     ════════════════════════════════════════════════════════════ */
+  :root{
+    --ink:#e9edf1; --body:#b7bfc9; --mute:#98a1ac;
+    --line:#232b34; --line2:#2f3843;
+    --tint:#10151a; --paper:#0b0d10; --deep:#0f1a24;
+    --brand:#4ade80; --brand-hover:#57e88c; --brand-soft:rgba(74,222,128,.13);
+    --warn-bg:#1c1a12; --warn-line:#3a3320; --warn-ink:#ecd9a8;
+    --card:#141a20; --card2:#11161b; --ink-on-brand:#08120c;
+  }
+  html{background:#0b0d10}
+  body{background:var(--paper);color:var(--ink);line-height:1.78}
+  h1{letter-spacing:-1.6px}
+  h2{letter-spacing:-1px}
+  .sub{color:var(--body);max-width:680px}
+  .sec-head{margin-bottom:40px}
+  .small{color:var(--mute)}
+
+  /* nav */
+  nav{background:rgba(11,13,16,.86);border-bottom:1px solid #1b2229;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .logo .sq{background:var(--brand);color:var(--ink-on-brand)}
+  .navlinks a{color:#a7b0bb}
+  .navlinks a:hover{color:var(--ink)}
+  .navcta{background:var(--brand);color:var(--ink-on-brand)}
+  .navcta:hover{background:var(--brand-hover)}
+
+  /* 버튼 */
+  .btn.primary{color:var(--ink-on-brand);box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 0 0 1px rgba(74,222,128,.25)}
+  .btn.primary:hover{background:var(--brand-hover)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+  .btn.ghost:hover{background:#171d24;border-color:#3b4652}
+  .btn.on-dark{background:var(--brand);color:var(--ink-on-brand);border-color:var(--brand)}
+  .btn.on-dark:hover{background:var(--brand-hover)}
+  .tlink{color:var(--brand);border-bottom-color:rgba(74,222,128,.35)}
+  .tlink:hover{border-bottom-color:var(--brand)}
+  :focus-visible{outline-color:var(--brand)}
+
+  /* hero */
+  .hero{background:radial-gradient(1100px 520px at 50% -8%,#151b22 0%,#0d1115 52%,#0b0d10 100%);border-bottom:1px solid #1b2229}
+  .hero h1{color:#f3f6f9}
+  .hero h1 em{background:linear-gradient(180deg,transparent 60%,rgba(74,222,128,.18) 60%)}
+  .hero .sub{color:var(--body)}
+  .hero .offerline .p{color:#f3f6f9}
+  .hero .micro{color:var(--mute)}
+  .hero .micro b{color:#d5dbe2}
+  .kicker{color:#98a1ac}
+  .honest{background:rgba(255,214,102,.06);border-color:rgba(255,214,102,.22);border-left:3px solid #c9a24d;color:#e8d7ab}
+  .honest b{color:#f5e3b6}
+
+  /* 캡처 — 흰 화면을 '창'으로 보이게: 얇은 테두리 + 깊은 그림자 (이미지는 손대지 않음) */
+  .shot{background:#fff;border:1px solid #333d48;
+    box-shadow:0 0 0 1px rgba(255,255,255,.05),0 30px 70px -24px rgba(0,0,0,.85)}
+  .shot[style]{box-shadow:0 0 0 1px rgba(255,255,255,.05)!important}
+  .shotbar{background:#171d24;border-bottom:1px solid #29323d;color:#9aa4af}
+  .dot{background:#3a4551}
+  .shotfoot p{color:#a9b2bd}
+  .shotfoot p b{color:#dfe4e9}
+  .scrollhint{color:var(--mute)}
+
+  /* 섹션·카드 */
+  section{padding:86px 0}
+  section + section{border-top:1px solid rgba(255,255,255,.045)}
+  .band{background:#0e1216;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .hair{border-top:1px solid var(--line)}
+  .facts{border-color:var(--line)}
+  .fact{background:var(--card)}
+  .fact p b{color:var(--ink)}
+  .prob-item{border-left-color:#2a333e}
+  .prob-close{background:#11161b;border-color:var(--line)}
+  .kpis{background:var(--line);border-color:var(--line)}
+  .kpi{background:var(--card)}
+  .tag{background:#1a2129;border-color:#29323c;color:#b7bfc9}
+  .tag.k{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.28);color:#6fe39a}
+  .note{background:#11161b;border-color:var(--line)}
+  .note b{color:var(--ink)}
+  .how-step{background:var(--card);border-color:var(--line)}
+  .how-step[style]{border-color:rgba(74,222,128,.35)!important;
+    background:linear-gradient(160deg,rgba(74,222,128,.10),#141a20)!important}
+  .flowline span{background:var(--card);border-color:var(--line)}
+
+  /* 가격 */
+  .price{background:var(--card);border-color:var(--line)}
+  .price.rec{border:2px solid rgba(74,222,128,.55);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+  .recbadge{background:var(--brand);color:var(--ink-on-brand)}
+  .price .for{background:#10161c}
+  .price li.no{color:#8a93a0}
+  .price .cta .btn.ghost{border-color:var(--line2)}
+  .paynote{background:var(--line);border-color:var(--line)}
+  .paynote div{background:var(--card)}
+
+  /* 후기·정직 */
+  .zero{background:var(--card);border-color:var(--line)}
+  .offer{background:linear-gradient(160deg,#10202c,#0b141c);border:1px solid #22323f;color:#fff}
+  .offer .kicker{color:#8fd8c8}
+  .offer h3{color:#fff}
+  .offer p{color:#b9c6d4}
+  .offer ul{color:#dbe6ef}
+  .offer li::before{color:#8fd8c8}
+  .offer .fine{color:#9db0c4}
+
+  /* 중간 CTA·FAQ·마지막 CTA */
+  .midcta{background:#11161b;border-color:var(--line)}
+  details{border-bottom-color:var(--line)}
+  summary::after{color:#98a1ac}
+  .final{background:#0d1218;border-top:1px solid #1b2229}
+  .final .kicker{color:#8fd8c8}
+  .final .sub{color:#c3cfdd}
+  .final .mail{color:#a8b6c6}
+  footer{border-top:1px solid var(--line);color:var(--mute)}
+  footer .biz{color:var(--body)}
+  footer a{color:#c2cad3}
+  .demo-note{background:#11161b;border-color:var(--line)}
+
+  /* 모바일 하단 고정 CTA */
+  .mobilebar{background:#10161c;border-top:1px solid #232b34;box-shadow:0 -10px 26px rgba(0,0,0,.55)}
+</style>
 </head>
 <body>
 
@@ -297,6 +419,7 @@
       <a href="#demo1">결과물</a>
       <a href="#how">진행 방식</a>
       <a href="#pricing">가격</a>
+      <a href="#mini">단품 9,900</a>
       <a href="#proof">후기</a>
       <a href="#faq">FAQ</a>
     </div>
@@ -662,6 +785,172 @@
   </div>
 </section>
 
+<!-- ═══════════════ 9,900원 단품 4종 ═══════════════ -->
+<section id="mini">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">9,900원 단품</p>
+      <h2>지금 있는 문제 하나만, 9,900원</h2>
+      <p class="sub">통합 키트를 사기엔 부담스러울 때 쓰는 한 가지입니다. 넷 다 <b>엑셀 파일(xlsx) 1개 + 1쪽 사용설명(PDF)</b>이고, 매크로·설치가 없습니다. 수식 오류 0건으로 검증했고, 들어 있는 샘플 데이터는 모두 가상입니다.</p>
+    </div>
+
+    <div class="pgrid">
+      <div class="price" id="m1">
+        <div class="code">M1 · 정산 대조</div>
+        <h3>주문표와 정산서를 주문번호로 맞추기</h3>
+        <div class="amt">9,900<small>원</small></div>
+        <div class="vat">부가세 포함 · 입금 확인 후 메일 발송</div>
+        <div class="for">입금이 없는 주문, 금액이 다른 주문만 뽑고 싶은 분</div>
+        <ul>
+          <li class="yes">입금없음·차액·수수료 확인·중복 의심 자동 판정 (사유 7종)</li>
+          <li class="yes">주문 60건 · 정산 80줄 · 70%/30% 부분 정산 합산</li>
+          <li class="yes">차액 기준·요율 직접 설정, 채널별 요약</li>
+        </ul>
+        <h4>안 되는 것</h4>
+        <ul>
+          <li class="no">판매자센터 자동 접속·정산서 자동 수집 없음 · 주문 60건 초과 불가</li>
+          <li class="no">차액 원인 추정, 세금 신고 금액 계산 없음</li>
+        </ul>
+        <div class="meta">수식 오류 0건(1,552셀) · 발송 전 100% 환불, 발송 후 교체·수정</div>
+        <div class="cta"><a class="btn ghost" href="mailto:212000@naver.com" data-subject="[단품] m1 정산 대조 구매 문의">정산 대조 받기</a></div>
+      </div>
+
+      <div class="price" id="m2">
+        <div class="code">M2 · 마진·ROAS</div>
+        <h3>광고를 켜도 남는지 계산하기</h3>
+        <div class="amt">9,900<small>원</small></div>
+        <div class="vat">부가세 포함 · 입금 확인 후 메일 발송</div>
+        <div class="for">판매가는 정했는데 마진이 얼마인지 매번 다시 계산하는 분</div>
+        <ul>
+          <li class="yes">수수료·부가세·배송·반품·광고비를 넣으면 마진율</li>
+          <li class="yes">손익분기 ROAS·허용 광고비·목표마진 광고비</li>
+          <li class="yes">상품 30개 · 부가세 방식(일반/간이) 전환</li>
+        </ul>
+        <h4>안 되는 것</h4>
+        <ul>
+          <li class="no">고정비(월세·인건비) 배분, 플랫폼 리포트 자동 수집 없음</li>
+          <li class="no">마진은 건당 공헌이익이며 영업이익이 아님</li>
+        </ul>
+        <div class="meta">수식 오류 0건(1,158셀) · 발송 전 100% 환불, 발송 후 교체·수정</div>
+        <div class="cta"><a class="btn ghost" href="mailto:212000@naver.com" data-subject="[단품] m2 마진·ROAS 계산기 구매 문의">마진 계산기 받기</a></div>
+      </div>
+
+      <div class="price" id="m3">
+        <div class="code">M3 · CS 8유형</div>
+        <h3>문의·리뷰를 AI에 올리지 않고 분류</h3>
+        <div class="amt">9,900<small>원</small></div>
+        <div class="vat">부가세 포함 · 입금 확인 후 메일 발송</div>
+        <div class="for">주문번호·연락처를 외부로 보내기 싫은 분</div>
+        <ul>
+          <li class="yes">키워드 4개×8유형 분류 — 파일이 PC 밖으로 나가지 않음</li>
+          <li class="yes">우선순위·권장 답변일(D+n)·자동답변 금지 표시</li>
+          <li class="yes">문의 40건 · 유형별·채널별 집계</li>
+        </ul>
+        <h4>안 되는 것</h4>
+        <ul>
+          <li class="no">답변 문장 자동 작성, 플랫폼 문의 자동 수집 없음</li>
+          <li class="no">감정·불만 강도 판정, 리뷰 답글 자동 게시 없음</li>
+        </ul>
+        <div class="meta">수식 오류 0건(1,275셀) · 발송 전 100% 환불, 발송 후 교체·수정</div>
+        <div class="cta"><a class="btn ghost" href="mailto:212000@naver.com" data-subject="[단품] m3 CS 8유형 분류 구매 문의">CS 분류 시트 받기</a></div>
+      </div>
+
+      <div class="price" id="m4">
+        <div class="code">M4 · 원고 검수</div>
+        <h3>올리기 전 20항목 O/X로 판정</h3>
+        <div class="amt">9,900<small>원</small></div>
+        <div class="vat">부가세 포함 · 입금 확인 후 메일 발송</div>
+        <div class="for">발행 전에 볼 기준을 매번 새로 만드는 분</div>
+        <ul>
+          <li class="yes">5단계 20항목 O/X → 100점·판정(발행가능·보류·반려)</li>
+          <li class="yes">치명 4항목은 점수와 무관하게 자동 반려</li>
+          <li class="yes">원고 20편 · 단계별 취약 지점 집계</li>
+        </ul>
+        <h4>안 되는 것</h4>
+        <ul>
+          <li class="no">원고를 읽고 대신 판정, 맞춤법 자동 교정 없음</li>
+          <li class="no">법률·의료광고 심의, 자동 게시 없음</li>
+        </ul>
+        <div class="meta">수식 오류 0건(1,251셀) · 발송 전 100% 환불, 발송 후 교체·수정</div>
+        <div class="cta"><a class="btn ghost" href="mailto:212000@naver.com" data-subject="[단품] m4 원고 검수 5단계 구매 문의">검수 체크표 받기</a></div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:18px">
+      <b>두 종 이상 필요하시면 통합 키트(19,000원)가 낫습니다.</b> 단품 2개는 19,800원이고, 키트는 범위가 더 넓습니다(주문 500행·상품 80개 + 세팅 가이드 PDF).
+      단품을 먼저 사셨다면 이미 낸 금액을 뺀 차액만 받고, 2종을 이미 사셨다면 추가 결제가 없습니다. 넷 다 엑셀 2016 이상에서 열리고 구글시트에서도 열립니다(서식·차트 모양은 달라질 수 있습니다).
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 정산·재고 전문 팩 2종 ═══════════════ -->
+<section id="packs" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">정산 · 재고</p>
+      <h2>정산은 정산, 재고는 재고 — 전문 팩 2종</h2>
+      <p class="sub">엑셀 파일 + 1쪽 가이드 + 스크립트에 <b>세팅 1회</b>를 붙인 상품입니다. 내 파일은 가린 사본으로 받고, 채널 로그인 정보는 받지 않습니다. 사기 전에 무료 진단(파일 1개 → 1쪽 리포트)으로 먼저 확인하셔도 됩니다.</p>
+    </div>
+
+    <div class="pgrid">
+      <div class="price" id="coupang-settlement">
+        <div class="code">쿠팡 셀러 · 정산</div>
+        <h3>쿠팡 정산, 어디서 새는지 5분에 봅니다</h3>
+        <div class="amt">49,000<small>원</small></div>
+        <div class="vat">부가세 포함 · 세팅 포함 (파일만 19,000원) · 영업일 2일</div>
+        <div class="for">구매확정인데 정산서에 없는 주문부터 확인하고 싶은 분</div>
+        <ul>
+          <li class="yes">안 들어온 돈 — 구매확정인데 정산서에 없는 주문</li>
+          <li class="yes">금액이 다른 줄 — 기대 지급액과 실제 지급액 차이를 원 단위로</li>
+          <li class="yes">수수료가 이상한 줄 — 실제 빠진 수수료와 내 요율 비교, 적용 요율 역산</li>
+          <li class="yes">70%·30% 분할 정산을 한 주문으로 합쳐 판정</li>
+          <li class="yes">내 1개월 파일로 1회 대조 실행 + 결과 1쪽 해석</li>
+        </ul>
+        <h4>안 되는 것</h4>
+        <ul>
+          <li class="no">쿠팡 윙 로그인·자동 다운로드·API 연동 없음 (로그인 정보를 받지 않습니다)</li>
+          <li class="no">통장 입금 대조·로켓그로스 정산·회수 대행·절감액 보장 없음</li>
+        </ul>
+        <div class="meta">샘플 30건(가상)으로 먼저 확인 · 발송 전 100% 환불 / 세팅 착수 전 100%</div>
+        <div class="cta" style="display:grid;gap:8px">
+          <a class="btn primary" href="diagnose.html">내 정산서로 무료 진단 1장</a>
+          <a class="btn ghost" href="mailto:212000@naver.com" data-subject="[쿠팡 정산 대조] 49,000원 세팅 포함 구매 문의">구매·세팅 문의</a>
+        </div>
+      </div>
+
+      <div class="price" id="inventory">
+        <div class="code">재고 · 발주</div>
+        <h3>여러 채널 재고, 발주할 것만 매일 골라 드립니다</h3>
+        <div class="amt">59,000<small>원</small></div>
+        <div class="vat">부가세 포함 · 세팅 포함 (파일만 19,000원) · 영업일 2일</div>
+        <div class="for">채널이 2개 이상이고 발주 판단을 맡기고 싶은 분</div>
+        <ul>
+          <li class="yes">얼마나 남았나 — 재고일수(현재고+입고예정 ÷ 일평균)로 바닥나는 날</li>
+          <li class="yes">언제 발주하나 — 재주문점(ROP) 아래로 내려온 상품만</li>
+          <li class="yes">얼마나 주문하나 — 목표재고까지 부족분을 수량·금액으로</li>
+          <li class="yes">채널이 달라도 상품코드만 맞으면 한 표로</li>
+          <li class="yes">매일 자동 실행(스크립트+작업 스케줄러)해 발주 목록 CSV로</li>
+        </ul>
+        <h4>안 되는 것</h4>
+        <ul>
+          <li class="no">수요예측(앞으로 얼마나 팔릴지 맞히기) 아님 — 과거 판매 기반 계산</li>
+          <li class="no">채널 로그인·API 연동·재고 실사·발주 결제 대행·절감 보장 없음</li>
+        </ul>
+        <div class="meta">샘플 30개(가상)으로 먼저 확인 · 발송 전 100% 환불 / 세팅 착수 전 100%</div>
+        <div class="cta" style="display:grid;gap:8px">
+          <a class="btn primary" href="diagnose.html">내 판매 파일로 무료 진단 1장</a>
+          <a class="btn ghost" href="mailto:212000@naver.com" data-subject="[재고 안전재고] 59,000원 세팅 포함 구매 문의">구매·세팅 문의</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:18px">
+      두 팩 모두 <b>엑셀 파일</b>로 드립니다(웹 체험 도구가 아닙니다). 계정 로그인 정보를 받지 않고, 가린 사본으로만 진행하며, 절감액·품절률 개선을 보장하지 않습니다.
+      정산과 재고를 함께 정리하려면 각각 신청하셔도 되고, 문의 메일에 두 가지를 적어 주시면 순서를 정해 드립니다.
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════════ 후기 자리 (정직) ═══════════════ -->
 <section id="proof">
   <div class="wrap">
@@ -710,6 +999,55 @@
         </div>
         <p class="micro"><a href="diagnose.html"><b>내 파일 1개로 결과물 1장 무료 진단</b> →</a> 1인 1회 · 영업일 2일 · 파일은 진단 후 파기</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 실전 가이드 (검색 유입) ═══════════════ -->
+<section id="guides" class="hair">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">실전 가이드 · 무료</p>
+      <h2>맡기기 전에 읽으면 상담이 짧아지는 글</h2>
+      <p class="sub">정산서가 안 맞는 이유, 재고 기준 3개, 택배비 계산, 반품비가 새는 곳, 구글시트 첫 자동화. 직접 확인한 기준으로 정리한 10편 중 새로 쓴 5편입니다.</p>
+    </div>
+    <div class="how">
+      <a class="how-step" href="guides/coupang-settlement-check.html">
+        <span class="num">정산</span>
+        <h3>쿠팡 정산서와 주문 내역이 안 맞을 때 확인 순서 7단계</h3>
+        <p style="margin-top:8px">주정산 70%·잔액 30%, 월정산 15영업일, 이용료 55,000원 조건과 수수료·공제 항목을 좁히는 순서.</p>
+        <span class="keep">약 5분 · 읽기 →</span>
+      </a>
+      <a class="how-step" href="guides/inventory-excel.html">
+        <span class="num">재고</span>
+        <h3>재고 관리 엑셀, 처음 만들 때 기준 3개</h3>
+        <p style="margin-top:8px">안전재고·재주문점·과재고 판단. 28일 판매로 일평균과 표준편차를 잡는 방법.</p>
+        <span class="keep">약 8분 · 읽기 →</span>
+      </a>
+      <a class="how-step" href="guides/shipping-cost-calculation.html">
+        <span class="num">배송비</span>
+        <h3>택배비 계산 방식 — 크기·중량 중 큰 값, 세 변 합 구간</h3>
+        <p style="margin-top:8px">제주 항공료와 도선료까지. 청구서와 내 계산이 어긋나는 지점.</p>
+        <span class="keep">약 7분 · 읽기 →</span>
+      </a>
+      <a class="how-step" href="guides/return-cost.html">
+        <span class="num">반품</span>
+        <h3>반품·교환 비용이 새는 곳 5가지</h3>
+        <p style="margin-top:8px">반품 배송비, 도서산간 미청구, 반품비 한도. 한 달에 몇 건인지 세는 방법.</p>
+        <span class="keep">약 6분 · 읽기 →</span>
+      </a>
+      <a class="how-step" href="guides/sheet-automation-first-step.html">
+        <span class="num">자동화</span>
+        <h3>구글시트로 처음 자동화할 때 순서 4단계</h3>
+        <p style="margin-top:8px">수동 1회 → 규칙 고정 → 트리거 → 실패 알림. 순서를 바꾸면 대개 다시 만듭니다.</p>
+        <span class="keep">약 8분 · 읽기 →</span>
+      </a>
+      <a class="how-step" href="guides/index.html">
+        <span class="num">전체</span>
+        <h3>실전 가이드 10편 모아 보기</h3>
+        <p style="margin-top:8px">주문·정산, CS, 원고 승인, 자동 실행까지 — 무료로 읽고 그대로 따라 할 수 있게 썼습니다.</p>
+        <span class="keep">가이드 목록 →</span>
+      </a>
     </div>
   </div>
 </section>
@@ -803,9 +1141,12 @@
       물류·택배비 진단 · <a href="logistics.html">택배비 3축 진단(단가·반품·정산)</a>
     </div>
     <div class="flinks">
-      실전 가이드 · <a href="guides/excel-settlement.html">주문·정산 엑셀</a> · <a href="guides/cs-classification.html">CS 문의·리뷰 분류</a> ·
-      <a href="guides/content-approval.html">원고 승인 5단계</a> · <a href="guides/margin-settlement.html">정산이 다른 5가지 이유</a> ·
-      <a href="guides/apps-script-trigger.html">매일 아침 자동 실행</a>
+      실전 가이드 <a href="guides/index.html"><b>10편 전체 보기 →</b></a><br>
+      <a href="guides/excel-settlement.html">주문·정산 엑셀</a> · <a href="guides/margin-settlement.html">정산이 다른 5가지 이유</a> ·
+      <a href="guides/coupang-settlement-check.html">쿠팡 정산 확인 7단계</a> · <a href="guides/inventory-excel.html">재고 관리 엑셀 기준 3개</a> ·
+      <a href="guides/shipping-cost-calculation.html">택배비 계산 방식</a> · <a href="guides/return-cost.html">반품비가 새는 곳</a> ·
+      <a href="guides/cs-classification.html">CS 문의·리뷰 분류</a> · <a href="guides/content-approval.html">원고 승인 5단계</a> ·
+      <a href="guides/apps-script-trigger.html">매일 아침 자동 실행</a> · <a href="guides/sheet-automation-first-step.html">구글시트 첫 자동화</a>
     </div>
     <div class="demo-note">
       <b>이 페이지의 데모에 대하여</b> — 세 데모는 실제로 동작하는 프로그램과 화면이며, 들어 있는 주문·정산·원고·문의는 전부

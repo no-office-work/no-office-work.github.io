@@ -113,6 +113,18 @@
     padding:13px 22px;border-radius:10px;text-decoration:none}
   .badge{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:20px;
     background:#eef6f5;color:var(--teal2);margin-right:6px}
+
+  /* 좁은 화면: 청구서 예시 표는 줄 세우지 않고 항목별 카드로 편다 */
+  @media(max-width:700px){
+    table.ex thead{display:none}
+    table.ex,table.ex tbody,table.ex tr,table.ex td{display:block;width:auto}
+    table.ex{margin:10px 0 4px}
+    table.ex tr{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+    table.ex td{border:0;padding:3px 0;display:flex;gap:12px;justify-content:space-between;
+      font-size:13.5px;text-align:right}
+    table.ex td::before{content:attr(data-label);color:var(--mut);font-size:12.5px;font-weight:700;
+      flex:0 0 auto;text-align:left}
+  }
 </style>
 </head>
 <body>
@@ -261,14 +273,14 @@
     <h3 style="margin-top:30px">진단 예시 — 청구서 대조표는 이렇게 생겼습니다</h3>
     <p class="small" style="margin-bottom:6px">아래는 형식을 보여드리기 위한 <b>가상 예시</b>입니다. 실제 수치가 아닙니다.</p>
     <div class="tw">
-      <table>
+      <table class="ex">
         <thead>
           <tr><th>주문번호</th><th>규격</th><th>요율표 단가</th><th>청구 단가</th><th>판정</th><th class="n">차액</th></tr>
         </thead>
         <tbody>
-          <tr><td>A-1042</td><td>세 변 합 108cm · 4.2kg</td><td class="n">2,300원</td><td class="n">2,300원</td><td>일치</td><td class="n">0</td></tr>
-          <tr><td>A-1043</td><td>세 변 합 126cm · 3.1kg</td><td class="n">2,300원</td><td class="n">2,700원</td><td><b style="color:var(--red)">상위 구간 적용</b></td><td class="n">+400</td></tr>
-          <tr><td>A-1044</td><td>제주 · 세 변 합 82cm</td><td class="n">2,300원+3,000원</td><td class="n">5,300원</td><td>일치</td><td class="n">0</td></tr>
+          <tr><td data-label="주문번호">A-1042</td><td data-label="규격">세 변 합 108cm · 4.2kg</td><td class="n" data-label="요율표 단가">2,300원</td><td class="n" data-label="청구 단가">2,300원</td><td data-label="판정">일치</td><td class="n" data-label="차액">0</td></tr>
+          <tr><td data-label="주문번호">A-1043</td><td data-label="규격">세 변 합 126cm · 3.1kg</td><td class="n" data-label="요율표 단가">2,300원</td><td class="n" data-label="청구 단가">2,700원</td><td data-label="판정"><b style="color:var(--red)">상위 구간 적용</b></td><td class="n" data-label="차액">+400</td></tr>
+          <tr><td data-label="주문번호">A-1044</td><td data-label="규격">제주 · 세 변 합 82cm</td><td class="n" data-label="요율표 단가">2,300원+3,000원</td><td class="n" data-label="청구 단가">5,300원</td><td data-label="판정">일치</td><td class="n" data-label="차액">0</td></tr>
         </tbody>
       </table>
     </div>
