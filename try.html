@@ -227,6 +227,7 @@
   footer .wrap{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
   footer a{color:var(--ink2)}
   .hidden{display:none !important}
+  .ha{display:block;height:0;scroll-margin-top:96px}
 </style>
 <style id="theme-dark">
   /* ══════════════════════════════════════════════════════════════════
@@ -424,6 +425,7 @@
 
   <!-- ══════════════════ 탭 1 ══════════════════ -->
   <section class="panel" id="panel1" role="tabpanel" aria-labelledby="tabbtn1">
+    <span class="ha" id="orders" aria-hidden="true"></span>
     <div class="phead">
       <div>
         <h2>1. 주문·정산 대조 — 내 파일로 확인</h2>
@@ -506,6 +508,7 @@
 
   <!-- ══════════════════ 탭 2 ══════════════════ -->
   <section class="panel hidden" id="panel2" role="tabpanel" aria-labelledby="tabbtn2">
+    <span class="ha" id="cs" aria-hidden="true"></span>
     <div class="phead">
       <div>
         <h2>2. CS·리뷰 8유형 분류 — 내 문의 문장으로 확인</h2>
@@ -566,6 +569,7 @@
 
   <!-- ══════════════════ 탭 3 ══════════════════ -->
   <section class="panel hidden" id="panel3" role="tabpanel" aria-labelledby="tabbtn3">
+    <span class="ha" id="reserve" aria-hidden="true"></span>
     <div class="phead">
       <div>
         <h2>3. 예약·안내 대상 추출 — 오늘~모레 보낼 안내만</h2>
@@ -674,6 +678,7 @@
 
   <!-- ══════════════════ 탭 4 ══════════════════ -->
   <section class="panel hidden" id="panel4" role="tabpanel" aria-labelledby="tabbtn4">
+    <span class="ha" id="coupang" aria-hidden="true"></span>
     <div class="phead">
       <div>
         <h2>4. 쿠팡 정산 대조 — 미정산·차액·수수료 과다만</h2>
