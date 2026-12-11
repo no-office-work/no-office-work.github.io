@@ -173,6 +173,44 @@
   footer{padding:38px 0 54px;color:var(--mut);font-size:13px}
   footer .row{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:flex-start}
   footer a{color:var(--ink2)}
+
+  /* 1-second copy — address · form (#free10) */
+  .mailkit{max-width:760px;margin:0 auto;border:1px solid var(--line);border-radius:16px;background:#080a0c;overflow:hidden}
+  .mailkit-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 18px;background:#0f1419;border-bottom:1px solid #1e262e}
+  .mailkit-head b{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+  .mailkit-head span{font-size:11.5px;font-weight:700;color:var(--mut)}
+  .mailkit-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;
+    padding:16px 18px;border-bottom:1px solid #1a222a}
+  .mailkit-k{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--mut);
+    margin-bottom:5px;text-transform:uppercase}
+  .mailkit-k em{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:0;color:#7f8a96;
+    margin-left:3px;text-transform:none}
+  .mailkit-mail{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;
+    font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+  .mailkit-block{padding:16px 18px;border-bottom:1px solid #1a222a}
+  .mailkit-brow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:11px}
+  .mailkit-brow .mailkit-k{margin:0}
+  .mailkit-tpl{margin:0;padding:13px 15px;border:1px dashed #2a333d;border-radius:10px;background:#0b0e12;
+    color:#c9d2dc;font-family:inherit;font-size:12.5px;line-height:1.8;white-space:pre-wrap;
+    overflow-wrap:anywhere}
+  .mailkit-v{font-size:12px;color:var(--mut);margin:9px 0 0;line-height:1.65}
+  .mailkit-foot{padding:16px 18px;background:#0e1419}
+  .mailkit-btns{display:flex;gap:10px;flex-wrap:wrap}
+  .mailkit-note{margin:12px 0 0;font-size:11.5px;color:#7f8a96;line-height:1.6}
+  .copybtn{appearance:none;-webkit-appearance:none;font:inherit;font-size:13px;font-weight:800;letter-spacing:-.2px;
+    padding:10px 15px;border-radius:9px;border:1px solid #2f3843;background:#141a20;color:var(--ink);
+    cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+  .copybtn:hover{border-color:#3b4652;background:#171d24}
+  .copybtn.done{border-color:rgba(74,222,128,.55);color:var(--accent);background:rgba(74,222,128,.09)}
+  .copybtn.fail{border-color:rgba(248,113,113,.5);color:var(--red);background:rgba(248,113,113,.08)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  @media(max-width:640px){
+    .mailkit-row{grid-template-columns:minmax(0,1fr);gap:10px}
+    .mailkit-row .copybtn{justify-self:start}
+    .mailkit-head,.mailkit-row,.mailkit-block,.mailkit-foot{padding-left:15px;padding-right:15px}
+    .mailkit-btns .btn{flex:1 1 100%}
+  }
 </style>
 </head>
 <body>
@@ -184,6 +222,7 @@
       <a href="#how">How it works</a>
       <a href="#demo">Try it</a>
       <a href="#pricing">Pricing</a>
+      <a href="#free10">Free audit</a>
       <a href="/guides/en/">Guides</a>
       <a class="navlang" href="/" hreflang="ko" lang="ko">한국어</a>
       <a class="navcta" href="#pricing">Get the kit</a>
@@ -362,6 +401,64 @@
     <p class="small mut" style="margin-top:18px">Digital download — no refunds once downloaded. If a file will not open
       or a formula breaks, write to <a href="mailto:212000@naver.com">212000@naver.com</a> and it gets fixed or refunded.
       One licence, one business. Please do not resell or share the file.</p>
+  </div>
+</section>
+
+<section id="free10">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Free · first 10 rows</p>
+      <h2>Send 10 rows. See the answer before you pay.</h2>
+      <p class="lead">Take the first ten lines of your order export and of your payout export — header row included —
+        and email them. One page comes back: which rows do not match, by how much, and the likely reason. Names,
+        emails and addresses can be deleted before you send.</p>
+    </div>
+
+    <div class="mailkit">
+      <div class="mailkit-head"><b>1-second copy</b><span>no typing the address or the form</span></div>
+
+      <div class="mailkit-row">
+        <div>
+          <span class="mailkit-k">Send to</span>
+          <b class="mailkit-mail" id="mailboxEn">212000@naver.com</b>
+        </div>
+        <button class="copybtn" type="button" data-copy="#mailboxEn" data-label="Copy address"
+                data-done="Address copied ✓" data-fail="Long-press to copy"
+                data-goatcounter-click="en/free10-copy-addr" aria-describedby="mailboxEn">Copy address</button>
+      </div>
+
+      <div class="mailkit-block">
+        <div class="mailkit-brow">
+          <span class="mailkit-k">Form to send <em>platform · rows · what to check</em></span>
+          <button class="copybtn" type="button" data-copy="#mailtplEn" data-label="Copy form"
+                  data-done="Form copied ✓" data-fail="Long-press to copy"
+                  data-goatcounter-click="en/free10-copy-form">Copy form</button>
+        </div>
+        <pre class="mailkit-tpl" id="mailtplEn">[10-row free payout audit]
+
+1) Platform: Etsy / Shopify / Amazon / eBay / other
+2) Orders this month: (     )
+3) What to check: unpaid · fee difference · duplicate · refund · not sure
+4) Attached: orders 10 rows + payouts 10 rows
+   (header row included · one or two files)
+5) Names, emails and addresses removed
+
+Send to: 212000@naver.com</pre>
+        <p class="mailkit-v">Fill in the two brackets, attach the two files, send. The rest of the form can stay as it is.</p>
+      </div>
+
+      <div class="mailkit-foot">
+        <div class="mailkit-btns">
+          <a class="btn btn-primary" href="mailto:212000@naver.com?subject=10-row%20free%20payout%20audit"
+             data-subject="[10-row free payout audit]" data-body-from="#mailtplEn"
+             data-goatcounter-click="en/free10-mail">Open in your mail app</a>
+          <a class="btn btn-ghost" href="#pricing" data-goatcounter-click="en/free10-pricing">Or see the $19 workbook</a>
+        </div>
+        <p class="mailkit-note">One audit per business · usually back within one business day · one or two files only.
+          If the copy button is blocked, long-press the address to select it.</p>
+      </div>
+      <span class="sr-only" id="copyLiveEn" aria-live="polite"></span>
+    </div>
   </div>
 </section>
 
@@ -682,6 +779,101 @@
 
   ordersEl.value = SAMPLE_ORDERS;
   payoutsEl.value = SAMPLE_PAYOUTS;
+})();
+</script>
+<script>
+/* Mail link: address · subject · body in one place (the mailto still works with JS off) */
+(function () {
+  var MAIL = "212000@naver.com";
+  var links = document.querySelectorAll('a[data-subject]');
+  for (var i = 0; i < links.length; i++) {
+    var s = links[i].getAttribute('data-subject');
+    var href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(s);
+    var from = links[i].getAttribute('data-body-from');
+    if (from) {
+      var src = document.querySelector(from);
+      if (src) {
+        var body = (src.textContent || '').replace(/\u00a0/g, ' ').replace(/\s+$/, '');
+        if (body) href += "&body=" + encodeURIComponent(body);
+      }
+    }
+    links[i].href = href;
+  }
+})();
+</script>
+<script>
+/* 1-second copy — address and form. If the clipboard API is blocked, try execCommand once more. */
+(function () {
+  var live = document.getElementById('copyLiveEn');
+  function say(msg) { if (live) live.textContent = msg; }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function selectText(el) {
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+    } catch (e) {}
+  }
+
+  function flash(btn, cls, label) {
+    if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
+    var base = btn.getAttribute('data-label');
+    btn.classList.remove('done', 'fail');
+    btn.classList.add(cls);
+    btn.textContent = label;
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(function () {
+      btn.classList.remove('done', 'fail');
+      btn.textContent = base;
+    }, 2000);
+  }
+
+  var btns = document.querySelectorAll('.copybtn[data-copy]');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function () {
+      var btn = this;
+      var el = document.querySelector(btn.getAttribute('data-copy'));
+      if (!el) return;
+      var text = (el.textContent || '').replace(/\u00a0/g, ' ').replace(/^\s+|\s+$/g, '');
+      if (!text) return;
+      var doneLabel = btn.getAttribute('data-done') || 'Copied ✓';
+      var failLabel = btn.getAttribute('data-fail') || 'Long-press to copy';
+      function finish(ok) {
+        if (ok) {
+          flash(btn, 'done', doneLabel);
+          say(doneLabel.replace(' ✓', '') + ' — paste it into your email');
+        } else {
+          flash(btn, 'fail', failLabel);
+          selectText(el);
+          say('Automatic copy was blocked. Long-press the selected text and copy it.');
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(legacyCopy(text)); });
+      } else {
+        finish(legacyCopy(text));
+      }
+    });
+  }
 })();
 </script>
 <!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
