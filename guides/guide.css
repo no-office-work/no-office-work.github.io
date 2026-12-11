@@ -91,7 +91,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 
 /* 표 — 좁은 화면(390px)에서 오른쪽 열이 잘리지 않게 (2026-12-12)
    520px 고정폭을 풀고 글자를 한 단계 줄여 19편 전부 스크롤 없이 한 화면에 들어간다.
-   keep-all은 그대로 두고 넘칠 때만 낱말 안에서 끊는다(overflow-wrap:anywhere). */
+   낱말은 td=break-word(정말 모자랄 때만) · th=anywhere(긴 규격 문자열)로 끊는다. */
 @media screen and (max-width:680px){
   .tablewrap table{min-width:0;font-size:12.2px}
   .tablewrap th,.tablewrap td{padding:8px 7px}
