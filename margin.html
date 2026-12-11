@@ -329,7 +329,7 @@
           <select id="market">
             <option value="smartstore">스마트스토어 — 참고 2.73% + 부가세 별도 (정산 시 3%)</option>
             <option value="coupang">쿠팡 — 참고 10.8% + 부가세 별도</option>
-            <option value="eleven">11번가 — 참고 13% + 부가세 별도</option>
+            <option value="eleven">11번가 — 참고 13% (부가세 포함)</option>
             <option value="own">자사몰 PG — 참고 3.3%</option>
             <option value="etc">직접 입력</option>
           </select>
@@ -604,7 +604,7 @@
   var PRESET = {
     smartstore: { rate: 2.73, vat: true },
     coupang: { rate: 10.8, vat: true },
-    eleven: { rate: 13, vat: true },
+    eleven: { rate: 13, vat: false },
     own: { rate: 3.3, vat: false }
   };
   var $ = function (id) { return document.getElementById(id); };
