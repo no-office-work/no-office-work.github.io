@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
 <title>구글시트로 처음 자동화할 때 순서 4단계 (수동 1회 → 규칙 고정 → 트리거 → 실패 알림)</title>
 <meta name="description" content="비개발자가 구글시트로 처음 자동화하는 순서. 손으로 3번 해 본 일을 고르고, 규칙을 수식으로 고정한 뒤, Apps Script 트리거를 걸고, 실패 알림까지 붙이는 4단계. 실행 한도(6분·하루 90분·메일 100명)와 자주 깨지는 5가지 포함.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/sheet-automation-first-step.html">

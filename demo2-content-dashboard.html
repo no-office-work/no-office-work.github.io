@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
 <title>콘텐츠 원고 · 예약 대시보드 (데모) — 원고 검수·승인·예약 발행</title>
 <meta name="description" content="블로그·인스타 원고를 카톡 대신 대시보드에서 검수·승인하고 예약 발행까지 남기는 화면 예시입니다. 최종본·승인자·반려 사유가 기록으로 남습니다.">
 <link rel="canonical" href="https://no-office-work.github.io/demo2-content-dashboard.html">
@@ -28,7 +33,7 @@
   html,body{margin:0;padding:0}
   body{
     background:var(--bg); color:var(--ink); line-height:1.55;
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
     -webkit-font-smoothing:antialiased;
   }
   .wrap{max-width:1220px;margin:0 auto;padding:22px 18px 60px}
@@ -167,7 +172,7 @@ html body .detail{top:76px}
 .nf-bar{position:fixed;left:0;right:0;top:0;z-index:9999;
   background:rgba(11,13,16,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--nf-line);
-  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
   -webkit-font-smoothing:antialiased}
 .nf-bar-in{max-width:1160px;margin:0 auto;height:56px;padding:0 20px;
   display:flex;align-items:center;gap:10px;min-width:0}
@@ -187,7 +192,7 @@ html body .detail{top:76px}
 .nf-btn:focus-visible,.nf-back:focus-visible{outline:2px solid var(--nf-brand);outline-offset:2px}
 
 /* ── 하단 다음 단계 띠 ────────────────────────── */
-.nf-outro{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+.nf-outro{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
   padding:0 12px 56px;-webkit-font-smoothing:antialiased}
 .nf-outro-in{max-width:1140px;margin:0 auto;background:var(--nf-card);border:1px solid var(--nf-line2);
   border-radius:14px;padding:26px 28px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}

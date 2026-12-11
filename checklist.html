@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
 <title>월말 주문·정산 5분 체크리스트 (무료) — 업무 자동화 세팅</title>
 <meta name="description" content="월말에 주문·정산 정리할 때 놓치기 쉬운 6가지를 5분 안에 확인하는 무료 체크리스트. 중복 주문, 취소·반품 분리, 배송비 누락, 정산 차액 대조까지. 인쇄해서 쓰고, 자동화할 수 있는 구간과 사람이 남아야 하는 구간을 함께 표시했습니다.">
 <link rel="canonical" href="https://no-office-work.github.io/checklist.html">
@@ -29,15 +34,15 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:#fff;color:var(--ink);line-height:1.7;
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
-    -webkit-font-smoothing:antialiased;font-size:15px}
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;font-size:15px;word-break:keep-all;overflow-wrap:break-word}
   a{color:inherit}
   .wrap{max-width:880px;margin:0 auto;padding:0 22px}
   section{padding:52px 0}
   .eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--teal2);text-transform:uppercase}
   h1,h2,h3{letter-spacing:-.5px}
-  h1{font-size:34px;line-height:1.32;margin:12px 0 14px;font-weight:800}
-  h2{font-size:23px;line-height:1.4;margin:10px 0 10px;font-weight:800}
+  h1{font-size:34px;line-height:1.3;margin:12px 0 14px;font-weight:700;letter-spacing:-.03em}
+  h2{font-size:23px;line-height:1.4;margin:10px 0 10px;font-weight:700;letter-spacing:-.02em}
   h3{font-size:16px;margin:0 0 6px;letter-spacing:-.3px}
   p{margin:0 0 12px}
   .lead{font-size:16px;color:var(--ink2)}
