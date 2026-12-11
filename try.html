@@ -18,192 +18,251 @@
 <meta name="twitter:description" content="서버 전송 없이 브라우저 안에서 쿠팡 미정산·차액·수수료 과다, CS 8유형 분류, 오늘~모레 예약 안내 대상을 바로 확인합니다.">
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <style>
+  /* ── 2026-12-11 개편: 올블랙 유지 + 여백·큰 타이포·시각 카드 (isanghan.co.kr 참고) ── */
   :root{
-    --ink:#0b1220; --ink2:#334155; --mut:#64748b; --line:#e6eaf0;
-    --navy:#0f2540; --teal:#0d8a7d; --teal2:#0f766e; --soft:#f7f9fb;
-    --amber:#b45309; --red:#b91c1c;
+    --paper:#0b0d10; --card:#141a20; --card2:#11161b; --line:#232b34; --line2:#2f3843;
+    --ink:#e9edf1; --body:#b7bfc9; --mute:#98a1ac;
+    --brand:#4ade80; --brand-ink:#08120c; --warn:#f0b132; --danger:#ff8a8a;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:#fff;color:var(--ink);line-height:1.65;
+  html{scroll-behavior:smooth;background:var(--paper)}
+  body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.7;
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
-    -webkit-font-smoothing:antialiased;font-size:15px}
+    -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
   a{color:inherit}
-  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
-  h1,h2,h3{letter-spacing:-.5px}
-  h2{font-size:24px;line-height:1.35;margin:10px 0 10px;font-weight:800}
-  h3{font-size:16px;margin:0 0 6px;letter-spacing:-.3px}
-  p{margin:0 0 12px}
-  .lead{font-size:16px;color:var(--ink2)}
-  .muted{color:var(--mut);font-size:13.5px}
-  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--teal2);text-transform:uppercase}
-  code{background:#f1f5f9;border-radius:5px;padding:1px 5px;font-size:12.5px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{margin:0;letter-spacing:-1px}
+  p{margin:0}
+  .kicker{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--brand);text-transform:uppercase;margin:0 0 14px}
+  .muted{color:var(--mute);font-size:13px}
+  .tiny{font-size:12.5px;line-height:1.65;margin-top:10px;color:var(--mute)}
+  .tiny b{color:var(--body)}
+  .hidden{display:none!important}
+  .ha{display:block;height:0;scroll-margin-top:96px}
+  code{background:#1b232c;border-radius:5px;padding:1px 6px;font-size:12.5px;color:#dbe3ec}
+  b,strong{font-weight:700}
 
-  nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .navin{max-width:1060px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:16px}
-  .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.4px;white-space:nowrap;text-decoration:none}
-  .logo .sq{width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px}
-  .navlinks{margin-left:auto;display:flex;gap:15px;font-size:13.5px;color:var(--ink2);white-space:nowrap}
+  /* nav */
+  nav{position:sticky;top:0;z-index:30;background:rgba(11,13,16,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #1b2229}
+  .navin{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.4px;font-size:15px;white-space:nowrap;text-decoration:none}
+  .logo .sq{width:27px;height:27px;border-radius:8px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:12.5px;font-weight:800}
+  .navlinks{margin-left:auto;display:flex;gap:22px;font-size:13.5px;color:#a7b0bb;white-space:nowrap}
   .navlinks a{text-decoration:none}
-  .navlinks a:hover{color:var(--teal2)}
-  .navlinks a.on{color:var(--teal2);font-weight:700}
-  .navcta{background:var(--navy);color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
-  @media(max-width:960px){.navlinks{display:none}}
+  .navlinks a:hover{color:var(--ink)}
+  .navlinks a.on{color:var(--brand);font-weight:700}
+  .navcta{background:var(--brand);color:var(--brand-ink);padding:9px 16px;border-radius:9px;font-size:13.5px;font-weight:800;text-decoration:none;white-space:nowrap;margin-left:6px}
+  .navcta:hover{background:#57e88c}
+  @media(max-width:980px){.navlinks{display:none}.navcta{margin-left:auto}}
 
-  .hero{padding:48px 0 34px;background:linear-gradient(180deg,#fbfcfd 0%,#fff 100%);border-bottom:1px solid var(--line)}
-  .hero h1{font-size:34px;line-height:1.3;letter-spacing:-1.2px;margin:12px 0 14px;font-weight:800}
-  .hero h1 span{color:var(--teal2)}
-  .hero .lead{font-size:16.5px;max-width:700px}
-  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-  .badge{font-size:12.5px;padding:5px 11px;border-radius:999px;background:#eef6f5;color:var(--teal2);border:1px solid #d3ece8;font-weight:700}
-  .badge.g{background:#f4f6f9;color:var(--ink2);border-color:var(--line);font-weight:600}
-  @media(max-width:640px){.hero h1{font-size:26px;letter-spacing:-.9px}.hero{padding:34px 0 26px}}
+  /* hero */
+  .hero{padding:74px 0 62px;border-bottom:1px solid #1b2229;
+    background:radial-gradient(880px 420px at 16% -12%,#16202a 0%,#0e1216 58%,#0b0d10 100%)}
+  .heroin{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(33px,4.5vw,57px);line-height:1.13;letter-spacing:-2.2px;font-weight:800;color:#f4f7fa}
+  .hero h1 em{font-style:normal;color:var(--brand)}
+  .hero .sub{margin-top:20px;font-size:clamp(15px,1.1vw,17px);color:var(--body);max-width:470px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+  .badge{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid #26303a;color:#a9b4c0;background:#11161b;font-weight:600;white-space:nowrap}
+  .herobtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
 
-  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}
-  .tab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:700;color:var(--ink2);cursor:pointer;font-family:inherit}
-  .tab .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#eef2f6;color:var(--ink2);font-size:11.5px;margin-right:7px}
-  .tab[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
-  .tab[aria-selected="true"] .n{background:rgba(255,255,255,.18);color:#fff}
+  /* hero proof (샘플 실행 결과 카드) */
+  .proof{border:1px solid var(--line);border-radius:22px;padding:24px 24px 20px;background:linear-gradient(165deg,#161d25 0%,#0f141a 100%);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .ptop{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--mute);font-weight:700}
+  .ptop .live{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(74,222,128,.16)}
+  .pnum{display:flex;align-items:baseline;gap:9px;margin:18px 0 6px}
+  .pnum b{font-size:clamp(54px,5.4vw,74px);line-height:.9;letter-spacing:-3px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+  .pnum span{font-size:15px;font-weight:700;color:#cfd8e3}
+  .psub{font-size:13.5px;color:var(--body)}
+  .psub b{color:var(--danger)}
+  .pbar{height:9px;border-radius:99px;background:#1d242c;overflow:hidden;margin:20px 0 9px}
+  .pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand) 0%,var(--warn) 100%)}
+  .plegend{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);font-weight:700}
+  .plegend .w{color:var(--warn)}
+  .pfoot{margin:18px 0 0;padding-top:14px;border-top:1px solid #1e262e;font-size:11.5px;color:#7f8a96}
+  @media(max-width:900px){
+    .hero{padding:50px 0 44px}
+    .heroin{grid-template-columns:1fr;gap:34px}
+    .hero h1{letter-spacing:-1.6px}
+    .proof{padding:20px}
+  }
 
-  .panel{padding:26px 0 60px}
-  .phead{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;margin-bottom:6px}
-  .privacy{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--teal2);
-    background:#f0fdfa;border:1px solid #b8e6e0;border-radius:10px;padding:8px 12px;max-width:420px;line-height:1.45}
-  .card{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff}
-  .card.soft{background:var(--soft)}
-  .note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:13px 16px;font-size:13.5px;color:#78350f}
-  .note b{color:#92400e}
-  .note.ok{background:#f0fdf4;border-color:#bbf7d0;color:#14532d}
-  .note.err{background:#fef2f2;border-color:#fecaca;color:#7f1d1d}
+  /* tool tabs */
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:38px 0 0}
+  .tab{display:flex;flex-direction:column;gap:7px;text-align:left;background:var(--card2);border:1px solid var(--line);
+    border-radius:16px;padding:18px;color:var(--body);cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s,transform .15s}
+  .tab:hover{border-color:#3c4a57;transform:translateY(-1px)}
+  .tab .n{display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:#1b232c;color:#9aa5b1;font-size:12.5px;font-weight:800}
+  .tab b{font-size:15px;color:var(--ink);letter-spacing:-.3px;line-height:1.35}
+  .tab .d{font-size:12px;color:var(--mute)}
+  .tab[aria-selected="true"]{background:linear-gradient(180deg,rgba(74,222,128,.13),rgba(74,222,128,.03));border-color:rgba(74,222,128,.55);box-shadow:0 0 0 1px rgba(74,222,128,.14),0 16px 36px rgba(0,0,0,.38)}
+  .tab[aria-selected="true"] .n{background:var(--brand);color:var(--brand-ink)}
+  .tab[aria-selected="true"] .d{color:#9fe8bb}
+  @media(max-width:760px){
+    .tabs{grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+    .tab{padding:14px;border-radius:14px}
+    .tab b{font-size:13.5px}
+    .tab .d{font-size:11.5px}
+  }
 
-  .tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-  .tag{font-size:11.5px;padding:3px 9px;border-radius:999px;background:#eef6f5;color:var(--teal2);border:1px solid #d3ece8;font-weight:600}
-  .tag.gray{background:#f4f6f9;color:var(--ink2);border-color:var(--line)}
-  .rowline{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:8px 0;border-bottom:1px dashed #eef1f5}
-  .rowline:last-child{border-bottom:0}
-  .rowline b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 18px;border-radius:10px;
-    font-weight:700;font-size:14.5px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
-  .btn.p{background:var(--teal2);color:#fff}
-  .btn.p:hover{background:#115e59}
-  .btn.s{background:#fff;border-color:#cfd8e3;color:var(--ink)}
-  .btn.s:hover{background:var(--soft)}
-  .btn.small{padding:8px 13px;font-size:13px}
-  .btn:disabled{opacity:.55;cursor:default}
+  /* panels */
+  .panel{padding:46px 0 72px;border-bottom:1px solid #141b22}
+  .panel:last-of-type{border-bottom:0}
+  .phead{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+  .phead h2{font-size:clamp(25px,2.7vw,36px);letter-spacing:-1.4px;line-height:1.18}
+  .phead .lead{margin-top:10px;font-size:15px;color:var(--body);max-width:560px}
+  .privacy{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#9fe8bb;
+    background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.22);border-radius:999px;padding:7px 12px;white-space:nowrap}
 
-  .samplebar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
-  .samplebar .lbl{font-size:12px;color:var(--mut);font-weight:700;margin-right:2px}
-  .sbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer;font-family:inherit;line-height:1.3}
-  .sbtn:hover{border-color:var(--teal2);color:var(--teal2)}
-  .sbtn[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
-  .sampledesc{font-size:13px;color:var(--ink2);background:#f7f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:0 0 12px;line-height:1.65}
+  .samplebar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+  .samplebar .lbl{font-size:11px;color:var(--mute);font-weight:800;letter-spacing:.12em;margin-right:4px;text-transform:uppercase}
+  .sbtn{border:1px solid var(--line2);background:var(--card2);border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700;color:var(--body);cursor:pointer;font-family:inherit;line-height:1.3;transition:all .15s}
+  .sbtn:hover{border-color:#4a5966;color:var(--ink)}
+  .sbtn[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);box-shadow:0 10px 26px rgba(74,222,128,.18)}
+  .sampledesc{font-size:13px;color:var(--body);background:var(--card2);border:1px solid #1c242c;border-radius:12px;padding:12px 15px;margin:0 0 18px;line-height:1.6}
   .sampledesc b{color:var(--ink)}
-  .indlabels{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
-  .runbar{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin-top:16px}
-  .drop{flex:1 1 380px;min-width:260px;border:1.5px dashed #bcd0d8;border-radius:12px;background:#fbfefe;
-    padding:14px 16px;font-size:13.5px;color:var(--ink2);display:flex;align-items:center;gap:10px;cursor:pointer}
-  .drop:hover,.drop.over{border-color:var(--teal2);background:#f2fbfa}
+  .sampledesc summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--body);list-style:none}
+  .sampledesc summary::-webkit-details-marker{display:none}
+  .sampledesc summary::before{content:"＋ ";color:var(--brand);font-weight:800}
+  .sampledesc details[open] summary::before{content:"− "}
+  .sampledesc p{margin:10px 0 0;color:var(--mute);font-size:12.5px;line-height:1.65}
+  .indlabels{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 4px}
+
+  .runbar{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin-top:14px}
+  .drop{flex:1 1 420px;min-width:250px;border:1.5px dashed #35424f;border-radius:14px;background:#0f141a;
+    padding:18px 20px;font-size:14px;color:var(--body);display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .15s}
+  .drop:hover,.drop.over{border-color:var(--brand);background:rgba(74,222,128,.05)}
   .drop input{display:none}
-  .drop b{color:var(--teal2)}
-  .steps{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin-top:18px}
-  @media(max-width:760px){.steps{grid-template-columns:1fr}}
-  .step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink2);background:#fff}
-  .step .k{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#eef6f5;color:var(--teal2);font-size:11.5px;font-weight:800;margin-right:7px}
+  .drop b{color:var(--ink);display:block}
+  .drop i{font-style:normal;color:var(--mute);font-size:12.5px}
+  .drop .ic{width:22px;height:22px;flex:0 0 auto;color:var(--brand);margin-right:2px}
 
-  .kpis{display:grid;gap:10px;grid-template-columns:repeat(4,1fr);margin:20px 0 6px}
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 0}
+  .kpi{border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;background:var(--card)}
+  .kpi .l{font-size:12.5px;color:var(--mute);font-weight:600}
+  .kpi .v{font-size:clamp(27px,3vw,38px);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-top:9px;font-variant-numeric:tabular-nums;color:#f2f6f9}
+  .kpi .v small{font-size:14px;color:var(--mute);margin-left:3px;font-weight:700;letter-spacing:-.2px}
+  .kpi .n{font-size:12px;color:#8b95a1;margin-top:9px;line-height:1.5}
+  .kpi.warn{border-color:rgba(255,138,138,.34);background:linear-gradient(180deg,rgba(255,138,138,.10),rgba(255,138,138,.02))}
+  .kpi.warn .v{color:var(--danger)}
+  .kpi.hl{border-color:rgba(74,222,128,.34);background:linear-gradient(180deg,rgba(74,222,128,.10),rgba(74,222,128,.02))}
+  .kpi.hl .v{color:var(--brand)}
+  .kbar{height:6px;border-radius:99px;background:#2b1d1f;overflow:hidden;margin-top:12px}
+  .kbar i{display:block;height:100%;border-radius:99px;background:var(--danger)}
   @media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}}
-  @media(max-width:440px){.kpis{grid-template-columns:1fr}}
-  .kpi{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:#fff}
-  .kpi .l{font-size:12px;color:var(--mut)}
-  .kpi .v{font-size:21px;font-weight:800;letter-spacing:-.7px;margin-top:2px;font-variant-numeric:tabular-nums}
-  .kpi .v small{font-size:12px;font-weight:700;color:var(--mut);margin-left:2px}
-  .kpi .n{font-size:11.5px;color:var(--mut);margin-top:2px;line-height:1.45}
-  .kpi.warn{border-color:#fecaca;background:#fff7f7}
-  .kpi.warn .v{color:var(--red)}
-  .kpi.hl{border-color:#b8e6e0;background:#f5fdfc}
-  .kpi.hl .v{color:var(--teal2)}
+  @media(max-width:480px){.kpi{padding:16px}.kpi .v{font-size:23px}.kpi .n{font-size:11.5px}}
 
-  .chiprow{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
-  .chip{font-size:12px;padding:4px 10px;border-radius:999px;background:#f4f6f9;border:1px solid var(--line);color:var(--ink2)}
-  .chip b{color:var(--ink)}
+  .chiprow{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+  .chip{font-size:12px;padding:5px 11px;border-radius:999px;background:#151c23;border:1px solid #232c35;color:#a9b4c0;white-space:nowrap}
+  @media(max-width:640px){
+    .chiprow{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .chiprow::-webkit-scrollbar{display:none}
+    .chiprow .chip{flex:0 0 auto}
+  }
+  .chip b{color:#e6ecf2}
 
-  details.map{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:0;background:#fff}
-  details.map summary{cursor:pointer;padding:12px 16px;font-size:13.5px;font-weight:700;color:var(--ink2)}
-  details.map .body{padding:0 16px 16px}
-  .mapgrid{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+  /* notes · details */
+  .note{background:#1b1710;border:1px solid #3a3320;border-radius:12px;padding:12px 15px;font-size:13px;color:#ecd9a8;margin-top:16px;line-height:1.6}
+  .note b{color:#f4e3b8}
+  .note.ok{background:#101c16;border-color:#22432f;color:#bfe9cf}
+  .note.err{background:#1e1214;border-color:#4a2226;color:#f3c2c4}
+  details.map{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--card2)}
+  details.map summary{cursor:pointer;padding:14px 18px;font-size:13.5px;font-weight:700;color:var(--body);list-style:none}
+  details.map summary::-webkit-details-marker{display:none}
+  details.map summary::before{content:"＋ ";color:var(--brand);font-weight:800}
+  details.map[open] summary::before{content:"− "}
+  details.map .body{padding:0 18px 18px}
+  .mapgrid{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+  .mapgrid label{display:block;font-size:11.5px;color:var(--mute);margin-bottom:4px}
   @media(max-width:760px){.mapgrid{grid-template-columns:1fr 1fr}}
-  .mapgrid label{display:block;font-size:11.5px;color:var(--mut);margin-bottom:3px}
-  select,input[type=text],input[type=number],textarea{
-    width:100%;padding:9px 11px;border:1px solid #cfd8e3;border-radius:9px;font-size:13.5px;font-family:inherit;color:var(--ink);background:#fff}
-  select:focus,textarea:focus,input:focus{outline:2px solid #b8e6e0;outline-offset:1px}
+  select,input[type=text],input[type=number],input[type=date],textarea{
+    width:100%;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;font-size:13.5px;font-family:inherit;color:var(--ink);background:#0f141a}
+  select:focus,textarea:focus,input:focus{outline:2px solid rgba(74,222,128,.45);outline-offset:1px;border-color:transparent}
+  ::placeholder{color:#6f7a86}
 
-  .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px;background:#fff}
+  /* table */
+  .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;margin-top:14px;background:#0f141a}
   table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
-  th,td{padding:9px 11px;text-align:left;border-bottom:1px solid #eef1f5;vertical-align:top}
-  th{background:#f8fafc;font-size:12px;color:var(--mut);font-weight:700;white-space:nowrap}
+  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #1b232b;vertical-align:top}
+  th{background:#151c23;font-size:11.5px;color:var(--mute);font-weight:800;white-space:nowrap;letter-spacing:.02em}
+  td{color:#dfe6ee}
   td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   tr:last-child td{border-bottom:0}
-  .why{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;white-space:nowrap;display:inline-block}
-  .why.s1{background:#fef2f2;color:#b91c1c}
-  .why.s2{background:#fffbeb;color:#92400e}
-  .why.s3{background:#f1f5f9;color:#475569}
+  .why{font-size:11.5px;font-weight:800;border-radius:6px;padding:3px 8px;white-space:nowrap;display:inline-block}
+  .why.s1{background:rgba(255,138,138,.14);color:#ffa3a3}
+  .why.s2{background:rgba(240,177,50,.14);color:#f3c56b}
+  .why.s3{background:#1d252d;color:#a9b4c0}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .count{font-size:12.5px;color:var(--mute)}
+  .secrow{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin-top:34px}
+  .secrow h3{font-size:19px;letter-spacing:-.5px}
+  .secrow .muted{font-size:12.5px}
 
-  /* 모바일: 표를 카드 목록으로 */
+  /* mobile: 표를 카드 목록으로 */
   @media(max-width:640px){
     table{min-width:0}
     thead{display:none}
-    tbody tr{display:flex;flex-direction:column;border-bottom:1px solid #eef1f5;padding:10px 12px}
+    tbody tr{display:flex;flex-direction:column;border-bottom:1px solid #1b232b;padding:12px 14px}
     tbody tr:last-child{border-bottom:0}
-    tbody td{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border:0;padding:3px 0;text-align:left;white-space:normal}
-    tbody td::before{content:attr(data-label);color:var(--mut);font-size:12px;font-weight:700;flex:0 0 auto}
+    tbody td{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border:0;padding:2px 0;text-align:left;white-space:normal;font-size:12.5px}
+    tbody td::before{content:attr(data-label);color:var(--mute);font-size:11.5px;font-weight:800;flex:0 0 auto}
     tbody td.num{text-align:right}
-    tbody td.whycell{order:-1;justify-content:flex-start;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+    tbody td.whycell{order:-1;justify-content:flex-start;gap:6px;flex-wrap:wrap;margin-bottom:6px}
     tbody td.whycell::before{display:none}
     tbody td.whycell .why{white-space:normal}
     tbody td[data-label="차액"]{display:none}
   }
 
-  .textarea-wrap{margin-top:16px}
-  textarea{min-height:150px;line-height:1.6;resize:vertical}
-  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
-  .count{font-size:12.5px;color:var(--mut)}
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:13px 20px;border-radius:11px;
+    font-weight:800;font-size:14.5px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;line-height:1.2}
+  .btn.p{background:var(--brand);color:var(--brand-ink);box-shadow:0 8px 24px rgba(74,222,128,.18)}
+  .btn.p:hover{background:#57e88c}
+  .btn.s{background:transparent;border-color:var(--line2);color:var(--ink)}
+  .btn.s:hover{background:#171d24;border-color:#3b4652}
+  .btn.small{padding:9px 14px;font-size:13px}
+  .btn:disabled{opacity:.55;cursor:default}
 
-  .res-list{display:grid;gap:10px;margin-top:14px}
-  .item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
-  .item.human{border-color:#fcd34d;background:#fffdf5}
-  .item .top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
-  .t{font-size:12px;font-weight:800;border-radius:6px;padding:3px 9px;background:#eef6f5;color:var(--teal2);border:1px solid #d3ece8}
-  .pri{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px}
-  .pri.긴급{background:#fef2f2;color:#b91c1c}
-  .pri.보통{background:#fffbeb;color:#92400e}
-  .pri.낮음{background:#f1f5f9;color:#475569}
-  .hand{font-size:11.5px;font-weight:700;color:#92400e;background:#fef3c7;border-radius:6px;padding:2px 8px}
-  .hand.ok{color:var(--teal2);background:#ecfdf5}
-  .conf{font-size:11.5px;color:var(--mut);margin-left:auto}
-  .bar{height:5px;border-radius:999px;background:#eef1f5;overflow:hidden;margin:8px 0 0;max-width:260px}
-  .bar i{display:block;height:100%;background:var(--teal2)}
-  .qtext{font-size:14px;color:var(--ink)}
+  /* tab 2 */
+  .textarea-wrap{margin-top:18px}
+  textarea{min-height:150px;line-height:1.65;resize:vertical}
+  .res-list{display:grid;gap:10px;margin-top:18px}
+  .item{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card)}
+  .item.human{border-color:rgba(240,177,50,.42);background:rgba(240,177,50,.05)}
+  .item .top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+  .t{font-size:11.5px;font-weight:800;border-radius:6px;padding:3px 9px;background:rgba(74,222,128,.12);color:#9fe8bb}
+  .pri{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px}
+  .pri.긴급{background:rgba(255,138,138,.16);color:#ffa3a3}
+  .pri.보통{background:rgba(240,177,50,.16);color:#f3c56b}
+  .pri.낮음{background:#1d252d;color:#a9b4c0}
+  .hand{font-size:11px;font-weight:700;color:#f3c56b;background:rgba(240,177,50,.14);border-radius:6px;padding:3px 8px}
+  .hand.ok{color:#9fe8bb;background:rgba(74,222,128,.12)}
+  .conf{font-size:11.5px;color:var(--mute);margin-left:auto}
+  .bar{height:5px;border-radius:999px;background:#1d242c;overflow:hidden;margin:10px 0 0;max-width:260px}
+  .bar i{display:block;height:100%;background:var(--brand)}
+  .qtext{font-size:14.5px;color:var(--ink)}
   .item details{margin-top:10px}
-  .item summary{cursor:pointer;font-size:12.5px;color:var(--teal2);font-weight:700}
-  .item pre{white-space:pre-wrap;word-break:break-word;background:#f8fafc;border:1px solid #eef1f5;border-radius:10px;
-    padding:12px 14px;font-size:12.5px;line-height:1.7;font-family:inherit;color:var(--ink2);margin:8px 0 0}
+  .item summary{cursor:pointer;font-size:12.5px;color:#9fe8bb;font-weight:700}
+  .item pre{white-space:pre-wrap;word-break:break-word;background:#0c1116;border:1px solid #1b232b;border-radius:10px;
+    padding:12px 14px;font-size:12.5px;line-height:1.7;font-family:inherit;color:var(--body);margin:8px 0 0}
 
-  /* 탭 3 — 예약·안내 대상 추출 */
-  .daychip{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap;
-    background:rgba(74,222,128,.12);color:var(--brand,#0f766e);border:1px solid var(--brand-line,#b8e6e0)}
-  .daychip.d1{background:rgba(74,222,128,.06);color:var(--brand,#0f766e);border-color:var(--line,#e6eaf0)}
-  .daychip.d2{background:#f4f6f9;color:#475569;border-color:var(--line,#e6eaf0)}
+  /* tab 3 */
+  .daychip{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap;
+    background:rgba(74,222,128,.12);color:#9fe8bb;border:1px solid rgba(74,222,128,.28)}
+  .daychip.d1{background:rgba(240,177,50,.12);color:#f3c56b;border-color:rgba(240,177,50,.28)}
+  .daychip.d2{background:#1d252d;color:#a9b4c0;border-color:var(--line)}
   .msgtext{font-size:12.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;font-family:inherit;
-    background:var(--soft,#f7f9fb);border:1px solid var(--line,#e6eaf0);border-radius:9px;padding:9px 11px;color:var(--ink2,#334155);max-width:420px}
-  .msgtext .gap{color:var(--amber,#b45309);border-bottom:1px dashed currentColor}
-  .copybtn{margin-top:7px;border:1px solid var(--line2,#cfd8e3);background:var(--card,#fff);color:var(--ink2,#334155);
-    border-radius:7px;padding:4px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
-  .copybtn:hover{border-color:var(--brand,#0f766e);color:var(--brand,#0f766e)}
-  .copybtn.done{border-color:var(--brand,#0f766e);color:var(--brand,#0f766e)}
-  .baseline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 0}
+    background:#0c1116;border:1px solid #1b232b;border-radius:9px;padding:10px 12px;color:var(--body);max-width:420px}
+  .msgtext .gap{color:var(--warn);border-bottom:1px dashed currentColor}
+  .copybtn{margin-top:7px;border:1px solid var(--line2);background:#151c23;color:var(--body);
+    border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  .copybtn:hover{border-color:var(--brand);color:#9fe8bb}
+  .copybtn.done{border-color:var(--brand);color:#9fe8bb}
+  .baseline{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 4px}
   .baseline input[type=date]{width:auto;min-width:160px}
-  .baseline .lbl{font-size:12.5px;font-weight:700;color:var(--ink2,#334155)}
-  .tplrow{display:grid;gap:8px;margin-top:4px}
+  .baseline .lbl{font-size:12.5px;font-weight:800;color:var(--body)}
+  .tplrow{display:grid;gap:10px;margin-top:4px}
   .tplrow textarea{min-height:96px;font-size:13px}
   @media(max-width:640px){
     tbody td.msgcell{display:block;padding:8px 0 2px}
@@ -211,173 +270,57 @@
     .msgtext{max-width:none}
   }
 
-  .cta{border-top:1px solid var(--line);background:var(--soft);padding:48px 0}
-  .cta-grid{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:20px}
-  @media(max-width:760px){.cta-grid{grid-template-columns:1fr}}
-  .pcard{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
-  .pcard .code{font-size:12px;font-weight:800;color:var(--teal2);letter-spacing:.08em}
-  .pcard h3{font-size:16.5px;margin:6px 0 8px}
-  .amt{font-size:28px;font-weight:800;letter-spacing:-1px;margin:6px 0 4px}
-  .amt small{font-size:14px;font-weight:700;color:var(--mut);margin-left:3px}
-  .pcard ul{margin:10px 0 14px;padding-left:18px;font-size:13.5px;color:var(--ink2)}
-  .pcard li{margin-bottom:4px}
-  .vat{font-size:12px;color:var(--mut);margin-bottom:10px}
+  /* closing */
+  .fineprint{font-size:12px;color:#8b95a1;line-height:1.7;margin-top:22px;padding-left:14px;border-left:2px solid #26313b}
+  .fineprint b{color:#b7bfc9}
+  a[data-tab]{color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(74,222,128,.35)}
 
-  footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--mut)}
+  .cta{padding:78px 0 84px;background:radial-gradient(900px 380px at 50% 0%,#121920 0%,#0b0d10 72%)}
+  .cta h2{font-size:clamp(26px,3.1vw,40px);letter-spacing:-1.7px;line-height:1.2}
+  .cta .lead{margin-top:14px;color:var(--body);max-width:600px;font-size:15px}
+  .cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+  .pcard{border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--card);display:flex;flex-direction:column}
+  .pcard .code{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--brand)}
+  .pcard h3{font-size:18px;margin:10px 0 0;letter-spacing:-.5px}
+  .amt{font-size:clamp(30px,3.4vw,40px);font-weight:800;letter-spacing:-1.6px;margin:16px 0 2px;line-height:1}
+  .amt small{font-size:14px;color:var(--mute);margin-left:3px;letter-spacing:0}
+  .vat{font-size:12px;color:var(--mute)}
+  .pcard ul{margin:18px 0 22px;padding:0;list-style:none;font-size:13.5px;color:var(--body)}
+  .pcard li{padding:8px 0 8px 18px;position:relative;border-bottom:1px solid #1b232b}
+  .pcard li:last-child{border:0}
+  .pcard li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:2px;background:rgba(74,222,128,.65)}
+  .pcard .btn{margin-top:auto}
+  .band{margin-top:14px;border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--card);
+    display:flex;gap:26px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .band .txt{flex:1;min-width:260px}
+  .band h3{font-size:18px;letter-spacing:-.5px}
+  .band p{margin-top:8px;font-size:13.5px;color:var(--body);max-width:520px}
+  .band .side{display:flex;flex-direction:column;gap:8px;min-width:210px}
+  .band.kit{border-color:rgba(74,222,128,.3);background:linear-gradient(120deg,rgba(74,222,128,.09) 0%,#141a20 65%)}
+  .kitprice{font-size:34px;font-weight:800;letter-spacing:-1.6px;line-height:1}
+  .kitprice small{font-size:14px;color:var(--mute);margin-left:3px}
+  .tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .tag{font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(74,222,128,.12);color:#9fe8bb;border:1px solid rgba(74,222,128,.24);font-weight:700}
+  .tag.gray{background:#1a212a;color:#a9b4c0;border-color:var(--line)}
+  .rowline{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:7px 0;border-bottom:1px dashed #1e262e;color:var(--body)}
+  .rowline:last-child{border-bottom:0}
+  .rowline b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;color:var(--ink)}
+  @media(max-width:760px){.cta-grid{grid-template-columns:1fr}.cta{padding:56px 0 64px}.pcard,.band{padding:20px}}
+
+  footer{border-top:1px solid #141b22;padding:28px 0 44px;font-size:12px;color:var(--mute)}
   footer .wrap{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
-  footer a{color:var(--ink2)}
-  .hidden{display:none !important}
-  .ha{display:block;height:0;scroll-margin-top:96px}
+  footer a{color:#a9b4c0;text-decoration:none}
+  footer a:hover{color:var(--ink)}
 </style>
-<style id="theme-dark">
-  /* ══════════════════════════════════════════════════════════════════
-     올블랙 테마 — index.html과 같은 색 토큰 (2026-12-10)
-     바탕 #0b0d10 · 카드 #141a20 · 선 #232b34
-     제목 #e9edf1 · 본문 #b7bfc9 · 보조 #98a1ac · 액센트 1색 #4ade80
-     액센트 위 글자는 #08120c. 원본 규칙은 그대로 두고 여기서만 덮어쓴다.
-     ══════════════════════════════════════════════════════════════════ */
-  :root{
-    --ink:#e9edf1; --ink2:#b7bfc9; --body:#b7bfc9; --mut:#98a1ac;
-    --line:#232b34; --line2:#2f3843; --soft:#10151a;
-    --navy:#171f28;
-    --teal:#4ade80; --teal2:#4ade80; --teal-soft:rgba(74,222,128,.12);
-    --amber:#e6bf72; --amber-bg:#1c1a12; --amber-line:#3a3320; --amber-ink:#ecd9a8;
-    --amberbg:#1c1a12; --redbg:#1b1315;
-    --red:#f19a9a; --red-ink:#f2c3c3;
-    --card:#141a20; --card2:#11161b; --paper:#0b0d10;
-    --brand:#4ade80; --brand-hover:#57e88c; --brand-soft:rgba(74,222,128,.12);
-    --brand-line:rgba(74,222,128,.28); --ink-on-brand:#08120c;
-    --deep:#0f1a24; --warn-bg:#1c1a12; --warn-line:#3a3320; --warn-ink:#ecd9a8;
-  }
-  html{background:var(--paper)}
-  body{background:var(--paper);color:var(--ink)}
-  ::selection{background:rgba(74,222,128,.28);color:#fff}
 
-  /* ── 내비게이션 ───────────────────────────────────────── */
-  nav{background:rgba(11,13,16,.86);border-bottom:1px solid #1b2229;
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-  .logo,.logo a{color:var(--ink)}
-  .logo .sq{background:var(--brand);color:var(--ink-on-brand)}
-  .navlinks{color:#a7b0bb}
-  .navlinks a{color:#a7b0bb}
-  .navlinks a:hover,.navlinks a.on{color:var(--brand)}
-  .navcta{background:var(--brand);color:var(--ink-on-brand)}
-  .navcta:hover{background:var(--brand-hover);color:var(--ink-on-brand)}
-
-  /* ── 첫 화면 ──────────────────────────────────────────── */
-  .hero{background:radial-gradient(1100px 520px at 50% -8%,#151b22 0%,#0d1115 52%,#0b0d10 100%);
-    border-bottom:1px solid #1b2229}
-  .hero h1{color:#f3f6f9}
-  .hero h1 span,.hero h1 em{color:var(--brand)}
-  .hero .lead{color:var(--body)}
-  .eyebrow{color:var(--brand)}
-  .lead{color:var(--body)}
-
-  /* ── 버튼 ─────────────────────────────────────────────── */
-  .btn.p{background:var(--brand);color:var(--ink-on-brand)}
-  .btn.p:hover{background:var(--brand-hover);color:var(--ink-on-brand)}
-  .btn.s{background:var(--card);border-color:var(--line2);color:var(--ink)}
-  .btn.s:hover{background:#1a2129;color:var(--ink)}
-  .btn.primary{color:var(--ink-on-brand)}
-  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
-  .btn.ghost:hover{background:#171d24;color:var(--ink)}
-  :focus-visible{outline-color:var(--brand)}
-
-  /* ── 표면: 카드·표·입력 ───────────────────────────────── */
-  .card,.price,.kpi,.item,.pcard,.step,.tab,.sbtn,.st,.fact,
-  details,details.map,details[open],.stat,.box{background:var(--card)}
-  .card.soft{background:var(--soft);border-color:var(--line)}
-  .recbadge{background:var(--brand);color:var(--ink-on-brand)}
-  .price.rec{border:2px solid rgba(74,222,128,.55);box-shadow:0 18px 44px rgba(0,0,0,.45)}
-  .price.hot{border-color:rgba(74,222,128,.55);box-shadow:0 10px 30px rgba(0,0,0,.45)}
-  .rowline,.price li,.tickline,.cr,.tblwrap th,.tblwrap td,tbody tr,table.diag td,table.diag tr{
-    border-bottom-color:var(--line)}
-  .cr{border-top-color:var(--line)}
-  .cr.total{border-top-color:#3a4552}
-  code{background:#1a2129;color:#d5dbe2;border:1px solid var(--line)}
-  pre{background:#080b0e;color:#e8eef7;border:1px solid var(--line)}
-  th{background:var(--card2);color:var(--ink2)}
-  th,td{border-bottom-color:var(--line)}
-  .tblwrap{background:var(--card);border-color:var(--line)}
-  .tblwrap table{background:transparent}
-  tbody tr{background:transparent}
-  input,select,textarea,
-  input[type=number],input[type=text],input[type=email],input[type=tel]{
-    background:#0f141a;border-color:var(--line2);color:var(--ink)}
-  input::placeholder,textarea::placeholder{color:#7e8794}
-  input:focus,select:focus,textarea:focus,
-  input[type=number]:focus{outline-color:rgba(74,222,128,.35);border-color:var(--brand)}
-  input[type=range]{accent-color:var(--brand)}
-  input[type=checkbox]{accent-color:var(--brand)}
-
-  /* ── 꼬리표·배지 ──────────────────────────────────────── */
-  .tag,.badge,.t,.pill,.step .k,.tab .n,.why,.flag{
-    background:rgba(74,222,128,.12);border-color:var(--brand-line);color:var(--brand)}
-  .tag.gray,.badge.g,.chip,.pill.g,.tag.g{
-    background:#1a2129;border-color:#29323c;color:var(--ink2)}
-
-  /* ── 안내 상자 ────────────────────────────────────────── */
-  .note{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber-ink)}
-  .note b,.note strong{color:#f5e3b6}
-  .info,.tip,.privacy{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25);color:#c8e7d3}
-  .info b{color:var(--brand)}
-  .warn{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber-ink)}
-  .danger,.warnbox{background:var(--redbg);border-color:#3a2427}
-  .danger b,.warnbox h3{color:var(--red-ink)}
-  .warnbox ul{color:#e7b9b9}
-
-  /* ── 단계 번호·푸터·기타 ─────────────────────────────── */
-  ol.flow li::before,.reasons li::before{background:rgba(74,222,128,.12);border-color:var(--brand-line);color:var(--brand)}
-  footer{border-top-color:var(--line);color:var(--mut)}
-  footer .biz{color:var(--body)}
-  footer a{color:#c2cad3}
-  .demo-note{background:var(--card2);border-color:var(--line)}
-  summary::after{color:var(--mut)}
-  .tick{color:var(--brand)}
-  .yes{color:var(--brand)}
-  .no{color:var(--amber)}
-
-  /* try — 탭·샘플 선택·드롭존·결과 카드 */
-  .tab{background:var(--card);color:var(--ink2)}
-  .tab .n{background:#1a2129;color:var(--ink2)}
-  .tab[aria-selected="true"]{background:rgba(74,222,128,.14);border-color:var(--brand-line);color:#e9edf1}
-  .tab[aria-selected="true"] .n{background:rgba(74,222,128,.22);color:var(--brand)}
-  .sbtn{background:var(--card);color:var(--ink2)}
-  .sbtn[aria-pressed="true"]{background:rgba(74,222,128,.14);border-color:var(--brand-line);color:#e9edf1}
-  .sampledesc{background:var(--card2);border-color:var(--line)}
-  .drop{background:#0f141a;border-color:#3b4652;color:var(--body)}
-  .drop:hover,.drop.over{background:rgba(74,222,128,.08);border-color:var(--brand)}
-  .step .k{background:rgba(74,222,128,.14);color:var(--brand)}
-  .kpi.warn{border-color:#3a2427;background:#1b1315}
-  .kpi.hl{border-color:var(--brand-line);background:rgba(74,222,128,.07)}
-  .kpi.hl .v{color:var(--brand)}
-  .chip{background:#1a2129;color:var(--ink2)}
-  .why.s1,.pri.긴급{background:var(--redbg);color:var(--red-ink)}
-  .why.s2,.pri.보통{background:var(--amber-bg);color:var(--amber)}
-  .why.s3,.pri.낮음{background:#1c242d;color:var(--ink2)}
-  .hand{background:var(--amber-bg);color:var(--amber)}
-  .hand.ok{background:rgba(74,222,128,.12);color:var(--brand)}
-  .bar{background:#1c242d}
-  .item.human{border-color:rgba(255,214,102,.45);background:#191713}
-  .item pre{background:#0f141a;border-color:var(--line);color:var(--body)}
-  .daychip{background:rgba(74,222,128,.12);border-color:var(--brand-line);color:var(--brand)}
-  .daychip.d1{background:rgba(74,222,128,.05);border-color:var(--line);color:var(--brand)}
-  .daychip.d2{background:#1a2129;border-color:#29323c;color:var(--ink2)}
-  .msgtext{background:#0f141a;border-color:var(--line);color:var(--body)}
-  .copybtn{background:var(--card);border-color:var(--line2);color:var(--ink2)}
-  .copybtn:hover,.copybtn.done{border-color:var(--brand);color:var(--brand)}
-  .tplrow textarea{background:#0f141a;border-color:var(--line2);color:var(--ink)}
-  .note.ok{background:#121c14;border-color:#2c5136;color:#bfe8c9}
-  .note.err{background:var(--redbg);border-color:#3a2427;color:var(--red-ink)}
-</style>
 <style>
-  /* 탭 4 — 쿠팡 정산 대조 (2026-12-11 추가) */
+  ::selection{background:rgba(74,222,128,.28);color:#fff}
+  input[type=date]{color-scheme:dark}
   .ratebox .mapgrid label{font-size:11.5px;line-height:1.4}
-  .ratebox input[type=number]{padding:7px 9px;font-size:13px}
+  .ratebox input[type=number]{padding:8px 10px;font-size:13px}
   #panel4 .runbar .drop{flex:1 1 320px}
-  #panel4 .kpi .n{word-break:keep-all}
-  /* 자동 스크롤로 결과가 붙어 있는 내비에 가리지 않게 */
-  #res4{scroll-margin-top:72px}
+  #res4{scroll-margin-top:76px}
+  details.map .body > .tblwrap:first-child{margin-top:0}
 </style>
 </head>
 <body>
@@ -399,28 +342,39 @@
 </nav>
 
 <header class="hero">
-  <div class="wrap">
-    <div class="eyebrow">무료 체험 · 설치 없음 · 회원가입 없음</div>
-    <h1>내 주문 파일·쿠팡 정산서·예약 대장을 올려서<br><span>확인해야 할 건</span>이 바로 뽑히는지 보세요</h1>
-    <p class="lead">
-      아래 네 탭은 <b>가상 샘플</b>로 먼저 돌려 보고, 같은 화면에 <b>내 CSV 파일</b>·<b>내 쿠팡 정산서</b>·<b>내 CS 문의 문장</b>·<b>내 예약 대장</b>을 넣어
-      그대로 확인할 수 있습니다. 미리 만들어 둔 리포트를 보는 데모가 아니라, 지금 입력한 데이터로 계산합니다.
-    </p>
-    <div class="badges">
-      <span class="badge">🔒 파일은 서버로 전송되지 않습니다</span>
-      <span class="badge g">내 브라우저 안에서만 계산</span>
-      <span class="badge g">결과 CSV 내려받기</span>
-      <span class="badge g">가상 샘플 15종 · 전부 가상 데이터</span>
+  <div class="wrap heroin">
+    <div>
+      <p class="kicker">무료 체험 · 설치 없음 · 회원가입 없음</p>
+      <h1>버튼 하나면<br><em>누락 몇 건·차액 얼마</em>가<br>바로 보입니다</h1>
+      <p class="sub">샘플은 가상 데이터입니다. 내 CSV를 넣으면 같은 화면에서, 이 브라우저 안에서만 계산합니다.</p>
+      <div class="badges">
+        <span class="badge">🔒 서버 전송 없음</span>
+        <span class="badge">내 PC에서만 계산</span>
+        <span class="badge">결과 CSV 내려받기</span>
+      </div>
+      <div class="herobtns">
+        <a class="btn p" href="#tools">샘플로 바로 보기</a>
+        <a class="btn s" href="index.html#pricing">실제 세팅 가격</a>
+      </div>
     </div>
+
+    <aside class="proof" aria-label="샘플 실행 결과 예시">
+      <div class="ptop"><span class="live" aria-hidden="true"></span>샘플 ① 쿠팡 위탁 · 주문 15건</div>
+      <div class="pnum"><b>5</b><span>건 확인 필요</span></div>
+      <p class="psub">미정산 의심 1건 · 차액 2건 <b>11,804원</b></p>
+      <div class="pbar"><i style="width:33%"></i></div>
+      <div class="plegend"><span>확인 필요 없음 10</span><span class="w">확인 필요 5</span></div>
+      <p class="pfoot">이 카드는 아래 샘플 ①을 실제로 돌린 결과입니다 (가상 데이터).</p>
+    </aside>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="tools">
   <div class="tabs" role="tablist" aria-label="체험 도구 선택">
-    <button class="tab" id="tabbtn1" role="tab" aria-selected="true" aria-controls="panel1"><span class="n">1</span>주문·정산 대조 체험</button>
-    <button class="tab" id="tabbtn2" role="tab" aria-selected="false" aria-controls="panel2"><span class="n">2</span>CS·리뷰 8유형 분류 체험</button>
-    <button class="tab" id="tabbtn3" role="tab" aria-selected="false" aria-controls="panel3"><span class="n">3</span>예약·안내 대상 추출 체험</button>
-    <button class="tab" id="tabbtn4" role="tab" aria-selected="false" aria-controls="panel4"><span class="n">4</span>쿠팡 정산 대조 체험</button>
+    <button class="tab" id="tabbtn1" role="tab" aria-selected="true" aria-controls="panel1"><span class="n">1</span><b>주문·정산 대조</b><span class="d">누락·차액만</span></button>
+    <button class="tab" id="tabbtn2" role="tab" aria-selected="false" aria-controls="panel2"><span class="n">2</span><b>CS·리뷰 분류</b><span class="d">8유형 + 답변 초안</span></button>
+    <button class="tab" id="tabbtn3" role="tab" aria-selected="false" aria-controls="panel3"><span class="n">3</span><b>예약·안내 대상</b><span class="d">오늘~모레 보낼 건</span></button>
+    <button class="tab" id="tabbtn4" role="tab" aria-selected="false" aria-controls="panel4"><span class="n">4</span><b>쿠팡 정산 대조</b><span class="d">미정산·차액·수수료</span></button>
   </div>
 
   <!-- ══════════════════ 탭 1 ══════════════════ -->
@@ -428,16 +382,11 @@
     <span class="ha" id="orders" aria-hidden="true"></span>
     <div class="phead">
       <div>
-        <h2>1. 주문·정산 대조 — 내 파일로 확인</h2>
-        <p class="lead" style="margin-bottom:0">주문 목록과 정산 금액이 들어 있는 CSV를 올리면, 합계를 내고 <b>확인이 필요한 행만</b> 골라 냅니다.</p>
+        <p class="kicker">체험 1</p>
+        <h2>주문·정산 대조</h2>
+        <p class="lead">주문·정산 CSV를 넣으면 합계와 <b>확인이 필요한 행만</b> 남깁니다.</p>
       </div>
-      <div class="privacy">🔒 서버에 파일이 전송되지 않고<br>내 PC 브라우저에서만 계산됩니다</div>
-    </div>
-
-    <div class="steps">
-      <div class="step"><span class="k">1</span>아래 <b>샘플 5종</b> 중 하나를 고르거나 <b>내 CSV</b>를 끌어다 놓기</div>
-      <div class="step"><span class="k">2</span>합계·미정산·차액 의심 건 확인</div>
-      <div class="step"><span class="k">3</span>결과 CSV 내려받기 (엑셀에서 열림)</div>
+      <div class="privacy">🔒 브라우저 안에서만</div>
     </div>
 
     <div class="samplebar" id="samplebar1" role="group" aria-label="가상 샘플 선택">
@@ -445,39 +394,36 @@
       <button class="sbtn" type="button" data-s="0" aria-pressed="false">① 쿠팡 위탁</button>
       <button class="sbtn" type="button" data-s="1" aria-pressed="false">② 스마트스토어</button>
       <button class="sbtn" type="button" data-s="2" aria-pressed="false">③ 11번가</button>
-      <button class="sbtn" type="button" data-s="3" aria-pressed="false">④ 자체몰(카페24)</button>
+      <button class="sbtn" type="button" data-s="3" aria-pressed="false">④ 자체몰</button>
       <button class="sbtn" type="button" data-s="4" aria-pressed="false">⑤ 채널 혼합</button>
     </div>
-    <p class="sampledesc" id="sampleDesc1">샘플을 고르면 바로 계산됩니다. 다섯 샘플은 <b>정산 구조가 서로 다른 상황</b>이라, 나오는 “확인 필요” 건수도 각각 다릅니다. 내 파일이 있으면 아래에서 올리세요.<br>쿠팡 <b>정산서가 따로</b> 있으시면 <a href="#coupang" data-tab="4" style="color:inherit"><b>④ 쿠팡 정산 대조 탭</b></a>에서 주문 상세와 정산서 두 파일을 올리면 70%·30% 분할 정산까지 한 주문으로 합쳐 판정합니다.</p>
+    <div class="sampledesc" id="sampleDesc1">샘플을 고르면 바로 계산됩니다. 내 파일이 있으면 아래에서 올리세요.</div>
+    <p class="tiny" style="margin:-8px 0 0">쿠팡 정산서가 따로 있으면 <a href="#coupang" data-tab="4"><b>④ 쿠팡 정산 대조</b></a>에서 주문 상세·정산서 두 파일을 올리세요.</p>
 
     <div class="runbar">
       <label class="drop" id="drop1" for="file1">
         <input type="file" id="file1" accept=".csv,.tsv,.txt,.CSV">
-        <span>📄 <b>내 파일 올리기</b> — CSV·TSV를 끌어다 놓거나 눌러서 선택</span>
+        <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><b>내 CSV 올리기</b><i>끌어다 놓거나 눌러서 선택</i></span>
       </label>
     </div>
-    <p class="muted" id="fileNote1" style="margin-top:8px">
-      엑셀 파일(.xlsx)은 그대로 올릴 수 없습니다. 엑셀에서 <b>파일 → 다른 이름으로 저장 → CSV(쉼표로 분리)</b>로 저장한 뒤 올려 주세요.
-      첫 줄은 열 이름(주문번호·주문금액·정산금액·상태 등)이어야 하고, 없어도 아래에서 직접 지정할 수 있습니다.
-    </p>
+    <p class="tiny" id="fileNote1">엑셀은 <b>CSV로 저장</b>한 뒤 올려 주세요. 첫 줄이 열 이름이면 자동으로 맞춥니다.</p>
     <div id="msg1"></div>
 
     <div id="res1" class="hidden">
       <div class="kpis" id="kpi1"></div>
       <div class="chiprow" id="chips1"></div>
-      <div class="row" style="margin-top:10px">
-        <label class="muted" for="rateSel1" style="font-size:12.5px;margin:0">채널 열이 없을 때 적용할 수수료</label>
-        <select id="rateSel1" style="width:auto;min-width:250px;max-width:100%">
+      <div class="row">
+        <label class="muted" for="rateSel1" style="margin:0">채널 열이 없을 때 수수료</label>
+        <select id="rateSel1" style="width:auto;min-width:240px;max-width:100%">
           <option value="">자동 — 채널 이름으로, 없으면 기타 5%</option>
           <option value="스마트스토어">스마트스토어 3% (2.73%+VAT)</option>
           <option value="쿠팡">쿠팡 11.9% (10.8%+VAT)</option>
           <option value="11번가">11번가 14.3% (13%+VAT)</option>
           <option value="자사몰">자사몰 PG 3.3%</option>
         </select>
-        <span class="muted" style="font-size:11.5px">한 채널 파일이면 여기서 골라 두면 차액 계산이 정확해집니다.</span>
       </div>
 
-      <h3 style="margin-top:26px">확인이 필요한 행 <span class="muted" id="flagCount1"></span></h3>
+      <div class="secrow"><h3>확인이 필요한 행</h3><span class="muted" id="flagCount1"></span></div>
       <div class="tblwrap" id="tbl1"></div>
       <div class="row">
         <button class="btn p" id="btnDl1" type="button">결과 CSV 내려받기</button>
@@ -486,23 +432,16 @@
       </div>
 
       <details class="map">
-        <summary>읽은 열 맞추기 — 자동으로 찾은 열이 틀렸다면 여기서 바꾸세요</summary>
+        <summary>읽은 열 맞추기</summary>
         <div class="body">
           <div class="mapgrid" id="map1"></div>
-
-          <p class="muted" style="margin:12px 0 0">
-            <b>수수료 가정:</b> 채널 이름으로만 판단할 때는 스마트스토어 3%(2.73%+VAT) · 쿠팡 11.9%(10.8%+VAT) · 11번가 14.3%(13%+VAT) · 자사몰 PG 3.3% · 그 외 5%를 적용합니다.
-            파일에 <code>판매수수료</code>·<code>수수료</code> 열이 있으면 <b>그 값을 우선</b>하고(금액이면 주문금액으로 나눠 요율로 환산), <code>수수료율</code>·<code>요율</code> 열이면 그대로 씁니다.
-            실제 요율은 카테고리·매출 구간·쿠폰 분담에 따라 다르고, 실제 세팅에서는 대표님의 정산서 기준으로 맞춥니다.
+          <p class="muted" style="margin:14px 0 0">
+            파일에 수수료 열이 있으면 그 값을 먼저 씁니다. 없으면 채널 가정값 — 스마트스토어 3% · 쿠팡 11.9% · 11번가 14.3% · 자사몰 3.3% · 기타 5%.
           </p>
         </div>
       </details>
 
-      <div class="note" style="margin-top:16px">
-        <b>체험 결과와 실제 납품의 차이:</b> 이 화면은 올린 파일 한 개를 기준으로 숫자만 맞춰 봅니다.
-        실제 세팅은 채널 2곳 이상의 서로 다른 형식 합치기, 상품 코드 별칭표, 배송비·쿠폰·반품 차감의 정산 반영, 시트·리포트 저장까지 포함해
-        <b>대표님 파일 구조에 맞춰</b> 맞춥니다. 그래서 같은 파일이라도 결과가 조금 달라질 수 있습니다.
-      </div>
+      <p class="fineprint">이 화면은 올린 파일 한 개만 계산합니다. 실제 세팅은 채널 2곳 이상 합치기·상품 별칭표·배송비·쿠폰·반품 반영까지 <b>대표님 파일 구조에 맞춰</b> 맞추므로 결과가 조금 달라질 수 있습니다.</p>
     </div>
   </section>
 
@@ -511,16 +450,11 @@
     <span class="ha" id="cs" aria-hidden="true"></span>
     <div class="phead">
       <div>
-        <h2>2. CS·리뷰 8유형 분류 — 내 문의 문장으로 확인</h2>
-        <p class="lead" style="margin-bottom:0">문의·리뷰를 붙여 넣으면 유형과 우선순위를 나누고, <b>첫 답변 초안</b>까지 만들어 둡니다. 발송은 하지 않습니다.</p>
+        <p class="kicker">체험 2</p>
+        <h2>CS·리뷰 8유형 분류</h2>
+        <p class="lead">문의를 붙여 넣으면 유형·우선순위와 <b>첫 답변 초안</b>까지. 발송은 하지 않습니다.</p>
       </div>
-      <div class="privacy">🔒 입력한 문장은 전송되지 않고<br>이 브라우저 안에서만 분류됩니다</div>
-    </div>
-
-    <div class="steps">
-      <div class="step"><span class="k">1</span>업종을 고르고 샘플 10건을 부르거나 <b>내 문의</b> 붙여 넣기</div>
-      <div class="step"><span class="k">2</span>8유형·우선순위·사람 확인 분리 확인</div>
-      <div class="step"><span class="k">3</span>유형별 답변 초안 미리보기</div>
+      <div class="privacy">🔒 브라우저 안에서만</div>
     </div>
 
     <div class="samplebar" id="indbar2" role="group" aria-label="업종 선택">
@@ -531,40 +465,29 @@
       <button class="sbtn" type="button" data-i="realty" aria-pressed="false">부동산</button>
       <button class="sbtn" type="button" data-i="food" aria-pressed="false">음식점</button>
     </div>
-    <p class="sampledesc" id="indDesc2"><b id="indName2">쇼핑몰</b> 기준 8유형입니다. <span id="indNote2"></span></p>
+    <div class="sampledesc" id="indDesc2"><b id="indName2">쇼핑몰</b> 기준 8유형. <span id="indNote2"></span></div>
     <div class="indlabels" id="indLabels2"></div>
 
-    <div class="runbar">
-      <button class="btn p" id="btnSample2" type="button">샘플 10건 불러오기</button>
-      <button class="btn s" id="btnClear2" type="button">입력 지우기</button>
-    </div>
-
     <div class="textarea-wrap">
-      <label class="muted" for="ta2" style="display:block;margin-bottom:6px">
-        문의·리뷰를 <b>한 줄에 한 건씩</b> 붙여 넣으세요. (엑셀에서 문의 열만 복사해 붙여도 됩니다)
-      </label>
-      <textarea id="ta2" placeholder="예)
+      <label class="tiny" for="ta2" style="display:block;margin-bottom:0">한 줄에 한 건씩 붙여 넣으세요. 엑셀에서 문의 열만 복사해도 됩니다.</label>
+      <textarea id="ta2" style="margin-top:8px" placeholder="예)
 배송이 일주일째 안 와서요. 언제쯤 도착할까요?
 받아보니 뚜껑이 깨져서 왔습니다. 교환하고 싶어요."></textarea>
-      <div class="row">
+      <div class="row" style="margin-top:12px">
         <button class="btn p" id="btnRun2" type="button">분류하기</button>
+        <button class="btn s" id="btnSample2" type="button">샘플 10건</button>
+        <button class="btn s small" id="btnClear2" type="button">지우기</button>
         <span class="count" id="count2"></span>
       </div>
     </div>
 
     <div id="msg2"></div>
     <div id="sum2" class="hidden">
-      <div class="chiprow" id="chips2" style="margin-top:18px"></div>
+      <div class="chiprow" id="chips2"></div>
       <div class="res-list" id="list2"></div>
     </div>
 
-    <div class="note" style="margin-top:22px">
-      <b>정직하게:</b> 이 분류는 LLM이 아니라 <b>가중치 키워드 규칙</b>입니다. 그래서 똑같은 문장은 항상 같은 결과가 나오고, 비용도 0원입니다.
-      대신 <b>비꼬는 표현이나 처음 보는 문장은 약합니다.</b> 그래서 신뢰도가 낮은 건과 악성·비방은 초안을 그대로 보내지 않고
-      <b>‘사람 확인’</b>으로 따로 뺍니다. 실제 세팅에서는 그 사업장 문의 100건으로 규칙을 다시 조정합니다.
-      업종마다 8유형과 신호어가 다르고, <b>의원의 증상·치료 상담, 부동산의 대출·세금</b>처럼 단정하면 안 되는 문의는
-      초안 대신 사람 확인으로 넘깁니다(의료법상 온라인 진단·처방 불가, 대출 한도는 심사 결과에 따라 달라짐).
-    </div>
+    <p class="fineprint">가중치 키워드 규칙이라 같은 문장은 항상 같은 결과, 비용은 0원입니다. 비꼬는 표현처럼 약한 건은 <b>사람 확인</b>으로 빼고, 의료·대출처럼 단정하면 안 되는 문의는 초안을 만들지 않습니다.</p>
   </section>
 
   <!-- ══════════════════ 탭 3 ══════════════════ -->
@@ -572,16 +495,11 @@
     <span class="ha" id="reserve" aria-hidden="true"></span>
     <div class="phead">
       <div>
-        <h2>3. 예약·안내 대상 추출 — 오늘~모레 보낼 안내만</h2>
-        <p class="lead" style="margin-bottom:0">예약 대장을 올리면 <b>오늘·내일·모레</b> 예약 중 <b>확정·변경</b>이고 <b>안내를 아직 안 보낸</b> 건만 골라 순서대로 세우고, 보낼 <b>문자 문구 초안</b>까지 붙입니다.</p>
+        <p class="kicker">체험 3</p>
+        <h2>예약·안내 대상 추출</h2>
+        <p class="lead">예약 대장에서 <b>오늘~모레 보낼 안내 대상만</b> 골라 순서대로, 문자 문구 초안까지.</p>
       </div>
-      <div class="privacy">🔒 예약 대장은 서버로 전송되지 않고<br>이 브라우저 안에서만 계산됩니다</div>
-    </div>
-
-    <div class="steps">
-      <div class="step"><span class="k">1</span>아래 <b>업종 샘플 3종</b> 중 하나를 고르거나 <b>내 예약 대장 CSV</b>를 끌어다 놓기</div>
-      <div class="step"><span class="k">2</span>오늘·내일·모레 대상과 <b>빠진 건·빠진 이유</b> 확인</div>
-      <div class="step"><span class="k">3</span>문구 복사 또는 결과 CSV 내려받기</div>
+      <div class="privacy">🔒 브라우저 안에서만</div>
     </div>
 
     <div class="samplebar" id="samplebar3" role="group" aria-label="가상 예약 대장 선택">
@@ -590,89 +508,81 @@
       <button class="sbtn" type="button" data-s="1" aria-pressed="false">② 의원·한의원</button>
       <button class="sbtn" type="button" data-s="2" aria-pressed="false">③ 매장·음식점</button>
     </div>
-    <p class="sampledesc" id="sampleDesc3">샘플을 고르면 바로 추출합니다. 세 샘플 모두 <b>가상 예약 15건</b>이고 이름·연락처는 <b>가림 표시(○○·****)</b>로 만든 데이터입니다. 취소·노쇼·방문완료·발송완료·중복·지난 예약이 섞여 있어, 무엇이 왜 빠지는지 함께 볼 수 있습니다.</p>
+    <div class="sampledesc" id="sampleDesc3">샘플을 고르면 바로 추출합니다. 모두 <b>가상 예약 15건</b>이고 이름·연락처는 가림 표시입니다.</div>
 
     <div class="baseline">
       <label class="lbl" for="base3">기준일</label>
       <input type="date" id="base3" aria-label="기준일">
       <button class="btn s small" id="btnToday3" type="button">오늘로</button>
-      <span class="muted" style="font-size:11.5px">무료 엑셀 샘플의 <b>기준일</b> 칸과 같습니다. 바꾸면 대상이 바로 다시 계산됩니다(연도 없는 날짜는 이 기준일의 연도로 읽습니다).</span>
+      <span class="muted">바꾸면 대상이 바로 다시 계산됩니다.</span>
     </div>
 
     <div class="runbar">
       <label class="drop" id="drop3" for="file3">
         <input type="file" id="file3" accept=".csv,.tsv,.txt,.CSV">
-        <span>📄 <b>내 예약 대장 올리기</b> — CSV·TSV를 끌어다 놓거나 눌러서 선택</span>
+        <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><b>내 예약 대장 올리기</b><i>CSV·TSV를 끌어다 놓거나 눌러서 선택</i></span>
       </label>
     </div>
-    <p class="muted" id="fileNote3" style="margin-top:8px">
-      필요한 열: <b>예약일시</b> · <b>상태</b>(확정/변경/취소/노쇼/방문완료) · <b>안내발송</b>(미발송/발송완료) · 고객 · 연락처 · 상담항목 · 담당 · 창구.
-      열 이름이 조금 달라도 자동으로 찾고, 틀리면 아래 <b>읽은 열 맞추기</b>에서 바꿀 수 있습니다. 엑셀 파일(.xlsx)은 <b>CSV로 저장한 뒤</b> 올려 주세요 — 파일이 밖으로 나가지 않도록 브라우저에서 엑셀을 직접 읽지는 않습니다.
-    </p>
+    <p class="tiny" id="fileNote3">필요한 열: <b>예약일시 · 상태 · 안내발송 · 고객 · 연락처 · 상담항목</b>. 이름이 조금 달라도 자동으로 찾습니다.</p>
     <div id="msg3"></div>
 
     <div id="res3" class="hidden">
       <div class="kpis" id="kpi3"></div>
       <div class="chiprow" id="chips3"></div>
-      <div class="row" style="margin-top:12px">
+      <div class="row">
         <button class="btn p" id="btnDl3" type="button">결과 CSV 내려받기</button>
         <button class="btn s small" id="btnCopyAll3" type="button">문구만 전체 복사</button>
         <span class="count" id="dlNote3"></span>
       </div>
 
-      <h3 style="margin-top:24px">보낼 대상 <span class="muted" id="targetCount3"></span></h3>
+      <div class="secrow"><h3>보낼 대상</h3><span class="muted" id="targetCount3"></span></div>
       <div class="tblwrap" id="tbl3"></div>
 
       <details class="map">
         <summary>대상에서 빠진 건과 이유 <span class="muted" id="exclCount3"></span></summary>
         <div class="body">
-          <p class="muted" style="margin:0 0 8px">취소·노쇼·방문완료·발송완료·중복·지난 예약·기간 밖은 일부러 뺐습니다. 무언가 빠졌다고 느끼면 이 목록에서 이유를 먼저 보세요.</p>
+          <p class="muted" style="margin:0 0 8px">취소·노쇼·방문완료·발송완료·중복·지난 예약·기간 밖은 일부러 뺐습니다.</p>
           <div class="tblwrap" id="tblExcl3"></div>
         </div>
       </details>
 
       <details class="map">
-        <summary>읽은 열 맞추기 — 자동으로 찾은 열이 틀렸다면 여기서 바꾸세요</summary>
+        <summary>읽은 열 맞추기</summary>
         <div class="body">
           <div class="mapgrid" id="map3"></div>
-          <p class="muted" style="margin:12px 0 0">
-            <b>추출 규칙(무료 엑셀 샘플 3번 시트와 같습니다):</b> 예약일이 <b>기준일~기준일+2일</b> · 상태가 <b>확정 또는 변경</b> · 안내발송이 <b>미발송</b> · 연락처+예약일시가 앞 줄과 같은 <b>중복은 제외</b>.
-            상태·안내발송 칸이 비어 있으면 대상에서 빼고 위 목록에 이유를 적습니다(빈 칸을 ‘보냈다’로 넘기지 않습니다).
+          <p class="muted" style="margin:14px 0 0">
+            뽑는 규칙: 예약일이 <b>기준일~기준일+2일</b> · 상태가 <b>확정·변경</b> · 안내발송 <b>미발송</b> · 중복 제외. 칸이 비어 있으면 빼고 이유를 적습니다.
           </p>
         </div>
       </details>
 
       <details class="map">
-        <summary>문자 문구 틀 바꾸기 — 기본 틀은 무료 엑셀 샘플과 같습니다</summary>
+        <summary>문자 문구 틀 바꾸기</summary>
         <div class="body">
           <div class="tplrow">
             <textarea id="tpl3" aria-label="문자 문구 틀" spellcheck="false"></textarea>
             <div class="row" style="margin-top:0">
-              <button class="btn s small" id="btnTplReset3" type="button">기본 틀으로 되돌리기</button>
+              <button class="btn s small" id="btnTplReset3" type="button">기본 틀으로</button>
               <span class="muted" style="font-size:11.5px">쓸 수 있는 값: <code>{고객}</code> <code>{월}</code> <code>{일}</code> <code>{요일}</code> <code>{시간}</code> <code>{항목}</code> <code>{담당}</code> <code>{창구}</code> <code>{기준일}</code></span>
             </div>
           </div>
-          <p class="muted" style="margin:10px 0 0">문구는 <b>초안</b>입니다. 실제 발송은 이 화면이 하지 않습니다 — 복사해서 쓰시고, 환자·학부모에게 단정하면 안 되는 내용은 직접 확인하세요.</p>
+          <p class="muted" style="margin:12px 0 0">문구는 <b>초안</b>입니다. 이 화면은 발송하지 않습니다. 환자·학부모에게 단정하면 안 되는 내용은 직접 확인하세요.</p>
         </div>
       </details>
 
-      <div class="card" style="margin-top:18px;display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between">
-        <div style="flex:1;min-width:260px">
+      <div class="band">
+        <div class="txt">
           <div class="tagrow"><span class="tag">병원·학원·부동산·사무실</span><span class="tag gray">1회 세팅 49,000원부터</span></div>
-          <h3 style="font-size:17px;margin:2px 0 6px">이 추출을 매일 아침 정해진 시각에 돌리고 싶다면</h3>
-          <p class="muted" style="margin:0">예약 대장 취합·안내 대상 추출·일일보고를 한 장으로 합치는 구성은 <b>사무·예약 자동화</b> 페이지에 정리해 두었습니다. 우리 가게 파일로 어디부터 손대면 되는지는 <b>무료 진단 1장</b>으로 먼저 확인하실 수 있습니다.</p>
+          <h3>이 추출을 매일 아침 정해진 시각에 돌리고 싶다면</h3>
+          <p>예약 대장 취합·안내 대상 추출·일일보고를 한 장으로 합치는 구성입니다.</p>
         </div>
-        <div style="display:flex;flex-direction:column;gap:8px;min-width:210px">
+        <div class="side">
           <a class="btn p" href="office.html">사무·예약 자동화 보기</a>
-          <a class="btn s" href="diagnose.html">무료 진단 1장 보기</a>
+          <a class="btn s" href="diagnose.html">무료 진단 1장</a>
         </div>
       </div>
 
-      <div class="note" style="margin-top:16px">
-        <b>체험 결과와 실제 납품의 차이:</b> 이 화면은 올린 파일 한 개를 기준으로 계산합니다.
-        실제 세팅은 전화·카톡·네이버 예약에서 받은 대장을 한 형식으로 합치고, 담당자별 발송 여부를 다시 확인하고,
-        매일 정해진 시각에 실행해 시트·문자 목록으로 남기는 데까지 포함합니다. 그래서 같은 대장이라도 결과가 조금 달라질 수 있습니다.
-      </div>
+      <p class="fineprint">실제 세팅은 전화·카톡·예약 대장을 한 형식으로 합치고, 매일 정해진 시각에 실행해 시트·문자 목록으로 남기는 데까지 포함합니다. 그래서 같은 대장이라도 결과가 조금 달라질 수 있습니다.</p>
     </div>
   </section>
 
@@ -681,56 +591,47 @@
     <span class="ha" id="coupang" aria-hidden="true"></span>
     <div class="phead">
       <div>
-        <h2>4. 쿠팡 정산 대조 — 미정산·차액·수수료 과다만</h2>
-        <p class="lead" style="margin-bottom:0">쿠팡 윙에서 내려받은 <b>주문 상세</b>와 <b>정산서</b>를 주문번호로 맞춰, 기대 지급액과 실제 지급액이 어긋난 줄만 뽑습니다. 70%·30%로 나눠 들어온 정산은 <b>한 주문으로 합쳐</b> 봅니다.</p>
+        <p class="kicker">체험 4</p>
+        <h2>쿠팡 정산 대조</h2>
+        <p class="lead">주문 상세와 정산서를 주문번호로 맞춰 <b>미정산·차액·수수료 과다</b>만. 70%·30% 분할도 한 주문으로 봅니다.</p>
       </div>
-      <div class="privacy">🔒 두 파일 모두 서버로 전송되지 않고<br>이 브라우저 안에서만 계산됩니다</div>
-    </div>
-
-    <div class="steps">
-      <div class="step"><span class="k">1</span>아래 <b>샘플 2종</b> 중 하나를 고르거나, 내 <b>주문 상세·정산서 CSV</b> 두 개를 끌어다 놓기</div>
-      <div class="step"><span class="k">2</span>정산 방식(주정산 70% / 월정산 100%)과 카테고리 요율을 내 계정 값으로</div>
-      <div class="step"><span class="k">3</span>미정산·차액·수수료 과다 줄만 확인하고 결과 CSV 내려받기</div>
+      <div class="privacy">🔒 두 파일 모두 브라우저 안에서만</div>
     </div>
 
     <div class="samplebar" id="samplebar4" role="group" aria-label="가상 정산 샘플 선택">
       <span class="lbl">샘플</span>
-      <button class="sbtn" type="button" data-s="0" aria-pressed="false">① 주정산(70%) 18건</button>
-      <button class="sbtn" type="button" data-s="1" aria-pressed="false">② 월정산(100%) 14건</button>
+      <button class="sbtn" type="button" data-s="0" aria-pressed="false">① 주정산 70% · 18건</button>
+      <button class="sbtn" type="button" data-s="1" aria-pressed="false">② 월정산 100% · 14건</button>
     </div>
-    <p class="sampledesc" id="sampleDesc4">샘플을 고르면 주문 상세와 정산서가 함께 만들어져 바로 대조합니다. 샘플은 모두 <b>가상 데이터</b>이고, 일치하는 줄과 일부러 어긋나게 만든 줄(미정산·차액·수수료 과다)이 섞여 있습니다.</p>
+    <div class="sampledesc" id="sampleDesc4">샘플을 고르면 주문 상세와 정산서가 함께 만들어져 바로 대조합니다. 전부 <b>가상 데이터</b>입니다.</div>
 
-    <div class="row" style="margin-top:6px">
-      <label class="muted" for="mode4" style="font-size:12.5px;margin:0">정산 방식</label>
+    <div class="row" style="margin-top:0">
+      <label class="muted" for="mode4" style="margin:0">정산 방식</label>
       <select id="mode4" style="width:auto;min-width:230px;max-width:100%">
         <option value="weekly">주정산 70% + 최종 30% (기본)</option>
         <option value="monthly">월정산 100%</option>
       </select>
-      <span class="muted" style="font-size:11.5px;line-height:1.5">내 계정 방식과 다르면 모든 줄이 차액으로 보입니다. 쿠팡 윙 <b>정산현황</b>에서 확인해 맞춰 주세요.</span>
+      <span class="muted" style="font-size:11.5px">내 계정 정산 방식과 다르면 모든 줄이 차액으로 보입니다.</span>
     </div>
 
     <div class="runbar">
       <label class="drop" id="drop4a" for="file4a">
         <input type="file" id="file4a" accept=".csv,.tsv,.txt,.CSV">
-        <span>📄 <b>① 주문 상세</b> — 매출내역 상세 CSV·TSV</span>
+        <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><b>① 주문 상세</b><i>매출내역 상세 CSV·TSV</i></span>
       </label>
       <label class="drop" id="drop4b" for="file4b">
         <input type="file" id="file4b" accept=".csv,.tsv,.txt,.CSV">
-        <span>📄 <b>② 정산서</b> — 정산관리 엑셀 CSV·TSV</span>
+        <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><b>② 정산서</b><i>정산관리 엑셀 CSV·TSV</i></span>
       </label>
     </div>
-    <p class="muted" id="fileNote4" style="margin-top:8px">
-      주문 상세에 필요한 열: <b>주문번호</b> · <b>판매금액</b>(배송비 제외) · <b>배송비</b> · <b>카테고리</b> · <b>상태</b> · 주문일 · 상품명.<br>
-      정산서에 필요한 열: <b>주문번호</b> · <b>판매수수료</b>(수수료+부가세 합계) · <b>배송비수수료</b> · <b>기타차감</b> · <b>지급액</b>.
-      열 이름이 조금 달라도 자동으로 찾습니다. 엑셀 파일(.xlsx)은 <b>다른 이름으로 저장 → CSV</b>로 저장한 뒤 올려 주세요(파일이 밖으로 나가지 않도록 브라우저에서 엑셀을 직접 읽지는 않습니다).
-    </p>
+    <p class="tiny" id="fileNote4">주문 상세: <b>주문번호 · 판매금액 · 배송비 · 카테고리 · 상태</b> / 정산서: <b>주문번호 · 판매수수료 · 배송비수수료 · 기타차감 · 지급액</b>. 이름이 달라도 자동으로 찾습니다.</p>
     <div id="msg4"></div>
 
     <div id="res4" class="hidden">
       <div class="kpis" id="kpi4"></div>
       <div class="chiprow" id="chips4"></div>
 
-      <h3 style="margin-top:26px">확인이 필요한 줄 <span class="muted" id="flagCount4"></span></h3>
+      <div class="secrow"><h3>확인이 필요한 줄</h3><span class="muted" id="flagCount4"></span></div>
       <div class="tblwrap" id="tbl4"></div>
       <div class="row">
         <button class="btn p" id="btnDl4" type="button">결과 CSV 내려받기</button>
@@ -739,122 +640,102 @@
       </div>
 
       <details class="map">
-        <summary>판정별 전체 목록 — 일치·제외 줄까지 보기</summary>
+        <summary>판정별 전체 목록 — 일치·제외 줄까지</summary>
         <div class="body">
-          <p class="muted" style="margin:0 0 8px">판정 순서는 <b>제외 → 미정산 → 수수료 과다·과소 → 차액 → 일치(100%) → 일치</b>입니다. 위에서부터 걸리는 것이 우선입니다.</p>
+          <p class="muted" style="margin:0 0 8px">판정 순서는 <b>제외 → 미정산 → 수수료 과다·과소 → 차액 → 일치</b>입니다.</p>
           <div class="tblwrap" id="tbl4all"></div>
         </div>
       </details>
 
       <details class="map">
-        <summary>요율·허용오차 바꾸기 — 내 계정 값으로</summary>
+        <summary>요율·허용오차 바꾸기</summary>
         <div class="body">
           <div class="ratebox" id="rates4"></div>
-          <p class="muted" style="margin:12px 0 0">
-            판매수수료율은 <b>부가세 별도</b> 값입니다(부가세는 아래 부가세율로 따로 계산). 정산서의 <b>판매수수료</b> 칸에는 수수료와 수수료 부가세를 <b>합쳐</b> 넣습니다.
-            목록에 없는 카테고리는 ‘기타’ 요율로 계산하고, 그 건수를 위 칩에 표시합니다. 실제 요율은 카테고리·매출 구간·쿠폰 분담에 따라 달라지므로 쿠팡 윙 화면의 내 값을 넣어 주세요.
-          </p>
+          <p class="muted" style="margin:14px 0 0">판매수수료율은 <b>부가세 별도</b> 값입니다. 목록에 없는 카테고리는 ‘기타’ 요율로 계산합니다. 쿠팡 윙 화면의 내 값을 넣어 주세요.</p>
         </div>
       </details>
 
-      <div class="card" style="margin-top:18px;display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between">
-        <div style="flex:1;min-width:260px">
-          <div class="tagrow"><span class="tag">쿠팡 셀러 · 정산</span><span class="tag gray">세팅 포함 49,000원 · 파일만 19,000원</span></div>
-          <h3 style="font-size:17px;margin:2px 0 6px">내 1개월 파일로 한 번 돌려 드리고, 결과 1쪽을 해석해 드립니다</h3>
-          <p class="muted" style="margin:0">엑셀 시트 + 1쪽 가이드 + 스크립트 + <b>세팅 1회</b> + 결과 해석. 쿠팡 윙 로그인 정보는 받지 않고, 가린 사본으로만 봅니다. 사기 전에 <b>무료 진단 1장</b>(파일 1개 → 1쪽 리포트)으로 먼저 확인하셔도 됩니다.</p>
+      <div class="band">
+        <div class="txt">
+          <div class="tagrow"><span class="tag">쿠팡 셀러 · 정산</span><span class="tag gray">세팅 포함 49,000원</span></div>
+          <h3>내 1개월 파일로 한 번 돌려 드리고, 결과 1쪽을 해석해 드립니다</h3>
+          <p>엑셀 시트 + 1쪽 가이드 + 세팅 1회. 쿠팡 윙 로그인 정보는 받지 않고 가린 사본으로만 봅니다.</p>
         </div>
-        <div style="display:flex;flex-direction:column;gap:8px;min-width:214px">
+        <div class="side">
           <a class="btn p" href="index.html#coupang-settlement">쿠팡 정산 대조 미니팩 49,000원</a>
-          <a class="btn s" href="diagnose.html">무료 진단 1장 받기</a>
+          <a class="btn s" href="diagnose.html">무료 진단 1장</a>
           <a class="btn s js-mail" href="mailto:212000@naver.com" data-subject="[쿠팡 정산 대조] 49,000원 세팅 포함 문의">메일로 문의</a>
         </div>
       </div>
 
-      <div class="note" style="margin-top:16px">
-        <b>체험 결과와 실제 납품의 차이:</b> 이 화면은 올린 두 파일로 계산만 합니다. 실제 세팅은 카테고리 요율·정산 방식·배송비 수수료를 대표님 계정 값으로 맞추고, 로켓그로스처럼 따로 받는 정산은 분리하며, 1개월 파일로 1회 대조 실행 + 결과 1쪽 해석까지 포함합니다. 그래서 같은 파일이라도 결과가 조금 달라질 수 있습니다.
-        <br><b>단정하지 않는 것:</b> 차액의 원인(카테고리 요율 차이·쿠폰 분담·반품 배송비 등)은 <b>후보만</b> 짚고 확정하지 않습니다. 정산 금액을 돌려받거나 비용이 줄어드는 것을 <b>보장하지 않습니다</b>. 통장 입금 대조·세금 신고 금액은 다루지 않습니다.
-      </div>
+      <p class="fineprint">이 화면은 올린 두 파일로 계산만 합니다. 차액의 원인은 <b>후보만</b> 짚고 확정하지 않으며, 정산금을 돌려받거나 비용이 줄어드는 것을 <b>보장하지 않습니다</b>. 통장 입금 대조·세금 신고 금액은 다루지 않습니다.</p>
     </div>
   </section>
 </main>
 
-<section class="cta">
+<section class="cta" id="pricing-cta">
   <div class="wrap">
-    <div class="eyebrow">여기까지 해 보고 필요하면</div>
-    <h2>체험은 무료입니다. 실제 세팅은 내 파일 구조에 맞춰 두 단계로</h2>
-    <p class="lead" style="max-width:720px">체험 도구는 올린 파일 하나를 계산합니다. 실제 납품은 원본 파일을 복사본으로 받아, 채널별 형식 통일부터 결과 엑셀·시트 저장까지 붙입니다.</p>
+    <p class="kicker">여기까지 해 보고 필요하면</p>
+    <h2>체험은 무료. 실제 세팅은 내 파일에 맞춰 두 단계</h2>
+    <p class="lead">체험은 올린 파일 하나를 계산합니다. 실제 납품은 원본 복사본을 받아 형식 통일부터 결과 저장까지 붙입니다.</p>
+
     <div class="cta-grid">
       <div class="pcard">
-        <div class="code">1단계</div>
+        <div class="code">1단계 · 진행 3영업일</div>
         <h3>주문·정산 엑셀 자동 취합</h3>
         <div class="amt">49,000<small>원</small></div>
-        <div class="vat">부가세 포함 · 계좌이체 · 진행 3영업일</div>
+        <p class="vat">부가세 포함 · 계좌이체</p>
         <ul>
           <li>채널 2곳 주문 파일을 <b>원본 그대로</b> 넣으면 한 표로</li>
-          <li>금액·날짜 형식 통일, 중복 제거, 취소·반품 분리</li>
           <li>정산서와 대조해 <b>차액·누락·확인필요</b>만 남김</li>
-          <li>내 PC·구글시트에서 버튼 한 번으로 실행 (파이썬 설치 없이)</li>
+          <li>내 PC·구글시트에서 버튼 한 번 (파이썬 설치 없이)</li>
         </ul>
-        <a class="btn p js-mail" href="mailto:212000@naver.com" data-subject="[업무 자동화] 1단계 주문·정산 자동 취합 문의">이 결과로 1단계 문의하기</a>
+        <a class="btn p js-mail" href="mailto:212000@naver.com" data-subject="[업무 자동화] 1단계 주문·정산 자동 취합 문의">1단계 문의하기</a>
       </div>
       <div class="pcard">
-        <div class="code">2단계</div>
+        <div class="code">2단계 · 진행 5영업일</div>
         <h3>문의·리뷰 자동 분류 + 답변 초안</h3>
         <div class="amt">99,000<small>원</small></div>
-        <div class="vat">부가세 포함 · 계좌이체 · 진행 5영업일</div>
+        <p class="vat">부가세 포함 · 계좌이체</p>
         <ul>
           <li>문의·리뷰를 <b>8유형</b>으로 나누고 긴급부터 정렬</li>
           <li>고객명·상품명·주문번호를 채운 <b>1차 답변 초안</b></li>
           <li>악성·비방은 초안 없이 <b>사람 확인</b> 목록으로</li>
-          <li>문의·리뷰 100건으로 규칙 재조정</li>
         </ul>
-        <a class="btn p js-mail" href="mailto:212000@naver.com" data-subject="[업무 자동화] 2단계 CS 자동 분류 문의">이 결과로 2단계 문의하기</a>
+        <a class="btn p js-mail" href="mailto:212000@naver.com" data-subject="[업무 자동화] 2단계 CS 자동 분류 문의">2단계 문의하기</a>
       </div>
     </div>
-    <!-- 사무·예약 자동화 연결 CTA (탭 3과 같은 흐름) -->
-    <div class="card" style="margin-top:16px;display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between">
-      <div style="flex:1;min-width:260px">
-        <div class="tagrow"><span class="tag">병원·의원·학원·부동산·사무실</span><span class="tag gray">예약·안내·일일보고</span></div>
-        <h3 style="font-size:17.5px;margin:2px 0 6px">셀러가 아니어도, 매일 같은 순서로 반복하는 일은 같습니다</h3>
-        <p class="muted" style="margin:0 0 10px">예약 확인과 안내 문자, 지점이 보낸 엑셀 취합, 저녁 일일보고를 한 장으로 합치는 구성입니다. 원본은 복사본만 받고 실행은 사장님 PC에서 합니다.</p>
-        <div class="rowline"><span>무료로 보실 수 있는 것</span><b>예약 엑셀 샘플 · 결과물 미리보기</b></div>
-        <div class="rowline"><span>1회 세팅</span><b>49,000원부터 (부가세 포함)</b></div>
+
+    <div class="band">
+      <div class="txt">
+        <div class="tagrow"><span class="tag">사무·예약·일일보고</span><span class="tag gray">1회 세팅 49,000원부터</span></div>
+        <h3>셀러가 아니어도, 매일 같은 순서로 반복하는 일은 같습니다</h3>
+        <p>예약 확인과 안내 문자, 지점 엑셀 취합, 저녁 일일보고를 한 장으로. 원본은 복사본만 받고 실행은 사장님 PC에서 합니다.</p>
       </div>
-      <div style="display:flex;flex-direction:column;gap:8px;min-width:210px">
+      <div class="side">
         <a class="btn p" href="office.html">사무·예약 자동화 보기</a>
-        <a class="btn s" href="diagnose.html">내 파일로 무료 진단</a>
+        <a class="btn s" href="diagnose.html">무료 진단 1장</a>
       </div>
     </div>
 
-    <!-- 직접 쓰는 완성본 키트 · 19,000원 -->
-    <div class="card" id="kit" style="margin-top:16px;border:1px solid rgba(74,222,128,.28);background:linear-gradient(120deg,rgba(74,222,128,.10) 0%,#141a20 70%);display:flex;gap:26px;flex-wrap:wrap">
-      <div style="flex:1;min-width:280px">
+    <div class="band kit" id="kit">
+      <div class="txt">
         <div class="tagrow"><span class="tag">입문 · 직접 쓰는</span><span class="tag gray">결제 후 메일 발송</span></div>
-        <h3 style="font-size:18px;margin:2px 0 6px">스마트스토어·쿠팡 <b>정산·마진 자동화 완성본 키트</b></h3>
-        <p class="muted" style="margin:0 0 10px">대행 세팅 전에 내 손으로 먼저 돌려 보고 싶은 분을 위한 파일 세트입니다. 파일만 받아서 내 데이터를 넣으면 오늘 바로 씁니다.</p>
-        <div class="rowline"><span>완성 엑셀 ① 주문·정산 대조 — 7시트 · 수식 500행</span><b>포함</b></div>
-        <div class="rowline"><span>완성 엑셀 ② 마진·손익분기 ROAS — 7시트 · 상품 80개</span><b>포함</b></div>
-        <div class="rowline"><span>10분 세팅 가이드 PDF(A4 5쪽) + 체크리스트 12항목</span><b>포함</b></div>
-        <div class="rowline"><span>내 채널 원본을 자동 취합·정기 실행</span><b>대행 49,000원~</b></div>
-        <p class="muted" style="margin:10px 0 0;font-size:12.5px">샘플(가상) 데이터로 돌린 결과 — 주문 <b>41건 중 확인필요 12건</b>(29%), 상품 19개 중 적자 2·주의 2. 내 파일을 넣어도 같은 방식으로 계산됩니다.</p>
+        <h3>스마트스토어·쿠팡 정산·마진 자동화 완성본 키트</h3>
+        <p>대행 전에 내 손으로 먼저 돌려 보고 싶을 때. 완성 엑셀 2종(수식 500행·상품 80개) + 10분 세팅 가이드 PDF.</p>
       </div>
-      <div style="min-width:212px;display:flex;flex-direction:column;gap:8px;justify-content:center">
-        <div style="font-size:11.5px;color:var(--mut);font-weight:800;letter-spacing:.08em">엑셀 2종 + PDF</div>
-        <div style="font-size:30px;font-weight:800;letter-spacing:-1.2px;line-height:1.1">19,000<small style="font-size:14px;font-weight:700;color:#b7bfc9">원</small></div>
-        <div style="font-size:12px;color:var(--mut);margin-bottom:4px">부가세 포함 · 계좌이체 · 입금 확인 후 메일 발송</div>
-        <a class="btn p js-mail" href="mailto:212000@naver.com" data-subject="[완성본 키트] 19,000원 구매 문의">완성본 키트 신청 (19,000원)</a>
-        <a class="btn s" href="mailto:212000@naver.com?subject=%5B%EC%99%84%EC%84%B1%EB%B3%B8%20%ED%82%A4%ED%8A%B8%5D%20%EB%8C%80%ED%96%89%20%EC%84%B8%ED%8C%85%EA%B3%BC%20%EC%B0%A8%EC%9D%B4%20%EB%AC%B8%EC%9D%98">대행과 뭐가 다른지 묻기</a>
+      <div class="side">
+        <div class="kitprice">19,000<small>원</small></div>
+        <a class="btn p js-mail" href="mailto:212000@naver.com" data-subject="[완성본 키트] 19,000원 구매 문의">키트 신청</a>
+        <a class="btn s" href="mailto:212000@naver.com?subject=%5B%EC%99%84%EC%84%B1%EB%B3%B8%20%ED%82%A4%ED%8A%B8%5D%20%EB%8C%80%ED%96%89%20%EC%84%B8%ED%8C%85%EA%B3%BC%20%EC%B0%A8%EC%9D%B4%20%EB%AC%B8%EC%9D%98">대행과 차이 묻기</a>
       </div>
     </div>
 
-    <p class="muted" style="margin-top:14px">
-      체험 도구로 다 확인하기 어려운 부분은 <b>9,900원 단품 4종</b>(정산 대조·마진 계산기·CS 8유형·원고 검수)이나 <b>쿠팡 정산 49,000원 · 재고 59,000원</b> 팩으로 이어집니다. 엑셀 파일로 받는 상품이라 아래 체험 도구와는 다릅니다.
-      <a href="index.html#minis">단품 보기</a> · <a href="index.html#others">정산·재고 팩 보기</a>
-    </p>
-    <p class="muted" style="margin-top:14px">
-      크몽에서 바로 결제하실 수 있습니다 — 정산 대조 <a href="https://kmong.com/gig/905853" target="_blank" rel="noopener"><b>49,000원</b></a>, 문의·리뷰 99,000원, 정기 자동 실행 190,000원~.
-      결제 전에 <a href="index.html#free10"><b>앞 10줄 무료 대조</b></a>로 결과를 먼저 보실 수도 있습니다.
-      세금계산서는 발행할 수 없습니다(간이과세 사업자). 현금영수증(지출증빙)을 입금 확인 후 발행합니다.
+    <p class="fineprint">
+      엑셀 파일로 받는 <b>9,900원 단품 4종</b>과 <b>쿠팡 49,000원 · 재고 59,000원</b> 팩도 있습니다.
+      <a href="index.html#minis">단품</a> · <a href="index.html#others">정산·재고 팩</a> ·
+      크몽 결제: 정산 대조 <a href="https://kmong.com/gig/905853" target="_blank" rel="noopener">49,000원</a>.
+      세금계산서는 발행할 수 없고(간이과세 사업자), 현금영수증(지출증빙)을 입금 확인 후 발행합니다.
     </p>
   </div>
 </section>
@@ -1332,7 +1213,8 @@
       '<div class="kpi hl"><div class="l">정산 금액 합계</div><div class="v">' + fmt(o.sum.settle) + '<small>원</small></div>' +
         '<div class="n">' + (o.hasSettleCol ? ('같은 행의 예상(가정) ' + fmt(o.sum.expected) + '원') : '정산금액 열이 없는 파일입니다') + '</div></div>' +
       '<div class="kpi warn"><div class="l">확인 필요 행</div><div class="v">' + fmt(o.flags.length) + '<small>건</small></div>' +
-        '<div class="n">미정산 의심 ' + fmt(o.missCount) + '건 ' + fmt(o.sum.missingAmt) + '원 · 차액 ' + fmt(o.sum.diffRows) + '건 ' + fmt(o.sum.diffAmt) + '원</div></div>';
+        '<div class="n">미정산 의심 ' + fmt(o.missCount) + '건 ' + fmt(o.sum.missingAmt) + '원 · 차액 ' + fmt(o.sum.diffRows) + '건 ' + fmt(o.sum.diffAmt) + '원</div>' +
+        '<div class="kbar"><i style="width:' + Math.round(o.flags.length / Math.max(1, o.counted.length) * 100) + '%"></i></div></div>';
 
     var ch = [];
     ch.push('<span class="chip">읽은 행 <b>' + fmt(o.valid.length + o.canceled.length) + '</b></span>');
@@ -1414,7 +1296,7 @@
   function describeSample(i){
     var s = ORDER_SAMPLES[i];
     if (!s) return;
-    $('#sampleDesc1').innerHTML = '<b>' + esc(s.full) + '</b> — ' + esc(s.what);
+    $('#sampleDesc1').innerHTML = '<details><summary><b>' + esc(s.full) + '</b></summary><p>' + esc(s.what) + '</p></details>';
   }
 
   function loadOrdersText(text, name, sampleIdx){
@@ -2050,7 +1932,7 @@
   function describeSample3(i){
     var s = RES_SAMPLES[i];
     if (!s) return;
-    $('#sampleDesc3').innerHTML = '<b>' + esc(s.full) + '</b> — ' + s.desc;
+    $('#sampleDesc3').innerHTML = '<details><summary><b>' + esc(s.full) + '</b></summary><p>' + s.desc + '</p></details>';
   }
 
   function loadRes3(text, name, sampleIdx){
@@ -2725,7 +2607,8 @@
       '<div class="kpi hl"><div class="l">실제 지급액 합계</div><div class="v">' + fmt(s.paid) + '<small>원</small></div>' +
         '<div class="n">아직 안 들어온 돈 ' + fmt(s.base - s.paid) + '원 (미정산 + 주정산 잔액 + 차액)</div></div>' +
       '<div class="kpi warn"><div class="l">확인 필요</div><div class="v">' + fmt(s.open) + '<small>건</small></div>' +
-        '<div class="n">미정산 ' + fmt(s.miss) + ' · 차액 ' + fmt(s.diff) + ' · 수수료 ' + fmt(s.feeOver + s.feeUnder) + '</div></div>';
+        '<div class="n">미정산 ' + fmt(s.miss) + ' · 차액 ' + fmt(s.diff) + ' · 수수료 ' + fmt(s.feeOver + s.feeUnder) + '</div>' +
+        '<div class="kbar"><i style="width:' + Math.round(s.open / Math.max(1, s.buy) * 100) + '%"></i></div></div>';
 
     var ch = [];
     ch.push('<span class="chip">정산 방식 <b>' + (S4.mode === 'monthly' ? '월정산 100%' : '주정산 70%') + '</b></span>');
@@ -2744,8 +2627,8 @@
   function describeSample4(idx){
     var a = (idx === 0);
     $('#sampleDesc4').innerHTML = a
-      ? '<b>① 주정산(70%) 가상 18건</b> — 구매확정 16건 중 <b>미정산 2건 · 차액 2건 · 수수료 과다 1건</b>, 70%·30%로 나뉘어 들어온 주문 1건(합쳐서 일치), 1원 차이 1건, 취소·반품 2건이 섞여 있습니다. 정산서는 정산일 2026-11-19부터 7일 안에 흩어져 들어온 것으로 만들었습니다.'
-      : '<b>② 월정산(100%) 가상 14건</b> — 구매확정 13건 중 <b>미정산 1건 · 차액 1건 · 수수료 과다 1건 · 수수료 과소 1건</b>, 나머지 9건은 일치, 취소 1건은 제외입니다. 월정산은 회차 하나에 100%가 들어오므로 주정산과 판정이 달라집니다.';
+      ? '<details><summary><b>① 주정산(70%) 가상 18건</b></summary><p>구매확정 16건 중 미정산 2건 · 차액 2건 · 수수료 과다 1건, 70%·30%로 나뉘어 들어온 주문 1건(합쳐서 일치), 1원 차이 1건, 취소·반품 2건이 섞여 있습니다. 정산서는 정산일 2026-11-19부터 7일 안에 흩어져 들어온 것으로 만들었습니다.</p></details>'
+      : '<details><summary><b>② 월정산(100%) 가상 14건</b></summary><p>구매확정 13건 중 미정산 1건 · 차액 1건 · 수수료 과다 1건 · 수수료 과소 1건, 나머지 9건은 일치, 취소 1건은 제외입니다. 월정산은 회차 하나에 100%가 들어오므로 주정산과 판정이 달라집니다.</p></details>';
   }
 
   function loadSample4(idx, keepMode){
