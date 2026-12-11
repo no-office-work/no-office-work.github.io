@@ -203,6 +203,7 @@ br.m{display:none}
     <p>
       아래는 주문 파일이 <code>A</code>열부터, 정산 파일이 <code>정산</code> 시트에 있다고 가정한 예입니다.
       열 문자는 <b>내 파일의 실제 열</b>로 바꿔야 합니다. 파일마다 열 이름과 순서가 다릅니다.
+      (아래 기준: <code>D</code>=결제금액, <code>E</code>=정산금액, <code>F</code>=정산내역 유무, <code>G</code>=차액)
     </p>
     <pre><code>=COUNTIFS(정산!$B:$B,$A2)
 '  → 0이면 정산 파일에 그 상품주문번호가 없다(미확정 또는 누락)
