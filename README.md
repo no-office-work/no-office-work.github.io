@@ -63,12 +63,13 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - Free guides: payout reconciliation checklist — https://no-office-work.github.io/guides/en/payout-reconciliation-checklist.html
 - Free guide: true margin & break-even ROAS — https://no-office-work.github.io/guides/en/true-margin-roas-guide.html
 
-## 실전 가이드 18편 (무료)
+## 실전 가이드 19편 (무료)
 
-전체 목록: https://no-office-work.github.io/guides/ (18편)
+전체 목록: https://no-office-work.github.io/guides/ (19편)
 
 **정산·마진**
 
+- 쿠팡 로켓그로스 정산 — 70%만 들어오는 이유와 물류비 4종 대조 순서 — https://no-office-work.github.io/guides/coupang-rocketgrowth-settlement.html
 - 스마트스토어 정산내역·주문내역, 안 들어온 주문만 찾는 순서 — https://no-office-work.github.io/guides/smartstore-settlement-reconcile.html
 - 쿠팡 마진율 계산 — 부가세·반품비·광고비 빠뜨리지 않는 순서 — https://no-office-work.github.io/guides/coupang-margin-vat.html
 - 쿠팡 정산서와 주문 내역이 안 맞을 때 확인 순서 7단계 (주정산 70%·이용료 55,000원) — https://no-office-work.github.io/guides/coupang-settlement-check.html
