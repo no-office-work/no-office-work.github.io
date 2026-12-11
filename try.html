@@ -426,6 +426,7 @@
       <button class="sbtn" type="button" data-s="4" aria-pressed="false">⑤ 채널 혼합</button>
     </div>
     <div class="sampledesc" id="sampleDesc1">샘플을 고르면 바로 계산됩니다. 내 파일이 있으면 아래에서 올리세요.</div>
+    <p class="tiny" id="chNote1" hidden style="margin:8px 0 4px"></p>
     <p class="tiny inline">쿠팡 정산서가 따로 있으면 <a href="#coupang" data-tab="4"><b>④ 쿠팡 정산 대조</b></a>에서 두 파일을 올리세요.</p>
 
     <div class="runbar">
@@ -898,6 +899,7 @@
       ch: '스마트스토어',
       tab: '② 스마트스토어',
       full: '스마트스토어 자체배송 주문·정산',
+      fee: '수수료 계산 — 판매수수료 <b>3%</b>(상품금액만 · 32,900원 → 987원) + Npay <b>3.63%</b>(상품금액+배송비 · 1,194원) = 예상 정산 <b>30,719원</b>. 내 등급이 다르면 결과 화면에서 바꾸세요.',
       what: '셀러가 직접 포장·발송하는 스마트스토어 주문내역입니다. 수수료가 두 줄이라 판매수수료 3%(상품금액만)와 Npay 수수료(상품금액+초기배송비, 기본 3.63%)를 함께 빼야 예상 정산이 맞습니다 — 예) 32,900원 → 30,719원. 정산은 구매확정 다음 영업일에 100% 들어옵니다. B-202처럼 배송비가 붙은 주문은 Npay 기준금액이 상품금액+배송비이고, B-204 행은 정산서가 1,300원 적게 찍힌 차액 예시입니다.',
       csv: [
         '상품주문번호,주문일시,상품명,수량,상품금액,배송비,주문상태,정산예정금액',
@@ -1335,6 +1337,11 @@
     var s = ORDER_SAMPLES[i];
     if (!s) return;
     $('#sampleDesc1').innerHTML = '<details><summary><b>' + esc(s.full) + '</b></summary><p>' + esc(s.what) + '</p></details>';
+    var ex = $('#chNote1');
+    if (ex){
+      if (s.fee){ ex.hidden = false; ex.innerHTML = s.fee; }
+      else { ex.hidden = true; ex.textContent = ''; }
+    }
   }
 
   function loadOrdersText(text, name, sampleIdx){
@@ -1365,6 +1372,7 @@
       b.setAttribute('aria-pressed', String(idx === sampleIdx));
     });
     if (sampleIdx !== undefined) describeSample(sampleIdx);
+    else { var ex0 = $('#chNote1'); if (ex0){ ex0.hidden = true; ex0.textContent = ''; } }
     render1();
     document.getElementById('res1').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
