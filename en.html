@@ -262,7 +262,7 @@
             <option value="etsyads">Etsy Offsite Ads — 24.5% + $0.50</option>
             <option value="shopify">Shopify — 2.9% + $0.30</option>
             <option value="amazon">Amazon — 15%</option>
-            <option value="ebay">eBay — 13.25% + $0.30</option>
+            <option value="ebay">eBay — 13.6% + $0.40 ($0.30 up to $10)</option>
             <option value="tiktok">TikTok Shop — 8% + $0.30</option>
           </select>
         </div>
@@ -475,7 +475,7 @@
       </div>
       <div style="text-align:right">
         <div><a href="mailto:212000@naver.com">212000@naver.com</a></div>
-        <div style="margin-top:6px">v1.1 · 2026-12-11</div>
+        <div style="margin-top:6px">v1.2 · 2026-12-11</div>
       </div>
     </div>
     <p class="small" style="margin-top:22px;max-width:70ch">This page describes digital spreadsheets. Every order,
@@ -493,7 +493,7 @@
     etsyads: { pct: 0.245,  fixed: 0.50 },
     shopify: { pct: 0.029,  fixed: 0.30 },
     amazon:  { pct: 0.15,   fixed: 0.00 },
-    ebay:    { pct: 0.1325, fixed: 0.30 },
+    ebay:    { pct: 0.136,  fixed: 0.40, smallFixed: 0.30, smallMax: 10 },
     tiktok:  { pct: 0.08,   fixed: 0.30 }
   };
 
@@ -590,7 +590,9 @@
 
     orders.forEach(function (o) {
       var paid = round2(paidMap[o.id] || 0);
-      var fee = round2(round2(o.sale * preset.pct) + preset.fixed);
+      var fixed = (preset.smallFixed !== undefined && o.sale <= preset.smallMax)
+        ? preset.smallFixed : preset.fixed;
+      var fee = round2(round2(o.sale * preset.pct) + fixed);
       var gap = round2(o.sale - fee - paid);
       var code = codeOf(o, paid, gap, seen, tol, preset);
       seen[o.id] = true;
