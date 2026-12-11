@@ -63,17 +63,23 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - Free guides: payout reconciliation checklist — https://no-office-work.github.io/guides/en/payout-reconciliation-checklist.html
 - Free guide: true margin & break-even ROAS — https://no-office-work.github.io/guides/en/true-margin-roas-guide.html
 
-## 실전 가이드 16편 (무료)
+## 실전 가이드 18편 (무료)
 
-전체 목록: https://no-office-work.github.io/guides/ (16편)
+전체 목록: https://no-office-work.github.io/guides/ (18편)
 
 **정산·마진**
 
+- 스마트스토어 정산내역·주문내역, 안 들어온 주문만 찾는 순서 — https://no-office-work.github.io/guides/smartstore-settlement-reconcile.html
+- 쿠팡 마진율 계산 — 부가세·반품비·광고비 빠뜨리지 않는 순서 — https://no-office-work.github.io/guides/coupang-margin-vat.html
 - 쿠팡 정산서와 주문 내역이 안 맞을 때 확인 순서 7단계 (주정산 70%·이용료 55,000원) — https://no-office-work.github.io/guides/coupang-settlement-check.html
 - 스마트스토어·쿠팡 정산 금액이 내 계산과 다른 이유 5가지 — https://no-office-work.github.io/guides/margin-settlement.html
 - 쇼핑몰 주문·정산 엑셀 합칠 때 가장 많이 틀리는 3가지와 자동 점검법 — https://no-office-work.github.io/guides/excel-settlement.html
 - 반품·교환 비용이 새는 곳 5가지 — https://no-office-work.github.io/guides/return-cost.html
 - 택배비 계산 방식 — 크기·중량 중 큰 값, 세 변 합 구간, 제주 항공료·도선료 — https://no-office-work.github.io/guides/shipping-cost-calculation.html
+- 택배 청구서에서 먼저 볼 3가지 — 규격 구간·복수물품 할인·도서산간 — https://no-office-work.github.io/guides/parcel-invoice-check.html
+- 반품·교환 왕복 택배비, 어디서 새는지 점검하는 방법 — https://no-office-work.github.io/guides/parcel-return-loss.html
+- 추가운임·부피무게·도서산간 할증, 청구서에서 점검하는 법 — https://no-office-work.github.io/guides/parcel-surcharge-audit.html
+- 택배 단가 재계약 전 정리할 5가지 지표 — https://no-office-work.github.io/guides/parcel-rate-negotiation.html
 
 **재고·자동화**
 
