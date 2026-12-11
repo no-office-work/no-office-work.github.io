@@ -5,6 +5,7 @@
 **[사이트 바로가기 → no-office-work.github.io](https://no-office-work.github.io/)**
 
 아래 무료 도구는 **회원가입 없이, 올린 파일이 서버로 전송되지 않고** 브라우저 안에서만 계산됩니다.
+
 **아직 판매 0건입니다.** 없는 후기를 만들지 않고, 대신 첫 3건에 납품 후 2주 무상 점검을 붙입니다.
 
 ---
@@ -14,9 +15,10 @@
 **① 주문·정산 대조 체험기 — 내 파일로 직접 돌려보기 (4탭)**
 쿠팡 주문 상세와 정산서를 올리면 미정산·차액·수수료 과다 줄만, 정산 CSV를 올리면 채널별 미정산·차액 의심 건만, CS 문의는 8유형으로 분류해 답변 초안까지, 예약 대장은 오늘~모레 보낼 안내 대상과 문자 문구까지 뽑습니다. 결과는 CSV로 내려받습니다.
 https://no-office-work.github.io/try.html
-　· 주문·정산 대조(채널 여러 곳 합치기) — https://no-office-work.github.io/try.html#orders
-　· CS·리뷰 8유형 분류 — https://no-office-work.github.io/try.html#cs
-　· 쿠팡 정산 대조(주정산 70%·최종 30%) — https://no-office-work.github.io/try.html#coupang
+
+- 주문·정산 대조(채널 여러 곳 합치기) — https://no-office-work.github.io/try.html#orders
+- CS·리뷰 8유형 분류 — https://no-office-work.github.io/try.html#cs
+- 쿠팡 정산 대조(주정산 70%·최종 30%) — https://no-office-work.github.io/try.html#coupang
 
 **② 스마트스토어 마진 계산기 — 건당 순이익·실수령액·손익분기 광고비**
 판매가·원가·배송비·포장비·광고비·마켓 수수료·부가세를 넣으면 건당 순이익, 실제 마진율, 마켓 정산 실수령액, 손익분기 ROAS, 월 목표 판매량이 바로 나옵니다. 입력값은 저장하지 않습니다.
@@ -29,13 +31,15 @@ https://no-office-work.github.io/diagnose.html
 **④ 월말 주문·정산 5분 체크리스트**
 중복 주문, 취소·반품 분리, 배송비 누락, 정산 차액 대조까지 — 정산 정리 전에 놓치기 쉬운 6가지 점검표입니다. 인쇄용으로도 쓰실 수 있습니다.
 https://no-office-work.github.io/checklist.html
+
 **⑤ 도입 판단 계산기 — 구축비가 몇 달이면 본전인지**
 반복 업무에 쓰는 시간을 넣으면 월·연 절감 시간과 구축비 회수 개월을 계산합니다. 3개월 안에 회수되지 않으면 1단계만 권합니다.
 https://no-office-work.github.io/roi.html
 
 **⑥ 샘플 엑셀 2종 (가상 데이터로 채워 둠)**
-정산 대조 7시트(수식 500행)·마진·손익분기 ROAS 7시트(상품 80개) — https://no-office-work.github.io/templates/settlement-sample.xlsx
-예약·안내·일일보고 취합 7시트(가상 24건) — https://no-office-work.github.io/templates/office-sample.xlsx
+
+- 정산 대조 7시트(수식 500행)·마진·손익분기 ROAS 7시트(상품 80개) — https://no-office-work.github.io/templates/settlement-sample.xlsx
+- 예약·안내·일일보고 취합 7시트(가상 24건) — https://no-office-work.github.io/templates/office-sample.xlsx
 
 ## 택배비 정산·물류비 진단
 
@@ -62,27 +66,31 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 
 ## 실전 가이드 16편 (무료)
 
-전체 목록: https://no-office-work.github.io/guides/
+전체 목록: https://no-office-work.github.io/guides/ (16편. 이 중 택배비 4편은 위 「택배비 정산·물류비 진단」에 있습니다)
 
 **정산·마진**
-1. 쿠팡 정산서와 주문 내역이 안 맞을 때 확인 순서 7단계 (주정산 70%·이용료 55,000원) — https://no-office-work.github.io/guides/coupang-settlement-check.html
-2. 스마트스토어·쿠팡 정산 금액이 내 계산과 다른 이유 5가지 — https://no-office-work.github.io/guides/margin-settlement.html
-3. 쇼핑몰 주문·정산 엑셀 합칠 때 가장 많이 틀리는 3가지와 자동 점검법 — https://no-office-work.github.io/guides/excel-settlement.html
-4. 반품·교환 비용이 새는 곳 5가지 — https://no-office-work.github.io/guides/return-cost.html
-5. 택배비 계산 방식 — 크기·중량 중 큰 값, 세 변 합 구간, 제주 항공료·도선료 — https://no-office-work.github.io/guides/shipping-cost-calculation.html
+
+- 쿠팡 정산서와 주문 내역이 안 맞을 때 확인 순서 7단계 (주정산 70%·이용료 55,000원) — https://no-office-work.github.io/guides/coupang-settlement-check.html
+- 스마트스토어·쿠팡 정산 금액이 내 계산과 다른 이유 5가지 — https://no-office-work.github.io/guides/margin-settlement.html
+- 쇼핑몰 주문·정산 엑셀 합칠 때 가장 많이 틀리는 3가지와 자동 점검법 — https://no-office-work.github.io/guides/excel-settlement.html
+- 반품·교환 비용이 새는 곳 5가지 — https://no-office-work.github.io/guides/return-cost.html
+- 택배비 계산 방식 — 크기·중량 중 큰 값, 세 변 합 구간, 제주 항공료·도선료 — https://no-office-work.github.io/guides/shipping-cost-calculation.html
 
 **재고·자동화**
-6. 재고 관리 엑셀, 처음 만들 때 기준 3개 (안전재고·재주문점·과재고) — https://no-office-work.github.io/guides/inventory-excel.html
-7. 구글시트로 처음 자동화할 때 순서 4단계 — https://no-office-work.github.io/guides/sheet-automation-first-step.html
-8. 컴퓨터를 꺼 둬도 매일 아침 정산표가 메일로 오는 구글시트 자동 실행 세팅법 — https://no-office-work.github.io/guides/apps-script-trigger.html
+
+- 재고 관리 엑셀, 처음 만들 때 기준 3개 (안전재고·재주문점·과재고) — https://no-office-work.github.io/guides/inventory-excel.html
+- 구글시트로 처음 자동화할 때 순서 4단계 — https://no-office-work.github.io/guides/sheet-automation-first-step.html
+- 컴퓨터를 꺼 둬도 매일 아침 정산표가 메일로 오는 구글시트 자동 실행 세팅법 — https://no-office-work.github.io/guides/apps-script-trigger.html
 
 **CS·원고**
-9. 쇼핑몰 CS 문의·리뷰, 120건 기준 8가지 유형으로 자동 분류하는 법 — https://no-office-work.github.io/guides/cs-classification.html
-10. 블로그·인스타 원고 검수, 카톡 대신 승인 대시보드로 끝내는 5단계 — https://no-office-work.github.io/guides/content-approval.html
+
+- 쇼핑몰 CS 문의·리뷰, 120건 기준 8가지 유형으로 자동 분류하는 법 — https://no-office-work.github.io/guides/cs-classification.html
+- 블로그·인스타 원고 검수, 카톡 대신 승인 대시보드로 끝내는 5단계 — https://no-office-work.github.io/guides/content-approval.html
 
 **예약·일일보고**
-11. 병원·학원·매장 예약 명단 엑셀 정리 — 리마인드 대상 자동 추출법 — https://no-office-work.github.io/guides/clinic-academy-reservation-excel.html
-12. 지점·담당자 일일 마감 보고, 1장으로 자동 취합하는 구조 — https://no-office-work.github.io/guides/daily-report-automation.html
+
+- 병원·학원·매장 예약 명단 엑셀 정리 — 리마인드 대상 자동 추출법 — https://no-office-work.github.io/guides/clinic-academy-reservation-excel.html
+- 지점·담당자 일일 마감 보고, 1장으로 자동 취합하는 구조 — https://no-office-work.github.io/guides/daily-report-automation.html
 
 ## 실제로 돌려 본 데모 4종
 
