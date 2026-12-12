@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <title>컴퓨터를 꺼 둬도 매일 아침 정산표가 메일로 오는 구글시트 자동 실행 세팅법</title>
-<meta name="description" content="구글시트와 Apps Script 시간 기반 트리거로 PC가 꺼져 있어도 매일 아침 정산 요약 메일을 받는 방법. 단발 원클릭 실행과 정기 자동 실행의 차이, 트리거 설치 순서, 실패 알림·중복 방지, 실행 한도(6분·90분·하루 100명)와 자주 실패하는 6가지까지 정리했습니다.">
+<meta name="description" content="구글시트와 Apps Script 시간 기반 트리거로 PC가 꺼져 있어도 매일 아침 정산 요약 메일을 받는 방법. 단발 원클릭 실행과 정기 자동 실행의 차이, 트리거 설치 순서, 실패 알림·중복 방지, 실행 한도(6분·90분·하루 100명), 첫 7일 실행 기록 실전 예시와 시트 수식 5개, 자동화 전 6항목 체크리스트, 앞 10줄 무료 대조 안내까지 정리했습니다.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/apps-script-trigger.html">
 
 <meta property="og:type" content="article">
@@ -35,7 +35,7 @@
       "headline": "컴퓨터를 꺼 둬도 매일 아침 정산표가 메일로 오는 구글시트 자동 실행 세팅법",
       "description": "구글시트와 Apps Script 시간 기반 트리거로 PC가 꺼져 있어도 매일 아침 정산 요약 메일을 받는 방법과 실패 대비.",
       "datePublished": "2026-12-10",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-12",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {"@type": "Organization", "name": "우아", "url": "https://no-office-work.github.io/"},
@@ -48,7 +48,9 @@
         {"@type": "Question", "name": "PC를 꺼 두면 정말 실행되나요?", "acceptedAnswer": {"@type": "Answer", "text": "구글시트의 시간 기반 트리거는 내 PC가 아니라 구글 서버에서 실행됩니다. 그래서 PC·인터넷이 꺼져 있어도 돌아갑니다. 단, 스크립트가 읽는 데이터가 구글시트 안에 있어야 합니다. 내 PC의 엑셀 파일을 읽는 방식은 PC가 켜져 있어야 합니다."}},
         {"@type": "Question", "name": "정확히 7시에 오나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 시간 기반 트리거는 지정한 시각부터 1시간 안에서 실행됩니다. 7시로 설정하면 7시에서 8시 사이 어느 때에 실행됩니다. 매일 비슷한 시각에 돌지만 분 단위로 약속할 수는 없습니다."}},
         {"@type": "Question", "name": "판매자센터에서 파일 내려받는 것도 자동인가요?", "acceptedAnswer": {"@type": "Answer", "text": "대개 아닙니다. 스마트스토어·쿠팡 판매자센터 파일을 사람이 내려받아 시트에 붙이는 구조라면 그 다운로드 단계는 자동화되지 않습니다. 트리거가 자동으로 하는 일은 시트에 들어온 데이터를 정리하고 요약해 메일로 보내는 부분입니다."}},
-        {"@type": "Question", "name": "실패하면 알 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "기본 실패 알림은 소유자 메일로 오지만 늦거나 묻힐 수 있습니다. 스크립트 안에서 try/catch로 실패 메일을 직접 보내고, 마지막 성공 시각을 저장해 두었다가 '오늘 아침 메일이 없다'를 감시하는 점검 트리거를 하나 더 두는 편이 안전합니다."}}
+        {"@type": "Question", "name": "실패하면 알 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "기본 실패 알림은 소유자 메일로 오지만 늦거나 묻힐 수 있습니다. 스크립트 안에서 try/catch로 실패 메일을 직접 보내고, 마지막 성공 시각을 저장해 두었다가 '오늘 아침 메일이 없다'를 감시하는 점검 트리거를 하나 더 두는 편이 안전합니다."}},
+        {"@type": "Question", "name": "회사 구글 계정이 없어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "개인 gmail 계정으로도 됩니다. 다만 한도가 다릅니다(메일 하루 100명, 트리거 하루 90분). 매일 1~2통 보내는 용도라면 개인 계정으로 충분합니다."}},
+        {"@type": "Question", "name": "메일 숫자가 시트 합계와 달라요", "acceptedAnswer": {"@type": "Answer", "text": "세 가지를 차례로 봅니다. ① 날짜가 문자로 들어가 오늘 행으로 잡히지 않았는지(2026-12-10·2026.12.10·12-10 표기를 모두 받지만, 기준은 실행일입니다), ② 시트 시간대가 Asia/Seoul인지, ③ 차액 열이 수식 결과 숫자인지(쉼표가 붙은 문자면 0으로 계산됩니다). 시트 수식 COUNTIF·SUMIFS로 같은 값을 세어 메일 숫자와 같아지는지 확인하면 원인이 좁혀집니다."}}
       ]
     }
   ]
@@ -83,8 +85,9 @@
     </p>
     <div class="meta">
       <span>✓ 2026-12-10 기준 공식 문서 확인</span>
+      <span>✓ 2026-12-12 갱신 — 첫 7일 기록·시트 수식·점검표 추가</span>
       <span>✓ 무료 구글 계정으로 가능</span>
-      <span>✓ 읽는 데 약 10분</span>
+      <span>✓ 읽는 데 약 13분</span>
     </div>
   </div>
 </header>
@@ -151,6 +154,12 @@
       <b>“아침에 파일을 열어 정리하고 메일 쓰는 10~20분”</b>입니다. 다운로드 자체를 없애려면 API나 별도 수집 방식이 필요하고,
       그건 계정·계약·개발 범위가 달라집니다.
     </p>
+    <div class="note">
+      <b>트리거보다 먼저 볼 것</b>
+      여기까지 읽고 “우리 데이터는 시트에 없다·숫자가 계속 어긋난다”면, 자동화를 붙여도 <strong>매일 틀린 숫자가 정확히 배달</strong>됩니다.
+      그 전에 정산서와 내 계산이 맞는지부터 확인하세요.
+      <a href="/#free10" data-goatcounter-click="guide-apps-script/free10-mid" data-goatcounter-title="앞 10줄 무료 대조">앞 10줄 무료 대조(무료 · 영업일 하루) →</a>
+    </div>
 
     <h2 id="steps">세팅 7단계</h2>
     <ol class="flow">
@@ -250,6 +259,174 @@ function installDailyTrigger() {
       즉 “메일이 안 왔는데 아무도 모르는 상태”를 만들지 않는 것이 이 코드의 목적입니다.
     </div>
 
+    <h2 id="example">실전 예시 — 첫 7일 동안 무엇이 오고, 무엇이 멈추나</h2>
+    <p>
+      세팅이 됐는지 판단하는 기준은 “메일이 왔다”가 아니라 <b>7일치 기록이 설명되는가</b>입니다.
+      아래는 12월 첫 주에 요약 메일을 돌린 셀러의 기록입니다(가상 예시 — 날짜·행수·금액은 모두 만들어 낸 값).
+      바로 아래 <a href="#summary-code">오늘 전체를 집계하는 요약 코드</a>를 쓴 상태를 가정했습니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>날짜</th><th class="num">시각</th><th class="num">행</th><th class="num">차액</th><th class="num" style="white-space:nowrap">확인</th><th>메일</th></tr></thead>
+        <tbody>
+          <tr><td style="white-space:nowrap">12-07</td><td class="num">07:12</td><td class="num">16</td><td class="num">−1,240</td><td class="num">2</td><td>정상</td></tr>
+          <tr><td style="white-space:nowrap">12-08</td><td class="num">07:44</td><td class="num">21</td><td class="num">0</td><td class="num">0</td><td>정상</td></tr>
+          <tr><td style="white-space:nowrap">12-09</td><td class="num">07:05</td><td class="num">19</td><td class="num">−3,600</td><td class="num">1</td><td>정상</td></tr>
+          <tr><td style="white-space:nowrap">12-10</td><td class="num">07:33</td><td class="num">24</td><td class="num">−25,024</td><td class="num">3</td><td>정상</td></tr>
+          <tr><td style="white-space:nowrap">12-11</td><td class="num">07:09</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td><b>데이터 지연</b> — ‘오늘 행 0’ 확인 메일</td></tr>
+          <tr><td style="white-space:nowrap">12-12</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td><b>실패</b> — 07:02 실패 메일 · 10:11 점검 메일</td></tr>
+          <tr><td style="white-space:nowrap">12-13</td><td class="num">07:27</td><td class="num">27</td><td class="num">−2,950</td><td class="num">2</td><td>정상(복구)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>이 표에서 읽을 것은 세 줄입니다.</p>
+    <ol class="flow">
+      <li><b>12-10 — 차액 −25,024원은 3줄에서 나왔습니다</b> 24행 가운데 21행은 10원 안쪽으로 맞았고, 배송비 미반영 1줄(−3,000)·요율이 다른 1줄(−616)·정산서에 없는 1줄(−21,408)이 합계를 만들었습니다. 사람이 볼 것은 <b>‘확인’ 표시가 붙은 3줄</b>뿐입니다.</li>
+      <li><b>12-11 — 트리거가 실패한 게 아니라 데이터가 늦었습니다</b> 오늘 행이 0이면 요약 대신 ‘오늘 행 0’ 확인 메일이 옵니다. 이 구분이 없으면 “자동화가 고장났다”고 생각하고 끄게 됩니다.</li>
+      <li><b>12-12 — 탭 이름을 바꾼 날입니다</b> ‘정산’ → ‘정산 12월’로 바꾸자 시트를 못 찾아 실패했고, 실패 메일이 07:02에, 30시간 넘는 침묵을 감시하는 점검 메일이 10:11에 왔습니다. 이름을 되돌리자 다음 날 정상으로 돌아왔습니다.</li>
+    </ol>
+
+    <h3>12-10에 실제로 온 메일 (형식 그대로)</h3>
+    <pre><code>제목: [정산] 오늘 아침 요약 2026-12-10
+
+읽은 행: 24
+차액 합계: -25,024원
+확인 필요: 3건
+ · 2026110500117  차액 -3,000원
+ · 2026110600284  차액 -616원
+ · 2026110800331  차액 -21,408원</code></pre>
+    <p>
+      세 줄 모두 <b>틀린 계산이 아니라, 확인할 자리</b>입니다. 배송비 3,000원은 같은 주문의 배송비가 다른 줄로 내려왔는지 보고,
+      −616원은 실제 수수료를 결제금액으로 나눠 <b>13.7%</b>가 나오는 이유(요율 적용기간·무이자할부·다른 판매수수료)를 차례로 확인하고,
+      −21,408원은 주문 상태가 배송완료·구매확정 전인지 먼저 봅니다. 이 세 가지를 푸는 순서는
+      <a href="/guides/excel-settlement.html" data-goatcounter-click="guide-apps-script/excel-guide" data-goatcounter-title="주문·정산 엑셀 10줄 대조 가이드">주문·정산 엑셀 10줄 대조 가이드</a>에 같은 숫자로 정리해 두었습니다.
+    </p>
+    <div class="tip">
+      <b>이 자동화가 실제로 바꾸는 것</b>
+      7일 동안 사람이 한 일은 판매자센터 파일을 시트에 붙여넣는 것과 ‘확인’ 3줄을 보는 것뿐입니다.
+      아침에 엑셀을 열어 정리하고 메일 쓰던 18분이 사라지면 <strong>22영업일 기준 월 396분(6시간 36분)</strong>입니다.
+      시급 15,000원으로 환산하면 월 99,000원 상당(가정). 반대로 시트가 한 개이고 확인할 줄도 거의 없다면
+      이 글의 무료 코드로 끝내는 쪽이 맞습니다 — 정기 자동 실행 세팅은
+      <strong>여러 채널·여러 시트를 합치고, 실패를 그날 안에 알아야 할 때</strong> 값을 합니다.
+    </div>
+
+    <h2 id="formulas">메일 숫자와 시트 숫자가 같은지 보는 수식 6개</h2>
+    <p>
+      요약 코드는 시트에 계산된 값을 읽는 게 아니라 <b>행을 직접 세고 더합니다.</b> 그래서 시트 수식은
+      “내 눈으로 같은 숫자를 확인하는 용도”입니다. 둘이 다르면 그날 바로 보세요 — 대개 날짜 표기나 열 위치가 어긋난 것입니다.
+    </p>
+    <p class="small">
+      시트 모양: 1행 머리글, A <code>날짜</code> · B <code>채널</code> · C <code>주문번호</code> · D <code>결제금액</code> ·
+      E <code>정산서 지급액</code> · F <code>차액</code> · G <code>확인</code>. 데이터는 2행부터, 차액은 수식 결과(숫자)로 둡니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>칸</th><th>수식</th><th>무엇을 보나</th></tr></thead>
+        <tbody>
+          <tr><td>F 차액</td><td><code>=E2-D2</code></td><td>음수면 덜 들어온 줄</td></tr>
+          <tr><td>G 확인</td><td><code>=IF(ABS(F2)&gt;10,"확인","")</code></td><td>10원 넘는 차이만 표시</td></tr>
+          <tr><td>오늘 행 수</td><td><code>=COUNTIF(A:A,TODAY())</code></td><td>메일의 ‘읽은 행’과 같아야 함</td></tr>
+          <tr><td>오늘 차액</td><td><code>=SUMIFS(F:F,A:A,TODAY())</code></td><td>메일의 ‘차액 합계’와 같아야 함</td></tr>
+          <tr><td>오늘 확인 건</td><td><code>=COUNTIFS(A:A,TODAY(),G:G,"확인")</code></td><td>메일의 ‘확인 필요’와 같아야 함</td></tr>
+          <tr><td>미정산 의심</td><td><code>=COUNTIFS(A:A,TODAY(),E:E,"&lt;=0")</code></td><td>지급 0원 줄 = 정산서에 줄 없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn">
+      <b><code>TODAY()</code>는 시트 시간대를 따릅니다</b>
+      시트 시간대가 서울이 아니면 오늘 행이 0으로 나옵니다. 세팅 7단계의 3번(시트 → 파일 → 설정 → 시간대)을 먼저 맞추세요.
+      날짜가 문자로 들어와 <code>TODAY()</code>와 안 맞으면 <code>COUNTIF(A:A,TEXT(TODAY(),"yyyy-mm-dd"))</code>처럼 문자 표기로 비교합니다.
+    </div>
+
+    <h3 id="summary-code">오늘 전체를 집계하는 요약 코드</h3>
+    <p>
+      앞의 코드는 <b>마지막 행 하나</b>만 보냅니다. 하루에 여러 건이 들어오는 날에는 부족합니다.
+      아래 코드로 바꾸면 <b>오늘 날짜 행 전체</b>의 차액 합계와 ‘확인’ 건수를 보냅니다.
+      <code>CFG</code>와 시간대 설정은 위 코드의 것을 그대로 씁니다.
+    </p>
+<pre><code>/* 오늘 날짜 행 전체를 집계해 보내는 요약 메일 — CFG는 위 코드와 같습니다 */
+function sendTodaySummary() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return;          // 앞 실행이 안 끝났으면 건너뜀
+
+  try {
+    const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(CFG.sheetName);
+    if (!sh) throw new Error(&#x27;시트를 찾을 수 없습니다: &#x27; + CFG.sheetName);
+
+    const values = sh.getDataRange().getValues();
+    const head = values[0].map(function (v) { return String(v).trim(); });
+    const iDate = head.indexOf(&#x27;날짜&#x27;);
+    const iOrder = head.indexOf(&#x27;주문번호&#x27;);
+    const iDiff = head.indexOf(&#x27;차액&#x27;);
+    const iCheck = head.indexOf(&#x27;확인&#x27;);
+    if (iDate &lt; 0 || iDiff &lt; 0) throw new Error(&#x27;머리글에 [날짜]·[차액] 열이 없습니다.&#x27;);
+
+    const tz = &#x27;Asia/Seoul&#x27;;
+    const today = Utilities.formatDate(new Date(), tz, &#x27;yyyy-MM-dd&#x27;);
+    let rows = 0, sum = 0;
+    const checks = [];
+
+    for (let r = 1; r &lt; values.length; r++) {
+      if (dayKey(values[r][iDate], tz) !== today) continue;
+
+      rows++;
+      const diff = Number(values[r][iDiff]) || 0;
+      sum += diff;
+
+      if (iCheck &gt;= 0 &amp;&amp; String(values[r][iCheck]).trim() === &#x27;확인&#x27;) {
+        checks.push(&#x27; · &#x27; + (iOrder &gt;= 0 ? values[r][iOrder] : (r + 1) + &#x27;행&#x27;) +
+          &#x27;  차액 &#x27; + diff.toLocaleString(&#x27;ko-KR&#x27;) + &#x27;원&#x27;);
+      }
+    }
+
+    // 오늘 행이 0이면 &#x27;실패&#x27;가 아니라 &#x27;데이터 지연&#x27; 신호로 따로 알린다
+    if (rows === 0) {
+      MailApp.sendEmail(CFG.mailTo, &#x27;[확인] &#x27; + CFG.subject,
+        today + &#x27; 행이 0입니다.\n판매자센터 파일을 시트에 붙여넣었는지 확인하세요.&#x27;);
+      return;
+    }
+
+    const body = &#x27;읽은 행: &#x27; + rows + &#x27;\n&#x27; +
+      &#x27;차액 합계: &#x27; + sum.toLocaleString(&#x27;ko-KR&#x27;) + &#x27;원\n&#x27; +
+      &#x27;확인 필요: &#x27; + (iCheck &gt;= 0 ? checks.length + &#x27;건&#x27; : &#x27;확인 열 없음&#x27;) + &#x27;\n&#x27; +
+      checks.join(&#x27;\n&#x27;);
+
+    MailApp.sendEmail(CFG.mailTo, CFG.subject + &#x27; &#x27; + today, body);
+    PropertiesService.getScriptProperties()
+      .setProperty(&#x27;lastSuccess&#x27;, new Date().toISOString());
+
+  } catch (e) {
+    MailApp.sendEmail(CFG.mailTo, &#x27;[실패] &#x27; + CFG.subject,
+      &#x27;오류: &#x27; + e.message + &#x27;\n시각: &#x27; + new Date() + &#x27;\n\n시트: &#x27; + CFG.sheetName);
+    throw e;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* 날짜 셀을 yyyy-MM-dd 로 맞춘다 — 날짜형·&#x27;2026-12-10&#x27;·&#x27;12-10&#x27; 표기를 모두 받는다 */
+function dayKey(cell, tz) {
+  if (cell instanceof Date) return Utilities.formatDate(cell, tz, &#x27;yyyy-MM-dd&#x27;);
+
+  const s = String(cell);
+  const d = s.replace(/[^0-9]/g, &#x27;&#x27;);
+  if (d.length === 8) return d.slice(0, 4) + &#x27;-&#x27; + d.slice(4, 6) + &#x27;-&#x27; + d.slice(6, 8);
+  if (d.length === 4) {
+    const y = Utilities.formatDate(new Date(), tz, &#x27;yyyy&#x27;);
+    return y + &#x27;-&#x27; + d.slice(0, 2) + &#x27;-&#x27; + d.slice(2, 4);
+  }
+  return s;
+}
+</code></pre>
+    <div class="note">
+      <b>바꿔 넣을 때 세 군데</b>
+      <strong>①</strong> 트리거 함수 이름 — <code>installDailyTrigger</code> 안의
+      <code>newTrigger('sendDailySettlement')</code>를 <code>newTrigger('sendTodaySummary')</code>로 바꿉니다.
+      <strong>②</strong> 머리글 — 시트 1행의 <code>날짜</code>·<code>차액</code> 열 이름이 코드와 같아야 합니다(앞뒤 공백은 무시).
+      <strong>③</strong> 차액 열 — 수식 결과가 <b>숫자</b>여야 합니다. <code>-25,024</code>처럼 쉼표가 붙은 문자면 0으로 계산됩니다(표시 형식만 쉼표로).
+      실패 알림·중복 방지(<code>try/catch</code>·<code>LockService</code>·<code>lastSuccess</code>)는 앞 코드와 같습니다.
+    </div>
+
     <h2 id="limits">알아 두어야 할 한도 (개인 계정 기준)</h2>
     <div class="tablewrap">
       <table>
@@ -284,6 +461,26 @@ function installDailyTrigger() {
       트리거만 믿지 말고, 하루 전에 도는 보조 트리거나 사람이 보는 확인 절차를 함께 두세요.
     </div>
 
+    <h2 id="check">자동화를 켜기 전 30분, 6항목 점검</h2>
+    <p>세팅 전에 정해 둘 것과 다음 날 아침에 확인할 것을 한 표로 정리했습니다. 하나라도 비면 자동화가 조용히 어긋납니다.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>항목</th><th>확인할 것</th><th>건너뛰면</th></tr></thead>
+        <tbody>
+          <tr><td>1 날짜 기준</td><td>정산기준일(구매확정일)로 기간을 잘랐나</td><td>매일 다른 숫자가 와서 못 믿게 됨</td></tr>
+          <tr><td>2 머리글</td><td>1행 이름이 코드·수식과 같은가</td><td>‘시트를 찾을 수 없습니다’·빈 메일</td></tr>
+          <tr><td>3 시간대</td><td>스크립트·시트 모두 Asia/Seoul인가</td><td>7시 설정이 새벽에 실행</td></tr>
+          <tr><td>4 데이터 원천</td><td>판매자센터 다운로드는 누가 언제 하나</td><td>같은 숫자가 매일 반복</td></tr>
+          <tr><td>5 실패 알림</td><td>점검 트리거·받을 주소가 살아 있나</td><td>조용히 멈춘 걸 2주 뒤에 앎</td></tr>
+          <tr><td>6 받는 사람</td><td>발신자 주소록·스팸 필터에 넣었나</td><td>메일이 스팸함에 쌓임</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">
+      손으로 확인할 항목만 따로 인쇄하려면
+      <a href="/checklist.html" data-goatcounter-click="guide-apps-script/checklist" data-goatcounter-title="월말 주문·정산 6항목 체크리스트">월말 주문·정산 6항목 체크리스트</a>를 쓰세요.
+    </p>
+
     <h2 id="compare">무료로 직접 vs 190,000원 맞춤 세팅</h2>
     <p>같은 기능이라도 어디까지 해 주는지가 다릅니다. 숨기지 않고 적습니다.</p>
     <div class="tablewrap">
@@ -303,15 +500,30 @@ function installDailyTrigger() {
       무료 코드로 충분한 경우도 많습니다. 시트가 한 개고, 매일 같은 형식이며, 실패해도 하루 늦게 알아도 되는 일이라면
       이 글의 코드로 끝내세요. 반대로 <b>여러 시트·여러 채널을 합치고, 실패하면 그날 안에 알아야 하고,
       담당자가 바뀌어도 굴러가야 한다면</b> 맞춤 세팅 쪽이 맞습니다. 자동화가 안 맞으면 그렇다고 말씀드립니다.
-      <a href="/seller.html">셀러 자동화 안내 →</a>
+      <a href="/seller.html" data-goatcounter-click="guide-apps-script/seller" data-goatcounter-title="셀러 자동화 안내">셀러 자동화 안내 →</a>
     </p>
+
+    <h2 id="free10">자동화 전에, 숫자가 맞는지부터 확인하세요</h2>
+    <p>
+      자동화는 <b>틀린 숫자를 매일 아침 정확히 배달하는 일</b>도 잘합니다. 메일이 매일 오면 오히려 “정산은 맞다”고 믿게 되고,
+      몇 달 뒤에야 차액을 발견합니다. 그래서 순서를 뒤집어 <b>정산서 앞 10줄</b>로 내 계산과 맞는지 먼저 확인하는 편이 안전합니다.
+    </p>
+    <ul>
+      <li><b>보내는 것</b> — 주문·정산 파일의 <b>앞 10줄만</b>, 이름·연락처·주소를 가린 사본. 계산에 쓰는 값은 주문번호·결제금액·정산일·입금액·수수료 다섯 가지입니다.</li>
+      <li><b>받는 것</b> — 차이가 나는 줄과 <b>차이 금액·이유·확인할 위치</b>를 적은 1쪽. 문제가 없으면 “이 10줄에서는 특이사항 없음”이라고 먼저 말합니다.</li>
+      <li><b>비용·기간</b> — 무료, 영업일 하루. 결과를 보낸 뒤 파일은 파기합니다.</li>
+    </ul>
+    <div class="rgrid">
+      <a class="rcard" href="/#free10" data-goatcounter-click="guide-apps-script/free10" data-goatcounter-title="앞 10줄 무료 대조 신청"><div class="k">무료 · 영업일 하루</div><div class="t">정산서 앞 10줄 무료 대조 — 차이 나는 줄만 받기</div></a>
+      <a class="rcard" href="/img/free10/sample-free10-report.webp" target="_blank" rel="noopener" data-goatcounter-click="guide-apps-script/free10-sample" data-goatcounter-title="무료 10줄 결과표 샘플 크게 보기"><div class="k">결과표 샘플</div><div class="t">받는 1쪽이 어떻게 생겼는지 먼저 보기</div></a>
+    </div>
 
     <h2 id="related-tools">함께 쓰면 좋은 무료 자료</h2>
     <ul>
       <li><a href="/guides/margin-settlement.html">정산 금액이 내 계산과 다른 이유 5가지</a> — 메일로 받은 숫자가 왜 계산과 다른지</li>
-      <li><a href="/margin.html">마진 계산기</a> — 수수료 부가세까지 반영한 건당 이익</li>
-      <li><a href="/templates/settlement-sample.xlsx" download>정산 대조 엑셀 샘플</a> — 시트 구조를 잡을 때 참고할 11컬럼 양식</li>
-      <li><a href="/checklist.html">월말 주문·정산 5분 체크리스트</a> — 자동화 전에 손으로 확인할 항목</li>
+      <li><a href="/margin.html" data-goatcounter-click="guide-apps-script/margin-calc" data-goatcounter-title="무료 마진 계산기">마진 계산기</a> — 수수료 부가세까지 반영한 건당 이익</li>
+      <li><a href="/templates/settlement-sample.xlsx" download data-goatcounter-click="guide-apps-script/xlsx" data-goatcounter-title="정산 대조 엑셀 샘플 받기">정산 대조 엑셀 샘플</a> — 시트 구조를 잡을 때 참고할 11컬럼 양식</li>
+      <li><a href="/checklist.html" data-goatcounter-click="guide-apps-script/checklist-tool" data-goatcounter-title="월말 주문·정산 체크리스트">월말 주문·정산 5분 체크리스트</a> — 자동화 전에 손으로 확인할 항목</li>
     </ul>
 
     <h2 id="faq">자주 묻는 질문</h2>
@@ -335,22 +547,27 @@ function installDailyTrigger() {
       <summary>회사 구글 계정이 없어도 되나요?</summary>
       <p>개인 gmail 계정으로도 됩니다. 다만 한도가 다릅니다(메일 하루 100명, 트리거 하루 90분). 매일 1~2통 보내는 용도라면 개인 계정으로 충분합니다.</p>
     </details>
+    <details>
+      <summary>메일 숫자가 시트 합계와 달라요</summary>
+      <p>세 가지를 차례로 봅니다. ① 날짜가 문자로 들어가 오늘 행으로 잡히지 않았는지(2026-12-10·2026.12.10·12-10 표기를 모두 받지만, 기준은 실행일입니다), ② 시트 시간대가 Asia/Seoul인지, ③ 차액 열이 수식 결과 숫자인지(쉼표가 붙은 문자면 0으로 계산됩니다). 시트 수식 COUNTIF·SUMIFS로 같은 값을 세어 메일 숫자와 같아지는지 확인하면 원인이 좁혀집니다.</p>
+    </details>
 
     <div class="rgrid" style="margin-bottom:18px">
-      <a class="rcard" href="/try.html#orders"><div class="k">무료 체험</div><div class="t">내 주문 파일로 미정산·차액 의심 건 확인</div></a>
-      <a class="rcard" href="/diagnose.html"><div class="k">무료 진단</div><div class="t">내 파일 1개로 1쪽 진단</div></a>
-      <a class="rcard" href="/checklist.html"><div class="k">무료 체크리스트</div><div class="t">자동화 전 점검 6항목</div></a>
+      <a class="rcard" href="/#free10" data-goatcounter-click="guide-apps-script/free10-rcard" data-goatcounter-title="앞 10줄 무료 대조"><div class="k">무료 10줄 대조</div><div class="t">파일 앞 10줄만 보내 차이 나는 줄 1쪽 받기</div></a>
+      <a class="rcard" href="/try.html#orders" data-goatcounter-click="guide-apps-script/try" data-goatcounter-title="내 주문 파일로 무료 체험"><div class="k">무료 체험</div><div class="t">내 주문 파일로 미정산·차액 의심 건 확인</div></a>
+      <a class="rcard" href="/diagnose.html" data-goatcounter-click="guide-apps-script/diagnose" data-goatcounter-title="내 파일 1개로 1쪽 진단"><div class="k">무료 진단</div><div class="t">내 파일 1개로 1쪽 진단</div></a>
+      <a class="rcard" href="/checklist.html" data-goatcounter-click="guide-apps-script/checklist-rcard" data-goatcounter-title="자동화 전 점검 6항목"><div class="k">무료 체크리스트</div><div class="t">자동화 전 점검 6항목</div></a>
     </div>
     <div class="cta">
       <div class="eyebrow">무료 · 회원가입 없음</div>
-      <h3>세팅 전에, 자동화할 항목부터 정리하세요</h3>
-      <p>주문·정산에서 손으로 반복하는 일 6개와, 자동화해도 되는 구간/안 되는 구간을 인쇄용 한 장으로 정리했습니다.</p>
+      <h3>자동화를 붙이기 전에, 정산서 10줄부터</h3>
+      <p>내 정산서 앞 10줄로 계산과 맞는지 먼저 봅니다. 차이가 나는 줄과 이유, 확인할 위치를 1쪽으로 정리해 영업일 하루 안에 보내 드립니다.</p>
       <div class="btns">
-        <a class="btn p" href="/checklist.html">무료 6항목 체크리스트</a>
-        <a class="btn s" href="/try.html#orders">내 주문 파일로 무료 체험</a>
-        <a class="btn s" href="/diagnose.html">1분 셀프 진단</a>
-        <a class="btn s" href="/guides/margin-settlement.html">정산이 다른 이유 5가지</a>
-        <a class="btn s" href="/seller.html">맞춤 세팅 범위 보기</a>
+        <a class="btn p" href="/#free10" data-goatcounter-click="guide-apps-script/free10-cta" data-goatcounter-title="앞 10줄 무료 대조">앞 10줄 무료 대조</a>
+        <a class="btn s" href="/try.html#orders" data-goatcounter-click="guide-apps-script/try-cta" data-goatcounter-title="내 주문 파일로 무료 체험">내 주문 파일로 무료 체험</a>
+        <a class="btn s" href="/checklist.html" data-goatcounter-click="guide-apps-script/checklist-cta" data-goatcounter-title="무료 6항목 체크리스트">무료 6항목 체크리스트</a>
+        <a class="btn s" href="/diagnose.html" data-goatcounter-click="guide-apps-script/diagnose-cta" data-goatcounter-title="1분 셀프 진단">1분 셀프 진단</a>
+        <a class="btn s" href="/seller.html" data-goatcounter-click="guide-apps-script/seller-cta" data-goatcounter-title="맞춤 세팅 범위 보기">맞춤 세팅 범위 보기</a>
       </div>
     </div>
 
@@ -386,7 +603,8 @@ function installDailyTrigger() {
     <div>표시된 금액은 부가세 포함 금액입니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
     <div class="demo-note">
       <b>이 글의 수치에 대하여</b> — 실행 한도(6분·90분·100명)는 2026-12-10에 확인한 Google Apps Script 공식 문서 기준이며,
-      예고 없이 바뀔 수 있습니다. 코드는 예시이며, 대표님 시트 구조·권한·계정 상태에 따라 동작이 달라질 수 있으므로
+      예고 없이 바뀔 수 있습니다. 실전 예시 표의 날짜·실행 시각·읽은 행·차액·메일 내용은 설명을 위한 <b>가상 값</b>이며 실제 정산 기록이 아닙니다.
+      코드는 예시이며, 대표님 시트 구조·권한·계정 상태에 따라 동작이 달라질 수 있으므로
       먼저 가상 데이터로 시험한 뒤 실제 업무에 적용하세요. 세무·회계 자문이 아닙니다.
     </div>
   </div>
