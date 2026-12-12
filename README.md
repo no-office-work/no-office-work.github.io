@@ -71,7 +71,7 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 
 - 쿠팡 로켓그로스 정산 — 70%만 들어오는 이유와 물류비 4종 대조 순서 — https://no-office-work.github.io/guides/coupang-rocketgrowth-settlement.html
 - 스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표와 차액 수식 — https://no-office-work.github.io/guides/smartstore-settlement-reconcile.html
-- 쿠팡 마진율 계산 — 부가세·반품비·광고비 빠뜨리지 않는 순서 — https://no-office-work.github.io/guides/coupang-margin-vat.html
+- 쿠팡 마진율 계산 — 부가세·반품비·광고비 빠뜨리지 않는 순서(판매자배송·로켓그로스 10줄 마진표 포함) — https://no-office-work.github.io/guides/coupang-margin-vat.html
 - 쿠팡 정산서·주문내역서 대조 — 열 맞추기 표와 차액 수식 (XLOOKUP/VLOOKUP·100원 넘는 차액만) — https://no-office-work.github.io/guides/coupang-settlement-check.html
 - 스마트스토어·쿠팡 정산 금액이 내 계산과 다른 이유 5가지 — https://no-office-work.github.io/guides/margin-settlement.html
 - 쇼핑몰 주문·정산 엑셀 합칠 때 가장 많이 틀리는 3가지와 자동 점검법 — https://no-office-work.github.io/guides/excel-settlement.html
