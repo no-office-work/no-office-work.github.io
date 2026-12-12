@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <title>쇼핑몰 CS 문의·리뷰, 120건 기준 8가지 유형으로 자동 분류하는 법</title>
-<meta name="description" content="배송지연·파손·재입고·환불·악성 리뷰까지 쇼핑몰 CS 문의를 8가지 유형으로 나누고, 긴급부터 정렬해 1차 답변 초안까지 만드는 절차. 120건 실측 검증 정확도 92.5%, 긴급 37건·사람 확인 21건·자동 발송 0건. 신호어 사전과 우선순위 규칙, 정확도를 부풀리지 않고 재는 법을 정리했습니다.">
+<meta name="description" content="배송지연·파손·재입고·환불·악성 리뷰까지 쇼핑몰 CS 문의를 8가지 유형으로 나누고, 긴급부터 정렬해 1차 답변 초안까지 만드는 절차. 120건 실측 검증 정확도 92.5%, 긴급 37건·사람 확인 21건·자동 발송 0건. 신호어 사전과 우선순위 규칙, 실전 10건 분류 예시, 정확도를 부풀리지 않고 재는 법을 정리했습니다.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/cs-classification.html">
 
 <meta property="og:type" content="article">
@@ -26,6 +26,47 @@
 <meta name="twitter:description" content="문의 120건 유형 분류, 검증 40건 92.5%. 긴급 37건 분리, 자동 발송 0건.">
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <link rel="stylesheet" href="guide.css">
+<style>
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+/* 2026-12-12 무료 10줄 — 받으시는 결과표 미리보기 (#free10) · index/try/seller와 같은 2단 콤팩트 */
+#free10{scroll-margin-top:80px}
+.f10prev{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:center;
+  margin:0 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px 22px}
+.f10prev-k{margin:0;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--brand)}
+.f10prev-k span{font-weight:700;letter-spacing:0;color:var(--mut);margin-left:7px}
+.f10prev h3{margin:8px 0 0;font-size:16.5px;letter-spacing:-.4px;line-height:1.42;color:#f2f6f9;font-weight:700}
+.f10prev ul{margin:11px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--body);line-height:1.6}
+.f10prev li{position:relative;padding:6px 0 6px 15px;border-top:1px solid #1b232b}
+.f10prev li:first-child{border-top:0;padding-top:0}
+.f10prev li:first-child::before{top:6px}
+.f10prev li::before{content:"";position:absolute;left:2px;top:14px;width:4px;height:4px;border-radius:50%;background:var(--brand)}
+.f10prev-note{margin:11px 0 0;font-size:11.5px;color:var(--mut);line-height:1.6}
+.f10prev .tlink{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--brand);
+  text-decoration:none;border-bottom:1px solid rgba(74,222,128,.35)}
+.f10prev-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:12px 0 0}
+.f10prev-links .tlink{margin-top:0}
+.f10prev .tlink.sub{color:var(--mut);border-bottom-color:#2f3843;font-weight:600;font-size:12.5px}
+.f10prev-shot{position:relative;display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:#0f141a;text-decoration:none;box-shadow:0 16px 36px rgba(0,0,0,.42);transition:border-color .15s}
+.f10prev-shot:hover{border-color:#3b4652}
+.f10prev-shot .shotbar{display:flex;align-items:center;gap:7px;padding:8px 11px;background:#151c23;border-bottom:1px solid #232b34;
+  font-size:10.5px;color:var(--mut);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f10prev-shot .dot{width:8px;height:8px;border-radius:50%;background:#3a4551;flex:0 0 auto}
+.f10prev-shot img{display:block;width:100%;height:auto}
+.f10prev-shot .zoom{position:absolute;right:8px;bottom:8px;padding:5px 9px;border-radius:7px;
+  background:rgba(8,16,12,.82);border:1px solid rgba(74,222,128,.45);color:#9fe8bb;
+  font-size:11px;font-weight:800;letter-spacing:-.1px}
+@media(max-width:720px){
+  .f10prev{grid-template-columns:1fr;gap:14px;padding:16px}
+  .f10prev-shot{order:-1}
+  .f10prev h3{font-size:15.5px}
+  .f10prev ul{margin-top:9px}
+}
+@media print{.f10prev{display:none!important}}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,7 +76,7 @@
       "headline": "쇼핑몰 CS 문의·리뷰, 120건 기준 8가지 유형으로 자동 분류하는 법",
       "description": "쇼핑몰 CS 문의와 리뷰를 8가지 유형으로 나누고 우선순위를 정해 1차 답변 초안을 만드는 절차.",
       "datePublished": "2026-12-09",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-12",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {"@type": "Organization", "name": "우아", "url": "https://no-office-work.github.io/"},
@@ -83,6 +124,7 @@
     </p>
     <div class="meta">
       <span>✓ 2026-12-09 실행 기록</span>
+      <span>✓ 2026-12-12 실전 10건 예시 추가</span>
       <span>✓ 가상 문의 120건</span>
       <span>✓ 읽는 데 약 10분</span>
     </div>
@@ -195,6 +237,40 @@
       “자동 분류”라고 하면 고객에게 자동으로 답장이 나가는 것으로 오해하기 쉬운데, 이 구조는 다릅니다.
     </p>
 
+    <h2>실전 10건 — 같은 규칙으로 돌린 결과</h2>
+    <p>
+      위 구조가 실제 문장에서 어떻게 나오는지, 120건 중 10건을 그대로 가져왔습니다.
+      유형·우선순위·신뢰도·처리는 모두 분류 스크립트가 낸 값이고, 고객명·상품명·주문번호는 지웠습니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>문의·리뷰 (가상)</th><th>유형</th><th>우선순위·신뢰도</th><th>처리</th></tr></thead>
+        <tbody>
+          <tr><td>주문한 지 5일째인데 아직도 배송 준비중이라고만 뜨네요.</td><td>배송지연</td><td>보통<br><span class="small">1.0</span></td><td>초안 생성</td></tr>
+          <tr><td>받았는데 하단이 깨져서 왔어요. 사진 첨부했는데 교환 가능할까요?</td><td>파손·교환</td><td>보통<br><span class="small">1.0</span></td><td>초안 생성</td></tr>
+          <tr><td>이 가습기 화이트 다음 주에 재입고되나요?</td><td>재입고 문의</td><td>낮음<br><span class="small">1.0</span></td><td>초안 생성</td></tr>
+          <tr><td>가습기 물통 세척은 어떻게 하나요? 식기세척기에 넣어도 되나요?</td><td>상품·사용</td><td>낮음<br><span class="small">1.0</span></td><td>초안 생성</td></tr>
+          <tr><td>단순 변심인데 반품 가능할까요? 개봉은 안 했습니다.</td><td>환불·취소</td><td>긴급<br><span class="small">1.0</span></td><td>초안 생성</td></tr>
+          <tr><td>배송도 빠르고 제품도 정말 튼튼하네요. 잘 쓰겠습니다!</td><td>칭찬·후기</td><td>낮음<br><span class="small">1.0</span></td><td>초안 생성</td></tr>
+          <tr><td>결제가 두 번 됐어요. 하나는 취소해주세요. 승인 문자 두 번 왔습니다.</td><td>결제·주문 오류</td><td>긴급<br><span class="small">0.6</span></td><td>초안 생성</td></tr>
+          <tr><td>이런 쓰레기 같은 물건은 처음이네요. 돈 아깝다. 사지 마세요.</td><td>악성·비방</td><td>긴급<br><span class="small">1.0</span></td><td><span class="tag a">사람 확인</span></td></tr>
+          <tr><td>배송 조회를 눌러도 계속 로딩만 됩니다. 직접 확인해 주실 수 있나요?</td><td>상품·사용 <span class="tag a">오분류</span></td><td>낮음<br><span class="small">0.0</span></td><td><span class="tag a">사람 확인</span></td></tr>
+          <tr><td>월말이라 물량이 밀린다는데 제 주문은 아직 준비 중이래요.</td><td>배송지연 <span class="tag a">오분류</span></td><td>보통<br><span class="small">0.5</span></td><td><span class="tag a">사람 확인</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      표에서 읽을 것이 세 가지입니다.
+    </p>
+    <ul>
+      <li><b>9·10번은 분류가 틀렸습니다</b> — 9번은 배송지연을 상품·사용으로, 10번은 파손·교환 문의(수거 일정)를 배송지연으로 읽었습니다. 둘 다 신뢰도가 0.6 미만이라 사람 확인으로 빠졌습니다.</li>
+      <li><b>8번은 분류는 맞지만 사람이 봅니다</b> — 악성·비방은 유형을 맞혀도 정형 답변을 그대로 보내면 분쟁이 커집니다.</li>
+      <li><b>5번(단순 변심)이 긴급으로 올라간 것은 규칙의 성질입니다</b> — 환불·취소는 기본 3점이라 변심도 긴급이 됩니다. 그래서 “긴급 37건”을 “지금 당장 답해야 할 37건”으로 읽으면 안 되고, <b>환불·취소 17건 중 실제로 급한 건</b>을 사람이 다시 가려야 합니다.</li>
+    </ul>
+    <p class="muted">
+      7번 신뢰도 0.6은 경계값입니다 — 0.6 미만이 사람 확인으로 가므로 이 건은 초안이 만들어졌고, 문장을 보내기 전에 결제 내역을 대조해야 합니다.
+    </p>
+
     <h2>정확도를 부풀리지 않고 재는 법</h2>
     <p>
       규칙을 만들 때 본 문의로 다시 채점하면 점수가 높게 나옵니다. 그건 실력이 아니라 <b>답을 보고 만든 시험</b>입니다.
@@ -273,6 +349,52 @@
       <li><b>법적 위협</b> — “소비자원에 신고하겠다”는 문장은 분류가 맞아도 답변 문장을 사람이 써야 합니다.</li>
     </ul>
 
+    <div class="tip">
+      <b>우리 매장 문의로 먼저 확인하기</b>
+      크몽 상품 문의로 최근 문의·리뷰 <b>앞 10건</b>만 보내면 유형·우선순위를 실제로 돌린 결과를 먼저 보내 드립니다(비용 없음). 결과를 보고 구매를 정하셔도 됩니다.
+      정산·문의를 함께 맡기는 경우가 많아, 정산서 쪽은 <a href="/#free10" data-goatcounter-click="guide-cs-classification/free10-mid" data-goatcounter-title="앞 10줄 무료 대조">앞 10줄 무료 대조</a>로 따로 열어 두었습니다.
+    </div>
+
+    <h2 id="free10">무료로 먼저 받아 보는 순서 — 문의 10건 · 정산 10줄</h2>
+    <p>
+      이 글의 구조를 우리 매장에 붙일 수 있는지 확인하는 데 결제는 필요 없습니다.
+      순서는 <b>내 데이터 앞부분 → 결과물 확인 → 그다음 세팅</b>입니다.
+    </p>
+    <ul>
+      <li><b>문의·리뷰 10건</b> — 최근 문의·리뷰 앞 10건을 보내면 유형·우선순위를 돌린 결과를 먼저 받습니다(크몽 상품 문의, 비용 없음).</li>
+      <li><b>정산 10줄</b> — 정산서·주문 내역 앞 10줄 대조도 무료로 열어 두었습니다(영업일 하루 · 1인 1회). 아래가 그 결과표입니다.</li>
+      <li><b>그다음</b> — 100건으로 규칙을 조정하고, 유형별 신호어·답변 초안·사람 확인 목록을 인수합니다. 자동 발송은 하지 않습니다.</li>
+    </ul>
+    <div class="f10prev">
+      <div>
+        <p class="f10prev-k">무료 10줄 대조 <span>· 영업일 하루 · 1인 1회</span></p>
+        <h3>받으시는 결과표 1쪽 — 차이 나는 줄만</h3>
+        <ul>
+          <li>맞지 않는 줄만 — 미정산 · 차액 · 수수료 차이</li>
+          <li>줄마다 차이 금액과 이유 한 줄, 확인할 화면 위치까지</li>
+          <li>앞 10줄 전체 표(일치한 줄 포함)와 계산 기준</li>
+        </ul>
+        <p class="f10prev-note">이 무료 창구는 정산서 기준입니다. 문의·리뷰 쪽은 크몽 상품 문의로 앞 10건을 보내면 분류·우선순위 결과를 먼저 받습니다.</p>
+        <p class="f10prev-links">
+          <a class="tlink" href="/#free10" data-goatcounter-click="guide-cs-classification/free10" data-goatcounter-title="앞 10줄 무료 대조 신청">앞 10줄 무료 대조 신청하기 →</a>
+          <a class="tlink sub" href="/img/free10/sample-free10-report.webp" target="_blank" rel="noopener" data-goatcounter-click="guide-cs-classification/free10-sample-full" data-goatcounter-title="무료 10줄 결과표 — 전체 이미지">결과표 전체 크게 보기</a>
+        </p>
+      </div>
+      <a class="f10prev-shot" href="/img/free10/sample-free10-report.webp" target="_blank" rel="noopener"
+         data-goatcounter-click="guide-cs-classification/free10-sample-preview" data-goatcounter-title="무료 10줄 결과표 샘플 — 크게 보기" aria-label="무료 10줄 대조 결과표 샘플 — 원본 크기로 새 창에서 보기">
+        <div class="shotbar"><span class="dot"></span><span class="dot"></span>
+          &nbsp;무료 10줄 대조 결과표 — 1쪽 (가상 데이터)</div>
+        <img src="/img/free10/sample-free10-report-thumb.webp" width="1000" height="871"
+             alt="무료 10줄 대조 결과표 샘플: 구매확정 판매금액 196,500원, 기대 지급액 128,142원, 정산서 지급액 103,471원, 확인 필요 3건(미정산 1·차액 1·수수료 차이 1). 그 아래에 미정산 21,054원·차액 3,000원·수수료 과다 616원 줄이 주문번호·상품명·판매금액·차이·판정과 함께 나옵니다." loading="lazy">
+        <span class="zoom">크게 보기</span>
+      </a>
+    </div>
+    <p class="small">결과표는 <b>가상 데이터</b>로 만든 시범 대조입니다. 실제 파일에서는 채널·주문번호·금액이 다르게 나옵니다.</p>
+    <p>
+      문의·리뷰 분류 상품은 <b>99,000원</b>(채널 1곳 · 최근 100건 기준)으로 크몽에 올려 두었습니다. 채널 추가·매일 자동 실행은 옵션입니다.
+      <a href="https://kmong.com/gig/905872" target="_blank" rel="noopener" data-goatcounter-click="guide-cs-classification/kmong" data-goatcounter-title="크몽 상품 — 문의·리뷰 자동 분류 99,000원">크몽에서 범위·조건 보기 →</a>
+    </p>
+
     <h2 id="faq">자주 묻는 질문</h2>
     <details>
       <summary>하루에 몇 건부터 분류가 의미가 있나요?</summary>
@@ -292,18 +414,20 @@
     </details>
 
     <div class="rgrid" style="margin-bottom:18px">
-      <a class="rcard" href="/try.html#cs"><div class="k">무료 체험</div><div class="t">내 문의 문장으로 8유형 분류 확인</div></a>
-      <a class="rcard" href="/diagnose.html"><div class="k">무료 진단</div><div class="t">내 업무에 맞는지 1쪽으로 확인</div></a>
-      <a class="rcard" href="/checklist.html"><div class="k">무료 체크리스트</div><div class="t">월말 주문·정산 6항목 점검표</div></a>
+      <a class="rcard" href="/try.html#cs" data-goatcounter-click="guide-cs-classification/try" data-goatcounter-title="내 문의 문장으로 무료 체험"><div class="k">무료 체험</div><div class="t">내 문의 문장으로 8유형 분류 확인</div></a>
+      <a class="rcard" href="/diagnose.html" data-goatcounter-click="guide-cs-classification/diagnose" data-goatcounter-title="내 업무에 맞는지 1쪽으로 확인"><div class="k">무료 진단</div><div class="t">내 업무에 맞는지 1쪽으로 확인</div></a>
+      <a class="rcard" href="/checklist.html" data-goatcounter-click="guide-cs-classification/checklist" data-goatcounter-title="월말 주문·정산 6항목 점검표"><div class="k">무료 체크리스트</div><div class="t">월말 주문·정산 6항목 점검표</div></a>
     </div>
     <div class="cta">
       <div class="eyebrow">무료 · 회원가입 없음</div>
       <h3>내 매장 문의에 이 구조를 붙일 수 있는지 먼저 확인하세요</h3>
       <p>주문·정산 6항목 체크리스트와 함께, 자동화해도 되는 구간과 사람이 남아야 하는 구간을 정리한 진단표를 무료로 드립니다.</p>
       <div class="btns">
-        <a class="btn p" href="/checklist.html">무료 6항목 체크리스트 보기</a>
-        <a class="btn s" href="/try.html#cs">내 문의 문장으로 무료 체험</a>
-        <a class="btn s" href="/diagnose.html">1분 셀프 진단하기</a>
+        <a class="btn p" href="/#free10" data-goatcounter-click="guide-cs-classification/free10-cta" data-goatcounter-title="앞 10줄 무료 대조">앞 10줄 무료 대조</a>
+        <a class="btn s" href="https://kmong.com/gig/905872" target="_blank" rel="noopener" data-goatcounter-click="guide-cs-classification/kmong-cta" data-goatcounter-title="크몽 — 문의·리뷰 자동 분류 99,000원">크몽에서 문의·리뷰 분류 99,000원</a>
+        <a class="btn s" href="/checklist.html" data-goatcounter-click="guide-cs-classification/checklist-cta" data-goatcounter-title="무료 6항목 체크리스트">무료 6항목 체크리스트 보기</a>
+        <a class="btn s" href="/try.html#cs" data-goatcounter-click="guide-cs-classification/try-cta" data-goatcounter-title="내 문의 문장으로 무료 체험">내 문의 문장으로 무료 체험</a>
+        <a class="btn s" href="/diagnose.html" data-goatcounter-click="guide-cs-classification/diagnose-cta" data-goatcounter-title="1분 셀프 진단">1분 셀프 진단하기</a>
       </div>
     </div>
 
@@ -314,7 +438,7 @@
         <a class="rcard" href="/guides/"><div class="k">가이드 목록</div><div class="t">실전 가이드 19편 한 번에 보기</div></a>
         <a class="rcard" href="/guides/excel-settlement.html"><div class="k">주문·정산</div><div class="t">주문·정산 엑셀 합칠 때 가장 많이 틀리는 3가지</div></a>
         <a class="rcard" href="/guides/content-approval.html"><div class="k">콘텐츠</div><div class="t">원고 검수, 카톡 대신 승인 대시보드로 끝내는 5단계</div></a>
-        <a class="rcard" href="https://no-office-work.github.io/demo3-cs-classifier/out/report.html"><div class="k">데모 3</div><div class="t">CS 분류 리포트에서 120건 직접 열어 보기</div></a>
+        <a class="rcard" href="https://no-office-work.github.io/demo3-cs-classifier/out/report.html" data-goatcounter-click="guide-cs-classification/demo3" data-goatcounter-title="CS 분류 리포트에서 120건 직접 열어 보기"><div class="k">데모 3</div><div class="t">CS 분류 리포트에서 120건 직접 열어 보기</div></a>
         <a class="rcard" href="/seller.html"><div class="k">셀러용</div><div class="t">스마트스토어·쿠팡 셀러의 문의·정산 반복을 줄이는 구성</div></a>
       </div>
     </div>
@@ -333,6 +457,7 @@
     <div class="demo-note">
       <b>이 글의 수치에 대하여</b> — 120건·92.5%·긴급 37건·사람 확인 21건·자동 발송 0건은 2026-12-09에
       <b>가상 문의·리뷰 데이터</b>로 실제 분류 스크립트를 실행해 기록한 값입니다. 고객명·상품명·주문번호는 모두 가상이며,
+      실전 10건 표의 문장·유형·우선순위·신뢰도도 같은 가상 데이터에서 나온 값입니다.
       대표님 매장의 정확도나 처리 시간을 보장하지 않습니다.
     </div>
   </div>
