@@ -8,22 +8,22 @@
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<title>재고 관리 엑셀, 처음 만들 때 기준 3개 (안전재고·재주문점·과재고 판단)</title>
-<meta name="description" content="재고 관리 엑셀을 처음 만드는 사람을 위한 최소 구조와 계산식 3개. 안전재고(일수법·표준편차법), 재주문점, 가용재고로 발주를 판단하는 방법과 엑셀 수식(AVERAGE·STDEV.S·NORM.S.INV·SUMIFS), 품절·과재고 판단 기준을 예시 숫자로 정리했습니다.">
+<title>재고 관리 엑셀 vs 재고관리 프로그램 — 처음 고를 때 기준 3개와 비용 비교</title>
+<meta name="description" content="재고 관리 엑셀의 최소 구조(시트 3장)와 안전재고·재주문점·재고일수 계산식, 품목 10줄 실전 예시 표와 SUMIFS·IF 핵심 수식. 재고관리 프로그램(SaaS)·맞춤 자동화와 비용·유지관리·맞는 규모 비교, 재고와 정산이 어긋날 때 앞 10줄 무료 대조까지 정리했습니다.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/inventory-excel.html">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="업무 자동화 세팅">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="재고 관리 엑셀, 처음 만들 때 기준 3개">
-<meta property="og:description" content="시트 3장, 계산식 3개면 발주일이 정해집니다. 안전재고·재주문점·가용재고를 예시 숫자로.">
+<meta property="og:description" content="시트 3장, 계산식 3개면 발주일이 정해집니다. 품목 10줄 예시 표와 재고관리 프로그램 비용 비교까지.">
 <meta property="og:image" content="https://no-office-work.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://no-office-work.github.io/guides/inventory-excel.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="재고 관리 엑셀, 처음 만들 때 기준 3개">
-<meta name="twitter:description" content="안전재고·재주문점·과재고 판단. 시트 3장과 수식 6개로 시작하는 방법.">
+<meta name="twitter:description" content="안전재고·재주문점·과재고 판단, 품목 10줄 예시 표, 재고관리 프로그램과 비용 비교.">
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <link rel="stylesheet" href="guide.css">
 <style>
@@ -39,9 +39,9 @@
     {
       "@type": "Article",
       "headline": "재고 관리 엑셀, 처음 만들 때 기준 3개 (안전재고·재주문점·과재고 판단)",
-      "description": "재고 관리 엑셀의 최소 구조(시트 3장)와 안전재고·재주문점·재고일수 계산, 엑셀 수식, 품절·과재고 판단 기준.",
+      "description": "재고 관리 엑셀의 최소 구조(시트 3장)와 안전재고·재주문점·재고일수 계산, 품목 10줄 실전 예시, 엑셀 수식, 품절·과재고 판단 기준, 재고관리 프로그램(SaaS)과의 비용·유지관리 비교.",
       "datePublished": "2026-12-10",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-12",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
@@ -54,7 +54,9 @@
         {"@type": "Question", "name": "안전재고는 며칠치로 잡으면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "판매 기록이 한두 달뿐이라면 '하루 평균 판매량 × 여유 일수'로 시작해도 됩니다. 다만 기록이 4주 이상 쌓이면 판매 변동(표준편차)과 리드타임으로 계산하는 편이 과재고를 줄입니다. 같은 하루 평균 5개라도 매일 4~6개 팔리는 상품과 0개·12개를 오가는 상품은 필요한 여유분이 다릅니다."}},
         {"@type": "Question", "name": "발주 판단을 창고 재고로 하면 왜 틀리나요?", "acceptedAnswer": {"@type": "Answer", "text": "이미 주문해서 오고 있는 수량과 아직 출고하지 않은 주문이 빠지기 때문입니다. 창고 숫자만 보면 두 번 발주하거나, 반대로 이미 올 재고를 급하게 다시 사게 됩니다. 판매가능재고(창고+입고예정−미출고)로 비교해야 합니다."}},
         {"@type": "Question", "name": "서비스 수준은 몇 %로 잡나요?", "acceptedAnswer": {"@type": "Answer", "text": "매출 상위 상품은 95~98%, 보통 상품은 90~95%, 느리게 팔리는 상품은 90% 이하가 일반적입니다. 95%에서 99%로 올리면 안전재고가 눈에 띄게 늘어나므로 전체를 한 값으로 잡지 않는 편이 좋습니다."}},
-        {"@type": "Question", "name": "엑셀로 재고 관리하다가 한계는 언제 오나요?", "acceptedAnswer": {"@type": "Answer", "text": "판매 채널이 2곳 이상이고 매일 아침 재고를 맞춰야 할 때부터입니다. 채널별 파일을 매번 복사해 붙이는 시간이 계산 시간보다 커지고, 붙이는 과정에서 중복·누락이 생깁니다. 그 지점이 자동화로 넘어갈 시점입니다."}}
+        {"@type": "Question", "name": "엑셀로 재고 관리하다가 한계는 언제 오나요?", "acceptedAnswer": {"@type": "Answer", "text": "판매 채널이 2곳 이상이고 매일 아침 재고를 맞춰야 할 때부터입니다. 채널별 파일을 매번 복사해 붙이는 시간이 계산 시간보다 커지고, 붙이는 과정에서 중복·누락이 생깁니다. 그 지점이 자동화로 넘어갈 시점입니다."}},
+        {"@type": "Question", "name": "재고관리 프로그램은 무료로도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "재고 전용 SaaS에는 품목 100개 안팎까지 무료로 쓰는 플랜이 있습니다(박스히어로 개인 플랜 등). 다만 바코드 라벨 인쇄·위치 관리·구매/판매 기록 같은 기능이 빠지거나 이력 조회 기간이 짧은 경우가 많습니다. 품목이 100개를 넘거나 창고가 둘 이상이면 유료로 넘어가고, 그때 월 3만~5만원대가 기준선입니다. ERP형은 가입비가 따로 붙습니다."}},
+        {"@type": "Question", "name": "엑셀과 프로그램에 같은 기준을 넣을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "넣을 수 있습니다. 안전재고·재주문점·목표 재고일수를 품목별 값으로 두는 구조라면 엑셀이든 프로그램이든 같은 판단이 나옵니다. 문제는 그 값을 누가 정하느냐입니다. 프로그램은 계산식을 주지만 며칠치로 잡을지는 정해 주지 않으므로, 도입 전에 이 글의 계산식으로 세 값을 먼저 정해 두는 편이 좋습니다."}}
       ]
     }
   ]
@@ -85,12 +87,13 @@
     <p class="lead">
       재고 관리 엑셀은 시트를 많이 만드는 일이 아니라 <b>발주할 날을 정하는 일</b>입니다.
       이 글은 시트 3장과 계산식 3개로 “언제, 몇 개 주문할지”가 화면에 뜨게 만드는 최소 구조를
-      예시 숫자와 함께 정리했습니다.
+      예시 숫자와 함께 정리했습니다. 재고관리 프로그램을 살지 고민 중이라면 <a href="#program">10장에서 엑셀·프로그램·맞춤 자동화를 비용과 맞는 규모로</a> 비교했습니다.
     </p>
     <div class="meta">
-      <span>✓ 계산 예시 포함</span>
+      <span>✓ 품목 10줄 실전 예시</span>
       <span>✓ 엑셀·구글시트 공통 수식</span>
-      <span>✓ 읽는 데 약 5분</span>
+      <span>✓ 재고관리 프로그램 비교</span>
+      <span>✓ 2026-12-12 갱신</span>
     </div>
   </div>
 </header>
@@ -112,11 +115,14 @@
       <li><a href="#example">3. 예시 상품 하나로 끝까지 계산</a></li>
       <li><a href="#formula">4. 그대로 붙여 넣는 엑셀 수식</a></li>
       <li><a href="#judge">5. 품절·과재고 판단 (두 개의 선)</a></li>
-      <li><a href="#rule">6. 처음 30일 운영 규칙 5가지</a></li>
-      <li><a href="#mistake">7. 자주 하는 실수 5가지</a></li>
-      <li><a href="#limit">8. 엑셀의 한계와 넘어갈 시점</a></li>
-      <li><a href="#free">9. 무료 도구·상품 안내</a></li>
-      <li><a href="#faq">10. 자주 묻는 질문</a></li>
+      <li><a href="#tenrows">6. 10줄 실전 예시 — 재고현황 한 화면</a></li>
+      <li><a href="#rule">7. 처음 30일 운영 규칙 5가지</a></li>
+      <li><a href="#mistake">8. 자주 하는 실수 5가지</a></li>
+      <li><a href="#limit">9. 엑셀의 한계와 넘어갈 시점</a></li>
+      <li><a href="#program">10. 재고관리 프로그램 비교 (엑셀·SaaS·맞춤 자동화)</a></li>
+      <li><a href="#free10">11. 재고와 정산이 어긋날 때 — 앞 10줄 무료 대조</a></li>
+      <li><a href="#free">12. 무료 도구·상품 안내</a></li>
+      <li><a href="#faq">13. 자주 묻는 질문</a></li>
       <li><a href="#source">출처</a></li>
     </ul>
 
@@ -265,7 +271,69 @@ E9  판정             =IF(E8&lt;E7,"발주","대기")
       <b>회사가 정하는 값</b>이므로, 정한 값을 품목마스터의 ‘목표 재고일수’ 열에 적어 두는 것이 핵심입니다.
     </p>
 
-    <h2 id="rule">6. 처음 30일 운영 규칙 5가지</h2>
+    <h2 id="tenrows">6. 10줄 실전 예시 — 재고현황 한 화면</h2>
+    <p>
+      품목이 10개만 되어도 재고현황은 <b>화면 하나로 읽혀야</b> 매일 보게 됩니다. 아래는 <b>가상의 품목 10줄</b>로 만든 예시입니다.
+      리드타임은 모두 7일, 서비스 수준 95%(z = 1.65), 목표 재고일수는 20일로 계산했습니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>품명</th><th class="num">가용재고</th><th class="num">안전재고</th><th class="num">재주문점</th><th>판정</th></tr></thead>
+        <tbody>
+          <tr><td>원두 5kg<br><span class="small">일 5 · σ 2</span></td><td class="num">40</td><td class="num">9</td><td class="num">44</td><td><span class="tag r">발주</span></td></tr>
+          <tr><td>드립백 30입<br><span class="small">일 12 · σ 3</span></td><td class="num">92</td><td class="num">14</td><td class="num">98</td><td><span class="tag r">발주</span></td></tr>
+          <tr><td>텀블러 500<br><span class="small">일 2 · σ 1</span></td><td class="num">25</td><td class="num">5</td><td class="num">19</td><td><span class="tag g">대기</span></td></tr>
+          <tr><td>필터 100매<br><span class="small">일 8 · σ 1.5</span></td><td class="num">120</td><td class="num">7</td><td class="num">63</td><td><span class="tag g">대기</span></td></tr>
+          <tr><td>머그 350<br><span class="small">일 3 · σ 1</span></td><td class="num">0</td><td class="num">5</td><td class="num">26</td><td><span class="tag r">발주</span><br><span class="small">품절</span></td></tr>
+          <tr><td>원두 1kg<br><span class="small">일 4 · σ 2</span></td><td class="num">200</td><td class="num">9</td><td class="num">37</td><td><span class="tag a">과재고</span><br><span class="small">50일</span></td></tr>
+          <tr><td>콜드브루 병<br><span class="small">일 6 · σ 2.5</span></td><td class="num">55</td><td class="num">11</td><td class="num">53</td><td><span class="tag g">대기</span></td></tr>
+          <tr><td>스테인리스 빨대<br><span class="small">일 1 · σ 0.8</span></td><td class="num">11</td><td class="num">4</td><td class="num">11</td><td><span class="tag g">대기</span></td></tr>
+          <tr><td>세트 2개입<br><span class="small">일 2 · σ 1</span></td><td class="num">8</td><td class="num">5</td><td class="num">19</td><td><span class="tag r">발주</span></td></tr>
+          <tr><td>보온병 600<br><span class="small">일 3 · σ 1.5</span></td><td class="num">30</td><td class="num">7</td><td class="num">28</td><td><span class="tag g">대기</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      이 10줄에서 <b>발주 4건(발주량 합계 300개)</b>, <b>품절 1건</b>, <b>과재고 1건</b>이 나옵니다.
+      사람이 매일 보는 것은 마지막 ‘판정’ 열 하나이고, 나머지 숫자는 수식이 채웁니다.
+      가용재고가 재주문점과 같은 줄(스테인리스 빨대 11 = 11)은 ‘대기’로 둡니다 — 같은 값이면 리드타임을 버티는 상태입니다.
+    </p>
+    <div class="tip">
+      <b>안전재고 아래와 재주문점 아래는 다른 사건입니다</b>
+      안전재고(원두 5kg 9개) 아래로 내려갔다는 것은 <strong>이미 늦었다</strong>는 뜻이고,
+      재주문점(44개) 아래는 <strong>지금 발주하면 리드타임 안에 도착한다</strong>는 뜻입니다.
+      경고를 두 단계로 나눠 두면 “급한 것”과 “곧 할 것”이 섞이지 않습니다.
+    </div>
+
+    <h3>이 표를 만드는 수식 (재고현황 시트)</h3>
+    <p>열을 아래 순서로 두고 4행부터 데이터를 넣습니다. <code>P1~P3</code>은 시트 한쪽에 둔 공통 값입니다.</p>
+    <pre><code>A 품번   B 창고   C 입고예정   D 미출고   E 일평균   F 판매 표준편차
+G 가용재고  H 안전재고  I 재주문점  J 재고일수  K 판정  L 발주량
+P1 서비스 수준 0.95   P2 리드타임 7   P3 목표 재고일수 20
+
+G4  가용재고     =B4+C4-D4
+H4  안전재고     =ROUNDUP(NORM.S.INV($P$1)*F4*SQRT($P$2),0)
+I4  재주문점     =ROUNDUP(E4*$P$2,0)+H4
+J4  재고일수     =IFERROR(ROUND(G4/E4,0),"")
+K4  판정        =IF(G4&lt;=0,"발주·품절",IF(G4&lt;I4,"발주",IF(J4&gt;$P$3*1.5,"과재고","대기")))
+L4  발주량      =IF(LEFT(K4,2)="발주",ROUNDUP(E4*$P$3,0)-G4,"")
+
+발주 건수    =COUNTIF($K$4:$K$13,"발주*")
+발주 수량    =SUMIFS($L$4:$L$13,$K$4:$K$13,"발주*")
+품절 건수    =COUNTIF($K$4:$K$13,"발주·품절")
+과재고 건수  =COUNTIF($K$4:$K$13,"과재고")
+
+발주 알림      =IF(G4&lt;I4,"오늘 발주","")
+안전재고 경고  =IF(G4&lt;H4,"안전재고 미달","")
+12월 입고합계  =SUMIFS(입출고!$F:$F,입출고!$C:$C,$A4,입출고!$D:$D,"입고",입출고!$A:$A,"&gt;="&amp;DATE(2026,12,1))</code></pre>
+    <ul>
+      <li><b><code>LEFT(K4,2)="발주"</code>로 써야 합니다.</b> <code>=IF(K4="발주",…)</code>로 쓰면 <b>품절 줄만 발주량이 비어</b> 가장 급한 줄을 놓칩니다.</li>
+      <li><b><code>"발주*"</code>는 품절까지 함께 셈니다.</b> <code>COUNTIF</code>·<code>SUMIFS</code>의 별표는 아무 글자나 받으므로 ‘발주’와 ‘발주·품절’이 둘 다 잡힙니다.</li>
+      <li><b>판정 열에 조건부 서식을 겁니다.</b> <code>=$K4="발주"</code>를 빨강, <code>=$K4="과재고"</code>를 노랑으로 두면 위 10줄이 눈으로 걸러집니다.</li>
+      <li><b>표준편차는 기록 4주 이상일 때만.</b> <code>STDEV.S</code>는 값이 1개뿐이면 오류가 납니다. 기록이 짧으면 일수법(2장 ②)으로 시작하세요.</li>
+    </ul>
+
+    <h2 id="rule">7. 처음 30일 운영 규칙 5가지</h2>
     <ol class="flow">
       <li><b>매주 같은 요일에 갱신한다</b> 요일이 바뀌면 판매량 구간이 어긋나 비교가 안 됩니다. 월요일 오전처럼 고정된 시간을 정합니다.</li>
       <li><b>품절일 표시 칸을 따로 둔다</b> 판매 기록 옆에 “품절” 표시를 남기고 <code>AVERAGEIF</code>로 제외합니다.</li>
@@ -273,8 +341,9 @@ E9  판정             =IF(E8&lt;E7,"발주","대기")
       <li><b>마감한 달은 값으로 고정한다</b> 지난달 시트를 수식으로 참조하면, 나중에 그 달 숫자가 바뀌어 과거 기록을 못 믿게 됩니다.</li>
       <li><b>판정 사유를 한 줄로 남긴다</b> “발주 / 왜”를 같이 적으면 3개월 뒤에도 같은 판단을 반복할 수 있습니다.</li>
     </ol>
+    <p class="small">매월 마지막 주에는 주문·정산·재고를 함께 보세요. 빠뜨리기 쉬운 6항목을 <a href="/checklist.html" data-goatcounter-click="guide-inventory-excel/checklist" data-goatcounter-title="월말 주문·정산·재고 점검 6항목">무료 체크리스트</a>로 묶어 두었습니다.</p>
 
-    <h2 id="mistake">7. 자주 하는 실수 5가지</h2>
+    <h2 id="mistake">8. 자주 하는 실수 5가지</h2>
     <div class="tablewrap">
       <table>
         <thead><tr><th>실수</th><th>결과</th><th>바로잡는 법</th></tr></thead>
@@ -288,7 +357,7 @@ E9  판정             =IF(E8&lt;E7,"발주","대기")
       </table>
     </div>
 
-    <h2 id="limit">8. 엑셀의 한계와 넘어갈 시점</h2>
+    <h2 id="limit">9. 엑셀의 한계와 넘어갈 시점</h2>
     <p>엑셀은 충분히 강합니다. 다만 아래 중 <b>두 개 이상</b>에 해당하면 자동화를 검토할 시점입니다.</p>
     <ul>
       <li>판매 채널이 2곳 이상이고, 채널마다 파일 모양이 다르다</li>
@@ -302,27 +371,84 @@ E9  판정             =IF(E8&lt;E7,"발주","대기")
     <p>
       “재고관리 프로그램”으로 검색해서 비교하고 있다면, 먼저 <b>무엇이 문제인지</b>를 나눠 보세요.
       프로그램은 대개 <b>입력·조회 화면</b>을 제공하고, 엑셀은 <b>계산 규칙을 내가 정하는</b> 쪽입니다.
-      문제가 “입력이 불편하다”이면 프로그램이, “우리 회사 기준으로 판단해야 한다”이면 엑셀이 먼저 맞습니다.
+      문제가 “여럿이 같이 입력·조회해야 한다”이면 프로그램이, “우리 회사 기준으로 판단해야 한다”이면 엑셀이 먼저 맞습니다.
+      비용·유지관리·맞는 규모는 <a href="#program" data-goatcounter-click="guide-inventory-excel/program" data-goatcounter-title="재고관리 프로그램 비교">10장에서 숫자로 비교</a>했습니다.
+    </p>
+
+    <h2 id="program">10. 재고관리 프로그램 비교 — 엑셀·SaaS·맞춤 자동화</h2>
+    <p>
+      “재고관리 프로그램”으로 검색해 비교하고 있다면, 먼저 <b>무엇이 문제인지</b>를 나눠야 합니다.
+      프로그램은 대개 <b>입력·조회 화면</b>을 제공하고, 엑셀은 <b>계산 규칙을 내가 정하는</b> 쪽입니다.
+      문제가 “여럿이 같이 입력·조회해야 한다”이면 프로그램이, “우리 기준으로 판단해야 한다”이면 엑셀이 먼저 맞습니다.
     </p>
     <div class="tablewrap">
       <table>
-        <thead><tr><th>방식</th><th>잘 맞는 상황</th><th>남는 일</th></tr></thead>
+        <thead><tr><th>방식</th><th>비용</th><th>유지관리</th><th>맞는 규모</th></tr></thead>
         <tbody>
-          <tr><td>엑셀·구글시트</td><td>판단 기준이 우리 회사에만 있는 경우, 품목이 수십~수백 개</td><td>채널 파일 붙여넣기, 수식 관리</td></tr>
-          <tr><td>재고관리 프로그램</td><td>입력·조회·바코드·다창고처럼 화면이 필요한 경우</td><td>도입 비용(대개 구매 또는 월 이용료), 기능에 맞춰 업무를 바꾸는 일</td></tr>
-          <tr><td>엑셀 + 자동 수집</td><td>채널이 여러 곳이고 매일 아침 맞춰야 하는 경우</td><td>초기 세팅, 채널 양식 변경 대응</td></tr>
+          <tr><td><b>엑셀 재고표</b></td><td>도구 0원.<br>만드는 시간 + 주 1회 갱신</td><td>수식·붙여넣기를 내가 관리. 채널 양식이 바뀌면 직접 고침</td><td>품목 수십~수백, 채널 1~2곳, 판단 기준이 우리 회사에만 있음</td></tr>
+          <tr><td><b>재고관리 프로그램</b><br><span class="small">SaaS·ERP</span></td><td>월 0~5만원대<br>(무료 플랜 있음)<br>쇼핑몰 통합관리는 월 15만원~</td><td>서버·백업·업데이트는 업체가. 대신 기능·한도에 업무를 맞춤</td><td>바코드·다창고·여러 사람 입력, 채널 3곳 이상, 월 주문 수천 건</td></tr>
+          <tr><td><b>맞춤 자동화</b><br><span class="small">시트 + 수집</span></td><td>한 번 세팅 + 양식 바뀔 때</td><td>사람 손은 줄지만 세팅한 사람이 없으면 멈춤</td><td>채널 파일 모양이 제각각, 매일 아침 판정·알림이 필요</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small">프로그램 가격·기능은 제품마다 달라 이 글에서 숫자로 비교하지 않습니다. 도입 전에 “우리 기준을 그대로 넣을 수 있는가”와 “채널 파일을 자동으로 받아오는가” 두 가지만 확인해도 판단이 빨라집니다.</p>
+    <p class="small">
+      가격은 2026-12-12에 각사 공개 요금 안내에서 확인한 값이고, 아래 금액은 모두 <b>부가세 별도</b>입니다. 제품·요금제·환율에 따라 달라집니다.
+      박스히어로 비즈니스 플랜 월 $30(연 결제 시 월 $24 상당, 품목 1,000·멤버 3·위치 3), 개인 플랜은 품목 100개까지 무료.
+      이카운트 ERP는 가입비 20만원 + 월 4만원(사용자 수 무제한). 얼마에요는 월 3만 5천~3만 9천원대.
+      쇼핑몰 통합관리(사방넷)는 싱글 월 15만원 + 가입비 10만원(월 주문 2,000건 기준)입니다.
+    </p>
+    <h3>1년 총비용으로 바꿔 보기</h3>
+    <p>월 이용료만 보면 싸 보여도 가입비가 붙습니다. 지금 손으로 맞추는 시간과 같은 단위로 바꿔 보세요.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>선택</th><th class="num">첫해(부가세 별도)</th><th>같은 돈의 시간</th></tr></thead>
+        <tbody>
+          <tr><td>엑셀 재고표</td><td class="num">0원</td><td>대신 매주 갱신하는 시간</td></tr>
+          <tr><td>재고 전용 SaaS<br><span class="small">가입비 20만 + 월 4만×12</span></td><td class="num">68만원</td><td>시급 15,000원이면 약 45시간</td></tr>
+          <tr><td>쇼핑몰 통합관리<br><span class="small">가입비 10만 + 월 15만×12</span></td><td class="num">190만원</td><td>시급 15,000원이면 약 127시간</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>도입 전에 확인할 3가지</h3>
+    <ol class="flow">
+      <li><b>우리 판단 기준을 그대로 넣을 수 있는가</b> 안전재고·재주문점·목표 재고일수를 <b>품목별로 다르게</b> 넣을 수 있어야 합니다. 한 값만 넣는 프로그램이면 그 값에 맞춰 과재고가 쌓입니다.</li>
+      <li><b>채널 파일을 자동으로 받아오는가</b> 판매자센터에서 사람이 내려받아 붙이는 구조라면, 프로그램을 사도 그 일은 남습니다. 연동(계정 연동·API)인지 확인하세요.</li>
+      <li><b>첫해 총비용이 지금 손작업보다 싼가</b> 월 4만원이면 시급 15,000원 기준 <b>월 2.7시간</b>을 아껴야 본전입니다. 그보다 적게 쓰고 있다면 엑셀을 먼저 다듬는 편이 낫습니다.</li>
+    </ol>
+    <div class="warn">
+      <b>프로그램을 사도 판단 기준은 남습니다</b>
+      안전재고를 며칠치로 잡을지, 목표 재고일수를 몇 일로 둘지는 어느 프로그램도 대신 정해 주지 않습니다.
+      도입 전에 <a href="#calc">2장의 계산식 3개</a>로 세 값부터 정해 두면, 프로그램에 넣을 값이 그대로 나옵니다.
+      내 파일로 어디가 문제인지 먼저 보려면 <a href="/diagnose.html" data-goatcounter-click="guide-inventory-excel/diagnose" data-goatcounter-title="내 파일 1개로 1쪽 진단">무료 진단</a>을 쓰세요.
+    </div>
+    <div class="note">
+      <b>돈을 내기 전에, 지금 숫자가 맞는지부터</b>
+      프로그램을 사도 <b>입력된 숫자가 틀리면 틀린 채로 빨라집니다</b>. 재고는 맞는데 정산 금액이 계산과 다르거나, 반대로 정산은 맞는데 재고가 안 맞는다면 그 원인부터 가르는 편이 안전합니다. 파일 앞 10줄이면 확인됩니다.
+      <a href="/#free10" data-goatcounter-click="guide-inventory-excel/free10-mid" data-goatcounter-title="앞 10줄 무료 대조">앞 10줄 무료 대조(무료 · 영업일 하루) →</a>
+    </div>
 
-    <h2 id="free">9. 무료 도구·상품 안내</h2>
+    <h2 id="free10">11. 재고와 정산이 어긋날 때 — 앞 10줄 무료 대조</h2>
+    <p>
+      재고 수량은 맞는데 정산 금액이 계산과 다르면, 원인은 대개 재고표가 아니라 <b>수수료·부가세·반품 시점</b>에 있습니다.
+      반대로 정산은 맞는데 재고가 안 맞으면 <b>입출고 누락·미출고</b>가 원인입니다. 이 둘을 먼저 가르는 것이 순서입니다.
+    </p>
+    <ul>
+      <li><b>보내는 것</b> — 주문·정산 파일의 <b>앞 10줄만</b>, 이름·연락처·주소를 가린 사본. 계산에 쓰는 값은 주문번호·결제금액·정산일·입금액·수수료 다섯 가지입니다.</li>
+      <li><b>받는 것</b> — 차이가 나는 줄과 <b>차이 금액·이유·확인할 위치</b>를 적은 1쪽. 문제가 없으면 “이 10줄에서는 특이사항 없음”이라고 먼저 말합니다.</li>
+      <li><b>비용·기간</b> — 무료, 영업일 하루. 결과를 보낸 뒤 파일은 파기합니다.</li>
+    </ul>
+    <div class="rgrid">
+      <a class="rcard" href="/#free10" data-goatcounter-click="guide-inventory-excel/free10" data-goatcounter-title="앞 10줄 무료 대조 신청"><div class="k">무료 · 영업일 하루</div><div class="t">재고·정산 파일 앞 10줄 무료 대조 — 차이 나는 줄만 받기</div></a>
+      <a class="rcard" href="/img/free10/sample-free10-report.webp" target="_blank" rel="noopener" data-goatcounter-click="guide-inventory-excel/free10-sample" data-goatcounter-title="무료 10줄 결과표 샘플 크게 보기"><div class="k">결과표 샘플</div><div class="t">받는 1쪽이 어떻게 생겼는지 먼저 보기</div></a>
+    </div>
+
+    <h2 id="free">12. 무료 도구·상품 안내</h2>
     <p>아래 도구는 파일을 서버로 보내지 않고 브라우저 안에서만 계산합니다.</p>
     <div class="rgrid" style="margin-bottom:18px">
-      <a class="rcard" href="/margin.html"><div class="k">무료 계산기</div><div class="t">재고를 들고 갈 때 마진이 남는지 계산</div></a>
-      <a class="rcard" href="/checklist.html"><div class="k">무료 체크리스트</div><div class="t">월말 주문·정산·재고 점검 6항목</div></a>
-      <a class="rcard" href="/try.html#orders"><div class="k">무료 체험</div><div class="t">내 주문 파일로 미정산·차액 의심 건 확인</div></a>
-      <a class="rcard" href="/diagnose.html"><div class="k">무료 진단</div><div class="t">내 재고·주문 파일 1개로 1쪽 진단</div></a>
+      <a class="rcard" href="/margin.html" data-goatcounter-click="guide-inventory-excel/margin-calc" data-goatcounter-title="무료 마진 계산기"><div class="k">무료 계산기</div><div class="t">재고를 들고 갈 때 마진이 남는지 계산</div></a>
+      <a class="rcard" href="/checklist.html" data-goatcounter-click="guide-inventory-excel/checklist-tool" data-goatcounter-title="월말 주문·정산·재고 점검 6항목"><div class="k">무료 체크리스트</div><div class="t">월말 주문·정산·재고 점검 6항목</div></a>
+      <a class="rcard" href="/try.html#orders" data-goatcounter-click="guide-inventory-excel/try" data-goatcounter-title="내 주문 파일로 무료 체험"><div class="k">무료 체험</div><div class="t">내 주문 파일로 미정산·차액 의심 건 확인</div></a>
+      <a class="rcard" href="/diagnose.html" data-goatcounter-click="guide-inventory-excel/diagnose-card" data-goatcounter-title="내 재고·주문 파일 1개로 1쪽 진단"><div class="k">무료 진단</div><div class="t">내 재고·주문 파일 1개로 1쪽 진단</div></a>
     </div>
 
     <div class="cta">
@@ -341,15 +467,17 @@ E9  판정             =IF(E8&lt;E7,"발주","대기")
         </table>
       </div>
       <div class="btns">
-        <a class="btn p" href="mailto:212000@naver.com?subject=%5B%EC%9E%AC%EA%B3%A0%20%EC%9E%90%EB%8F%99%ED%99%94%5D%20%EB%AC%B8%EC%9D%98">문의하기 (212000@naver.com)</a>
-        <a class="btn s" href="/checklist.html">무료 체크리스트 보기</a>
-        <a class="btn s" href="/try.html#orders">무료 체험</a>
-        <a class="btn s" href="/diagnose.html">무료 진단</a>
+        <a class="btn p" href="/#free10" data-goatcounter-click="guide-inventory-excel/free10-cta" data-goatcounter-title="앞 10줄 무료 대조">앞 10줄 무료 대조</a>
+        <a class="btn s" href="mailto:212000@naver.com?subject=%5B%EC%9E%AC%EA%B3%A0%20%EC%9E%90%EB%8F%99%ED%99%94%5D%20%EB%AC%B8%EC%9D%98">문의하기 (212000@naver.com)</a>
+        <a class="btn s" href="/try.html#orders" data-goatcounter-click="guide-inventory-excel/try-cta" data-goatcounter-title="내 주문 파일로 무료 체험">무료 체험</a>
+        <a class="btn s" href="/checklist.html" data-goatcounter-click="guide-inventory-excel/checklist-cta" data-goatcounter-title="무료 6항목 체크리스트">무료 체크리스트</a>
+        <a class="btn s" href="/diagnose.html" data-goatcounter-click="guide-inventory-excel/diagnose-cta" data-goatcounter-title="1분 셀프 진단">무료 진단</a>
+        <a class="btn s" href="/seller.html" data-goatcounter-click="guide-inventory-excel/seller-cta" data-goatcounter-title="맞춤 세팅 범위 보기">맞춤 세팅 범위</a>
       </div>
       <p class="small" style="margin-top:12px">재고 수량 자체를 대신 관리하지는 않습니다. 파일을 합치고 판단 기준을 세우는 부분을 돕습니다.</p>
     </div>
 
-    <h2 id="faq">10. 자주 묻는 질문</h2>
+    <h2 id="faq">13. 자주 묻는 질문</h2>
     <details>
       <summary>안전재고는 며칠치로 잡으면 되나요?</summary>
       <p>기록이 한두 달뿐이면 ‘하루 평균 × 여유 일수’로 시작해도 됩니다. 4주 이상 쌓이면 표준편차법이 과재고를 줄입니다. 같은 하루 평균 5개라도 4~6개씩 고르게 팔리는 상품과 0개·12개를 오가는 상품은 필요한 여유분이 다릅니다.</p>
@@ -363,8 +491,16 @@ E9  판정             =IF(E8&lt;E7,"발주","대기")
       <p>매출 상위 상품 95~98%, 보통 90~95%, 느린 상품은 90% 이하가 일반적입니다. 95%에서 99%로 올리면 안전재고가 크게 늘어나므로 전체를 한 값으로 잡지 않는 편이 좋습니다.</p>
     </details>
     <details>
-      <summary>엑셀의 한계는 언제 오나요?</summary>
+      <summary>엑셀로 재고 관리하다가 한계는 언제 오나요?</summary>
       <p>채널이 2곳 이상이고 매일 아침 재고를 맞춰야 할 때입니다. 붙여넣는 시간이 계산 시간보다 길어지고, 그 과정에서 중복·누락이 생깁니다.</p>
+    </details>
+    <details>
+      <summary>재고관리 프로그램은 무료로도 쓸 수 있나요?</summary>
+      <p>재고 전용 SaaS에는 품목 100개 안팎까지 무료로 쓰는 플랜이 있습니다(박스히어로 개인 플랜 등). 다만 바코드 라벨 인쇄·위치 관리·구매/판매 기록 같은 기능이 빠지거나 이력 조회 기간이 짧은 경우가 많습니다. 품목이 100개를 넘거나 창고가 둘 이상이면 유료로 넘어가고, 그때 월 3만~5만원대가 기준선입니다. ERP형은 가입비가 따로 붙습니다.</p>
+    </details>
+    <details>
+      <summary>엑셀과 프로그램에 같은 기준을 넣을 수 있나요?</summary>
+      <p>넣을 수 있습니다. 안전재고·재주문점·목표 재고일수를 품목별 값으로 두는 구조라면 엑셀이든 프로그램이든 같은 판단이 나옵니다. 문제는 그 값을 누가 정하느냐입니다. 프로그램은 계산식을 주지만 며칠치로 잡을지는 정해 주지 않으므로, 도입 전에 이 글의 계산식으로 세 값을 먼저 정해 두는 편이 좋습니다.</p>
     </details>
 
     <h2 id="source">출처</h2>
@@ -373,8 +509,15 @@ E9  판정             =IF(E8&lt;E7,"발주","대기")
       <li>Microsoft 지원 — NORM.S.INV(표준정규분포의 역함수) — https://support.microsoft.com/ko-kr/office/norm-s-inv-함수</li>
       <li>안전재고·재주문점 공식의 표준 서술(서비스 수준 계수 1.28·1.65·2.05·2.33) — 비즈비안 https://bizvian.com/reorder-point-safety-stock/ · 로지스티보 https://logistivo.com/ko/safety-stock-formula-reorder-point-calculator-eoq (2차 정리, 2026-12-10 열람)</li>
       <li>시트 3분할·수식 구성 참고 — 팩토리노트 https://factory-note.com/excel-inventory-management/ (2차 정리, 2026-12-10 열람)</li>
+      <li>재고관리 프로그램 요금 — 박스히어로 요금 안내 https://www.boxhero.io/ko/pricing · 이카운트 가격정책 https://www.ecount.com/kr/ecount/join/pricing · 아이퀘스트 얼마에요 요금 https://www.iquest.co.kr/products/erp_ulma_02.do · 사방넷 요금 안내 https://sabangnet.co.kr (2026-12-12 열람, 금액은 부가세 별도)</li>
     </ul>
 
+    <div class="rgrid" style="margin-bottom:18px">
+      <a class="rcard" href="/#free10" data-goatcounter-click="guide-inventory-excel/free10-rcard" data-goatcounter-title="앞 10줄 무료 대조"><div class="k">무료 10줄 대조</div><div class="t">파일 앞 10줄만 보내 차이 나는 줄 1쪽 받기</div></a>
+      <a class="rcard" href="/try.html#orders" data-goatcounter-click="guide-inventory-excel/try-rcard" data-goatcounter-title="내 주문 파일로 무료 체험"><div class="k">무료 체험</div><div class="t">파일이 서버로 가지 않고 브라우저에서 대조</div></a>
+      <a class="rcard" href="/diagnose.html" data-goatcounter-click="guide-inventory-excel/diagnose-rcard" data-goatcounter-title="내 파일 1개로 1쪽 진단"><div class="k">무료 진단</div><div class="t">내 재고·주문 파일 1개로 1쪽 진단</div></a>
+      <a class="rcard" href="/checklist.html" data-goatcounter-click="guide-inventory-excel/checklist-rcard" data-goatcounter-title="자동화 전 점검 6항목"><div class="k">무료 체크리스트</div><div class="t">월말 주문·정산·재고 점검 6항목</div></a>
+    </div>
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
       <div class="rgrid">
@@ -390,10 +533,11 @@ E9  판정             =IF(E8&lt;E7,"발주","대기")
 
 <footer>
   <div class="wrap">
-    <div>표시된 금액은 부가세 포함 금액입니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
+    <div>홈페이지 상품 금액은 부가세 포함입니다. 10장에 적은 외부 프로그램 가격은 각사 공개 기준이며 부가세 별도입니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
     <div class="demo-note">
-      <b>이 글의 숫자에 대하여</b> — 하루 5개·표준편차 2개·리드타임 7일·서비스 수준 95%는 계산 과정을 보여 주기 위한 <b>예시</b>입니다.
+      <b>이 글의 숫자에 대하여</b> — 하루 5개·표준편차 2개·리드타임 7일·서비스 수준 95%·품목 10줄(가용재고·안전재고·재주문점·발주량)은 계산 과정을 보여 주기 위한 <b>예시</b>입니다.
       실제 안전재고·발주량은 상품마다 다르고, 이 글은 그 값을 보장하지 않습니다.
+      외부 프로그램 가격은 2026-12-12 공개 요금 기준이며 요금제·환율에 따라 달라집니다.
       서비스 수준 계수는 표준정규분포 표준값이며, 회계·세무 자문이 아닙니다.
       문의 <a href="mailto:212000@naver.com">212000@naver.com</a>
     </div>
