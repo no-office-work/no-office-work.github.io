@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <title>스마트스토어·쿠팡 정산 금액이 내 계산과 다른 이유 5가지</title>
-<meta name="description" content="수수료 부가세 10%, 배송비 정산 시점, 쿠폰·할인 분담, 반품·교환 차감, 정산 주기와 기준일. 스마트스토어와 쿠팡 정산서의 금액이 내 엑셀 계산과 어긋나는 5가지 이유와, 정산서에서 확인할 항목을 순서대로 정리했습니다. 무료 마진 계산기와 정산 대조 엑셀 포함.">
+<meta name="description" content="수수료 부가세 10%, 배송비 정산 시점, 쿠폰·할인 분담, 반품·교환 차감, 정산 주기와 기준일. 스마트스토어와 쿠팡 정산서의 금액이 내 엑셀 계산과 어긋나는 5가지 이유와, 정산서에서 확인할 항목을 순서대로 정리했습니다. 실전 10줄에서 갈라진 3줄, 무료 마진 계산기와 정산 대조 엑셀 포함.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/margin-settlement.html">
 
 <meta property="og:type" content="article">
@@ -26,6 +26,48 @@
 <meta name="twitter:description" content="수수료 부가세 10%, 배송비 정산 시점, 쿠폰·할인 분담, 반품 차감, 정산 주기. 정산서에서 확인할 순서.">
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <link rel="stylesheet" href="guide.css">
+<style>
+.toc{list-style:none;margin:0 0 18px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+h2[id]{scroll-margin-top:78px}
+/* 2026-12-13 무료 10줄 — 받으시는 결과표 미리보기 (#free10) */
+#free10{scroll-margin-top:80px}
+.f10prev{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:center;
+  margin:0 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px 22px}
+.f10prev-k{margin:0;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--brand)}
+.f10prev-k span{font-weight:700;letter-spacing:0;color:var(--mut);margin-left:7px}
+.f10prev h3{margin:8px 0 0;font-size:16.5px;letter-spacing:-.4px;line-height:1.42;color:#f2f6f9;font-weight:700}
+.f10prev ul{margin:11px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--body);line-height:1.6}
+.f10prev li{position:relative;padding:6px 0 6px 15px;border-top:1px solid #1b232b}
+.f10prev li:first-child{border-top:0;padding-top:0}
+.f10prev li:first-child::before{top:6px}
+.f10prev li::before{content:"";position:absolute;left:2px;top:14px;width:4px;height:4px;border-radius:50%;background:var(--brand)}
+.f10prev-note{margin:11px 0 0;font-size:11.5px;color:var(--mut);line-height:1.6}
+.f10prev .tlink{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--brand);
+  text-decoration:none;border-bottom:1px solid rgba(74,222,128,.35)}
+.f10prev-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:12px 0 0}
+.f10prev-links .tlink{margin-top:0}
+.f10prev .tlink.sub{color:var(--mut);border-bottom-color:#2f3843;font-weight:600;font-size:12.5px}
+.f10prev-shot{position:relative;display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:#0f141a;text-decoration:none;box-shadow:0 16px 36px rgba(0,0,0,.42);transition:border-color .15s}
+.f10prev-shot:hover{border-color:#3b4652}
+.f10prev-shot .shotbar{display:flex;align-items:center;gap:7px;padding:8px 11px;background:#151c23;border-bottom:1px solid #232b34;
+  font-size:10.5px;color:var(--mut);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f10prev-shot .dot{width:8px;height:8px;border-radius:50%;background:#3a4551;flex:0 0 auto}
+.f10prev-shot img{display:block;width:100%;height:auto}
+.f10prev-shot .zoom{position:absolute;right:8px;bottom:8px;padding:5px 9px;border-radius:7px;
+  background:rgba(8,16,12,.82);border:1px solid rgba(74,222,128,.45);color:#9fe8bb;
+  font-size:11px;font-weight:800;letter-spacing:-.1px}
+@media(max-width:720px){
+  .f10prev{grid-template-columns:1fr;gap:14px;padding:16px}
+  .f10prev-shot{order:-1}
+  .f10prev h3{font-size:15.5px}
+  .f10prev ul{margin-top:9px}
+}
+@media print{.f10prev{display:none!important}}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,7 +77,7 @@
       "headline": "스마트스토어·쿠팡 정산 금액이 내 계산과 다른 이유 5가지",
       "description": "수수료 부가세, 배송비 정산 시점, 쿠폰·할인 분담, 반품 차감, 정산 주기와 기준일 — 정산서 금액이 내 계산과 어긋나는 5가지 이유.",
       "datePublished": "2026-12-10",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-13",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {"@type": "Organization", "name": "우아", "url": "https://no-office-work.github.io/"},
@@ -83,6 +125,7 @@
     </p>
     <div class="meta">
       <span>✓ 2026-12-10 기준 공개 안내 확인</span>
+      <span>✓ 2026-12-13 실전 10줄 예시·무료 대조 추가</span>
       <span>✓ 스마트스토어 · 쿠팡</span>
       <span>✓ 읽는 데 약 10분</span>
     </div>
@@ -105,7 +148,22 @@
       확정 금액은 항상 <b>내 판매자센터 정산 화면</b>에서 확인하세요. 아래의 계산 예시는 설명을 위한 가상 값입니다.
     </p>
 
-    <h2>결론부터: 다섯 군데에서 어긋납니다</h2>
+    <h2 id="toc" style="margin-top:26px">목차</h2>
+    <ul class="toc">
+      <li><a href="#why">1. 결론부터 — 다섯 군데에서 어긋납니다</a></li>
+      <li><a href="#m1">2. 이유 1 — 공지된 수수료율에는 부가세가 빠져 있다</a></li>
+      <li><a href="#m2">3. 이유 2 — 배송비는 ‘마지막 상품’이 끝나야 정산된다</a></li>
+      <li><a href="#m3">4. 이유 3 — 쿠폰·할인·적립은 내 몫이 따로 있다</a></li>
+      <li><a href="#m4">5. 이유 4 — 반품·교환·취소는 다음 회차에서 깎인다</a></li>
+      <li><a href="#m5">6. 이유 5 — 기준일과 입금일이 다르고, 주기는 두 갈래다</a></li>
+      <li><a href="#sample">7. 실전 10줄 — 내 계산과 정산서가 갈라진 3줄</a></li>
+      <li><a href="#check">8. 내 계산과 정산서를 맞추는 5단계</a></li>
+      <li><a href="#tools">9. 무료 도구와 앞 10줄 대조</a></li>
+      <li><a href="#faq">10. 자주 묻는 질문</a></li>
+      <li><a href="#source">확인한 공개 자료</a></li>
+    </ul>
+
+    <h2 id="why">1. 결론부터 — 다섯 군데에서 어긋납니다</h2>
     <p>
       정산서를 읽는 순서는 <b>판매금액 → 수수료 → 부가세 → 할인·차감 → 입금액</b>입니다.
       내 계산과 틀어지는 자리도 이 순서 안에 다 있습니다.
@@ -124,7 +182,7 @@
       합계는 맞습니다. <strong>주문번호+상품코드 단위로 붙여서</strong> 차이가 나는 행만 보는 것이 유일하게 빠른 방법입니다.
     </div>
 
-    <h2 id="m1">이유 1 — 공지된 수수료율에는 부가세가 빠져 있다</h2>
+    <h2 id="m1">2. 이유 1 — 공지된 수수료율에는 부가세가 빠져 있다</h2>
     <p>
       가장 많이 어긋나는 자리입니다. 공지에 적힌 요율은 <b>부가세 제외 금액</b>인 경우가 많고,
       정산할 때는 부가세 10%가 더해집니다.
@@ -170,7 +228,7 @@
       정산서의 수수료를 평균으로 뭉뚱그리면 다음 달 예상이 또 틀립니다. 주문별로 어느 요율이 적용됐는지 확인하세요.
     </div>
 
-    <h2 id="m2">이유 2 — 배송비는 ‘마지막 상품’이 끝나야 정산된다</h2>
+    <h2 id="m2">3. 이유 2 — 배송비는 ‘마지막 상품’이 끝나야 정산된다</h2>
     <p>
       고객이 배송비 3,000원을 냈는데 이번 정산에 안 보이는 경우, 대개 같은 주문의 다른 상품이 아직 구매확정 전입니다.
       스마트스토어는 <b>주문번호 안의 모든 상품이 종료(구매확정·반품완료·교환완료)된 다음 영업일</b>에 배송비를 정산합니다.
@@ -197,7 +255,7 @@
       <a href="/margin.html">무료 마진 계산기 열기 →</a>
     </div>
 
-    <h2 id="m3">이유 3 — 쿠폰·할인·적립은 내 몫이 따로 있다</h2>
+    <h2 id="m3">4. 이유 3 — 쿠폰·할인·적립은 내 몫이 따로 있다</h2>
     <p>
       “할인해서 팔았으니 그만큼 덜 들어오겠지”에서 끝나면 안 됩니다. 누가 부담한 할인인지에 따라
       <b>매출도, 수수료 기준금액도</b> 달라집니다.
@@ -223,7 +281,7 @@
       “수수료가 왜 이렇게 크지” 싶을 때 원인이 되기도 합니다.
     </p>
 
-    <h2 id="m4">이유 4 — 반품·교환·취소는 다음 회차에서 깎인다</h2>
+    <h2 id="m4">5. 이유 4 — 반품·교환·취소는 다음 회차에서 깎인다</h2>
     <p>
       반품이 많았던 주는 정산서가 매출보다 훨씬 적게 찍힙니다. 어떤 항목이 어느 시점에 빠지는지가 핵심입니다.
     </p>
@@ -245,7 +303,7 @@
       지급을 멈추게 합니다. 화면에 사유가 안 보이면 주문번호와 회차를 적어 판매자 문의로 확인하는 편이 빠릅니다.
     </div>
 
-    <h2 id="m5">이유 5 — 기준일과 입금일이 다르고, 주기는 두 갈래다</h2>
+    <h2 id="m5">6. 이유 5 — 기준일과 입금일이 다르고, 주기는 두 갈래다</h2>
     <p>
       “이번 달에 팔았는데 왜 안 들어왔지”의 답은 대부분 날짜입니다. 정산서에는 최소 네 개의 날짜가 나옵니다.
     </p>
@@ -280,7 +338,66 @@
       정산금으로 신고하면 매출 과소신고가 됩니다. 이 글은 세무 자문이 아니므로, 신고 금액은 세무사와 확인하세요.
     </div>
 
-    <h2 id="check">내 계산과 정산서를 맞추는 5단계</h2>
+    <h2 id="sample">7. 실전 10줄 — 내 계산과 정산서가 갈라진 3줄</h2>
+    <p>
+      이유 1~6이 정산서에서 어떤 모습으로 나타나는지, 주문 10줄로 확인합니다. 아래는 <b>가상 데이터</b>이고
+      계산 기준은 이 글 앞부분과 같습니다 — 주정산 <b>70%</b>, 판매수수료에 <b>부가세 10%</b>, 배송비에도 결제수수료 3.3%.
+      카테고리 요율은 예시값(주방용품 10.8% · 생활·가전 7.8%)입니다. 실제 요율은 카테고리·계약에 따라 다릅니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>#</th><th class="num">판매액</th><th class="num">내 계산</th><th class="num">정산서</th><th>차이 · 판정</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="num">24,500</td><td class="num">15,112</td><td class="num">15,112</td><td><span class="tag">일치</span> 0</td></tr>
+          <tr><td>2</td><td class="num">18,900</td><td class="num">13,689</td><td class="num">13,689</td><td><span class="tag">일치</span> 0</td></tr>
+          <tr><td>3</td><td class="num">32,900</td><td class="num">21,054</td><td class="num">—</td><td><span class="tag r">미정산</span> −21,054</td></tr>
+          <tr><td>4</td><td class="num">19,900</td><td class="num">12,275</td><td class="num">9,275</td><td><span class="tag a">차액</span> −3,000</td></tr>
+          <tr><td>5</td><td class="num">15,900</td><td class="num">12,206</td><td class="num">12,206</td><td><span class="tag">일치</span> 0</td></tr>
+          <tr><td>6</td><td class="num">24,900</td><td class="num">15,935</td><td class="num">15,935</td><td><span class="tag">일치</span> 0</td></tr>
+          <tr><td>7</td><td class="num">26,700</td><td class="num">17,086</td><td class="num">16,470</td><td><span class="tag a">수수료 과다</span> −616</td></tr>
+          <tr><td>8</td><td class="num">23,900</td><td class="num">15,295</td><td class="num">15,295</td><td><span class="tag">일치</span> 0</td></tr>
+          <tr><td>9</td><td class="num">38,900</td><td class="num">—</td><td class="num">—</td><td><span class="tag g">제외</span> 취소완료</td></tr>
+          <tr><td>10</td><td class="num">8,900</td><td class="num">5,490</td><td class="num">5,489</td><td><span class="tag">일치</span> −1</td></tr>
+          <tr><td><b>합계</b></td><td class="num"><b>196,500</b></td><td class="num"><b>128,142</b></td><td class="num"><b>103,471</b></td><td><b>−24,671</b> · 확인 3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      2·5번 줄은 고객 배송비 3,000원이 더해진 주문입니다(판매액 열은 상품 금액만).
+      합계 판매액 196,500원은 취소된 9번 줄을 빼고 구매확정 9줄을 더한 값입니다.
+    </p>
+    <p>
+      합계 차이는 <b>24,671원</b>입니다. 그런데 이 숫자는 “어딘가 24,671원이 틀렸다”는 뜻이 아닙니다 —
+      <b>정산서에 없는 줄(21,054) + 금액이 다른 줄(3,000) + 수수료율이 다른 줄(616) + 반올림 1원</b>이 더해진 값입니다.
+      그래서 총액 견주기로는 원인을 찾을 수 없고, <b>줄 단위로 붙여야 합니다</b>(이 글 서두의 tip).
+    </p>
+
+    <h3>걸린 3줄 — 원인은 이유 1·2·5 안에 있습니다</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>줄</th><th>표에 보이는 것</th><th>확인할 곳</th></tr></thead>
+        <tbody>
+          <tr><td>3번<br>미정산</td><td>구매확정인데 정산서에 주문번호가 없음. 아직 안 들어온 금액 21,054원</td><td>다음 회차로 넘어갔는지(<b>이유 5</b>), 상태가 취소·반품으로 바뀌었는지(<b>이유 4</b>) — 판매자센터 정산 내역에서 주문번호로 조회</td></tr>
+          <tr><td>4번<br>차액 3,000</td><td>지급액이 계산보다 정확히 3,000원 적음</td><td>배송비 포함 여부, 쿠폰·할인 반영(<b>이유 2·3</b>). 원인은 단정하지 않고 정산 내역에서 확인</td></tr>
+          <tr><td>7번<br>수수료 616</td><td>판매수수료가 3,172원, 계산은 2,291원 — 881원 차이</td><td>881원의 70%가 지급액에서 빠진 616원. 요율을 역산하면 정산서 11.88%(부가세 포함 10.8%), 계산 8.58%(7.8%) — <b>이유 1</b>의 역산 방법</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      3번 줄의 계산: 32,900 − 2,823(수수료) = 30,077 → 70% = <b>21,054원</b>.
+      7번 줄: 26,700 × 11.88% = 3,172원(정산서) vs 26,700 × 8.58% = 2,291원(계산).
+      10번 줄의 1원 차이는 허용 오차(100원) 안이라 “일치”로 봤습니다 — 채널의 반올림·버림 방식에 따라 1~2원은 생깁니다.
+      차액의 원인은 단정하지 않았습니다. 7번 줄도 오류일 수도, 아닐 수도 있으니 카테고리·계약 요율과 마케팅 수수료가 섞였는지를 판매자센터에서 확인하세요.
+    </p>
+    <div class="tip">
+      <b>내 정산서 10줄을 그대로 보내주시면</b>
+      같은 방식으로 걸린 줄만 짚어 드립니다 —
+      <a href="/#free10" data-goatcounter-click="guide-margin-settlement/free10-mid" data-goatcounter-title="앞 10줄 무료 대조 — 정산서 기준">앞 10줄 무료 대조</a>(무료 · 영업일 하루 · 1인 1회).
+      이름·연락처·주소는 지우셔도 되고, 10줄 밖은 계산하지 않습니다.
+      주문번호로 붙이는 절차부터 익히려면 <a href="/guides/smartstore-settlement-reconcile.html" data-goatcounter-click="guide-margin-settlement/reconcile" data-goatcounter-title="정산내역 대조 가이드 — 주문번호로 붙이기">정산내역 대조 가이드</a>를 보세요.
+    </div>
+
+    <h2 id="check">8. 내 계산과 정산서를 맞추는 5단계</h2>
     <ol class="flow">
       <li><b>기준일을 먼저 맞춘다</b> 주문일이 아니라 구매확정일(또는 정산기준일)로 기간을 자릅니다. 이 한 줄만 고쳐도 절반은 맞습니다.</li>
       <li><b>수수료를 요율별로 나눈다</b> 판매수수료·결제수수료·마케팅 수수료를 한 덩어리로 보지 말고, 각각 요율과 부가세를 따로 적습니다.</li>
@@ -289,13 +406,13 @@
       <li><b>행 단위로 붙인다</b> <code>주문번호 + 상품코드</code>를 키로 정산서와 주문 파일을 왼쪽 조인합니다. 허용 오차(예: 10원)를 넘는 행만 사람이 봅니다.</li>
     </ol>
 
-    <h2 id="tools">바로 써 볼 수 있는 무료 도구 2개</h2>
+    <h2 id="tools">9. 무료 도구와 앞 10줄 대조</h2>
     <div class="tablewrap">
       <table>
         <thead><tr><th>도구</th><th>무엇을 해 주나</th><th>한계</th></tr></thead>
         <tbody>
-          <tr><td><a href="/margin.html">마진 계산기</a></td><td>건당 순이익·실제 마진율·정산 실수령액·손익분기 광고비·월 목표 판매량</td><td>한 건 기준. 반품·쿠폰은 직접 넣어야 함</td></tr>
-          <tr><td><a href="/templates/settlement-sample.xlsx" download>정산 대조 엑셀</a></td><td>가상 20건으로 채널별 판매·수수료·입금·차액과 확인필요 건수를 수식으로 집계</td><td>11컬럼 통합 양식. 실제 내려받기 원본은 열을 맞춰야 함</td></tr>
+          <tr><td><a href="/margin.html" data-goatcounter-click="guide-margin-settlement/margin-calc" data-goatcounter-title="무료 마진 계산기">마진 계산기</a></td><td>건당 순이익·실제 마진율·정산 실수령액·손익분기 광고비·월 목표 판매량</td><td>한 건 기준. 반품·쿠폰은 직접 넣어야 함</td></tr>
+          <tr><td><a href="/templates/settlement-sample.xlsx" download data-goatcounter-click="guide-margin-settlement/xlsx" data-goatcounter-title="정산 대조 엑셀 받기">정산 대조 엑셀</a></td><td>가상 20건으로 채널별 판매·수수료·입금·차액과 확인필요 건수를 수식으로 집계</td><td>11컬럼 통합 양식. 실제 내려받기 원본은 열을 맞춰야 함</td></tr>
         </tbody>
       </table>
     </div>
@@ -304,10 +421,35 @@
       무료 엑셀은 <strong>수식 검증용 양식</strong>입니다. 스마트스토어 내려받기 파일(주문·정산이 따로 나옵니다)과
       쿠팡 Wing 원본은 컬럼 구성·날짜·금액 표기가 달라서, 그대로 넣으면 매번 복사하고 열을 맞추는 작업이 남습니다.
       <strong>원본 파일을 그대로 넣으면 자동으로 취합하고 정산 차액까지 뽑는 것이 49,000원 맞춤 세팅</strong>입니다.
-      <a href="/seller.html">셀러 자동화 안내 보기 →</a>
+      <a href="/seller.html" data-goatcounter-click="guide-margin-settlement/seller" data-goatcounter-title="셀러 자동화 안내 보기">셀러 자동화 안내 보기 →</a>
     </div>
 
-    <h2 id="faq">자주 묻는 질문</h2>
+    <div class="f10prev">
+      <div>
+        <p class="f10prev-k">무료 10줄 대조 <span>· 영업일 하루 · 1인 1회</span></p>
+        <h3>받으시는 결과표 1쪽 — 차이 나는 줄만</h3>
+        <ul>
+          <li>맞지 않는 줄만 — 미정산 · 차액 · 수수료 차이</li>
+          <li>줄마다 차이 금액과 이유 한 줄, 확인할 화면 위치까지</li>
+          <li>앞 10줄 전체 표(일치한 줄 포함)와 계산 기준</li>
+        </ul>
+        <p class="f10prev-note">주문 내역·정산서 앞 10줄만 보내주시면 됩니다. 10줄 밖은 계산하지 않고, 파일은 대조 후 파기합니다.</p>
+        <p class="f10prev-links">
+          <a class="tlink" href="/#free10" data-goatcounter-click="guide-margin-settlement/free10" data-goatcounter-title="앞 10줄 무료 대조 신청">앞 10줄 무료 대조 신청하기 →</a>
+          <a class="tlink sub" href="/img/free10/sample-free10-report.webp" target="_blank" rel="noopener" data-goatcounter-click="guide-margin-settlement/free10-sample-full" data-goatcounter-title="무료 10줄 결과표 — 전체 이미지">결과표 전체 크게 보기</a>
+        </p>
+      </div>
+      <a class="f10prev-shot" href="/img/free10/sample-free10-report.webp" target="_blank" rel="noopener"
+         data-goatcounter-click="guide-margin-settlement/free10-sample-preview" data-goatcounter-title="무료 10줄 결과표 샘플 — 크게 보기" aria-label="무료 10줄 대조 결과표 샘플 — 원본 크기로 새 창에서 보기">
+        <div class="shotbar"><span class="dot"></span><span class="dot"></span>
+          &nbsp;무료 10줄 대조 결과표 — 1쪽 (가상 데이터)</div>
+        <img src="/img/free10/sample-free10-report-thumb.webp" width="1000" height="871"
+             alt="무료 10줄 대조 결과표 샘플: 구매확정 판매금액 196,500원, 기대 지급액 128,142원, 정산서 지급액 103,471원, 확인 필요 3건(미정산 1·차액 1·수수료 차이 1). 그 아래에 미정산 21,054원·차액 3,000원·수수료 과다 616원 줄이 주문번호·상품명·판매금액·차이·판정과 함께 나옵니다." loading="lazy">
+        <span class="zoom">크게 보기</span>
+      </a>
+    </div>
+
+    <h2 id="faq">10. 자주 묻는 질문</h2>
     <details>
       <summary>수수료율 그대로 곱했는데 왜 금액이 다르죠?</summary>
       <p>공지에 적힌 판매수수료율은 대개 부가세 제외 금액입니다. 스마트스토어는 2025년 6월 2일 결제분부터 정산할 때 부가세를 포함한 요율(예: 표기 2.73% → 정산 3%)로 계산한다고 공지하고 있고, 쿠팡도 판매수수료에 부가세 10%가 별도로 붙습니다. 표기 요율에 1.1을 곱한 값으로 계산해 보세요. 다만 11번가 서비스이용료(7~13%)처럼 공지 자체가 부가세 포함인 채널도 있으니, 정산서 수수료를 판매가로 나눠 공지 요율과 같으면 포함, 1.1배면 별도로 판단하세요.</p>
@@ -330,10 +472,11 @@
       <h3>내 상품 기준으로 먼저 계산해 보세요</h3>
       <p>수수료에 부가세를 더한 실제 정산액과, 그 상태에서 남는 건당 이익·손익분기 광고비를 30초 안에 확인할 수 있습니다.</p>
       <div class="btns">
-        <a class="btn p" href="/margin.html">무료 마진 계산기</a>
-        <a class="btn s" href="/try.html#coupang">내 정산서로 무료 대조 체험</a>
-        <a class="btn s" href="/templates/settlement-sample.xlsx" download>정산 대조 엑셀 받기</a>
-        <a class="btn s" href="/checklist.html">무료 6항목 체크리스트</a>
+        <a class="btn p" href="/margin.html" data-goatcounter-click="guide-margin-settlement/margin-calc-cta" data-goatcounter-title="무료 마진 계산기">무료 마진 계산기</a>
+        <a class="btn s" href="/#free10" data-goatcounter-click="guide-margin-settlement/free10-cta" data-goatcounter-title="앞 10줄 무료 대조">앞 10줄 무료 대조</a>
+        <a class="btn s" href="/try.html#coupang" data-goatcounter-click="guide-margin-settlement/try-cta" data-goatcounter-title="내 정산서로 무료 대조 체험">내 정산서로 무료 대조 체험</a>
+        <a class="btn s" href="/templates/settlement-sample.xlsx" download data-goatcounter-click="guide-margin-settlement/xlsx-cta" data-goatcounter-title="정산 대조 엑셀 받기">정산 대조 엑셀 받기</a>
+        <a class="btn s" href="/checklist.html" data-goatcounter-click="guide-margin-settlement/checklist-cta" data-goatcounter-title="무료 6항목 체크리스트">무료 6항목 체크리스트</a>
       </div>
     </div>
 
@@ -349,13 +492,13 @@
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
       <div class="rgrid">
-        <a class="rcard" href="/guides/shipping-cost-calculation.html"><div class="k">배송비</div><div class="t">택배비가 계산되는 방식 — 크기·중량·권역</div></a>
-        <a class="rcard" href="/guides/return-cost.html"><div class="k">반품</div><div class="t">반품·교환 비용이 새는 곳 5가지</div></a>
-        <a class="rcard" href="/guides/excel-settlement.html"><div class="k">주문·정산</div><div class="t">주문·정산 엑셀 합칠 때 가장 많이 틀리는 3가지</div></a>
-        <a class="rcard" href="/guides/apps-script-trigger.html"><div class="k">자동 실행</div><div class="t">PC를 꺼 둬도 매일 아침 정산표가 메일로 오게 하기</div></a>
-        <a class="rcard" href="/guides/cs-classification.html"><div class="k">CS · 리뷰</div><div class="t">문의·리뷰 120건을 8가지 유형으로 자동 분류하는 법</div></a>
-        <a class="rcard" href="/margin.html"><div class="k">무료 도구</div><div class="t">셀러 마진·수수료 계산기</div></a>
-        <a class="rcard" href="/seller.html"><div class="k">셀러용</div><div class="t">스마트스토어·쿠팡 셀러 자동화 안내</div></a>
+        <a class="rcard" href="/guides/shipping-cost-calculation.html" data-goatcounter-click="guide-margin-settlement/shipping-cost-rcard" data-goatcounter-title="택배비가 계산되는 방식 — 크기·중량·권역"><div class="k">배송비</div><div class="t">택배비가 계산되는 방식 — 크기·중량·권역</div></a>
+        <a class="rcard" href="/guides/return-cost.html" data-goatcounter-click="guide-margin-settlement/return-cost-rcard" data-goatcounter-title="반품·교환 비용이 새는 곳 5가지"><div class="k">반품</div><div class="t">반품·교환 비용이 새는 곳 5가지</div></a>
+        <a class="rcard" href="/guides/excel-settlement.html" data-goatcounter-click="guide-margin-settlement/excel-settlement-rcard" data-goatcounter-title="주문·정산 엑셀 합칠 때 가장 많이 틀리는 3가지"><div class="k">주문·정산</div><div class="t">주문·정산 엑셀 합칠 때 가장 많이 틀리는 3가지</div></a>
+        <a class="rcard" href="/guides/apps-script-trigger.html" data-goatcounter-click="guide-margin-settlement/apps-script-rcard" data-goatcounter-title="PC를 꺼 둬도 매일 아침 정산표가 메일로 오게 하기"><div class="k">자동 실행</div><div class="t">PC를 꺼 둬도 매일 아침 정산표가 메일로 오게 하기</div></a>
+        <a class="rcard" href="/guides/cs-classification.html" data-goatcounter-click="guide-margin-settlement/cs-classification-rcard" data-goatcounter-title="문의·리뷰 120건을 8가지 유형으로 자동 분류하는 법"><div class="k">CS · 리뷰</div><div class="t">문의·리뷰 120건을 8가지 유형으로 자동 분류하는 법</div></a>
+        <a class="rcard" href="/margin.html" data-goatcounter-click="guide-margin-settlement/margin-rcard" data-goatcounter-title="셀러 마진·수수료 계산기"><div class="k">무료 도구</div><div class="t">셀러 마진·수수료 계산기</div></a>
+        <a class="rcard" href="/seller.html" data-goatcounter-click="guide-margin-settlement/seller-rcard" data-goatcounter-title="스마트스토어·쿠팡 셀러 자동화 안내"><div class="k">셀러용</div><div class="t">스마트스토어·쿠팡 셀러 자동화 안내</div></a>
       </div>
     </div>
   </div>
@@ -374,6 +517,7 @@
       <b>이 글의 수치에 대하여</b> — 요율·정산 기준은 2026-12-10에 확인한 네이버 스마트스토어 고객센터·네이버페이센터·쿠팡 마켓플레이스
       공개 안내를 바탕으로 정리한 일반 정보입니다. 계산 예시(29,900원·10.8% 등)는 설명을 위한 가상 값이며 실제 정산 금액이 아닙니다.
       실제 요율과 지급 일정은 판매자 등급·카테고리·계약에 따라 다르고 바뀔 수 있으니 판매자센터에서 확인하세요. 세무·회계 자문이 아닙니다.
+      7장의 10줄 표도 가상 값이며, 요율을 역산하면 실제 계약과 다를 수 있습니다.
     </div>
   </div>
 <p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
