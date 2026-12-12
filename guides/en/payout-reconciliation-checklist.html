@@ -33,6 +33,15 @@
 .toc a:hover{text-decoration:underline}
 body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","DejaVu Sans",sans-serif;word-break:normal}
 pre{white-space:pre-wrap}
+/* Free 10-row audit — conversion banner (2026-12-13) */
+.f10bar{border:1px solid rgba(74,222,128,.28);background:linear-gradient(120deg,rgba(74,222,128,.10),#141a20);border-radius:12px;padding:14px 16px;margin:18px 0 22px}
+.f10bar p{font-size:13.5px;line-height:1.65;color:#c8e7d3;margin:0 0 11px}
+.f10bar p:last-child{margin-bottom:0}
+.f10bar b{font-weight:800;color:#eaf7ef}
+.f10bar-b{display:flex;gap:8px;flex-wrap:wrap}
+.f10bar .btn{padding:10px 15px;font-size:13px}
+@media(max-width:560px){.f10bar-b .btn{flex:1 1 100%;justify-content:center}}
+@media print{.f10bar{background:#fff!important;border-color:#cdeee9!important}.f10bar p,.f10bar b{color:#134e4a!important}}
 </style>
 <script type="application/ld+json">
 {
@@ -43,7 +52,7 @@ pre{white-space:pre-wrap}
       "headline": "Payout reconciliation checklist — how to match marketplace payouts to your order log",
       "description": "A month-end procedure for Etsy, Shopify, Amazon and eBay sellers: which exports to download, why to match on order ID, the fee math per platform, seven codes, and a 12-step checklist.",
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-13",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "en-US",
       "author": {"@type": "Organization", "name": "no-office-work", "url": "https://no-office-work.github.io/en.html"},
@@ -73,10 +82,11 @@ pre{white-space:pre-wrap}
     <div class="navlinks">
       <a href="/en.html#how">How it works</a>
       <a href="/en.html#demo">Try it</a>
-      <a href="/en.html#pricing">Pricing</a>
+      <a href="/en.html#free10" data-goatcounter-click="guide-en-payout/nav-free10" data-goatcounter-title="Free 10-row payout audit">Free audit</a>
+      <a href="/en.html#pricing" data-goatcounter-click="guide-en-payout/nav-pricing" data-goatcounter-title="Pricing — $9 / $19 / $24">Pricing</a>
       <a href="/guides/en/" class="on">Guides</a>
     </div>
-    <a class="navcta" href="/en.html#demo">Try the demo</a>
+    <a class="navcta" href="/en.html#free10" data-goatcounter-click="guide-en-payout/navcta-free10" data-goatcounter-title="Free 10-row payout audit">Free 10-row audit</a>
   </div>
 </nav>
 
@@ -101,6 +111,16 @@ pre{white-space:pre-wrap}
 
 <article>
   <div class="wrap">
+
+    <div class="f10bar">
+      <p><b>Free before you pay.</b> Take the first ten lines of your order export and of your payout export — header
+        row included, names, emails and addresses deleted — and email them. One page comes back: which rows do not
+        match, by how much, and the likely reason. One audit per business, usually within one business day.</p>
+      <div class="f10bar-b">
+        <a class="btn p" href="/en.html#free10" data-goatcounter-click="guide-en-payout/free10-top" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+        <a class="btn s" href="/en.html#pricing" data-goatcounter-click="guide-en-payout/pricing-top" data-goatcounter-title="Workbooks — $9 / $19 / $24">Workbooks — $9 / $19 / $24</a>
+      </div>
+    </div>
 
     <div class="tip">
       <b>The short version</b>
@@ -400,6 +420,16 @@ pre{white-space:pre-wrap}
       moment every period matters more than any formula.
     </p>
 
+    <div class="f10bar">
+      <p><b>Do it on ten rows first.</b> Before you spend that first evening, pull the first ten lines of both files —
+        header row included, names removed — and send them. One page comes back: which rows do not match, by how much,
+        and the likely reason. Free, one audit per business, usually within one business day.</p>
+      <div class="f10bar-b">
+        <a class="btn p" href="/en.html#free10" data-goatcounter-click="guide-en-payout/free10-mid" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+        <a class="btn s" href="/en.html#pricing" data-goatcounter-click="guide-en-payout/pricing-mid" data-goatcounter-title="Payout Reconciler — $19">Or the $19 reconciler</a>
+      </div>
+    </div>
+
     <h2 id="errors">8. The nine ways this goes wrong</h2>
     <div class="tablewrap">
       <table>
@@ -454,9 +484,9 @@ pre{white-space:pre-wrap}
       every row. Nothing is uploaded, nothing is stored, no account.
     </p>
     <div class="rgrid" style="margin-bottom:18px">
-      <a class="rcard" href="/en.html#demo"><div class="k">Free demo</div><div class="t">Paste two exports, get the seven codes — in your browser</div></a>
-      <a class="rcard" href="/guides/en/true-margin-roas-guide.html"><div class="k">Next</div><div class="t">True margin and the break-even ROAS after fees and shipping</div></a>
-      <a class="rcard" href="/en.html#pricing"><div class="k">Workbook</div><div class="t">Payout Reconciler — 7 tabs, 500 orders, month-end checklist</div></a>
+      <a class="rcard" href="/en.html#demo" data-goatcounter-click="guide-en-payout/demo-tools" data-goatcounter-title="Free demo — run the match in your browser"><div class="k">Free demo</div><div class="t">Paste two exports, get the seven codes — in your browser</div></a>
+      <a class="rcard" href="/guides/en/true-margin-roas-guide.html" data-goatcounter-click="guide-en-payout/next-guide" data-goatcounter-title="Next — true margin and break-even ROAS"><div class="k">Next</div><div class="t">True margin and the break-even ROAS after fees and shipping</div></a>
+      <a class="rcard" href="/en.html#pricing" data-goatcounter-click="guide-en-payout/pricing-tools" data-goatcounter-title="Payout Reconciler — $19"><div class="k">Workbook</div><div class="t">Payout Reconciler — 7 tabs, 500 orders, month-end checklist</div></a>
     </div>
 
     <div class="cta">
@@ -466,12 +496,14 @@ pre{white-space:pre-wrap}
         The <b>Payout Reconciler</b> ($19) does the matching, the split payouts and the seven codes for 500 orders,
         with a 12-step month-end checklist on the summary tab. The <b>True Profit Calculator</b> ($9) answers the
         other question — what each product actually keeps. Both together are <b>$24</b>. One .xlsx plus a PDF quick
-        start, no subscription, no account, your file never leaves your machine.
+        start, no subscription, no account, your file never leaves your machine. Not ready to buy? The ten-row audit
+        is free — the same two exports, the first ten lines only.
       </p>
       <div class="btns">
-        <a class="btn p" href="/en.html#pricing">See the three options</a>
-        <a class="btn s" href="/en.html#demo">Try the demo first</a>
-        <a class="btn s" href="mailto:212000@naver.com?subject=Order%20-%20Payout%20Reconciler%20(%2419)">Order by email</a>
+        <a class="btn p" href="/en.html#pricing" data-goatcounter-click="guide-en-payout/pricing-cta" data-goatcounter-title="See the three options — $9 / $19 / $24">See the three options</a>
+        <a class="btn s" href="/en.html#free10" data-goatcounter-click="guide-en-payout/free10-cta" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows instead — free</a>
+        <a class="btn s" href="/en.html#demo" data-goatcounter-click="guide-en-payout/demo-cta" data-goatcounter-title="Try the demo first">Try the demo first</a>
+        <a class="btn s" href="mailto:212000@naver.com?subject=Order%20-%20Payout%20Reconciler%20(%2419)" data-goatcounter-click="guide-en-payout/mail" data-goatcounter-title="Order by email">Order by email</a>
       </div>
       <p class="small" style="margin-top:12px">
         Checkout is not live yet: email us and we send the file plus an invoice, usually the same day.
@@ -531,9 +563,9 @@ pre{white-space:pre-wrap}
     <div class="related">
       <div class="h">More guides</div>
       <div class="rgrid">
-        <a class="rcard" href="/guides/en/true-margin-roas-guide.html"><div class="k">Margin</div><div class="t">True net margin and break-even ROAS after fees and shipping</div></a>
-        <a class="rcard" href="/en.html#demo"><div class="k">Demo</div><div class="t">Run the match in your browser — nothing is uploaded</div></a>
-        <a class="rcard" href="/guides/en/"><div class="k">Guides</div><div class="t">All English guides</div></a>
+        <a class="rcard" href="/guides/en/true-margin-roas-guide.html" data-goatcounter-click="guide-en-payout/margin-rcard" data-goatcounter-title="Margin — true net margin and break-even ROAS"><div class="k">Margin</div><div class="t">True net margin and break-even ROAS after fees and shipping</div></a>
+        <a class="rcard" href="/en.html#free10" data-goatcounter-click="guide-en-payout/free10-rcard" data-goatcounter-title="Free 10-row payout audit"><div class="k">Free first</div><div class="t">Send ten rows before you buy anything</div></a>
+        <a class="rcard" href="/guides/en/" data-goatcounter-click="guide-en-payout/guides-rcard" data-goatcounter-title="All English guides"><div class="k">Guides</div><div class="t">All English guides</div></a>
       </div>
     </div>
   </div>
@@ -552,7 +584,7 @@ pre{white-space:pre-wrap}
       a procedure, and is not financial, accounting or tax advice.
     </div>
   </div>
-<p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
+<p style="font-size:12px;opacity:.75;margin-top:14px">Visit counting — page views only, counted anonymously without cookies (GoatCounter). Nothing that identifies a visitor is stored.</p>
 </footer>
 
 <!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->

@@ -33,6 +33,15 @@
 .toc a:hover{text-decoration:underline}
 body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","DejaVu Sans",sans-serif;word-break:normal}
 pre{white-space:pre-wrap}
+/* Free 10-row audit — conversion banner (2026-12-13) */
+.f10bar{border:1px solid rgba(74,222,128,.28);background:linear-gradient(120deg,rgba(74,222,128,.10),#141a20);border-radius:12px;padding:14px 16px;margin:18px 0 22px}
+.f10bar p{font-size:13.5px;line-height:1.65;color:#c8e7d3;margin:0 0 11px}
+.f10bar p:last-child{margin-bottom:0}
+.f10bar b{font-weight:800;color:#eaf7ef}
+.f10bar-b{display:flex;gap:8px;flex-wrap:wrap}
+.f10bar .btn{padding:10px 15px;font-size:13px}
+@media(max-width:560px){.f10bar-b .btn{flex:1 1 100%;justify-content:center}}
+@media print{.f10bar{background:#fff!important;border-color:#cdeee9!important}.f10bar p,.f10bar b{color:#134e4a!important}}
 </style>
 <script type="application/ld+json">
 {
@@ -43,7 +52,7 @@ pre{white-space:pre-wrap}
       "headline": "True net margin and break-even ROAS — after platform fees, shipping and returns",
       "description": "Break-even ROAS = 1 ÷ contribution margin. A worked calculation for Etsy, Shopify and Amazon, which costs belong in the margin, and why a 2.4× ROAS can still lose money.",
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-13",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "en-US",
       "author": {"@type": "Organization", "name": "no-office-work", "url": "https://no-office-work.github.io/en.html"},
@@ -73,10 +82,11 @@ pre{white-space:pre-wrap}
     <div class="navlinks">
       <a href="/en.html#how">How it works</a>
       <a href="/en.html#demo">Try it</a>
-      <a href="/en.html#pricing">Pricing</a>
+      <a href="/en.html#free10" data-goatcounter-click="guide-en-margin/nav-free10" data-goatcounter-title="Free 10-row payout audit">Free audit</a>
+      <a href="/en.html#pricing" data-goatcounter-click="guide-en-margin/nav-pricing" data-goatcounter-title="Pricing — $9 / $19 / $24">Pricing</a>
       <a href="/guides/en/" class="on">Guides</a>
     </div>
-    <a class="navcta" href="/en.html#demo">Try the demo</a>
+    <a class="navcta" href="/en.html#free10" data-goatcounter-click="guide-en-margin/navcta-free10" data-goatcounter-title="Free 10-row payout audit">Free 10-row audit</a>
   </div>
 </nav>
 
@@ -101,6 +111,16 @@ pre{white-space:pre-wrap}
 
 <article>
   <div class="wrap">
+
+    <div class="f10bar">
+      <p><b>Free before you pay.</b> Take the first ten lines of your order export and of your payout export — header
+        row included, names, emails and addresses deleted — and email them. One page comes back: which rows do not
+        match, by how much, and the likely reason. One audit per business, usually within one business day.</p>
+      <div class="f10bar-b">
+        <a class="btn p" href="/en.html#free10" data-goatcounter-click="guide-en-margin/free10-top" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+        <a class="btn s" href="/en.html#pricing" data-goatcounter-click="guide-en-margin/pricing-top" data-goatcounter-title="Workbooks — $9 / $19 / $24">Workbooks — $9 / $19 / $24</a>
+      </div>
+    </div>
 
     <div class="tip">
       <b>The short version</b>
@@ -383,6 +403,17 @@ break-even CPA         = contribution per order</code></pre>
       worked; per-product break-even tells you what to do about it.
     </p>
 
+    <div class="f10bar">
+      <p><b>Every figure above runs on your payout data.</b> If a fee line or a refund in that export is wrong, the
+        floor is wrong too. Send the first ten lines of your order export and your payout export — header included,
+        names removed — and one page comes back: which rows do not match, by how much, and the likely reason. Free,
+        one audit per business, usually within one business day.</p>
+      <div class="f10bar-b">
+        <a class="btn p" href="/en.html#free10" data-goatcounter-click="guide-en-margin/free10-mid" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+        <a class="btn s" href="/en.html#pricing" data-goatcounter-click="guide-en-margin/pricing-mid" data-goatcounter-title="True Profit Calculator — $9">Or the $9 calculator</a>
+      </div>
+    </div>
+
     <h2 id="errors">8. Eight ways this number goes wrong</h2>
     <div class="tablewrap">
       <table>
@@ -406,12 +437,13 @@ break-even CPA         = contribution per order</code></pre>
       margin half, the <b>True Profit Calculator</b> workbook takes 60 products: price, cost, shipping, ads,
       returns, and returns contribution, margin, break-even ROAS, allowed ad spend and the deepest discount that
       still clears. One tab is a live single-product simulator, so you can move the ad spend and watch the verdict
-      flip at the break-even line.
+      flip at the break-even line. If you would rather have ten rows looked at than paste a whole file, that is free
+      as well — <a href="/en.html#free10" data-goatcounter-click="guide-en-margin/free10-tools" data-goatcounter-title="Send 10 rows — free payout audit">send the first ten lines</a>.
     </p>
     <div class="rgrid" style="margin-bottom:18px">
-      <a class="rcard" href="/en.html#demo"><div class="k">Free demo</div><div class="t">Match orders to payouts in your browser</div></a>
-      <a class="rcard" href="/guides/en/payout-reconciliation-checklist.html"><div class="k">Related</div><div class="t">Payout reconciliation: the 12-step month-end checklist</div></a>
-      <a class="rcard" href="/en.html#pricing"><div class="k">Workbook</div><div class="t">True Profit Calculator — $9, 7 tabs, 60 products</div></a>
+      <a class="rcard" href="/en.html#demo" data-goatcounter-click="guide-en-margin/demo-tools" data-goatcounter-title="Free demo — match orders to payouts"><div class="k">Free demo</div><div class="t">Match orders to payouts in your browser</div></a>
+      <a class="rcard" href="/guides/en/payout-reconciliation-checklist.html" data-goatcounter-click="guide-en-margin/related-tools" data-goatcounter-title="Payout reconciliation — 12-step checklist"><div class="k">Related</div><div class="t">Payout reconciliation: the 12-step month-end checklist</div></a>
+      <a class="rcard" href="/en.html#pricing" data-goatcounter-click="guide-en-margin/pricing-tools" data-goatcounter-title="True Profit Calculator — $9"><div class="k">Workbook</div><div class="t">True Profit Calculator — $9, 7 tabs, 60 products</div></a>
     </div>
 
     <div class="cta">
@@ -421,12 +453,14 @@ break-even CPA         = contribution per order</code></pre>
         Sixty products, six platform fee presets, a returns line, and the break-even ROAS, allowed ad spend and
         maximum discount worked out per product. Excel 2016 or newer, Google Sheets, LibreOffice — standard
         functions only, no macros. One .xlsx plus a PDF quick start; your file never leaves your machine. The
-        Payout Reconciler is $19, both together $24.
+        Payout Reconciler is $19, both together $24. Not ready to buy? The ten-row audit is free — the same two
+        exports, the first ten lines only.
       </p>
       <div class="btns">
-        <a class="btn p" href="/en.html#pricing">See the three options</a>
-        <a class="btn s" href="/en.html#demo">Try the demo first</a>
-        <a class="btn s" href="mailto:212000@naver.com?subject=Order%20-%20True%20Profit%20Calculator%20(%249)">Order by email</a>
+        <a class="btn p" href="/en.html#pricing" data-goatcounter-click="guide-en-margin/pricing-cta" data-goatcounter-title="See the three options — $9 / $19 / $24">See the three options</a>
+        <a class="btn s" href="/en.html#free10" data-goatcounter-click="guide-en-margin/free10-cta" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows instead — free</a>
+        <a class="btn s" href="/en.html#demo" data-goatcounter-click="guide-en-margin/demo-cta" data-goatcounter-title="Try the demo first">Try the demo first</a>
+        <a class="btn s" href="mailto:212000@naver.com?subject=Order%20-%20True%20Profit%20Calculator%20(%249)" data-goatcounter-click="guide-en-margin/mail" data-goatcounter-title="Order by email">Order by email</a>
       </div>
       <p class="small" style="margin-top:12px">
         Checkout is not live yet: email us and we send the file plus an invoice, usually the same day.
@@ -481,9 +515,9 @@ break-even CPA         = contribution per order</code></pre>
     <div class="related">
       <div class="h">More guides</div>
       <div class="rgrid">
-        <a class="rcard" href="/guides/en/payout-reconciliation-checklist.html"><div class="k">Reconciliation</div><div class="t">Match marketplace payouts to your order log — 12-step checklist</div></a>
-        <a class="rcard" href="/en.html#pricing"><div class="k">Workbooks</div><div class="t">True Profit Calculator $9 · Payout Reconciler $19 · both $24</div></a>
-        <a class="rcard" href="/guides/en/"><div class="k">Guides</div><div class="t">All English guides</div></a>
+        <a class="rcard" href="/guides/en/payout-reconciliation-checklist.html" data-goatcounter-click="guide-en-margin/payout-rcard" data-goatcounter-title="Reconciliation — match payouts to your order log"><div class="k">Reconciliation</div><div class="t">Match marketplace payouts to your order log — 12-step checklist</div></a>
+        <a class="rcard" href="/en.html#pricing" data-goatcounter-click="guide-en-margin/pricing-rcard" data-goatcounter-title="Workbooks — $9 / $19 / $24"><div class="k">Workbooks</div><div class="t">True Profit Calculator $9 · Payout Reconciler $19 · both $24</div></a>
+        <a class="rcard" href="/en.html#free10" data-goatcounter-click="guide-en-margin/free10-rcard" data-goatcounter-title="Free 10-row payout audit"><div class="k">Free first</div><div class="t">Send ten rows before you buy anything</div></a>
       </div>
     </div>
   </div>
@@ -502,7 +536,7 @@ break-even CPA         = contribution per order</code></pre>
       a calculation, and is not financial, accounting or tax advice.
     </div>
   </div>
-<p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
+<p style="font-size:12px;opacity:.75;margin-top:14px">Visit counting — page views only, counted anonymously without cookies (GoatCounter). Nothing that identifies a visitor is stored.</p>
 </footer>
 
 <!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->

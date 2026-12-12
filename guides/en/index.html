@@ -33,6 +33,15 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
 .rcard .d{font-size:12.5px;color:var(--mut);line-height:1.6;margin-top:5px}
 .rcard .t{font-size:14.5px}
 .gnote{font-size:12.5px;color:var(--mut);margin-top:10px}
+/* Free 10-row audit — conversion banner (2026-12-13) */
+.f10bar{border:1px solid rgba(74,222,128,.28);background:linear-gradient(120deg,rgba(74,222,128,.10),#141a20);border-radius:12px;padding:14px 16px;margin:0 0 22px}
+.f10bar p{font-size:13.5px;line-height:1.65;color:#c8e7d3;margin:0 0 11px}
+.f10bar p:last-child{margin-bottom:0}
+.f10bar b{font-weight:800;color:#eaf7ef}
+.f10bar-b{display:flex;gap:8px;flex-wrap:wrap}
+.f10bar .btn{padding:10px 15px;font-size:13px}
+@media(max-width:560px){.f10bar-b .btn{flex:1 1 100%;justify-content:center}}
+@media print{.f10bar{background:#fff!important;border-color:#cdeee9!important}.f10bar p,.f10bar b{color:#134e4a!important}}
 </style>
 </head>
 <body>
@@ -43,10 +52,11 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
     <div class="navlinks">
       <a href="/en.html#how">How it works</a>
       <a href="/en.html#demo">Try it</a>
-      <a href="/en.html#pricing">Pricing</a>
+      <a href="/en.html#free10" data-goatcounter-click="guide-en-index/nav-free10" data-goatcounter-title="Free 10-row payout audit">Free audit</a>
+      <a href="/en.html#pricing" data-goatcounter-click="guide-en-index/nav-pricing" data-goatcounter-title="Pricing — $9 / $19 / $24">Pricing</a>
       <a href="/guides/en/" class="on">Guides</a>
     </div>
-    <a class="navcta" href="/en.html#demo">Try the demo</a>
+    <a class="navcta" href="/en.html#free10" data-goatcounter-click="guide-en-index/navcta-free10" data-goatcounter-title="Free 10-row payout audit">Free 10-row audit</a>
   </div>
 </nav>
 
@@ -70,15 +80,25 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
 
 <article class="wrap wide">
 
+  <div class="f10bar">
+    <p><b>Free before you pay.</b> Take the first ten lines of your order export and of your payout export — header
+      row included, names, emails and addresses deleted — and email them. One page comes back: which rows do not
+      match, by how much, and the likely reason. One audit per business, usually within one business day.</p>
+    <div class="f10bar-b">
+      <a class="btn p" href="/en.html#free10" data-goatcounter-click="guide-en-index/free10-top" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+      <a class="btn s" href="/en.html#pricing" data-goatcounter-click="guide-en-index/pricing-top" data-goatcounter-title="Workbooks — $9 / $19 / $24">Workbooks — $9 / $19 / $24</a>
+    </div>
+  </div>
+
   <div class="gsec">
     <div class="h"><h2>Payouts · margin</h2><span>2 guides</span></div>
     <div class="rgrid">
-      <a class="rcard" href="/guides/en/payout-reconciliation-checklist.html">
+      <a class="rcard" href="/guides/en/payout-reconciliation-checklist.html" data-goatcounter-click="guide-en-index/card-payout" data-goatcounter-title="Payout reconciliation checklist — 12 steps">
         <div class="k">Reconciliation</div>
         <div class="t">Your order log says $8,420. Your bank says $7,190.</div>
         <div class="d">Which two exports to pull on Etsy, Shopify, Amazon and eBay, why to match on order ID, the fee math per platform, seven codes that explain every row, and a 12-step month-end checklist.</div>
       </a>
-      <a class="rcard" href="/guides/en/true-margin-roas-guide.html">
+      <a class="rcard" href="/guides/en/true-margin-roas-guide.html" data-goatcounter-click="guide-en-index/card-margin" data-goatcounter-title="True margin and break-even ROAS">
         <div class="k">Margin · ROAS</div>
         <div class="t">True net margin and the break-even ROAS after fees and shipping</div>
         <div class="d">Contribution margin per order, three worked examples, a returns allowance, how discounts move the floor, and why a blended 3.0× hides the product that loses money.</div>
@@ -98,17 +118,18 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
       payouts and stamps the seven codes on every row — on your machine, with nothing uploaded.
     </p>
     <div class="btns">
-      <a class="btn p" href="/en.html#demo">Open the demo</a>
-      <a class="btn s" href="/en.html#pricing">See the workbooks</a>
+      <a class="btn p" href="/en.html#free10" data-goatcounter-click="guide-en-index/free10-cta" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+      <a class="btn s" href="/en.html#demo" data-goatcounter-click="guide-en-index/demo-cta" data-goatcounter-title="Open the demo in your browser">Open the demo</a>
+      <a class="btn s" href="/en.html#pricing" data-goatcounter-click="guide-en-index/pricing-cta" data-goatcounter-title="Workbooks — $9 / $19 / $24">See the workbooks</a>
     </div>
   </div>
 
   <div class="related">
     <div class="h">More</div>
     <div class="rgrid">
-      <a class="rcard" href="/en.html"><div class="k">Landing</div><div class="t">Payout Reconciler &amp; True Profit Calculator</div></a>
-      <a class="rcard" href="/en.html#pricing"><div class="k">Pricing</div><div class="t">$9 calculator · $19 reconciler · $24 both</div></a>
-      <a class="rcard" href="/guides/en/payout-reconciliation-checklist.html"><div class="k">Start here</div><div class="t">The reconciliation checklist</div></a>
+      <a class="rcard" href="/en.html#free10" data-goatcounter-click="guide-en-index/free10-rcard" data-goatcounter-title="Free 10-row payout audit"><div class="k">Free first</div><div class="t">Send ten rows before you buy anything</div></a>
+      <a class="rcard" href="/en.html#pricing" data-goatcounter-click="guide-en-index/pricing-rcard" data-goatcounter-title="Pricing — $9 / $19 / $24"><div class="k">Pricing</div><div class="t">$9 calculator · $19 reconciler · $24 both</div></a>
+      <a class="rcard" href="/en.html" data-goatcounter-click="guide-en-index/landing-rcard" data-goatcounter-title="Landing — Payout Reconciler &amp; True Profit Calculator"><div class="k">Landing</div><div class="t">Payout Reconciler &amp; True Profit Calculator</div></a>
     </div>
   </div>
 </article>
@@ -126,7 +147,7 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
       advice.
     </div>
   </div>
-<p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
+<p style="font-size:12px;opacity:.75;margin-top:14px">Visit counting — page views only, counted anonymously without cookies (GoatCounter). Nothing that identifies a visitor is stored.</p>
 </footer>
 
 <!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
