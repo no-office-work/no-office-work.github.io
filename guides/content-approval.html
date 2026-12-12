@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <title>블로그·인스타 원고 검수, 카톡 대신 승인 대시보드로 끝내는 5단계</title>
-<meta name="description" content="원고를 카톡으로 주고받으면 어느 버전이 최종인지, 누가 언제 승인했는지, 반려 사유가 남지 않습니다. 원고 생성 → 자동 점검 6가지 → 사람 승인 → 예약 → 발행 확인까지 5단계와 승인 기록 설계, 구글시트·노션으로 만드는 법을 정리했습니다.">
+<meta name="description" content="원고를 카톡으로 주고받으면 어느 버전이 최종인지, 누가 언제 승인했는지, 반려 사유가 남지 않습니다. 원고 생성 → 자동 점검 6가지 → 사람 승인 → 예약 → 발행 확인까지 5단계와 승인 기록 설계, 가상 원고 11건의 승인 기록 13행 예시, 구글시트·노션으로 만드는 법을 정리했습니다.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/content-approval.html">
 
 <meta property="og:type" content="article">
@@ -26,6 +26,13 @@
 <meta name="twitter:description" content="금지어·과장 표현·채널 글자수·대가성 문구를 자동 점검하고, 승인 기록을 남기는 5단계.">
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <link rel="stylesheet" href="guide.css">
+<style>
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+h2[id]{scroll-margin-top:78px}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,7 +42,7 @@
       "headline": "블로그·인스타 원고 검수, 카톡 대신 승인 대시보드로 끝내는 5단계",
       "description": "원고 생성, 자동 점검, 사람 승인, 예약, 발행 확인으로 이어지는 콘텐츠 승인 흐름과 기록 설계.",
       "datePublished": "2026-12-09",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-13",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {"@type": "Organization", "name": "우아", "url": "https://no-office-work.github.io/"},
@@ -84,7 +91,8 @@
     <div class="meta">
       <span>✓ 데모 2 화면으로 직접 확인 가능</span>
       <span>✓ 가상 원고 사용</span>
-      <span>✓ 읽는 데 약 9분</span>
+      <span>✓ 2026-12-13 실전 승인 기록 13행 예시 추가</span>
+      <span>✓ 읽는 데 약 11분</span>
     </div>
   </div>
 </header>
@@ -92,7 +100,22 @@
 <article>
   <div class="wrap">
 
-    <h2 style="margin-top:8px">카톡 승인의 문제는 ‘속도’가 아니라 ‘기록’입니다</h2>
+    <h2 id="toc" style="margin-top:8px">목차</h2>
+    <ul class="toc">
+      <li><a href="#why">1. 카톡 승인의 문제는 ‘속도’가 아니라 ‘기록’입니다</a></li>
+      <li><a href="#flow">2. 5단계 — 자동과 사람의 경계</a></li>
+      <li><a href="#check6">3. 2단계 — 자동으로 걸러야 할 6가지</a></li>
+      <li><a href="#log">4. 실전 예시 — 원고 11건이 남긴 기록 13행</a></li>
+      <li><a href="#fields">5. 3단계 — 승인 기록에 남길 항목</a></li>
+      <li><a href="#publish">6. 5단계 — 발행 확인은 ‘게시물’로 합니다</a></li>
+      <li><a href="#build">7. 무엇으로 만들까 — 구글시트 · 노션 · 자체 화면</a></li>
+      <li><a href="#never">8. 하지 않는 것 — 계정을 걸고 하는 자동화</a></li>
+      <li><a href="#week">9. 일주일 안에 만드는 순서</a></li>
+      <li><a href="#free">10. 무료로 먼저 확인하는 순서</a></li>
+      <li><a href="#faq">11. 자주 묻는 질문</a></li>
+    </ul>
+
+    <h2 id="why" style="margin-top:8px">1. 카톡 승인의 문제는 ‘속도’가 아니라 ‘기록’입니다</h2>
     <p>카톡이 빠른 건 사실입니다. 문제는 그다음입니다.</p>
     <ul>
       <li>원고 파일이 <code>최종.hwp</code>, <code>최종2.hwp</code>, <code>진짜최종.hwp</code>로 늘어납니다.</li>
@@ -114,7 +137,7 @@
       </table>
     </div>
 
-    <h2>5단계 — 자동과 사람의 경계</h2>
+    <h2 id="flow">2. 5단계 — 자동과 사람의 경계</h2>
     <div class="steps">
       <div class="st"><div class="n">STEP 1</div><div class="t">원고 생성</div><div class="d">채널별 템플릿과 프롬프트로 초안. 말투·길이·구조를 맞춤</div></div>
       <div class="st"><div class="n">STEP 2</div><div class="t">자동 점검</div><div class="d">금지어·과장 표현·글자수·대가성 문구·연락처 노출</div></div>
@@ -142,7 +165,7 @@
       <strong>승인 기록이 없으면 4단계로 넘어가지 않게</strong> 만드는 것이 이 구조의 전부입니다.
     </div>
 
-    <h2>2단계 — 자동으로 걸러야 할 6가지</h2>
+    <h2 id="check6">3. 2단계 — 자동으로 걸러야 할 6가지</h2>
     <p>원고를 다 읽기 전에 기계가 먼저 볼 수 있는 항목입니다. 데모 2의 대시보드에서 실제로 동작합니다.</p>
     <div class="tablewrap">
       <table>
@@ -193,7 +216,64 @@
     </div>
     <p class="muted">모두 가상 원고이며, 데모 대시보드에서 직접 눌러 확인할 수 있습니다.</p>
 
-    <h2>3단계 — 승인 기록에 남길 항목</h2>
+    <h2 id="log">4. 실전 예시 — 원고 11건이 남긴 기록 13행</h2>
+    <p>
+      승인 흐름은 말로 하면 다 비슷해 보입니다. 차이는 <b>표에 무엇이 남는가</b>입니다.
+      아래는 데모 2의 <b>가상 원고 11건</b>을 12월 8일~13일 승인 흐름에 넣어 돌린 기록입니다.
+      결과는 <b>발행 확인 9건 · 반려 3건(그중 2건은 수정해 다시 올라와 통과) · 오늘 저녁 예약 1건</b>입니다.
+      원고 11건이 13행이 된 이유는 재상정 2건이 각각 한 줄씩 더 남았기 때문입니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>원고 · 채널</th><th>자동 점검</th><th>사람의 판정</th><th>예약 → 발행 확인</th></tr></thead>
+        <tbody>
+          <tr><td>B-1208-01 · 블로그 v1</td><td>주의 1</td><td><span class="tag">승인</span></td><td>12-09 07:30 → 07:32</td></tr>
+          <tr><td>I-1208-02 · 인스타 v2</td><td>확인 1</td><td><span class="tag">승인</span></td><td>12-09 19:00 → 19:05</td></tr>
+          <tr><td>T-1208-03 · 스레드 v1</td><td>주의 2 · 가격 선두</td><td><span class="tag r">반려</span> 첫 문장이 가격</td><td>—</td></tr>
+          <tr><td>T-1208-03 · 스레드 v2</td><td>주의 0</td><td><span class="tag">승인</span> 재상정</td><td>12-10 08:00 → 08:04</td></tr>
+          <tr><td>B-1209-04 · 블로그 v3</td><td>확인 2 · 과장</td><td><span class="tag">승인</span></td><td>12-10 07:30 → <b>12:10</b></td></tr>
+          <tr><td>I-1209-05 · 인스타 v1</td><td>확인 1 · 대가성 없음</td><td><span class="tag r">반려</span> 협찬 표기 누락</td><td>—</td></tr>
+          <tr><td>I-1209-05 · 인스타 v2</td><td>주의 0</td><td><span class="tag">승인</span> 재상정</td><td>12-10 20:00 → 20:02</td></tr>
+          <tr><td>S-1210-06 · 스레드 v1</td><td>주의 1</td><td><span class="tag">승인</span></td><td>12-11 09:00 → 09:03</td></tr>
+          <tr><td>B-1211-07 · 블로그 v1</td><td>주의 1 · 부정문</td><td><span class="tag">승인</span> 사람이 판단</td><td>12-12 07:30 → 07:33</td></tr>
+          <tr><td>I-1211-08 · 인스타 v1</td><td>확인 1 · 번호 형태</td><td><span class="tag r">반려</span> 연락처 노출</td><td>—</td></tr>
+          <tr><td>S-1212-09 · 스레드 v1</td><td>주의 0</td><td><span class="tag">승인</span></td><td>12-12 21:00 → 21:02</td></tr>
+          <tr><td>B-1212-10 · 블로그 v1</td><td>확인 1</td><td><span class="tag">승인</span></td><td>12-13 07:30 → 07:32</td></tr>
+          <tr><td>I-1213-11 · 인스타 v1</td><td>주의 0 · 확인 1</td><td><span class="tag a">승인 대기</span></td><td>12-13 19:00 → —</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">원고ID·시각·판정은 전부 설명을 위한 <b>가상 값</b>입니다. 같은 규칙을 우리 채널에 그대로 옮길 수 있는지는 10장의 무료 확인에서 봅니다.</p>
+    <div class="note">
+      <b>가장 위험한 줄은 5번입니다</b>
+      예약 시각(12-10 07:30)이 지났는데 발행 확인 칸이 비어 있었습니다. 자동화는 “실패”라고 말하지 않았고,
+      다시 예약하는 버튼이 있었다면 같은 원고가 두 번 올라갔을 것입니다. 사람이 12:10에 게시물을 열어 보니
+      <strong>07:31에 이미 발행돼 있었습니다</strong> — 발행 실패가 아니라 <strong>확인 기록의 누락</strong>이었습니다.
+      그래서 규칙을 하나 더 붙였습니다. <strong>확인 기록이 없는 원고는 다시 예약하지 않고, 먼저 게시물을 찾습니다.</strong>
+    </div>
+
+    <h3>승인 버튼을 누르기 전에 사람이 보는 5가지</h3>
+    <p>자동 점검 6가지와 별개로, 사람이 읽어야 하는 항목입니다. 이 다섯 가지를 통과하지 못하면 승인 대신 반려를 찍습니다.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>확인 항목</th><th>왜 기계가 못 하나</th><th>표에 남는 값</th></tr></thead>
+        <tbody>
+          <tr><td><b>사실관계</b> — 날짜·가격·수량·상호</td><td>문장 속 숫자가 실제와 맞는지는 원본 자료와 대조해야 압니다</td><td>승인 시각, 반려 사유</td></tr>
+          <tr><td><b>가격·할인 표기</b></td><td>“12,900원부터”가 실제 조건과 맞는지 규칙은 모릅니다</td><td>점검 결과(가격 선두)</td></tr>
+          <tr><td><b>효능·보장 표현</b></td><td>“완벽하지는 않습니다” 같은 부정문은 규칙에 걸리지만 문제가 없습니다</td><td>반려 사유 또는 승인 메모</td></tr>
+          <tr><td><b>협찬·대가성</b></td><td>표기가 본문 어디에 있는지, 문장이 충분한지는 읽어야 판단됩니다</td><td>점검 결과(대가성)</td></tr>
+          <tr><td><b>버전</b></td><td>수정본이 맞는지, 반려 사유가 반영됐는지는 두 파일을 겹쳐 봐야 압니다</td><td>버전 열</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip">
+      <b>우리 업무에서는 어디까지 자동인지</b>
+      이 표를 우리 채널·담당자·반려 규칙에 맞추려면, 원고 3~5건과 지금 쓰는 표(있으면)를 보내 주시면 됩니다.
+      자동 점검으로 넘길 구간과 계속 사람이 볼 구간을 나눠 1쪽으로 정리해 드립니다.
+      <a href="/diagnose.html" data-goatcounter-click="guide-content-approval/diagnose-mid" data-goatcounter-title="무료 진단 1장 — 원고 승인 포함">무료 진단 1쪽 신청 →</a>
+    </div>
+
+    <h2 id="fields">5. 3단계 — 승인 기록에 남길 항목</h2>
     <p>“승인”이라는 단어 하나로는 부족합니다. 아래 열이 있으면 나중에 문제가 생겼을 때 확인할 수 있습니다.</p>
     <div class="tablewrap">
       <table>
@@ -230,7 +310,7 @@
       나중에 아무것도 없는 걸 발견하게 됩니다.
     </p>
 
-    <h2>5단계 — 발행 확인은 ‘게시물’로 합니다</h2>
+    <h2 id="publish">6. 5단계 — 발행 확인은 ‘게시물’로 합니다</h2>
     <p>예약 발행을 걸어 두면 끝난 것처럼 느껴지지만, 실제로는 세 가지가 어긋날 수 있습니다.</p>
     <ul>
       <li>예약 시각이 지났는데 <b>게시물이 안 올라감</b> (플랫폼 오류·임시저장)</li>
@@ -242,7 +322,7 @@
       알리고, 다시 예약하지 않고 사람이 판단하게 합니다. 같은 원고를 두 번 발행하는 사고가 여기서 많이 납니다.
     </p>
 
-    <h2>무엇으로 만들까 — 구글시트 · 노션 · 자체 화면</h2>
+    <h2 id="build">7. 무엇으로 만들까 — 구글시트 · 노션 · 자체 화면</h2>
     <div class="tablewrap">
       <table>
         <thead><tr><th>방법</th><th>비용</th><th>난이도</th><th>잘 맞는 경우</th></tr></thead>
@@ -254,12 +334,12 @@
       </table>
     </div>
     <p>
-      데모 2는 세 번째 형태입니다. 원고 카드를 고르면 점검 결과와 승인·수정 요청·반려 버튼이 나오고,
+      <a href="/demo2-content-dashboard.html" data-goatcounter-click="guide-content-approval/demo2-mid" data-goatcounter-title="데모 2 — 승인 대시보드">데모 2</a>는 세 번째 형태입니다. 원고 카드를 고르면 점검 결과와 승인·수정 요청·반려 버튼이 나오고,
       처리 이력에 누가 언제 무엇을 했는지 남습니다. 외부 라이브러리나 서버 없이 브라우저에서만 동작합니다.
     </p>
     <p class="muted">데모는 실제 발행을 하지 않습니다. 승인 흐름과 기록이 어떻게 남는지만 보여 줍니다.</p>
 
-    <h2>하지 않는 것 — 계정을 걸고 하는 자동화</h2>
+    <h2 id="never">8. 하지 않는 것 — 계정을 걸고 하는 자동화</h2>
     <div class="warn">
       <b>이 네 가지는 만들지 않습니다</b>
       로그인 우회(아이디·비밀번호를 넣어 자동 로그인), 무단 자동 게시, 매크로성 대량 게시, 타인 계정·콘텐츠 대량 수집.
@@ -267,7 +347,7 @@
       그동안 쌓은 글과 팔로워가 같이 멈춥니다. <strong>플랫폼이 공식으로 주는 예약 발행 기능</strong>을 쓰는 것과는 다릅니다.
     </div>
 
-    <h2>일주일 안에 만드는 순서</h2>
+    <h2 id="week">9. 일주일 안에 만드는 순서</h2>
     <ol class="flow">
       <li><b>1일 — 원고 템플릿 1개</b> 가장 자주 쓰는 채널 하나만. 구조(도입·본문 3개·마무리)와 말투를 정합니다.</li>
       <li><b>2일 — 점검 규칙 6개</b> 금지어 목록, 채널 글자수, 대가성 문구 위치를 정합니다. 처음엔 10개 단어로 충분합니다.</li>
@@ -277,7 +357,24 @@
       <li><b>6~7일 — 실제 원고 3건으로 시험</b> 일부러 반려할 원고, 걸림 표현이 있는 원고, 정상 원고를 넣어 봅니다.</li>
     </ol>
 
-    <h2 id="faq">자주 묻는 질문</h2>
+    <h2 id="free">10. 무료로 먼저 확인하는 순서</h2>
+    <p>
+      승인 흐름을 만들기 전에, 지금 어디까지 자동으로 넘길 수 있는지부터 확인하세요. 아래 네 가지는 결제 없이 열립니다.
+    </p>
+    <div class="rgrid" style="margin-bottom:18px">
+      <a class="rcard" href="/demo2-content-dashboard.html" data-goatcounter-click="guide-content-approval/demo2" data-goatcounter-title="데모 2 — 승인 대시보드 직접 만져 보기"><div class="k">무료 데모</div><div class="t">승인 대시보드 직접 만져 보기</div></a>
+      <a class="rcard" href="/diagnose.html" data-goatcounter-click="guide-content-approval/diagnose" data-goatcounter-title="무료 진단 — 내 업무 1쪽"><div class="k">무료 진단</div><div class="t">원고 승인 포함, 내 업무 1쪽 진단</div></a>
+      <a class="rcard" href="/checklist.html" data-goatcounter-click="guide-content-approval/checklist" data-goatcounter-title="무료 체크리스트 6항목"><div class="k">무료 체크리스트</div><div class="t">월말 주문·정산 6항목 점검표</div></a>
+      <a class="rcard" href="/office.html" data-goatcounter-click="guide-content-approval/office" data-goatcounter-title="사무·소상공인 안내 — 예약·안내·보고"><div class="k">사무·소상공인</div><div class="t">예약·안내·보고를 같은 방식으로 (1단계 49,000원)</div></a>
+    </div>
+    <p>
+      원고 검수 쪽은 <b>진단 1쪽</b>이 가장 빠릅니다. 원고 3~5건과 지금 쓰는 표(있으면)를 보내면
+      자동 점검으로 넘길 구간과 계속 사람이 볼 구간을 나눠 드립니다. 승인 화면을 먼저 눌러 보고 싶으면 데모 2에서 그대로 해 보세요(가상 데이터).
+      <a href="/#free10" data-goatcounter-click="guide-content-approval/free10" data-goatcounter-title="앞 10줄 무료 대조 — 정산서 기준">앞 10줄 무료 대조</a>는 정산서 기준으로 열려 있습니다 —
+      원고 검수는 그 창구가 아니라 위 진단·데모로 확인합니다.
+    </p>
+
+    <h2 id="faq">11. 자주 묻는 질문</h2>
     <details>
       <summary>혼자 하는 매장에도 승인 대시보드가 필요한가요?</summary>
       <p>혼자라면 승인자가 한 명이므로 대시보드보다 ‘승인 기록’이 중요합니다. 어떤 버전을 언제 발행했는지, 반려한 원고와 이유가 남아 있으면 다음 달에 같은 실수를 줄일 수 있습니다. 구글시트 한 장으로 충분합니다.</p>
@@ -305,10 +402,14 @@
       <h3>원고 검수 전에, 매달 새는 돈부터 확인하세요</h3>
       <p>주문·정산 6항목 체크리스트와 자동화 가능 구간 진단표를 인쇄용으로 만들었습니다. 콘텐츠 자동화 범위도 함께 진단합니다.</p>
       <div class="btns">
-        <a class="btn p" href="/checklist.html">무료 6항목 체크리스트 보기</a>
-        <a class="btn s" href="/demo2-content-dashboard.html">승인 대시보드 보기</a>
-        <a class="btn s" href="/diagnose.html">1분 셀프 진단하기</a>
+        <a class="btn p" href="/checklist.html" data-goatcounter-click="guide-content-approval/checklist-cta" data-goatcounter-title="무료 6항목 체크리스트 보기">무료 6항목 체크리스트 보기</a>
+        <a class="btn s" href="/demo2-content-dashboard.html" data-goatcounter-click="guide-content-approval/demo2-cta" data-goatcounter-title="승인 대시보드 보기">승인 대시보드 보기</a>
+        <a class="btn s" href="/diagnose.html" data-goatcounter-click="guide-content-approval/diagnose-cta" data-goatcounter-title="1분 셀프 진단하기">1분 셀프 진단하기</a>
       </div>
+      <p class="small" style="margin:14px 0 0">
+        <a href="/office.html" data-goatcounter-click="guide-content-approval/office-cta" data-goatcounter-title="사무·소상공인 자동화 안내">사무·소상공인 자동화 안내(1단계 49,000원~)</a> ·
+        <a href="/#free10" data-goatcounter-click="guide-content-approval/free10-cta" data-goatcounter-title="앞 10줄 무료 대조(정산서 기준)">앞 10줄 무료 대조(정산서 기준)</a>
+      </p>
     </div>
 
     <div class="related">
@@ -335,7 +436,7 @@
     </div>
     <div>표시된 금액은 부가세 포함 금액입니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
     <div class="demo-note">
-      <b>이 글의 예시에 대하여</b> — 이 글에 나오는 원고·승인 기록·반려 사유는 데모 2의 <b>가상 데이터</b>입니다.
+      <b>이 글의 예시에 대하여</b> — 이 글에 나오는 원고·승인 기록·반려 사유와 4장의 원고ID·시각·판정 13행은 데모 2의 <b>가상 데이터</b>로 만든 예시입니다.
       데모는 실제 발행을 하지 않으며, 금지어 목록과 글자수 기준은 예시 설정값이라 채널 정책에 따라 달라질 수 있습니다.
       실제 운영 전에 각 플랫폼의 최신 정책을 확인하세요.
     </div>
