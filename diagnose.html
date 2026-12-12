@@ -367,6 +367,42 @@ footer .fnote{background:var(--soft);border:1px solid var(--line);border-radius:
     .wt .delcol,.wt th.delcol{background:#fff!important;color:#8f2626!important}
   }
 </style>
+<style id="f10prev">
+  /* 2026-12-12 무료 10줄 — 받으시는 결과표 미리보기 (#free10) · index/try와 같은 2단 콤팩트 */
+  #free10{scroll-margin-top:86px}
+  .f10prev{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:center;
+    max-width:820px;margin:0 auto;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px 22px}
+  .f10prev-k{margin:0;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--brand)}
+  .f10prev-k span{font-weight:700;letter-spacing:0;color:var(--mut);margin-left:7px}
+  .f10prev h3{margin:8px 0 0;font-size:16.5px;letter-spacing:-.4px;line-height:1.42;color:#f2f6f9;font-weight:700}
+  .f10prev ul{margin:11px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--body);line-height:1.6}
+  .f10prev li{position:relative;padding:6px 0 6px 15px;border-top:1px solid #1b232b}
+  .f10prev li:first-child{border-top:0;padding-top:0}
+  .f10prev li:first-child::before{top:6px}
+  .f10prev li::before{content:"";position:absolute;left:2px;top:14px;width:4px;height:4px;border-radius:50%;background:var(--brand)}
+  .f10prev-note{margin:11px 0 0;font-size:11.5px;color:var(--mut);line-height:1.6}
+  .f10prev .tlink{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--brand);
+    text-decoration:none;border-bottom:1px solid rgba(74,222,128,.35)}
+  .f10prev-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:12px 0 0}
+  .f10prev-links .tlink{margin-top:0}
+  .f10prev .tlink.sub{color:var(--mut);border-bottom-color:#2f3843;font-weight:600;font-size:12.5px}
+  .f10prev-shot{position:relative;display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    background:#0f141a;text-decoration:none;box-shadow:0 16px 36px rgba(0,0,0,.42);transition:border-color .15s}
+  .f10prev-shot:hover{border-color:#3b4652}
+  .f10prev-shot .shotbar{display:flex;align-items:center;gap:7px;padding:8px 11px;background:#151c23;border-bottom:1px solid #232b34;
+    font-size:10.5px;color:var(--mut);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .f10prev-shot .dot{width:8px;height:8px;border-radius:50%;background:#3a4551;flex:0 0 auto}
+  .f10prev-shot img{display:block;width:100%;height:auto}
+  .f10prev-shot .zoom{position:absolute;right:8px;bottom:8px;padding:5px 9px;border-radius:7px;
+    background:rgba(8,16,12,.82);border:1px solid rgba(74,222,128,.45);color:#9fe8bb;
+    font-size:11px;font-weight:800;letter-spacing:-.1px}
+  @media(max-width:720px){
+    .f10prev{grid-template-columns:1fr;gap:14px;padding:16px}
+    .f10prev-shot{order:-1}
+    .f10prev h3{font-size:15.5px}
+    .f10prev ul{margin-top:9px}
+  }
+</style>
 </head>
 <body>
 
@@ -407,7 +443,7 @@ footer .fnote{background:var(--soft);border:1px solid var(--line);border-radius:
       · 계정·비밀번호·주민번호·카드번호는 받지 않습니다
     </p>
     <p class="micro">
-      파일 전체를 보내는 게 부담스러우면 <a href="/#free10"><b>앞 10줄만 보내는 무료 대조</b></a>도 있습니다 — 결과는 영업일 하루.
+      파일 전체를 보내는 게 부담스러우면 <a href="#free10"><b>앞 10줄만 보내는 무료 대조</b></a>도 있습니다 — 결과는 영업일 하루.
     </p>
     <div class="honest">
       <span><b>미리 적습니다.</b> 진단은 지금 파일에서 <b>확인한 숫자</b>만 정리합니다.
@@ -420,6 +456,36 @@ footer .fnote{background:var(--soft);border:1px solid var(--line);border-radius:
     </div>
   </div>
 </header>
+
+<!-- 더 가벼운 길 — 무료 10줄 결과표 미리보기 (2026-12-12) -->
+<section id="free10" style="padding:34px 0">
+  <div class="wrap wide">
+    <div class="f10prev">
+      <div class="f10prev-txt">
+        <p class="f10prev-k">파일 전체가 부담되면 <span>무료 · 1인 1회 · 영업일 하루</span></p>
+        <h3>앞 10줄만 보내면 이런 표가 옵니다</h3>
+        <ul>
+          <li>금액이 맞지 않는 줄만 — 미정산 · 차액 · 수수료 과다</li>
+          <li>줄마다 차이 금액과 이유 한 줄, 확인할 화면 위치까지</li>
+          <li>앞 10줄 전체 표(일치한 줄 포함)와 계산 기준</li>
+        </ul>
+        <p class="f10prev-note">진단(파일 1개 → 1쪽, 영업일 2일)과 다른 길입니다. 10줄 대조는 파일을 다 안 보내도 되고, 이름·연락처·주소는 지우셔도 됩니다.</p>
+        <p class="f10prev-links">
+          <a class="tlink" href="/#free10" data-goatcounter-click="diagnose/free10-apply" data-goatcounter-title="무료 10줄 대조 — 주소·양식 1초 복사">앞 10줄 무료 대조 신청 (주소·양식 1초 복사) →</a>
+          <a class="tlink sub" href="img/free10/sample-free10-report.webp" target="_blank" rel="noopener" data-goatcounter-click="diagnose/free10-sample-full" data-goatcounter-title="무료 10줄 결과표 — 전체 이미지">결과표 전체 크게 보기</a>
+        </p>
+      </div>
+      <a class="f10prev-shot" href="img/free10/sample-free10-report.webp" target="_blank" rel="noopener"
+         data-goatcounter-click="diagnose/free10-sample-preview" data-goatcounter-title="무료 10줄 결과표 샘플 — 크게 보기" aria-label="무료 10줄 대조 결과표 샘플 — 원본 크기로 새 창에서 보기">
+        <div class="shotbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          &nbsp;무료 10줄 대조 결과표 — 1쪽 (가상 데이터)</div>
+        <img src="img/free10/sample-free10-report-thumb.webp" width="1000" height="871"
+             alt="무료 10줄 대조 결과표 샘플: 구매확정 판매금액 196,500원, 기대 지급액 128,142원, 정산서 지급액 103,471원, 확인 필요 3건(미정산 1·차액 1·수수료 차이 1). 그 아래에 미정산 21,054원·차액 3,000원·수수료 과다 616원 줄이 주문번호·상품명·판매금액·차이·판정과 함께 나옵니다." loading="lazy">
+        <span class="zoom">크게 보기</span>
+      </a>
+    </div>
+  </div>
+</section>
 
 <!-- 보내기 전 정리 — 지울 열 3개 -->
 <section id="clean">
