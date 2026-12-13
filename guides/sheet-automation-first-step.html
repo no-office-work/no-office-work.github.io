@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <title>구글시트로 처음 자동화할 때 순서 4단계 (수동 1회 → 규칙 고정 → 트리거 → 실패 알림)</title>
-<meta name="description" content="비개발자가 구글시트로 처음 자동화하는 순서. 손으로 3번 해 본 일을 고르고, 규칙을 수식으로 고정한 뒤, Apps Script 트리거를 걸고, 실패 알림까지 붙이는 4단계. 실행 한도(6분·하루 90분·메일 100명)와 자주 깨지는 5가지, 자동화 전후(손 18분→3분)와 주문 10줄 점검 예시 포함.">
+<meta name="description" content="비개발자가 구글시트로 처음 자동화하는 순서. 손으로 3번 해 본 일 고르기 → 수식으로 규칙 고정 → Apps Script 트리거 → 실패 알림 4단계. 실행 한도(6분·90분·메일 100명)와 자주 깨지는 5가지, 손 18분→3분 예시.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/sheet-automation-first-step.html">
 
 <meta property="og:type" content="article">
@@ -78,18 +78,84 @@
       "dateModified": "2026-12-13",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
-      "author": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
-      "publisher": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
-      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/sheet-automation-first-step.html"}
+      "author": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/sheet-automation-first-step.html"
+      }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "코딩을 몰라도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "첫 자동화라면 함수 하나와 if문 하나면 됩니다. 다만 순서를 지켜야 합니다. 규칙을 시트 수식으로 먼저 고정하면, 코드는 그 수식을 옮겨 적는 일에 가까워집니다. 규칙이 머릿속에만 있으면 코드에서 막힙니다."}},
-        {"@type": "Question", "name": "PC가 꺼져 있어도 실행되나요?", "acceptedAnswer": {"@type": "Answer", "text": "구글 서버에서 실행되는 시간 기반 트리거라면 그렇습니다. 엑셀 VBA는 파일이 있는 PC에서만 돌지만, Apps Script는 정해진 시각에 구글 쪽에서 실행됩니다. 대신 실행 시간과 하루 총량에 한도가 있습니다."}},
-        {"@type": "Question", "name": "자동화가 멈춘 걸 어떻게 알 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "실패 알림을 직접 붙여야 합니다. 트리거 화면의 실패 알림 옵션을 켜고, 스크립트 안에서도 try/catch로 오류를 잡아 메일이나 실행 로그 시트에 한 줄을 남기세요. 알림 없는 자동화는 몇 주 뒤에야 멈춘 것을 알게 됩니다."}},
-        {"@type": "Question", "name": "트리거는 누구 계정으로 도나요?", "acceptedAnswer": {"@type": "Answer", "text": "트리거를 만든 사람의 계정으로 실행됩니다. 공유 시트라도 만든 사람이 퇴사하거나 권한이 바뀌면 멈춥니다. 회사 공용 계정으로 만들었는지, 개인 계정으로 만들었는지 반드시 적어 두세요."}}
+        {
+          "@type": "Question",
+          "name": "코딩을 몰라도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "첫 자동화라면 함수 하나와 if문 하나면 됩니다. 다만 규칙을 시트 수식으로 먼저 고정해야 합니다. 규칙이 머릿속에만 있으면 코드에서 막힙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PC가 꺼져 있어도 실행되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "구글 서버에서 도는 시간 기반 트리거라면 그렇습니다. 엑셀 VBA와 다른 점입니다. 대신 1회 6분·하루 90분 같은 한도가 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자동화가 멈춘 걸 어떻게 아나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "실패 알림을 직접 붙여야 합니다. 트리거 화면의 실패 알림 옵션과, 코드 안의 try/catch 메일·실행 로그를 함께 쓰세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "트리거는 누구 계정으로 도나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "트리거를 만든 사람 계정입니다. 담당자가 바뀌면 다시 걸어야 하고, 만든 계정을 문서에 남겨야 합니다."
+          }
+        }
       ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-13 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실전 가이드 19편",
+      "item": "https://no-office-work.github.io/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "구글시트로 처음 자동화할 때 순서 4단계 (수동 1회 → 규칙 고정 → 트리거 → 실패 알림)",
+      "item": "https://no-office-work.github.io/guides/sheet-automation-first-step.html"
     }
   ]
 }

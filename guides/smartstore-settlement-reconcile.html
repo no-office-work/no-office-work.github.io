@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <title>스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표, 10줄 예시, 차액 수식</title>
-<meta name="description" content="스마트스토어센터에서 주문 엑셀과 건별 정산내역을 꺼내는 경로, 두 파일의 핵심 열 8개 매칭 표. 결제수수료(Npay 1.947~3.630%)와 매출연동수수료(3%)가 두 줄인 이유, 배송비가 '구분=배송비' 별도 줄인 이유, 10줄 가상 예시에서 걸리는 3가지(등급 구간 차이·배송비 줄·주문후 변동금액), XLOOKUP·SUMIFS 검산 수식까지.">
+<meta name="description" content="스마트스토어센터에서 주문 엑셀과 건별 정산내역을 꺼내는 경로, 두 파일의 핵심 열 8개 매칭 표. 결제수수료(Npay 1.947~3.630%)와 매출연동수수료(3%)가 두 줄인 이유, 배송비 별도 줄, 10줄에서 걸리는 3가지, 검산 수식까지.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/smartstore-settlement-reconcile.html">
 
 <meta property="og:type" content="article">
@@ -55,22 +55,116 @@ br.m{display:none}
       "dateModified": "2026-12-12",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
-      "author": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
-      "publisher": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
-      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/smartstore-settlement-reconcile.html"}
+      "author": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/smartstore-settlement-reconcile.html"
+      }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "주문은 분명히 있는데 정산내역에 안 보입니다", "acceptedAnswer": {"@type": "Answer", "text": "먼저 그 주문이 '주문 종료' 상태인지 봅니다. 스마트스토어는 상품주문번호 단위로 구매확정·반품완료·교환완료(빠른정산은 집화처리)된 시점부터 1영업일째에 정산합니다. 아직 구매확정 전이면 정산내역에 '정산 미확정건'으로 남고, 이때는 정산기준일·정산예정일·정산완료일 세 칸이 비어 있습니다."}},
-        {"@type": "Question", "name": "같은 주문인데 배송비만 안 들어왔습니다", "acceptedAnswer": {"@type": "Answer", "text": "건별 정산내역에서 배송비는 상품과 같은 줄이 아니라 구분이 '배송비'인 별도 줄로 나옵니다. 장바구니에 여러 상품을 담아 주문한 경우 그 주문의 모든 상품이 종료되어야 배송비 줄이 생기고, 생길 때 결제수수료(Npay)만 빠집니다. 같은 상품주문번호로 검색해 두 줄을 더해 보세요."}},
-        {"@type": "Question", "name": "금액이 조금 다른데 오류인가요?", "acceptedAnswer": {"@type": "Answer", "text": "배송비 정산 시점, 판매자 부담 할인·쿠폰, 구매적립·리뷰적립, 주문후 변동금액, 취소·반품·빠른정산 회수처럼 정상적인 이유로도 차이가 납니다. 실무에서는 100원 안쪽을 허용 오차로 두고 그보다 큰 행만 확인합니다. 허용 오차는 회사가 정하는 값이며 플랫폼이 정한 기준이 아닙니다."}},
-        {"@type": "Question", "name": "정산이 아예 멈춘 것 같을 때는 어디를 보나요?", "acceptedAnswer": {"@type": "Answer", "text": "정산중지·지급보류 상태인지 먼저 봅니다. 스마트스토어 도움말은 정산계좌 해지·거래중지, 고객정보확인제도(AML) 미이행, 지급보류 같은 사유를 따로 안내합니다. 화면에 표시된 사유 문구가 우선이고, 해제 방법은 판매자센터 안내를 따르세요."}},
-        {"@type": "Question", "name": "정산내역은 얼마나 오래 조회할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "기간으로 조회할 때는 최대 1개월 이내입니다. 다만 주문번호나 상품주문번호로 조회하면 기간과 관계없이 그 주문의 정산 줄을 볼 수 있습니다. 월 단위로 대조하려면 매달 초에 지난달 파일을 내려받아 보관하는 편이 안전합니다."}},
-        {"@type": "Question", "name": "XLOOKUP과 SUMIFS 중 무엇을 쓰면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "스마트스토어 정산 파일은 한 상품주문번호에 상품 줄과 배송비 줄이 따로 있을 수 있어 SUMIFS가 안전합니다. XLOOKUP과 VLOOKUP은 첫 일치 한 줄만 돌려주므로 배송비 줄을 놓칩니다. 정산예정금액 합계는 =SUMIFS(정산!$F:$F, 정산!$B:$B, $A2)로 받고, 두 파일의 상품주문번호는 모두 텍스트 서식으로 맞춰야 붙습니다."}},
-        {"@type": "Question", "name": "결제수수료율이 줄마다 다릅니다", "acceptedAnswer": {"@type": "Answer", "text": "Npay 수수료는 판매자 매출 등급에 따라 부가세 포함 1.947·2.563·2.728·3.003·3.630%로 다릅니다. 등급 적용 시점 전에 결제된 주문이 섞였거나, 무이자할부 수수료가 별도로 붙었거나, 브랜드스토어(4%)·쇼핑라이브(3%) 같은 다른 판매수수료가 섞이면 한 파일 안에서 요율이 달라집니다. 판매자센터의 '나의 수수료 정보'에서 내 등급과 적용 기간을 먼저 확인하세요."}},
-        {"@type": "Question", "name": "정산예정금액을 다 더했는데 통장이 모자랍니다", "acceptedAnswer": {"@type": "Answer", "text": "판매자부담 구매적립·리뷰적립은 2024년 8월 1일부터 건별 정산예정금액에 포함되지 않고, 적립완료일·리뷰 작성일 기준으로 항목별 정산 내역의 혜택정산에서 다음 영업일 정산금에서 차감됩니다. 지급보류·비즈월렛 정산도 통장 금액을 줄입니다. 세 곳을 차례로 확인하세요."}}
+        {
+          "@type": "Question",
+          "name": "주문은 분명히 있는데 정산내역에 안 보입니다",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "먼저 그 주문이 ‘주문 종료’ 상태인지 봅니다. 스마트스토어는 상품주문번호 단위로 구매확정·반품완료·교환완료(빠른정산은 집화처리)된 시점부터 1영업일째에 정산합니다. 아직 구매확정 전이면 ‘정산 미확정건’으로 남고, 이때는 정산기준일·정산예정일·정산완료일 세 칸이 비어 있어 날짜로 자른 조회에서는 보이지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "같은 주문인데 배송비만 안 들어왔습니다",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "건별 정산내역에서 배송비는 상품과 같은 줄이 아니라 구분이 ‘배송비’인 별도 줄입니다. 장바구니에 여러 상품을 담았으면 모든 상품이 종료되어야 그 줄이 생기고, 생길 때 결제수수료(Npay)만 빠집니다. 같은 상품주문번호로 검색해 두 줄을 더해 보세요. 상품 줄만 보면 배송비가 사라진 것처럼 보입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "금액이 조금 다른데 오류인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "배송비 정산 시점, 판매자 부담 할인·쿠폰, 구매적립·리뷰적립, 주문후 변동금액, 취소·반품·빠른정산 회수처럼 정상적인 이유로도 차이가 납니다. 실무에서는 100원 안쪽을 허용 오차로 두고 그보다 큰 행만 확인합니다. 허용 오차는 회사가 정하는 값이며 플랫폼이 정한 기준이 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정산이 아예 멈춘 것 같을 때는 어디를 보나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정산중지·지급보류 상태인지 먼저 봅니다. 스마트스토어 도움말은 정산계좌 해지·거래중지, 고객정보확인제도(AML) 미이행, 지급보류 같은 사유를 따로 안내합니다. 화면에 표시된 사유 문구가 우선이고, 해제 방법은 판매자센터 안내를 따르세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정산내역은 얼마나 오래 조회할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기간으로 조회할 때는 최대 1개월 이내입니다. 주문번호나 상품주문번호로 조회하면 기간과 관계없이 그 주문의 정산 줄을 볼 수 있습니다. 월 단위로 대조하려면 매달 초에 지난달 파일을 내려받아 보관하는 편이 안전합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "XLOOKUP과 SUMIFS 중 무엇을 쓰면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SUMIFS를 권합니다. 스마트스토어 정산 파일은 한 상품주문번호에 상품 줄과 배송비 줄이 따로 있을 수 있어, 첫 일치 한 줄만 돌려주는 XLOOKUP·VLOOKUP은 배송비 줄을 놓칩니다. 정산예정금액 합계는 =SUMIFS(정산!$F:$F, 정산!$B:$B, $A2)로 받고, 두 파일의 상품주문번호는 모두 텍스트 서식이어야 붙습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "결제수수료율이 줄마다 다릅니다",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Npay 수수료는 매출 등급에 따라 부가세 포함 1.947·2.563·2.728·3.003·3.630%로 다릅니다. 등급 적용 시점 전에 결제된 주문이 섞였거나, 무이자할부 수수료가 별도로 붙었거나, 브랜드스토어(4%)·쇼핑라이브(3%) 같은 다른 판매수수료가 섞이면 한 파일 안에서 요율이 달라집니다. ‘나의 수수료 정보’에서 내 등급과 적용 기간을 먼저 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정산예정금액을 다 더했는데 통장이 모자랍니다",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "판매자부담 구매적립·리뷰적립은 2024년 8월 1일부터 건별 정산예정금액에 포함되지 않고, 적립완료일·리뷰 작성일 기준으로 항목별 정산 내역의 혜택정산에서 다음 영업일 정산금에서 차감됩니다. 여기에 지급보류, 비즈월렛 정산이 겹치면 통장 금액은 더 줄어듭니다. 세 곳을 차례로 확인하세요."
+          }
+        }
       ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-13 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실전 가이드 19편",
+      "item": "https://no-office-work.github.io/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표, 10줄 예시, 차액 수식",
+      "item": "https://no-office-work.github.io/guides/smartstore-settlement-reconcile.html"
     }
   ]
 }

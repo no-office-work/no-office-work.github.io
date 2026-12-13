@@ -8,8 +8,8 @@
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<title>Payout reconciliation checklist — how to match marketplace payouts to your order log (Etsy, Shopify, Amazon, eBay)</title>
-<meta name="description" content="Reconcile marketplace payouts to your order log: the two exports to pull, matching on order ID, the fee math per platform, seven codes and a 12-step month-end checklist.">
+<title>Payout reconciliation checklist — match payouts to orders</title>
+<meta name="description" content="Match marketplace payouts to your order log: the two exports, order-ID matching, Etsy/Shopify/Amazon/eBay fee math, seven codes and a 12-step checklist.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/en/payout-reconciliation-checklist.html">
 
 <meta property="og:type" content="article">
@@ -55,20 +55,108 @@ pre{white-space:pre-wrap}
       "dateModified": "2026-12-13",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "en-US",
-      "author": {"@type": "Organization", "name": "no-office-work", "url": "https://no-office-work.github.io/en.html"},
-      "publisher": {"@type": "Organization", "name": "no-office-work", "url": "https://no-office-work.github.io/en.html"},
-      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/en/payout-reconciliation-checklist.html"}
+      "author": {
+        "@type": "Organization",
+        "name": "no-office-work",
+        "url": "https://no-office-work.github.io/en.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "no-office-work",
+        "url": "https://no-office-work.github.io/en.html"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/en/payout-reconciliation-checklist.html"
+      }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Why is my payout lower than my sales total?", "acceptedAnswer": {"@type": "Answer", "text": "Four things sit between the two numbers: platform fees taken before the money moves, refunds and adjustments, shipping labels or ad spend charged to the same balance, and timing — orders sold near the end of the period are paid in the next payout while orders from last month land in this one."}},
-        {"@type": "Question", "name": "Should I reconcile by month or by payout period?", "acceptedAnswer": {"@type": "Answer", "text": "Reconcile the payout, then explain the month with it. Download both exports for the same date range, match on order ID, and carry a short list of orders sold in the period but not yet paid into the next period."}},
-        {"@type": "Question", "name": "Why match on order ID instead of date or amount?", "acceptedAnswer": {"@type": "Answer", "text": "Order ID is the only value that survives both exports unchanged. The date in the order export is the order date and the date in the payout export is the payout date, and the amount changes by the fee, so both produce false mismatches."}},
-        {"@type": "Question", "name": "An order was paid in two separate payouts. How do I handle that?", "acceptedAnswer": {"@type": "Answer", "text": "Sum every payout line that carries the same order ID before comparing. Split payouts are normal when part of an order ships later or when a refund is applied; adding the lines together turns them back into one number to test."}},
-        {"@type": "Question", "name": "What if the platform changed its fees mid-month?", "acceptedAnswer": {"@type": "Answer", "text": "Keep one rate row per period and note the date the rate changed. Recalculate the rows after that date with the new rate, or you will chase a legitimate difference as if it were an error."}},
-        {"@type": "Question", "name": "Does this work in Google Sheets and Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paste values only, keep one row per order, and use SUMIF or SUMIFS to add split payouts by order ID. No macros, no add-ons and no API access are needed for a monthly reconciliation."}}
+        {
+          "@type": "Question",
+          "name": "Why is my payout lower than my sales total?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Four things sit between the two numbers: platform fees taken before the money moves, refunds and adjustments, shipping labels or ad spend charged to the same balance, and timing — orders sold near the end of the period are paid in the next payout while orders from last month land in this one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I reconcile by month or by payout period?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Reconcile the payout, then explain the month with it. Download both exports for the same date range, match on order ID, and carry a short list of orders sold in the period but not yet paid into the next period."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why match on order ID instead of date or amount?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Order ID is the only value that survives both exports unchanged. The date in the order export is the order date and the date in the payout export is the payout date, and the amount changes by the fee, so both produce false mismatches."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "An order was paid in two separate payouts. How do I handle that?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sum every payout line that carries the same order ID before comparing. Split payouts are normal when part of an order ships later or when a refund is applied; adding the lines together turns them back into one number to test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the platform changed its fees mid-month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep one rate row per period and note the date the rate changed. Recalculate the rows after that date with the new rate, or you will chase a legitimate difference as if it were an error."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this work in Google Sheets and Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Paste values only, keep one row per order, and use SUMIF or SUMIFS to add split payouts by order ID. No macros, no add-ons and no API access are needed for a monthly reconciliation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this accounting or tax advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a reconciliation procedure. Gross sales before fees is the figure your tax return usually wants; payouts received is the figure your bank wants; this page is about explaining the difference between them, not about filing anything."
+          }
+        }
       ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-13 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "English guides",
+      "item": "https://no-office-work.github.io/guides/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Payout reconciliation checklist — match payouts to orders",
+      "item": "https://no-office-work.github.io/guides/en/payout-reconciliation-checklist.html"
     }
   ]
 }

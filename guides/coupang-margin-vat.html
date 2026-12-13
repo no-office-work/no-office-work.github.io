@@ -45,19 +45,92 @@ br.m{display:none}
       "dateModified": "2026-12-12",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
-      "author": {"@type": "Organization", "name": "우아", "url": "https://no-office-work.github.io/"},
-      "publisher": {"@type": "Organization", "name": "우아", "url": "https://no-office-work.github.io/"},
-      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/coupang-margin-vat.html"}
+      "author": {
+        "@type": "Organization",
+        "name": "우아",
+        "url": "https://no-office-work.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "우아",
+        "url": "https://no-office-work.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/coupang-margin-vat.html"
+      }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "쿠팡 판매수수료는 몇 퍼센트인가요?", "acceptedAnswer": {"@type": "Answer", "text": "쿠팡 마켓플레이스 수수료 안내는 카테고리에 따라 4~10.9%라고 안내합니다. 수수료 기준은 정가가 아니라 고객이 실제로 결제한 최종 가격입니다. 내 상품의 정확한 요율은 판매자센터(WING)의 해당 카테고리에서 확인해야 합니다."}},
-        {"@type": "Question", "name": "수수료에 부가세가 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "쿠팡은 판매 수수료와 로켓그로스 물류 처리 비용의 부가세를 별도로 안내합니다. 정산서에 수수료와 그 부가세가 따로 찍히므로, 마진 계산에서는 수수료율에 1.1을 곱한 값을 쓰거나 정산서의 실제 공제액을 넣는 편이 정확합니다."}},
-        {"@type": "Question", "name": "마진율은 판매가로 나누나요, 부가세 뺀 금액으로 나누나요?", "acceptedAnswer": {"@type": "Answer", "text": "둘 다 쓰이지만 섞으면 안 됩니다. 결제금액으로 나누면 현금 기준 마진율, 부가세를 뺀 공급가액으로 나누면 공급가 기준 마진율입니다. 같은 순이익이라도 분모가 달라 숫자가 10%가량 차이 납니다. 한 가지를 정해 표에 적어 두세요."}},
-        {"@type": "Question", "name": "반품비는 마진에 어떻게 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "지난달 반품 내역에서 반품 회수비와 이미 나간 택배비·포장비를 합산해 판매 건수로 나누면 건당 반품 충당금이 됩니다. 예: 월 300건 중 15건 반품, 반품 관련 비용 합계 95,000원이면 건당 약 317원입니다. 판매가의 몇 %로 고정하지 말고 내 실제 숫자로 갱신하세요."}},
-        {"@type": "Question", "name": "광고 ROAS가 높으면 마진도 남나요?", "acceptedAnswer": {"@type": "Answer", "text": "ROAS는 광고 매출 대비 광고비의 비율일 뿐, 원가·배송·반품을 반영한 순이익이 아닙니다. 광고 전 건당 순이익으로 손익분기 ROAS를 먼저 구하고, 광고 화면의 ROAS가 그보다 낮으면 팔수록 손해입니다."}}
+        {
+          "@type": "Question",
+          "name": "쿠팡 판매수수료는 몇 퍼센트인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "쿠팡 마켓플레이스 수수료 안내는 카테고리에 따라 4~10.9%라고 안내합니다. 수수료 기준은 정가가 아니라 고객이 실제로 결제한 최종 가격입니다. 내 상품의 정확한 요율은 판매자센터(WING)의 해당 카테고리에서 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수수료에 부가세가 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "쿠팡은 판매 수수료와 로켓그로스 물류 처리 비용의 부가세를 별도로 안내합니다. 정산서에 수수료와 그 부가세가 따로 찍히므로, 마진 계산에서는 수수료율에 1.1을 곱한 값을 쓰거나 정산서의 실제 공제액을 넣는 편이 정확합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "마진율은 판매가로 나누나요, 부가세 뺀 금액으로 나누나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "둘 다 쓰이지만 섞으면 안 됩니다. 결제금액으로 나누면 현금 기준 마진율, 부가세를 뺀 공급가액으로 나누면 공급가 기준 마진율입니다. 같은 순이익이라도 분모가 달라 숫자가 10%가량 차이 납니다. 한 가지를 정해 표에 적어 두세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "반품비는 마진에 어떻게 넣나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "지난달 반품 내역에서 반품 회수비와 이미 나간 택배비·포장비를 합산해 판매 건수로 나누면 건당 반품 충당금이 됩니다. 예: 월 300건 중 15건 반품, 반품 관련 비용 합계 95,000원이면 건당 약 317원입니다. 판매가의 몇 %로 고정하지 말고 내 실제 숫자로 갱신하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "광고 ROAS가 높으면 마진도 남나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ROAS는 광고 매출 대비 광고비의 비율일 뿐, 원가·배송·반품을 반영한 순이익이 아닙니다. 광고 전 건당 순이익으로 손익분기 ROAS를 먼저 구하고, 광고 화면의 ROAS가 그보다 낮으면 팔수록 손해입니다. 광고비를 마진에 넣을 때는 광고를 거친 주문의 비중도 함께 보세요."
+          }
+        }
       ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-13 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실전 가이드 19편",
+      "item": "https://no-office-work.github.io/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "쿠팡 마진율 계산 — 부가세·반품비·광고비 빠뜨리지 않는 순서",
+      "item": "https://no-office-work.github.io/guides/coupang-margin-vat.html"
     }
   ]
 }

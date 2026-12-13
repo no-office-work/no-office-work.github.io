@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <title>쇼핑몰 CS 문의·리뷰, 120건 기준 8가지 유형으로 자동 분류하는 법</title>
-<meta name="description" content="배송지연·파손·재입고·환불·악성 리뷰까지 쇼핑몰 CS 문의를 8가지 유형으로 나누고, 긴급부터 정렬해 1차 답변 초안까지 만드는 절차. 120건 실측 검증 정확도 92.5%, 긴급 37건·사람 확인 21건·자동 발송 0건. 신호어 사전과 우선순위 규칙, 실전 10건 분류 예시, 정확도를 부풀리지 않고 재는 법을 정리했습니다.">
+<meta name="description" content="배송지연·파손·재입고·환불·악성 리뷰까지 CS 문의를 8유형으로 나누고 긴급부터 정렬해 1차 답변 초안까지. 120건 실측 정확도 92.5%, 긴급 37건·사람 확인 21건·자동 발송 0건. 신호어 사전과 정확도를 부풀리지 않고 재는 법.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/cs-classification.html">
 
 <meta property="og:type" content="article">
@@ -78,18 +78,84 @@
       "dateModified": "2026-12-12",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
-      "author": {"@type": "Organization", "name": "우아", "url": "https://no-office-work.github.io/"},
-      "publisher": {"@type": "Organization", "name": "우아", "url": "https://no-office-work.github.io/"},
-      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/cs-classification.html"}
+      "author": {
+        "@type": "Organization",
+        "name": "우아",
+        "url": "https://no-office-work.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "우아",
+        "url": "https://no-office-work.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/cs-classification.html"
+      }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "하루에 몇 건부터 분류가 의미가 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "하루 20건 아래라면 유형별 폴더나 라벨만 정해도 충분합니다. 30~50건을 넘고 비슷한 문의에 매번 같은 답을 다시 쓰고 있다면, 유형 분류와 초안 생성의 효과가 나타납니다. 120건 기준으로는 초안 99건이 자동으로 만들어지고 사람이 확인할 건은 21건으로 줄었습니다."}},
-        {"@type": "Question", "name": "정확도 100%로 만들 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "현실적으로 어렵고, 100%라고 말하는 것부터 의심해야 합니다. 규칙을 만든 표본으로 다시 재면 점수가 부풀기 때문입니다. 이 데모는 규칙을 고정한 뒤 새로 쓴 검증 40건으로 92.5%를 기록했고, 틀린 3건은 모두 신뢰도가 낮아 사람 확인으로 빠졌습니다."}},
-        {"@type": "Question", "name": "고객에게 답변을 자동으로 보내도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 구조에서는 보내지 않습니다. 자동 발송 0건이 원칙입니다. 초안을 만들고, 사람이 읽고 고친 뒤 보냅니다. 배송·환불·보상이 걸린 답은 한 문장이 분쟁을 키우거나 줄이기 때문에 발송 버튼은 사람이 눌러야 합니다."}},
-        {"@type": "Question", "name": "LLM(생성형 AI)을 쓰면 더 정확하지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "문장을 이해하는 힘은 낫지만 비용이 건당 발생하고, 같은 문의에도 답이 달라지며, 고객 이름·주소·연락처가 외부로 나가는 문제가 생깁니다. 먼저 키워드 규칙으로 유형과 우선순위를 정하고, 초안 문장만 필요할 때 LLM을 쓰는 순서가 안전합니다."}}
+        {
+          "@type": "Question",
+          "name": "하루에 몇 건부터 분류가 의미가 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "하루 20건 아래라면 유형별 폴더나 라벨만 정해도 충분합니다. 30~50건을 넘고 비슷한 문의에 매번 같은 답을 다시 쓰고 있다면, 유형 분류와 초안 생성의 효과가 나타납니다. 120건 기준으로는 초안 99건이 자동으로 만들어지고 사람이 확인할 건은 21건으로 줄었습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정확도 100%로 만들 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "현실적으로 어렵고, 100%라고 말하는 것부터 의심해야 합니다. 규칙을 만든 표본으로 다시 재면 점수가 부풀기 때문입니다. 이 데모는 규칙을 고정한 뒤 새로 쓴 검증 40건으로 92.5%를 기록했고, 틀린 3건은 모두 신뢰도가 낮아 사람 확인으로 빠졌습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "고객에게 답변을 자동으로 보내도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 구조에서는 보내지 않습니다. 자동 발송 0건이 원칙입니다. 초안을 만들고, 사람이 읽고 고친 뒤 보냅니다. 배송·환불·보상이 걸린 답은 한 문장이 분쟁을 키우거나 줄이기 때문에 발송 버튼은 사람이 눌러야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "LLM(생성형 AI)을 쓰면 더 정확하지 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "문장을 이해하는 힘은 낫지만 비용이 건당 발생하고, 같은 문의에도 답이 달라지며, 고객 이름·주소·연락처가 외부로 나가는 문제가 생깁니다. 먼저 키워드 규칙으로 유형과 우선순위를 정하고, 초안 문장만 필요할 때 LLM을 쓰는 순서가 안전합니다."
+          }
+        }
       ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-13 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실전 가이드 19편",
+      "item": "https://no-office-work.github.io/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "쇼핑몰 CS 문의·리뷰, 120건 기준 8가지 유형으로 자동 분류하는 법",
+      "item": "https://no-office-work.github.io/guides/cs-classification.html"
     }
   ]
 }

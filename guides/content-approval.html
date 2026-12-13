@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <title>블로그·인스타 원고 검수, 카톡 대신 승인 대시보드로 끝내는 5단계</title>
-<meta name="description" content="원고를 카톡으로 주고받으면 어느 버전이 최종인지, 누가 언제 승인했는지, 반려 사유가 남지 않습니다. 원고 생성 → 자동 점검 6가지 → 사람 승인 → 예약 → 발행 확인까지 5단계와 승인 기록 설계, 가상 원고 11건의 승인 기록 13행 예시, 구글시트·노션으로 만드는 법을 정리했습니다.">
+<meta name="description" content="원고를 카톡으로 주고받으면 최종본·승인자·반려 사유가 남지 않습니다. 원고 생성 → 자동 점검 6가지 → 사람 승인 → 예약 → 발행 확인 5단계와 승인 기록 설계, 가상 원고 11건의 승인 기록 13행 예시, 구글시트·노션으로 만드는 법.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/content-approval.html">
 
 <meta property="og:type" content="article">
@@ -44,18 +44,84 @@
       "dateModified": "2026-12-13",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
-      "author": {"@type": "Organization", "name": "우아", "url": "https://no-office-work.github.io/"},
-      "publisher": {"@type": "Organization", "name": "우아", "url": "https://no-office-work.github.io/"},
-      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/content-approval.html"}
+      "author": {
+        "@type": "Organization",
+        "name": "우아",
+        "url": "https://no-office-work.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "우아",
+        "url": "https://no-office-work.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/content-approval.html"
+      }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "혼자 하는 매장에도 승인 대시보드가 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "혼자라면 승인자가 한 명이므로 대시보드보다 '승인 기록'이 중요합니다. 어떤 버전을 언제 발행했는지, 반려한 원고와 이유가 남아 있으면 다음 달에 같은 실수를 줄일 수 있습니다. 구글시트 한 장으로 충분합니다."}},
-        {"@type": "Question", "name": "자동 점검만 통과하면 그대로 발행해도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 자동 점검은 금지어·글자수 같은 형식 조건을 거르는 장치입니다. 사실관계, 가격, 효능 표현, 협찬 여부는 사람이 읽어야 합니다. 점검을 통과한 원고도 승인 단계를 반드시 거치게 만드세요."}},
-        {"@type": "Question", "name": "예약 발행을 자동화해도 약관에 문제가 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "플랫폼이 공식으로 제공하는 예약 발행 기능을 쓰는 것은 문제가 없습니다. 문제가 되는 것은 로그인을 우회해 자동으로 게시하거나, 매크로로 대량 게시하는 방식입니다. 계정 제한으로 돌아올 수 있으므로 그런 자동화는 만들지 않습니다."}},
-        {"@type": "Question", "name": "승인 기록은 어떤 항목을 남겨야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "원고ID, 채널, 버전, 점검 결과, 승인자, 승인 시각, 반려 사유, 예약 시각, 게시물 ID와 URL, 발행 확인 시각입니다. 이 중 버전·승인자·승인 시각·반려 사유 네 가지가 카톡에 남지 않는 정보입니다."}}
+        {
+          "@type": "Question",
+          "name": "혼자 하는 매장에도 승인 대시보드가 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "혼자라면 승인자가 한 명이므로 대시보드보다 ‘승인 기록’이 중요합니다. 어떤 버전을 언제 발행했는지, 반려한 원고와 이유가 남아 있으면 다음 달에 같은 실수를 줄일 수 있습니다. 구글시트 한 장으로 충분합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자동 점검만 통과하면 그대로 발행해도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 자동 점검은 금지어·글자수 같은 형식 조건을 거르는 장치입니다. 사실관계, 가격, 효능 표현, 협찬 여부는 사람이 읽어야 합니다. 점검을 통과한 원고도 승인 단계를 반드시 거치게 만드세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "예약 발행을 자동화해도 약관에 문제가 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "플랫폼이 공식으로 제공하는 예약 발행 기능을 쓰는 것은 문제가 없습니다. 문제가 되는 것은 로그인을 우회해 자동으로 게시하거나, 매크로로 대량 게시하는 방식입니다. 계정 제한으로 돌아올 수 있으므로 그런 자동화는 만들지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "승인 기록은 어떤 항목을 남겨야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원고ID, 채널, 버전, 점검 결과, 승인자, 승인 시각, 반려 사유, 예약 시각, 게시물 ID와 URL, 발행 확인 시각입니다. 이 중 버전·승인자·승인 시각·반려 사유 네 가지가 카톡에 남지 않는 정보입니다."
+          }
+        }
       ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-13 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실전 가이드 19편",
+      "item": "https://no-office-work.github.io/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "블로그·인스타 원고 검수, 카톡 대신 승인 대시보드로 끝내는 5단계",
+      "item": "https://no-office-work.github.io/guides/content-approval.html"
     }
   ]
 }

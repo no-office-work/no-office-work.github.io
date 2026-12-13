@@ -44,20 +44,100 @@
       "dateModified": "2026-12-12",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
-      "author": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
-      "publisher": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
-      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/inventory-excel.html"}
+      "author": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/inventory-excel.html"
+      }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "안전재고는 며칠치로 잡으면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "판매 기록이 한두 달뿐이라면 '하루 평균 판매량 × 여유 일수'로 시작해도 됩니다. 다만 기록이 4주 이상 쌓이면 판매 변동(표준편차)과 리드타임으로 계산하는 편이 과재고를 줄입니다. 같은 하루 평균 5개라도 매일 4~6개 팔리는 상품과 0개·12개를 오가는 상품은 필요한 여유분이 다릅니다."}},
-        {"@type": "Question", "name": "발주 판단을 창고 재고로 하면 왜 틀리나요?", "acceptedAnswer": {"@type": "Answer", "text": "이미 주문해서 오고 있는 수량과 아직 출고하지 않은 주문이 빠지기 때문입니다. 창고 숫자만 보면 두 번 발주하거나, 반대로 이미 올 재고를 급하게 다시 사게 됩니다. 판매가능재고(창고+입고예정−미출고)로 비교해야 합니다."}},
-        {"@type": "Question", "name": "서비스 수준은 몇 %로 잡나요?", "acceptedAnswer": {"@type": "Answer", "text": "매출 상위 상품은 95~98%, 보통 상품은 90~95%, 느리게 팔리는 상품은 90% 이하가 일반적입니다. 95%에서 99%로 올리면 안전재고가 눈에 띄게 늘어나므로 전체를 한 값으로 잡지 않는 편이 좋습니다."}},
-        {"@type": "Question", "name": "엑셀로 재고 관리하다가 한계는 언제 오나요?", "acceptedAnswer": {"@type": "Answer", "text": "판매 채널이 2곳 이상이고 매일 아침 재고를 맞춰야 할 때부터입니다. 채널별 파일을 매번 복사해 붙이는 시간이 계산 시간보다 커지고, 붙이는 과정에서 중복·누락이 생깁니다. 그 지점이 자동화로 넘어갈 시점입니다."}},
-        {"@type": "Question", "name": "재고관리 프로그램은 무료로도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "재고 전용 SaaS에는 품목 100개 안팎까지 무료로 쓰는 플랜이 있습니다(박스히어로 개인 플랜 등). 다만 바코드 라벨 인쇄·위치 관리·구매/판매 기록 같은 기능이 빠지거나 이력 조회 기간이 짧은 경우가 많습니다. 품목이 100개를 넘거나 창고가 둘 이상이면 유료로 넘어가고, 그때 월 3만~5만원대가 기준선입니다. ERP형은 가입비가 따로 붙습니다."}},
-        {"@type": "Question", "name": "엑셀과 프로그램에 같은 기준을 넣을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "넣을 수 있습니다. 안전재고·재주문점·목표 재고일수를 품목별 값으로 두는 구조라면 엑셀이든 프로그램이든 같은 판단이 나옵니다. 문제는 그 값을 누가 정하느냐입니다. 프로그램은 계산식을 주지만 며칠치로 잡을지는 정해 주지 않으므로, 도입 전에 이 글의 계산식으로 세 값을 먼저 정해 두는 편이 좋습니다."}}
+        {
+          "@type": "Question",
+          "name": "안전재고는 며칠치로 잡으면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기록이 한두 달뿐이면 ‘하루 평균 × 여유 일수’로 시작해도 됩니다. 4주 이상 쌓이면 표준편차법이 과재고를 줄입니다. 같은 하루 평균 5개라도 4~6개씩 고르게 팔리는 상품과 0개·12개를 오가는 상품은 필요한 여유분이 다릅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "발주 판단을 창고 재고로 하면 왜 틀리나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이미 주문해서 오고 있는 수량과 아직 출고하지 않은 주문이 빠지기 때문입니다. 창고 숫자만 보면 두 번 발주하거나, 반대로 곧 올 재고를 급하게 다시 삽니다. 가용재고로 비교하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "서비스 수준은 몇 %로 잡나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "매출 상위 상품 95~98%, 보통 90~95%, 느린 상품은 90% 이하가 일반적입니다. 95%에서 99%로 올리면 안전재고가 크게 늘어나므로 전체를 한 값으로 잡지 않는 편이 좋습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "엑셀로 재고 관리하다가 한계는 언제 오나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "채널이 2곳 이상이고 매일 아침 재고를 맞춰야 할 때입니다. 붙여넣는 시간이 계산 시간보다 길어지고, 그 과정에서 중복·누락이 생깁니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "재고관리 프로그램은 무료로도 쓸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "재고 전용 SaaS에는 품목 100개 안팎까지 무료로 쓰는 플랜이 있습니다(박스히어로 개인 플랜 등). 다만 바코드 라벨 인쇄·위치 관리·구매/판매 기록 같은 기능이 빠지거나 이력 조회 기간이 짧은 경우가 많습니다. 품목이 100개를 넘거나 창고가 둘 이상이면 유료로 넘어가고, 그때 월 3만~5만원대가 기준선입니다. ERP형은 가입비가 따로 붙습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "엑셀과 프로그램에 같은 기준을 넣을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "넣을 수 있습니다. 안전재고·재주문점·목표 재고일수를 품목별 값으로 두는 구조라면 엑셀이든 프로그램이든 같은 판단이 나옵니다. 문제는 그 값을 누가 정하느냐입니다. 프로그램은 계산식을 주지만 며칠치로 잡을지는 정해 주지 않으므로, 도입 전에 이 글의 계산식으로 세 값을 먼저 정해 두는 편이 좋습니다."
+          }
+        }
       ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-13 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실전 가이드 19편",
+      "item": "https://no-office-work.github.io/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "재고 관리 엑셀 vs 재고관리 프로그램 — 처음 고를 때 기준 3개와 비용 비교",
+      "item": "https://no-office-work.github.io/guides/inventory-excel.html"
     }
   ]
 }

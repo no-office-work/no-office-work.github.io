@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <title>실전 가이드 19편 — 정산·재고·택배비·반품·예약·보고·자동화 (무료)</title>
-<meta name="description" content="스마트스토어·쿠팡 셀러와 사무·소상공인을 위한 업무 자동화 실전 가이드 19편. 쿠팡 로켓그로스 정산 주기(70%·30%)와 물류비 4종 대조, 쿠팡 정산서·주문내역서 열 맞추기(차액 수식), 스마트스토어 정산내역·주문내역 열 맞추기(차액 수식), 쿠팡 마진율에 부가세·반품비·광고비 넣기, 재고 관리 엑셀 기준, 택배 청구서에서 먼저 볼 3가지, 추가운임·부피무게 할증 점검, 단가 재계약 전 5가지 지표, 반품 왕복 택배비 점검, 예약 명단 엑셀 정리, 일일 마감 보고 자동 취합, 구글시트 첫 자동화까지. 전부 무료, 회원가입 없음.">
+<meta name="description" content="쿠팡·스마트스토어 셀러와 사무·소상공인을 위한 실전 가이드 19편. 로켓그로스 70%·30% 정산과 물류비 4종 대조, 정산서 열 맞추기와 차액 수식, 마진율에 부가세·반품비 넣기, 재고 엑셀, 택배 청구서·추가운임·단가 재계약, 반품비 누수, 예약 명단, 일일보고 취합. 전부 무료.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/">
 
 <meta property="og:type" content="website">
@@ -35,6 +35,176 @@
 .rcard .t{font-size:14.5px}
 .gnote{font-size:12.5px;color:var(--mut);margin-top:8px}
 </style>
+<!-- seo-2026-12-13 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://no-office-work.github.io/#org",
+      "name": "우아",
+      "alternateName": "업무 자동화 세팅",
+      "url": "https://no-office-work.github.io/",
+      "email": "212000@naver.com",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "사업자등록번호",
+        "value": "738-05-03771"
+      },
+      "description": "쿠팡·스마트스토어 셀러의 주문·정산 대조와 사무·소상공인 업무 자동화 세팅.",
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://no-office-work.github.io/#website",
+      "url": "https://no-office-work.github.io/",
+      "name": "업무 자동화 세팅",
+      "inLanguage": "ko-KR",
+      "publisher": {
+        "@id": "https://no-office-work.github.io/#org"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://no-office-work.github.io/guides/#collection",
+      "url": "https://no-office-work.github.io/guides/",
+      "name": "실전 가이드 19편 — 정산·재고·택배비·반품·예약·보고·자동화 (무료)",
+      "inLanguage": "ko-KR",
+      "isPartOf": {
+        "@id": "https://no-office-work.github.io/#website"
+      },
+      "publisher": {
+        "@id": "https://no-office-work.github.io/#org"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": 19,
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://no-office-work.github.io/guides/coupang-rocketgrowth-settlement.html",
+            "name": "쿠팡 로켓그로스 정산 — 70%만 들어오는 이유와 물류비 4종 대조 순서"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://no-office-work.github.io/guides/coupang-settlement-check.html",
+            "name": "쿠팡 정산서·주문내역서 대조 — 열 맞추기 표와 차액 수식, 10줄 예시"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://no-office-work.github.io/guides/smartstore-settlement-reconcile.html",
+            "name": "스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표, 10줄 예시, 차액 수식"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "url": "https://no-office-work.github.io/guides/coupang-margin-vat.html",
+            "name": "쿠팡 마진율 계산 — 부가세·반품비·광고비 빠뜨리지 않는 순서"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "url": "https://no-office-work.github.io/guides/margin-settlement.html",
+            "name": "스마트스토어·쿠팡 정산 금액이 내 계산과 다른 이유 5가지"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "url": "https://no-office-work.github.io/guides/excel-settlement.html",
+            "name": "쇼핑몰 주문·정산 엑셀 합칠 때 가장 많이 틀리는 3가지와 자동 점검법"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "url": "https://no-office-work.github.io/guides/inventory-excel.html",
+            "name": "재고 관리 엑셀 vs 재고관리 프로그램 — 처음 고를 때 기준 3개와 비용 비교"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "url": "https://no-office-work.github.io/guides/shipping-cost-calculation.html",
+            "name": "택배비 계산 방식 — 크기·중량 중 큰 값, 세 변 합 구간, 제주 항공료와 도선료"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "url": "https://no-office-work.github.io/guides/parcel-invoice-check.html",
+            "name": "택배 청구서에서 먼저 볼 3가지 — 규격 구간·복수물품 할인·도서산간"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "url": "https://no-office-work.github.io/guides/parcel-return-loss.html",
+            "name": "반품·교환 왕복 택배비, 어디서 새는지 점검하는 방법 (월 1회 30분)"
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "url": "https://no-office-work.github.io/guides/parcel-surcharge-audit.html",
+            "name": "택배 추가운임 점검 — 부피무게(체적중량)·품목 할증·도서산간 청구서 검증법"
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
+            "url": "https://no-office-work.github.io/guides/parcel-rate-negotiation.html",
+            "name": "택배 단가 재계약 전 정리할 5가지 지표 — 월 출고 500~3,000건 셀러"
+          },
+          {
+            "@type": "ListItem",
+            "position": 13,
+            "url": "https://no-office-work.github.io/guides/return-cost.html",
+            "name": "반품·교환 비용이 새는 곳 5가지 (반품 배송비·도서산간 미청구·반품비 한도)"
+          },
+          {
+            "@type": "ListItem",
+            "position": 14,
+            "url": "https://no-office-work.github.io/guides/clinic-academy-reservation-excel.html",
+            "name": "병원·학원·매장 예약 명단 엑셀 정리 — 리마인드 대상 자동 추출법"
+          },
+          {
+            "@type": "ListItem",
+            "position": 15,
+            "url": "https://no-office-work.github.io/guides/daily-report-automation.html",
+            "name": "지점·담당자 일일 마감 보고, 1장으로 자동 취합하는 구조 (엑셀·구글시트)"
+          },
+          {
+            "@type": "ListItem",
+            "position": 16,
+            "url": "https://no-office-work.github.io/guides/cs-classification.html",
+            "name": "쇼핑몰 CS 문의·리뷰, 120건 기준 8가지 유형으로 자동 분류하는 법"
+          },
+          {
+            "@type": "ListItem",
+            "position": 17,
+            "url": "https://no-office-work.github.io/guides/content-approval.html",
+            "name": "블로그·인스타 원고 검수, 카톡 대신 승인 대시보드로 끝내는 5단계"
+          },
+          {
+            "@type": "ListItem",
+            "position": 18,
+            "url": "https://no-office-work.github.io/guides/apps-script-trigger.html",
+            "name": "컴퓨터를 꺼 둬도 매일 아침 정산표가 메일로 오는 구글시트 자동 실행 세팅법"
+          },
+          {
+            "@type": "ListItem",
+            "position": 19,
+            "url": "https://no-office-work.github.io/guides/sheet-automation-first-step.html",
+            "name": "구글시트로 처음 자동화할 때 순서 4단계 (수동 1회 → 규칙 고정 → 트리거 → 실패 알림)"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 

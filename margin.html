@@ -250,6 +250,103 @@
   .legend b{color:var(--ink)}
   .big.neg{color:var(--red)}
 </style>
+<!-- seo-2026-12-13 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "셀러 마진 계산기 (무료)",
+      "url": "https://no-office-work.github.io/margin.html",
+      "description": "판매가·원가·배송비·포장비·광고비·마켓 수수료·부가세를 넣으면 건당 순이익, 실제 마진율, 마켓 정산 실수령액, 손익분기 광고비(ROAS), 월 목표 판매량을 브라우저에서 바로 계산합니다.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "browserRequirements": "JavaScript가 켜진 최신 브라우저",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "건당 순이익",
+        "실제 마진율",
+        "마켓 정산 실수령액",
+        "손익분기 광고비(ROAS)",
+        "월 목표 판매량",
+        "쿠팡·스마트스토어·11번가 수수료 프리셋",
+        "입력값 서버 전송 없음"
+      ],
+      "provider": {
+        "@id": "https://no-office-work.github.io/#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "쿠팡 수수료가 실제와 다른데요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "카테고리·계약·결제수단에 따라 요율이 다르고, 쿠팡은 수수료에 부가세가 별도로 붙습니다. 위 입력칸에서 판매자센터에 찍힌 실제 요율로 고쳐 쓰세요. 이 계산기의 숫자는 참고값입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세자인데 부가세를 어떻게 넣나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "연 매출 4,800만 원 미만 간이과세자는 부가세 납부 의무가 면제되는 경우가 많아 “간이과세 — 부가세 부담 없음”을 고르면 됩니다. 매출이 그 이상이거나 업종 부가율이 적용되면 세무사 확인이 필요합니다. 이 계산기는 세무 자문이 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "마진율이 0% 아래로 나옵니다",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "그 조건에서는 한 건 팔 때마다 손해입니다. 광고비를 줄이거나, 판매가를 올리거나, 원가·배송비를 다시 확인해야 합니다. 손익분기 광고비가 0원보다 작으면 광고를 아예 쓰지 않아도 적자라는 뜻입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월 목표 판매량이 너무 높게 나옵니다",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "건당 순이익이 작으면 당연히 많이 팔아야 합니다. 목표를 낮추기보다 건당 순이익을 올리는 쪽이 보통 빠릅니다. 객단가·묶음 판매·배송비 조건을 바꿔 다시 계산해 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "스마트스토어인데 수수료가 3%보다 크게 나옵니다",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "스마트스토어 수수료는 두 줄입니다. 매출연동수수료 3%(상품금액만)와 결제수수료(Npay, 상품금액+받은 배송비, 등급별 1.947~3.630%)가 각각 붙습니다. 위에서 Npay 등급을 고르고 ‘결제수수료(Npay)도 함께 계산’을 켜 두세요. 등급은 판매자센터 > 정산 내역 > 나의 수수료 정보에서 확인합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 값이 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 서버로 보내지 않고 브라우저 안에서만 계산합니다. 새로고침하면 처음 값으로 돌아갑니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 계산기와 자동화 세팅은 무슨 관계인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계산기는 무료이고, 그다음 단계인 주문·정산 대조 자동화가 유료 서비스입니다. 무료 정산 대조 엑셀(내려받기)과 셀러 자동화 안내를 먼저 보세요. 정산서 금액이 계산과 다른 이유는 가이드 5가지에, 매일 아침 자동 실행은 구글시트 세팅법에 정리해 두었습니다. 자동화가 안 맞으면 그렇다고 말씀드립니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
 /* 앵커 이동 — sticky 내비(62~70px) 아래로 제목이 온전히 보이게 (2026-12-13) */
 html{scroll-padding-top:84px}
@@ -623,19 +720,6 @@ html{scroll-padding-top:84px}
 <p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
 </footer>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"쿠팡 수수료가 실제와 다른데요?","acceptedAnswer":{"@type":"Answer","text":"카테고리·계약·결제수단에 따라 요율이 다르고 쿠팡은 수수료에 부가세가 별도로 붙습니다. 판매자센터에 찍힌 실제 요율로 고쳐 쓰세요. 계산기 숫자는 참고값입니다."}},
-    {"@type":"Question","name":"간이과세자인데 부가세를 어떻게 넣나요?","acceptedAnswer":{"@type":"Answer","text":"연 매출 4,800만 원 미만 간이과세자는 부가세 납부 의무가 면제되는 경우가 많습니다. 매출이 그 이상이거나 업종 부가율이 적용되면 세무사 확인이 필요하며, 이 계산기는 세무 자문이 아닙니다."}},
-    {"@type":"Question","name":"마진율이 0% 아래로 나옵니다","acceptedAnswer":{"@type":"Answer","text":"그 조건에서는 한 건 팔 때마다 손해입니다. 광고비를 줄이거나 판매가를 올리거나 원가·배송비를 다시 확인해야 합니다. 손익분기 광고비가 0원보다 작으면 광고 없이도 적자입니다."}},
-    {"@type":"Question","name":"스마트스토어인데 수수료가 3%보다 크게 나옵니다","acceptedAnswer":{"@type":"Answer","text":"스마트스토어 수수료는 두 줄입니다. 매출연동수수료 3%(상품금액만)와 결제수수료(Npay, 상품금액+받은 배송비, 등급별 1.947~3.630%)가 각각 붙습니다. 계산기에서 Npay 등급을 고르고 ‘결제수수료(Npay)도 함께 계산’을 켜 두세요. 등급은 판매자센터 정산 내역의 나의 수수료 정보에서 확인합니다."}},
-    {"@type":"Question","name":"입력한 값이 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 서버로 보내지 않고 브라우저 안에서만 계산하며 새로고침하면 초기값으로 돌아갑니다."}}
-  ]
-}
-</script>
 
 <script>
 (function () {

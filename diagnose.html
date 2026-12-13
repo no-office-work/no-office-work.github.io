@@ -8,7 +8,7 @@
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<title>무료 진단 — 내 파일 1개로 결과물 1장 | 업무 자동화 세팅</title>
+<title>무료 진단 — 주문·정산 파일 1개로 결과물 1장 (영업일 2일)</title>
 <meta name="description" content="주문·정산 또는 문의·리뷰 CSV 1개와 한 줄 상황을 보내면, 영업일 2일 안에 1쪽 진단 리포트를 무료로 만들어 보내드립니다. 1인 1회, 하루 3건. 계정·비밀번호·주민번호·카드번호는 받지 않습니다.">
 <link rel="canonical" href="https://no-office-work.github.io/diagnose.html">
 <meta property="og:type" content="website">
@@ -401,6 +401,108 @@ footer .fnote{background:var(--soft);border:1px solid var(--line);border-radius:
     .f10prev ul{margin-top:9px}
   }
 </style>
+<!-- seo-2026-12-13 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "무료 진단 — 내 파일 1개로 결과물 1장",
+      "serviceType": "무료 진단 리포트 (1쪽)",
+      "provider": {
+        "@id": "https://no-office-work.github.io/#org"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      },
+      "description": "주문·정산 또는 문의·리뷰 CSV 1개와 한 줄 상황을 보내면 영업일 2일 안에 1쪽 진단 리포트를 무료로 만들어 보냅니다. 1인 1회, 하루 3건.",
+      "availableChannel": {
+        "@type": "ServiceChannel",
+        "serviceUrl": "https://no-office-work.github.io/diagnose.html",
+        "availableLanguage": "ko"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW",
+        "availability": "https://schema.org/InStock",
+        "url": "https://no-office-work.github.io/diagnose.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "정말 무료인가요? 나중에 비용을 청구하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "무료입니다. 진단 리포트 1장까지 비용이 없고, 진단을 받았다고 해서 계약할 의무도 없습니다. 이후 유료 작업은 별도 견적으로 안내하며, 원하실 때만 진행합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 파일을 보내야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주문·정산 내역(주문번호·금액·상태·정산금액이 있는 파일) 또는 문의·리뷰 내역이면 됩니다. 스마트스토어·쿠팡·11번가·자체몰 어디서 내려받은 파일이든 괜찮습니다. 최근 1개월치 1개 파일이면 충분합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "엑셀(.xlsx) 파일만 있는데요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "엑셀에서 파일 → 다른 이름으로 저장 → CSV(쉼표로 분리)로 저장해 주세요. 브라우저·생성기는 엑셀 파일을 직접 열지 않습니다(파일이 밖으로 나갈 여지를 줄이기 위해 일부러 뺐습니다)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "개인정보가 걱정됩니다. 꼭 지워야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계산에 쓰지 않는 열은 지우고 보내 주세요. 이름·연락처·주소·주민번호·카드번호가 들어 있으면 진단하지 않고 돌려보내며, 지운 사본을 다시 부탁드립니다. 이름·연락처로 보이는 열은 생성기가 자동으로 찾아 경고만 하고 계산·리포트에는 쓰지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "얼마나 걸리나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "영업일 2일 안에 보내드립니다. 접수 확인은 보통 영업일 1일 안에 답장드리고, 그 답장에 예상일을 적습니다. 하루 3건이 차 있으면 하루 더 걸릴 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "진단 결과로 매출이 늘어나나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보장하지 않습니다. 진단은 지금 파일에서 확인한 숫자(건수·금액)만 정리합니다. 매출·절감액을 추정해 약속하지 않습니다. 원가·마진 계산은 원가표가 있어야 해서 무료 범위에 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "파일을 보내기 어렵습니다. 상담만 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "됩니다. 한 줄 상황만 메일로 보내 주시면 됩니다. 다만 그때는 숫자가 아니라 어디부터 볼지에 대한 방향 안내만 드릴 수 있습니다. 내 파일을 직접 돌려 보시려면 내 파일 체험을 쓰시면 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "무료 진단 뒤에 무엇을 사야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아무것도 사지 않으셔도 됩니다. 이어서 진행하실 경우 유료 1단계(주문·정산 자동 취합)가 49,000원부터이고, 채널 2곳까지·3영업일입니다. 가격과 범위는 가격표에 그대로 적어 두었습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
 /* 앵커 이동 — sticky 내비(62~70px) 아래로 제목이 온전히 보이게 (2026-12-13) */
 html{scroll-padding-top:84px}

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <title>쿠팡 정산서·주문내역서 대조 — 열 맞추기 표와 차액 수식, 10줄 예시</title>
-<meta name="description" content="쿠팡 정산이 계산과 다를 때 보는 순서. WING 정산내역서·주문내역서 핵심 열 7개 매칭 표, XLOOKUP·VLOOKUP으로 주문별 입금액 맞추기, 100원 넘는 차액만 남기는 FILTER 수식, 정산내역서 10줄 가상 예시에서 실제로 걸리는 3가지(구매확정 후 미입금·반품회수비 이중차감·11.88% 반올림 1원). 주정산 70%·이용료 55,000원 조건 포함.">
+<meta name="description" content="쿠팡 정산이 계산과 다를 때 보는 순서. WING 정산내역서·주문내역서 열 7개 매칭 표, XLOOKUP으로 주문별 입금액 맞추기, 100원 넘는 차액만 남기는 FILTER 수식, 10줄 예시에서 걸리는 3가지. 주정산 70%·이용료 55,000원 포함.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/coupang-settlement-check.html">
 
 <meta property="og:type" content="article">
@@ -49,21 +49,108 @@
       "dateModified": "2026-12-12",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
-      "author": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
-      "publisher": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
-      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/coupang-settlement-check.html"}
+      "author": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/coupang-settlement-check.html"
+      }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "주정산을 쓰면 매주 70%만 들어오는 게 맞나요?", "acceptedAnswer": {"@type": "Answer", "text": "맞습니다. 쿠팡 마켓플레이스 정보센터는 주정산에서 정산 금액의 70%를 지급하고 나머지 30%는 환불 등에 대비해 보관했다가 월 단위로 합산해 지급한다고 안내합니다. 100%를 받으려면 월정산을 선택해야 합니다."}},
-        {"@type": "Question", "name": "월 매출과 그 달 입금액을 비교하면 왜 항상 안 맞나요?", "acceptedAnswer": {"@type": "Answer", "text": "기준일이 세 개이기 때문입니다. 주문 엑셀은 결제일, 쿠팡의 매출 인식은 구매확정일, 통장은 정산일을 기준으로 합니다. 주정산은 회차가 70%와 30%로 나뉘어 들어오므로 같은 달의 매출 합계와 입금 합계는 처음부터 일치하지 않습니다."}},
-        {"@type": "Question", "name": "서비스 이용료 55,000원은 언제 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "쿠팡 정보센터 기준으로 배송비를 제외한 월 매출이 100만 원 이상이면 월 1회 55,000원(부가세 포함)이 부과되고, 100만 원이 넘지 않으면 청구되지 않습니다. 가전·디지털 카테고리의 별도 기준은 공식 안내로 확인되지 않아 판매자센터 공지를 확인해야 합니다."}},
-        {"@type": "Question", "name": "차액이 10원 정도 나는 것은 오류인가요?", "acceptedAnswer": {"@type": "Answer", "text": "대개 정상입니다. 수수료 부가세와 반올림 처리 순서 때문에 10원 안쪽 차이는 생깁니다. 실무에서는 10원을 허용 오차로 두고 그보다 큰 차이만 확인 대상으로 남깁니다. 다만 허용 오차는 회사마다 정하면 되고, 쿠팡이 정한 값은 아닙니다."}},
-        {"@type": "Question", "name": "정산서를 안 받고 정산현황 화면만 봐도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "화면만으로 입금 시점은 알 수 있지만, 항목별 차이를 찾으려면 회차 상세(정산내역)나 주문상세내역 엑셀이 필요합니다. 화면 구성과 메뉴 이름은 변경될 수 있으므로 실제 경로는 로그인 후 판매자센터에서 확인하세요."}},
-        {"@type": "Question", "name": "XLOOKUP과 VLOOKUP 중 무엇을 쓰면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "엑셀 2021·Microsoft 365에는 XLOOKUP이 있어 =XLOOKUP(주문번호, 정산서!$A:$A, 정산서!$G:$G, \"미정산\") 한 줄이면 됩니다. 그 이전 버전은 =IFERROR(VLOOKUP(주문번호, 정산서!$A:$G, 7, FALSE), \"미정산\")를 씁니다. 두 방법 모두 주문번호가 양쪽에서 같은 서식(텍스트/숫자)이어야 붙습니다. 정산서에 70%·30%가 두 줄로 있으면 첫 줄만 찾는 XLOOKUP·VLOOKUP 대신 SUMIFS로 두 줄을 더해야 합니다."}},
-        {"@type": "Question", "name": "정산내역서에 반품 회수비가 두 번 찍혀 있습니다", "acceptedAnswer": {"@type": "Answer", "text": "같은 반품 1건이 서로 다른 열(배송비 정산·정산차감, 또는 로켓그로스 리포트의 반품 회수비·재입고비)에 각각 마이너스로 들어오면 이중 차감을 의심합니다. 쿠팡 로켓그로스 안내는 반품 회수비를 상품당 1회로 적습니다. 반품번호나 주문번호로 두 줄을 맞춰 보고, 같은 건이면 금액·일자와 함께 판매자센터에 문의합니다."}}
+        {
+          "@type": "Question",
+          "name": "주정산을 쓰면 매주 70%만 들어오는 게 맞나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "맞습니다. 정보센터는 주정산에서 정산 금액의 70%를 지급하고 나머지 30%는 환불 등에 대비해 보관했다가 월 단위로 합산해 지급한다고 안내합니다. 100%를 한 번에 받으려면 월정산을 선택해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월 매출과 그 달 입금액이 왜 항상 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기준일이 세 개이기 때문입니다. 주문 엑셀은 결제일, 쿠팡의 매출 인식은 구매확정일, 통장은 정산일입니다. 주정산은 70%·30%로 나뉘어 들어오므로 같은 달의 매출 합계와 입금 합계는 처음부터 일치하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이용료 55,000원은 모든 셀러가 내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 배송비를 제외한 월 매출이 100만 원 이상일 때만 월 1회 부과되고, 그 아래면 청구되지 않습니다. 가전·디지털의 별도 기준은 공식 안내로 확인되지 않아 판매자센터 공지를 봐야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "차액 10원은 오류인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대개 정상입니다. 수수료 부가세와 반올림 순서 때문에 10원 안쪽 차이는 생깁니다. 10원은 이 글에서 쓴 허용 오차 예시일 뿐 쿠팡이 정한 값이 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정산서 없이 화면만 봐도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입금 시점은 화면만으로도 알 수 있지만 항목별 차이를 찾으려면 회차 상세나 주문상세내역 엑셀이 필요합니다. 메뉴 이름과 경로는 변경될 수 있으니 로그인 후 판매자센터에서 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "XLOOKUP과 VLOOKUP 중 무엇을 쓰면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "엑셀 2021·Microsoft 365에는 XLOOKUP이 있어 =XLOOKUP(주문번호, 정산서!$A:$A, 정산서!$G:$G, \"미정산\") 한 줄이면 됩니다. 그 이전 버전은 =IFERROR(VLOOKUP(주문번호, 정산서!$A:$G, 7, FALSE), \"미정산\")를 씁니다. 두 방법 모두 주문번호가 양쪽에서 같은 서식(텍스트/숫자)이어야 붙습니다. 정산서에 70%·30%가 두 줄로 있으면 첫 줄만 찾는 XLOOKUP·VLOOKUP 대신 SUMIFS로 두 줄을 더해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정산내역서에 반품 회수비가 두 번 찍혀 있습니다",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "같은 반품 1건이 서로 다른 열(배송비 정산·정산차감, 또는 로켓그로스 리포트의 반품 회수비·재입고비)에 각각 마이너스로 들어오면 이중 차감을 의심합니다. 쿠팡 로켓그로스 안내는 반품 회수비를 상품당 1회로 적습니다. 반품번호나 주문번호로 두 줄을 맞춰 보고, 같은 건이면 금액·일자와 함께 판매자센터에 문의합니다."
+          }
+        }
       ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-13 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실전 가이드 19편",
+      "item": "https://no-office-work.github.io/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "쿠팡 정산서·주문내역서 대조 — 열 맞추기 표와 차액 수식, 10줄 예시",
+      "item": "https://no-office-work.github.io/guides/coupang-settlement-check.html"
     }
   ]
 }

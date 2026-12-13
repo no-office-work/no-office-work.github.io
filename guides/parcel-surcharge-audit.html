@@ -45,19 +45,100 @@
       "dateModified": "2026-12-13",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
-      "author": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
-      "publisher": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
-      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/parcel-surcharge-audit.html"}
+      "author": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/parcel-surcharge-audit.html"
+      }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "국내 택배도 부피무게로 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "국내 일반 택배의 공개 요금표는 대개 세 변의 합(가로+세로+높이)과 중량 중 큰 값으로 구간을 정합니다. 부피를 무게로 환산하는 부피무게 방식은 우체국 EMS·국제소포·특송·항공화물에서 쓰고, 국내라도 경동택배처럼 부피(㎤) 구간으로 요금을 매기는 요금제가 있습니다. 내 계약서에 부피무게 조항이 있는지가 기준입니다."}},
-        {"@type": "Question", "name": "÷6,000과 ÷5,000은 얼마나 차이 나나요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 상자라도 5,000으로 나누면 6,000으로 나눈 값의 1.2배가 됩니다. 40×30×25cm(30,000㎤) 상자는 ÷6,000이면 5.0kg, ÷5,000이면 6.0kg입니다. 어느 제수를 쓰는지는 계약서·견적서에 적힌 기준을 확인해야 합니다."}},
-        {"@type": "Question", "name": "파손품 할증 50%는 모든 상품에 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 깨지기 쉬운 상품, 냉동·변질성 상품처럼 별도 취급이 필요한 품목에 붙습니다. CJ대한통운은 파손품과 냉동·변질성 상품에 기본운임의 50% 할증을 안내하고, 유리·사기 제품은 완충포장과 무관하게 취급이 어렵다고 안내합니다. 내 상품이 할증 대상인지와 실제 청구에 붙었는지를 따로 확인해야 합니다."}},
-        {"@type": "Question", "name": "제주 요금에 도선료를 또 더하나요?", "acceptedAnswer": {"@type": "Answer", "text": "대개 더하지 않습니다. CJ대한통운은 제주·내륙 간 운임을 표준운임에 도선료 3,000원을 더한 금액(극소형 8,000원~대형 12,000원)으로 안내합니다. 한진 일반택배는 요금표의 제주권 금액(8,000~10,000원)을 쓰고, 당일 방문택배처럼 별도 안내가 있는 서비스에서만 항공료 3,000원이 붙습니다. 금액이 어느 표에서 나왔는지 먼저 확인하세요."}},
-        {"@type": "Question", "name": "할증이 잘못 붙었으면 어떻게 정정하나요?", "acceptedAnswer": {"@type": "Answer", "text": "전체 재계산을 요구하기보다 문제가 된 행만 골라 물어보는 편이 빠릅니다. 운송장 번호, 포장 후 실측값(세 변 합·최장변·중량), 해당 행의 청구 금액과 요율표상 금액, 적용 근거를 함께 적어 보내고, 포장 사진이 있으면 첨부합니다."}}
+        {
+          "@type": "Question",
+          "name": "국내 택배도 부피무게로 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국내 일반 택배의 공개 요금표는 대개 세 변의 합과 중량 중 큰 값으로 구간을 정합니다. 부피를 무게로 환산하는 방식은 우체국 EMS·국제소포·특송·항공화물에서 쓰고, 국내라도 경동택배처럼 부피(㎤) 구간으로 요금을 매기는 요금제가 있습니다. 내 계약서에 부피무게 조항이 있는지가 기준입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "÷6,000과 ÷5,000은 얼마나 차이 나나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "같은 상자라도 5,000으로 나누면 6,000으로 나눈 값의 1.2배가 됩니다. 40×30×25cm(30,000㎤) 상자는 ÷6,000이면 5.0kg, ÷5,000이면 6.0kg입니다. 어느 제수를 쓰는지는 계약서·견적서에 적힌 기준을 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "파손품 할증 50%는 모든 상품에 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 깨지기 쉬운 상품, 냉동·변질성 상품처럼 별도 취급이 필요한 품목에 붙습니다. CJ대한통운은 이 두 품목에 기본운임의 50% 할증을 안내하고, 유리·사기 제품은 완충포장과 무관하게 취급이 어렵다고 안내합니다. 내 상품이 할증 대상인지와 실제 청구에 붙었는지를 따로 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "제주 요금에 도선료를 또 더하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대개 더하지 않습니다. CJ대한통운은 제주·내륙 간 운임을 표준운임에 도선료 3,000원을 더한 금액(극소형 8,000원~대형 12,000원)으로 안내합니다. 한진 일반택배는 요금표의 제주권 금액(8,000~10,000원)을 쓰고, 당일 방문택배처럼 별도 안내가 있는 서비스에서만 항공료 3,000원이 붙습니다. 금액이 어느 표에서 나왔는지 먼저 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "할증이 잘못 붙었으면 어떻게 정정하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전체 재계산을 요구하기보다 문제가 된 행만 골라 물어보는 편이 빠릅니다. 운송장 번호, 포장 후 실측값, 해당 행의 청구 금액과 요율표상 금액, 적용 근거를 함께 적어 보내고 포장 사진이 있으면 첨부하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 글의 금액으로 우리 원가를 계산해도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "안 됩니다. 글의 금액은 공개된 표준요금이고 실제 원가는 계약 단가입니다. 구조를 이해하고 청구서를 대조하는 기준으로만 쓰고, 원가 계산은 계약서·요율표로 하세요."
+          }
+        }
       ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-13 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실전 가이드 19편",
+      "item": "https://no-office-work.github.io/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "택배 추가운임 점검 — 부피무게(체적중량)·품목 할증·도서산간 청구서 검증법",
+      "item": "https://no-office-work.github.io/guides/parcel-surcharge-audit.html"
     }
   ]
 }

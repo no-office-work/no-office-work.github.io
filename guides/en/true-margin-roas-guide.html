@@ -8,7 +8,7 @@
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<title>True net margin and break-even ROAS — the calculation after platform fees, shipping and returns</title>
+<title>True margin &amp; break-even ROAS — fees, shipping and returns</title>
 <meta name="description" content="Break-even ROAS is 1 ÷ the margin kept before ad spend. Build that margin from fees, shipping and returns, with worked examples for Etsy, Shopify and Amazon.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/en/true-margin-roas-guide.html">
 
@@ -55,20 +55,108 @@ pre{white-space:pre-wrap}
       "dateModified": "2026-12-13",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "en-US",
-      "author": {"@type": "Organization", "name": "no-office-work", "url": "https://no-office-work.github.io/en.html"},
-      "publisher": {"@type": "Organization", "name": "no-office-work", "url": "https://no-office-work.github.io/en.html"},
-      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/en/true-margin-roas-guide.html"}
+      "author": {
+        "@type": "Organization",
+        "name": "no-office-work",
+        "url": "https://no-office-work.github.io/en.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "no-office-work",
+        "url": "https://no-office-work.github.io/en.html"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/en/true-margin-roas-guide.html"
+      }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "What is break-even ROAS?", "acceptedAnswer": {"@type": "Answer", "text": "The return on ad spend at which the margin from ad-driven orders exactly covers the ad spend, so profit from those ads is zero. It equals revenue per order divided by the contribution per order, or 1 divided by the contribution margin expressed as a decimal."}},
-        {"@type": "Question", "name": "Should I use gross margin or contribution margin?", "acceptedAnswer": {"@type": "Answer", "text": "Contribution margin. Gross margin only subtracts product cost, so it overstates the cushion and produces a break-even ROAS that is too low. Contribution margin also subtracts shipping, packaging, payment and platform fees, and the expected cost of returns."}},
-        {"@type": "Question", "name": "Do fixed costs belong in the calculation?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rent, salaries, software and other fixed costs do not change with one more order, so they belong in the profit target you set above break-even, not in the break-even line itself. Including them makes the floor unnecessarily high and hides the real per-order economics."}},
-        {"@type": "Question", "name": "How do I budget returns?", "acceptedAnswer": {"@type": "Answer", "text": "Use your own refund rate per product line: refunded revenue plus the shipping and handling you do not recover, divided by revenue. If you have no history yet, a small allowance is better than none — online return rates are high enough that a zero-return assumption is almost always wrong."}},
-        {"@type": "Question", "name": "How does ACoS relate to ROAS?", "acceptedAnswer": {"@type": "Answer", "text": "ACoS is the reciprocal of ROAS: ACoS = 1 ÷ ROAS. A break-even ROAS of 2.77 is the same statement as a break-even ACoS of about 36%. Amazon reports ACoS, most other platforms report ROAS; the underlying number is the same."}},
-        {"@type": "Question", "name": "Why is a store-wide ROAS not enough?", "acceptedAnswer": {"@type": "Answer", "text": "A blended figure averages a high-margin product with a low-margin one. The low-margin product can run far below its own break-even while the store reports a healthy number overall, which is how ads end up scaling the product that loses the most per order."}}
+        {
+          "@type": "Question",
+          "name": "What is break-even ROAS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The return on ad spend at which the margin from ad-driven orders exactly covers the ad spend, so profit from those ads is zero. It equals revenue per order divided by the contribution per order, or 1 divided by the contribution margin as a decimal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use gross margin or contribution margin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Contribution margin. Gross margin only subtracts product cost, so it overstates the cushion and produces a break-even ROAS that is too low. Contribution margin also subtracts shipping, packaging, payment and platform fees, and the expected cost of returns."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do fixed costs belong in the calculation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Rent, salaries, software and other fixed costs do not change with one more order, so they belong in the profit target you set above break-even, not in the break-even line itself. Including them makes the floor unnecessarily high and hides the real per-order economics."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I budget returns?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use your own refund rate per product line: refunded revenue plus the shipping and handling you do not recover, divided by revenue. If you have no history yet, a small allowance is better than none — online return rates are high enough that a zero-return assumption is almost always wrong."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does ACoS relate to ROAS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ACoS is the reciprocal of ROAS: ACoS = 1 ÷ ROAS. A break-even ROAS of 2.77 is the same statement as a break-even ACoS of about 36%. Amazon reports ACoS, most other platforms report ROAS; the underlying number is the same."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is a store-wide ROAS not enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A blended figure averages a high-margin product with a low-margin one. The low-margin product can run far below its own break-even while the store reports a healthy number overall, which is how ads end up scaling the product that loses the most per order."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this financial or tax advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is arithmetic on your own order and cost data. It does not decide anything for you and it does not file anything."
+          }
+        }
       ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-13 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "English guides",
+      "item": "https://no-office-work.github.io/guides/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "True margin & break-even ROAS — fees, shipping and returns",
+      "item": "https://no-office-work.github.io/guides/en/true-margin-roas-guide.html"
     }
   ]
 }

@@ -78,18 +78,92 @@
       "dateModified": "2026-12-12",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
-      "author": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
-      "publisher": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
-      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/daily-report-automation.html"}
+      "author": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/daily-report-automation.html"
+      }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "지점마다 양식이 다르면 통일부터 해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "양식 전체를 통일하려 하면 오래 걸리고 반발이 생깁니다. 머리글 5개(날짜·지점·담당·항목·값)와 파일명 규칙만 맞추면 나머지는 취합 단계에서 흡수할 수 있습니다."}},
-        {"@type": "Question", "name": "엑셀과 구글시트를 같이 쓰는 지점이 있으면요?", "acceptedAnswer": {"@type": "Answer", "text": "한쪽으로 모으는 것이 가장 안정적입니다. 섞어야 한다면 CSV로 내려받는 폴더를 하나 정해 두고, 그 폴더만 취합 대상으로 삼습니다."}},
-        {"@type": "Question", "name": "PC를 꺼 두면 자동 실행이 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "구글시트 시간 기반 트리거는 브라우저를 닫아도 서버에서 실행됩니다. 엑셀 파일을 내 PC에서 도는 방식은 PC가 켜져 있어야 하고, 작업 스케줄러 같은 별도 설정이 필요합니다."}},
-        {"@type": "Question", "name": "자동 실행이 실패하면 알 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "실행 로그와 실패 알림을 함께 만드는 것이 원칙입니다. 알림이 없으면 실패를 며칠 뒤에 발견하게 됩니다. 실행 한도(스크립트 6분, 트리거 하루 90분, 메일 하루 100명)를 넘겨도 실패하므로 함께 확인해야 합니다."}}
+        {
+          "@type": "Question",
+          "name": "지점마다 양식이 다르면 통일부터 해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "양식 전체를 통일하려 하면 오래 걸리고 반발이 생깁니다. 머리글 5개(날짜·지점·담당·항목·값)와 파일명 규칙만 맞추면 나머지는 취합 단계에서 흡수할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "엑셀과 구글시트를 같이 쓰는 지점이 있으면요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한쪽으로 모으는 것이 가장 안정적입니다. 섞어야 한다면 CSV로 내려받는 폴더를 하나 정해 두고, 그 폴더만 취합 대상으로 삼습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PC를 꺼 두면 자동 실행이 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "구글시트 시간 기반 트리거는 브라우저를 닫아도 서버에서 실행됩니다. 엑셀 파일을 내 PC에서 도는 방식은 PC가 켜져 있어야 하고, 작업 스케줄러 같은 별도 설정이 필요합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자동 실행이 실패하면 알 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "실행 로그와 실패 알림을 함께 만드는 것이 원칙입니다. 알림이 없으면 실패를 며칠 뒤에 발견하게 됩니다. 실행 한도(스크립트 6분, 트리거 하루 90분, 메일 하루 100명)를 넘겨도 실패하므로 함께 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보고서를 카톡으로 보내 주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "카카오톡 자동 전송은 하지 않습니다. 보고서는 메일 첨부나 시트 링크로 보내는 방식이 안정적입니다."
+          }
+        }
       ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-13 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실전 가이드 19편",
+      "item": "https://no-office-work.github.io/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "지점·담당자 일일 마감 보고, 1장으로 자동 취합하는 구조 (엑셀·구글시트)",
+      "item": "https://no-office-work.github.io/guides/daily-report-automation.html"
     }
   ]
 }

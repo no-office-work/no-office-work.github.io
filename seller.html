@@ -274,6 +274,136 @@
     .f10prev ul{margin-top:9px}
   }
 </style>
+<!-- seo-2026-12-13 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "스마트스토어·쿠팡 셀러 주문·정산 자동화",
+      "serviceType": "스마트스토어·쿠팡 셀러 주문·정산 자동화",
+      "provider": {
+        "@id": "https://no-office-work.github.io/#org"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      },
+      "description": "스마트스토어·쿠팡·자사몰 주문 파일을 한 표로 합치고 정산서와 대조해 차액·누락만 남깁니다. 가상 데이터 1,330행으로 실제 돌린 결과를 공개합니다.",
+      "availableChannel": {
+        "@type": "ServiceChannel",
+        "serviceUrl": "https://no-office-work.github.io/seller.html",
+        "availableLanguage": "ko"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "스마트스토어·쿠팡 셀러 주문·정산 자동화",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "1단계 주문·정산 엑셀 자동 취합",
+            "price": "49000",
+            "priceCurrency": "KRW",
+            "availability": "https://schema.org/InStock",
+            "description": "채널 2곳 주문을 한 표로. 부가세 포함, 3영업일",
+            "url": "https://no-office-work.github.io/seller.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "2단계 문의·리뷰 자동 분류 + 답변 초안",
+            "price": "99000",
+            "priceCurrency": "KRW",
+            "availability": "https://schema.org/InStock",
+            "description": "문의·리뷰 8유형 분류와 답변 초안. 부가세 포함, 5영업일",
+            "url": "https://no-office-work.github.io/seller.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "3단계 정기 자동 실행 + 실패 알림",
+            "price": "190000",
+            "priceCurrency": "KRW",
+            "availability": "https://schema.org/InStock",
+            "description": "정해진 시각 자동 실행과 실패 알림. 부가세 포함, 5영업일~",
+            "url": "https://no-office-work.github.io/seller.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "단품 (한 가지만)",
+            "price": "9900",
+            "priceCurrency": "KRW",
+            "availability": "https://schema.org/InStock",
+            "description": "정산 대조 60건·마진 30개·CS 40건·원고 20편 중 하나",
+            "url": "https://no-office-work.github.io/seller.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "직접 쓰는 완성본 키트 (엑셀 2종 + PDF)",
+            "price": "19000",
+            "priceCurrency": "KRW",
+            "availability": "https://schema.org/InStock",
+            "description": "정산 대조 엑셀과 마진·ROAS 엑셀, 10분 세팅 가이드",
+            "url": "https://no-office-work.github.io/seller.html"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "우리 스토어 주문서 형식으로도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대부분 됩니다. 필요한 건 컬럼 이름과 몇 가지 표본 행입니다. 채널이 늘어나거나 형식이 크게 바뀌면 추가 작업이 필요할 수 있어, 그때 별도로 견적을 냅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "엑셀을 잘 못 다뤄도 운영할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "버튼 하나로 끝나는 형태를 우선하고, 필요하면 구글시트 화면으로 감싸 드립니다. 안내서는 “다른 사람이 봐도 다시 돌릴 수 있게” 쓰고, 인수 통화에서 직접 한 번 돌려 보십니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "\"자동 실행\"이 정확히 어떻게 도나요? 파이썬을 설치해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "두 가지 중에서 정합니다. 단발·수동 실행형(1·2단계)은 바탕화면 실행 아이콘을 더블클릭하거나 엑셀 버튼·구글시트 메뉴를 누르면 돌아가고, 실행 파일·매크로로 만들어 드리므로 파이썬을 따로 설치하지 않아도 됩니다. 정기 자동 실행형(3단계 · 190,000원~)은 구글시트 + Apps Script 시간 트리거로 PC가 꺼져 있어도 정해진 시각에 돌고, 실패하면 이메일·슬랙으로 알려 줍니다. 주문 파일이 대표님 PC 폴더에만 있으면 윈도우 작업 스케줄러를 원격으로 세팅합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "스마트스토어 화면이 바뀌면 망가지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "파일을 내려받아 처리하는 방식은 화면 변경에 영향이 적습니다. 다만 내려받는 양식 자체가 바뀌면 손봐야 하고, 그때를 대비해 실패 시 알림을 붙입니다. 30일 안의 하자 수정과 유지보수(월 5만 원)를 선택지로 둡니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정산 금액이 맞는지까지 보장해 주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 자동화는 “같은 입력이면 같은 결과”까지 책임집니다. 차액이 왜 생겼는지, 어느 쪽이 맞는지는 판단이 필요한 일이라 사람이 봐야 하고, 저는 그 판단 대상을 50건으로 줄여 드립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "쿠팡·자사몰 주문도 같이 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "됩니다. 다만 채널별로 내려받는 방법과 양식이 달라, 채널 수만큼 확인 시간이 늘어납니다. 3곳까지는 표준 구성으로 진행한 경험이 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
 /* 앵커 이동 — sticky 내비(62~70px) 아래로 제목이 온전히 보이게 (2026-12-13) */
 html{scroll-padding-top:84px}

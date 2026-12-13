@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <title>컴퓨터를 꺼 둬도 매일 아침 정산표가 메일로 오는 구글시트 자동 실행 세팅법</title>
-<meta name="description" content="구글시트와 Apps Script 시간 기반 트리거로 PC가 꺼져 있어도 매일 아침 정산 요약 메일을 받는 방법. 단발 원클릭 실행과 정기 자동 실행의 차이, 트리거 설치 순서, 실패 알림·중복 방지, 실행 한도(6분·90분·하루 100명), 첫 7일 실행 기록 실전 예시와 시트 수식 5개, 자동화 전 6항목 체크리스트, 앞 10줄 무료 대조 안내까지 정리했습니다.">
+<meta name="description" content="PC가 꺼져 있어도 매일 아침 정산 요약 메일을 받는 구글시트 자동 실행 세팅법. 단발 원클릭과 정기 자동 실행의 차이, 트리거 설치 7단계, 실패 알림·중복 방지, 실행 한도(6분·90분·하루 100명), 첫 7일 실행 기록과 시트 수식 5개.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/apps-script-trigger.html">
 
 <meta property="og:type" content="article">
@@ -38,20 +38,100 @@
       "dateModified": "2026-12-12",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
-      "author": {"@type": "Organization", "name": "우아", "url": "https://no-office-work.github.io/"},
-      "publisher": {"@type": "Organization", "name": "우아", "url": "https://no-office-work.github.io/"},
-      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/apps-script-trigger.html"}
+      "author": {
+        "@type": "Organization",
+        "name": "우아",
+        "url": "https://no-office-work.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "우아",
+        "url": "https://no-office-work.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/apps-script-trigger.html"
+      }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "PC를 꺼 두면 정말 실행되나요?", "acceptedAnswer": {"@type": "Answer", "text": "구글시트의 시간 기반 트리거는 내 PC가 아니라 구글 서버에서 실행됩니다. 그래서 PC·인터넷이 꺼져 있어도 돌아갑니다. 단, 스크립트가 읽는 데이터가 구글시트 안에 있어야 합니다. 내 PC의 엑셀 파일을 읽는 방식은 PC가 켜져 있어야 합니다."}},
-        {"@type": "Question", "name": "정확히 7시에 오나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 시간 기반 트리거는 지정한 시각부터 1시간 안에서 실행됩니다. 7시로 설정하면 7시에서 8시 사이 어느 때에 실행됩니다. 매일 비슷한 시각에 돌지만 분 단위로 약속할 수는 없습니다."}},
-        {"@type": "Question", "name": "판매자센터에서 파일 내려받는 것도 자동인가요?", "acceptedAnswer": {"@type": "Answer", "text": "대개 아닙니다. 스마트스토어·쿠팡 판매자센터 파일을 사람이 내려받아 시트에 붙이는 구조라면 그 다운로드 단계는 자동화되지 않습니다. 트리거가 자동으로 하는 일은 시트에 들어온 데이터를 정리하고 요약해 메일로 보내는 부분입니다."}},
-        {"@type": "Question", "name": "실패하면 알 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "기본 실패 알림은 소유자 메일로 오지만 늦거나 묻힐 수 있습니다. 스크립트 안에서 try/catch로 실패 메일을 직접 보내고, 마지막 성공 시각을 저장해 두었다가 '오늘 아침 메일이 없다'를 감시하는 점검 트리거를 하나 더 두는 편이 안전합니다."}},
-        {"@type": "Question", "name": "회사 구글 계정이 없어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "개인 gmail 계정으로도 됩니다. 다만 한도가 다릅니다(메일 하루 100명, 트리거 하루 90분). 매일 1~2통 보내는 용도라면 개인 계정으로 충분합니다."}},
-        {"@type": "Question", "name": "메일 숫자가 시트 합계와 달라요", "acceptedAnswer": {"@type": "Answer", "text": "세 가지를 차례로 봅니다. ① 날짜가 문자로 들어가 오늘 행으로 잡히지 않았는지(2026-12-10·2026.12.10·12-10 표기를 모두 받지만, 기준은 실행일입니다), ② 시트 시간대가 Asia/Seoul인지, ③ 차액 열이 수식 결과 숫자인지(쉼표가 붙은 문자면 0으로 계산됩니다). 시트 수식 COUNTIF·SUMIFS로 같은 값을 세어 메일 숫자와 같아지는지 확인하면 원인이 좁혀집니다."}}
+        {
+          "@type": "Question",
+          "name": "PC를 꺼 두면 정말 실행되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "구글시트의 시간 기반 트리거는 내 PC가 아니라 구글 서버에서 실행됩니다. 그래서 PC·인터넷이 꺼져 있어도 돌아갑니다. 단, 스크립트가 읽는 데이터가 구글시트 안에 있어야 합니다. 내 PC의 엑셀 파일을 읽는 방식은 PC가 켜져 있어야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정확히 7시에 오나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 시간 기반 트리거는 지정한 시각부터 1시간 안에서 실행됩니다. 7시로 설정하면 7시에서 8시 사이 어느 때에 실행됩니다. 매일 비슷한 시각에 돌지만 분 단위로 약속할 수는 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "판매자센터에서 파일 내려받는 것도 자동인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대개 아닙니다. 스마트스토어·쿠팡 판매자센터 파일을 사람이 내려받아 시트에 붙이는 구조라면 그 다운로드 단계는 자동화되지 않습니다. 트리거가 자동으로 하는 일은 시트에 들어온 데이터를 정리하고 요약해 메일로 보내는 부분입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실패하면 알 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기본 실패 알림은 소유자 메일로 오지만 늦거나 묻힐 수 있습니다. 스크립트 안에서 try/catch로 실패 메일을 직접 보내고, 마지막 성공 시각을 저장해 두었다가 ‘오늘 아침 메일이 없다’를 감시하는 점검 트리거를 하나 더 두는 편이 안전합니다. 이 글의 코드가 그렇게 되어 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "회사 구글 계정이 없어도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "개인 gmail 계정으로도 됩니다. 다만 한도가 다릅니다(메일 하루 100명, 트리거 하루 90분). 매일 1~2통 보내는 용도라면 개인 계정으로 충분합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "메일 숫자가 시트 합계와 달라요",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "세 가지를 차례로 봅니다. ① 날짜가 문자로 들어가 오늘 행으로 잡히지 않았는지(2026-12-10·2026.12.10·12-10 표기를 모두 받지만, 기준은 실행일입니다), ② 시트 시간대가 Asia/Seoul인지, ③ 차액 열이 수식 결과 숫자인지(쉼표가 붙은 문자면 0으로 계산됩니다). 시트 수식 COUNTIF·SUMIFS로 같은 값을 세어 메일 숫자와 같아지는지 확인하면 원인이 좁혀집니다."
+          }
+        }
       ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-13 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실전 가이드 19편",
+      "item": "https://no-office-work.github.io/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "컴퓨터를 꺼 둬도 매일 아침 정산표가 메일로 오는 구글시트 자동 실행 세팅법",
+      "item": "https://no-office-work.github.io/guides/apps-script-trigger.html"
     }
   ]
 }

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <title>반품·교환 비용이 새는 곳 5가지 (반품 배송비·도서산간 미청구·반품비 한도)</title>
-<meta name="description" content="반품·교환에서 돈이 새는 지점을 법과 플랫폼 규칙으로 정리했습니다. 단순변심은 왕복 배송비, 제주·도서산간 추가비와 수량별·구간별 배송비는 반품 시 자동 청구되지 않고, 기타반품비용은 배송비 제외 결제금액의 50%를 넘길 수 없습니다. 반품 8건을 정산서와 줄 단위로 맞춘 대조 예시(이중 공제·미반영)와 계산 예시·체크리스트 포함.">
+<meta name="description" content="반품·교환에서 돈이 새는 지점을 법과 플랫폼 규칙으로. 단순변심 왕복 배송비, 반품 시 자동 청구되지 않는 제주·도서산간 추가비, 기타반품비용 50% 한도, 이중 공제로 놓치는 예시 8건과 체크리스트.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/return-cost.html">
 
 <meta property="og:type" content="article">
@@ -78,18 +78,84 @@
       "dateModified": "2026-12-12",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
-      "author": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
-      "publisher": {"@type": "Organization", "name": "업무 자동화 세팅", "url": "https://no-office-work.github.io/"},
-      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://no-office-work.github.io/guides/return-cost.html"}
+      "author": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/return-cost.html"
+      }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "단순변심 반품이면 누가 배송비를 내나요?", "acceptedAnswer": {"@type": "Answer", "text": "전자상거래법 제18조 제9항은 단순변심에 의한 청약철회에서 반환에 필요한 비용을 소비자가 부담하도록 정하고 있습니다. 무료배송 상품이라도 구매자 귀책으로 주문 전체를 반품하면 최초 배송비까지 포함한 왕복 배송비가 문제됩니다."}},
-        {"@type": "Question", "name": "반품 처리 수수료를 따로 떼도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "안 됩니다. 같은 법 조항은 청약철회를 이유로 위약금이나 손해배상을 청구할 수 없다고 정하고 있고, 공정거래위원회 답변도 반환에 필요한 배송비용만 요구하고 인건비·포장비·취소수수료·반품 위약금은 요구해서는 안 된다고 안내합니다."}},
-        {"@type": "Question", "name": "제주·도서산간 추가 배송비도 반품 때 자동 청구되나요?", "acceptedAnswer": {"@type": "Answer", "text": "스마트스토어 도움말 기준으로 자동 청구되지 않습니다. 제주·도서산간 추가 배송비와 수량별·구간별로 설정한 배송비는 반품 청구 화면의 자동 금액에 포함되지 않아, 기타반품비용으로 설정하거나 구매자와 협의해야 합니다."}},
-        {"@type": "Question", "name": "반품 완료 후에 배송비를 더 청구할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "스마트스토어 기준으로 반품 완료 후에는 금액을 다시 설정할 수 없습니다. 완료 처리 전에 사유·결제정보·청구액을 확인해야 하며, 환불보류를 해제하면 기존 청구 금액이 0원으로 바뀔 수 있습니다."}}
+        {
+          "@type": "Question",
+          "name": "단순변심 반품이면 누가 배송비를 내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전자상거래법 제18조 제9항은 반환에 필요한 비용을 소비자 부담으로 정합니다. 무료배송이라도 구매자 귀책으로 주문 전체를 반품하면 최초 배송비까지 포함한 왕복이 문제됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "반품 처리 수수료를 따로 떼도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "안 됩니다. 같은 조항이 위약금·손해배상 청구를 금지하고, 공정위 답변도 반환에 필요한 배송비용만 요구하라고 안내합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "제주·도서산간 추가비도 반품 때 자동 청구되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "스마트스토어 도움말 기준으로 자동 청구되지 않습니다. 기타반품비용으로 설정하거나 구매자와 협의해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "반품 완료 후에 더 청구할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "완료 후에는 금액을 다시 설정할 수 없습니다. 완료 전에 사유·결제정보·청구액을 확정하세요."
+          }
+        }
       ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-13 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실전 가이드 19편",
+      "item": "https://no-office-work.github.io/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "반품·교환 비용이 새는 곳 5가지 (반품 배송비·도서산간 미청구·반품비 한도)",
+      "item": "https://no-office-work.github.io/guides/return-cost.html"
     }
   ]
 }
