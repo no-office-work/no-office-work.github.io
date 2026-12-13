@@ -5,7 +5,7 @@
   --amber:#b45309; --red:#b91c1c;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:84px}  /* sticky 내비(64px) 아래로 앵커 제목이 보이게 — 2026-12-13 */
 body{margin:0;background:#fff;color:var(--ink);line-height:1.75;
   font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
   -webkit-font-smoothing:antialiased;font-size:15.5px;

@@ -81,7 +81,7 @@
   .badge{font-size:12.5px;padding:5px 11px;border-radius:999px;background:var(--surface);
     border:1px solid var(--line);color:var(--ink2)}
 
-  section{padding:clamp(44px,6vw,74px) 0;border-bottom:1px solid var(--line);scroll-margin-top:74px}
+  section{padding:clamp(44px,6vw,74px) 0;border-bottom:1px solid var(--line)}
   .section-head{max-width:70ch;margin-bottom:28px}
 
   .proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:8px}
@@ -211,6 +211,10 @@
     .mailkit-head,.mailkit-row,.mailkit-block,.mailkit-foot{padding-left:15px;padding-right:15px}
     .mailkit-btns .btn{flex:1 1 100%}
   }
+</style>
+<style>
+/* 앵커 이동 — sticky 내비(62~70px) 아래로 제목이 온전히 보이게 (2026-12-13) */
+html{scroll-padding-top:84px}
 </style>
 </head>
 <body>
@@ -424,7 +428,7 @@
         </div>
         <button class="copybtn" type="button" data-copy="#mailboxEn" data-label="Copy address"
                 data-done="Address copied ✓" data-fail="Long-press to copy"
-                data-goatcounter-click="en/free10-copy-addr" aria-describedby="mailboxEn">Copy address</button>
+                data-goatcounter-click="en/free10-copy-addr" data-goatcounter-title="Free 10 rows — copy email address" aria-describedby="mailboxEn">Copy address</button>
       </div>
 
       <div class="mailkit-block">
@@ -432,7 +436,7 @@
           <span class="mailkit-k">Form to send <em>platform · rows · what to check</em></span>
           <button class="copybtn" type="button" data-copy="#mailtplEn" data-label="Copy form"
                   data-done="Form copied ✓" data-fail="Long-press to copy"
-                  data-goatcounter-click="en/free10-copy-form">Copy form</button>
+                  data-goatcounter-click="en/free10-copy-form" data-goatcounter-title="Free 10 rows — copy form">Copy form</button>
         </div>
         <pre class="mailkit-tpl" id="mailtplEn">[10-row free payout audit]
 
@@ -451,8 +455,8 @@ Send to: 212000@naver.com</pre>
         <div class="mailkit-btns">
           <a class="btn btn-primary" href="mailto:212000@naver.com?subject=10-row%20free%20payout%20audit"
              data-subject="[10-row free payout audit]" data-body-from="#mailtplEn"
-             data-goatcounter-click="en/free10-mail">Open in your mail app</a>
-          <a class="btn btn-ghost" href="#pricing" data-goatcounter-click="en/free10-pricing">Or see the $19 workbook</a>
+             data-goatcounter-click="en/free10-mail" data-goatcounter-title="Free 10 rows — open in mail app">Open in your mail app</a>
+          <a class="btn btn-ghost" href="#pricing" data-goatcounter-click="en/free10-pricing" data-goatcounter-title="Free 10 rows — see the $19 workbook">Or see the $19 workbook</a>
         </div>
         <p class="mailkit-note">One audit per business · usually back within one business day · one or two files only.
           If the copy button is blocked, long-press the address to select it.</p>

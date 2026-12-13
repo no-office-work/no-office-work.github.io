@@ -43,7 +43,7 @@
   .tiny{font-size:12.5px;line-height:1.65;margin-top:10px;color:var(--mute)}
   .tiny b{color:var(--body)}
   .hidden{display:none!important}
-  .ha{display:block;height:0;scroll-margin-top:96px}
+  .ha{display:block;height:0}
   code{background:#1b232c;border-radius:5px;padding:1px 6px;font-size:12.5px;color:#dbe3ec}
   b,strong{font-weight:700}
 
@@ -342,7 +342,6 @@
   .ratebox .mapgrid label{font-size:11.5px;line-height:1.4}
   .ratebox input[type=number]{padding:8px 10px;font-size:13px}
   #panel4 .runbar .drop{flex:1 1 320px}
-  #res1,#res3,#res4,#sum2{scroll-margin-top:86px}
   details.map .body > .tblwrap:first-child{margin-top:0}
   /* 2026-12-11 콤팩트: 히어로 한 줄 안내 · 미니 밴드 */
   .hnote{font-size:12.5px;color:var(--mute);margin-top:16px}
@@ -355,7 +354,6 @@
   .miniband.kit{border-color:rgba(74,222,128,.3);background:linear-gradient(120deg,rgba(74,222,128,.08) 0%,#141a20 65%)}
   @media(max-width:640px){.miniband{padding:14px 16px}.miniband .btn{flex:1 1 100%}}
   /* 2026-12-12 무료 10줄 — 받으시는 결과표 미리보기 (#free10) */
-  #free10{scroll-margin-top:86px}
   .f10prev{display:grid;grid-template-columns:minmax(0,1fr) 366px;gap:22px;align-items:center;
     max-width:780px;margin:14px auto 0;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:22px 22px 20px}
   .f10prev-k{margin:0;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--brand)}
@@ -384,6 +382,10 @@
     .f10prev h3{font-size:15.5px}
   }
 </style>
+<style>
+/* 앵커 이동 — sticky 내비(62~70px) 아래로 제목이 온전히 보이게 (2026-12-13) */
+html{scroll-padding-top:84px}
+</style>
 </head>
 <body>
 
@@ -398,7 +400,7 @@
       <a href="demo1-order-settlement/out/report.html">데모 결과</a>
       <a href="index.html#pricing">상품·가격</a>
     </div>
-    <a class="navcta" href="mailto:212000@naver.com" data-goatcounter-click="try/mail-nav">문의하기</a>
+    <a class="navcta" href="mailto:212000@naver.com" data-goatcounter-click="try/mail-nav" data-goatcounter-title="상단 내비 — 문의하기">문의하기</a>
   </div>
 </nav>
 
@@ -409,8 +411,8 @@
       <h1>버튼 하나면<br><em>누락 몇 건·차액 얼마</em></h1>
       <p class="sub">샘플은 가상 데이터입니다. 내 CSV를 넣으면 같은 화면에서, 이 브라우저 안에서만 계산합니다.</p>
       <div class="herobtns">
-        <a class="btn p" href="#tools" data-goatcounter-click="try/sample-open">샘플로 바로 보기</a>
-        <a class="btn s" href="index.html#pricing" data-goatcounter-click="try/pricing-open">실제 세팅 49,000원</a>
+        <a class="btn p" href="#tools" data-goatcounter-click="try/sample-open" data-goatcounter-title="첫 화면 — 샘플로 바로 보기">샘플로 바로 보기</a>
+        <a class="btn s" href="index.html#pricing" data-goatcounter-click="try/pricing-open" data-goatcounter-title="첫 화면 — 실제 세팅 49,000원">실제 세팅 49,000원</a>
       </div>
       <p class="hnote">서버 전송 없음 · 회원가입 없음 · 결과 CSV 내려받기</p>
     </div>
@@ -739,8 +741,8 @@
 
       <div class="miniband">
         <p><b>내 1개월 파일로 대신 돌려 드립니다</b> — 엑셀 시트 + 1쪽 가이드 + 세팅 1회. 49,000원</p>
-        <a class="btn p small" href="index.html#coupang-settlement" data-goatcounter-click="try/pay-49000">쿠팡 정산 대조 49,000원</a>
-        <a class="btn s small" href="index.html#free10" data-goatcounter-click="try/free10">앞 10줄 무료 대조</a>
+        <a class="btn p small" href="index.html#coupang-settlement" data-goatcounter-click="try/pay-49000" data-goatcounter-title="쿠팡 정산 대조 — 49,000원">쿠팡 정산 대조 49,000원</a>
+        <a class="btn s small" href="index.html#free10" data-goatcounter-click="try/free10" data-goatcounter-title="앞 10줄 무료 대조">앞 10줄 무료 대조</a>
       </div>
 
       <p class="fineprint">차액의 원인은 <b>후보만</b> 짚고 확정하지 않으며, 정산금을 돌려받거나 비용이 줄어드는 것을 <b>보장하지 않습니다</b>.</p>
@@ -755,8 +757,8 @@
     <p class="lead">체험은 올린 파일 하나를 계산합니다. 실제 납품은 원본 복사본으로 형식 통일부터 결과 저장까지 붙입니다.</p>
 
     <div class="miniband" id="free-first">
-      <p><b>결제 전에 파일 앞 10줄만 보내주세요</b> — 미정산·차액이 있는 줄을 영업일 하루 안에 1쪽으로 대조해 드립니다. 무료·1인 1회. 파일 전체를 맡기고 싶으면 <a href="diagnose.html" data-goatcounter-click="try/diagnose">무료 진단 1장</a>(파일 1개·영업일 2일)도 있습니다.</p>
-      <a class="btn p small" href="index.html#free10" data-goatcounter-click="try/free10">앞 10줄 무료 대조</a>
+      <p><b>결제 전에 파일 앞 10줄만 보내주세요</b> — 미정산·차액이 있는 줄을 영업일 하루 안에 1쪽으로 대조해 드립니다. 무료·1인 1회. 파일 전체를 맡기고 싶으면 <a href="diagnose.html" data-goatcounter-click="try/diagnose" data-goatcounter-title="무료 진단 1장">무료 진단 1장</a>(파일 1개·영업일 2일)도 있습니다.</p>
+      <a class="btn p small" href="index.html#free10" data-goatcounter-click="try/free10" data-goatcounter-title="앞 10줄 무료 대조">앞 10줄 무료 대조</a>
     </div>
 
     <!-- 받으시는 결과표 — 실제 산출물 1쪽 (가상 데이터) -->
@@ -791,7 +793,7 @@
           <li>채널 2곳 주문 파일을 원본 그대로 넣으면 한 표로</li>
           <li>정산서와 대조해 <b>차액·누락</b>만 남김</li>
         </ul>
-        <a class="btn p js-mail" href="mailto:212000@naver.com" data-subject="[업무 자동화] 1단계 주문·정산 자동 취합 문의" data-goatcounter-click="try/mail-step1">1단계 문의하기</a>
+        <a class="btn p js-mail" href="mailto:212000@naver.com" data-subject="[업무 자동화] 1단계 주문·정산 자동 취합 문의" data-goatcounter-click="try/mail-step1" data-goatcounter-title="1단계 — 문의하기">1단계 문의하기</a>
       </div>
       <div class="pcard">
         <div class="code">2단계 · 5영업일</div>
@@ -801,23 +803,23 @@
           <li>문의·리뷰를 <b>8유형</b>으로 나누고 긴급부터 정렬</li>
           <li>1차 답변 초안까지, 발송은 하지 않음</li>
         </ul>
-        <a class="btn p js-mail" href="mailto:212000@naver.com" data-subject="[업무 자동화] 2단계 CS 자동 분류 문의" data-goatcounter-click="try/mail-step2">2단계 문의하기</a>
+        <a class="btn p js-mail" href="mailto:212000@naver.com" data-subject="[업무 자동화] 2단계 CS 자동 분류 문의" data-goatcounter-click="try/mail-step2" data-goatcounter-title="2단계 — 문의하기">2단계 문의하기</a>
       </div>
     </div>
 
     <div class="miniband">
       <p><b>셀러가 아니어도</b> — 예약 확인·안내 문자·지점 엑셀·일일보고를 한 장으로. 1회 세팅 49,000원부터</p>
-      <a class="btn s small" href="office.html" data-goatcounter-click="try/office-open">사무·예약 자동화</a>
-      <a class="btn s small" href="index.html#free10" data-goatcounter-click="try/free10">앞 10줄 무료 대조</a>
+      <a class="btn s small" href="office.html" data-goatcounter-click="try/office-open" data-goatcounter-title="사무·예약 자동화 안내">사무·예약 자동화</a>
+      <a class="btn s small" href="index.html#free10" data-goatcounter-click="try/free10" data-goatcounter-title="앞 10줄 무료 대조">앞 10줄 무료 대조</a>
     </div>
 
     <div class="miniband kit" id="kit">
       <p><b>직접 쓰는 키트 19,000원</b> — 완성 엑셀 2종(수식 500행·상품 80개) + 10분 세팅 가이드 PDF</p>
-      <a class="btn p small js-mail" href="mailto:212000@naver.com" data-subject="[완성본 키트] 19,000원 구매 문의" data-goatcounter-click="try/mail-kit">키트 신청</a>
+      <a class="btn p small js-mail" href="mailto:212000@naver.com" data-subject="[완성본 키트] 19,000원 구매 문의" data-goatcounter-click="try/mail-kit" data-goatcounter-title="완성본 키트 — 신청 메일">키트 신청</a>
     </div>
 
     <p class="fineprint">
-      단품 9,900원 · 재고 59,000원 · 쿠팡 정산 49,000원(<a href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="try/kmong-pay">크몽 결제</a>)도 있습니다.
+      단품 9,900원 · 재고 59,000원 · 쿠팡 정산 49,000원(<a href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="try/kmong-pay" data-goatcounter-title="크몽 결제">크몽 결제</a>)도 있습니다.
       세금계산서는 발행할 수 없고(간이과세 사업자), 현금영수증(지출증빙)을 입금 확인 후 발행합니다.
     </p>
   </div>
@@ -833,7 +835,7 @@
     <a href="index.html">서비스 소개</a>
     <a href="seller.html">셀러 자동화</a>
     <a href="office.html">사무·예약 자동화</a>
-    <a href="diagnose.html" data-goatcounter-click="try/diagnose">무료 진단 1장</a>
+    <a href="diagnose.html" data-goatcounter-click="try/diagnose" data-goatcounter-title="무료 진단 1장">무료 진단 1장</a>
     <a href="margin.html">마진 계산기</a>
     <a href="checklist.html">무료 체크리스트</a>
     <span>·</span>

@@ -99,7 +99,6 @@
   @media(max-width:760px){.facts{grid-template-columns:1fr 1fr}}
 
   section{padding:64px 0}
-  section[id]{scroll-margin-top:70px}
   .band{background:var(--tint);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .hair{border-top:1px solid var(--line)}
 
@@ -271,6 +270,10 @@
   footer .biz{color:var(--body)}
   footer .biz b{color:var(--ink)}
   footer a{color:#c2cad3}
+</style>
+<style>
+/* 앵커 이동 — sticky 내비(62~70px) 아래로 제목이 온전히 보이게 (2026-12-13) */
+html{scroll-padding-top:84px}
 </style>
 </head>
 <body>
