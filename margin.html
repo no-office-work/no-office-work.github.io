@@ -273,7 +273,8 @@
     <div class="eyebrow">무료 계산기 · 셀러용</div>
     <h1>팔면 남는 게 얼마인지,<br><span>광고비 상한선</span>부터 먼저 봅니다</h1>
     <p class="lead">
-      판매가·원가·수수료만 넣으면 <b>건당 순이익·실제 마진율·마켓 정산 실수령액·손익분기 광고비(ROAS)·월 목표 판매량</b>이 바로 나옵니다.
+      상품 판매가·원가·수수료만 넣으면 <b>건당 순이익·실제 마진율·마켓 정산 지급액·손익분기 광고비(ROAS)·월 목표 판매량</b>이 바로 나옵니다.
+      스마트스토어는 매출연동 3%와 <b>Npay 결제수수료</b>를 두 줄로 빼고, 쿠팡·11번가는 채널 요율 그대로 계산합니다.
       계산은 지금 보고 있는 화면 안에서만 하고, 입력한 값은 어디에도 저장하지 않습니다.
     </p>
     <div class="trust">
@@ -293,9 +294,9 @@
         <div class="subhead" style="margin-top:0;border-top:0;padding-top:0">1. 판매·원가</div>
 
         <div class="fld">
-          <label class="f" for="price">판매가 — 고객이 결제하는 금액 (원)</label>
+          <label class="f" for="price">상품 판매가 — 고객이 상품에 결제하는 금액 (원)</label>
           <input id="price" type="number" min="0" step="100" value="29900" inputmode="numeric">
-          <div class="hint">쿠폰·할인 전 정가가 아니라 <b>실제 결제되는 금액</b>을 넣으세요.</div>
+          <div class="hint">쿠폰·할인 전 정가가 아니라 <b>실제 결제되는 금액</b>입니다. 쿠폰을 적용했다면 쿠폰이 빠진 금액을 넣으세요. 받은 배송비는 아래 칸에 따로 넣습니다.</div>
         </div>
 
         <div class="f2">
@@ -312,14 +313,20 @@
 
         <div class="f2">
           <div class="fld">
+            <label class="f" for="shipIn">고객이 낸 배송비 (원)</label>
+            <input id="shipIn" type="number" min="0" step="100" value="0" inputmode="numeric">
+            <div class="hint">무료배송이면 0.</div>
+          </div>
+          <div class="fld">
             <label class="f" for="pack">포장·부자재 (원)</label>
             <input id="pack" type="number" min="0" step="100" value="500" inputmode="numeric">
           </div>
-          <div class="fld">
-            <label class="f" for="ad">건당 광고비 (원)</label>
-            <input id="ad" type="number" min="0" step="100" value="2000" inputmode="numeric">
-            <div class="hint">판매 1건당 쓴 광고비(평균).</div>
-          </div>
+        </div>
+
+        <div class="fld">
+          <label class="f" for="ad">건당 광고비 (원)</label>
+          <input id="ad" type="number" min="0" step="100" value="2000" inputmode="numeric">
+          <div class="hint">판매 1건당 쓴 광고비(평균). 포인트 적립·반품 손실을 얹어 보수적으로 보려면 여기에 더하세요.</div>
         </div>
 
         <div class="subhead">2. 마켓 수수료</div>
@@ -327,26 +334,41 @@
         <div class="fld">
           <label class="f" for="market">마켓 (참고 요율 불러오기)</label>
           <select id="market">
-            <option value="smartstore">스마트스토어 — 참고 2.73% + 부가세 별도 (정산 시 3%)</option>
+            <option value="smartstore">스마트스토어 — 판매 3%(부가세 포함) + Npay 등급별</option>
             <option value="coupang">쿠팡 — 참고 10.8% + 부가세 별도</option>
             <option value="eleven">11번가 — 참고 13% (부가세 포함)</option>
             <option value="own">자사몰 PG — 참고 3.3%</option>
             <option value="etc">직접 입력</option>
           </select>
-          <div class="hint">요율은 카테고리·계약·결제수단에 따라 다릅니다. 판매자센터에 찍힌 <b>실제 요율</b>로 고쳐 쓰세요. 스마트스토어는 판매수수료 외에 결제수수료가 따로 부과됩니다(2025-06 공지 기준).</div>
+          <div class="hint">요율은 카테고리·계약·결제수단에 따라 다릅니다. 판매자센터에 찍힌 <b>실제 요율</b>로 고쳐 쓰세요. 스마트스토어는 수수료가 <b>두 줄</b>입니다 — 매출연동수수료(표기 2.73% + 부가세 = 정산 3%)와 결제수수료(Npay, 아래 등급)입니다.</div>
         </div>
 
         <div class="f2">
           <div class="fld">
-            <label class="f" for="fee">수수료율 (%)</label>
-            <input id="fee" type="number" min="0" max="60" step="0.1" value="2.73" inputmode="decimal">
+            <label class="f" for="fee">매출연동(판매) 수수료율 (%)</label>
+            <input id="fee" type="number" min="0" max="60" step="0.1" value="3" inputmode="decimal">
           </div>
           <div class="fld" style="display:flex;flex-direction:column;justify-content:flex-end">
             <label class="check" for="feeVat">
-              <input id="feeVat" type="checkbox" checked>
-              <span>수수료에 부가세 10% 별도 가산<br><span class="muted" style="font-size:11px">스마트스토어·쿠팡처럼 수수료에 VAT가 붙는 경우</span></span>
+              <input id="feeVat" type="checkbox">
+              <span>표기 요율에 부가세 10% 별도 가산<br><span class="muted" style="font-size:11px">쿠팡 10.8%처럼 공지 요율에 VAT가 따로 붙을 때. 스마트스토어는 3%(VAT 포함)를 그대로 넣습니다</span></span>
             </label>
           </div>
+        </div>
+
+        <div class="fld" id="npayWrap">
+          <label class="check" for="npayOn">
+            <input id="npayOn" type="checkbox" checked>
+            <span>결제수수료(Npay)도 함께 계산 — 스마트스토어</span>
+          </label>
+          <select id="npaySel" style="margin-top:8px">
+            <option value="1.947">영세 1.947%</option>
+            <option value="2.563">중소1 2.563%</option>
+            <option value="2.728">중소2 2.728%</option>
+            <option value="3.003">중소3 3.003%</option>
+            <option value="3.63" selected>일반 3.630%</option>
+          </select>
+          <div class="hint">요율은 2025-10-01 결제분부터 적용된 <b>부가세 포함</b> 값입니다. 내 등급은 판매자센터 &gt; 정산 내역 &gt; <b>나의 수수료 정보</b>에서 확인하세요. Npay는 <b>상품금액 + 받은 배송비</b>에 붙고, 매출연동 수수료는 상품금액에만 붙습니다.</div>
         </div>
 
         <div class="subhead">3. 부가세</div>
@@ -388,7 +410,7 @@
             <div class="v" id="rMargin">0<small>%</small></div>
           </div>
           <div class="kpi">
-            <div class="l">마켓 정산 실수령액</div>
+            <div class="l">마켓 정산 지급액 <span style="font-weight:400">(부가세 포함)</span></div>
             <div class="v" id="rNet">0<small>원</small></div>
           </div>
           <div class="kpi">
@@ -413,13 +435,15 @@
           <div class="cr"><span>고객 결제금액</span><b id="bPay">0원</b></div>
           <div class="cr minus"><span>− 부가세 (매출에서 제외)</span><b id="bVat">0원</b></div>
           <div class="cr"><span>= 매출(공급가액)</span><b id="bRev">0원</b></div>
-          <div class="cr minus"><span>− 마켓 수수료</span><b id="bFee">0원</b></div>
+          <div class="cr minus"><span>− 매출연동 수수료</span><b id="bFee">0원</b></div>
+          <div class="cr minus" id="npayRow"><span>− 결제수수료(Npay)</span><b id="bNpay">0원</b></div>
           <div class="cr minus"><span>− 상품 원가</span><b id="bCost">0원</b></div>
-          <div class="cr minus"><span>− 배송비</span><b id="bShip">0원</b></div>
+          <div class="cr minus"><span>− 내가 낸 배송비</span><b id="bShip">0원</b></div>
           <div class="cr minus"><span>− 포장·부자재</span><b id="bPack">0원</b></div>
           <div class="cr minus"><span>− 광고비</span><b id="bAd">0원</b></div>
           <div class="cr total"><span>건당 순이익</span><b id="bProfit">0원</b></div>
         </div>
+        <div class="muted" id="netNote" style="font-size:11.5px;margin-top:8px;line-height:1.6"></div>
 
         <div style="margin-top:16px">
           <div class="muted" style="font-size:12px">매출 100%가 어디로 가는지</div>
@@ -498,9 +522,12 @@
       <div class="card">
         <h3>계산식</h3>
         <div class="crows" style="margin-top:6px">
-          <div class="cr"><span>매출(공급가액)</span><b>판매가 ÷ 1.1 (부가세 포함일 때)</b></div>
-          <div class="cr"><span>마켓 수수료</span><b>결제금액 × 요율 (+부가세)</b></div>
-          <div class="cr"><span>건당 순이익</span><b>매출 − (원가+배송+포장+광고+수수료)</b></div>
+          <div class="cr"><span>결제금액</span><b>상품 판매가 + 받은 배송비</b></div>
+          <div class="cr"><span>매출(공급가액)</span><b>결제금액 ÷ 1.1 (부가세 포함일 때)</b></div>
+          <div class="cr"><span>매출연동 수수료</span><b>상품 판매가 × 요율 (+부가세)</b></div>
+          <div class="cr"><span>결제수수료(Npay)</span><b>(상품 판매가 + 받은 배송비) × 등급 요율</b></div>
+          <div class="cr"><span>정산 지급액</span><b>결제금액 − 수수료 합계</b></div>
+          <div class="cr"><span>건당 순이익</span><b>매출 − (수수료+원가+배송+포장+광고)</b></div>
           <div class="cr"><span>실제 마진율</span><b>순이익 ÷ 매출 × 100</b></div>
           <div class="cr"><span>손익분기 광고비</span><b>매출 − (원가+배송+포장+수수료)</b></div>
           <div class="cr"><span>손익분기 ROAS</span><b>결제금액 ÷ 손익분기 광고비 × 100</b></div>
@@ -522,8 +549,10 @@
       </div>
     </div>
     <div class="info" style="margin-top:16px">
-      <b>반품·쿠폰·무료배송 쿠폰 분담</b>은 이 계산기에 별도 항목으로 없습니다.
-      보수적으로 보고 싶으면 평균 반품률만큼을 <b>원가 또는 광고비 칸</b>에 얹어 계산하세요.
+      <b>반품·쿠폰·적립 포인트</b>는 별도 칸이 없습니다.
+      내가 건 <b>쿠폰은 쿠폰이 빠진 실제 결제금액</b>을 상품 판매가에 넣으면 수수료도 같이 줄어든 만큼 함께 반영됩니다
+      (2,000원 쿠폰이면 쿠폰 전 597+722원이 537+650원으로 줄어 실제 부담은 1,868원).
+      구매적립·리뷰적립 포인트와 평균 반품 손실은 <b>광고비 칸</b>에 얹어 보수적으로 보세요.
       예: 반품률 5%면 건당 원가에 원가 × 0.05를 더하는 식입니다.
     </div>
   </div>
@@ -550,6 +579,10 @@
       <details>
         <summary>월 목표 판매량이 너무 높게 나옵니다</summary>
         <p>건당 순이익이 작으면 당연히 많이 팔아야 합니다. 목표를 낮추기보다 <b>건당 순이익을 올리는 쪽</b>이 보통 빠릅니다. 객단가·묶음 판매·배송비 조건을 바꿔 다시 계산해 보세요.</p>
+      </details>
+      <details>
+        <summary>스마트스토어인데 수수료가 3%보다 크게 나옵니다</summary>
+        <p>스마트스토어 수수료는 두 줄입니다. 매출연동수수료 3%(상품금액만)와 결제수수료(Npay, 상품금액+받은 배송비, 등급별 1.947~3.630%)가 각각 붙습니다. 위에서 <b>Npay 등급</b>을 고르고 <b>‘결제수수료(Npay)도 함께 계산’</b>을 켜 두세요. 등급은 판매자센터 &gt; 정산 내역 &gt; 나의 수수료 정보에서 확인합니다.</p>
       </details>
       <details>
         <summary>입력한 값이 저장되나요?</summary>
@@ -593,6 +626,7 @@
     {"@type":"Question","name":"쿠팡 수수료가 실제와 다른데요?","acceptedAnswer":{"@type":"Answer","text":"카테고리·계약·결제수단에 따라 요율이 다르고 쿠팡은 수수료에 부가세가 별도로 붙습니다. 판매자센터에 찍힌 실제 요율로 고쳐 쓰세요. 계산기 숫자는 참고값입니다."}},
     {"@type":"Question","name":"간이과세자인데 부가세를 어떻게 넣나요?","acceptedAnswer":{"@type":"Answer","text":"연 매출 4,800만 원 미만 간이과세자는 부가세 납부 의무가 면제되는 경우가 많습니다. 매출이 그 이상이거나 업종 부가율이 적용되면 세무사 확인이 필요하며, 이 계산기는 세무 자문이 아닙니다."}},
     {"@type":"Question","name":"마진율이 0% 아래로 나옵니다","acceptedAnswer":{"@type":"Answer","text":"그 조건에서는 한 건 팔 때마다 손해입니다. 광고비를 줄이거나 판매가를 올리거나 원가·배송비를 다시 확인해야 합니다. 손익분기 광고비가 0원보다 작으면 광고 없이도 적자입니다."}},
+    {"@type":"Question","name":"스마트스토어인데 수수료가 3%보다 크게 나옵니다","acceptedAnswer":{"@type":"Answer","text":"스마트스토어 수수료는 두 줄입니다. 매출연동수수료 3%(상품금액만)와 결제수수료(Npay, 상품금액+받은 배송비, 등급별 1.947~3.630%)가 각각 붙습니다. 계산기에서 Npay 등급을 고르고 ‘결제수수료(Npay)도 함께 계산’을 켜 두세요. 등급은 판매자센터 정산 내역의 나의 수수료 정보에서 확인합니다."}},
     {"@type":"Question","name":"입력한 값이 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 서버로 보내지 않고 브라우저 안에서만 계산하며 새로고침하면 초기값으로 돌아갑니다."}}
   ]
 }
@@ -600,12 +634,13 @@
 
 <script>
 (function () {
-  var DEFAULTS = { price: 29900, cost: 12000, ship: 3000, pack: 500, ad: 2000, fee: 2.73, goal: 1000000 };
+  var DEFAULTS = { price: 29900, cost: 12000, ship: 3000, shipIn: 0, pack: 500, ad: 2000, fee: 3, goal: 1000000 };
   var PRESET = {
-    smartstore: { rate: 2.73, vat: true },
-    coupang: { rate: 10.8, vat: true },
-    eleven: { rate: 13, vat: false },
-    own: { rate: 3.3, vat: false }
+    smartstore: { rate: 3, vat: false, npay: true, grade: "3.63" },
+    coupang: { rate: 10.8, vat: true, npay: false },
+    eleven: { rate: 13, vat: false, npay: false },
+    own: { rate: 3.3, vat: false, npay: false },
+    etc: null
   };
   var $ = function (id) { return document.getElementById(id); };
 
@@ -640,39 +675,46 @@
 
   function calc() {
     var price = num("price");
+    var shipIn = num("shipIn");
     var cost = num("cost");
     var ship = num("ship");
     var pack = num("pack");
     var ad = num("ad");
     var rate = Math.min(60, num("fee"));
     var feeVat = $("feeVat").checked;
+    var npayOn = $("npayOn") ? $("npayOn").checked : false;
+    var npayRate = npayOn ? Math.min(20, parseFloat($("npaySel").value) || 0) : 0;
     var mode = $("vatmode").value;
     var goal = num("goal");
 
-    // 고객 결제금액과 매출(공급가액), 부가세
+    // 결제금액 = 상품 판매가 + 고객이 낸 배송비
+    var goods = price + shipIn;
     var pay, revenue, vatOut;
     if (mode === "excluded") {
-      pay = price * 1.1;
-      revenue = price;
-      vatOut = price * 0.1;
+      pay = goods * 1.1;
+      revenue = goods;
+      vatOut = goods * 0.1;
     } else if (mode === "simple") {
-      pay = price;
-      revenue = price;
+      pay = goods;
+      revenue = goods;
       vatOut = 0;
     } else {
-      pay = price;
-      revenue = price / 1.1;
-      vatOut = price - revenue;
+      pay = goods;
+      revenue = goods / 1.1;
+      vatOut = goods - revenue;
     }
 
-    var fee = pay * (rate / 100) * (feeVat ? 1.1 : 1);
-    var net = revenue - fee;                 // 마켓 정산 실수령액(매출 - 수수료)
-    var costTotal = cost + ship + pack + ad + fee;
-    var profit = revenue - costTotal;
+    var feeSales = price * (rate / 100) * (feeVat ? 1.1 : 1); // 매출연동 — 상품금액만
+    var feeNpay = pay * (npayRate / 100);                     // Npay — 상품금액 + 받은 배송비
+    var fee = feeSales + feeNpay;
+    var net = pay - fee;                                      // 마켓 정산 지급액(부가세 포함)
+    var profit = revenue - (cost + ship + pack + ad + fee);
     var margin = revenue > 0 ? (profit / revenue) * 100 : 0;
-    var beAd = revenue - (cost + ship + pack + fee);   // 광고비 상한
+    var beAd = revenue - (cost + ship + pack + fee);           // 광고비 상한
     var beRoas = beAd > 0 ? (pay / beAd) * 100 : Infinity;
     var units = profit > 0 ? Math.ceil(goal / profit) : null;
+
+    $("npayRow").style.display = npayOn ? "" : "none";
 
     setHTML("rProfit", won(profit) + "<small></small>");
     $("rProfit").className = "big" + (profit < 0 ? " neg" : "");
@@ -690,12 +732,16 @@
     setText("bPay", won(pay));
     shift("bVat", vatOut);
     setText("bRev", won(revenue));
-    shift("bFee", fee);
+    shift("bFee", feeSales);
+    shift("bNpay", feeNpay);
     shift("bCost", cost);
     shift("bShip", ship);
     shift("bPack", pack);
     shift("bAd", ad);
     setText("bProfit", won(profit));
+
+    setText("netNote", "정산 지급액 " + won(net) + " — 결제금액에서 수수료 " + won(fee) +
+      "을 뺀 통장 입금액입니다(부가세 포함). 부가세 신고는 매출 " + won(revenue) + " 기준입니다.");
 
     // 구성 막대 — 매출(공급가액) 기준, 순이익이 음수면 초과분을 빨갛게 덧붙임
     var base = revenue > 0 ? revenue : 1;
@@ -741,11 +787,13 @@
   function copyResult() {
     var lines = [
       "[셀러 마진 계산]",
-      "판매가 " + won(num("price")) + " · 원가 " + won(num("cost")) + " · 배송 " + won(num("ship")) + " · 포장 " + won(num("pack")),
-      "광고비 " + won(num("ad")) + " · 수수료 " + num("fee") + "%" + ($("feeVat").checked ? " (+VAT)" : ""),
+      "상품 " + won(num("price")) + " · 받은 배송비 " + won(num("shipIn")) + " · 원가 " + won(num("cost")) +
+        " · 내 배송비 " + won(num("ship")) + " · 포장 " + won(num("pack")),
+      "광고비 " + won(num("ad")) + " · 매출연동 " + num("fee") + "%" + ($("feeVat").checked ? " (+VAT)" : "") +
+        ($("npayOn").checked ? " · Npay " + $("npaySel").value + "%" : ""),
       "건당 순이익 " + $("rProfit").textContent.trim(),
       "실제 마진율 " + $("rMargin").textContent.trim(),
-      "마켓 정산 실수령액 " + $("rNet").textContent.trim(),
+      "마켓 정산 지급액 " + $("rNet").textContent.trim(),
       "손익분기 광고비 " + $("rBEAd").textContent.trim() + " / 손익분기 ROAS " + $("rBERoas").textContent.trim(),
       "월 목표 판매량 " + $("rUnits").textContent.trim(),
       "계산: no-office-work.github.io/margin.html (세무 자문 아님)"
@@ -773,22 +821,30 @@
   function applyMarket() {
     var key = $("market").value;
     var p = PRESET[key];
-    if (!p) return;
-    $("fee").value = p.rate;
-    $("feeVat").checked = p.vat;
+    if (p) {
+      $("fee").value = p.rate;
+      $("feeVat").checked = p.vat;
+      if (p.grade) $("npaySel").value = p.grade;
+    }
+    // Npay는 스마트스토어 전용 결제수수료 — 다른 마켓·직접 입력은 끈 채로 둔다
+    var showNpay = (key === "smartstore" || key === "etc");
+    $("npayWrap").style.display = showNpay ? "" : "none";
+    $("npayOn").checked = !!(p && p.npay);
   }
 
-  ["price", "cost", "ship", "pack", "ad", "fee", "goal"].forEach(function (id) {
+  ["price", "shipIn", "cost", "ship", "pack", "ad", "fee", "goal"].forEach(function (id) {
     $(id).addEventListener("input", calc);
   });
   $("feeVat").addEventListener("change", calc);
+  $("npayOn").addEventListener("change", calc);
+  $("npaySel").addEventListener("change", calc);
   $("vatmode").addEventListener("change", calc);
   $("market").addEventListener("change", function () { applyMarket(); calc(); });
   $("reset").addEventListener("click", function () {
     Object.keys(DEFAULTS).forEach(function (k) { $(k).value = DEFAULTS[k]; });
     $("market").value = "smartstore";
     $("vatmode").value = "included";
-    $("feeVat").checked = true;
+    applyMarket();
     calc();
   });
   $("copy").addEventListener("click", copyResult);
@@ -801,6 +857,7 @@
   }
   window.addEventListener("resize", layout);
   layout();
+  applyMarket();
   calc();
 })();
 </script>
