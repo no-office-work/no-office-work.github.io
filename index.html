@@ -297,6 +297,31 @@
   .moreline a:hover{color:var(--ink)}
   .moreline a b{color:var(--mute);font-weight:700}
 
+  /* 상황별 가이드·진단 — 홈에서 1클릭 (2026-12-14) */
+  .glinks{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:30px}
+  .glink{background:var(--card);padding:18px 20px;display:block;text-decoration:none}
+  .glink:hover{background:#171d24}
+  .glink .k{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--brand)}
+  .glink b{display:block;font-size:14.5px;letter-spacing:-.3px;line-height:1.45;margin:7px 0 5px;color:#f2f6f9}
+  .glink .d{display:block;font-size:12.5px;color:var(--body);line-height:1.65}
+  .glink .go{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--brand)}
+  .glink.wide{grid-column:1/-1;background:#0e1419;display:grid;grid-template-columns:minmax(0,1fr) auto;
+    gap:10px 18px;align-items:center;padding:20px 22px}
+  .glink.wide:hover{background:#131a21}
+  .glink.wide .go{grid-column:2;grid-row:1;margin:0;padding:9px 15px;border:1px solid var(--line2);border-radius:9px;
+    font-size:13px;color:var(--ink);white-space:nowrap}
+  .glink.wide:hover .go{border-color:#3b4652;background:#171d24}
+  .gmore{margin-top:16px;font-size:12.5px;color:var(--mute)}
+  .gmore a{color:#a9b4c0;text-decoration:none;border-bottom:1px solid #2b343e}
+  .gmore a:hover{color:var(--ink);border-bottom-color:#4a5763}
+  @media(max-width:700px){
+    .glinks{grid-template-columns:1fr;margin-top:24px}
+    .glink{padding:16px 17px}
+    .glink.wide{grid-template-columns:1fr;padding:17px}
+    .glink.wide .go{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px}
+  }
+
   /* FAQ */
   .faq{margin-top:26px;border-top:1px solid var(--line)}
   details{border-bottom:1px solid var(--line)}
@@ -572,8 +597,8 @@ html{scroll-padding-top:84px}
       <p class="one">돈을 내기 전에 결과를 먼저 보세요. 파일 전체를 보낼 필요 없습니다.</p>
       <p style="max-width:660px;margin:12px 0 0;font-size:12.5px;line-height:1.75;opacity:.82">
         <b>보내실 것</b> — 판매자센터에서 내려받은 <b>주문 내역서</b>와 <b>정산서</b> 엑셀 각 1개. 머리글 포함 앞 10줄이면 충분합니다.
-        내려받는 방법: <a href="guides/coupang-settlement-check.html" style="text-decoration:underline">쿠팡</a> ·
-        <a href="guides/smartstore-settlement-reconcile.html" style="text-decoration:underline">스마트스토어</a>
+        내려받는 방법: <a href="guides/coupang-settlement-check.html" style="text-decoration:underline" data-goatcounter-click="index/free10-guide-coupang" data-goatcounter-title="앞 10줄 — 쿠팡 주문·정산서 내려받기 가이드">쿠팡</a> ·
+        <a href="guides/smartstore-settlement-reconcile.html" style="text-decoration:underline" data-goatcounter-click="index/free10-guide-smartstore" data-goatcounter-title="앞 10줄 — 스마트스토어 정산내역 대조 가이드">스마트스토어</a>
       </p>
     </div>
 
@@ -786,6 +811,54 @@ html{scroll-padding-top:84px}
       <a href="mailto:212000@naver.com?subject=%5B%EC%A0%95%EA%B8%B0%20%EC%9E%90%EB%8F%99%20%EC%8B%A4%ED%96%89%5D%20%EB%AC%B8%EC%9D%98" data-subject="[정기 자동 실행] 문의" data-goatcounter-click="index/recurring-mail" data-goatcounter-title="정기 실행 190,000원~ 문의">정기 실행 <b>190,000원~</b></a>
       <a href="office.html" data-goatcounter-click="index/office-open" data-goatcounter-title="사무·소상공인 49,000원~">사무·소상공인 <b>49,000원~</b></a>
     </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 상황별 실전 가이드 · 무료 진단 — 홈에서 1클릭 (2026-12-14) ═══════════════ -->
+<section id="guides">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">직접 해보실 분</p>
+      <h2>지금 막힌 곳부터</h2>
+      <p class="one">정산·보고·예약·CS에서 걸리는 지점을 순서대로 정리한 무료 가이드입니다. 내 파일로 먼저 확인하려면 맨 아래 무료 진단을 쓰세요.</p>
+    </div>
+
+    <div class="glinks">
+      <a class="glink" href="guides/coupang-rocketgrowth-settlement.html" data-goatcounter-click="index/guide-rocketgrowth" data-goatcounter-title="가이드 — 쿠팡 로켓그로스 정산, 70%만 들어오는 이유">
+        <span class="k">쿠팡 로켓그로스</span>
+        <b>로켓그로스는 왜 70%만 들어올까</b>
+        <span class="d">주정산 70%·잔액 30%(익익월), 마켓플레이스와 다른 20영업일. 입출고·배송·보관·반품비와 VAT를 넣은 한 건 계산과 정산 리포트 대조 순서.</span>
+        <span class="go">가이드 읽기 →</span>
+      </a>
+      <a class="glink" href="guides/daily-report-automation.html" data-goatcounter-click="index/guide-daily-report" data-goatcounter-title="가이드 — 일일 마감 보고 1장 자동 취합">
+        <span class="k">일일 보고</span>
+        <b>지점 마감 보고, 한 장으로 합치기</b>
+        <span class="d">지점마다 다른 양식을 원본·취합표·보고서 3층으로 정리. 양식 통일 5규칙, 빠진 지점·중복·합계 불일치 검증, 정해진 시각 자동 실행.</span>
+        <span class="go">가이드 읽기 →</span>
+      </a>
+      <a class="glink" href="guides/clinic-academy-reservation-excel.html" data-goatcounter-click="index/guide-reservation" data-goatcounter-title="가이드 — 병원·학원·매장 예약 명단 엑셀, 리마인드 대상 추출">
+        <span class="k">예약·안내</span>
+        <b>전화·카톡·DM 예약을 표 하나로</b>
+        <span class="d">예약이 새는 곳은 표가 아니라 창구입니다. 열 10개와 계산 4열, 중복 표시, 오늘~모레 안내 대상만 뽑는 수식과 문자 문구 초안.</span>
+        <span class="go">가이드 읽기 →</span>
+      </a>
+      <a class="glink" href="guides/cs-classification.html" data-goatcounter-click="index/guide-cs" data-goatcounter-title="가이드 — CS 문의·리뷰 8유형 분류, 120건 정확도 92.5%">
+        <span class="k">문의·리뷰</span>
+        <b>CS 120건, 8유형으로 나누기</b>
+        <span class="d">배송지연·파손·재입고·환불·악성 리뷰까지 8유형으로 나눠 긴급부터 정렬. 120건 실측 정확도 92.5%, 자동 발송은 0건.</span>
+        <span class="go">가이드 읽기 →</span>
+      </a>
+      <a class="glink wide" href="diagnose.html" data-goatcounter-click="index/diagnose" data-goatcounter-title="무료 진단 — 내 파일 1개로 결과물 1장">
+        <span class="wk">
+          <span class="k">무료 진단 · 1인 1회</span>
+          <b>내 파일 1개로, 결과물 1장</b>
+          <span class="d">주문·정산 또는 문의·리뷰 CSV 1개와 한 줄 상황을 보내면 영업일 2일 안에 1쪽 진단 리포트를 만들어 보냅니다. 계정·비밀번호·주민번호는 받지 않습니다.</span>
+        </span>
+        <span class="go">무료 진단 보기 →</span>
+      </a>
+    </div>
+
+    <p class="gmore">가이드 19편 전체 목록은 <a href="guides/index.html" data-goatcounter-click="index/guides-section-all" data-goatcounter-title="가이드 19편 전체 목록">가이드 목록</a>에 있고, 정산서만 먼저 보시려면 <a href="#free10" data-goatcounter-click="index/guides-section-free10" data-goatcounter-title="가이드 섹션 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a>로 바로 가시면 됩니다.</p>
   </div>
 </section>
 
