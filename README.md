@@ -63,9 +63,9 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - Free guides: payout reconciliation checklist — https://no-office-work.github.io/guides/en/payout-reconciliation-checklist.html
 - Free guide: true margin & break-even ROAS — https://no-office-work.github.io/guides/en/true-margin-roas-guide.html
 
-## 실전 가이드 21편 (무료)
+## 실전 가이드 22편 (무료)
 
-전체 목록: https://no-office-work.github.io/guides/ (21편)
+전체 목록: https://no-office-work.github.io/guides/ (22편)
 
 **정산·마진**
 
@@ -89,6 +89,7 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - 구글시트로 처음 자동화할 때 순서 4단계 — https://no-office-work.github.io/guides/sheet-automation-first-step.html
 - 컴퓨터를 꺼 둬도 매일 아침 정산표가 메일로 오는 구글시트 자동 실행 세팅법 — https://no-office-work.github.io/guides/apps-script-trigger.html
 - 엑셀 매크로 없이 반복표 자동화 — 보안 경고·파일 깨짐 없이 쓰는 3가지 방법 — https://no-office-work.github.io/guides/no-macro-excel-automation.html
+- 업무 자동화 외주 맡기기 전에 — 크몽 가격·수정 횟수·실패 피하는 5가지 기준 — https://no-office-work.github.io/guides/work-automation-cost-guide.html
 
 **CS·원고**
 

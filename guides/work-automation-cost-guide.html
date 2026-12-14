@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>업무 자동화 외주 맡기기 전에 — 크몽 가격·수정 횟수·실패 피하는 5가지 기준</title>
+<meta name="description" content="크몽 '업무 자동화' 상위 6개 서비스의 실제 가격·작업일·수정 규정과 리뷰 358건 표본으로, 1만 원대 양식부터 300만 원대 맞춤 개발까지 4가지 방식을 비교하고, 견적 전 준비 4가지와 실패 피하는 기준 5개를 정리합니다.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/work-automation-cost-guide.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="업무 자동화 외주 맡기기 전에 — 크몽 가격·수정 횟수·실패 피하는 5가지 기준">
+<meta property="og:description" content="리뷰 358건이 반복해 칭찬한 '빠름'을 뒤집으면, 무서운 것은 지연·추가 수정비·납품 후 오류입니다. 경쟁 6곳의 표와 공식 규정으로 기준을 세웁니다.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/work-automation-cost-guide.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="업무 자동화 외주 — 크몽 가격·수정 횟수·실패 피하는 5가지 기준">
+<meta name="twitter:description" content="1만 원대 양식과 330만 원대 맞춤 개발 사이. 경쟁 6곳의 실제 표와, 견적 전에 준비할 4가지.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="guide.css">
+<style>
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+/* 4가지 방식 — 5열 표는 390px에서 글자가 한 자씩 끊겨 2×2 카드로 바꿨다 (2026-12-14) */
+.cmp{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 8px}
+.cmp .c{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.cmp .h{font-size:14.5px;font-weight:800;letter-spacing:-.2px;line-height:1.4}
+.cmp .p{font-size:12.5px;color:var(--mut);margin:5px 0 0}
+.cmp .p b{color:var(--ink);font-size:15px;letter-spacing:-.3px}
+.cmp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 9px;margin:11px 0 0;font-size:12.5px;line-height:1.6}
+.cmp dt{color:var(--mut);font-weight:700;white-space:nowrap}
+.cmp dd{margin:0;color:var(--body)}
+@media(max-width:760px){.cmp{grid-template-columns:1fr}}
+/* 인용 — 경쟁 서비스가 자기 페이지에 적어 둔 문장 */
+blockquote{margin:14px 0 18px;padding:12px 16px;border-left:3px solid var(--teal2);background:var(--soft);border-radius:0 10px 10px 0;font-size:13.5px;color:var(--ink2)}
+blockquote b{color:var(--ink)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "업무 자동화 외주 맡기기 전에 — 크몽 가격·수정 횟수·실패 피하는 5가지 기준",
+      "description": "크몽 '업무 자동화' 상위 6개 서비스의 실제 가격·작업일·수정 규정과 리뷰 358건 표본으로 네 가지 방식을 비교하고, 견적 전 준비 4가지와 실패를 피하는 기준 5개를 정리한다.",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "ko-KR",
+      "author": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/work-automation-cost-guide.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "크몽에서 10,000원짜리와 330,000원짜리는 뭐가 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "표본 6곳에서 10,000원 상품은 작업일 1일·수정 1회였고, 330,000원 상품은 작업일 3일·표기 수정 0회(본문은 합의 범위 내 무제한)였습니다. 금액 차이는 기능 개수보다 '여러 시스템을 잇는가', '대상 사이트가 바뀌어도 버티는가', '작업일을 며칠로 약속하는가'에서 갈립니다. 저희는 49,000원 두 종(주문·정산 취합, 예약·일일보고), 99,000원(문의·리뷰 분류), 190,000원(정기 실행)으로 나눠 두었습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수정 횟수가 1회면 부족하지 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "표본 상위 6곳도 대부분 1회이고, 그 뒤를 '납품 후 2주~30일 무상'과 '이후 최소 55,000원'으로 나눠 둡니다. 중요한 것은 횟수보다 경계입니다. 결제 전에 무엇이 수정이고 무엇이 새 기능인지 문장으로 남겨 두면 1회로도 대부분 끝납니다. 크몽 가이드도 합의한 횟수를 넘기면 추가 작업 비용이 발생할 수 있다고 안내합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "납기가 늦어지면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "크몽은 작업물 발송 뒤 7일 동안 응답이 없으면 8일째 자동으로 구매 확정합니다. 확정 전이라면 '수정 요청'으로 자동 확정을 미룰 수 있고, 진행 중 거래는 분쟁 조정을 신청할 수 있습니다. 다만 구매 확정 뒤에는 조정 대상에서 빠지므로, 받은 파일을 확인하지 않은 채 확정부터 누르지 않는 것이 먼저입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "로그인 정보를 넘겨야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "넘기지 않는 방법이 먼저입니다. 계정 안에는 주문자 이름·연락처·주소가 들어 있어서, 아이디와 비밀번호를 넘기는 것은 고객 정보가 담긴 통로를 넘기는 일입니다. 표본 판매자 중에도 고객이 브라우저에 직접 로그인한 뒤 연결하고 비밀번호는 공유하지 않는다고 안내하는 곳이 있습니다. 부득이 위탁한다면 개인정보보호법 제26조가 요구하는 사항(목적 외 처리 금지·보호조치·재위탁 제한·감독)을 문서로 남기세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "게임 매크로나 특정 사이트 대량 수집도 맡길 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "맡기지 않는 것이 맞습니다. 게임산업법 제32조는 게임사가 승인하지 않은 프로그램을 배포하거나 배포할 목적으로 제작하는 행위, 점수·성과를 대신 획득해 주는 용역을 업으로 하는 행위를 금지하고 1년 이하 징역 또는 1천만 원 이하 벌금을 규정합니다. 사이트 대량 수집도 저작권법 제93조(데이터베이스제작자의 권리)와 대상 사이트 약관에 걸릴 수 있습니다. 저희는 두 가지 모두 범위에 넣지 않습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-14 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실전 가이드",
+      "item": "https://no-office-work.github.io/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "업무 자동화 외주 맡기기 전에 — 크몽 가격·수정 횟수·실패 피하는 5가지 기준",
+      "item": "https://no-office-work.github.io/guides/work-automation-cost-guide.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="/"><span class="sq">자</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a href="/">홈</a>
+      <a href="/guides/">실전 가이드</a>
+      <a href="/checklist.html">무료 체크리스트</a>
+    </div>
+    <a class="navcta" href="/#apply">상담 신청</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>업무 자동화 외주</div>
+    <div class="eyebrow" style="margin-top:12px">실전 가이드 · 외주 판단</div>
+    <h1>업무 자동화 외주 맡기기 전에<br>크몽 가격·수정 횟수·실패 피하는 5가지 기준</h1>
+    <p class="lead">
+      크몽에서 "업무 자동화"를 검색하면 1만 원짜리부터 329만 원짜리까지 한 화면에 나옵니다.
+      문제는 <b>무엇이 다른지 표에 안 적혀 있다</b>는 것입니다. 같은 5만 원이라도 작업일이 1일인 곳과 7일인 곳이 있고,
+      "수정 1회" 뒤에 <b>2주 무상</b>이 붙는 곳과 <b>최소 55,000원</b>이 붙는 곳이 있습니다.
+      이 글은 상위 6곳의 실제 표와 크몽 공식 규정, 리뷰 358건 표본으로 <b>고르는 기준 5개</b>를 세웁니다.
+    </p>
+    <div class="meta">
+      <span>✓ 공개 자료 11건 확인</span>
+      <span>✓ 크몽 상위 6곳 관찰(2026-12-14)</span>
+      <span>✓ 리뷰 358건 표본</span>
+      <span>✓ 읽는 데 약 11분</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="kpis">
+      <div class="kpi"><div class="l">「업무 자동화」 검색지수</div><div class="v">3.8</div><div class="n">네이버 데이터랩 90일 환산 · 최근 30일 8.4</div></div>
+      <div class="kpi"><div class="l">크몽 「업무 자동화」 중간가</div><div class="v">50,000<small> 원</small></div><div class="n">공개 검색 상위 40건 관찰</div></div>
+      <div class="kpi"><div class="l">리뷰 100건+ 서비스</div><div class="v">4<small> 개</small></div><div class="n">같은 검색 상위 40건 기준</div></div>
+      <div class="kpi"><div class="l">표본 358건 중 "빠름"</div><div class="v">83<small> 회</small></div><div class="n">리뷰 많은 6곳 표본(최근 60건씩)</div></div>
+    </div>
+
+    <p class="lead-in">
+      위 숫자는 <b>2026-12-14에 수집한 관찰값</b>입니다(절대 검색량이 아니라 상대지수이고, 크몽의 공식 통계가 아닙니다).
+      본문에서 인용한 크몽의 규정과 법령은 <b>공개 문서 원문</b>에 근거했고 링크를 글 끝에 모았습니다.
+      이 글에는 측정하지 않은 절감 시간이나 진행 실적을 쓰지 않았고, 시장 값은 모두 <b>관찰</b>, 계산한 값은 <b>추정</b>으로 표시했습니다.
+    </p>
+
+    <ul class="toc">
+      <li><a href="#anxiety">① 리뷰 358건이 말하는 실제 불안 3가지</a></li>
+      <li><a href="#four">② 업무 자동화 4가지 방식 — 가격·작업일·수정 비교</a></li>
+      <li><a href="#five">③ 실패 피하는 5가지 기준</a></li>
+      <li><a href="#ready">④ 견적 요청 전 준비할 4가지</a></li>
+      <li><a href="#never">⑤ 맡기지 말아야 할 범위</a></li>
+      <li><a href="#try">⑥ 결제 전에 무료로 확인할 것</a></li>
+    </ul>
+
+    <div class="tip">
+      <b>결론 3줄</b>
+      <strong>1.</strong> 크몽에서 반복해서 칭찬받는 말 1위는 기능이 아니라 <strong>"빠름"(83회)</strong>입니다. 뒤집으면 고객이 가장 무서워하는 것은 <strong>지연·추가 수정비·납품 후 오류</strong>입니다.
+      <strong>2.</strong> 가격 띠는 <strong>1만 원대 / 5만 원대 / 19만~22만 원 / 30만 원+</strong>로 갈리고, 같은 금액 안에서도 <strong>작업일과 수정 규정</strong>이 다릅니다. 그래서 금액표가 아니라 <strong>조건표</strong>로 골라야 합니다.
+      <strong>3.</strong> 결제 전에 <strong>"작업일이 언제부터 세는 며칠인지", "무료 수정 뒤 얼마인지", "무엇이 빠지는지"</strong> 이 세 줄을 메시지로 남기면, 실패의 대부분은 그 자리에서 걸립니다.
+    </div>
+
+    <h2 id="anxiety">① 리뷰 358건이 말하는 실제 불안 3가지</h2>
+    <p>
+      크몽 공개 리뷰 <b>358건</b>(리뷰가 많은 서비스 6곳의 최근 60건씩, 한 곳은 58건)을 세어 보면 <b>93.6%(335건)가 5점</b>입니다.
+      표본은 "업무 자동화" 한 검색어가 아니라 <b>엑셀·매크로·크롤링·재고 양식</b>까지 번져 있습니다. 같은 손이 하는 일이라 함께 읽었습니다.
+      불만은 원래 잘 보이지 않습니다. 그래서 "불만이 몇 건"이 아니라 <b>무엇을 칭찬하는지</b>를 뒤집어 읽었습니다.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>리뷰에 반복된 말</th><th class="num">횟수</th><th>뒤집으면 — 고객이 무서워하는 것</th></tr></thead>
+        <tbody>
+          <tr><td><b>빠르</b></td><td class="num">83</td><td><b>지연</b> — "언제까지"가 가격만큼 중요하다는 뜻</td></tr>
+          <tr><td><b>수정</b></td><td class="num">28</td><td><b>추가 수정비</b> — 무료 수정 뒤에 무엇이 붙는가</td></tr>
+          <tr><td><b>답변</b></td><td class="num">13</td><td><b>연락 두절</b> — 진행 중인데 답이 없는 상태</td></tr>
+          <tr><td><b>늦</b> · <b>오류</b></td><td class="num">7 · 5</td><td><b>실제로 겪은 지연과 납품 후 오류</b> — 한 번이면 리뷰에 남는 사건</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      표본: 리뷰가 많은 서비스 6곳(최근 60건씩, 한 곳 58건) 358건 · 2026-12-14 수집. 같은 표본에서 감사 186 · 만족 57 · 친절 38 · 시간 19 · 설명 9회.
+      '감사'는 거의 모든 리뷰의 맺음말이라 신호로 쓰지 않았습니다.
+    </p>
+
+    <h3>1. 지연 — "3일"이 언제부터 세는 3일인지 아무도 말해 주지 않는다</h3>
+    <p>
+      크몽 Prime 안내에 따르면, 전문가가 <b>'작업 전 요청사항'을 설정하지 않으면 구매와 동시에 작업일이 자동으로 세어지기 시작</b>합니다.
+      반대로 의뢰인이 요청사항을 작성하지 않으면 작업일이 세어지지 않습니다.
+      크몽이 품질보장에서 전문가 귀책으로 보는 세 가지도 <b>① 작업 기한 미준수 ② 작업물 누락 ③ 요청과 전혀 다른 결과물</b>입니다.
+    </p>
+    <p>
+      그리고 작업물을 받은 뒤 <b>7일 동안 응답이 없으면 8일째 자동으로 구매 확정</b>됩니다.
+      처음 합의한 조건이 이행되지 않아 확정할 수 없다면 <b>'수정 요청'으로 자동 확정을 미룰 수 있습니다</b>.
+      다만 합의된 작업이 끝났는데 정당한 이유 없이 확정을 피하면 이용규정 위반이 될 수 있습니다.
+    </p>
+    <div class="note">
+      <b>사는 쪽에서 할 일은 하나</b>
+      결제 전에 <strong>"작업일은 요청사항을 정리한 날부터 세는 며칠인가요?"</strong>를 메시지로 남기세요.
+      같은 3일이라도 <strong>구매일부터</strong>와 <strong>요청 정리 후부터</strong>는 실제로 며칠이 다릅니다.
+    </div>
+
+    <h3>2. 추가 수정비 — "무료 수정 1회" 뒤에 붙는 세 가지</h3>
+    <p>
+      크몽 서비스 이용 가이드는 <b>"서비스에 설정된 기본 수정 횟수 또는 전문가와 합의한 수정 횟수를 초과한 경우, 추가 작업 비용이 발생할 수 있습니다"</b>고 안내합니다.
+      수정 요청을 하면 <b>발송된 작업물은 회수</b>되고 <b>자동 구매 확정일은 세지 않습니다</b>.
+    </p>
+    <p>2026-12-14에 확인한 상위 6곳은 <b>수정 규정을 세 가지 방식</b>으로 나눠 두고 있었습니다.</p>
+    <ul>
+      <li><b>무상 기간</b> — "개발 완료 후 <b>2주 이내</b> 무상"(10,000원 상품), "납품 후 <b>30일</b> 동안 협의된 기능의 오류 무상"(220,000원 상품)</li>
+      <li><b>이후 최소 금액</b> — "30일 이후 외부 사이트 변경·신규 기능은 유상, <b>최소 55,000원</b>"</li>
+      <li><b>횟수형</b> — 크롤링·시스템 쪽은 수정 <b>2회·3회·7회</b>처럼 횟수로 약속</li>
+    </ul>
+    <p>
+      리뷰 표본에서 <b>'수정'은 28회</b> 나옵니다(감사·빠름·만족·친절 다음). 1점 리뷰 하나는
+      "처음 의뢰 당시 부가세 포함 <b>28만 원</b>으로 진행했고, 이후 수정 요청 과정에서 <b>추가 수정비</b>…"라고 적고 있습니다.
+      비용이 다시 붙는 지점은 대개 기능이 아니라 <b>경계</b>입니다.
+    </p>
+
+    <h3>3. 납품 후 오류 — 확인하지 않고 누르면 되돌릴 수 없다</h3>
+    <p>
+      크몽 고객센터는 <b>구매 확정 또는 거래 취소로 거래가 끝나면 분쟁 조정 신청 대상에서 제외</b>된다고 안내합니다.
+      반대로 진행 중인 거래는 신청할 수 있고, 이때 증빙으로 <b>"작업 범위·수정 횟수 등 사전 합의가 확인되는 대화 캡처"</b>를 요구합니다.
+      크몽은 대금을 예치하는 <b>에스크로 결제</b>를 쓰고, <b>직접 결제(계좌 송금)는 취소·환불 규정도 분쟁 조정도 적용되지 않는다</b>고 밝힙니다.
+    </p>
+    <p>
+      경쟁 6곳의 취소·환불 규정도 같은 문장을 달고 있습니다. "<b>불가분적 용역은 취소 및 환불 불가</b>", "구매 확정 후에는 전문가와 직접 협의".
+      즉 <b>납품물을 확인하기 전에 확정을 누르면 남는 카드가 거의 없습니다</b>.
+    </p>
+    <div class="warn">
+      <b>표본의 93.6%가 5점인 이유</b>
+      리뷰는 <strong>거래가 끝난 뒤</strong>에 쓰는 사후 기록입니다. 반면 되돌리는 장치(수정 요청·분쟁 조정·환불)는 <strong>확정 전에만</strong> 작동합니다.
+      그래서 이 글의 기준은 모두 결제와 확정 사이에 있습니다.
+    </div>
+
+    <h2 id="four">② 업무 자동화 4가지 방식 — 가격·작업일·수정 비교</h2>
+    <p>
+      2026-12-14에 크몽 "업무 자동화"로 검색하면 등록 <b>1,200건</b>이 잡힙니다(검색 결과가 돌려주는 상한으로 보이는 값이라 "1,200건 이상"으로 읽습니다).
+      그중 상위에서 공개 페이지를 직접 열어 본 6곳을, <b>금액이 아니라 방식</b>으로 묶었습니다.
+      아래 가격은 <b>그 서비스의 표시 가격</b>이고, 리뷰 수는 같은 날 검색 결과와 교차 확인한 값입니다.
+    </p>
+
+    <div class="cmp">
+      <div class="c">
+        <div class="h">A · 1만 원대 양식·템플릿</div>
+        <div class="p"><b>10,000 ~ 15,000원</b> · 작업일 1일</div>
+        <dl>
+          <dt>수정</dt><dd>1회 (표본 2곳 모두)</dd>
+          <dt>맞는 일</dt><dd>정해진 표를 채워 쓰는 반복 입력</dd>
+          <dt>남는 일</dt><dd>양식에 내 규칙을 넣는 일은 내 몫</dd>
+        </dl>
+      </div>
+      <div class="c">
+        <div class="h">B · 5만 원대 단발 세팅</div>
+        <div class="p"><b>50,000 ~ 55,000원</b> · 작업일 2일</div>
+        <dl>
+          <dt>수정</dt><dd>1~2회 (표본 2곳)</dd>
+          <dt>맞는 일</dt><dd>이번 달 한 번, 파일 2~3개를 한 표로</dd>
+          <dt>남는 일</dt><dd>다음 달에 규칙이 바뀌면 다시 물어야 함</dd>
+        </dl>
+      </div>
+      <div class="c">
+        <div class="h">C · 19만 원대 정기 실행</div>
+        <div class="p"><b>190,000 ~ 220,000원</b> · 작업일 2~5일</div>
+        <dl>
+          <dt>수정</dt><dd>1회 (관찰 2건 모두)</dd>
+          <dt>맞는 일</dt><dd>매일·매주 같은 시각에 표가 도착해야 하는 일</dd>
+          <dt>남는 일</dt><dd>멈췄을 때 알려 주는 사람이 있는지 확인</dd>
+        </dl>
+      </div>
+      <div class="c">
+        <div class="h">D · 30만 원+ 크롤링·맞춤 개발</div>
+        <div class="p"><b>330,000 ~ 3,290,000원</b> · 작업일 3~10일</div>
+        <dl>
+          <dt>수정</dt><dd>표기 0회(본문 무제한) ~ 2회</dd>
+          <dt>맞는 일</dt><dd>여러 시스템 연결, 사이트 구조 변경 대비</dd>
+          <dt>남는 일</dt><dd>대상 사이트가 바뀌면 유지보수 비용</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="small">
+      표본: 657034(10,000·1일·수정1), 555725(15,000·1일·수정1), 78513(55,000·2일·수정2), 346335(220,000·2일·수정1),
+      712801(330,000·3일·표기 수정0), 295156(3,290,000·10일·수정2). 모두 공개 페이지에서 2026-12-14에 확인했습니다.
+      190,000원은 경쟁사가 아니라 <b>저희 905887(정기 실행)</b>의 표시 가격입니다.
+    </p>
+
+    <h3>A · 1만 원대 — 양식은 싸지만, "내 일에 맞추는" 값은 포함되어 있지 않다</h3>
+    <p>
+      표본에서 10,000원 상품은 <b>작업일 1일·수정 1회</b>, 15,000원 상품도 <b>1일·수정 1회</b>였습니다.
+      이 가격대는 "정해진 일을 정해진 방식으로" 하는 칸입니다. 판매자 중에는 자동화 범위를 아주 넓게 적는 곳도 있지만,
+      <b>1일에 끝나는 작업</b>이라는 조건이 먼저 붙습니다.
+    </p>
+    <p>
+      반대로 이 가격대에서 <b>"우리 채널에 맞춰 조금만 고쳐 주세요"는 애초에 받지 않는 요구</b>일 수 있습니다.
+      재고 양식 상품들이 "주문제작은 하지 않습니다"를 본문에 못 박는 것과 같은 이유입니다(관찰).
+    </p>
+
+    <h3>B · 5만 원대 — 크몽의 중간값이 정확히 여기다</h3>
+    <p>
+      크몽 "업무 자동화" 검색 상위 40건의 <b>중간가가 50,000원</b>입니다. 가격대 분포는 5만 원 미만 15건 · 5만~10만 원 10건 · 10만~30만 원 9건 · 30만 원 이상 6건으로,
+      <b>40건 중 25건(62.5%)이 10만 원 미만</b>입니다. 표본에서도 50,000원(2일·수정1), 55,000원(2일·수정2)이 이 칸을 채웁니다.
+    </p>
+    <p>
+      이 칸의 상품은 대체로 <b>한 번 세팅하고 끝나는 단발</b>입니다. 다음 달에 채널이 하나 늘거나 양식이 바뀌면 다시 물어야 하고,
+      그때가 <b>수정 1회를 이미 쓴 뒤</b>라면 새 견적이 됩니다. 이 글의 5번째 기준(결과물의 주인)이 여기서 필요해집니다.
+    </p>
+
+    <h3>C · 19만 원대 — "한 번"이 아니라 "계속"을 사는 칸</h3>
+    <p>
+      B와 C의 차이는 기능이 아니라 <b>실행 횟수</b>입니다. B는 내가 누를 때 한 번 돌고, C는 <b>정해진 시각에 계속 돕니다</b>.
+      경쟁 표본 220,000원 상품은 작업일 2일·수정 1회, 저희 905887은 5영업일·수정 1회입니다.
+    </p>
+    <p>정기 실행을 살 때는 두 가지를 먼저 물어야 합니다. 공식 문서에 근거가 있는 내용입니다.</p>
+    <ul>
+      <li><b>누구 계정으로 도는가</b> — 구글 Apps Script의 설치형 트리거는 <b>항상 트리거를 만든 사람의 계정으로 실행</b>됩니다. 담당자가 바뀌면 멈출 수 있습니다.</li>
+      <li><b>몇 시에 도는가</b> — 시간 기반 트리거는 <b>시각이 약간 무작위로 지정될 수 있습니다</b>(오전 9시 트리거 → 9시~10시 사이 실행). "9시 정각"을 기대하면 안 됩니다.</li>
+    </ul>
+    <p>
+      한도도 숫자로 정해져 있습니다. 스크립트 <b>1회 실행 6분</b>, 트리거 <b>개인 90분/일</b>(Workspace 6시간/일), 메일 <b>100명/일</b>, 트리거 <b>20개/사용자/스크립트</b>.
+      한도는 예고 없이 바뀔 수 있다고 명시돼 있습니다. 우리 PC에서 도는 방식이라면 그 PC가 켜져 있어야 하는 것도 조건입니다(추정: 절전이면 실행 시각을 놓칠 수 있습니다).
+    </p>
+
+    <h3>D · 30만 원+ — 값이 아니라 "계속 고칠 수 있는가"를 사는 칸</h3>
+    <p>
+      표본에서 이 칸은 두 갈래였습니다. <b>330,000원·3일·표기 수정 0회</b>인 곳은 본문에서 "합의된 기능 범위 내 추가 작업 100% 무상(완성보장제)"이라고 적었고,
+      <b>3,290,000원·10일·수정 2회</b>인 곳은 엑셀·메일 자동화부터 시스템 연동까지 단계로 나눠 두었습니다(위 단계는 5,290,000원·20일, 7,290,000원·30일).
+    </p>
+    <div class="note">
+      <b>표시 가격과 실제 견적이 다른 사례 (관찰)</b>
+      220,000원 상품을 표시한 한 판매자는 본문에서 <strong>"대부분의 일반적인 자동화 프로그램은 33만 원 내외"</strong>라고 적었습니다.
+      또 다른 판매자는 패키지 표에 <strong>수정 0회</strong>라고 적고 본문에서는 <strong>"횟수에 관계없이 무료"</strong>라고 적었습니다.
+      <strong>표만 보고 고르면 두 번 틀립니다.</strong> 표와 본문을 같이 읽고, 다르면 메시지로 확인해 두세요.
+    </div>
+
+    <h3>가격표 밖에 붙는 것</h3>
+    <ul>
+      <li><b>크몽 결제 수수료</b> — 상품 페이지 구매 상자에 <b>"결제 시 수수료 4.5%(VAT 포함)가 추가됩니다"</b>고 적혀 있습니다(관찰·6건 모두).
+        49,000원 상품이면 결제 금액은 <b>51,205원</b>입니다(추정: 49,000 × 1.045).</li>
+      <li><b>유지보수</b> — 대상 사이트 구조가 바뀌면 별도. 표본의 최소 단가가 <b>55,000원</b>이었습니다.</li>
+      <li><b>내 시간</b> — 요구사항 정리, 테스트, 수정 요청. 이 세 가지는 어떤 상품에도 포함되지 않습니다.</li>
+    </ul>
+
+    <h2 id="five">③ 실패 피하는 5가지 기준</h2>
+    <p>
+      아래 다섯 줄이면 결제 전에 걸러낼 수 있는 것이 대부분입니다. 가운데 문장을 <b>그대로 메시지로</b> 보내면 됩니다.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>기준</th><th>이렇게 물어라</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td><b>1. 납기</b></td><td>"작업일은 <b>언제부터 세는</b> 며칠인가요?"</td><td>요청사항 미설정 시 구매 즉시 작업일 카운팅(크몽)</td></tr>
+          <tr><td><b>2. 수정</b></td><td>"무료 몇 회, 그 뒤 1회 <b>얼마</b>, 납품 후 <b>며칠 무상</b>인가요?"</td><td>횟수 초과 시 추가 작업 비용(크몽 가이드)</td></tr>
+          <tr><td><b>3. 범위</b></td><td>"<b>빠지는 것</b>이 무엇인가요? 포함/제외를 문장으로 주세요"</td><td>분쟁 조정 증빙이 '범위·수정 횟수 대화 캡처'(크몽)</td></tr>
+          <tr><td><b>4. 주인</b></td><td>"<b>원본 형식·규칙 문서·실행 방법</b>을 받을 수 있나요?"</td><td>만든 사람이 없으면 못 고치는 구조가 실패의 핵심</td></tr>
+          <tr><td><b>5. 결제</b></td><td>"<b>크몽 결제</b>로 하고, <b>확인 후 확정</b>하겠습니다"</td><td>구매확정 후 조정 불가·직접결제는 보호 없음(크몽)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>1. 납기 — 날짜가 아니라 "기산점"을 물어라</h3>
+    <p>
+      같은 "3일"도 구매일에 시작하면 영업일 기준으로는 더 길어질 수 있고, 요청사항 정리 후에 시작하면 내가 늦어진 만큼 밀립니다.
+      크몽은 <b>요청사항을 남기지 않으면 작업일이 세어지지 않는다</b>고 안내하니, <b>결제 당일 요청사항을 먼저 쓰는 것</b>이 납기를 내 손에 두는 방법입니다.
+    </p>
+
+    <h3>2. 수정 — 횟수와 기간을 따로 받아라</h3>
+    <p>
+      "수정 1회"만 확인하면 부족합니다. <b>① 무료 횟수 ② 그 뒤 1회 단가 ③ 납품 후 무상 기간</b> 세 개를 한 줄로 받으세요.
+      경쟁 표본은 수정 <b>1회가 많고</b>, 그 뒤를 <b>2주~30일 무상</b>과 <b>이후 최소 55,000원</b>으로 나눠 둡니다. 이 구조를 미리 알면 "고칠 때 얼마"를 각오할 수 있습니다.
+    </p>
+
+    <h3>3. 범위 — "포함"보다 "제외"를 적어라</h3>
+    <p>
+      자동화는 <b>예외 처리</b>에서 갈립니다. 같은 주문번호인데 금액이 다른 행, 취소인데 정산서에는 매출로 남은 행, 형식이 다른 파일 하나.
+      이것을 <b>포함/제외로 나눠 문장으로</b> 남기세요. 크몽 분쟁 조정도 이 대화 캡처를 증빙으로 봅니다.
+      범위가 애매하면 판매자도 견적을 못 고정하고, 견적이 못 고정되면 <b>나중에 금액이 붙습니다</b>.
+    </p>
+
+    <h3>4. 주인 — "누가 고칠 수 있는가"를 사야 한다</h3>
+    <p>
+      표본에서는 <b>소스 코드 제공 여부</b>가 갈렸습니다. 어떤 곳은 "소스 코드 제공·설치 파일·주석 포함"을 패키지 공통 조건으로 걸고,
+      어떤 곳은 "소스코드 제공은 별도 협의, 복제·공유·재배포 금지"라고 적습니다. 둘 다 시장에서 정상입니다.
+      다만 <b>실행 방법과 규칙이 문서로 오는지</b>는 확인하세요. 안 오면 담당자가 바뀔 때마다 같은 질문을 다시 하게 됩니다.
+    </p>
+
+    <h3>5. 결제 — 확인 전에 확정하지 마라</h3>
+    <p>
+      크몽 결제는 대금이 예치되고, 서비스 제공이 끝난 뒤 전문가에게 전달됩니다. <b>계좌로 직접 보내면 그 보호가 사라지고 분쟁 조정도 불가</b>합니다.
+      그리고 구매 확정을 누른 뒤에는 조정 대상에서 빠집니다. <b>납품 파일을 내 데이터로 한 번 돌려 보고</b> 확정하세요.
+    </p>
+    <blockquote>
+      표본 6곳 중 한 곳의 본문: <b>"프로그램을 제대로 확인하지 못한 상태에서 구매 확정을 요구하지 않습니다."</b>
+      확인 절차를 먼저 말하는 판매자는 조건도 대개 문서로 줍니다. <b>이 문장이 없는 상품은 5번 기준을 더 꼼꼼히</b> 보세요.
+    </blockquote>
+
+    <h2 id="ready">④ 견적 요청 전 준비할 4가지</h2>
+    <p>
+      상담을 어렵게 만드는 것은 판매자가 아니라 <b>설명의 빈칸</b>입니다. 아래 네 개를 한 통에 담으면, 견적이 흔들리는 폭이 확 줄어듭니다.
+    </p>
+
+    <ol class="flow">
+      <li><b>원본 샘플 10줄</b> 파일 전체를 보내지 않아도 됩니다. 머리글 1줄 + 데이터 10줄이면 구조가 드러납니다. 이름은 김○○, 연락처 뒤 4자리는 지운 <b>사본</b>으로 보내세요.</li>
+      <li><b>원하는 결과 1장</b> 열 순서, 합계 위치, "확인 필요"를 어디에 표시할지. 말로 열 개 설명하는 것보다 <b>손으로 그린 표 한 장</b>이 정확합니다.</li>
+      <li><b>환경 4가지</b> 윈도우인지 맥인지, 엑셀 버전(2016·2019·365), 구글시트를 쓰는지, <b>회사 PC에 프로그램 설치가 되는지</b>. 마지막 항목이 안 되면 실행 파일은 처음부터 답이 아닙니다.</li>
+      <li><b>수정 경계</b> "이 열이 추가되면 유료인지"를 예로 하나 들어 물으세요. 답이 오면 그 문장이 곧 계약의 기준선이 됩니다.</li>
+    </ol>
+
+    <div class="note">
+      <b>"안 되는 것"을 먼저 말하는 곳이 낫다</b>
+      표본 중 한 곳은 FAQ에 <strong>"자동화가 정답이 아닐 경우에도 그렇게 안내드립니다"</strong>라고 적었고,
+      다른 곳은 <strong>"'모든 작업'이 가능한 것은 아니며, 조건을 들은 뒤 가능 범위를 안내드립니다"</strong>라고 적었습니다.
+      다 된다고 하는 상담은 견적이 나중에 올라갑니다. <strong>안 된다고 말해 주는 상담이 오히려 싸게 끝납니다.</strong>
+    </div>
+
+    <h2 id="never">⑤ 맡기지 말아야 할 범위</h2>
+    <p>
+      가격보다 먼저 걸러야 하는 것이 있습니다. 아래 네 가지는 <b>돈을 주고 맡겨도 내 책임으로 남는 일</b>입니다.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>이런 요청</th><th>한 줄 이유</th><th>대신 이렇게</th></tr></thead>
+        <tbody>
+          <tr><td><b>게임 매크로·대리 수행</b></td><td>게임산업법 제32조 — 승인 없는 프로그램 배포·제작, 대신 획득 용역 금지</td><td>게임사가 공식 제공하는 기능만</td></tr>
+          <tr><td><b>사이트 무단 대량 수집</b></td><td>저작권법 제93조 + 대상 사이트 약관·robots</td><td>공식 API·공개 데이터·서면 허락</td></tr>
+          <tr><td><b>로그인 대행</b></td><td>계정 안에 고객 정보가 있음 · 위탁이면 개인정보보호법 제26조</td><td>내가 로그인한 뒤 연결</td></tr>
+          <tr><td><b>개인 계좌 직거래</b></td><td>크몽 직접결제 금지 — 보호·조정이 모두 적용되지 않음</td><td>플랫폼 결제</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>근거를 숫자로</h3>
+    <ul>
+      <li><b>게임산업법 제32조 제1항 제8호</b>는 게임사가 "제공 또는 승인하지 아니한 컴퓨터프로그램"을 <b>배포하거나 배포할 목적으로 제작하는 행위</b>를 금지하고,
+        같은 항 <b>제11호</b>는 점수·성과를 <b>대신 획득해 주는 용역의 알선·제공을 업으로</b> 하는 행위도 금지합니다. 벌칙은 <b>1년 이하 징역 또는 1천만 원 이하 벌금</b>입니다.</li>
+      <li><b>저작권법 제93조</b>는 데이터베이스제작자에게 "전부 또는 상당한 부분을 복제·배포·방송 또는 전송"할 권리를 줍니다(제93조 제1항).
+        한 줄짜리 데이터라도 <b>반복적·체계적으로</b> 모으면 '상당한 부분'으로 볼 수 있다고 적고 있습니다(제2항 단서).</li>
+      <li><b>개인정보보호법 제26조</b>는 위탁할 때 ① 목적 외 처리 금지 ② 기술적·관리적 보호조치가 담긴 <b>문서</b>, 수탁자 <b>공개</b>, <b>교육·감독</b>,
+        그리고 <b>재위탁 시 위탁자 동의</b>를 요구합니다. 내 쇼핑몰 계정을 넘기면 그 계정 안의 주문자 정보까지 함께 넘어갑니다.</li>
+    </ul>
+
+    <p>
+      판매자들도 같은 선을 긋고 있습니다. 표본 중 한 곳은 본문·유의사항·FAQ·수정 규정 <b>네 곳에</b> "게임 부정 이용·약관 위반 매크로는 만들지 않습니다"(FAQ는 "만들지 않습니다"로 시작)를 반복해서 적었고,
+      같은 곳이 로그인에 대해 이렇게 안내합니다.
+    </p>
+    <blockquote>
+      <b>"로그인이 필요하면 고객님께서 브라우저에 직접 로그인하신 뒤 연결합니다. 비밀번호를 공유하지 않아도 됩니다."</b>
+    </blockquote>
+    <p>
+      이 문장이 있는 상품은 <b>고객 정보를 덜 만지는 설계</b>를 이미 하고 있다는 뜻입니다. 반대로 "아이디·비밀번호를 주세요"가 상담의 첫마디라면,
+      그 전에 <b>권한을 나눌 수 있는지</b>를 물어보세요.
+    </p>
+    <div class="warn">
+      <b>경계선 하나</b>
+      남의 사이트를 <strong>읽기만</strong> 하는 것과 <strong>대신 로그인해 조작</strong>하는 것은 다릅니다.
+      같은 자동화라도 후자는 계정 약관 위반과 책임 문제가 함께 따라옵니다. <strong>내 계정·내 데이터 안에서 끝나는 자동화</strong>부터 시작하는 편이 안전합니다.
+    </div>
+
+    <h2 id="try">⑥ 결제 전에 무료로 확인할 것</h2>
+    <p>돈을 쓰기 전에 오늘 확인할 수 있는 것부터. 전부 무료이고 회원가입이 없습니다.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th class="num">시간</th><th>할 일</th><th>어디서</th></tr></thead>
+        <tbody>
+          <tr><td class="num">5분</td><td>내 주문·정산 파일을 <b>브라우저에서</b> 돌려 결과 화면 보기(파일이 서버로 가지 않음)</td><td><a href="/try.html#orders" data-goatcounter-click="guide-work-automation/try-orders" data-goatcounter-title="본문 — 내 파일로 무료 체험">무료 체험</a></td></tr>
+          <tr><td class="num">10분</td><td>정산서 <b>앞 10줄</b>만 보내 안 맞는 줄 받아 보기(무료·1인 1회·영업일 하루)</td><td><a href="/#free10" data-goatcounter-click="guide-work-automation/free10" data-goatcounter-title="본문 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a></td></tr>
+          <tr><td class="num">2일</td><td>내 파일 1개로 <b>결과물 1장</b> 무료 진단 받기</td><td><a href="/diagnose.html" data-goatcounter-click="guide-work-automation/diagnose" data-goatcounter-title="본문 — 무료 진단">무료 진단</a></td></tr>
+          <tr><td class="num">3분</td><td>월말 점검 항목 인쇄해서 책상에 붙이기</td><td><a href="/checklist.html" data-goatcounter-click="guide-work-automation/checklist" data-goatcounter-title="본문 — 무료 6항목 체크리스트">무료 체크리스트</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>저희가 파는 네 가지 (조건을 먼저 적습니다)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>상품</th><th>크몽 표기</th><th>이럴 때</th></tr></thead>
+        <tbody>
+          <tr><td><b>905853</b> 주문·정산 자동 취합</td><td><b>49,000원</b> · 결제 확인 후 3영업일 · 범위 안 수정 1회</td><td>스마트스토어·쿠팡 주문 파일과 정산서를 한 표로, 이번 달 한 번</td></tr>
+          <tr><td><b>908279</b> 예약·일일보고 자동화</td><td><b>49,000원</b> · 3영업일 · 범위 안 수정 1회</td><td>예약·문의 표(창구 2곳, 최근 1개월 약 100건)를 매일 정리</td></tr>
+          <tr><td><b>905872</b> 문의·리뷰 자동 분류</td><td><b>99,000원</b> · 5영업일 · 범위 안 수정 1회</td><td>문의를 유형별로 나누고 답변 초안까지 필요할 때</td></tr>
+          <tr><td><b>905887</b> 정기 자동 실행</td><td><b>190,000원</b> · 5영업일 · 작업 3개까지 · 범위 안 수정 1회</td><td>정해진 시각에 계속 돌고, 실패하면 알림이 필요할 때</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      네 상품 모두 <b>원본은 복사본으로만</b> 다루고, 개인정보는 가린 사본으로 받습니다. 게임 매크로·무단 크롤링·계정 대행은 <b>범위에 넣지 않습니다</b>.
+      크몽 결제 화면에서는 수수료 4.5%(VAT 포함)가 붙습니다(관찰) — 49,000원 상품의 결제 금액은 51,205원입니다(추정).
+      908279의 2·3단계(안내 목록·정기 실행)는 크몽에 열려 있지 않고 상담으로 진행합니다.
+    </p>
+
+    <h3>이미 다른 글에서 더 깊게 다룬 것</h3>
+    <ul>
+      <li>주문·정산 파일을 합칠 때 틀리는 3가지와 점검 순서 — <a href="/guides/excel-settlement.html">주문·정산 엑셀 합치기</a></li>
+      <li>문의를 유형으로 나누고 답변 초안까지 만드는 순서 — <a href="/guides/cs-classification.html">문의·리뷰 자동 분류</a></li>
+      <li>컴퓨터를 꺼 둬도 매일 아침 표가 메일로 오게 하기 — <a href="/guides/apps-script-trigger.html">구글시트 정기 실행</a></li>
+      <li>매크로 파일이 왜 막히고 왜 사라지는지 — <a href="/guides/no-macro-excel-automation.html">매크로 없이 반복표 자동화</a></li>
+      <li>채널 3곳의 재고표가 어긋나는 이유 — <a href="/guides/inventory-management-excel.html">재고관리 프로그램 고르기</a></li>
+      <li>지점·담당자 일일 마감 보고를 1장으로 — <a href="/guides/daily-report-automation.html">일일보고 자동화</a></li>
+    </ul>
+
+    <div class="rgrid" style="margin-bottom:18px">
+      <a class="rcard" href="/try.html#orders" data-goatcounter-click="guide-work-automation/rcard-try" data-goatcounter-title="무료 체험 — 주문·정산 대조"><div class="k">무료 체험</div><div class="t">브라우저에서 내 파일로 돌려 보기</div></a>
+      <a class="rcard" href="/#free10" data-goatcounter-click="guide-work-automation/rcard-free10" data-goatcounter-title="앞 10줄 무료 대조"><div class="k">무료 10줄</div><div class="t">내 정산서 10줄로 결과표 1쪽</div></a>
+      <a class="rcard" href="/guides/" data-goatcounter-click="guide-work-automation/rcard-guides" data-goatcounter-title="실전 가이드 목록"><div class="k">가이드</div><div class="t">실전 가이드 한 번에 보기</div></a>
+    </div>
+
+    <h2 id="faq">자주 묻는 질문</h2>
+    <details>
+      <summary>크몽에서 10,000원짜리와 330,000원짜리는 뭐가 다른가요?</summary>
+      <p>표본 6곳에서 10,000원 상품은 작업일 1일·수정 1회였고, 330,000원 상품은 작업일 3일·표기 수정 0회(본문은 합의 범위 내 무제한)였습니다. 금액 차이는 기능 개수보다 '여러 시스템을 잇는가', '대상 사이트가 바뀌어도 버티는가', '작업일을 며칠로 약속하는가'에서 갈립니다. 저희는 49,000원 두 종(주문·정산 취합, 예약·일일보고), 99,000원(문의·리뷰 분류), 190,000원(정기 실행)으로 나눠 두었습니다.</p>
+    </details>
+    <details>
+      <summary>수정 횟수가 1회면 부족하지 않나요?</summary>
+      <p>표본 상위 6곳도 대부분 1회이고, 그 뒤를 '납품 후 2주~30일 무상'과 '이후 최소 55,000원'으로 나눠 둡니다. 중요한 것은 횟수보다 경계입니다. 결제 전에 무엇이 수정이고 무엇이 새 기능인지 문장으로 남겨 두면 1회로도 대부분 끝납니다. 크몽 가이드도 합의한 횟수를 넘기면 추가 작업 비용이 발생할 수 있다고 안내합니다.</p>
+    </details>
+    <details>
+      <summary>납기가 늦어지면 어떻게 하나요?</summary>
+      <p>크몽은 작업물 발송 뒤 7일 동안 응답이 없으면 8일째 자동으로 구매 확정합니다. 확정 전이라면 '수정 요청'으로 자동 확정을 미룰 수 있고, 진행 중 거래는 분쟁 조정을 신청할 수 있습니다. 다만 구매 확정 뒤에는 조정 대상에서 빠지므로, 받은 파일을 확인하지 않은 채 확정부터 누르지 않는 것이 먼저입니다.</p>
+    </details>
+    <details>
+      <summary>로그인 정보를 넘겨야 하나요?</summary>
+      <p>넘기지 않는 방법이 먼저입니다. 계정 안에는 주문자 이름·연락처·주소가 들어 있어서, 아이디와 비밀번호를 넘기는 것은 고객 정보가 담긴 통로를 넘기는 일입니다. 표본 판매자 중에도 고객이 브라우저에 직접 로그인한 뒤 연결하고 비밀번호는 공유하지 않는다고 안내하는 곳이 있습니다. 부득이 위탁한다면 개인정보보호법 제26조가 요구하는 사항(목적 외 처리 금지·보호조치·재위탁 제한·감독)을 문서로 남기세요.</p>
+    </details>
+    <details>
+      <summary>게임 매크로나 특정 사이트 대량 수집도 맡길 수 있나요?</summary>
+      <p>맡기지 않는 것이 맞습니다. 게임산업법 제32조는 게임사가 승인하지 않은 프로그램을 배포하거나 배포할 목적으로 제작하는 행위, 점수·성과를 대신 획득해 주는 용역을 업으로 하는 행위를 금지하고 1년 이하 징역 또는 1천만 원 이하 벌금을 규정합니다. 사이트 대량 수집도 저작권법 제93조(데이터베이스제작자의 권리)와 대상 사이트 약관에 걸릴 수 있습니다. 저희는 두 가지 모두 범위에 넣지 않습니다.</p>
+    </details>
+
+    <h2 id="source">확인한 공개 자료</h2>
+    <ul class="small">
+      <li>크몽 — 크몽 가이드 | 크몽 서비스 이용 방법(수정 횟수 초과 시 추가 비용·수정 요청 시 작업물 회수·자동 확정일 기산 정지): <a href="https://kmong.com/article/709" target="_blank" rel="nofollow noopener">kmong.com</a></li>
+      <li>크몽 고객센터 — 자동 구매 확정을 미룰 수 있나요?(7일 무응답·8일째 자동 확정): <a href="https://kmong.com/support/customer-center/posts/151" target="_blank" rel="nofollow noopener">kmong.com</a></li>
+      <li>크몽 고객센터 — 거래 중 분쟁이 발생하면(구매 확정 후 조정 불가·증빙 요건): <a href="https://kmong.com/support/customer-center/posts/153" target="_blank" rel="nofollow noopener">kmong.com</a></li>
+      <li>크몽 고객센터 — 크몽에서 안전하게 거래해요!(에스크로 결제·직접 결제 금지): <a href="https://kmong.com/support/customer-center/posts/12" target="_blank" rel="nofollow noopener">kmong.com</a></li>
+      <li>크몽 — Prime '작업 전 요청사항' 기능 안내(미설정 시 구매 즉시 작업일 카운팅·전문가 귀책 3가지): <a href="https://kmong.com/support/customer-center/posts/554" target="_blank" rel="nofollow noopener">kmong.com</a></li>
+      <li>국가법령정보센터 — 게임산업진흥에 관한 법률(제32조 불법게임물 등의 유통금지 등·제46조 벌칙): <a href="https://law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B2%8C%EC%9E%84%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0" target="_blank" rel="nofollow noopener">law.go.kr</a></li>
+      <li>국가법령정보센터 — 게임산업진흥에 관한 법률 제32조 조문: <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1025570769" target="_blank" rel="nofollow noopener">law.go.kr</a></li>
+      <li>국가법령정보센터 — 저작권법 제93조(데이터베이스제작자의 권리): <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033063991" target="_blank" rel="nofollow noopener">law.go.kr</a></li>
+      <li>국가법령정보센터 — 개인정보 보호법 제26조(업무위탁에 따른 개인정보의 처리 제한): <a href="https://www.law.go.kr/lsBdyPrint.do?chrClsCd=010202&amp;efYd=20260911&amp;joNo=0026%3A00&amp;lsiSeq=283839" target="_blank" rel="nofollow noopener">law.go.kr</a></li>
+      <li>Google for Developers — 설치 가능한 트리거(만든 사람의 계정으로 실행·시각 무작위): <a href="https://developers.google.com/apps-script/guides/triggers/installable" target="_blank" rel="nofollow noopener">developers.google.com</a></li>
+      <li>Google for Developers — Apps Script 서비스 할당량(6분·90분/일·메일 100명/일·트리거 20개): <a href="https://developers.google.com/apps-script/guides/services/quotas" target="_blank" rel="nofollow noopener">developers.google.com</a></li>
+    </ul>
+
+    <div class="cta">
+      <div class="eyebrow">무료 · 회원가입 없음</div>
+      <h3>결제 전에, 내 파일로 먼저 확인하세요</h3>
+      <p>
+        정산서·주문 내역 <b>앞 10줄</b>만 보내주시면 안 맞는 줄과 차액을 결과표 1쪽으로 보내 드립니다(무료·1인 1회·영업일 하루).
+        파일 한 개로 결과물 한 장이 필요하면 <b>무료 진단</b>이 있습니다. 아래 네 상품은 조건을 숫자로 먼저 적어 두었습니다.
+      </p>
+      <div class="btns">
+        <a class="btn p" href="/#free10" data-goatcounter-click="guide-work-automation/cta-free10" data-goatcounter-title="하단 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a>
+        <a class="btn s" href="/try.html#orders" data-goatcounter-click="guide-work-automation/cta-try" data-goatcounter-title="하단 — 내 파일로 무료 체험">내 파일로 무료 체험</a>
+        <a class="btn s" href="/diagnose.html" data-goatcounter-click="guide-work-automation/cta-diagnose" data-goatcounter-title="하단 — 무료 진단">무료 진단</a>
+        <a class="btn s" href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="guide-work-automation/kmong-905853" data-goatcounter-title="크몽 — 주문·정산 자동 취합 49,000원">주문·정산 취합 — 크몽 49,000원</a>
+        <a class="btn s" href="https://kmong.com/gig/908279" target="_blank" rel="noopener" data-goatcounter-click="guide-work-automation/kmong-908279" data-goatcounter-title="크몽 — 예약·일일보고 자동화 49,000원">예약·일일보고 — 크몽 49,000원</a>
+        <a class="btn s" href="https://kmong.com/gig/905872" target="_blank" rel="noopener" data-goatcounter-click="guide-work-automation/kmong-905872" data-goatcounter-title="크몽 — 문의·리뷰 자동 분류 99,000원">문의·리뷰 분류 — 크몽 99,000원</a>
+        <a class="btn s" href="https://kmong.com/gig/905887" target="_blank" rel="noopener" data-goatcounter-click="guide-work-automation/kmong-905887" data-goatcounter-title="크몽 — 정기 자동 실행 190,000원">정기 실행 — 크몽 190,000원</a>
+        <a class="btn s" href="/checklist.html" data-goatcounter-click="guide-work-automation/cta-checklist" data-goatcounter-title="하단 — 무료 6항목 체크리스트">무료 체크리스트</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        <b>905853 · 주문·정산 자동 취합</b> — 스마트스토어/쿠팡 주문 파일과 정산서를 한 표로 합치고 차액·누락만 뽑습니다. 채널 2곳 + 정산서 1개,
+        결제 확인 후 3영업일, 범위 안 수정 1회, 결과 엑셀 7시트 또는 구글시트 + 리포트 1장.<br>
+        <b>908279 · 예약·일일보고 자동화</b> — 창구 2곳, 최근 1개월 약 100건, 3영업일, 범위 안 수정 1회. 2·3단계는 상담으로 진행합니다.<br>
+        <b>905872 · 문의·리뷰 자동 분류</b> — 문의를 유형별로 나누고 답변 초안까지, 5영업일, 범위 안 수정 1회.<br>
+        <b>905887 · 정기 자동 실행</b> — 정해진 시각에 실행하고 실패하면 알림, 작업 3개까지, 5영업일, 범위 안 수정 1회.
+      </p>
+    </div>
+
+    <div class="related">
+      <div class="h">실전 가이드 더 보기</div>
+      <div class="rgrid">
+        <a class="rcard" href="/guides/excel-settlement.html"><div class="k">주문·정산</div><div class="t">주문·정산 엑셀 합칠 때 틀리는 3가지</div></a>
+        <a class="rcard" href="/guides/cs-classification.html"><div class="k">문의·리뷰</div><div class="t">문의를 유형으로 나누는 기준과 순서</div></a>
+        <a class="rcard" href="/guides/apps-script-trigger.html"><div class="k">정기 실행</div><div class="t">컴퓨터를 꺼 둬도 매일 아침 표가 메일로</div></a>
+        <a class="rcard" href="/guides/no-macro-excel-automation.html"><div class="k">매크로</div><div class="t">매크로 없이 반복표 자동화, 3가지 방법</div></a>
+        <a class="rcard" href="/guides/inventory-management-excel.html"><div class="k">재고</div><div class="t">재고관리 프로그램, 1만 원과 29만 원 사이</div></a>
+        <a class="rcard" href="/guides/"><div class="k">가이드 목록</div><div class="t">실전 가이드 전체 보기</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>상호 <b>우아</b></span>
+      <span>대표 <b>함가영</b></span>
+      <span>사업자등록번호 <b>738-05-03771</b></span>
+      <span>문의 <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+    </div>
+    <div>표시된 금액은 부가세 포함 금액입니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
+    <div class="demo-note">
+      <b>이 글의 수치에 대하여</b> — 검색지수(3.8·8.4·12월 9.07)는 2026-12-14에 수집한 네이버 데이터랩 상대지수이고,
+      크몽 중간가(50,000원)·리뷰 100건 이상 서비스 수(4개)·경쟁 서비스의 가격·작업일·수정 횟수·리뷰 수는 같은 날 크몽 공개 화면에서 본 <b>관찰값</b>입니다.
+      절대 검색량이 아니고, 크몽의 공식 통계도 아니며, 그날 화면 기준입니다. 리뷰 358건은 상위 6개 서비스의 최근 리뷰 60건씩을 센 <b>표본</b>입니다.
+      크몽 규정·법령 설명은 공개 문서 원문을 근거로 정리한 일반 정보이고, 개별 거래의 판단이나 법률 자문이 아닙니다.
+      결제 수수료로 계산한 금액(51,205원)은 추정치이며 실제 결제 화면과 다를 수 있습니다.
+    </div>
+  </div>
+<p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
+</footer>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
