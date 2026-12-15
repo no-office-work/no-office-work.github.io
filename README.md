@@ -46,7 +46,8 @@ https://no-office-work.github.io/roi.html
 **⑦ 샘플 엑셀 2종 (가상 데이터로 채워 둠)**
 
 - 정산 대조 3시트(가상 주문 20건·14컬럼, 수식은 200행까지 미리 채움) — https://no-office-work.github.io/templates/settlement-sample.xlsx
-- 예약·안내·일일보고 취합 7시트(가상 24건) — https://no-office-work.github.io/templates/office-sample.xlsx
+- 예약·안내·일일보고 취합 4시트(사용안내·예약문의 로그·안내대상 자동추출·일일마감 보고, 가상 24건) — https://no-office-work.github.io/templates/office-sample.xlsx
+- 실행 환경: 1·2단계의 바탕화면 실행 아이콜·엑셀 버튼은 **Windows 기준**입니다(맥은 터미널 실행으로 따로 안내, 구글시트 메뉴 방식은 무관). 읽는 파일은 **엑셀(.xlsx)·CSV**이고 한글(.hwp)·PDF는 읽지 않습니다. CSV는 UTF-8 기준이며 CP949(EUC-KR)로 받아 글이 깨지면 엑셀에서 ‘CSV UTF-8’로 다시 저장하면 됩니다.
 - 견적서·거래명세서·발주서 3종(빈 양식, 수식만) — 위 ③ 참고
 - 구매대행 원가 시트(관부가세 계산기의 무료 샘플) — https://no-office-work.github.io/templates/purchasing-agent-cost-sample.xlsx
 
