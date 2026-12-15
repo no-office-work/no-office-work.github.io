@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://no-office-work.github.io/guides/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -181,6 +181,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://no-office-work.github.io/guides/shipping-invoice-excel.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://no-office-work.github.io/checklist.html</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
@@ -224,7 +230,7 @@
   </url>
   <url>
     <loc>https://no-office-work.github.io/guides/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -237,6 +243,12 @@
   <url>
     <loc>https://no-office-work.github.io/guides/en/true-margin-roas-guide.html</loc>
     <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://no-office-work.github.io/guides/en/etsy-shopify-payout-reconciliation.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

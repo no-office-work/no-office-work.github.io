@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>Etsy &amp; Shopify payout reconciliation — matching orders to deposits</title>
+<meta name="description" content="Etsy reconciles by balance, Shopify by payout ID. The exports to download, the fee math for both, a worked month and payout, seven codes and the month-end procedure.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/en/etsy-shopify-payout-reconciliation.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="no-office-work">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Etsy &amp; Shopify payout reconciliation — matching orders to deposits">
+<meta property="og:description" content="One platform pays out a period balance, the other tracks every order to a payout ID. Two different procedures, both from exports you can download today.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/en/etsy-shopify-payout-reconciliation.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Etsy &amp; Shopify payout reconciliation — orders vs deposits">
+<meta name="twitter:description" content="Why your Etsy deposit is a period total with no order number, why your Shopify payout does not match the sales report, and how to reconcile each one.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="../guide.css">
+<style>
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","DejaVu Sans",sans-serif;word-break:normal}
+pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono",monospace}
+pre code{background:none!important;border:0!important;padding:0!important;color:inherit!important}
+.tag.v{background:#221830;color:#c084fc;border-color:#4a2f63}
+.tag.t{background:#102522;color:#5eead4;border-color:#2a5b52}
+.key{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
+  padding:2px 7px;border-radius:6px;border:1px solid var(--line2,#2f3843);background:#1a2129;color:#d5dbe2;white-space:nowrap}
+/* Free 10-row audit — conversion banner */
+.f10bar{border:1px solid rgba(74,222,128,.28);background:linear-gradient(120deg,rgba(74,222,128,.10),#141a20);border-radius:12px;padding:14px 16px;margin:18px 0 22px}
+.f10bar p{font-size:13.5px;line-height:1.65;color:#c8e7d3;margin:0 0 11px}
+.f10bar p:last-child{margin-bottom:0}
+.f10bar b{font-weight:800;color:#eaf7ef}
+.f10bar-b{display:flex;gap:8px;flex-wrap:wrap}
+.f10bar .btn{padding:10px 15px;font-size:13px}
+@media(max-width:560px){.f10bar-b .btn{flex:1 1 100%;justify-content:center}.cta .btns .btn{flex:1 1 100%;justify-content:center}}
+/* 400px 이하: 내비 CTA 와 숫자 열이 화면을 넘지 않게 (2026-12-15) */
+@media screen and (max-width:400px){
+  .navin{padding:11px 12px;gap:10px}
+  .logo{font-size:14px}
+  .navcta{padding:7px 10px;font-size:12px}
+  .tablewrap td.num,.tablewrap th.num{white-space:normal}
+}
+/* 340px 이하(구형 소형 화면): 3열 표를 고정 배치로 접어 가로스크롤을 없앤다 */
+@media screen and (max-width:340px){
+  .tablewrap table{font-size:11px;table-layout:fixed}
+  .tablewrap th,.tablewrap td{padding:6px 5px;overflow-wrap:anywhere;word-break:break-word}
+  .key{font-size:10px;padding:1px 4px;white-space:normal}
+}
+@media print{.tag.v,.tag.t{background:#fff!important;color:#0b1220!important;border-color:#cfd8e3!important}.f10bar{background:#fff!important;border-color:#cdeee9!important}.f10bar p,.f10bar b{color:#134e4a!important}.key{background:#fff;color:#0b1220;border-color:#cfd8e3}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Etsy and Shopify payout reconciliation — how to match orders to deposits",
+      "description": "Etsy reconciles a period balance and Shopify reconciles a payout ID. The exports each platform gives you, the fee math for both, a worked Etsy month and a worked Shopify payout, seven codes and an 11-step month-end procedure.",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "en-US",
+      "author": {
+        "@type": "Organization",
+        "name": "no-office-work",
+        "url": "https://no-office-work.github.io/en.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "no-office-work",
+        "url": "https://no-office-work.github.io/en.html"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/en/etsy-shopify-payout-reconciliation.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is my Etsy deposit lower than my sales?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Etsy sends your Current balance, not your sales. Transaction fees, payment processing, listing fees, Offsite Ads, Etsy Ads and shipping labels are all taken from the same balance before anything is deposited, and refunds reduce the period they are issued in. Etsy also holds back sales that are not yet available for deposit, including funds in a payment account reserve."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my Shopify payout not match my sales report?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because they measure different things. The sales report counts orders by order date; a payout is a balance movement dated by payment capture time in UTC, after processing fees, refunds, chargebacks, adjustments and reserves. Payments captured Friday to Sunday are grouped into one payout, and third-party gateways such as PayPal never appear in a Shopify Payments payout at all."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I match each Etsy order to the deposit it was paid in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not one to one. An Etsy deposit is a single amount covering every sale that was available for deposit on that date, minus fees, refunds, labels, ads and reserve movement. The per-order view is the sales export, which carries each sale's amount, fee and net, and the monthly statement CSV explains how those rows produced each deposit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is money held in a reserve lost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A reserve delays funds, it does not remove them. Etsy releases reserved funds when tracking shows an order in transit, or after a holding period, and digital items are not held in reserve. Shopify shows reserved funds as their own line on the payout export. Record it as timing, not as a loss."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Shopify export should I use for reconciliation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use two. The payouts export gives one row per payout with Charges, Refunds, Adjustments, Fees and Total, which is your bank-side check. The transaction export gives one row per transaction with Order, Amount, Fee, Net and Payout ID, which is how you attach an order to the payout that paid it. Use the Shopify Payments activity report when you need a period summary with starting and ending balance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do refunds show up in a different month than the sale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A refund is deducted when it is issued, not when the sale happened. Refund a December order in January and January's payout is smaller for a sale that was never in it. Count a refund in the payout or statement period that carried it, and keep the original order ID on the row so the pair stays visible."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this work in Google Sheets and Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Paste values only, keep one row per order on the order side and one row per payout or deposit on the cash side, and use SUMIF or SUMIFS to add split lines by order number or payout ID. No macros, add-ons or API access are needed for a monthly reconciliation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this accounting or tax advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This is a reconciliation procedure. Gross sales before fees is usually the figure a tax return wants, and deposits received is the figure your bank wants. This page explains the difference between them; it does not file anything and promises no savings or recoveries."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "English guides",
+      "item": "https://no-office-work.github.io/guides/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Etsy & Shopify payout reconciliation",
+      "item": "https://no-office-work.github.io/guides/en/etsy-shopify-payout-reconciliation.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="../../en.html"><span class="sq">n</span> no-office-work</a>
+    <div class="navlinks">
+      <a href="../../en.html#how">How it works</a>
+      <a href="../../en.html#demo">Try it</a>
+      <a href="../../en.html#free10" data-goatcounter-click="guide-en-etsy/free10-nav" data-goatcounter-title="Free 10-row payout audit">Free audit</a>
+      <a href="../../en.html#pricing" data-goatcounter-click="guide-en-etsy/pricing-nav" data-goatcounter-title="Pricing — $9 / $19 / $24">Pricing</a>
+      <a href="./" class="on">Guides</a>
+    </div>
+    <a class="navcta" href="../../en.html#free10" data-goatcounter-click="guide-en-etsy/free10-navcta" data-goatcounter-title="Free 10-row payout audit">Free 10-row audit</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="../../en.html">Home</a><span>›</span><a href="./">Guides</a><span>›</span>Etsy &amp; Shopify payouts</div>
+    <div class="eyebrow" style="margin-top:12px">Field guide · Etsy &amp; Shopify</div>
+    <h1>Etsy gives you a deposit.<br>Shopify gives you a payout ID.</h1>
+    <p class="lead">
+      One platform sends a single amount for a period and leaves you to explain it. The other hands you a payout
+      ID on every transaction, so you can follow one order all the way to the bank. Both can be reconciled to the
+      cent — but not with the same spreadsheet, and not with the sales figure in the dashboard.
+      This is the procedure for each, <b>using the exports you can download today.</b>
+    </p>
+    <div class="meta">
+      <span>✓ Rates checked 2026-12-15 (US)</span>
+      <span>✓ Etsy Payments · Shopify Payments</span>
+      <span>✓ About 12 minutes</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="f10bar">
+      <p><b>Free before you pay.</b> Take the first ten lines of your order export and of your payout or deposit
+        export — header row included, names, emails and addresses deleted — and email them. One page comes back:
+        which rows do not match, by how much, and the likely reason. One audit per business, usually within one
+        business day.</p>
+      <div class="f10bar-b">
+        <a class="btn p" href="../../en.html#free10" data-goatcounter-click="guide-en-etsy/free10-top" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+        <a class="btn s" href="../../en.html#pricing" data-goatcounter-click="guide-en-etsy/pricing-top" data-goatcounter-title="Workbooks — $9 / $19 / $24">Workbooks — $9 / $19 / $24</a>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>The short version</b>
+      ① <strong>On Etsy, reconcile the balance; on Shopify, reconcile the payout.</strong> Etsy deposits are period
+      totals, so you prove a month of account activity, then find the deposit at the bank. Shopify payouts carry a
+      payout ID, so you can attach orders to the payout that paid them.<br>
+      ② <strong>Never compare a payout to the sales figure in the dashboard.</strong> One is a cash movement after
+      fees, refunds, labels, ads and reserves; the other is gross orders by order date.<br>
+      ③ <strong>Name every difference.</strong> A difference you can name is a fee or timing. A difference you
+      cannot name is the only row worth your afternoon.
+    </div>
+
+    <h2 id="toc" style="margin-top:26px">Contents</h2>
+    <ul class="toc">
+      <li><a href="#why">1. Why neither number matches the orders</a></li>
+      <li><a href="#exports">2. The exports: four on Etsy, three on Shopify</a></li>
+      <li><a href="#etsy">3. Etsy — the balance bridge, worked for one month</a></li>
+      <li><a href="#shopify">4. Shopify — one payout, traced to the order</a></li>
+      <li><a href="#fees">5. The fee math, per platform</a></li>
+      <li><a href="#codes">6. Seven codes that explain every row</a></li>
+      <li><a href="#procedure">7. The month-end procedure (11 steps)</a></li>
+      <li><a href="#errors">8. Nine ways this goes wrong</a></li>
+      <li><a href="#first">9. Ten rows first — and the workbooks</a></li>
+      <li><a href="#faq">10. Questions</a></li>
+      <li><a href="#source">Sources</a></li>
+    </ul>
+
+    <h2 id="why">1. Why neither number matches the orders</h2>
+    <p>
+      A payout is not your sales. It is a cash movement: what was left in your balance after the platform took its
+      fees and handled the refunds, labels, ads and reserves that touched the same balance in that period. Six
+      things sit between the two numbers, and all six are normal.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>What happened</th><th>How it shows up</th><th>Where to confirm it</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Fees taken at source</b></td>
+            <td>Money missing from every line before you ever see it. On Etsy the fee tied to a sale waits in Pending with the sale and moves to Current as one net amount.</td>
+            <td>Etsy: Payment account → Recent activities, expand an order. Shopify: the transaction CSV's <span class="key">Fee</span> and <span class="key">Net</span> columns.</td>
+          </tr>
+          <tr>
+            <td><b>Sales tax collected for you</b></td>
+            <td>A row that passes through your statement and was never yours. Comparing order totals <em>with</em> tax to a deposit <em>without</em> it manufactures a gap exactly the size of the tax.</td>
+            <td>Etsy: statement rows marked as tax remitted. Shopify: <span class="key">Marketplace Sales Tax</span> on the payout export.</td>
+          </tr>
+          <tr>
+            <td><b>Refunds and chargebacks</b></td>
+            <td>A negative line in a <em>later</em> period, sometimes with part of the processing fee credited back.</td>
+            <td>The refund list for the period, plus the payout or deposit that absorbed it.</td>
+          </tr>
+          <tr>
+            <td><b>Charges to the same balance</b></td>
+            <td>Shipping labels, ads, subscriptions and bill payments deducted from the payout instead of your card.</td>
+            <td>Etsy: Current balance activity, where these come out immediately. Shopify: <span class="key">Adjustments</span> and <span class="key">Fees</span> on the payout.</td>
+          </tr>
+          <tr>
+            <td><b>Timing across the boundary</b></td>
+            <td>Orders sold near the end of the period paid in the next one; last period's orders landing in this one. Shopify groups Friday to Sunday captures into a single payout and dates everything by capture time in UTC.</td>
+            <td>The payout date or deposit date per row — never the order date alone.</td>
+          </tr>
+          <tr>
+            <td><b>Reserves and holds</b></td>
+            <td>Money that is yours but not yet eligible. No error, and no explanation on a bank statement.</td>
+            <td>Etsy: Pending balance and the reserve notice. Shopify: the <span class="key">Reserve</span> section and <span class="key">Reserved Funds</span> column.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The first four account for most of the gap on both platforms, and all four are normal. Reconciliation is not
+      an attempt to catch the platform out. It is the work of <b>naming</b> the gap: fees, tax, refunds, charges,
+      timing, reserve. Anything left after those six is a genuine question — and there are usually between zero and
+      three of those in a month.
+    </p>
+    <div class="note">
+      <b>The sentence that costs sellers the most evenings</b>
+      "November sales were $8,420, so November should have paid $8,420." A calendar month is not a payout cycle.
+      Etsy pays the Current balance on your schedule (weekly on Monday by default for new shops); Shopify pays on
+      a daily, weekly or monthly schedule after a minimum settlement time. Neither aligns with the 1st and the 31st.
+      Reconcile the <strong>payout period</strong>, and use the month only as the reporting frame.
+    </div>
+
+    <h2 id="exports">2. The exports: four on Etsy, three on Shopify</h2>
+    <p>
+      Every reconciliation needs one file that lists <b>what sold</b> and one that lists <b>what was paid</b>.
+      The two platforms differ in how tightly those files join: Shopify puts a payout ID on every transaction,
+      Etsy gives you one amount per deposit and a separate statement that explains it.
+    </p>
+    <h3>Etsy — Shop Manager → Settings → Options → Download Data → Orders</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Export</th><th>What it answers</th><th>How you use it</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Order items</b></td>
+            <td>Which product sold, at what price, in which order</td>
+            <td>Product-level margin. One row per item, so a multi-item order appears more than once.</td>
+          </tr>
+          <tr>
+            <td><b>Orders</b></td>
+            <td>One row per order: order ID, sale date, shipping, sales tax, order total, status, order net</td>
+            <td>Your gross-sales side. Strip sales tax before you compare anything.</td>
+          </tr>
+          <tr>
+            <td><b>Etsy Payments sales</b></td>
+            <td>Each sale with the fee taken and the net that reaches your balance</td>
+            <td>The per-order view on Etsy. This is where a sale's amount, fee and net live side by side.</td>
+          </tr>
+          <tr>
+            <td><b>Etsy Payments deposits</b></td>
+            <td>What Etsy actually sent to your bank, one row per deposit</td>
+            <td>The cash side. Etsy documents the amount as available sales funds minus refunds, fees, taxes and reserve. It is a period total, not a list of order payouts — there is no order ID on it.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      For activity older than 60 days you also need the <b>monthly statement CSV</b> (Finances → Monthly statements
+      → Generate CSV; Etsy emails you a link). That is the file with every fee, tax, refund, label and deposit row
+      for one month, which is what makes the bridge in section 3 possible.
+    </p>
+    <h3>Shopify — Finance → Payouts</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Export</th><th>What it answers</th><th>How you use it</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Payouts</b><br><span class="small">Payouts → Export</span></td>
+            <td>One row per payout: <span class="key">Payout Date</span> <span class="key">Status</span> <span class="key">Charges</span> <span class="key">Refunds</span> <span class="key">Adjustments</span> <span class="key">Fees</span> <span class="key">Total</span> <span class="key">Bank Reference</span></td>
+            <td>The bank-side check. One row should explain one bank deposit.</td>
+          </tr>
+          <tr>
+            <td><b>Transactions</b><br><span class="small">View transactions → Export</span></td>
+            <td>One row per transaction: <span class="key">Order</span> <span class="key">Type</span> <span class="key">Amount</span> <span class="key">Fee</span> <span class="key">Net</span> <span class="key">Payout ID</span> <span class="key">Payout Date</span></td>
+            <td>The join key. <span class="key">Payout ID</span> attaches an order to the payout that paid it — the thing Etsy does not give you.</td>
+          </tr>
+          <tr>
+            <td><b>Payments activity report</b><br><span class="small">Finance → Documents</span></td>
+            <td>Starting balance, gross activity, fees, payouts, net movement, ending balance for a date range</td>
+            <td>Period totals for the accountant. Shopify states it is not a revenue statement, and it has a 3-day data delay.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      Menu names and column sets change, and third-party guides often describe them from older versions — read the
+      header row of your own file before you map anything. Download both sides at the same moment and put the
+      download date in the filename.
+    </p>
+
+    <h2 id="etsy">3. Etsy — the balance bridge, worked for one month</h2>
+    <p>
+      Etsy's Payment account holds three numbers: <b>Current</b> (eligible for deposit now), <b>Pending</b> (not yet
+      eligible — recent sales still processing, fees tied to those sales, and any funds in a payment account
+      reserve) and <b>Total</b>. Deposits are built from Current, not Total. Fees tied to a sale stay in Pending
+      beside the earnings and move to Current together as one net amount; fees that are not tied to a sale,
+      such as listings, Etsy Ads and shipping labels, come straight out of Current when they are charged.
+    </p>
+    <p>
+      That gives the whole method in one line:
+    </p>
+    <pre><code>opening balance + sales available − fees − refunds − labels − ads ± reserve − deposits sent = closing balance</code></pre>
+    <p>
+      Etsy documents the same idea from the other end: take the last deposit, sum every Fee and Tax row since then,
+      sum the sales that are available for deposit (leaving out any sale whose funds are not yet available, which
+      the statement shows with a date), and subtract. If the result equals the amount you were paid, the period is
+      explained.
+    </p>
+    <h3>One month, 312 orders</h3>
+    <p>Every number below is fictional, and every line is a conclusion from the procedure above.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Line</th><th>Why it is there</th><th class="num">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Opening balance, 1st</td><td>Carried from the statement</td><td class="num">$112.40</td></tr>
+          <tr><td>Sales available for deposit</td><td>312 orders, sales tax excluded</td><td class="num">+$8,420.00</td></tr>
+          <tr><td>Transaction fee 6.5%</td><td>On the order total, shipping included</td><td class="num">−$547.30</td></tr>
+          <tr><td>Payment processing</td><td>3% + $0.25 across 312 orders</td><td class="num">−$330.60</td></tr>
+          <tr><td>Listings and auto-renew</td><td>320 × $0.20, charged to Current</td><td class="num">−$64.00</td></tr>
+          <tr><td>Offsite Ads</td><td>9 attributed orders, $812 of order value at 15%</td><td class="num">−$121.80</td></tr>
+          <tr><td>Shipping labels bought on Etsy</td><td>Same balance, nothing to do with what you charged for postage</td><td class="num">−$245.00</td></tr>
+          <tr><td>Refunds, net of the processing credit</td><td>Two refunds; part of the processing fee came back</td><td class="num">−$152.52</td></tr>
+          <tr><td>Deposits sent</td><td>Four Mondays at $1,725.00</td><td class="num">−$6,900.00</td></tr>
+          <tr><td><b>Closing balance, 31st</b></td><td><b>Must equal the statement</b></td><td class="num"><b>$171.18</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Now the bank side. Four deposits left Etsy and four rows should exist at the bank, but not necessarily on the
+      same days: a standard deposit can take one to five business days to appear, and a deposit day that falls on a
+      weekend or holiday moves to the next business day. Match on <b>amount and a date window</b>, not on an
+      identical date.
+    </p>
+    <div class="warn">
+      <b>Two things Etsy will not give you</b>
+      ① An order ID on a deposit. One deposit covers every sale available that day; it is a total, and it is meant
+      to be.<br>
+      ② A deposit equal to Net profit. Etsy says this itself: deposits use funds available for deposit and leave out
+      sales that are not yet available, while Net profit is a period measure with a monthly minimum. If you try to
+      force those two together, you will "find" a discrepancy every single month.
+    </div>
+    <p>
+      So on Etsy, work in this order: <b>sales export for per-order economics</b>, <b>monthly statement for the
+      bridge</b>, <b>deposit export and the bank for the cash check</b>. Three files, three different questions, and
+      each one is answerable on its own.
+    </p>
+
+    <h2 id="shopify">4. Shopify — one payout, traced to the order</h2>
+    <p>
+      Shopify reconciles from the other end, because a Shopify Payments payout has an identity. The payout export
+      gives you one row per payout with the components that built it; the transaction export gives you every
+      transaction that went into it, including the order number and the payout ID.
+    </p>
+    <h3>What decides when you get paid</h3>
+    <ul>
+      <li><b>Capture time is recorded in UTC.</b> A payment taken on Friday evening in New York may be dated Saturday.</li>
+      <li><b>Friday, Saturday and Sunday captures are grouped into one payout.</b></li>
+      <li><b>Minimum settlement time in the US is 3 business days</b>, counted on business days only: a Friday charge
+        with a three-day settlement processes the following Wednesday, and weekend charges process with it.</li>
+      <li><b>Refunds and chargebacks can settle faster than charges</b>, so they reduce the payout that comes after them.</li>
+      <li><b>A payout marked Deposited is not money in your account yet.</b> The bank needs a further one to three
+        business days; the <span class="key">Bank Reference</span> is what your bank can search on.</li>
+      <li><b>Third-party gateways are never in the payout.</b> PayPal and similar appear in the order data and in
+        Finance reports but not in a Shopify Payments payout, so a payout will always look short if you include them.</li>
+    </ul>
+    <h3>One payout, checked line by line</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Payout export column</th><th>What it holds</th><th class="num">This payout</th></tr></thead>
+        <tbody>
+          <tr><td><span class="key">Charges</span></td><td>Captured payments, before fees</td><td class="num">$2,480.00</td></tr>
+          <tr><td><span class="key">Refunds</span></td><td>Refunds issued since the last payout</td><td class="num">−$96.00</td></tr>
+          <tr><td><span class="key">Fees</span></td><td>Processing fees on the charges in this payout</td><td class="num">−$76.86</td></tr>
+          <tr><td><span class="key">Adjustments</span></td><td>Chargeback and dispute fees, credits, corrections</td><td class="num">−$15.00</td></tr>
+          <tr><td><span class="key">Total</span></td><td>What was sent to the bank</td><td class="num"><b>$2,292.14</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      If <span class="key">Charges − Refunds − Fees + Adjustments</span> does not equal <span class="key">Total</span>,
+      a component is missing from your copy — usually a column your exporter dropped. Fix that before you chase the
+      bank. Then take the <span class="key">Payout ID</span> to the transaction export and check the same total from
+      the other side.
+    </p>
+    <h3>The same four questions, answered differently on each platform</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Question</th><th>On Shopify</th><th>On Etsy</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Which payout paid this order?</b></td>
+            <td>Filter the transaction export by <span class="key">Order</span> and read <span class="key">Payout ID</span>.</td>
+            <td>You cannot. Work backward: the sale's net plus the fees since the last deposit lands in a period total.</td>
+          </tr>
+          <tr>
+            <td><b>What fee did this order pay?</b></td>
+            <td><span class="key">Fee</span> on the charge row for that order; <span class="key">Net</span> is what remains.</td>
+            <td>The sale's fee and net in the sales export, or the expanded order in Recent activities.</td>
+          </tr>
+          <tr>
+            <td><b>Where did the refund land?</b></td>
+            <td>A <span class="key">refund</span> row in a later payout, with its own <span class="key">Payout ID</span>.</td>
+            <td>A refund reduces the balance in the period it was issued; the statement shows the row, not the payout it "belongs" to.</td>
+          </tr>
+          <tr>
+            <td><b>How do I prove the total?</b></td>
+            <td>Payout components sum to <span class="key">Total</span>; the activity report gives starting and ending balance.</td>
+            <td>The balance bridge in section 3 closes to the statement; the deposit export shows what was sent.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="fees">5. The fee math, per platform</h2>
+    <p>
+      You cannot recognise a wrong payout without knowing the right one. These are the published US rates, read on
+      2026-12-15. Your own payout or statement is still the authority: rates change, categories differ, and
+      negotiated or grandfathered terms exist.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Platform</th><th>What is charged</th><th>Rate (published, US)</th></tr></thead>
+        <tbody>
+          <tr><td><b>Etsy</b></td><td>Transaction fee on the order total, including shipping and gift wrap</td><td>6.5%</td></tr>
+          <tr><td></td><td>Payment processing, per order, on the total including shipping and tax</td><td>3% + $0.25</td></tr>
+          <tr><td></td><td>Listing, and again for each extra quantity sold</td><td>$0.20</td></tr>
+          <tr><td></td><td>Offsite Ads on an attributed order</td><td>15% under $10,000 a year, 12% above; capped at $100 per order</td></tr>
+          <tr><td></td><td>Currency conversion, when the listing currency differs from your payout currency</td><td>2.5%</td></tr>
+          <tr><td><b>Shopify</b></td><td>Shopify Payments, online standard card, by plan</td><td>2.9% + 30¢ Basic · 2.7% + 30¢ Grow · 2.5% + 30¢ Advanced</td></tr>
+          <tr><td></td><td>International cards, on top of the card rate</td><td>+1%</td></tr>
+          <tr><td></td><td>Third-party gateway fee, if you do not use Shopify Payments</td><td>2% Basic · 1% Grow · 0.6% Advanced</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>One $42.00 order, both platforms</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Line</th><th class="num">Etsy</th><th class="num">Shopify (Basic)</th></tr></thead>
+        <tbody>
+          <tr><td>Order total</td><td class="num">$42.00</td><td class="num">$42.00</td></tr>
+          <tr><td>Transaction fee 6.5%</td><td class="num">−$2.73</td><td class="num">—</td></tr>
+          <tr><td>Payment processing</td><td class="num">−$1.51 <span class="small">(3% + $0.25)</span></td><td class="num">−$1.52 <span class="small">(2.9% + $0.30)</span></td></tr>
+          <tr><td>Listing fee</td><td class="num">−$0.20</td><td class="num">—</td></tr>
+          <tr><td><b>Expected net</b></td><td class="num"><b>$37.56</b></td><td class="num"><b>$40.48</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      A few cents of difference is rounding. A gap near 15% or 12% of the order total is an Offsite Ad you did not
+      expect. A whole order with no cash row at all is <em>timing</em> until proven otherwise — check the payout or
+      availability date before you write "unpaid". And on Shopify, add 1% if the card was issued outside the US,
+      because the rate table you use from memory will be short.
+    </p>
+    <div class="note">
+      <b>Keep one rate row per period, with the date it applied</b>
+      Rates change mid-year. When you keep the date beside the rate, a difference after a certain day becomes an
+      explanation instead of a hunt, and last year's rows still reconcile against the terms that were live then.
+    </div>
+
+    <h2 id="codes">6. Seven codes that explain every row</h2>
+    <p>
+      A reconciliation is only finished when each row carries a conclusion. Stamp one code on every row, then
+      filter. This is the scheme the workbook uses and the browser demo stamps, and it maps onto either platform.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Code</th><th>Means</th><th>What you do</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag">MATCHED</span></td><td>Paid as expected, within tolerance</td><td>Nothing. This is most of the month.</td></tr>
+          <tr><td><span class="tag a">FEE DIFF</span></td><td>Short or over by more than the tolerance</td><td>Read the adjustment and fee rows before blaming the rate table</td></tr>
+          <tr><td><span class="tag r">UNPAID</span></td><td>Sale exists, no cash row yet</td><td>Check the payout or availability date — usually the next period, occasionally a real hold</td></tr>
+          <tr><td><span class="tag v">DUPLICATE</span></td><td>The same order twice in one file</td><td>Confirm the buyer was charged once, then drop the extra row</td></tr>
+          <tr><td><span class="tag t">REFUND</span></td><td>Refunded; the refund lands in a later period</td><td>Check the fee credit and which payout absorbed it</td></tr>
+          <tr><td><span class="tag g">ROUNDING</span></td><td>Difference under your tolerance</td><td>Sweep it at the period end; do not chase cents</td></tr>
+          <tr><td><span class="tag g">EXCLUDED</span></td><td>Cancelled, test, free, or paid through another gateway</td><td>Out of the totals. Never let them into the gross figure</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Out of a thousand orders, the rows that need a person are usually a few dozen: some unpaid rows that clear
+      themselves, one or two fee differences, one refund that arrived in an unexpected period, and now and then a
+      duplicate. That is the real work of a month end — not a thousand rows.
+    </p>
+
+    <h2 id="procedure">7. The month-end procedure (11 steps)</h2>
+    <ol class="flow">
+      <li><b>Freeze the period.</b> Write down the payout period (not the calendar month) and the export date. Name both files with that date.</li>
+      <li><b>Download both sides for the same range.</b> Etsy: sales, deposits and the monthly statement. Shopify: payouts and transactions. A few days either side of the boundary saves a re-download.</li>
+      <li><b>Remove sales tax and other pass-through rows</b> so "gross sales" means what you think it means.</li>
+      <li><b>Deduplicate your order file by order ID.</b> Running an export twice, or overlapping ranges, duplicates rows — and a duplicate in your file looks exactly like a duplicate <em>payout</em>.</li>
+      <li><b>On Shopify, join on <span class="key">Order</span> and <span class="key">Payout ID</span>;</b> on Etsy, take each sale's net from the sales export and leave the join to the statement.</li>
+      <li><b>Build the cash side.</b> Shopify: one row per payout, components summing to <span class="key">Total</span>. Etsy: opening + sales − fees − refunds − labels − ads ± reserve − deposits = closing.</li>
+      <li><b>Calculate the expected fee from your rate row</b>, with its date — not from memory.</li>
+      <li><b>Stamp the seven codes.</b> Every row gets one; blanks are not allowed.</li>
+      <li><b>Work UNPAID first.</b> Most are simply next period. Then FEE DIFF, reading the adjustment row before you conclude anything about the rate.</li>
+      <li><b>Agree the totals with the platform's own summary</b> — the Etsy statement or deposit total, the Shopify payout total or activity report. Three figures should agree: sales − fees − refunds ± timing = cash.</li>
+      <li><b>Carry forward one line per unresolved row</b> — order ID, amount, expected period, reason — and note any rate change with its date. Next period starts with that list, and it usually empties itself.</li>
+    </ol>
+    <p class="small">
+      Twenty to forty minutes the first time for a normal month, about fifteen after that. Exporting at the same
+      moment every period matters more than any formula.
+    </p>
+
+    <h3>What a spreadsheet cannot tell you</h3>
+    <p>
+      A sheet does the matching and the arithmetic; it does not create information the platform never gave you.
+      Four limits are worth knowing before you expect more from it:
+    </p>
+    <ul>
+      <li><b>It cannot name a fee you have never seen.</b> If a row is short by an amount that matches no rate you
+        know, the answer is in the platform's account — the expanded order on Etsy, the transaction type on
+        Shopify — not in your file.</li>
+      <li><b>It cannot see Etsy's payout-to-order link, because there is none.</b> The statement gets you to a
+        period total; the rest is arithmetic you can check, not a lookup you can perform.</li>
+      <li><b>It cannot see your own costs.</b> Materials, packaging, postage bought elsewhere and your time never
+        pass through either platform, so a perfectly reconciled month can still lose money on its best product.</li>
+      <li><b>It cannot guess a rate change.</b> Unless you keep a rate row with the date it applied, a legitimate
+        difference after a price update looks exactly like an error.</li>
+    </ul>
+    <p>
+      What it can do is make the list short: of a thousand rows, the ones that still need a person are the codes
+      UNPAID, FEE DIFF and DUPLICATE — usually a few dozen, and most of those resolve themselves next period.
+    </p>
+
+    <div class="f10bar">
+      <p><b>Do it on ten rows first.</b> Before you spend that first evening, pull the first ten lines of both files —
+        header row included, names removed — and send them. One page comes back: which rows do not match, by how
+        much, and the likely reason. Free, one audit per business, usually within one business day.</p>
+      <div class="f10bar-b">
+        <a class="btn p" href="../../en.html#free10" data-goatcounter-click="guide-en-etsy/free10-mid" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+        <a class="btn s" href="../../en.html#demo" data-goatcounter-click="guide-en-etsy/demo-mid" data-goatcounter-title="Try the reconciler in your browser">Or run the demo in your browser</a>
+      </div>
+    </div>
+
+    <h2 id="errors">8. Nine ways this goes wrong</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>What you see</th><th>What actually happened</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>Everything is off by exactly the tax</td><td>Order value includes buyer-paid sales tax, the deposit does not</td><td>Strip tax from the order side first</td></tr>
+          <tr><td>Dozens of unmatched rows at the end of the month</td><td>Sales near the boundary, paid next period</td><td>Move them to the carry-forward list, not to "error"</td></tr>
+          <tr><td>A payout is smaller than orders from the same day</td><td>Refunds or chargebacks from earlier orders were deducted from it</td><td>Read the refund and adjustment rows in that payout</td></tr>
+          <tr><td>One order looks half-paid</td><td>Split payment, partial shipment or a later refund</td><td>Sum every row for that order ID first, then compare</td></tr>
+          <tr><td>A row is short by about 12–15%</td><td>Offsite Ad on an attributed Etsy order</td><td>Check the ad attribution for that order</td></tr>
+          <tr><td>Refunds are counted twice</td><td>Counted in the order month and again when the payout absorbed it</td><td>Count a refund in the period that carried it</td></tr>
+          <tr><td>The gap appears only after a certain date</td><td>A rate changed mid-period</td><td>Two rate rows, split by date</td></tr>
+          <tr><td>Money is missing but nothing looks wrong</td><td>A reserve, or sales not yet available for deposit</td><td>Read the reserve or availability line before opening a ticket</td></tr>
+          <tr><td>The deposit never appears at the bank</td><td>Sent on a Friday and posted the following week, or filtered out because the bank description is not the platform name</td><td>Search the bank by amount and a date window; ask the bank for the reference on the payout</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="first">9. Ten rows first — and the workbooks</h2>
+    <p>
+      Paste two exports into the demo on the landing page and it runs the same matching logic in your browser: it
+      sums split payouts, applies a platform fee preset, and stamps the seven codes on every row. Nothing is
+      uploaded, nothing is stored, and there is no account. If you would rather send the first ten lines of each
+      file and get a page back, the audit is free.
+    </p>
+    <div class="rgrid" style="margin-bottom:18px">
+      <a class="rcard" href="../../en.html#demo" data-goatcounter-click="guide-en-etsy/demo-tools" data-goatcounter-title="Free demo — run the match in your browser"><div class="k">Free demo</div><div class="t">Paste two exports, get the seven codes — in your browser</div></a>
+      <a class="rcard" href="payout-reconciliation-checklist.html" data-goatcounter-click="guide-en-etsy/checklist-tools" data-goatcounter-title="Payout reconciliation checklist — 12 steps"><div class="k">Related</div><div class="t">The general payout checklist, across Etsy, Shopify, Amazon and eBay</div></a>
+      <a class="rcard" href="true-margin-roas-guide.html" data-goatcounter-click="guide-en-etsy/margin-tools" data-goatcounter-title="True margin and break-even ROAS"><div class="k">Next</div><div class="t">True net margin and the break-even ROAS after fees and shipping</div></a>
+    </div>
+
+    <div class="cta">
+      <div class="eyebrow">Two workbooks · Excel and Google Sheets</div>
+      <h3>If you would rather not build this in a blank sheet</h3>
+      <p>
+        The <b>Payout Reconciler</b> ($19) does the matching, the split payouts and the seven codes for 500 orders,
+        with a 12-step month-end checklist on the summary tab, and works on Etsy, Shopify, Amazon, eBay and TikTok
+        Shop exports. The <b>True Profit Calculator</b> ($9) answers the other question — what each product keeps
+        after fees, ads, returns and shipping. Both together are <b>$24</b>. One .xlsx plus a PDF quick start, no
+        subscription, no account, and the file never leaves your machine. Not ready to buy? The ten-row audit is
+        free — the same two exports, the first ten lines only.
+      </p>
+      <div class="btns">
+        <a class="btn p" href="../../en.html#pricing" data-goatcounter-click="guide-en-etsy/pricing-cta" data-goatcounter-title="See the three options — $9 / $19 / $24">See the three options</a>
+        <a class="btn s" href="../../en.html#free10" data-goatcounter-click="guide-en-etsy/free10-cta" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows instead — free</a>
+        <a class="btn s" href="../../en.html#demo" data-goatcounter-click="guide-en-etsy/demo-cta" data-goatcounter-title="Try the demo first">Try the demo first</a>
+        <a class="btn s" href="mailto:212000@naver.com?subject=Order%20-%20Payout%20Reconciler%20(%2419)" data-goatcounter-click="guide-en-etsy/mail" data-goatcounter-title="Order by email">Order by email</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        Checkout is not live yet: email us and we send the file plus an invoice, usually the same day. Digital
+        download — no refunds once downloaded; if a file will not open or a formula breaks, write to us and it gets
+        fixed or refunded.
+      </p>
+    </div>
+
+    <h2 id="faq">10. Questions</h2>
+    <details>
+      <summary>Why is my Etsy deposit lower than my sales?</summary>
+      <p>Etsy sends your Current balance, not your sales. Transaction fees, payment processing, listing fees, Offsite Ads, Etsy Ads and shipping labels are all taken from the same balance before anything is deposited, and refunds reduce the period they are issued in. Etsy also holds back sales that are not yet available for deposit, including funds in a payment account reserve.</p>
+    </details>
+    <details>
+      <summary>Why does my Shopify payout not match my sales report?</summary>
+      <p>Because they measure different things. The sales report counts orders by order date; a payout is a balance movement dated by payment capture time in UTC, after processing fees, refunds, chargebacks, adjustments and reserves. Payments captured Friday to Sunday are grouped into one payout, and third-party gateways such as PayPal never appear in a Shopify Payments payout at all.</p>
+    </details>
+    <details>
+      <summary>Can I match each Etsy order to the deposit it was paid in?</summary>
+      <p>Not one to one. An Etsy deposit is a single amount covering every sale that was available for deposit on that date, minus fees, refunds, labels, ads and reserve movement. The per-order view is the sales export, which carries each sale's amount, fee and net, and the monthly statement CSV explains how those rows produced each deposit.</p>
+    </details>
+    <details>
+      <summary>Is money held in a reserve lost?</summary>
+      <p>No. A reserve delays funds, it does not remove them. Etsy releases reserved funds when tracking shows an order in transit, or after a holding period, and digital items are not held in reserve. Shopify shows reserved funds as their own line on the payout export. Record it as timing, not as a loss.</p>
+    </details>
+    <details>
+      <summary>Which Shopify export should I use for reconciliation?</summary>
+      <p>Use two. The payouts export gives one row per payout with Charges, Refunds, Adjustments, Fees and Total, which is your bank-side check. The transaction export gives one row per transaction with Order, Amount, Fee, Net and Payout ID, which is how you attach an order to the payout that paid it. Use the Shopify Payments activity report when you need a period summary with starting and ending balance.</p>
+    </details>
+    <details>
+      <summary>Why do refunds show up in a different month than the sale?</summary>
+      <p>A refund is deducted when it is issued, not when the sale happened. Refund a December order in January and January's payout is smaller for a sale that was never in it. Count a refund in the payout or statement period that carried it, and keep the original order ID on the row so the pair stays visible.</p>
+    </details>
+    <details>
+      <summary>Does this work in Google Sheets and Excel?</summary>
+      <p>Yes. Paste values only, keep one row per order on the order side and one row per payout or deposit on the cash side, and use SUMIF or SUMIFS to add split lines by order number or payout ID. No macros, add-ons or API access are needed for a monthly reconciliation.</p>
+    </details>
+    <details>
+      <summary>Is this accounting or tax advice?</summary>
+      <p>No. This is a reconciliation procedure. Gross sales before fees is usually the figure a tax return wants, and deposits received is the figure your bank wants. This page explains the difference between them; it does not file anything and promises no savings or recoveries.</p>
+    </details>
+
+    <h2 id="source">Sources</h2>
+    <ul class="small">
+      <li>Etsy Help — What are the Fees and Taxes for Selling on Etsy? (6.5% transaction fee on the order total including shipping and gift wrap; $0.20 listing; Offsite Ads 15% / 12% with a $100 cap; fees tied to a sale stay in Pending) <a href="https://help.etsy.com/hc/en-us/articles/115014483627" rel="noopener">https://help.etsy.com/hc/en-us/articles/115014483627</a> (read 2026-12-15)</li>
+      <li>Etsy Help — What are Payment Processing Fees for Selling on Etsy? (United States 3% + $0.25 per order, charged on the total including shipping and tax) <a href="https://help.etsy.com/hc/en-us/articles/115015628847" rel="noopener">https://help.etsy.com/hc/en-us/articles/115015628847</a> (read 2026-12-15)</li>
+      <li>Etsy Help — How to Manage Your Payment Account (Current / Pending / Total; deposits are based on Current; new sellers' funds available 14 days after a sale; 5-day hold after a bank detail change; reserves) <a href="https://help.etsy.com/hc/en-us/articles/115015747228" rel="noopener">https://help.etsy.com/hc/en-us/articles/115015747228</a> (read 2026-12-15)</li>
+      <li>Etsy Help — How to Receive Your Etsy Payments Deposit (default weekly on Monday; daily minimum USD 25.00; 1–5 business days to the bank; next business day when the deposit day is a weekend or holiday) <a href="https://help.etsy.com/hc/en-us/articles/360046998234" rel="noopener">https://help.etsy.com/hc/en-us/articles/360046998234</a> (read 2026-12-15)</li>
+      <li>Etsy Help — How to Calculate Your Etsy Payments Deposit Amount (the Fee and Tax method; Net profit is a different figure; monthly statement CSV) <a href="https://help.etsy.com/hc/en-us/articles/360016389113" rel="noopener">https://help.etsy.com/hc/en-us/articles/360016389113</a> (read 2026-12-15)</li>
+      <li>Etsy Help — How to Download a Spreadsheet of Your Sold Transactions (order items, orders, Etsy Payments sales, Etsy Payments deposits) <a href="https://help.etsy.com/hc/en-us/articles/360000343328" rel="noopener">https://help.etsy.com/hc/en-us/articles/360000343328</a> (read 2026-12-15)</li>
+      <li>Etsy Help — How Is the Total on My 1099-K Calculated? (the Amount in the Etsy Payments Deposit CSV is available sales funds minus refunds, fees, taxes and reserve) <a href="https://help.etsy.com/hc/en-us/articles/360016389293" rel="noopener">https://help.etsy.com/hc/en-us/articles/360016389293</a> (read 2026-12-15)</li>
+      <li>Etsy Help — What is a Payment Account Reserve? (release on verified tracking or after a holding period; digital items are not held) <a href="https://help.etsy.com/hc/en-us/articles/360058722214" rel="noopener">https://help.etsy.com/hc/en-us/articles/360058722214</a> (read 2026-12-15)</li>
+      <li>Shopify Help — Viewing and exporting Shopify Payments payout details (payout export columns; transaction CSV columns including Order, Fee, Net and Payout ID; transaction types; payout statuses) <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details" rel="noopener">https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details</a> (read 2026-12-15)</li>
+      <li>Shopify Help — Troubleshooting lower or missing Shopify Payments payouts (adjustments, chargebacks, refunds, reserves, holds, currency conversion) <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/lower-or-missing-payouts" rel="noopener">https://help.shopify.com/en/manual/payments/shopify-payments/payouts/lower-or-missing-payouts</a> (read 2026-12-15)</li>
+      <li>Shopify Help — How Shopify Payments payout timing works (UTC capture time; Friday–Sunday grouped; 3 business days in the US; 1–3 days at the bank) <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing" rel="noopener">https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing</a> (read 2026-12-15)</li>
+      <li>Shopify Help — Shopify Payments activity report (starting balance, gross activity, fees, payouts, ending balance; not a revenue statement; 3-day data delay) <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payouts-activity-report" rel="noopener">https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payouts-activity-report</a> (read 2026-12-15)</li>
+      <li>Shopify — Pricing (US online card rates 2.9% + 30¢ Basic, 2.7% + 30¢ Grow, 2.5% + 30¢ Advanced; international +1%; third-party gateway 2% / 1% / 0.6%) <a href="https://www.shopify.com/pricing" rel="noopener">https://www.shopify.com/pricing</a> (read 2026-12-15)</li>
+    </ul>
+    <p class="small">
+      Rates shown are the published US rates we could read on 2026-12-15 and may change without notice. Columns,
+      menu names and export names change too — your own export header row is the authority. Every order, product and
+      amount on this page is a fictional example. This page describes a procedure and a workbook; it is not
+      financial, accounting or tax advice, and it does not promise savings or recoveries.
+    </p>
+
+    <div class="related">
+      <div class="h">More guides</div>
+      <div class="rgrid">
+        <a class="rcard" href="payout-reconciliation-checklist.html" data-goatcounter-click="guide-en-etsy/checklist-rcard" data-goatcounter-title="Payout reconciliation checklist — match payouts to orders"><div class="k">Reconciliation</div><div class="t">The 12-step payout checklist for Etsy, Shopify, Amazon and eBay</div></a>
+        <a class="rcard" href="true-margin-roas-guide.html" data-goatcounter-click="guide-en-etsy/margin-rcard" data-goatcounter-title="True margin and break-even ROAS"><div class="k">Margin · ROAS</div><div class="t">True net margin and the break-even ROAS after fees and shipping</div></a>
+        <a class="rcard" href="../../en.html#free10" data-goatcounter-click="guide-en-etsy/free10-rcard" data-goatcounter-title="Free 10-row payout audit"><div class="k">Free first</div><div class="t">Send ten rows before you buy anything</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>no-office-work</span>
+      <span>Wooa · Business Registration No. 738-05-03771</span>
+      <span>Contact <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+    </div>
+    <div class="demo-note">
+      <b>About the numbers on this page</b> — fee rates are the published US rates we could read on 2026-12-15 and
+      may change; every order, product and amount in the examples is fictional. This page describes a procedure and
+      a workbook, and is not financial, accounting or tax advice.
+    </div>
+  </div>
+<p style="font-size:12px;opacity:.75;margin-top:14px">Visit counting — page views only, counted anonymously without cookies (GoatCounter). Nothing that identifies a visitor is stored.</p>
+</footer>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

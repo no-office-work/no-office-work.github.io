@@ -63,9 +63,9 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - Free guides: payout reconciliation checklist — https://no-office-work.github.io/guides/en/payout-reconciliation-checklist.html
 - Free guide: true margin & break-even ROAS — https://no-office-work.github.io/guides/en/true-margin-roas-guide.html
 
-## 실전 가이드 22편 (무료)
+## 실전 가이드 23편 (무료)
 
-전체 목록: https://no-office-work.github.io/guides/ (22편)
+전체 목록: https://no-office-work.github.io/guides/ (23편)
 
 **정산·마진**
 

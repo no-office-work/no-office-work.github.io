@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>운송장·발주서 자동화 — 복붙이 오배송이 되는 자리 4곳</title>
+<meta name="description" content="스마트스토어·쿠팡·카페24는 같은 주문서를 서로 다른 양식으로 요구합니다. 합포장 판정, 시트명·행 삭제, 한글 금지, 중복 송장까지 세 채널 공식 도움말로 확인하고, 무료 체험·엑셀 수동·49,000원 세팅을 비용과 조건으로 비교했습니다.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/shipping-invoice-excel.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="운송장·발주서 자동화 — 복붙이 오배송이 되는 자리 4곳">
+<meta property="og:description" content="합포장은 공백·하이픈까지 같아야 하고, 카페24는 한글이 들어가면 등록이 안 됩니다. 세 채널 공식 문서로 확인한 실패 조건과 4단계 정리법.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/shipping-invoice-excel.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="운송장·발주서 자동화 — 복붙이 오배송이 되는 자리 4곳">
+<meta name="twitter:description" content="같은 주문서가 채널마다 다른 파일이 됩니다. 붙이는 단위·합포장 조건·실패 방식이 전부 달라서 생기는 일을 정리했습니다.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="guide.css">
+<style>
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+/* 본문 코드 — 표 머리글·수식이 모바일에서 잘리지 않게 줄바꿈 허용 */
+pre{white-space:pre-wrap;word-break:break-word}
+/* 세 갈래 비교 — 넓은 표는 390px에서 글자가 한 자씩 끊겨 카드로 */
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 8px}
+.cmp .c{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.cmp .h{font-size:14.5px;font-weight:800;letter-spacing:-.2px;line-height:1.4}
+.cmp .p{font-size:12.5px;color:var(--mut);margin:5px 0 0}
+.cmp .p b{color:var(--ink);font-size:15px;letter-spacing:-.3px}
+.cmp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 9px;margin:11px 0 0;font-size:12.5px;line-height:1.6}
+.cmp dt{color:var(--mut);font-weight:700;white-space:nowrap}
+.cmp dd{margin:0;color:var(--body)}
+@media(max-width:760px){.cmp{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "운송장·발주서 자동화 — 복붙이 오배송이 되는 자리 4곳",
+      "description": "스마트스토어·쿠팡·카페24가 같은 주문서를 서로 다른 양식으로 요구하는 지점을 공식 도움말로 확인하고, 합포장 후보 추출부터 채널별 파일 만들기까지 4단계와 무료 체험·엑셀 수동·49,000원 세팅의 차이를 정리한다.",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "ko-KR",
+      "author": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/shipping-invoice-excel.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "운송장 번호를 채널에 자동으로 등록해 주는 서비스인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 이 글과 저희 세팅 상품은 주문서와 송장 결과 파일을 한 표로 정리하고, 확인이 필요한 행만 남기는 일까지 합니다. 스마트스토어센터·쿠팡 WING·카페24 관리자에 로그인해 발송처리를 대신 누르는 일은 하지 않습니다. 등록은 채널 화면에서 하셔야 하고, 저희는 그 직전 파일을 만들고 실패한 행을 다시 추리는 일을 맡습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "합포장한 주문 두 건에 같은 송장번호를 넣어도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "채널마다 조건이 다릅니다. 스마트스토어는 배송지 주소·수취인 연락처1,2·판매자 ID·구매자 ID가 공백과 하이픈까지 모두 같아야 합포장 일괄 발송이 되고, 연락처가 안심번호면 불가합니다. 쿠팡은 수취인의 이름과 주소가 동일한 서로 다른 주문에 한해 같은 송장번호를 허용합니다. 카페24는 수령자명·우편번호·주소·연락처가 띄어쓰기까지 같아야 묶음배송이 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "엑셀 업로드가 실패했다고 뜹니다. 어디부터 보면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "채널별로 걸리는 곳이 다릅니다. 스마트스토어는 발송처리 시트 이름이 '발송처리'인지, 양식의 1·2·3행을 지웠는지, 주문번호가 아니라 상품주문번호를 넣었는지, 택배사를 '롯데택배'로 적었는지 봅니다. 카페24는 송장번호 칸에 한글이 들어가면 등록 자체가 되지 않고, 배송비에 콤마가 있어도 실패합니다. 쿠팡은 상품준비중 상태의 주문에만 업로드할 수 있고, 6개월 안에 쓴 송장번호는 중복으로 막힙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "크몽 49,000원 상품은 송장 등록까지 해 주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 그 상품은 스마트스토어·쿠팡 주문 파일과 정산서를 한 표로 합치고 차액·누락만 남기는 주문·정산 취합 상품입니다. 금액은 49,000원, 작업일은 3일, 범위 안 수정 1회가 포함되고, 채널 2곳과 정산서 1개가 기준입니다. 송장번호를 채널에 대신 등록하는 상품이 아니며, 발송처리 화면 조작은 범위에 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "파워쿼리나 VLOOKUP으로 직접 하면 무료 아닌가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "맞습니다. 한 채널에 하루 수십 건이면 무료로 충분합니다. 다만 채널이 두 곳 이상이 되고, 합포장 후보를 뽑고, 택배사 결과 파일과 채널 양식을 오가기 시작하면 수식이 파일마다 늘어납니다. 그때는 새 프로그램보다 키 하나를 정하고 표를 한 장 더 붙이는 쪽이 오래 갑니다. 세팅을 맡기는 기준은 주문량이 아니라 채널 수와 예외 처리 빈도입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-15 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실전 가이드",
+      "item": "https://no-office-work.github.io/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "운송장·발주서 자동화 — 복붙이 오배송이 되는 자리 4곳",
+      "item": "https://no-office-work.github.io/guides/shipping-invoice-excel.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="/"><span class="sq">자</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a href="/">홈</a>
+      <a href="/guides/">실전 가이드</a>
+      <a href="/checklist.html">무료 체크리스트</a>
+    </div>
+    <a class="navcta" href="/#apply">상담 신청</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>운송장·발주서</div>
+    <div class="eyebrow" style="margin-top:12px">실전 가이드 · 셀러 출고</div>
+    <h1>운송장·발주서 자동화<br>복붙이 오배송이 되는 자리 4곳</h1>
+    <p class="lead">
+      같은 주문서인데 스마트스토어·쿠팡·카페24가 요구하는 파일이 전부 다릅니다.
+      붙이는 단위도, 합포장으로 묶는 조건도, 틀렸을 때 실패하는 방식도 다릅니다.
+      이 글은 그 세 곳을 <b>세 채널의 공개 도움말로 확인</b>하고,
+      <b>합포장 후보 뽑기부터 실패한 행만 다시 올리기까지 4단계</b>와
+      무료 체험·엑셀 수동·49,000원 세팅을 가르는 기준을 정리했습니다.
+    </p>
+    <div class="meta">
+      <span>✓ 채널 공식 문서 9건 확인</span>
+      <span>✓ 크몽 상위 6곳 관찰(2026-12-15)</span>
+      <span>✓ 오늘 바로 할 일 있음</span>
+      <span>✓ 읽는 데 약 13분</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="kpis">
+      <div class="kpi"><div class="l">「운송장 출력」 검색지수</div><div class="v">0.85</div><div class="n">데이터랩 90일 환산 · 최근 30일 1.2 · 12월 0.74 — 낮은 주제</div></div>
+      <div class="kpi"><div class="l">크몽 「주문서 취합」</div><div class="v">398<small> 건</small></div><div class="n">표본 40건 중간가 39,000원</div></div>
+      <div class="kpi"><div class="l">크몽 「운송장 등록」 중간가</div><div class="v">84,500<small> 원</small></div><div class="n">표본 10건 · 「운송장」은 29,500원</div></div>
+      <div class="kpi"><div class="l">같은 49,000원 경쟁 2곳</div><div class="v">수정 0<small> 회</small></div><div class="n">파일만 전달 · 리뷰 0건(2026-12-15)</div></div>
+    </div>
+
+    <p class="lead-in">
+      위 숫자는 <b>2026-12-15에 수집한 관찰값</b>입니다. 검색지수는 절대 검색량이 아니라 네이버 데이터랩의 상대지수이고,
+      크몽 값은 그날 화면의 등록 건수·표본 중간가이며 크몽의 공식 통계가 아닙니다.
+      <b>이 주제는 검색 유입이 큰 주제가 아닙니다.</b> 「운송장 출력」은 90일 환산 0.85로 바닥이고,
+      「주문서 취합」은 데이터랩 수집 키워드에 없어 수치 자체가 없습니다. 대신 크몽에는 「주문서 취합」 398건(표본 중간가 39,000원)·「발주서」 220건(중간가 37,000원)이 있습니다.
+      채널 규칙은 스마트스토어·쿠팡·카페24의 <b>공개 도움말과 개발자 문서</b>에 근거했고, 링크를 글 끝에 모았습니다.
+      이 글에는 실행 결과를 지어낸 수치가 없습니다.
+    </p>
+
+    <ul class="toc">
+      <li><a href="#block">① 매일 복붙하는데도 틀리는 자리 4곳</a></li>
+      <li><a href="#four">② 주문서 한 장에서 채널 파일까지 — 4단계</a></li>
+      <li><a href="#pick">③ 무료 체험 vs 엑셀 수동 vs 49,000원 세팅</a></li>
+      <li><a href="#miss">④ 업로드에서 실제로 막히는 5가지</a></li>
+      <li><a href="#scope">⑤ 저희가 하는 것과 하지 않는 것</a></li>
+      <li><a href="#try">⑥ 오늘 10분 — 합포장 후보 10줄부터</a></li>
+    </ul>
+
+    <div class="tip">
+      <b>결론 3줄</b>
+      <strong>1.</strong> 복붙이 위험한 이유는 손이 느려서가 아니라, <strong>채널이 요구하는 키와 조건이 서로 달라서</strong>입니다. 스마트스토어는 상품주문번호, 쿠팡은 주문번호+옵션 ID, 카페24는 품목별 주문번호로 붙입니다.
+      <strong>2.</strong> 합포장은 <strong>눈이 아니라 규칙으로</strong> 찾아야 합니다. 세 채널 모두 주소·연락처가 "공백·하이픈·띄어쓰기까지 같아야" 같은 사람으로 봅니다.
+      <strong>3.</strong> 해법은 비싼 솔루션이 아니라 <strong>한 표 + 채널별 마지막 1cm</strong>입니다. 그 1cm를 매번 손으로 만들지, 한 번 세팅해 두는지가 시간 차이입니다.
+    </div>
+
+    <h2 id="block">① 매일 복붙하는데도 틀리는 자리 4곳</h2>
+    <p>
+      크몽 상위 판매자가 자기 상품 소개에 적어 둔 시간은 "하루 1시간을 3분으로", "하루 30분 이상", "발주서 분할에 30~40분"입니다.
+      저희가 잰 값이 아니라 <b>판매자가 공개 페이지에 적어 둔 값</b>이지만, 지목하는 작업은 같습니다.
+      그 작업이 왜 위험한지가 이 글의 주제입니다.
+    </p>
+
+    <h3>1. 합포장 판정을 사람이 한다 — 시스템은 표기가 다르면 남으로 본다</h3>
+    <p>
+      같은 고객이 색상만 바꿔 두 번 주문했을 때, 한 상자로 보내면 택배비가 한 번 나갑니다.
+      문제는 그 "같은 고객"을 시스템이 어떻게 판정하느냐입니다. 세 채널 모두 <b>주소·연락처가 글자까지 같아야</b> 같은 사람으로 봅니다.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>채널</th><th>공식 문서에 적힌 합포장 조건</th><th>실무에서 걸리는 곳</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>스마트스토어</b></td>
+            <td>배송지 주소·수취인 연락처1,2·판매자 ID·구매자 ID가 <b>모두 동일</b>해야 하고, "위 항목들의 <b>공백 및 하이픈 등이 모두 동일</b>해야" 합포장 일괄 발송이 됩니다</td>
+            <td>연락처가 <b>안심번호</b>면 합포장 불가. 배송비를 각각 결제한 주문은 합포장해도 <b>배송비가 환불되지 않음</b></td>
+          </tr>
+          <tr>
+            <td><b>쿠팡</b></td>
+            <td>6개월 안에 쓴 송장번호는 중복으로 막히지만, <b>수취인의 이름과 주소가 동일한 서로 다른 주문</b>에는 같은 송장번호를 넣을 수 있습니다</td>
+            <td>이름 표기(홍길동/홍 길동), 주소의 동·호수 표기가 다르면 <b>중복 송장 에러</b>로 막힘</td>
+          </tr>
+          <tr>
+            <td><b>카페24</b></td>
+            <td>묶음배송은 수령자명·우편번호·주소·연락처가 동일해야 하고, "<b>띄어쓰기까지 정확히 일치</b>"해야 합니다</td>
+            <td>연락처에 하이픈이 하나 더 있거나 주소에 이중 공백이 있으면 <b>묶음배송 불가</b> 안내</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">출처는 각 사의 공개 도움말입니다(글 끝 '확인한 공개 자료'). 값이 아니라 <b>규칙</b>이라 날짜가 지나도 크게 달라지지 않지만, 화면 구성은 개편될 수 있습니다.</p>
+
+    <div class="note">
+      <b>읽는 법 (추정) — 세 채널 다 "글자 그대로" 비교합니다</b>
+      주소를 정규화하지 않고 문자열로 비교하기 때문에, <strong>같은 사람이 표기만 다르게 두 번 주문하면 시스템은 다른 사람으로 봅니다.</strong>
+      반대로 사람 눈은 "같은 주소"라고 넘깁니다. 그래서 합포장은 <strong>눈으로 찾으면 놓치고, 규칙으로 찾으면 남는</strong> 작업입니다.
+    </div>
+
+    <h3>2. 한 주문서가 세 개의 다른 파일이 된다</h3>
+    <p>
+      주문은 한 줄인데, 채널마다 요구하는 파일의 모양이 다릅니다. 여기에 택배사 접수 파일까지 더하면 하루에 같은 데이터를 네 번 다른 모양으로 만듭니다.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>채널</th><th>붙이는 단위와 파일 규칙</th><th>틀렸을 때 보이는 것</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>스마트스토어</b></td>
+            <td>상품주문번호·배송방법·택배사·송장번호 <b>네 열</b>. 주문 목록에서 내려받은 파일로 처리하면 시트 이름이 <b>'발송처리'</b>여야 하고 <b>1·2·3행은 삭제</b>. 택배사는 <b>'롯데택배'</b>처럼 선택 목록의 이름 그대로</td>
+            <td>'기사용 송장'(다른 주문에 먼저 쓴 번호), '유효한 송장번호가 아닙니다'(택배사 오선택·번호 오기재)</td>
+          </tr>
+          <tr>
+            <td><b>쿠팡</b></td>
+            <td>주문번호·<b>옵션 ID</b>·배송번호(=묶음배송번호) 단위. <b>상품준비중 상태의 주문에만</b> 송장 업로드가 되고, 분리배송이면 출고예정일 또는 송장번호 중 하나만</td>
+            <td>중복 송장 에러, 유효하지 않은 송장. 잘못 넣으면 <b>배송비를 판매자가 부담</b></td>
+          </tr>
+          <tr>
+            <td><b>카페24</b></td>
+            <td>'엑셀 하나에 배송사 1개씩'과 '여러 개' <b>양식이 서로 다름</b>. 필수는 주문번호(또는 품목별 주문번호)와 운송장번호</td>
+            <td>파일에 <b>한글</b>이 있으면 등록 자체가 안 됨. 배송비 <b>콤마(,)</b> 때문에도 실패</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      출처: 스마트스토어 고객센터 FAQ 3651·4230·3646, 쿠팡 개발자센터 「송장업로드 처리」, 카페24 Help Center 「배송 준비 중 관리」·「엑셀 배송 처리 시 실패 및 오류」(글 끝 '확인한 공개 자료').
+    </p>
+
+    <h3>3. 실패가 조용하다 — 성공한 줄만 보고 끝내게 된다</h3>
+    <p>
+      세 채널의 실패는 크게 나는 경우(오류 페이지)와 조용히 나는 경우(일부 행만 빠짐)로 갈립니다.
+      매일 반복되는 쪽은 후자입니다. 화면에는 성공 건수가 먼저 보이고, 실패 목록은 따로 열어야 나옵니다.
+    </p>
+    <ul>
+      <li><b>스마트스토어</b> — 일괄발송처리 건수가 많으면 "시스템 기준에 의해 정상 처리되지 않을 수 있으니 엑셀을 나눠서" 올리라고 안내합니다. 한 번에 다 올리면 일부가 빠져도 작업은 끝난 것처럼 보입니다. 또 <b>'배송없음' 상품은 애초에 일괄발송이 안 됩니다.</b></li>
+      <li><b>스마트스토어</b> — 센터에서 내려받은 주문 목록 엑셀은 <b>암호가 걸려 있어</b>, 그대로 일괄발송 양식으로 쓰면 처리되지 않을 수 있습니다. 암호를 풀어 저장한 뒤 올리고, 쓴 파일은 다시 암호를 걸거나 파기하라고 안내합니다.</li>
+      <li><b>쿠팡</b> — 상품준비중이 아닌 주문은 업로드 대상이 아닙니다. 결제완료 상태로 남은 주문은 파일에 넣어도 처리되지 않습니다.</li>
+      <li><b>카페24</b> — 송장번호 칸에 '퀵' 같은 한글이 하나만 있어도 <b>파일 전체가 오류 페이지</b>로 돌아옵니다. 반대로 묶음배송처럼 송장번호가 같은 건은 <b>1건으로 묶여 집계</b>되어, 화면의 처리 건수와 실제 주문 건수가 달라 보입니다.</li>
+    </ul>
+    <div class="warn">
+      <b>여기서 갈립니다 — "실패 목록은 열어 보면 되지 않나요?"</b>
+      맞습니다. 다만 실패 목록을 열어 <strong>그 행을 원인별로 고쳐 다시 올리는 일</strong>이 매일 반복되면, 그게 곧 복붙의 두 번째 라운드가 됩니다.
+      자동화의 목적은 업로드가 아니라 <strong>실패한 행을 원인과 함께 한 표에 남기는 것</strong>이어야 합니다.
+    </div>
+
+    <h3>4. 발주서에서는 옵션명이 어긋난다</h3>
+    <p>
+      위탁·공급사를 쓰는 셀러는 같은 주문서를 <b>공급사별 발주서</b>로 한 번 더 나눕니다.
+      크몽 상위 운영대행 상품도 이 단계를 "상품명·옵션 매칭: 판매처 상품명을 <b>공급사 발주 기준으로 맞추고</b>, 신규·변경 건은 기준에 추가"라고 적어 두었습니다(관찰).
+      채널 옵션명은 검색 노출 때문에 자주 바뀌고, 공급사 품번은 거의 안 바뀝니다.
+      그래서 <b>옵션명으로 붙이면 공급사가 이름을 바꿀 때마다 발주서가 갈라집니다.</b>
+    </p>
+
+    <h2 id="four">② 주문서 한 장에서 채널 파일까지 — 4단계</h2>
+    <p>
+      준비물은 새 프로그램이 아니라 <b>시트 한 장과 30분</b>입니다. 엑셀이든 구글시트든 순서는 같습니다.
+    </p>
+    <ol class="flow">
+      <li><b>주문서를 한 표로 모으고 내 코드를 붙인다</b> 채널에서 내려받은 파일을 그대로 쓰지 않고, 내가 정한 코드(자체 SKU)를 한 열 붙입니다. 이 표가 이후 모든 파일의 원본이 됩니다.</li>
+      <li><b>합포장 후보를 수식으로 뽑는다</b> 이름과 연락처에서 하이픈·공백을 지운 키를 만들고, 같은 키가 두 번 이상이면 후보로 표시합니다. 안심번호는 따로 빼 둡니다.</li>
+      <li><b>채널 양식의 마지막 1cm만 채운다</b> 채널에서 받은 양식에 주문 키와 송장번호만 붙입니다. 시트 이름·행 삭제·택배사 표기는 양식이 요구하는 그대로 둡니다.</li>
+      <li><b>실패한 행만 다시 올린다</b> 업로드 결과의 실패 목록을 표에 붙여 원인별로 나눕니다. 같은 송장번호를 다른 주문에 다시 쓰지 않도록 먼저 대조합니다.</li>
+    </ol>
+
+    <h3>1단계 — 주문서 한 표와 자체 코드</h3>
+    <p>
+      채널마다 키가 다르므로, 표에는 <b>채널 / 채널 주문 키 / 내 코드 / 이름 / 연락처 / 주소 / 상품·옵션 / 수량</b>만 있으면 됩니다.
+      채널 주문 키는 스마트스토어면 <b>상품주문번호</b>, 쿠팡이면 <b>주문번호+옵션 ID</b>, 카페24면 <b>주문번호(또는 품목별 주문번호)</b>입니다.
+    </p>
+<pre><code>[주문표]  A=채널  B=채널주문키  C=내코드  D=이름  E=연락처  F=주소  G=상품·옵션  H=수량
+
+[내 코드 예시]  식건-그대-01 / 수세-1P-03   ← 채널이 이름을 바꿔도 안 변하는 값
+[채널 키 예시]  스마트스토어 2026113012340081 (상품주문번호)
+                쿠팡 4000019469460 + 3823839899 (주문번호 + 옵션 ID)</code></pre>
+    <p>
+      채널 키는 <b>반드시 글자(텍스트) 형식</b>으로 두세요. 16자리 상품주문번호를 숫자로 붙이면 끝자리가 0으로 바뀌고,
+      그 행은 업로드에서 "없는 주문"이 됩니다. 서식을 나중에 바꿔도 이미 깨진 값은 돌아오지 않습니다.
+    </p>
+
+    <h3>2단계 — 합포장 후보를 수식으로</h3>
+    <p>
+      사람이 보는 이름·연락처 대신, 비교용 키를 하나 만듭니다. 하이픈·공백·점을 지운 연락처와 이름을 붙인 값입니다.
+    </p>
+<pre><code>[구글시트]  I2 = D2 &amp; "|" &amp; REGEXREPLACE(E2, "[^0-9]", "")
+[엑셀]      I2 = D2 &amp; "|" &amp; SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(E2,"-","")," ",""),".","")
+
+[합포장 후보 표시]  J2 = IF(COUNTIF($I:$I, I2) &gt; 1, "후보", "")
+[안심번호 빼기]     K2 = IF(LEFT(E2,4)="050", "안심번호", "")</code></pre>
+    <p>
+      스마트스토어는 안심번호면 합포장 일괄 발송이 안 되고, 카페24는 띄어쓰기까지 같아야 합니다.
+      그래서 <b>후보로 뽑힌 행을 그대로 묶지 말고</b>, 채널 화면에서 다시 확인하는 순서로 두세요.
+      이 표의 목적은 "묶기"가 아니라 <b>"확인할 행을 10~30건으로 줄이기"</b>입니다.
+    </p>
+    <p class="small">
+      안심번호는 050으로 시작하는 경우가 많아 그렇게 예로 들었습니다. 실제 형식은 채널 화면의 주문건에서 확인하세요.
+      위 수식은 형식을 보여 주기 위한 예시이고, 열 위치(A~K)는 표를 만들 때 맞춰 바꾸세요.
+    </p>
+
+    <h3>3단계 — 채널 양식의 마지막 1cm</h3>
+    <p>
+      채널에서 양식을 내려받아 <b>구조는 건드리지 않고</b>, 주문 키로 송장번호만 찾아 넣습니다.
+      택배사 결과 파일에 주문번호를 함께 남겨 두면(참조번호 칸) 이 단계가 수식 한 줄로 끝납니다.
+    </p>
+<pre><code>[택배사 결과]  A=주문번호(참조번호)  B=운송장번호
+[스마트스토어 양식] A=상품주문번호  B=배송방법  C=택배사  D=송장번호
+
+D2 = IFERROR(VLOOKUP($A2, 택배사!$A:$B, 2, FALSE), "확인필요")
+     ※ 엑셀 2021·365라면 XLOOKUP($A2, 택배사!$A:$A, 택배사!$B:$B, "확인필요")
+     ※ 찾은 뒤에는 값으로 붙여넣기 → 수식이 남아 있으면 다음 파일에서 깨진다</code></pre>
+    <div class="note">
+      <b>가장 중요한 건 마지막 인자입니다</b>
+      못 찾았을 때 <strong>빈칸</strong>이 들어가면 그 주문은 발송처리에서 조용히 빠집니다.
+      <strong>"확인필요"</strong>로 남기면 매일 눈에 띄는 할 일 목록이 됩니다.
+      자동화에서 제일 위험한 건 틀린 값이 아니라 <strong>틀린 값이 정상처럼 보이는 것</strong>입니다.
+    </div>
+
+    <h3>3-1. 접수 파일과 발송 파일은 다른 파일입니다</h3>
+    <p>
+      여기서 가장 많이 섞이는 것이 <b>택배사에 주는 파일</b>과 <b>채널에 주는 파일</b>입니다. 둘은 목적이 달라서 담는 항목이 다릅니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>파일</th><th>담는 것</th><th>어디에 올리는가</th></tr></thead>
+        <tbody>
+          <tr><td><b>택배사 접수 파일</b></td><td>받는 분·연락처·주소·품목·수량</td><td>계약한 택배사의 접수 프로그램·전산</td></tr>
+          <tr><td><b>채널 발송처리 파일</b></td><td>상품주문번호(또는 주문번호·옵션 ID)·택배사·<b>송장번호</b></td><td>스마트스토어센터·쿠팡 WING·카페24 관리자</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      순서는 항상 <b>접수 → 번호 회수 → 채널 등록</b>입니다. 카페24도 "엑셀 양식에 포함된 운송장 번호는 <b>계약하신 택배사로 문의하여 부여 받은 뒤</b> 기재"하라고 안내합니다.
+      접수 파일에는 송장번호 칸이 없고, 발송 파일에는 주소가 없습니다. 두 파일을 하나로 합치려다 보면 매일 같은 자리에서 막힙니다.
+    </p>
+
+    <h3>4단계 — 실패한 행만 다시</h3>
+    <p>
+      업로드 뒤에는 <b>성공 건수보다 실패 사유</b>를 먼저 봅니다. 원인은 대개 다섯 가지로 줄어듭니다 —
+      상태(상품준비중 아님), 키(주문번호/상품주문번호 혼동), 형식(한글·콤마·앞자리 0), 중복(6개월 내 재사용), 합포장(수취인 불일치).
+      이 다섯 가지로 나눠 두면 다음 날 같은 실패가 다시 와도 5분 안에 끝납니다.
+    </p>
+
+    <h2 id="pick">③ 무료 체험 vs 엑셀 수동 vs 49,000원 세팅</h2>
+    <div class="cmp">
+      <div class="c">
+        <div class="h">A. 무료 체험 <span class="tag">오늘 5분</span></div>
+        <div class="p"><b>0원</b> · 브라우저에서</div>
+        <dl>
+          <dt>맞는 때</dt><dd>내 주문 파일이 어디서 틀리는지 먼저 보고 싶을 때</dd>
+          <dt>얻는 것</dt><dd>확인이 필요한 행 목록, 합계 차이</dd>
+          <dt>한계</dt><dd>세팅이 아니라 진단 · 파일이 서버로 가지 않음</dd>
+        </dl>
+      </div>
+      <div class="c">
+        <div class="h">B. 엑셀 수동 <span class="tag">반자동</span></div>
+        <div class="p"><b>0원</b> · 내 시간 30분</div>
+        <dl>
+          <dt>맞는 때</dt><dd>채널 1곳, 하루 수십 건, 형식이 매일 같음</dd>
+          <dt>얻는 것</dt><dd>합포장 후보, 채널 양식 자동 채우기</dd>
+          <dt>막히는 때</dt><dd>채널이 열을 바꾸면 내가 고쳐야 함</dd>
+        </dl>
+      </div>
+      <div class="c">
+        <div class="h">C. 49,000원 세팅 <span class="tag">1회</span></div>
+        <div class="p"><b>49,000원</b> · 작업일 3일</div>
+        <dl>
+          <dt>맞는 때</dt><dd>채널 2곳+정산서, 매일 같은 표가 필요</dd>
+          <dt>얻는 것</dt><dd>한 표로 합친 결과, 확인필요 목록, 운영 안내서</dd>
+          <dt>한계</dt><dd>송장 등록 대행 아님 · 실시간 연동 아님</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="small">A로 충분한 사람에게 C를 권하지 않습니다. 반대로 채널이 두 곳인데 B로 버티면 매일 아침 30분이 그대로 남습니다.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>지금 상황</th><th>고를 것</th><th>이유</th></tr></thead>
+        <tbody>
+          <tr><td>채널 1곳, 하루 50건 이하</td><td><b>B</b>(또는 A+B)</td><td>합칠 것이 없습니다. 수식 한 줄이면 끝납니다</td></tr>
+          <tr><td>채널 2곳 이상, 같은 손님의 중복 주문이 잦음</td><td><b>C</b>(또는 B+C)</td><td>합포장 판정과 채널별 양식을 같이 손봐야 합니다</td></tr>
+          <tr><td>위탁·공급사가 3곳 이상</td><td><b>C</b></td><td>공급사별 발주서 분할까지 표에 넣어야 합니다</td></tr>
+          <tr><td>송장을 채널에 대신 등록해 주길 원함</td><td><b>해당 없음</b></td><td>저희가 하지 않는 일입니다. 채널 화면에서 직접 하셔야 합니다</td></tr>
+          <tr><td>컴퓨터를 켜 두지 않아도 매일 아침 표가 와야 함</td><td><b>C + 정기 실행</b></td><td>시각 실행과 실패 알림은 별도 세팅입니다</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      참고로 같은 49,000원에 <b>파일만 주는 상품</b>이 있습니다. 2026-12-15에 확인한 두 곳은 모두 <b>수정 0회</b>였고,
+      한 곳은 "송장 전송·택배사 API 연동은 포함하지 않는다"고 본문에 적어 두었습니다(관찰).
+      세팅 상품과 파일 상품은 가격이 같아도 <b>내 파일에 맞춰 주는지, 수정이 되는지</b>가 다릅니다. 그 두 줄을 먼저 보세요.
+    </p>
+
+    <h3>이 시장에서 실제로 받는 값 — 2026-12-15 공개 화면</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>상품(공개 표기)</th><th>가격 · 납기 · 수정</th><th>조건에서 봐야 할 것</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="https://kmong.com/gig/612185" target="_blank" rel="nofollow noopener">택배 5개사 대량 운송장 자동조회</a><br><span class="small">리뷰 29 · 거래 193건</span></td>
+            <td><b>25,000원</b><br>1일 · 수정 0회</td>
+            <td><b>조회</b>만 합니다(등록 아님). 윈도우 전용, 1인 1구매, PC별 인증코드</td>
+          </tr>
+          <tr>
+            <td><a href="https://kmong.com/gig/824353" target="_blank" rel="nofollow noopener">엑셀 주문서 취합과 오류 확인 프로그램</a><br><span class="small">리뷰 0 · 거래 —</span></td>
+            <td><b>49,000원</b><br>1일 · 수정 0회</td>
+            <td>브라우저에서 도는 프로그램. 본문에 <b>송장 전송·택배사 API·자동 주문 수집 제외</b>를 명시</td>
+          </tr>
+          <tr>
+            <td><a href="https://kmong.com/gig/858691" target="_blank" rel="nofollow noopener">스마트스토어 운송장 일괄역기입 단품</a><br><span class="small">리뷰 0 · 거래 —</span></td>
+            <td><b>49,000원</b><br>즉시 다운로드 · 환불 불가</td>
+            <td>API 키를 직접 넣어 돌리는 파일. <b>상품주문번호로 매칭</b>, macOS·Windows 런처</td>
+          </tr>
+          <tr>
+            <td><a href="https://kmong.com/gig/882772" target="_blank" rel="nofollow noopener">쇼핑몰 주문 엑셀 취합 합포장 4대택배 송장 변환</a><br><span class="small">리뷰 0 · 거래 —</span></td>
+            <td><b>29,000 / 59,000 / 129,000</b><br>디지털 즉시 · PREMIUM 2영업일</td>
+            <td>전자책+엑셀+웹앱. 본문에 "<b>택배 접수나 송장 발행을 대신하는 서비스는 아닙니다</b>"</td>
+          </tr>
+          <tr>
+            <td><a href="https://kmong.com/gig/507100" target="_blank" rel="nofollow noopener">쿠팡 판매자 운송장 입력 자동화</a><br><span class="small">리뷰 3 · 거래 5건</span></td>
+            <td><b>100,000원</b><br>1일 · 수정 0회</td>
+            <td><b>쿠팡 전용</b> 엑셀, 메일로 파일 전달, <b>전달 후 환불 불가</b></td>
+          </tr>
+          <tr>
+            <td><a href="https://kmong.com/gig/703599" target="_blank" rel="nofollow noopener">주문수집부터 운송장 등록까지 주문관리·발주대행</a><br><span class="small">리뷰 5 · 거래 14건 · 기업회원</span></td>
+            <td><b>539,000원</b><br>30일 · 수정 1회</td>
+            <td>사람이 매일 대신 처리하는 <b>월 단위 대행</b>. 시범 7일, FAQ에 "실수를 0으로 약속하지 않는다"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      값·조건·리뷰 수는 2026-12-15에 각 상품 공개 페이지를 직접 열어 확인한 관찰값입니다(상품명은 공개 표기 그대로, 링크는 원문).
+      크몽의 공식 통계가 아니고 그날 화면 기준이며, 같은 날 검색 API의 등록 건수·중간가와도 교차 확인했습니다.
+      경쟁사 비교가 아니라 <b>같은 돈을 내고 무엇을 받는지</b>를 보기 위한 표입니다.
+    </p>
+
+    <h2 id="miss">④ 업로드에서 실제로 막히는 5가지</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>증상</th><th>공식 문서에 적힌 조건</th><th>먼저 볼 것</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>'기사용 송장'</b>으로 막힘</td>
+            <td>입력한 송장번호가 <b>다른 주문에 먼저 쓰였으면</b> 발송처리 불가. 송장수정은 <b>'배송중' 상태에서만</b> 가능</td>
+            <td>합포장으로 같은 번호를 쓴 주문이 있는지, 그 주문의 수취인 정보가 같은지</td>
+          </tr>
+          <tr>
+            <td><b>'유효한 송장번호가 아닙니다'</b></td>
+            <td>"택배사 오선택 또는 송장번호를 잘못 기재"해서 뜨는 문구. 우체국등기는 <b>'우편등기'</b>, 일반우편은 <b>'일반우편'</b></td>
+            <td>택배사 이름이 선택 목록의 표기와 같은지, 번호 앞자리 0이 살아 있는지</td>
+          </tr>
+          <tr>
+            <td>카페24 업로드가 <b>오류 페이지</b>로</td>
+            <td>파일에 <b>한글 문자가 포함되면 등록 불가</b>. 배송비 <b>콤마(,)</b>도 실패 원인</td>
+            <td>송장번호 칸의 '퀵'·'직접' 같은 글자, 배송비 셀 서식</td>
+          </tr>
+          <tr>
+            <td>쿠팡에서 <b>중복 송장</b></td>
+            <td>6개월 안에 중복된 송장번호는 에러. 단 <b>수취인 이름·주소가 같으면</b> 같은 번호 허용</td>
+            <td>같은 번호를 쓴 주문을 최근 6개월에서 찾아 수취인 정보를 맞추기</td>
+          </tr>
+          <tr>
+            <td>스마트스토어에서 <b>일부만 처리</b></td>
+            <td>건수가 많으면 나눠 올리라는 안내. 시트 이름 <b>'발송처리'</b>, <b>1·2·3행 삭제</b>, <b>상품주문번호</b>, <b>'롯데택배'</b></td>
+            <td>실패 목록의 사유, 시트 이름, 남아 있는 예시 행</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      표의 조건은 모두 각 사가 공개한 문서에 적힌 문장을 요약한 것입니다(글 끝 '확인한 공개 자료'). 실제 화면의 버튼 이름·위치는 개편으로 달라질 수 있으니, 업로드 전에 그 화면의 최신 안내를 먼저 확인하세요.
+    </p>
+
+    <h2 id="scope">⑤ 저희가 하는 것과 하지 않는 것</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>구분</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td><b>합니다</b></td><td>채널 2곳 주문 파일을 한 표로 취합 · 합포장 후보와 확인필요 목록 만들기 · 채널 양식에 송장번호 채우는 수식 · 공급사별 발주서 나누기 · 실패 행을 원인별로 정리 · 정해진 시각 실행과 실패 알림(별도 상품)</td></tr>
+          <tr><td><b>하지 않습니다</b></td><td>스마트스토어센터·쿠팡 WING·카페24에 로그인해 <b>발송처리를 대신 누르는 일</b> · <b>송장 발행</b>(택배사 계약·번호 발급) · <b>채널 API 상시 연동</b> · 알림톡 자동 발송 · 택배사 요금 협상</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      이 선을 먼저 말씀드리는 이유는, "운송장 자동화"라고 하면 사람마다 떠올리는 지점이 다르기 때문입니다.
+      조회·변환·등록·발주서 분할은 각각 다른 일이고, 저희가 하는 것은 <b>표를 만들고 확인할 행을 줄이는 일</b>입니다.
+      채널 화면 조작과 송장 발행은 고객님 계정과 택배사 계약에 속하는 일이라 대신하지 않습니다.
+    </p>
+    <p>
+      주문서에는 이름·연락처·주소가 들어 있습니다. 그래서 파일은 <b>복사본</b>으로 받고,
+      처음 확인은 <b>이름·연락처를 가린 표본</b>으로 하며, 인수 후 <b>7일 안에 파기</b>합니다.
+      비밀유지 확인서(NDA)가 필요하면 먼저 주고받습니다.
+    </p>
+
+    <h2 id="try">⑥ 오늘 10분 — 합포장 후보 10줄부터</h2>
+    <p>결제 없이 오늘 확인할 수 있는 것부터.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>시간</th><th>할 일</th><th>어디서</th></tr></thead>
+        <tbody>
+          <tr><td>5분</td><td>어제 주문서에서 <b>같은 이름·연락처가 두 번 나온 행 10개</b>만 골라, 하이픈을 지운 키로 같은지 확인</td><td>내 엑셀·시트</td></tr>
+          <tr><td>5분</td><td>내 주문 파일을 <b>브라우저에서</b> 돌려 합계와 확인이 필요한 행 보기(파일이 서버로 가지 않음)</td><td><a href="/try.html#orders" data-goatcounter-click="guide-shipping/try-orders" data-goatcounter-title="본문 — 내 주문 파일로 무료 체험">무료 체험 · 주문·정산 대조</a></td></tr>
+          <tr><td>10분</td><td>어긋나는 행이 있다면 <b>앞 10줄만</b> 보내 결과표 받아 보기(무료·1인 1회·영업일 하루)</td><td><a href="/#free10" data-goatcounter-click="guide-shipping/free10-mid" data-goatcounter-title="본문 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a></td></tr>
+          <tr><td>3분</td><td>채널별 업로드 조건을 인쇄해 출고대에 붙이기</td><td><a href="/checklist.html" data-goatcounter-click="guide-shipping/checklist" data-goatcounter-title="본문 — 무료 6항목 체크리스트">무료 체크리스트</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>이미 다른 글에서 더 깊게 다룬 것</h3>
+    <ul>
+      <li>주문·정산 파일을 합칠 때 틀리는 3가지 — <a href="/guides/excel-settlement.html" data-goatcounter-click="guide-shipping/excel-settlement" data-goatcounter-title="내부 — 주문·정산 엑셀 합치기">주문·정산 엑셀 합치기</a></li>
+      <li>같은 상품을 채널마다 다른 이름으로 부를 때 — <a href="/guides/inventory-management-excel.html" data-goatcounter-click="guide-shipping/inventory" data-goatcounter-title="내부 — 재고관리 프로그램 기준">재고관리 프로그램, 셀러가 막히는 3곳</a></li>
+      <li>매크로 없이 반복표를 돌리는 방법 — <a href="/guides/no-macro-excel-automation.html" data-goatcounter-click="guide-shipping/no-macro" data-goatcounter-title="내부 — 매크로 없이 반복표 자동화">매크로 없이 반복표 자동화</a></li>
+      <li>컴퓨터를 꺼 둬도 매일 아침 표가 오게 하기 — <a href="/guides/apps-script-trigger.html" data-goatcounter-click="guide-shipping/apps-script" data-goatcounter-title="내부 — 구글시트 자동 실행 세팅">구글시트 자동 실행 세팅</a></li>
+      <li>택배 청구서에서 새는 돈 찾기 — <a href="/guides/parcel-invoice-check.html" data-goatcounter-click="guide-shipping/parcel-invoice" data-goatcounter-title="내부 — 택배 청구서 점검">택배 청구서에서 먼저 볼 3가지</a></li>
+    </ul>
+
+    <div class="rgrid" style="margin-bottom:18px">
+      <a class="rcard" href="/try.html#orders" data-goatcounter-click="guide-shipping/rcard-try" data-goatcounter-title="무료 체험 — 주문·정산 대조"><div class="k">무료 체험</div><div class="t">브라우저에서 내 주문 파일 돌려 보기</div></a>
+      <a class="rcard" href="/#free10" data-goatcounter-click="guide-shipping/rcard-free10" data-goatcounter-title="앞 10줄 무료 대조"><div class="k">무료 10줄</div><div class="t">내 주문서 10줄로 결과표 1쪽</div></a>
+      <a class="rcard" href="/guides/" data-goatcounter-click="guide-shipping/rcard-guides" data-goatcounter-title="실전 가이드 목록"><div class="k">가이드</div><div class="t">실전 가이드 한 번에 보기</div></a>
+    </div>
+
+    <h2 id="faq">자주 묻는 질문</h2>
+    <details>
+      <summary>운송장 번호를 채널에 자동으로 등록해 주는 서비스인가요?</summary>
+      <p>아닙니다. 이 글과 저희 세팅 상품은 주문서와 송장 결과 파일을 한 표로 정리하고, 확인이 필요한 행만 남기는 일까지 합니다. 스마트스토어센터·쿠팡 WING·카페24 관리자에 로그인해 발송처리를 대신 누르는 일은 하지 않습니다. 등록은 채널 화면에서 하셔야 하고, 저희는 그 직전 파일을 만들고 실패한 행을 다시 추리는 일을 맡습니다.</p>
+    </details>
+    <details>
+      <summary>합포장한 주문 두 건에 같은 송장번호를 넣어도 되나요?</summary>
+      <p>채널마다 조건이 다릅니다. 스마트스토어는 배송지 주소·수취인 연락처1,2·판매자 ID·구매자 ID가 공백과 하이픈까지 모두 같아야 합포장 일괄 발송이 되고, 연락처가 안심번호면 불가합니다. 쿠팡은 수취인의 이름과 주소가 동일한 서로 다른 주문에 한해 같은 송장번호를 허용합니다. 카페24는 수령자명·우편번호·주소·연락처가 띄어쓰기까지 같아야 묶음배송이 됩니다.</p>
+    </details>
+    <details>
+      <summary>엑셀 업로드가 실패했다고 뜹니다. 어디부터 보면 되나요?</summary>
+      <p>채널별로 걸리는 곳이 다릅니다. 스마트스토어는 발송처리 시트 이름이 '발송처리'인지, 양식의 1·2·3행을 지웠는지, 주문번호가 아니라 상품주문번호를 넣었는지, 택배사를 '롯데택배'로 적었는지 봅니다. 카페24는 송장번호 칸에 한글이 들어가면 등록 자체가 되지 않고, 배송비에 콤마가 있어도 실패합니다. 쿠팡은 상품준비중 상태의 주문에만 업로드할 수 있고, 6개월 안에 쓴 송장번호는 중복으로 막힙니다.</p>
+    </details>
+    <details>
+      <summary>크몽 49,000원 상품은 송장 등록까지 해 주나요?</summary>
+      <p>아닙니다. 그 상품은 스마트스토어·쿠팡 주문 파일과 정산서를 한 표로 합치고 차액·누락만 남기는 주문·정산 취합 상품입니다. 금액은 49,000원, 작업일은 3일, 범위 안 수정 1회가 포함되고, 채널 2곳과 정산서 1개가 기준입니다. 송장번호를 채널에 대신 등록하는 상품이 아니며, 발송처리 화면 조작은 범위에 없습니다.</p>
+    </details>
+    <details>
+      <summary>파워쿼리나 VLOOKUP으로 직접 하면 무료 아닌가요?</summary>
+      <p>맞습니다. 한 채널에 하루 수십 건이면 무료로 충분합니다. 다만 채널이 두 곳 이상이 되고, 합포장 후보를 뽑고, 택배사 결과 파일과 채널 양식을 오가기 시작하면 수식이 파일마다 늘어납니다. 그때는 새 프로그램보다 키 하나를 정하고 표를 한 장 더 붙이는 쪽이 오래 갑니다. 세팅을 맡기는 기준은 주문량이 아니라 채널 수와 예외 처리 빈도입니다.</p>
+    </details>
+
+    <h2 id="source">확인한 공개 자료</h2>
+    <ul class="small">
+      <li>스마트스토어 고객센터 — '엑셀 일괄발송' 방법(네 열·시트명 '발송처리'·1행 삭제·'롯데택배'): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3651" target="_blank" rel="nofollow noopener">help.sell.smartstore.naver.com (FAQ 3651)</a></li>
+      <li>스마트스토어 고객센터 — '합포장 일괄 발송' 방법(주소·연락처 공백·하이픈까지 동일, 안심번호 불가): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3649" target="_blank" rel="nofollow noopener">help.sell.smartstore.naver.com (FAQ 3649)</a></li>
+      <li>스마트스토어 고객센터 — '기사용 송장' 주문건 처리 방법: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3646" target="_blank" rel="nofollow noopener">help.sell.smartstore.naver.com (FAQ 3646)</a></li>
+      <li>스마트스토어 고객센터 — '유효한 송장번호가 아닙니다' 문구 해결 방법: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=4230" target="_blank" rel="nofollow noopener">help.sell.smartstore.naver.com (FAQ 4230)</a></li>
+      <li>스마트스토어 고객센터 — 암호화된 엑셀 파일로 일괄발송 및 택배사 사이트 활용 방법: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=13006" target="_blank" rel="nofollow noopener">help.sell.smartstore.naver.com (FAQ 13006)</a></li>
+      <li>쿠팡 개발자센터 — 송장업로드 처리(상품준비중만·6개월 중복·수취인 동일 예외·옵션 ID·분리배송): <a href="https://developers.coupang.com/ko/api/shipments/uploading-waybills?market=KR" target="_blank" rel="nofollow noopener">developers.coupang.com</a></li>
+      <li>카페24 Help Center — 배송 준비 중 관리(엑셀 일괄 배송 처리·한글 포함 시 등록 불가): <a href="https://support.cafe24.com/hc/ko/articles/7738659061017" target="_blank" rel="nofollow noopener">support.cafe24.com</a></li>
+      <li>카페24 Help Center — 배송 처리 관련 자주 묻는 질문(배송사 1개/여러 개 양식, 묶음배송 띄어쓰기): <a href="https://support.cafe24.com/hc/ko/articles/17299154238105" target="_blank" rel="nofollow noopener">support.cafe24.com</a></li>
+      <li>카페24 Help Center — 엑셀 배송 처리 시 실패 및 오류(한글·콤마·건수 집계 차이): <a href="https://support.cafe24.com/hc/ko/articles/18614592387225" target="_blank" rel="nofollow noopener">support.cafe24.com</a></li>
+      <li>마이크로소프트 — XLOOKUP 함수(Excel 2016·2019에서 사용 불가): <a href="https://support.microsoft.com/ko-kr/excel/functions/xlookup-function" target="_blank" rel="nofollow noopener">support.microsoft.com</a></li>
+    </ul>
+
+    <div class="cta">
+      <div class="eyebrow">무료 · 회원가입 없음</div>
+      <h3>내 주문서가 어디서 어긋나는지부터 — 앞 10줄</h3>
+      <p>
+        주문 내역과 정산서에서 이름·연락처·주소를 가린 <b>앞 10줄</b>만 보내주시면, 실제로 돌린 결과표를 먼저 보여 드립니다(무료·영업일 하루).
+        파일 전체를 맡기실 거라면 아래 상품이 <b>49,000원</b>이고, 작업일 <b>3일</b>·범위 안 수정 <b>1회</b>가 포함됩니다.
+        채널 2곳 주문 파일과 정산서 1개가 기준이고, <b>송장 등록을 대신하는 상품은 아닙니다.</b>
+      </p>
+      <div class="btns">
+        <a class="btn p" href="/#free10" data-goatcounter-click="guide-shipping/cta-free10" data-goatcounter-title="하단 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a>
+        <a class="btn s" href="/try.html#orders" data-goatcounter-click="guide-shipping/cta-try" data-goatcounter-title="하단 — 내 주문 파일로 무료 체험">내 파일로 무료 체험</a>
+        <a class="btn s" href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="guide-shipping/kmong-905853" data-goatcounter-title="크몽 — 주문·정산 자동 취합 49,000원">주문·정산 취합 — 크몽 49,000원</a>
+        <a class="btn s" href="/checklist.html" data-goatcounter-click="guide-shipping/cta-checklist" data-goatcounter-title="하단 — 무료 6항목 체크리스트">무료 체크리스트</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        <b>905853 · 주문·정산 자동 취합</b> — 스마트스토어/쿠팡 주문 파일과 정산서를 한 표로 합치고 차액·누락만 뽑습니다.
+        49,000원, 결제 확인 후 3영업일, 범위 안 수정 1회, 결과 엑셀 7시트 또는 구글시트 + 리포트 1장, 통화 30분(인수하면서 같이 실행).
+        원본은 복사본으로만 다루고, 개인정보는 가린 표본으로 먼저 확인하며, 인수 후 7일 안에 파기합니다.
+      </p>
+    </div>
+
+    <div class="related">
+      <div class="h">실전 가이드 더 보기</div>
+      <div class="rgrid">
+        <a class="rcard" href="/guides/excel-settlement.html"><div class="k">주문·정산</div><div class="t">주문·정산 엑셀 합칠 때 틀리는 3가지</div></a>
+        <a class="rcard" href="/guides/inventory-management-excel.html"><div class="k">재고</div><div class="t">재고관리 프로그램, 셀러가 막히는 3곳</div></a>
+        <a class="rcard" href="/guides/no-macro-excel-automation.html"><div class="k">매크로</div><div class="t">매크로 없이 반복표 자동화 3가지 방법</div></a>
+        <a class="rcard" href="/guides/apps-script-trigger.html"><div class="k">Apps Script</div><div class="t">컴퓨터를 꺼 둬도 매일 아침 표가 메일로</div></a>
+        <a class="rcard" href="/guides/work-automation-cost-guide.html"><div class="k">외주 기준</div><div class="t">업무 자동화 외주 맡기기 전에 볼 5가지</div></a>
+        <a class="rcard" href="/guides/"><div class="k">가이드 목록</div><div class="t">실전 가이드 전체 보기</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>상호 <b>우아</b></span>
+      <span>대표 <b>함가영</b></span>
+      <span>사업자등록번호 <b>738-05-03771</b></span>
+      <span>문의 <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+    </div>
+    <div>표시된 금액은 부가세 포함 금액입니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
+    <div class="demo-note">
+      <b>이 글의 수치에 대하여</b> — 검색지수(0.85·1.2·0.74)와 크몽 등록 건수·표본 중간가(398건·39,000원·84,500원 등)는 2026-12-15에 수집한
+      네이버 데이터랩 상대지수와 크몽 공개 화면 관찰값입니다. 절대 검색량이 아니고, 크몽의 공식 통계도 아니며, 그날 화면 기준입니다.
+      채널 규칙·업로드 조건에 관한 설명은 스마트스토어 고객센터·쿠팡 개발자센터·카페24 Help Center의 공개 문서를 근거로 정리한 일반 정보이고,
+      플랫폼 개편·계정 설정·엑셀 버전에 따라 달라질 수 있습니다.
+      이 글은 특정 상품의 성능이나 절감 시간을 보장하지 않고, 법률·세무 자문도 아닙니다.
+    </div>
+  </div>
+<p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
+</footer>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
