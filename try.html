@@ -8,7 +8,7 @@
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<title>무료 체험 — 쿠팡 정산 대조·주문 파일·CS 문의·예약 대장 직접 돌려보기 (서버 전송 없음)</title>
+<title>무료 체험 — 쿠팡 정산 대조·주문 파일·CS 문의·예약 대장 직접 돌려보기 (올린 파일 전송 없음)</title>
 <meta name="description" content="쿠팡 주문 상세·정산서, 정산 CSV, 예약 대장, CS 문의를 올리면 브라우저 안에서 바로 미정산·차액·안내 대상·8유형 분류를 뽑아 결과 CSV로 내려받습니다. 설치·회원가입 없음, 파일은 서버로 전송되지 않습니다.">
 <link rel="canonical" href="https://no-office-work.github.io/try.html">
 <meta property="og:type" content="website">
@@ -408,7 +408,7 @@
         "CS·리뷰 8유형 분류와 답변 초안",
         "예약·안내 대상 추출과 문자 문구",
         "결과 CSV 내려받기",
-        "파일 서버 전송 없음"
+        "올린 파일은 서버로 전송되지 않음(페이지 조회수만 익명 집계)"
       ],
       "provider": {
         "@id": "https://no-office-work.github.io/#org"
@@ -449,16 +449,16 @@ html{scroll-padding-top:84px}
         <a class="btn p" href="#tools" data-goatcounter-click="try/sample-open" data-goatcounter-title="첫 화면 — 샘플로 바로 보기">샘플로 바로 보기</a>
         <a class="btn s" href="index.html#pricing" data-goatcounter-click="try/pricing-open" data-goatcounter-title="첫 화면 — 실제 세팅 49,000원">실제 세팅 49,000원</a>
       </div>
-      <p class="hnote">서버 전송 없음 · 회원가입 없음 · 결과 CSV 내려받기</p>
+      <p class="hnote"><b>올린 파일은 서버로 전송되지 않습니다</b> · 회원가입 없음 · 결과 CSV 내려받기<br><span style="font-size:12px;opacity:.75">페이지 조회수만 익명으로 셉니다(파일·금액·파일명은 전송 안 함).</span></p>
     </div>
 
     <aside class="proof" aria-label="샘플 실행 결과 예시">
-      <div class="ptop"><span class="live" aria-hidden="true"></span>샘플 ① 쿠팡 위탁 · 주문 15건</div>
-      <div class="pnum"><b>5</b><span>건 확인 필요</span></div>
-      <p class="psub">미정산 의심 1건 · 차액 2건 <b>11,804원</b></p>
-      <div class="pbar"><i style="width:33%"></i></div>
-      <div class="plegend"><span>확인 필요 없음 10</span><span class="w">확인 필요 5</span></div>
-      <p class="pfoot">아래 샘플 ①을 실제로 돌린 결과입니다 (가상 데이터).</p>
+      <div class="ptop"><span class="live" aria-hidden="true"></span>샘플 ① 쿠팡 위탁 · 주문 <span id="heroOrders">15</span>건</div>
+      <div class="pnum"><b id="heroFlags">4</b><span>건 확인 필요</span></div>
+      <p class="psub" id="heroSub">미정산 의심 1건 · 차액 1건 <b>3,000원</b></p>
+      <div class="pbar"><i id="heroBar" style="width:27%"></i></div>
+      <div class="plegend"><span id="heroOk">확인 필요 없음 11</span><span class="w" id="heroNeed">확인 필요 4</span></div>
+      <p class="pfoot">아래 샘플 ①을 <b>지금 이 화면에서</b> 돌린 결과입니다 (가상 데이터).</p>
     </aside>
   </div>
 </header>
@@ -502,7 +502,7 @@ html{scroll-padding-top:84px}
       </label>
     </div>
     <p class="tiny" id="fileNote1">엑셀은 <b>CSV로 저장</b>한 뒤 올려 주세요. 첫 줄이 열 이름이면 자동으로 맞춥니다.</p>
-    <p class="tiny">스마트스토어 파일은 금액 열을 <b>상품금액(배송비 별도)</b>으로 맞추면 Npay 과금 기준(상품금액+배송비)이 그대로 맞습니다. <b>결제금액(배송비 포함)</b> 열만 있으면 배송비를 그대로 맞춰 두세요 — 알아서 빼고 계산합니다.</p>
+    <p class="tiny">스마트스토어 파일은 금액 열을 <b>상품금액(배송비 별도)</b>으로 맞추면 Npay 과금 기준(상품금액+배송비)이 그대로 맞습니다. <b>결제금액(배송비 포함)</b> 열만 있으면 배송비를 그대로 맞춰 두세요 — 알아서 빼고 계산합니다. 쿠팡 파일은 <b>판매액</b> 열을 금액으로 잡고, 배송비가 따로 있으면 정산에 더해 계산합니다(배송비 3%+VAT 수수료 반영).</p>
     <div id="msg1"></div>
 
     <div id="res1" class="hidden">
@@ -528,9 +528,23 @@ html{scroll-padding-top:84px}
           <option value="2.563">중소1 2.563%</option>
           <option value="2.728">중소2 2.728%</option>
           <option value="3.003">중소3 3.003%</option>
-          <option value="3.63" selected>일반 3.630% (기본)</option>
+          <option value="3.63" selected>일반 3.630% (샘플 기준·영세 1.947%가 대부분)</option>
         </select>
         <span class="tiny" style="margin:0">내 등급은 스마트스토어센터 &gt; 정산관리 &gt; 정산 내역의 <b>나의 수수료 정보</b>에서 확인합니다.</span>
+      </div>
+      <div class="row">
+        <label class="muted" for="basisSel1" style="margin:0">정산 방식</label>
+        <select id="basisSel1" style="width:auto;min-width:230px;max-width:100%">
+          <option value="auto" selected>자동 — 정산금액을 보고 판단 (권장)</option>
+          <option value="weekly">주정산 70% — 쿠팡 위탁, 30%는 월 단위 유보</option>
+          <option value="monthly">월정산 100% — 스마트스토어·11번가</option>
+        </select>
+        <span class="tiny" style="margin:0">쿠팡 위탁(로켓그로스)은 <b>주정산 70%</b>가 먼저 들어오고 30%는 나중에 들어옵니다. 자동은 70%로 들어온 줄을 <b>정상(30% 유보)</b>으로 봅니다.</span>
+      </div>
+      <div class="row">
+        <label class="muted" for="rateIn1" style="margin:0">수수료율 직접 입력 (%)</label>
+        <input id="rateIn1" type="number" min="0" max="60" step="0.01" inputmode="decimal" placeholder="비우면 자동" style="width:auto;min-width:150px">
+        <span class="tiny" style="margin:0">카테고리 요율이 가정값과 다르면(예: 가전 7.8%, 패션 10.5%) 내 요율을 넣으세요. 넣으면 <b>이 요율 하나로</b> 계산합니다 — 스마트스토어는 Npay까지 더한 실효 요율(예: 6.63%)을 넣으세요.</span>
       </div>
 
       <div class="secrow"><h3>확인이 필요한 행</h3><span class="muted" id="flagCount1"></span></div>
@@ -856,7 +870,7 @@ html{scroll-padding-top:84px}
 
     <p class="fineprint">
       단품 9,900원 · 재고 59,000원 · 쿠팡 정산 49,000원(<a href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="try/kmong-pay" data-goatcounter-title="크몽 결제">크몽 결제</a>)도 있습니다.
-      세금계산서는 발행할 수 없고(간이과세 사업자), 현금영수증(지출증빙)을 입금 확인 후 발행합니다.
+      직전연도 공급대가 4,800만원 미만 간이과세자라 세금계산서 발급 대상이 아니고, 현금영수증(지출증빙)을 입금 확인 후 발행합니다.
     </p>
   </div>
 </section>
@@ -879,8 +893,11 @@ html{scroll-padding-top:84px}
     <a href="guides/coupang-settlement-check.html">쿠팡 정산 확인 7단계</a>
     <a href="guides/inventory-excel.html">재고 엑셀 기준 3개</a>
     <a href="guides/sheet-automation-first-step.html">구글시트 첫 자동화</a>
+  
+    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+  
+    <p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
   </div>
-<p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
 </footer>
 
 <script>
@@ -1134,7 +1151,8 @@ html{scroll-padding-top:84px}
     channel: ['채널','판매처','판매채널','마켓','스토어','사이트','channel','platform'],
     product: ['상품명','상품이름','품명','품목명','상품','product','item'],
     qty:     ['주문수량','수량','개수','qty','quantity'],
-    amount:  ['총결제금액','결제금액','주문금액','판매금액','상품금액','결제액','매출','총금액','amount','sales','total','판매가','실결제금액'],
+    /* '판매액'은 쿠팡 윙 매출내역 상세의 대표 열 이름이라 반드시 넣는다(2026-12-15) */
+    amount:  ['총결제금액','결제금액','주문금액','판매금액','판매액','상품금액','결제액','매출액','매출','총금액','총판매금액','amount','sales','total','판매가','실결제금액'],
     ship:    ['배송비','초기배송비','배송료','배송비용','shipping','delivery'],
     settle:  ['정산예정금액','정산금액','정산액','입금금액','입금액','지급액','정산','settlement','payout'],
     status:  ['주문상태','진행상태','상태','status'],
@@ -1180,7 +1198,73 @@ html{scroll-padding-top:84px}
     return out;
   }
 
-  var S1 = { headers: [], rows: [], map: {}, fileName: '', out: null, sampleKey: '', ch: '', chOverride: '', chDetected: '' };
+  /* table = 파일 전체(머리글 후보 포함), headerRow = 실제 열 이름으로 쓴 행 번호(0부터).
+     mode = 정산 방식(auto·weekly 70%·monthly 100%), rateOverride = 직접 입력한 수수료율(0~1, 없으면 null) */
+  var S1 = { table: [], headerRow: 0, headers: [], rows: [], map: {}, fileName: '', out: null, sampleKey: '', ch: '', chOverride: '', chDetected: '', mode: 'auto', rateOverride: null };
+
+  /* ── 머리글 행 찾기 (2026-12-15) ──────────────────────────────────
+     판매자센터에서 내려받은 정산서는 위쪽에 "정산기간 2026-11-01 ~ 11-30" 같은
+     제목 행이 있는 경우가 흔하고, CSV로 저장해도 그 행이 첫 줄로 남는다.
+     예전에는 첫 줄을 무조건 열 이름으로 써서, 그런 파일은 금액 열을 못 찾고
+     '읽은 열 맞추기' 선택지까지 제목 문자열이 되어 손쓸 수 없었다.
+     상위 10행 중 열 이름이 2개 이상 맞는 행을 머리글로 채택한다. */
+  var HEADER_WEIGHT = { amount: 3, order: 2, settle: 2, ship: 1, status: 1, channel: 1, product: 1, qty: 1, date: 1, fee: 1 };
+  function rowHeaders(table, idx){
+    return (table[idx] || []).map(function(h){ return String(h === undefined || h === null ? '' : h).trim(); });
+  }
+  function headerScore(map){
+    var score = 0, n = 0;
+    Object.keys(HEADER_WEIGHT).forEach(function(k){
+      if (map[k] !== undefined && map[k] >= 0){ score += HEADER_WEIGHT[k]; n++; }
+    });
+    return { score: score, n: n };
+  }
+  function detectHeader(table){
+    var best = null, limit = Math.min(table.length, 10);
+    for (var i = 0; i < limit; i++){
+      var hs = rowHeaders(table, i);
+      var map = autoMap(hs);
+      var sc = headerScore(map);
+      if (sc.n < 2) continue;                       /* 열 이름이 2개 미만이면 머리글이 아니다 */
+      if (!best || sc.score > best.score){ best = { idx: i, headers: hs, map: map, score: sc.score }; }
+    }
+    if (!best){
+      var hs0 = rowHeaders(table, 0);
+      return { idx: 0, headers: hs0, map: autoMap(hs0), score: 0 };
+    }
+    return best;
+  }
+  function isBlankRow(r){
+    for (var i = 0; i < (r || []).length; i++){
+      if (String(r[i] === undefined || r[i] === null ? '' : r[i]).trim() !== '') return false;
+    }
+    return true;
+  }
+
+  /* 100% 기준 정산대상액(수수료만 뺀 금액). 정산율(70%·100%)은 이 값에 곱해 비교한다. */
+  function baseOf(rec, headers, map, amtHasShip){
+    if (!isNaN(rec.amount) && rec.amount > 0 && isSmartstore(rec.channel) && rec.feeRate === null && S1.rateOverride === null){
+      /* 스마트스토어 수수료는 두 줄 — 판매수수료 3%(상품금액만) + Npay(상품금액+배송비, 등급별)
+         금액 열이 '결제금액'(배송비 포함)이면 배송비를 빼서 상품금액을 되돌린다 */
+      var goods = amtHasShip ? Math.max(0, rec.amount - rec.ship) : rec.amount;
+      var npayBase = amtHasShip ? rec.amount : (rec.amount + rec.ship);
+      rec.salesFee = Math.round(goods * rec.rate);
+      rec.npayFee = Math.round(npayBase * NPAY.rate / 100);
+      rec.rateSrc = '판매 ' + pctOf(rec.rate) + '% + Npay ' + NPAY.rate + '%';
+      return rec.amount + (amtHasShip ? 0 : rec.ship) - rec.salesFee - rec.npayFee;
+    }
+    if (isNaN(rec.amount)) return null;
+    var base = rec.amount * (1 - rec.rate);
+    /* 쿠팡은 고객이 낸 배송비도 정산에 들어오고, 그 배송비에 3%(+VAT=3.3%) 수수료가 붙는다.
+       금액 열이 '결제금액'(배송비 포함)이면 이미 들어 있으니 더하지 않는다. 11번가·자사몰은
+       정산서 구조상 배송비가 따로 오므로 더하지 않는다. */
+    if (!amtHasShip && /쿠팡/.test(rec.channel)) base += rec.ship * (1 - 0.033);
+    return Math.round(base);
+  }
+  function pctOf(r){
+    var s = (r * 100).toFixed(2);
+    return s.replace(/0+$/, '').replace(/\.$/, '');
+  }
 
   function analyze(){
     var map = S1.map, rows = S1.rows, headers = S1.headers;
@@ -1190,17 +1274,19 @@ html{scroll-padding-top:84px}
     var feeHeader = (map.fee !== undefined && map.fee >= 0) ? String(headers[map.fee] || '') : '';
     var feeIsRate = !feeHeader ? false : /율|rate|%|요율/.test(feeHeader);
     var cs = csCols(headers);
+    var amtHasShip = /결제금액|총결제|총금액/.test(normHeader(headers[map.amount] || ''));
     var sigSeen = {}, orderSeen = {};
     var dupCount = 0, dupExcluded = 0, multiCount = 0;
     var valid = [], canceled = [], missingRows = [], pendingRows = [];
 
-    rows.forEach(function(r){
+    rows.forEach(function(r, ri){
+      if (isBlankRow(r)) return;
       var status = String(get(r,'status')).trim();
       var csText = cs.map(function(i){ return String(r[i] === undefined ? '' : r[i]).trim(); }).join(' ');
       var fullStatus = (status + ' ' + csText).trim();
       var amt = toNum(get(r,'amount'));
       var rec = {
-        raw: r,
+        rowIdx: ri, raw: r,
         order: String(get(r,'order')).trim(),
         date: String(get(r,'date')).trim(),
         channel: String(get(r,'channel')).trim() || S1.chOverride || S1.ch || '기타',
@@ -1210,45 +1296,33 @@ html{scroll-padding-top:84px}
         ship: (function(sv){ return isNaN(sv) ? 0 : sv; })(toNum(get(r,'ship'))),
         settle: toNum(get(r,'settle')),
         status: status,
-        feeRate: null, rateSrc: '', expected: null, diff: null,
+        feeRate: null, rateSrc: '', rate: 0, base: null, expected: null, diff: null,
+        ratio: 1, split: false,
         flags: [], dup: false, multi: false, kind: ''
       };
 
       if (/취소|반품|환불/.test(fullStatus)) { rec.kind = '취소·반품'; canceled.push(rec); return; }
 
-      /* 중복: 같은 주문·같은 금액·같은 상품 = 재다운로드 중복 / 같은 주문·다른 상품 = 품목 분리 */
-      var sig = [rec.order, rec.amount, rec.product, rec.qty].join('|');
+      /* 중복: 같은 주문·같은 날·같은 금액·같은 상품·같은 정산금액 = 재다운로드 중복.
+         정산금액이 다르면 주정산 70%와 잔금 30%처럼 회차가 나뉜 줄이므로 중복이 아니다. */
+      var sig = [rec.order, rec.date, rec.amount, rec.product, rec.qty, rec.settle, rec.status].join('|');
       if (rec.order){
         if (sigSeen[sig]){ rec.dup = true; dupCount++; }
-                  else { sigSeen[sig] = true; }
+        else { sigSeen[sig] = true; }
         if (orderSeen[rec.order] && !rec.dup){ rec.multi = true; multiCount++; }
         orderSeen[rec.order] = true;
       }
 
       var feeRaw = toNum(get(r,'fee'));
       if (!isNaN(feeRaw)){
-        if (feeIsRate){ rec.feeRate = feeRaw > 1 ? feeRaw / 100 : feeRaw; rec.rateSrc = '파일 수수료율'; }
-        else if (amt > 0){ rec.feeRate = feeRaw / amt; rec.rateSrc = '파일 수수료금액'; }
+        if (feeIsRate){ rec.feeRate = Math.min(0.6, Math.max(0, feeRaw > 1 ? feeRaw / 100 : feeRaw)); rec.rateSrc = '파일 수수료율'; }
+        else if (amt > 0){ rec.feeRate = Math.min(0.6, Math.max(0, feeRaw / amt)); rec.rateSrc = '파일 수수료금액'; }
       }
-      rec.rate = (rec.feeRate !== null) ? Math.min(0.6, Math.max(0, rec.feeRate)) : rateOf(rec.channel);
+      if (S1.rateOverride !== null){ rec.rate = S1.rateOverride; rec.rateSrc = '직접 입력'; }
+      else if (rec.feeRate !== null){ rec.rate = rec.feeRate; }
+      else { rec.rate = rateOf(rec.channel); }
       if (!rec.rateSrc) rec.rateSrc = '채널 가정';
-      if (!isNaN(rec.amount)){
-        if (isSmartstore(rec.channel) && rec.feeRate === null){
-          /* 스마트스토어 수수료는 두 줄 — 판매수수료 3%(상품금액만) + Npay(상품금액+배송비, 등급별)
-             금액 열이 '결제금액'(배송비 포함)이면 배송비를 빼서 상품금액을 되돌린다 */
-          var ah = normHeader(headers[map.amount] || '');
-          var inclShip = /결제금액|총결제|총금액/.test(ah);
-          var goods = inclShip ? Math.max(0, rec.amount - rec.ship) : rec.amount;
-          var npayBase = inclShip ? rec.amount : (rec.amount + rec.ship);
-          rec.salesFee = Math.round(goods * rec.rate);
-          rec.npayFee = Math.round(npayBase * NPAY.rate / 100);
-          rec.expected = rec.amount + (inclShip ? 0 : rec.ship) - rec.salesFee - rec.npayFee;
-          rec.rateSrc = '판매 3% + Npay ' + NPAY.rate + '%';
-        } else {
-          rec.expected = rec.amount * (1 - rec.rate);
-        }
-      }
-      if (!isNaN(rec.amount) && !isNaN(rec.settle)) rec.diff = rec.settle - rec.expected;
+      if (!isNaN(rec.amount)) rec.base = baseOf(rec, headers, map, amtHasShip);
 
       if (isNaN(rec.amount)) rec.flags.push({ level: 1, text: '금액 읽기 실패' });
       else if (rec.amount === 0) rec.flags.push({ level: 1, text: '결제금액 0원' });
@@ -1266,32 +1340,117 @@ html{scroll-padding-top:84px}
           }
         } else if (rec.settle === 0){
           rec.flags.push({ level: 1, text: '정산 0원' });
-        } else {
-          var tol = Math.max(100, rec.expected * 0.005);
-          if (Math.abs(rec.diff) > tol){
-            rec.kind = '차액';
-            rec.flags.push({ level: 2, text: '차액 ' + (rec.diff > 0 ? '+' : '−') + fmt(Math.abs(rec.diff)) + '원' });
-          }
         }
       }
+
       if (rec.dup){ rec.flags.push({ level: 3, text: '같은 행 중복(재다운로드 의심)' }); dupExcluded++; }
       else if (rec.multi){ rec.flags.push({ level: 3, text: '같은 주문번호 · 품목 분리' }); }
       valid.push(rec);
     });
 
-    var counted = valid.filter(function(r){ return !r.dup; });
-    var sum = { amount: 0, settle: 0, expected: 0, settleRows: 0, missingAmt: 0, diffRows: 0, diffAmt: 0 };
-    counted.forEach(function(r){
-      if (!isNaN(r.amount)) sum.amount += r.amount;
-      var hasSettle = !isNaN(r.settle) && r.settle !== 0;
-      if (hasSettle){
-        sum.settle += r.settle;
-        sum.settleRows++;
-        if (!isNaN(r.expected)) sum.expected += r.expected;
-        if (r.kind === '차액'){ sum.diffRows++; sum.diffAmt += Math.abs(r.diff); }
+    /* ── 주문번호별로 묶어 정산율을 본다 (2026-12-15) ──────────────────
+       쿠팡 위탁(로켓그로스)은 주정산 70%가 먼저 들어오고 30%는 월 단위로 뒤에 들어온다.
+       행 단위로 100%를 기대하면 정상 지급이 전부 '차액'으로 보이고, 같은 주문의
+       70%·30% 두 줄은 '중복'으로 사라진다. 그래서 정산금액이 있는 행을 주문별로 합쳐
+       그 합계를 100%(또는 70%) 기대치와 비교하고, 회차가 나뉜 줄은 '회차 분리'로 남긴다. */
+    var groups = {}, gKeys = [];
+    valid.forEach(function(rec){
+      if (rec.dup) return;
+      var key = rec.order || ('#row' + rec.rowIdx);
+      var g = groups[key];
+      if (!g){
+        g = groups[key] = { key: key, order: rec.order, recs: [], settle: 0, baseS: 0, rowsWithSettle: 0,
+                            items: {}, exp: 0, diff: 0, ratio: 1, week70: false, diffRow: false, multiSettle: false };
+        gKeys.push(key);
+      }
+      g.recs.push(rec);
+      if (!isNaN(rec.settle) && rec.base !== null && !isNaN(rec.base)){
+        g.settle += rec.settle; g.rowsWithSettle++;
+        /* 같은 상품·같은 금액이 70%·30% 회차로 두 번 오면 판매금액은 한 번만 센다.
+           품목이 다르면(같은 주문번호의 품목 분리) 각각 더한다. */
+        var itemSig = [rec.amount, rec.product, rec.qty].join('|');
+        if (!g.items[itemSig]){ g.items[itemSig] = true; g.baseS += rec.base; }
       }
     });
-    missingRows.forEach(function(r){ sum.missingAmt += r.amount; });
+
+    var mode = S1.mode || 'auto';
+    var week70Rows = 0;
+    gKeys.forEach(function(k){
+      var g = groups[k];
+      if (!g.rowsWithSettle) return;
+      var ratio = 1;
+      if (mode === 'weekly') ratio = 0.7;
+      else if (mode === 'monthly') ratio = 1;
+      else {
+        var r = g.baseS > 0 ? g.settle / g.baseS : 1;
+        if (Math.abs(r - 0.7) <= 0.02) ratio = 0.7;
+        else if (Math.abs(r - 1) <= 0.02) ratio = 1;
+        else ratio = (Math.abs(r - 0.7) < Math.abs(r - 1)) ? 0.7 : 1;
+      }
+      var expG = Math.round(g.baseS * ratio);
+      var diffG = g.settle - expG;
+      var tol = Math.max(100, expG * 0.005);
+      g.exp = expG; g.diff = diffG; g.ratio = ratio;
+
+      var settleRecs = g.recs.filter(function(x){ return !isNaN(x.settle) && x.settle !== 0; });
+      settleRecs.forEach(function(x){ x.ratio = ratio; });
+      g.multiSettle = settleRecs.length > 1;
+      var main = settleRecs[0] || null;
+      if (settleRecs.length > 1){
+        settleRecs.sort(function(a, b){ return b.settle - a.settle; });
+        main = settleRecs[0];
+        var rest = 0;
+        for (var i = 1; i < settleRecs.length; i++){
+          var x = settleRecs[i];
+          x.expected = x.settle;
+          x.diff = 0;
+          x.split = true;
+          x.kind = '회차 분리';
+          /* 회차가 나뉜 줄은 합계에 그대로 넣고, 표에는 '회차 분리'로만 남긴다.
+             차액이 있으면 아래에서 가장 큰 행에 '(같은 주문 N행 합산 기준)'으로 한 번만 붙인다. */
+          x.flags = x.flags.filter(function(f){ return f.text.indexOf('품목 분리') < 0; });
+          rest += x.settle;
+        }
+        main.expected = Math.max(0, expG - rest);
+        main.diff = main.settle - main.expected;
+        if (main.kind === '') main.kind = '회차 분리';
+      } else if (main){
+        main.expected = Math.round(main.base * ratio);
+        main.diff = main.settle - main.expected;
+      }
+
+      if (main){
+        if (Math.abs(diffG) <= tol){
+          if (ratio === 0.7){
+            week70Rows += settleRecs.length;
+            g.week70 = true;
+            if (!g.multiSettle && main.kind === '') main.kind = '주정산 70%';
+          }
+        } else {
+          g.week70 = false;
+          main.kind = '차액';
+          main.flags = main.flags.filter(function(f){ return f.text.indexOf('차액') !== 0; });
+          main.flags.push({ level: 2, text: '차액 ' + (diffG > 0 ? '+' : '−') + fmt(Math.abs(diffG)) + '원' +
+            (settleRecs.length > 1 ? ' (같은 주문 ' + settleRecs.length + '행 합산 기준)' : '') });
+          g.diffRow = true;
+        }
+      }
+    });
+
+    var counted = valid.filter(function(r){ return !r.dup; });
+    var sum = { amount: 0, settle: 0, expected: 0, settleRows: 0, missingAmt: 0, diffRows: 0, diffAmt: 0, week70Rows: 0, splitRows: 0, week70Amt: 0 };
+    counted.forEach(function(r){ if (!isNaN(r.amount)) sum.amount += r.amount; });
+    gKeys.forEach(function(k){
+      var g = groups[k];
+      if (!g.rowsWithSettle) return;
+      sum.settle += g.settle;
+      sum.expected += g.exp;
+      sum.settleRows += g.rowsWithSettle;
+      if (g.diffRow){ sum.diffRows++; sum.diffAmt += Math.abs(g.diff); }
+      if (g.week70 && !g.diffRow){ sum.week70Rows += g.rowsWithSettle; sum.week70Amt += g.settle; }
+    });
+    counted.forEach(function(r){ if (r.split) sum.splitRows++; });
+    missingRows.forEach(function(r){ if (!isNaN(r.amount)) sum.missingAmt += r.amount; });
 
     var flags = valid.filter(function(r){ return r.flags.length; });
     flags.sort(function(a, b){
@@ -1307,7 +1466,8 @@ html{scroll-padding-top:84px}
       missCount: missingRows.length, pendingCount: pendingRows.length,
       missingRows: missingRows, pendingRows: pendingRows,
       hasSettleCol: hasSettleCol, hasAmtCol: hasAmtCol, feeIsRate: feeIsRate, feeHeader: feeHeader,
-      hasNpay: counted.some(function(r){ return isSmartstore(r.channel) && r.feeRate === null; })
+      mode: mode, rateOverride: S1.rateOverride,
+      hasNpay: counted.some(function(r){ return isSmartstore(r.channel) && r.feeRate === null && S1.rateOverride === null; })
     };
   }
 
@@ -1315,6 +1475,15 @@ html{scroll-padding-top:84px}
     var box = $('#map1');
     if (!S1.headers.length){ box.innerHTML = ''; return; }
     var html = '';
+    if (S1.table.length > 1){
+      var lim = Math.min(S1.table.length, 10);
+      html += '<div><label>머리글 행</label><select data-head="1">';
+      for (var hi = 0; hi < lim; hi++){
+        var prev = rowHeaders(S1.table, hi).filter(function(x){ return x; }).join(' · ').slice(0, 28);
+        html += '<option value="' + hi + '"' + (hi === S1.headerRow ? ' selected' : '') + '>' + (hi + 1) + '행' + (prev ? ' — ' + esc(prev) : ' (빈 줄)') + '</option>';
+      }
+      html += '</select></div>';
+    }
     ['amount','ship','settle','status','order','channel','product','qty','date','fee'].forEach(function(f){
       var cur = S1.map[f];
       html += '<div><label>' + FIELD_LABEL[f] + (f === 'amount' ? ' *' : '') + '</label><select data-map="' + f + '">';
@@ -1328,10 +1497,22 @@ html{scroll-padding-top:84px}
     box.innerHTML = html;
     Array.prototype.forEach.call(box.querySelectorAll('select'), function(sel){
       sel.addEventListener('change', function(){
+        if (sel.getAttribute('data-head')){ applyHeader(parseInt(sel.value, 10)); return; }
         S1.map[sel.getAttribute('data-map')] = parseInt(sel.value, 10);
         render1();
       });
     });
+  }
+
+  /* 머리글 행을 손으로 바꿨을 때 — 열 이름만 다시 잡고 데이터는 그 아래부터 쓴다 */
+  function applyHeader(idx){
+    if (!S1.table.length) return;
+    idx = Math.max(0, Math.min(idx || 0, Math.min(S1.table.length, 10) - 1));
+    S1.headerRow = idx;
+    S1.headers = rowHeaders(S1.table, idx);
+    S1.rows = S1.table.slice(idx + 1);
+    S1.map = autoMap(S1.headers);
+    render1();
   }
 
   function flagClass(l){ return l === 1 ? 's1' : (l === 2 ? 's2' : 's3'); }
@@ -1344,12 +1525,12 @@ html{scroll-padding-top:84px}
 
     if (!o.valid.length){
       $('#kpi1').innerHTML = '';
-      $('#tbl1').innerHTML = '<div style="padding:16px" class="muted">읽을 수 있는 주문 행이 없습니다. 첫 줄이 열 이름인지, 금액 열이 맞는지 확인해 주세요.</div>';
+      $('#tbl1').innerHTML = '<div style="padding:16px" class="muted">읽을 수 있는 주문 행이 없습니다. 첫 줄이 열 이름인지, 금액 열이 맞는지 확인해 주세요. 엑셀 위쪽에 제목 행이 있으면 <b>머리글 행</b>을 바꾸거나 그 행을 지우고 다시 저장하세요.</div>';
       renderMap();
       return;
     }
     if (o.map.amount === undefined || o.map.amount < 0){
-      $('#msg1').innerHTML = '<div class="note err" style="margin-top:12px"><b>금액 열을 찾지 못했습니다.</b> 아래 <b>‘읽은 열 맞추기’</b>에서 <b>주문금액</b> 열을 직접 골라 주세요.</div>';
+      $('#msg1').innerHTML = '<div class="note err" style="margin-top:12px"><b>금액 열을 찾지 못했습니다.</b> 아래 <b>‘읽은 열 맞추기’</b>에서 <b>주문금액</b> 열을 직접 골라 주세요. 열 이름이 위쪽 제목 행에 밀렸다면 <b>머리글 행</b>을 바꿔 보세요.</div>';
     }
 
     $('#kpi1').innerHTML =
@@ -1358,7 +1539,7 @@ html{scroll-padding-top:84px}
       '<div class="kpi"><div class="l">주문 금액 합계</div><div class="v">' + fmt(o.sum.amount) + '<small>원</small></div>' +
         '<div class="n">부가세 포함 금액 기준</div></div>' +
       '<div class="kpi hl"><div class="l">정산 금액 합계</div><div class="v">' + fmt(o.sum.settle) + '<small>원</small></div>' +
-        '<div class="n">' + (o.hasSettleCol ? ('같은 행의 예상(가정) ' + fmt(o.sum.expected) + '원' + (o.hasNpay ? ' · 판매 3%+Npay ' + NPAY.rate + '%' : '')) : '정산금액 열이 없는 파일입니다') + '</div></div>' +
+        '<div class="n">' + (o.hasSettleCol ? ('주문별 기대(가정) ' + fmt(o.sum.expected) + '원' + (o.sum.week70Rows ? ' · 주정산 70% ' + fmt(o.sum.week70Rows) + '행은 30% 유보' : '') + (o.hasNpay ? ' · 판매 3%+Npay ' + NPAY.rate + '%' : '')) : '정산금액 열이 없는 파일입니다') + '</div></div>' +
       '<div class="kpi warn"><div class="l">확인 필요 행</div><div class="v">' + fmt(o.flags.length) + '<small>건</small></div>' +
         '<div class="n">미정산 의심 ' + fmt(o.missCount) + '건 ' + fmt(o.sum.missingAmt) + '원 · 차액 ' + fmt(o.sum.diffRows) + '건 ' + fmt(o.sum.diffAmt) + '원</div>' +
         '<div class="kbar"><i style="width:' + Math.round(o.flags.length / Math.max(1, o.counted.length) * 100) + '%"></i></div></div>';
@@ -1366,13 +1547,17 @@ html{scroll-padding-top:84px}
     var ch = [];
     ch.push('<span class="chip">읽은 행 <b>' + fmt(o.valid.length + o.canceled.length) + '</b></span>');
     if (o.dupExcluded) ch.push('<span class="chip">합계에서 뺀 중복 <b>' + fmt(o.dupExcluded) + '행</b></span>');
-    if (o.multiCount) ch.push('<span class="chip">품목 분리 <b>' + fmt(o.multiCount) + '행</b></span>');
+    if (o.multiCount) ch.push('<span class="chip">같은 주문 여러 줄 <b>' + fmt(o.multiCount) + '행</b></span>');
+    if (o.sum.splitRows) ch.push('<span class="chip">회차 분리(70%·30%) <b>' + fmt(o.sum.splitRows) + '행</b>' + (o.sum.week70Rows ? ' — 유보 30%는 정상' : '') + '</span>');
+    if (o.sum.week70Rows) ch.push('<span class="chip">주정산 70% <b>' + fmt(o.sum.week70Rows) + '행</b> — 30% 유보(정상)</span>');
+    ch.push('<span class="chip">정산 방식 <b>' + (o.mode === 'weekly' ? '주정산 70%' : (o.mode === 'monthly' ? '월정산 100%' : '자동')) + '</b></span>');
     ch.push('<span class="chip">정산금액이 있는 행 <b>' + fmt(o.sum.settleRows) + '</b></span>');
     if (o.pendingCount) ch.push('<span class="chip">정산 전(배송중) <b>' + fmt(o.pendingCount) + '행</b></span>');
     ch.push('<span class="chip">금액 열 <b>' + esc(S1.headers[o.map.amount] || '—') + '</b></span>');
     if (o.hasSettleCol) ch.push('<span class="chip">정산 열 <b>' + esc(S1.headers[o.map.settle] || '—') + '</b></span>');
     else ch.push('<span class="chip">정산금액 열 없음 — 합계만 계산</span>');
     if (o.feeHeader) ch.push('<span class="chip">수수료 근거 <b>' + (o.feeIsRate ? '파일 수수료율' : '파일 수수료금액') + '</b></span>');
+    else if (o.rateOverride !== null) ch.push('<span class="chip">수수료 근거 <b>직접 입력 ' + pctOf(o.rateOverride) + '%</b></span>');
     else if (o.hasNpay) ch.push('<span class="chip">수수료 근거 <b>판매 3% + Npay ' + NPAY.rate + '%</b>' + (S1.chOverride ? ' (선택값)' : (S1.chDetected ? ' — ' + esc(S1.chDetected) + '으로 스마트스토어 인식' : '')) + '</span>');
     else if (S1.chOverride) ch.push('<span class="chip">수수료 근거 <b>선택값 — ' + esc(S1.chOverride) + '</b></span>');
     else ch.push('<span class="chip">수수료 근거 <b>채널 가정값</b></span>');
@@ -1381,7 +1566,7 @@ html{scroll-padding-top:84px}
     $('#flagCount1').textContent = o.flags.length ? ('— ' + o.flags.length + '건 (위에서부터 볼 순서)') : '— 없습니다';
 
     if (!o.flags.length){
-      $('#tbl1').innerHTML = '<div style="padding:16px" class="muted">확인이 필요한 행이 없습니다. (금액이 비었거나, 정산과 예상이 0.5% 이상 어긋난 행만 뽑습니다)</div>';
+      $('#tbl1').innerHTML = '<div style="padding:16px" class="muted">확인이 필요한 행이 없습니다. (금액이 비었거나, 정산과 기대가 0.5% 이상 어긋난 행만 뽑습니다. 주정산 70%로 들어온 줄은 30% 유보로 보고 정상 처리합니다)</div>';
     } else {
       var rowsHtml = o.flags.slice(0, 200).map(function(r){
         var why = r.flags.map(function(f){ return '<span class="why ' + flagClass(f.level) + '">' + esc(f.text) + '</span>'; }).join(' ');
@@ -1453,15 +1638,18 @@ html{scroll-padding-top:84px}
   }
 
   function loadOrdersText(text, name, sampleIdx){
-    var table = parseDelimited(text);
+    var table = parseDelimited(text).filter(function(r){ return !isBlankRow(r); });
     if (table.length < 2){
       $('#msg1').innerHTML = '<div class="note err" style="margin-top:12px"><b>읽을 내용이 없습니다.</b> 머리글 1줄 + 데이터 1줄 이상이 필요합니다.</div>';
       return;
     }
-    var headers = table[0].map(function(h){ return String(h).trim(); });
-    S1.headers = headers;
-    S1.rows = table.slice(1);
-    S1.map = autoMap(headers);
+    S1.table = table;
+    var det = detectHeader(table);
+    S1.headerRow = det.idx;
+    S1.headers = det.headers;
+    S1.rows = table.slice(det.idx + 1);
+    S1.map = det.map;
+    var headers = S1.headers;
     S1.fileName = name || '';
     S1.sampleKey = (sampleIdx === undefined) ? '' : ORDER_SAMPLES[sampleIdx].key;
     S1.ch = (sampleIdx === undefined) ? '' : (ORDER_SAMPLES[sampleIdx].ch || '');
@@ -1470,12 +1658,18 @@ html{scroll-padding-top:84px}
       /* 스마트스토어 주문내역의 고유 열 이름 — 채널 열이 없어도 판매 3%+Npay로 계산한다 */
       var hjoin = headers.map(normHeader).join('|');
       if (hjoin.indexOf('상품주문번호') >= 0){ S1.ch = '스마트스토어'; S1.chDetected = '상품주문번호 열'; }
+      /* 쿠팡 윙 매출내역·정산서 고유 열 이름 — 채널 열이 없어도 쿠팡으로 보고 배송비까지 계산한다 */
+      else if (hjoin.indexOf('판매액') >= 0 || hjoin.indexOf('정산대상액') >= 0){ S1.ch = '쿠팡'; S1.chDetected = '판매액·정산대상액 열(쿠팡 윙)'; }
     }
     if (sampleIdx !== undefined){
       S1.chOverride = '';
       var rs = $('#rateSel1'); if (rs) rs.value = '';
+      S1.mode = 'auto'; var bs = $('#basisSel1'); if (bs) bs.value = 'auto';
+      S1.rateOverride = null; var ri = $('#rateIn1'); if (ri) ri.value = '';
     }
-    $('#fileNote1').innerHTML = '읽은 파일: <b>' + esc(name || '가상 샘플') + '</b> · ' + (S1.rows.length) + '행 · 열 ' + headers.length + '개. 모든 계산은 이 브라우저 안에서 끝났습니다.' + (name ? '<br>다른 파일로 바꾸려면 위의 <b>내 파일 올리기</b>를 다시 누르세요. 엑셀 파일은 CSV로 저장한 뒤 올리면 됩니다.' : '') + (S1.chDetected ? '<br>열 이름(<b>' + esc(S1.chDetected) + '</b>)으로 스마트스토어 파일임을 알아보고, 판매수수료 3% + Npay 수수료로 계산했습니다. 내 등급이 다르면 아래에서 바꾸세요.' : '');
+    $('#fileNote1').innerHTML = '읽은 파일: <b>' + esc(name || '가상 샘플') + '</b> · ' + (S1.rows.length) + '행 · 열 ' + headers.length + '개' +
+      (det.idx > 0 ? ' · 위쪽 제목 ' + det.idx + '행을 건너뛰고 <b>' + (det.idx + 1) + '행을 열 이름</b>으로 읽었습니다' : '') +
+      '. 모든 계산은 이 브라우저 안에서 끝났습니다.' + (name ? '<br>다른 파일로 바꾸려면 위의 <b>내 파일 올리기</b>를 다시 누르세요. 엑셀 파일은 CSV로 저장한 뒤 올리면 됩니다.' : '') + (S1.chDetected ? '<br>열 이름(<b>' + esc(S1.chDetected) + '</b>)으로 ' + (isSmartstore(S1.ch) ? '스마트스토어 파일임을 알아보고, 판매수수료 3% + Npay 수수료로 계산했습니다. 내 등급이 다르면 아래에서 바꾸세요.' : '쿠팡 파일임을 알아보고, 카테고리 요율(가정 10.8%+VAT)과 배송비 3% 수수료로 계산했습니다. 내 카테고리 요율이 다르면 <b>수수료율 직접 입력</b>에 넣으세요.') : '');
     Array.prototype.forEach.call(document.querySelectorAll('#samplebar1 .sbtn'), function(b, idx){
       b.setAttribute('aria-pressed', String(idx === sampleIdx));
     });
@@ -1525,6 +1719,15 @@ html{scroll-padding-top:84px}
   });
   $('#npaySel1').addEventListener('change', function(e){
     NPAY.rate = parseFloat(e.target.value) || 3.63;
+    if (S1.headers.length) render1();
+  });
+  $('#basisSel1').addEventListener('change', function(e){
+    S1.mode = e.target.value || 'auto';
+    if (S1.headers.length) render1();
+  });
+  $('#rateIn1').addEventListener('change', function(e){
+    var v = parseFloat(String(e.target.value).replace(/[^0-9.]/g, ''));
+    S1.rateOverride = (isFinite(v) && v > 0) ? Math.min(0.6, v / 100) : null;
     if (S1.headers.length) render1();
   });
   $('#btnDl1').addEventListener('click', download1);
@@ -2948,6 +3151,42 @@ html{scroll-padding-top:84px}
       if (f) readFile4(f, i === 0 ? 'orders' : 'settlement');
     });
   });
+
+  /* ── 첫 화면 숫자도 계산값으로 (2026-12-15) ────────────────────────
+     예전에는 hero의 5건·11,804원이 손으로 적은 값이었다. 계산 로직을 고치면
+     hero만 옛 숫자로 남아 서로 다른 말을 하게 되므로, 샘플 ①을 지금 계산해 채운다. */
+  function fillHero(){
+    var s0 = ORDER_SAMPLES[0];
+    var saved = { table: S1.table, headerRow: S1.headerRow, headers: S1.headers, rows: S1.rows, map: S1.map,
+                  ch: S1.ch, chOverride: S1.chOverride, chDetected: S1.chDetected,
+                  mode: S1.mode, rateOverride: S1.rateOverride };
+    var table = parseDelimited(s0.csv).filter(function(r){ return !isBlankRow(r); });
+    var det = detectHeader(table);
+    S1.table = table; S1.headerRow = det.idx; S1.headers = det.headers;
+    S1.rows = table.slice(det.idx + 1); S1.map = det.map;
+    S1.ch = s0.ch || ''; S1.chOverride = ''; S1.chDetected = '';
+    S1.mode = 'auto'; S1.rateOverride = null;
+    var o;
+    try { o = analyze(); } catch (e) { o = null; }
+    S1.table = saved.table; S1.headerRow = saved.headerRow; S1.headers = saved.headers; S1.rows = saved.rows;
+    S1.map = saved.map; S1.ch = saved.ch; S1.chOverride = saved.chOverride; S1.chDetected = saved.chDetected;
+    S1.mode = saved.mode; S1.rateOverride = saved.rateOverride;
+    if (!o || !o.counted.length) return;
+    var need = o.flags.length, total = o.counted.length;
+    var el = function(id, v){ var n = document.getElementById(id); if (n) n.textContent = v; };
+    el('heroOrders', fmt(total));
+    el('heroFlags', fmt(need));
+    var sub = document.getElementById('heroSub');
+    if (sub){
+      sub.innerHTML = '미정산 의심 ' + fmt(o.missCount) + '건 · 차액 ' + fmt(o.sum.diffRows) + '건 <b>' + fmt(o.sum.diffAmt) + '원</b>' +
+        (o.sum.week70Rows ? '<br>주정산 70% ' + fmt(o.sum.week70Rows) + '건은 30% 유보로 보고 정상 처리' : '');
+    }
+    var bar = document.getElementById('heroBar');
+    if (bar) bar.style.width = Math.round(need / Math.max(1, total) * 100) + '%';
+    el('heroOk', '확인 필요 없음 ' + fmt(Math.max(0, total - need)));
+    el('heroNeed', '확인 필요 ' + fmt(need));
+  }
+  fillHero();
 
   window.TRY_DEBUG = {
     classify: classify, analyze: analyze, loadOrdersText: loadOrdersText,

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>개인정보처리방침 | 업무 자동화 세팅</title>
+<meta name="description" content="업무 자동화 세팅(우아) 개인정보처리방침 — 받는 파일과 항목, 쓰는 목적, 결과 발송 후 7일 이내 파기, 제3자 제공 없음, 정보주체의 권리와 문의처.">
+<link rel="canonical" href="https://no-office-work.github.io/privacy.html">
+<meta name="robots" content="index,follow">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="개인정보처리방침 | 업무 자동화 세팅">
+<meta property="og:description" content="받는 파일과 항목, 쓰는 목적, 결과 발송 후 7일 이내 파기, 제3자 제공 없음.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:url" content="https://no-office-work.github.io/privacy.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="개인정보처리방침 | 업무 자동화 세팅">
+<meta name="twitter:description" content="받는 파일과 항목, 쓰는 목적, 결과 발송 후 7일 이내 파기, 제3자 제공 없음.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+
+<style>
+  :root{
+    --ink:#e9edf1; --body:#b7bfc9; --mute:#98a1ac;
+    --line:#232b34; --line2:#2f3843;
+    --tint:#10151a; --paper:#0b0d10; --card:#141a20;
+    --brand:#4ade80; --brand-ink:#08120c;
+    --r:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;background:var(--paper);scroll-padding-top:84px}
+  body{margin:0;background:var(--paper);color:var(--ink);line-height:1.75;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+  a{color:inherit}
+  nav{position:sticky;top:0;z-index:30;background:rgba(11,13,16,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+  .navin{max-width:940px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:12px 20px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.3px;text-decoration:none;font-size:15px}
+  .logo .sq{width:26px;height:26px;border-radius:8px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:14px;font-weight:900}
+  .navlinks{display:flex;gap:12px;margin-left:auto;flex-wrap:wrap}
+  .navlinks a{font-size:13.5px;color:var(--body);text-decoration:none;font-weight:600}
+  .navlinks a:hover,.navlinks a.on{color:var(--brand)}
+  .wrap{max-width:940px;margin:0 auto;padding:0 20px}
+  header{padding:44px 0 10px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0e1318,#0b0d10)}
+  header .kicker{color:var(--brand);font-size:13px;font-weight:800;letter-spacing:.4px;margin:0 0 8px}
+  header h1{margin:0 0 10px;font-size:clamp(26px,4vw,38px);line-height:1.28;letter-spacing:-1px}
+  header p{margin:0 0 18px;color:var(--body);font-size:15px}
+  main{padding:28px 0 60px}
+  h2{font-size:19px;margin:34px 0 10px;letter-spacing:-.4px}
+  h2:first-of-type{margin-top:8px}
+  p,li{color:var(--body);font-size:14.5px}
+  p{margin:0 0 10px}
+  ul,ol{margin:0 0 12px;padding-left:20px}
+  li{margin:0 0 6px}
+  b,strong{color:var(--ink)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:14px 0}
+  .card p:last-child,.card ul:last-child{margin-bottom:0}
+  .biz{display:grid;gap:6px;font-size:14px}
+  .biz div{display:flex;gap:10px;flex-wrap:wrap}
+  .biz span:first-child{color:var(--mute);min-width:110px}
+  .note{background:var(--tint);border:1px solid var(--line2);border-left:3px solid var(--brand);border-radius:10px;padding:14px 16px;margin:14px 0}
+  .note p{font-size:13.5px;margin:0}
+  .toc{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+  .toc a{font-size:12.5px;color:var(--body);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:5px 10px}
+  .toc a:hover{border-color:var(--brand);color:var(--brand)}
+  table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+  th{color:var(--mute);font-weight:700;font-size:12.5px}
+  footer{border-top:1px solid var(--line);background:var(--tint);padding:26px 0 40px;font-size:12.5px;color:var(--mute)}
+  footer .fin{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+  footer .fin b{color:var(--body)}
+  footer a{color:var(--body);text-decoration:none}
+  footer a:hover{color:var(--brand)}
+  .eff{color:var(--mute);font-size:12.5px;margin-top:26px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="/"><span class="sq">자</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a href="/">서비스 소개</a>
+      <a href="/try.html">무료 체험</a>
+      <a href="/margin.html">마진 계산기</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html" class="on">개인정보처리방침</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">개인정보처리방침</p>
+    <h1>받는 것은 최소로,<br>보관은 짧게 — 결과 보낸 뒤 7일</h1>
+    <p>주문·정산 파일을 받는 일을 하는 만큼, 무엇을 받고 언제 지우는지를 먼저 적어 두었습니다. 2026년 12월 15일 시행.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="toc">
+      <a href="#p1">1 받는 항목</a><a href="#p2">2 쓰는 목적</a><a href="#p3">3 보유 기간</a><a href="#p4">4 파기 방법</a>
+      <a href="#p5">5 제3자 제공·위탁</a><a href="#p6">6 무료 도구</a><a href="#p7">7 정보주체의 권리</a>
+      <a href="#p8">8 안전성 확보</a><a href="#p9">9 쿠키·통계</a><a href="#p10">10 보호책임자·문의</a>
+    </div>
+
+    <div class="note">
+      <p><b>한 줄 요약</b> — 결제와 결과 전달에 필요한 것만 받고(이메일 주소 + 가린 사본 파일), <b>결과를 발송한 뒤 7일 이내에 파기</b>하며, 제3자에게 넘기지 않습니다. 무료 계산기·체험 도구에 올린 파일은 서버로 전송되지 않습니다.</p>
+    </div>
+
+    <h2 id="p1">1. 받는 개인정보 항목</h2>
+    <table>
+      <tr><th>구분</th><th>항목</th><th>받는 방법</th></tr>
+      <tr><td>필수</td><td>이메일 주소(회신·결과 전달), 문의 내용</td><td>고객이 회사 메일(212000@naver.com)로 보낸 메일</td></tr>
+      <tr><td>필수</td><td>주문·정산·문의·예약 파일(주문번호·금액·일자·수수료·상태 등)</td><td>같은 메일의 첨부 또는 본문</td></tr>
+      <tr><td>선택</td><td>상호·담당자 호칭, 희망 납기, 통화 희망 시간</td><td>메일 본문</td></tr>
+      <tr><td>받지 않음</td><td><b>주민등록번호, 여권·외국인등록번호, 카드번호·계좌번호·결제 승인번호, 비밀번호, 진료기록·병력</b></td><td>—</td></tr>
+    </table>
+    <p>파일에는 고객(구매자)의 이름·연락처·주소가 들어 있을 수 있습니다. 이 3개 열은 <b>지운 사본</b>을 보내 주시길 권합니다. 이름을 남겨야 대조가 되는 경우에는 가린 형태(예: 김○○, 010-****-1234)로 보내 주세요.</p>
+
+    <h2 id="p2">2. 쓰는 목적</h2>
+    <ul>
+      <li>주문·정산 대조, 문의·리뷰 분류, 예약·보고 정리 결과를 만들어 전달</li>
+      <li>작업 범위·납기 확인과 진행 안내(메일·통화)</li>
+      <li>납품 후 하자 수정과 문의 응대</li>
+      <li>법령상 보관이 필요한 거래 기록의 보관</li>
+    </ul>
+    <p>위 목적 외로 쓰지 않고, <b>광고·판촉 메일</b>을 보내지 않습니다.</p>
+
+    <h2 id="p3">3. 보유 기간 — 결과 발송 후 7일 이내 파기</h2>
+    <ul>
+      <li>작업 파일(원본·중간 파일·결과물 사본): <b>결과를 발송한 뒤 7일 이내</b>에 파기합니다.</li>
+      <li>무료 대조·무료 진단도 같습니다 — <b>결과를 발송한 뒤 7일 이내</b>에 파기합니다.</li>
+      <li>먼저 지워 달라고 하시면 그 요청을 받은 즉시 파기하고, 삭제 사실을 메일로 회신합니다.</li>
+      <li>예외: 계약·대금 결제·청약철회 기록은 전자상거래법 시행령에 따라 <b>5년</b>, 소비자 불만·분쟁 처리 기록은 <b>3년</b> 보관합니다(해당 기록만 보관하고 작업 파일은 파기합니다).</li>
+    </ul>
+
+    <h2 id="p4">4. 파기 방법</h2>
+    <ul>
+      <li>메일함에서 해당 메일과 첨부를 삭제하고, 내려받아 쓰던 작업 파일과 중간 파일을 PC에서 삭제합니다.</li>
+      <li>백업본이 있으면 그 사본도 함께 삭제합니다. 파기한 날짜와 건수를 기록으로 남깁니다.</li>
+      <li>전자 파일은 복원할 수 없도록 삭제하며, 종이로 출력한 경우 분쇄합니다.</li>
+    </ul>
+
+    <h2 id="p5">5. 제3자 제공·처리 위탁</h2>
+    <ul>
+      <li>받은 파일과 개인정보를 <b>제3자에게 제공하지 않습니다.</b></li>
+      <li>작업을 외부 업체에 <b>위탁하지 않습니다</b> — 대표 1인이 직접 처리합니다.</li>
+      <li>파일은 이메일로만 받고, 외부 AI 서비스나 클라우드 자동화 도구에 업로드하지 않습니다.</li>
+      <li>법령에 따라 수사기관 등이 적법하게 요구하는 경우에만 예외로 합니다.</li>
+    </ul>
+
+    <h2 id="p6">6. 무료 도구에 올린 파일</h2>
+    <ul>
+      <li>마진 계산기·관부가세 계산기·주문·정산 대조 체험(try.html)은 <b>모두 브라우저 안에서만</b> 계산합니다. 올린 파일과 입력값은 <b>서버로 전송되지 않고</b>, 회사도 볼 수 없습니다.</li>
+      <li>새로고침하거나 창을 닫으면 입력값은 사라집니다(저장하지 않습니다).</li>
+      <li>무료 대조·무료 진단처럼 <b>메일로 파일을 보내는 경우</b>에만 위 1~4의 수집·파기가 적용됩니다.</li>
+    </ul>
+
+    <h2 id="p7">7. 정보주체의 권리</h2>
+    <p>고객은 언제든지 자기(또는 자기 고객)의 개인정보에 대해 <b>열람·정정·삭제·처리정지</b>를 요청할 수 있습니다. 212000@naver.com으로 요청하시면 확인 후 지체 없이 처리하고 결과를 회신합니다. 대리인을 통한 요청은 위임 사실을 확인한 뒤 처리합니다.</p>
+
+    <h2 id="p8">8. 안전성 확보 조치</h2>
+    <ul>
+      <li>작업 파일은 대표 1인의 PC와 메일 계정에서만 열람합니다(접근 권한 최소화).</li>
+      <li>가린 사본을 기본으로 받고, 필요 없는 열은 받지 않습니다.</li>
+      <li>작업이 끝난 파일은 위 3의 기간 안에 파기하고 기록을 남깁니다.</li>
+      <li>2차 전달·재사용·다른 고객 자료와의 혼합 보관을 하지 않습니다.</li>
+    </ul>
+
+    <h2 id="p9">9. 쿠키와 방문 통계</h2>
+    <ul>
+      <li>사이트는 <b>쿠키를 쓰지 않습니다</b>. 로그인·회원가입도 없습니다.</li>
+      <li>페이지 조회수만 <b>익명으로</b> 셉니다(GoatCounter — 쿠키 없음, 개인 식별 정보 저장 안 함). 파일·금액·파일명은 집계에 포함되지 않습니다.</li>
+    </ul>
+
+    <h2 id="p10">10. 개인정보 보호책임자와 문의</h2>
+    <div class="card biz">
+      <div><span>상호</span><b>우아</b></div>
+      <div><span>대표자</span><b>함가영</b></div>
+      <div><span>사업자등록번호</span><b>738-05-03771</b></div>
+      <div><span>개인정보 보호 문의</span><b>212000@naver.com</b></div>
+    </div>
+    <p>개인정보 처리에 관한 문의·불만·권리 요청은 위 메일로 받습니다. 답변은 영업일 기준 3일 안에 드립니다.</p>
+    <p>권리 침해에 대한 구제가 필요하면 개인정보분쟁조정위원회(privacy.go.kr), 개인정보침해신고센터(국번없이 118)에 상담할 수 있습니다.</p>
+
+    <p class="eff">공고일 2026년 12월 15일 · 시행일 2026년 12월 15일. 내용이 바뀌면 이 페이지에 바뀐 날짜와 함께 올립니다.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fin">
+      <span>상호 <b>우아</b></span>
+      <span>대표 <b>함가영</b></span>
+      <span>사업자등록번호 <b>738-05-03771</b></span>
+      <span>문의 <b>212000@naver.com</b></span>
+    </div>
+    <div>
+      <a href="/">서비스 소개</a> · <a href="/try.html">무료 체험</a> · <a href="/margin.html">마진 계산기</a> ·
+      <a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a> ·
+      <a href="https://kmong.com/gig/905853" target="_blank" rel="noopener">크몽</a>
+    </div>
+    <div style="margin-top:10px">표시된 금액은 부가세 포함 금액입니다. 결제는 크몽에서 카드·간편결제로 하고, 증빙은 현금영수증(지출증빙)을 발행합니다. 직전연도 공급대가 4,800만원 미만 간이과세자라 세금계산서 발급 대상이 아닙니다.</div>
+  
+    <p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
+  </div>
+</footer>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
