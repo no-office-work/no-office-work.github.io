@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>관부가세 계산기 (무료) — 해외직구·구매대행 원가·마진 계산</title>
+<meta name="description" content="현지 상품가·국제배송비·관세율·판매가·플랫폼 수수료를 넣으면 관부가세, 총 매입원가, 건당 순수익, 마진율, 본전 판매가를 브라우저에서 바로 계산합니다. 목록통관 150달러(미국 200달러) 기준 자동 판정. 회원가입 없음, 입력값은 저장·전송하지 않습니다.">
+<link rel="canonical" href="https://no-office-work.github.io/customs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="관부가세 계산기 (무료) — 해외직구·구매대행 원가·마진">
+<meta property="og:description" content="관세·부가세·배대지비·수수료까지 넣은 실제 원가와 마진을 바로 계산합니다. 목록통관 면세 기준 자동 판정, 관세율 직접 수정, 입력값은 브라우저에서만 계산합니다.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:url" content="https://no-office-work.github.io/customs.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="관부가세 계산기 (무료) — 해외직구·구매대행 원가·마진">
+<meta name="twitter:description" content="관세·부가세·배대지비·수수료까지 넣은 실제 원가와 마진을 바로 계산합니다.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<style>
+  :root{
+    --ink:#0b1220; --ink2:#334155; --mut:#64748b; --line:#e6eaf0;
+    --navy:#0f2540; --teal:#0d8a7d; --teal2:#0f766e; --soft:#f7f9fb;
+    --amber:#b45309; --red:#b91c1c;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#fff;color:var(--ink);line-height:1.65;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;font-size:15px;word-break:keep-all;overflow-wrap:break-word}
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+  section{padding:52px 0}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--teal2);text-transform:uppercase}
+  h2{font-size:25px;line-height:1.35;letter-spacing:-.02em;margin:10px 0 12px;font-weight:700}
+  h3{font-size:16px;margin:0 0 6px;letter-spacing:-.3px}
+  p{margin:0 0 12px}
+  .lead{font-size:16px;color:var(--ink2)}
+  .muted{color:var(--mut);font-size:13.5px}
+
+  nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .navin{max-width:1000px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:16px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.4px;text-decoration:none;white-space:nowrap}
+  .logo .sq{width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px}
+  .navlinks{margin-left:auto;display:flex;gap:16px;font-size:13.5px;color:var(--ink2);white-space:nowrap}
+  .navlinks a{text-decoration:none}
+  .navlinks a:hover{color:var(--teal2)}
+  .navcta{background:var(--navy);color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+  @media(max-width:940px){.navlinks{display:none}}
+
+  .hero{padding:54px 0 40px;background:linear-gradient(180deg,#fbfcfd 0%,#fff 100%);border-bottom:1px solid var(--line)}
+  .hero h1{font-size:34px;line-height:1.28;letter-spacing:-.03em;margin:14px 0 14px;font-weight:700}
+  .hero h1 span{color:var(--teal2)}
+  .hero .lead{font-size:16px;max-width:700px}
+  .badge{display:inline-block;font-size:12px;font-weight:700;color:var(--teal2);background:#eef6f5;
+    border:1px solid #d3ece8;border-radius:999px;padding:3px 11px;margin:0 6px 6px 0}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14.5px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+  .btn.p{background:var(--teal2);color:#fff}
+  .btn.p:hover{background:#115e59}
+  .btn.s{background:#fff;border-color:#cfd8e3;color:var(--ink)}
+  .btn.s:hover{background:var(--soft)}
+  .trust{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;font-size:13px;color:var(--ink2)}
+  .trust div{display:flex;gap:6px;align-items:center}
+  .tick{color:var(--teal2);font-weight:900}
+  @media(max-width:640px){.hero h1{font-size:26px;letter-spacing:-.03em} .hero{padding:40px 0 32px}}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:860px){.g3{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.g2,.g3{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+  .card.soft{background:var(--soft);border-color:#e9eef4}
+
+  /* 계산기 배치 — 좁은 화면에서는 한 열 */
+  .calcgrid{display:grid;gap:14px;grid-template-columns:0.95fr 1.05fr;align-items:start}
+  .calcgrid > *{min-width:0}
+  @media(max-width:430px){.wrap{padding:0 18px}}
+  @media(max-width:300px){
+    .wrap{padding:0 12px}
+    .card{padding:12px}
+    .big{font-size:27px;letter-spacing:-1px}
+    .kpi .v{font-size:16px}
+  }
+  @media(max-width:360px){
+    .card{padding:16px}
+    .cr{flex-wrap:wrap}
+    .cr b{white-space:normal}
+    .big{font-size:34px}
+    .kpis{grid-template-columns:1fr}
+  }
+  @media(max-width:880px){.calcgrid{grid-template-columns:1fr}}
+
+  /* form */
+  label.f{font-size:12.5px;font-weight:700;color:var(--ink2);display:block;margin-bottom:5px}
+  input,select{width:100%;font-family:inherit;font-size:14px;padding:11px 12px;border:1px solid #d7dee7;border-radius:9px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid #b9e6e0;border-color:var(--teal)}
+  .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.f2{grid-template-columns:1fr}}
+  .f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  @media(max-width:640px){.f3{grid-template-columns:1fr 1fr}}
+    .fld{margin-bottom:12px}
+  .hint{font-size:11.5px;color:var(--mut);margin-top:4px;line-height:1.5}
+  .check{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:var(--ink2);margin-top:2px}
+  .check input{width:16px;height:16px;margin:3px 0 0;padding:0;flex:none;accent-color:var(--teal)}
+  .subhead{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--mut);text-transform:uppercase;margin:18px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+
+  /* results */
+  .status{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 12px;width:fit-content;margin-bottom:12px}
+  .status.ok{background:#eef6f5;color:var(--teal2);border:1px solid #d3ece8}
+  .status.bad{background:#fdf2f2;color:var(--red);border:1px solid #f6d5d5}
+  .status.zero{background:#fffbeb;color:var(--amber);border:1px solid #fde68a}
+  .big{font-size:40px;font-weight:800;letter-spacing:-1.8px;line-height:1.1;margin:2px 0 2px;font-variant-numeric:tabular-nums}
+  .big small{font-size:14px;font-weight:700;color:var(--mut);letter-spacing:0}
+  .big.neg{color:var(--red)}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+  .kpi{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fff}
+  .kpi .l{font-size:11.5px;color:var(--mut);line-height:1.4}
+  .kpi .v{font-size:18px;font-weight:800;letter-spacing:-.6px;margin-top:1px;font-variant-numeric:tabular-nums}
+  .kpi .v small{font-size:11px;font-weight:600;color:var(--mut)}
+  .crows{margin-top:14px}
+  .cr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--ink2);border-top:1px solid var(--line);padding:8px 2px}
+  .cr span{color:var(--mut)}
+  .cr b{font-weight:800;color:var(--ink);font-size:13.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cr.minus b{color:var(--red)}
+  .cr.plus b{color:var(--teal2)}
+  .cr.total{border-top:2px solid var(--ink);margin-top:4px}
+  .cr.total b{font-size:15px}
+  .cr.sec span{font-weight:800;color:var(--ink2);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+
+  .bar{display:flex;height:16px;border-radius:6px;overflow:hidden;margin-top:6px;background:#eef1f5}
+  .bar i{display:block;height:100%}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:11.5px;color:var(--mut)}
+  .legend em{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:1px}
+
+  .note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;font-size:13.5px;color:#7c2d12}
+  .info{background:#f6fbfa;border:1px solid #d3ece8;border-radius:12px;padding:15px 17px;font-size:13.5px;color:#0f3f3a}
+  .info b{color:var(--teal2)}
+  .calcnote{font-size:12px;color:var(--mut);margin:12px 0 0;line-height:1.65}
+
+  .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .cta .txt{flex:1 1 420px;min-width:260px}
+  .prod{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;display:flex;flex-direction:column;gap:8px}
+  .prod .price{font-size:22px;font-weight:800;letter-spacing:-1px}
+  .prod .price small{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:0}
+  .prod ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink2)}
+  .prod li{margin:3px 0}
+  .prod .btns{margin-top:auto}
+
+  details{border-bottom:1px solid var(--line);padding:14px 0}
+  summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--mut);font-weight:400}
+  details[open] summary::after{content:"−"}
+  details p{margin:10px 0 0;font-size:13.5px;color:var(--ink2)}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 46px;font-size:12.5px;color:var(--mut)}
+  footer .biz{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px;color:var(--ink2)}
+  footer .demo-note{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:12px;line-height:1.6}
+</style>
+<style id="theme-dark">
+  /* ══════════════════════════════════════════════════════════════════
+     올블랙 테마 — margin.html·index.html과 같은 색 토큰 (2026-12-15)
+     바탕 #0b0d10 · 카드 #141a20 · 선 #232b34
+     제목 #e9edf1 · 본문 #b7bfc9 · 보조 #98a1ac · 액센트 1색 #4ade80
+     액센트 위 글자는 #08120c. 원본 규칙은 그대로 두고 여기서만 덮어쓴다.
+     ══════════════════════════════════════════════════════════════════ */
+  :root{
+    --ink:#e9edf1; --ink2:#b7bfc9; --body:#b7bfc9; --mut:#98a1ac;
+    --line:#232b34; --line2:#2f3843; --soft:#10151a;
+    --navy:#171f28;
+    --teal:#4ade80; --teal2:#4ade80; --teal-soft:rgba(74,222,128,.12);
+    --amber:#e6bf72; --amber-bg:#1c1a12; --amber-line:#3a3320; --amber-ink:#ecd9a8;
+    --redbg:#1b1315;
+    --red:#f19a9a; --red-ink:#f2c3c3;
+    --card:#141a20; --card2:#11161b; --paper:#0b0d10;
+    --brand:#4ade80; --brand-hover:#57e88c; --brand-line:rgba(74,222,128,.28); --ink-on-brand:#08120c;
+  }
+  html{background:var(--paper)}
+  body{background:var(--paper);color:var(--ink)}
+  ::selection{background:rgba(74,222,128,.28);color:#fff}
+
+  nav{background:rgba(11,13,16,.86);border-bottom:1px solid #1b2229;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .logo,.logo a{color:var(--ink)}
+  .logo .sq{background:var(--brand);color:var(--ink-on-brand)}
+  .navlinks{color:#a7b0bb}
+  .navlinks a{color:#a7b0bb}
+  .navlinks a:hover,.navlinks a.on{color:var(--brand)}
+  .navcta{background:var(--brand);color:var(--ink-on-brand)}
+  .navcta:hover{background:var(--brand-hover);color:var(--ink-on-brand)}
+
+  .hero{background:radial-gradient(1100px 520px at 50% -8%,#151b22 0%,#0d1115 52%,#0b0d10 100%);
+    border-bottom:1px solid #1b2229}
+  .hero h1{color:#f3f6f9}
+  .hero h1 span,.hero h1 em{color:var(--brand)}
+  .hero .lead{color:var(--body)}
+  .eyebrow{color:var(--brand)}
+  .lead{color:var(--body)}
+
+  .btn.p{background:var(--brand);color:var(--ink-on-brand)}
+  .btn.p:hover{background:var(--brand-hover);color:var(--ink-on-brand)}
+  .btn.s{background:var(--card);border-color:var(--line2);color:var(--ink)}
+  .btn.s:hover{background:#1a2129;color:var(--ink)}
+  :focus-visible{outline-color:var(--brand)}
+
+  .card,.kpi,.prod,details{background:var(--card)}
+  .card.soft{background:var(--soft);border-color:var(--line)}
+  .cr{border-top-color:var(--line)}
+  .cr.total{border-top-color:#3a4552}
+  th{background:var(--card2);color:var(--ink2)}
+  input,select,textarea,
+  input[type=number],input[type=text]{background:#0f141a;border-color:var(--line2);color:var(--ink)}
+  input::placeholder{color:#7e8794}
+  input:focus,select:focus{outline-color:rgba(74,222,128,.35);border-color:var(--brand)}
+  input[type=checkbox]{accent-color:var(--brand)}
+
+  .badge,.tag{background:rgba(74,222,128,.12);border-color:var(--brand-line);color:var(--brand)}
+  .note{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber-ink)}
+  .note b,.note strong{color:#f5e3b6}
+  .info{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25);color:#c8e7d3}
+  .info b{color:var(--brand)}
+
+  footer{border-top-color:var(--line);color:var(--mut)}
+  footer .biz{color:var(--body)}
+  footer a{color:#c2cad3}
+  .demo-note{background:var(--card2);border-color:var(--line)}
+  summary::after{color:var(--mut)}
+  .tick{color:var(--brand)}
+
+  .status.ok{background:rgba(74,222,128,.12);border-color:var(--brand-line);color:var(--brand)}
+  .status.bad{background:var(--redbg);border-color:#3a2427;color:var(--red-ink)}
+  .status.zero{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber)}
+  .bar{background:#1c242d}
+  .legend b{color:var(--ink)}
+  .big.neg{color:var(--red)}
+  .cr.plus b{color:var(--brand)}
+</style>
+<!-- seo-2026-12-15 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "관부가세 계산기 (무료)",
+      "url": "https://no-office-work.github.io/customs.html",
+      "description": "현지 상품가·국제배송비·관세율·판매가·플랫폼 수수료를 넣으면 관부가세, 총 매입원가, 건당 순수익, 마진율, 본전 판매가를 브라우저에서 바로 계산합니다. 목록통관 150달러(미국 200달러) 기준을 자동으로 판정합니다.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "browserRequirements": "JavaScript가 켜진 최신 브라우저",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "관세·부가세 자동 계산",
+        "목록통관 150달러·미국 200달러 면세 기준 자동 판정",
+        "환율 직접 입력(USD·CNY·JPY·EUR)",
+        "품목별 관세율 참고값·직접 수정",
+        "총 매입원가",
+        "건당 순수익·마진율",
+        "본전 판매가",
+        "플랫폼 수수료 반영",
+        "입력값 서버 전송 없음"
+      ],
+      "provider": {
+        "@id": "https://no-office-work.github.io/#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "관부가세는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "과세가격 = 물품가격 + 국제운송비 + 보험료입니다. 관세 = 과세가격 × 관세율, 부가세 = (과세가격 + 관세) × 10%입니다. 부가세에 관세가 들어가는 것을 빼먹으면 실제보다 적게 나옵니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "150달러를 조금 넘으면 초과분에만 세금이 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 면세 기준을 넘으면 초과분이 아니라 과세가격 전체에 관세와 부가세가 붙습니다. 물품가격은 상품가에 발송국 안에서 생긴 내륙운임·세금을 더한 금액이고, 우리나라로 오는 국제운송비는 명백히 구분되면 면세 판정 금액에서 빠지지만 과세가격에는 들어갑니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "판매용으로 사입하는데 150달러 면세를 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "소액 면세와 목록통관은 자가사용 물품에 적용되는 제도입니다. 재판매 목적이면 금액과 관계없이 면세 대상이 아니므로, 이 계산기에서 용도를 '판매용'으로 바꾸면 면세 판정 없이 항상 과세로 계산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "미국에서 사면 200달러까지 면세인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "미국발 특송화물 중 목록통관 대상 물품에만 200달러 기준이 적용됩니다. 식품·건강기능식품·의약품·기능성화장품처럼 목록통관에서 빠지는 물품은 150달러 기준이고, 우편물은 국가와 관계없이 150달러로 봅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "환율은 어느 것을 넣어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "세금은 관세청이 매주 고시하는 과세환율(수입신고일 기준)로 계산합니다. 내가 결제한 카드 환율과 다르므로, 관세청 고시환율을 확인해 환율 칸에 넣으세요. 기본값은 참고값입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수입 부가세도 원가에 넣어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반과세 사업자가 사업자등록번호로 수입신고하면 수입 부가세는 매입세액공제로 돌려받을 수 있어 실질 원가는 관세만 남습니다. 간이과세자·면세사업자·개인은 공제가 안 되므로 부가세까지 원가입니다. 위 입력칸의 '수입 부가세 매입세액 공제'로 바꿔 볼 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "관세율은 어디서 확인하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "같은 옷이라도 소재·용도·원산지에 따라 HS코드와 세율이 달라집니다. 이 계산기의 품목 프리셋은 참고값이므로, 결제 전 관세청 해외직구물품 예상세액 조회에서 품목을 골라 확인하고, 반복 수입 품목이면 관세사에게 HS코드 분류를 받으세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "국내 판매 마진은 다른 계산기와 뭐가 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "마진 계산기는 국내 사입·위탁 판매용으로 수수료·부가세·광고비를 봅니다. 이 페이지는 거기에 국제운송비·관부가세·배대지비를 더해, 해외에서 사서 국내에 파는 경우의 실제 원가를 봅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 값이 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 서버로 보내지 않고 브라우저 안에서만 계산합니다. 새로고침하면 처음 값으로 돌아갑니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "업무 자동화 세팅",
+          "item": "https://no-office-work.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "관부가세 계산기",
+          "item": "https://no-office-work.github.io/customs.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* 앵커 이동 — sticky 내비(62~70px) 아래로 제목이 온전히 보이게 (2026-12-13) */
+html{scroll-padding-top:84px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="index.html" data-goatcounter-click="customs/nav-home" data-goatcounter-title="상단 내비 — 서비스 소개"><span class="sq">자</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a href="customs.html" class="on">관부가세 계산기</a>
+      <a href="margin.html" data-goatcounter-click="customs/nav-margin" data-goatcounter-title="상단 내비 — 마진 계산기">마진 계산기</a>
+      <a href="seller.html" data-goatcounter-click="customs/nav-seller" data-goatcounter-title="상단 내비 — 셀러 자동화">셀러 자동화</a>
+      <a href="index.html#guides" data-goatcounter-click="customs/nav-guides" data-goatcounter-title="상단 내비 — 무료 가이드">무료 가이드</a>
+      <a href="#faq" data-goatcounter-click="customs/nav-faq" data-goatcounter-title="상단 내비 — 자주 묻는 질문">자주 묻는 질문</a>
+    </div>
+    <a class="navcta" href="#funnel" data-goatcounter-click="customs/nav-cta" data-goatcounter-title="상단 버튼 — 원가 시트 보기">원가 시트 보기</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">무료 계산기 · 해외직구·구매대행</div>
+    <h1>세금 고지서 보고 놀라기 전에,<br><span>관부가세까지 넣은 원가</span>로 봅니다</h1>
+    <p class="lead">
+      현지 상품가·국제배송비·배대지비·관세율·판매가·수수료를 넣으면
+      <b>관부가세 합계·총 매입원가·건당 순수익·마진율·본전 판매가</b>가 바로 나옵니다.
+      목록통관 면세 한도(US$150, 미국발 US$200)를 자동으로 판정하고,
+      관세·부가세는 <b>과세가격 기준 공식 그대로</b> 계산하고,
+      판매용 사입은 소액면세 대상이 아니라 <b>항상 과세</b>로 잡습니다.
+    </p>
+    <div class="trust">
+      <div><span class="tick">✓</span> 회원가입·로그인 없음</div>
+      <div><span class="tick">✓</span> 환율·관세율 직접 수정</div>
+      <div><span class="tick">✓</span> 입력값 저장·전송 없음</div>
+      <div><span class="tick">✓</span> 관세·세무 자문이 아닌 단순 계산</div>
+    </div>
+  </div>
+</header>
+
+<!-- 계산기 -->
+<section id="calc">
+  <div class="wrap">
+    <div class="calcgrid">
+      <!-- 입력 -->
+      <div class="card">
+        <div class="subhead" style="margin-top:0;border-top:0;padding-top:0">1. 사입 가격</div>
+
+        <div class="f2">
+          <div class="fld">
+            <label class="f" for="cur">결제 통화</label>
+            <select id="cur" data-goatcounter-click="customs/currency" data-goatcounter-title="결제 통화 선택">
+              <option value="USD" selected>USD — 달러</option>
+              <option value="CNY">CNY — 위안</option>
+              <option value="JPY">JPY — 엔</option>
+              <option value="EUR">EUR — 유로</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label class="f" for="fx">환율 (원 / 1단위)</label>
+            <input id="fx" type="number" min="0" step="0.01" value="1317.78" inputmode="decimal">
+            <div class="hint">세금은 <b>관세청 고시 과세환율</b>(수입신고일 기준)로 계산합니다. 결제 환율과 다릅니다.</div>
+          </div>
+        </div>
+
+        <div class="fld" id="fxUsdWrap" style="display:none">
+          <label class="f" for="fxUsd">USD 환율 (면세 한도 판정용, 원 / 1달러)</label>
+          <input id="fxUsd" type="number" min="0" step="0.01" value="1317.78" inputmode="decimal">
+          <div class="hint">면세 한도는 달러 기준이라, 다른 통화로 사면 달러로 환산해 판정합니다.</div>
+        </div>
+
+        <div class="f2">
+          <div class="fld">
+            <label class="f" for="itemPrice">현지 상품가 (<span class="curUnit">USD</span>)</label>
+            <input id="itemPrice" type="number" min="0" step="0.01" value="45" inputmode="decimal">
+          </div>
+          <div class="fld">
+            <label class="f" for="localShip">현지 배송비 (<span class="curUnit">USD</span>)</label>
+            <input id="localShip" type="number" min="0" step="0.01" value="0" inputmode="decimal">
+            <div class="hint">발송국 안에서 쓴 배송비. <b>물품가격에 포함</b>됩니다.</div>
+          </div>
+        </div>
+
+        <div class="f2">
+          <div class="fld">
+            <label class="f" for="intlShip">국제운송비 · 배대지 배송비 (원)</label>
+            <input id="intlShip" type="number" min="0" step="1000" value="12000" inputmode="numeric">
+            <div class="hint">해외 → 한국 구간. <b>과세가격에 들어갑니다.</b></div>
+          </div>
+          <div class="fld">
+            <label class="f" for="agencyFee">배대지 수수료 · 검수비 (원)</label>
+            <input id="agencyFee" type="number" min="0" step="1000" value="3000" inputmode="numeric">
+            <div class="hint">국내에서 받는 서비스라 과세가격에는 안 들어갑니다.</div>
+          </div>
+        </div>
+
+        <div class="subhead">2. 통관 · 세금</div>
+
+        <div class="f2">
+          <div class="fld">
+            <label class="f" for="dest">발송 국가</label>
+            <select id="dest" data-goatcounter-click="customs/origin" data-goatcounter-title="발송 국가 선택">
+              <option value="other" selected>미국 외 (목록통관 US$150)</option>
+              <option value="us">미국 (목록통관 US$200)</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label class="f" for="purpose">수입 용도</label>
+            <select id="purpose" data-goatcounter-click="customs/purpose" data-goatcounter-title="수입 용도 선택">
+              <option value="business" selected>판매용 — 사입·구매대행</option>
+              <option value="personal">자가사용 — 개인 직구</option>
+            </select>
+            <div class="hint">소액 면세·목록통관은 <b>자가사용</b>에만 적용됩니다.</div>
+          </div>
+        </div>
+
+        <div class="fld">
+          <label class="check" for="excluded">
+            <input id="excluded" type="checkbox" data-goatcounter-click="customs/list-excluded" data-goatcounter-title="목록통관 배제 품목 체크">
+            <span>목록통관 배제 품목 — 식품·건강기능식품·의약품·기능성화장품·주류·담배 등<br><span class="muted" style="font-size:11px">배제 품목은 미국발이어도 150달러 기준입니다.</span></span>
+          </label>
+        </div>
+
+        <div class="f2">
+          <div class="fld">
+            <label class="f" for="dutyPreset">품목 (참고 관세율)</label>
+            <select id="dutyPreset" data-goatcounter-click="customs/duty-preset" data-goatcounter-title="품목 프리셋 선택">
+              <option value="13">의류·신발 — 13%</option>
+              <option value="8">가방·지갑·시계·주얼리 — 8%</option>
+              <option value="6.5">화장품·향수 — 6.5%</option>
+              <option value="8">식품·건강기능식품 — 8%</option>
+              <option value="0">전자기기·스마트폰 — 0%</option>
+              <option value="custom">직접 입력</option>
+            </select>
+            <div class="hint">기본세율 참고값입니다. HS코드·소재·원산지(FTA)에 따라 달라집니다.</div>
+          </div>
+          <div class="fld">
+            <label class="f" for="dutyRate">관세율 (%)</label>
+            <input id="dutyRate" type="number" min="0" max="100" step="0.1" value="13" inputmode="decimal">
+            <div class="hint">관세청 예상세액 조회에서 확인한 값을 넣으세요.</div>
+          </div>
+        </div>
+
+        <div class="fld" style="margin-bottom:4px">
+          <label class="check" for="credit">
+            <input id="credit" type="checkbox" data-goatcounter-click="customs/vat-credit" data-goatcounter-title="수입 부가세 매입세액 공제 체크">
+            <span>일반과세 사업자 — 수입 부가세를 매입세액공제로 돌려받음<br><span class="muted" style="font-size:11px">사업자등록번호로 수입신고한 경우. 체크하면 원가에서 수입 부가세를 뺍니다.</span></span>
+          </label>
+        </div>
+
+        <div class="subhead">3. 판매</div>
+
+        <div class="f2">
+          <div class="fld">
+            <label class="f" for="salePrice">국내 판매가 (원)</label>
+            <input id="salePrice" type="number" min="0" step="1000" value="219000" inputmode="numeric">
+          </div>
+          <div class="fld">
+            <label class="f" for="vatmode">판매가 부가세</label>
+            <select id="vatmode" data-goatcounter-click="customs/vat-mode" data-goatcounter-title="판매가 부가세 처리 선택">
+              <option value="included" selected>포함 — 일반과세 (매출 = 판매가 ÷ 1.1)</option>
+              <option value="excluded">별도 — 부가세는 손님이 추가 부담</option>
+              <option value="simple">없음 — 간이과세·면세</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fld">
+          <label class="f" for="market">판매 채널 (참고 수수료율)</label>
+          <select id="market" data-goatcounter-click="customs/market" data-goatcounter-title="판매 채널 프리셋 선택">
+            <option value="coupang" selected>쿠팡 — 참고 10.8% + 부가세 별도</option>
+            <option value="smartstore">스마트스토어 — 참고 3% (부가세 포함)</option>
+            <option value="eleven">11번가 — 참고 13% (부가세 포함)</option>
+            <option value="own">자사몰 PG — 참고 3.3%</option>
+            <option value="etc">직접 입력</option>
+          </select>
+          <div class="hint">카테고리·계약·결제수단에 따라 다릅니다. 판매자센터에 찍힌 <b>실제 요율</b>로 고쳐 쓰세요.</div>
+        </div>
+
+        <div class="f2">
+          <div class="fld">
+            <label class="f" for="fee">플랫폼 수수료율 (%)</label>
+            <input id="fee" type="number" min="0" max="60" step="0.1" value="10.8" inputmode="decimal">
+          </div>
+          <div class="fld" style="display:flex;flex-direction:column;justify-content:flex-end">
+            <label class="check" for="feeVat">
+              <input id="feeVat" type="checkbox" checked data-goatcounter-click="customs/fee-vat" data-goatcounter-title="수수료 부가세 별도 가산 체크">
+              <span>표기 요율에 부가세 10% 별도 가산<br><span class="muted" style="font-size:11px">쿠팡 10.8%처럼 공지 요율에 VAT가 따로 붙을 때</span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="f3">
+          <div class="fld">
+            <label class="f" for="domShip">국내 택배비 (원)</label>
+            <input id="domShip" type="number" min="0" step="500" value="3000" inputmode="numeric">
+          </div>
+          <div class="fld">
+            <label class="f" for="pack">포장·부자재 (원)</label>
+            <input id="pack" type="number" min="0" step="500" value="500" inputmode="numeric">
+          </div>
+          <div class="fld">
+            <label class="f" for="ad">건당 광고비 (원)</label>
+            <input id="ad" type="number" min="0" step="500" value="0" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="btns" style="margin-top:16px">
+          <button class="btn s" type="button" id="reset" data-goatcounter-click="customs/reset" data-goatcounter-title="입력값 초기화">기본값으로</button>
+          <button class="btn s" type="button" id="copy" data-goatcounter-click="customs/copy" data-goatcounter-title="계산 결과 복사">결과 복사</button>
+        </div>
+      </div>
+
+      <!-- 결과 -->
+      <div class="card soft">
+        <div id="status" class="status ok">계산 중</div>
+        <div class="muted" style="font-size:12.5px">건당 순수익</div>
+        <div class="big" id="rProfit">0<small> 원</small></div>
+        <div class="muted" id="rProfitNote" style="font-size:12.5px">한 건 팔 때 실제로 남는 돈</div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="l">관부가세 합계</div>
+            <div class="v" id="rTax">0<small>원</small></div>
+          </div>
+          <div class="kpi">
+            <div class="l">총 매입원가 <span style="font-weight:400">(창고 도착)</span></div>
+            <div class="v" id="rLanded">0<small>원</small></div>
+          </div>
+          <div class="kpi">
+            <div class="l">실제 마진율</div>
+            <div class="v" id="rMargin">0<small>%</small></div>
+          </div>
+          <div class="kpi">
+            <div class="l">본전 판매가 <span id="rBENote" style="font-weight:400">(부가세 포함)</span></div>
+            <div class="v" id="rBE">0<small>원</small></div>
+          </div>
+          <div class="kpi">
+            <div class="l">플랫폼 정산 지급액</div>
+            <div class="v" id="rSettle">0<small>원</small></div>
+          </div>
+          <div class="kpi">
+            <div class="l">실효세율 <span style="font-weight:400">(관부가세 ÷ 상품가)</span></div>
+            <div class="v" id="rEff">0<small>%</small></div>
+          </div>
+        </div>
+
+        <div class="crows">
+          <div class="cr sec"><span>통관</span><b id="cMode">—</b></div>
+          <div class="cr"><span>물품가격 (면세 판정 기준)</span><b id="cGoodsUsd">0</b></div>
+          <div class="cr"><span>면세 한도</span><b id="cLimit">0</b></div>
+          <div class="cr"><span>과세가격 (물품가 + 국제운송비)</span><b id="cValue">0원</b></div>
+          <div class="cr"><span>관세 (<span id="cDutyRate">0</span>%)</span><b id="cDuty">0원</b></div>
+          <div class="cr"><span>수입 부가세 (10%)</span><b id="cVat">0원</b></div>
+          <div class="cr total"><span>관부가세 합계</span><b id="cTax">0원</b></div>
+        </div>
+        <p class="calcnote" id="cNote"></p>
+
+        <div class="crows" style="margin-top:6px">
+          <div class="cr sec"><span>손익</span><b></b></div>
+          <div class="cr"><span>고객 결제금액</span><b id="bPay">0원</b></div>
+          <div class="cr minus"><span>− 부가세 (매출에서 제외)</span><b id="bVat">0원</b></div>
+          <div class="cr"><span>= 매출(공급가액)</span><b id="bRev">0원</b></div>
+          <div class="cr minus"><span>− 플랫폼 수수료</span><b id="bFee">0원</b></div>
+          <div class="cr minus"><span>− 상품가 (원화 환산)</span><b id="bGoods">0원</b></div>
+          <div class="cr minus"><span>− 국제운송비·배대지비</span><b id="bIntl">0원</b></div>
+          <div class="cr minus"><span>− 관세</span><b id="bDuty">0원</b></div>
+          <div class="cr minus"><span>− 수입 부가세</span><b id="bImportVat">0원</b></div>
+          <div class="cr plus" id="bCreditRow"><span>+ 수입 부가세 공제</span><b id="bCredit">0원</b></div>
+          <div class="cr minus"><span>− 국내 택배비</span><b id="bDomShip">0원</b></div>
+          <div class="cr minus"><span>− 포장·부자재</span><b id="bPack">0원</b></div>
+          <div class="cr minus"><span>− 광고비</span><b id="bAd">0원</b></div>
+          <div class="cr total"><span>건당 순수익</span><b id="bProfit">0원</b></div>
+        </div>
+        <div class="muted" id="netNote" style="font-size:11.5px;margin-top:8px;line-height:1.6"></div>
+
+        <div style="margin-top:16px">
+          <div class="muted" style="font-size:12px">매출 100%가 어디로 가는지</div>
+          <div class="bar" id="bar">
+            <i id="segGoods" style="background:#2b62a0"></i>
+            <i id="segIntl" style="background:#4d87c7"></i>
+            <i id="segTax" style="background:#c9803c"></i>
+            <i id="segFee" style="background:#d08a3c"></i>
+            <i id="segDom" style="background:#8b95a3"></i>
+            <i id="segAd" style="background:#6b7684"></i>
+            <i id="segProfit" style="background:#4ade80"></i>
+          </div>
+          <div class="legend">
+            <span><em style="background:#2b62a0"></em>상품가</span>
+            <span><em style="background:#4d87c7"></em>국제배송·배대지</span>
+            <span><em style="background:#c9803c"></em>관부가세</span>
+            <span><em style="background:#d08a3c"></em>수수료</span>
+            <span><em style="background:#8b95a3"></em>국내배송·포장</span>
+            <span><em style="background:#6b7684"></em>광고</span>
+            <span><em style="background:#4ade80"></em>순이익</span>
+          </div>
+          <p class="calcnote" id="verdict">값을 바꾸면 바로 다시 계산됩니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:16px">
+      <b>세율과 면세 기준은 일반 참고용입니다.</b> 품목별(HS코드) 실제 세액은 소재·용도·원산지(FTA)·세관 판단에 따라 달라지므로,
+      결제·발주 전에 <b>관세청 해외직구물품 예상세액 조회</b>와 관세청 고시 과세환율로 확인하고, 반복 수입 품목은 관세사에게 HS코드 분류를 받으세요.
+      이 계산기는 관세·세무 자문이 아니며, 입력값은 서버로 보내지 않고 브라우저 안에서만 계산합니다.
+    </div>
+  </div>
+</section>
+
+<!-- 계산 기준 -->
+<section id="how" style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">계산 기준</div>
+    <h2>어떤 숫자를 어떻게 계산하는지 그대로 적었습니다</h2>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card">
+        <h3>계산식</h3>
+        <div class="crows" style="margin-top:6px">
+          <div class="cr"><span>물품가격</span><b>상품가 + 현지 배송비</b></div>
+          <div class="cr"><span>과세가격(CIF)</span><b>물품가격 + 국제운송비 (+보험료)</b></div>
+          <div class="cr"><span>관세</span><b>과세가격 × 관세율</b></div>
+          <div class="cr"><span>수입 부가세</span><b>(과세가격 + 관세) × 10%</b></div>
+          <div class="cr"><span>관부가세</span><b>관세 + 수입 부가세</b></div>
+          <div class="cr"><span>총 매입원가</span><b>상품가 + 국제운송비 + 배대지비 + 관부가세</b></div>
+          <div class="cr"><span>건당 순수익</span><b>매출 − (원가 + 배송 + 포장 + 광고 + 수수료)</b></div>
+          <div class="cr"><span>본전 판매가</span><b>원가·비용 합계가 0이 되는 판매가</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>면세 판정은 이렇게 합니다</h3>
+        <p class="muted" style="margin-bottom:8px">
+          물품가격을 달러로 환산해 한도와 비교합니다. 미국발 + 목록통관 대상이면 US$200,
+          그 외에는 US$150(우편물은 국가와 관계없이 150)입니다. <b>판매용은 이 한도를 쓰지 않습니다.</b>
+        </p>
+        <h3 style="margin-top:14px">한도를 넘으면 전체에 과세합니다</h3>
+        <p class="muted" style="margin:0">
+          150달러를 10달러 넘겼다고 10달러에만 세금이 붙지 않습니다. 면세 판정 때 뺐던 국제운송비까지 더한
+          <b>과세가격 전체</b>에 관세와 부가세가 붙습니다. 그래서 한도 근처에서는 몇 달러 차이로 세금이 크게 달라집니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card">
+        <h3>목록통관에서 빠지는 품목</h3>
+        <p class="muted" style="margin:0">식품·주류·담배, 건강기능식품, 의약품·한약재, 검역 대상 농림축수산물, 기능성·태반 함유 화장품, 지식재산권 침해 의심 물품, 일부 방송통신기자재. 배제 품목은 미국발이어도 150달러 기준입니다.</p>
+      </div>
+      <div class="card">
+        <h3>합산과세</h3>
+        <p class="muted" style="margin:0">같은 수입자가 같은 기간에 같은 물품을 여러 건으로 나눠 받으면 합쳐서 판단할 수 있습니다. 한 건씩 150달러 이하여도 합치면 과세될 수 있으니, 주문을 쪼개는 방식은 피하세요.</p>
+      </div>
+      <div class="card">
+        <h3>2백만 원이 넘는 가방·시계</h3>
+        <p class="muted" style="margin:0">개별소비세(20%)와 교육세가 더 붙고, 그만큼 부가세 기준도 커집니다. 이 계산기는 개별소비세를 넣지 않으므로, 고가 사치품은 관세청 예상세액 조회로 따로 확인하세요.</p>
+      </div>
+    </div>
+
+    <div class="info" style="margin-top:16px">
+      <b>구매대행에서 자주 틀리는 지점</b> — 배대지 수수료·국내 배송비는 과세가격에 들어가지 않지만,
+      해외 → 한국 <b>국제운송비는 들어갑니다</b>. 그리고 수입 부가세는 일반과세 사업자가 사업자등록번호로 신고하면
+      매입세액공제로 돌려받을 수 있어 실질 원가는 관세만 남습니다. 간이과세·개인은 공제가 안 됩니다.
+    </div>
+  </div>
+</section>
+
+<!-- 전환 -->
+<section id="funnel">
+  <div class="wrap">
+    <div class="eyebrow">계산 다음에 남는 일</div>
+    <h2>계산은 1분인데, 상품 30개 원가표는 매번 손으로 만듭니다</h2>
+    <p class="lead" style="max-width:780px">
+      한 건 계산은 이 페이지로 끝납니다. 문제는 그다음입니다 —
+      SKU마다 환율·배대지비·관세율·수수료가 다르고, 환율이 바뀌면 표 전체가 다시 틀어집니다.
+      이 계산기의 계산식을 <b>엑셀 수식</b>으로 그대로 옮겼습니다. 여러 상품을 한 표에서 굴리는 시트이고, 지금은 가상 3상품짜리 샘플로 먼저 열어 보실 수 있습니다.
+    </p>
+
+    <div class="grid g2" style="margin-top:20px">
+      <div class="prod">
+        <div class="eyebrow" style="font-size:11px">원가 계산</div>
+        <h3 style="font-size:18px;margin:0">구매대행 원가·마진 시트</h3>
+        <div class="price">29,000원 <small>· 엑셀 1파일</small></div>
+        <ul>
+          <li>SKU 30줄까지: 통화·환율·상품가·국제배송비·배대지비를 넣으면 관부가세 자동</li>
+          <li>면세 한도(150·200달러) 판정과 판매용·자가사용 전환</li>
+          <li>판매가·수수료율별 순수익·마진율, 본전 판매가까지 한 표에</li>
+          <li>환율만 바꾸면 표 전체가 다시 계산됩니다</li>
+        </ul>
+        <div class="btns" style="margin-top:8px">
+          <a class="btn p" href="templates/purchasing-agent-cost-sample.xlsx" download data-goatcounter-click="customs/xlsx-sample" data-goatcounter-title="구매대행 원가 시트 — 무료 샘플 내려받기">무료 샘플 엑셀 받기</a>
+        </div>
+        <!-- 정식판(29,000원) 등록 시 이 카드의 안내 문구를 결제 링크로 교체 -->
+        <p class="muted" style="font-size:12px;margin:4px 0 0">
+          샘플은 가상 3개 상품으로 만든 체험판입니다. 정식판(29,000원)은 크몽 등록 준비 중이라,
+          등록되면 이 자리에 결제 링크가 붙습니다. 그 전에는 샘플로 먼저 확인하세요.
+        </p>
+      </div>
+
+      <div class="prod">
+        <div class="eyebrow" style="font-size:11px">정산 대조</div>
+        <h3 style="font-size:18px;margin:0">셀러 정산 자동화 (주문·정산 취합)</h3>
+        <div class="price">49,000원 <small>· 작업일 3일</small></div>
+        <ul>
+          <li>스마트스토어·쿠팡·자사몰 주문 파일을 한 표로 합칩니다</li>
+          <li>정산서와 행 단위로 대조해 차액·누락만 남깁니다</li>
+          <li>수수료·배송비가 정산서와 다르게 빠진 건을 찾아냅니다</li>
+          <li>결과는 엑셀 7시트 또는 구글시트 + 리포트 1장</li>
+        </ul>
+        <div class="btns" style="margin-top:8px">
+          <a class="btn p" href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="customs/kmong-49000" data-goatcounter-title="셀러 정산 자동화 — 크몽 49,000원 결제">크몽에서 49,000원 결제</a>
+          <a class="btn s" href="index.html#free10" data-goatcounter-click="customs/free10" data-goatcounter-title="앞 10줄 무료 대조 — 정산 다음">앞 10줄 무료 대조 →</a>
+        </div>
+        <p class="muted" style="font-size:12px;margin:4px 0 0">정산서 앞 10줄만 보내면 실제 대조 결과를 먼저 보여드립니다. 산 숫자는 가상 데이터 기준입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--soft);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">자주 묻는 질문</div>
+    <h2>계산하면서 많이 헷갈리는 것</h2>
+    <div style="margin-top:14px">
+      <details open>
+        <summary data-goatcounter-click="customs/faq-formula" data-goatcounter-title="FAQ — 관부가세 계산 공식">관부가세는 어떻게 계산하나요?</summary>
+        <p>과세가격 = 물품가격 + 국제운송비 + 보험료입니다. 관세 = 과세가격 × 관세율, 부가세 = <b>(과세가격 + 관세) × 10%</b>입니다. 부가세를 계산할 때 관세를 빼먹으면 실제보다 적게 나옵니다.</p>
+      </details>
+      <details>
+        <summary data-goatcounter-click="customs/faq-limit" data-goatcounter-title="FAQ — 150달러를 넘으면 초과분만 과세인지">150달러를 조금 넘으면 초과분에만 세금이 붙나요?</summary>
+        <p>아닙니다. 면세 기준을 넘으면 초과분이 아니라 <b>과세가격 전체</b>에 관세와 부가세가 붙습니다. 물품가격은 상품가에 발송국 안에서 생긴 내륙운임·세금을 더한 금액이고, 우리나라로 오는 국제운송비는 명백히 구분되면 면세 판정 금액에서 빠지지만 과세가격에는 들어갑니다.</p>
+      </details>
+      <details>
+        <summary data-goatcounter-click="customs/faq-business" data-goatcounter-title="FAQ — 판매용 사입도 150달러 면세가 되나">판매용으로 사입하는데 150달러 면세를 받을 수 있나요?</summary>
+        <p>소액 면세와 목록통관은 <b>자가사용 물품</b>에 적용되는 제도입니다. 재판매 목적이면 금액과 관계없이 면세 대상이 아니므로, 이 계산기에서 용도를 ‘판매용’으로 바꾸면 면세 판정 없이 항상 과세로 계산합니다.</p>
+      </details>
+      <details>
+        <summary data-goatcounter-click="customs/faq-us200" data-goatcounter-title="FAQ — 미국은 200달러까지 면세인지">미국에서 사면 200달러까지 면세인가요?</summary>
+        <p>미국발 특송화물 중 <b>목록통관 대상 물품</b>에만 200달러 기준이 적용됩니다. 식품·건강기능식품·의약품·기능성화장품처럼 목록통관에서 빠지는 물품은 150달러 기준이고, 우편물은 국가와 관계없이 150달러로 봅니다.</p>
+      </details>
+      <details>
+        <summary data-goatcounter-click="customs/faq-fx" data-goatcounter-title="FAQ — 환율은 어느 것을 넣나">환율은 어느 것을 넣어야 하나요?</summary>
+        <p>세금은 관세청이 매주 고시하는 <b>과세환율</b>(수입신고일 기준)로 계산합니다. 내가 결제한 카드 환율과 다르므로, 관세청 고시환율을 확인해 환율 칸에 넣으세요. 기본값은 참고값입니다.</p>
+      </details>
+      <details>
+        <summary data-goatcounter-click="customs/faq-credit" data-goatcounter-title="FAQ — 수입 부가세도 원가인가">수입 부가세도 원가에 넣어야 하나요?</summary>
+        <p>일반과세 사업자가 사업자등록번호로 수입신고하면 수입 부가세는 <b>매입세액공제</b>로 돌려받을 수 있어 실질 원가는 관세만 남습니다. 간이과세자·면세사업자·개인은 공제가 안 되므로 부가세까지 원가입니다. 위 입력칸의 ‘수입 부가세 매입세액 공제’로 바꿔 볼 수 있습니다.</p>
+      </details>
+      <details>
+        <summary data-goatcounter-click="customs/faq-rate" data-goatcounter-title="FAQ — 관세율은 어디서 확인하나">관세율은 어디서 확인하나요?</summary>
+        <p>같은 옷이라도 소재·용도·원산지에 따라 HS코드와 세율이 달라집니다. 이 계산기의 품목 프리셋은 참고값이므로, 결제 전 <b>관세청 해외직구물품 예상세액 조회</b>에서 품목을 골라 확인하고, 반복 수입 품목이면 관세사에게 HS코드 분류를 받으세요.</p>
+      </details>
+      <details>
+        <summary data-goatcounter-click="customs/faq-privacy" data-goatcounter-title="FAQ — 입력한 값이 저장되나">입력한 값이 저장되나요?</summary>
+        <p>아니요. 서버로 보내지 않고 브라우저 안에서만 계산합니다. 새로고침하면 처음 값으로 돌아갑니다.</p>
+      </details>
+      <details>
+        <summary data-goatcounter-click="customs/faq-margin" data-goatcounter-title="FAQ — 국내 판매 마진은 어디서 계산하나">국내 판매 마진은 다른 계산기와 뭐가 다른가요?</summary>
+        <p><a href="margin.html" data-goatcounter-click="customs/faq-margin-link" data-goatcounter-title="FAQ — 마진 계산기 안내">마진 계산기</a>는 국내 사입·위탁 판매용으로 수수료·부가세·광고비를 봅니다. 이 페이지는 거기에 <b>국제운송비·관부가세·배대지비</b>를 더해, 해외에서 사서 국내에 파는 경우의 실제 원가를 봅니다.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>상호 <b>우아</b></span>
+      <span>대표 <b>함가영</b></span>
+      <span>사업자등록번호 <b>738-05-03771</b></span>
+      <span>문의 <b>212000@naver.com</b></span>
+    </div>
+    <div>표시된 금액은 부가세 포함 금액입니다. 계좌이체 시 같은 금액으로 입금하시고 현금영수증(지출증빙)을 발행합니다. 간이과세 사업자라 세금계산서는 발행할 수 없습니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
+    <div class="demo-note">
+      <b>계산 결과에 대하여</b> — 이 페이지의 결과는 방문자가 입력한 값에 대한 단순 계산이고, 실제 세액·수익을 보장하지 않습니다.
+      관세율·면세 기준·환율은 2026-12 기준 공개된 일반적인 값을 참고값으로 둔 것이며, 품목(HS코드)·원산지(FTA)·세관 판단에 따라 달라집니다.
+      최종 세액은 관세청 고지가 기준입니다. 관세·세무 자문이 아닙니다.
+    </div>
+    <div style="margin-top:12px">
+      <a href="index.html" data-goatcounter-click="customs/foot-home" data-goatcounter-title="하단 — 서비스 소개">서비스 소개</a> ·
+      <a href="customs.html" data-goatcounter-click="customs/foot-customs" data-goatcounter-title="하단 — 관부가세 계산기">관부가세 계산기</a> ·
+      <a href="margin.html" data-goatcounter-click="customs/foot-margin" data-goatcounter-title="하단 — 마진 계산기">마진 계산기</a> ·
+      <a href="seller.html" data-goatcounter-click="customs/foot-seller" data-goatcounter-title="하단 — 셀러 자동화">셀러 자동화</a> ·
+      <a href="index.html#guides" data-goatcounter-click="customs/foot-guides" data-goatcounter-title="하단 — 무료 가이드">무료 가이드</a> ·
+      <a href="index.html#pricing" data-goatcounter-click="customs/foot-pricing" data-goatcounter-title="하단 — 상품·가격">상품·가격</a>
+    </div>
+  </div>
+<p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
+</footer>
+
+<script>
+(function () {
+  var DEFAULTS = {
+    cur: "USD", fx: 1317.78, fxUsd: 1317.78, itemPrice: 45, localShip: 0,
+    intlShip: 12000, agencyFee: 3000, dest: "other", purpose: "business",
+    excluded: false, dutyPreset: "13", dutyRate: 13, credit: false,
+    salePrice: 219000, vatmode: "included", market: "coupang", fee: 10.8,
+    feeVat: true, domShip: 3000, pack: 500, ad: 0
+  };
+  var PRESET = {
+    coupang: { rate: 10.8, vat: true },
+    smartstore: { rate: 3, vat: false },
+    eleven: { rate: 13, vat: false },
+    own: { rate: 3.3, vat: false },
+    etc: null
+  };
+  // 통화별 참고 환율 — 화면에서 바꿀 수 있는 기본값일 뿐이다(세금은 관세청 고시 과세환율 기준).
+  var FX_DEFAULT = { USD: 1317.78, CNY: 186.0, JPY: 8.6, EUR: 1430.0 };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function num(id) {
+    var el = $(id);
+    if (!el) return 0;
+    var raw = String(el.value).replace(/[^0-9.\-]/g, "");
+    var n = parseFloat(raw);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+  function won(n) {
+    var v = Math.round(n);
+    var s = Math.abs(v).toLocaleString("ko-KR");
+    return (v < 0 ? "-" : "") + s + "원";
+  }
+  function pct(n) {
+    if (!isFinite(n)) return "—";
+    var r = Math.round(n * 10) / 10;
+    return r.toLocaleString("ko-KR") + "%";
+  }
+  function setHTML(id, html) { var el = $(id); if (el) el.innerHTML = html; }
+  function setText(id, t) { var el = $(id); if (el) el.textContent = t; }
+  function setW(id, w) { var el = $(id); if (el) el.style.width = Math.max(0, Math.min(100, w)) + "%"; }
+
+  function calc() {
+    var cur = $("cur").value;
+    var fx = num("fx");
+    var fxUsd = cur === "USD" ? fx : num("fxUsd");
+    if (cur === "USD") { $("fxUsd").value = $("fx").value; }
+    if (fx <= 0) fx = 1;
+    if (fxUsd <= 0) fxUsd = fx;
+
+    var itemPrice = num("itemPrice");
+    var localShip = num("localShip");
+    var intlShip = num("intlShip");
+    var agencyFee = num("agencyFee");
+    var dutyRate = Math.min(100, num("dutyRate"));
+    var salePrice = num("salePrice");
+    var feeRate = Math.min(60, num("fee"));
+    var feeVat = $("feeVat").checked;
+    var mode = $("vatmode").value;
+    var creditOn = $("credit").checked;
+    var domShip = num("domShip");
+    var pack = num("pack");
+    var ad = num("ad");
+    var isUS = $("dest").value === "us";
+    var excluded = $("excluded").checked;
+    var business = $("purpose").value === "business";
+
+    // ── 물품가격·과세가격 ─────────────────────────────
+    var goodsLocal = itemPrice + localShip;            // 현지 통화
+    var goodsKrw = goodsLocal * fx;                    // 물품가격(원)
+    var goodsUsd = goodsKrw / fxUsd;                   // 면세 판정용 달러 환산
+    var valueKrw = goodsKrw + intlShip;                // 과세가격(CIF)
+
+    var limit = (isUS && !excluded) ? 200 : 150;
+    var exemptPersonal = goodsUsd <= limit;            // 자가사용 한도 이내
+    var exempt = !business && exemptPersonal;          // 판매용은 면세 없음
+    var duty = exempt ? 0 : valueKrw * (dutyRate / 100);
+    var importVat = exempt ? 0 : (valueKrw + duty) * 0.10;
+    var taxSum = duty + importVat;
+    var credit = creditOn ? importVat : 0;
+    var effRate = goodsKrw > 0 ? (taxSum / goodsKrw) * 100 : 0;
+
+    // ── 매입원가 ────────────────────────────────────
+    var landed = goodsKrw + intlShip + agencyFee + taxSum - credit;
+
+    // ── 판매 ────────────────────────────────────────
+    var pay, revenue, vatOut;
+    if (mode === "excluded") {
+      pay = salePrice * 1.1; revenue = salePrice; vatOut = salePrice * 0.1;
+    } else if (mode === "simple") {
+      pay = salePrice; revenue = salePrice; vatOut = 0;
+    } else {
+      pay = salePrice; revenue = salePrice / 1.1; vatOut = salePrice - revenue;
+    }
+    var fee = salePrice * (feeRate / 100) * (feeVat ? 1.1 : 1);
+    var settle = pay - fee;                            // 플랫폼 정산 지급액
+    var otherCost = domShip + pack + ad;
+    var profit = revenue - (landed + otherCost + fee);
+    var margin = revenue > 0 ? (profit / revenue) * 100 : 0;
+
+    // 본전 판매가 — 판매가에 비례하는 수수료를 반영한 해
+    var feeFactor = (feeRate / 100) * (feeVat ? 1.1 : 1);
+    var revFactor = (mode === "excluded" || mode === "simple") ? 1 : 1 / 1.1;
+    var bePrice = null;
+    if (revFactor - feeFactor > 0) {
+      bePrice = (landed + otherCost) / (revFactor - feeFactor);
+    }
+
+    // ── 통관 표시 ────────────────────────────────────
+    var modeText, noteText;
+    if (business) {
+      modeText = "수입신고 · 과세 (판매용)";
+      noteText = "판매 목적은 자가사용 소액면세(150·200달러) 대상이 아닙니다. 사업자 통관으로 보고 금액과 관계없이 과세로 계산했습니다.";
+    } else if (exempt) {
+      modeText = (goodsUsd > 200 || excluded) ? "수입신고 · 면세" : "목록통관 · 면세";
+      noteText = "물품가격이 면세 한도 안입니다. 목록통관 배제 품목이라면 신고는 필요하지만 관세·부가세는 면세입니다.";
+    } else {
+      modeText = goodsUsd > 2000 ? "일반수입신고 · 과세" : "수입신고 · 과세";
+      noteText = "면세 한도를 넘어 과세가격 전체에 세금이 붙습니다. 한도 초과분만 과세되는 것이 아닙니다.";
+    }
+    setText("cMode", modeText);
+    setText("cGoodsUsd", "US$" + (Math.round(goodsUsd * 100) / 100).toLocaleString("ko-KR") + " (" + won(goodsKrw) + ")");
+    var limitNote = (isUS && !excluded) ? " · 미국발 목록통관"
+      : (isUS && excluded ? " · 미국발이지만 배제 품목" : " · 미국발 외 / 우편물");
+    setText("cLimit", "US$" + limit + limitNote);
+    setText("cValue", won(valueKrw));
+    setText("cDutyRate", dutyRate.toLocaleString("ko-KR"));
+    setText("cDuty", exempt ? won(0) : won(duty));
+    setText("cVat", exempt ? won(0) : won(importVat));
+    setText("cTax", won(taxSum));
+    setText("cNote", noteText);
+
+    // ── KPI ────────────────────────────────────────
+    setText("rTax", won(taxSum));
+    setText("rLanded", won(landed));
+    setText("rMargin", pct(margin));
+    setText("rBE", bePrice === null ? "—" : won(bePrice));
+    setText("rSettle", won(settle));
+    setText("rBENote", mode === "included" ? "(부가세 포함)" : "(부가세 별도 기준)");
+    setText("rEff", pct(effRate));
+
+    setHTML("rProfit", won(profit) + "<small></small>");
+    $("rProfit").className = "big" + (profit < 0 ? " neg" : "");
+    setText("rProfitNote", profit < 0
+      ? "한 건 팔 때마다 " + won(-profit) + "씩 손해"
+      : "한 건 팔 때 실제로 남는 돈");
+
+    // ── 손익 rows ───────────────────────────────────
+    setText("bPay", won(pay));
+    setText("bVat", vatOut > 0 ? "-" + won(vatOut) : won(0));
+    setText("bRev", won(revenue));
+    setText("bFee", fee > 0 ? "-" + won(fee) : won(0));
+    setText("bGoods", goodsKrw > 0 ? "-" + won(goodsKrw) : won(0));
+    setText("bIntl", (intlShip + agencyFee) > 0 ? "-" + won(intlShip + agencyFee) : won(0));
+    setText("bDuty", duty > 0 ? "-" + won(duty) : won(0));
+    setText("bImportVat", importVat > 0 ? "-" + won(importVat) : won(0));
+    $("bCreditRow").style.display = creditOn ? "" : "none";
+    setText("bCredit", "+" + won(credit));
+    setText("bDomShip", domShip > 0 ? "-" + won(domShip) : won(0));
+    setText("bPack", pack > 0 ? "-" + won(pack) : won(0));
+    setText("bAd", ad > 0 ? "-" + won(ad) : won(0));
+    setText("bProfit", won(profit));
+
+    setText("netNote", "플랫폼 정산 지급액 " + won(settle) + " — 고객 결제금액에서 수수료 " + won(fee) +
+      "을 뺀 통장 입금액입니다. 부가세 신고는 매출 " + won(revenue) + " 기준" +
+      (creditOn ? ", 수입 부가세 " + won(importVat) + "은 매입세액공제 대상으로 표시했습니다." : "입니다."));
+
+    // ── 막대 ───────────────────────────────────────
+    var base = revenue > 0 ? revenue : 1;
+    var segs = [
+      ["segGoods", goodsKrw],
+      ["segIntl", intlShip + agencyFee],
+      ["segTax", taxSum - credit],
+      ["segFee", fee],
+      ["segDom", domShip + pack],
+      ["segAd", ad]
+    ];
+    var over = false;
+    for (var i = 0; i < segs.length; i++) {
+      var w = (segs[i][1] / base) * 100;
+      setW(segs[i][0], Math.min(w, 100));
+      if (w > 100) over = true;
+    }
+    setW("segProfit", profit > 0 ? (profit / base) * 100 : 0);
+
+    // ── 판정문 ─────────────────────────────────────
+    var st = $("status");
+    var verdict = $("verdict");
+    if (revenue <= 0) {
+      st.className = "status zero";
+      st.textContent = "값을 입력하세요";
+      verdict.textContent = "현지 상품가와 국내 판매가를 넣으면 바로 계산됩니다.";
+    } else if (profit > 0) {
+      st.className = "status ok";
+      st.textContent = "흑자 · 한 건당 " + won(profit);
+      verdict.innerHTML = "관부가세 " + won(taxSum) + "을 내고도 한 건에 <b>" + won(profit) + "</b>이 남습니다. " +
+        "마진율 " + pct(margin) + ", 본전 판매가는 " + (bePrice === null ? "계산 불가" : won(bePrice)) + "입니다" +
+        (creditOn ? ". 수입 부가세 " + won(importVat) + "을 공제받는 조건입니다." : ".");
+    } else if (profit === 0) {
+      st.className = "status zero";
+      st.textContent = "본전";
+      verdict.textContent = "한 건 팔면 남는 돈이 0원입니다. 판매가를 올리거나 수수료·광고비를 줄여 다시 계산해 보세요.";
+    } else {
+      st.className = "status bad";
+      st.textContent = "적자 · 한 건당 " + won(-profit) + " 손해";
+      verdict.innerHTML = "이 조건에서는 <b>팔수록 손해</b>입니다. 본전 판매가는 " +
+        (bePrice === null ? "계산이 안 됩니다(수수료율이 매출 비중을 다 먹는 구조)" : won(bePrice)) +
+        " — 지금 판매가 " + won(salePrice) + "보다 " +
+        (bePrice === null ? "" : won(bePrice - salePrice) + " 높습니다.") +
+        (creditOn ? "" : " 수입 부가세를 매입세액공제로 돌려받으면 원가가 " + won(importVat) + " 줄어듭니다.");
+    }
+    if (over) {
+      verdict.innerHTML += " <span style=\"color:#f19a9a\">비용 합계가 매출보다 커서 막대가 100%를 넘습니다.</span>";
+    }
+  }
+
+  function copyResult() {
+    var lines = [
+      "[관부가세·구매대행 원가 계산]",
+      "상품 " + $("itemPrice").value + " " + $("cur").value + " · 환율 " + $("fx").value +
+        " · 국제운송비 " + won(num("intlShip")) + " · 배대지 " + won(num("agencyFee")),
+      "통관 " + $("cMode").textContent + " · 물품가격 " + $("cGoodsUsd").textContent + " · 한도 " + $("cLimit").textContent,
+      "과세가격 " + $("cValue").textContent + " · 관세(" + $("cDutyRate").textContent + "%) " + $("cDuty").textContent +
+        " · 수입 부가세 " + $("cVat").textContent,
+      "관부가세 합계 " + $("rTax").textContent + " · 실효세율 " + $("rEff").textContent,
+      "총 매입원가 " + $("rLanded").textContent,
+      "판매가 " + won(num("salePrice")) + " · 수수료 " + num("fee") + "%" + ($("feeVat").checked ? " (+VAT)" : ""),
+      "건당 순수익 " + $("rProfit").textContent.trim() + " · 마진율 " + $("rMargin").textContent +
+        " · 본전 판매가 " + $("rBE").textContent,
+      "계산: no-office-work.github.io/customs.html (관세·세무 자문 아님)"
+    ];
+    var text = lines.join("\n");
+    var btn = $("copy");
+    var done = function () { btn.textContent = "복사됨"; setTimeout(function () { btn.textContent = "결과 복사"; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+    } else {
+      fallback(text, done);
+    }
+  }
+  function fallback(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { window.prompt("복사할 내용", text); }
+    document.body.removeChild(ta);
+  }
+
+  function applyMarket() {
+    var key = $("market").value;
+    var p = PRESET[key];
+    if (p) {
+      $("fee").value = p.rate;
+      $("feeVat").checked = p.vat;
+    }
+  }
+  function applyCurrency() {
+    var cur = $("cur").value;
+    $("fxUsdWrap").style.display = cur === "USD" ? "none" : "";
+    var unit = $("cur").value;
+    var nodes = document.querySelectorAll(".curUnit");
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = unit;
+  }
+
+  ["itemPrice", "localShip", "intlShip", "agencyFee", "dutyRate", "salePrice",
+   "fee", "domShip", "pack", "ad"].forEach(function (id) {
+    $(id).addEventListener("input", calc);
+  });
+  ["fx", "fxUsd"].forEach(function (id) {
+    $(id).addEventListener("input", calc);
+  });
+  ["feeVat", "credit", "excluded"].forEach(function (id) {
+    $(id).addEventListener("change", calc);
+  });
+  ["vatmode", "dest", "purpose"].forEach(function (id) {
+    $(id).addEventListener("change", calc);
+  });
+  $("cur").addEventListener("change", function () {
+    $("fx").value = FX_DEFAULT[$("cur").value] || 1300;
+    applyCurrency();
+    calc();
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: "customs/currency-" + $("cur").value, event: true, title: "통화 — " + $("cur").value });
+    }
+  });
+  $("dutyPreset").addEventListener("change", function () {
+    var v = $("dutyPreset").value;
+    if (v !== "custom") $("dutyRate").value = v;
+    calc();
+  });
+  $("market").addEventListener("change", function () {
+    applyMarket();
+    calc();
+    var MK = { coupang: "쿠팡", smartstore: "스마트스토어", eleven: "11번가", own: "자사몰 PG", etc: "직접 입력" };
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: "customs/market-" + $("market").value, event: true, title: "판매 채널 — " + (MK[$("market").value] || "") });
+    }
+  });
+  $("reset").addEventListener("click", function () {
+    $("cur").value = DEFAULTS.cur;
+    $("fx").value = DEFAULTS.fx;
+    $("fxUsd").value = DEFAULTS.fxUsd;
+    $("itemPrice").value = DEFAULTS.itemPrice;
+    $("localShip").value = DEFAULTS.localShip;
+    $("intlShip").value = DEFAULTS.intlShip;
+    $("agencyFee").value = DEFAULTS.agencyFee;
+    $("dest").value = DEFAULTS.dest;
+    $("purpose").value = DEFAULTS.purpose;
+    $("excluded").checked = DEFAULTS.excluded;
+    $("dutyPreset").value = DEFAULTS.dutyPreset;
+    $("dutyRate").value = DEFAULTS.dutyRate;
+    $("credit").checked = DEFAULTS.credit;
+    $("salePrice").value = DEFAULTS.salePrice;
+    $("vatmode").value = DEFAULTS.vatmode;
+    $("market").value = DEFAULTS.market;
+    if (PRESET[DEFAULTS.market]) {
+      $("fee").value = PRESET[DEFAULTS.market].rate;
+      $("feeVat").checked = PRESET[DEFAULTS.market].vat;
+    }
+    $("domShip").value = DEFAULTS.domShip;
+    $("pack").value = DEFAULTS.pack;
+    $("ad").value = DEFAULTS.ad;
+    applyCurrency();
+    calc();
+  });
+  $("copy").addEventListener("click", copyResult);
+
+  applyCurrency();
+  calc();
+  window.__customsCalc = calc;
+})();
+</script>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

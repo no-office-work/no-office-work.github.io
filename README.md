@@ -48,6 +48,11 @@ https://no-office-work.github.io/roi.html
 - 정산 대조 7시트(수식 500행)·마진·손익분기 ROAS 7시트(상품 80개) — https://no-office-work.github.io/templates/settlement-sample.xlsx
 - 예약·안내·일일보고 취합 7시트(가상 24건) — https://no-office-work.github.io/templates/office-sample.xlsx
 - 견적서·거래명세서·발주서 3종(빈 양식, 수식만) — 위 ③ 참고
+- 구매대행 원가 시트(관부가세 계산기의 무료 샘플) — https://no-office-work.github.io/templates/purchasing-agent-cost-sample.xlsx
+
+**⑧ 관부가세 계산기 — 관세·부가세 넣은 원가와 마진**
+현지 상품가·국제배송비·관세율·판매가·플랫폼 수수료를 넣으면 관부가세, 총 매입원가, 건당 순수익, 마진율, 본전 판매가를 브라우저에서 계산합니다. 목록통관 150달러(미국 200달러) 기준 자동 판정, 관세율 프리셋과 직접 수정. 회원가입 없고 입력값은 저장·전송하지 않습니다.
+https://no-office-work.github.io/customs.html
 
 ## 택배비 청구서, 스스로 점검하는 무료 가이드 4편
 
@@ -72,13 +77,14 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - Free guide: true margin & break-even ROAS — https://no-office-work.github.io/guides/en/true-margin-roas-guide.html
 - Free guide: Etsy deposits vs Shopify payouts — matching orders to cash — https://no-office-work.github.io/guides/en/etsy-shopify-payout-reconciliation.html
 
-## 실전 가이드 24편 (무료)
+## 실전 가이드 26편 (무료)
 
-전체 목록: https://no-office-work.github.io/guides/ (25편)
+전체 목록: https://no-office-work.github.io/guides/ (26편)
 
 **정산·마진**
 
 - 부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장 (매출장·매입장·증빙 분류표, 국세청·법령 원문 확인) — https://no-office-work.github.io/guides/vat-filing-prep.html
+- 배달앱 3사 정산서 합치기 — 배민·쿠팡이츠·요기요 숫자가 안 맞는 8가지 이유 — https://no-office-work.github.io/guides/delivery-app-settlement.html
 - 쿠팡 로켓그로스 정산 — 70%만 들어오는 이유와 물류비 4종 대조 순서 — https://no-office-work.github.io/guides/coupang-rocketgrowth-settlement.html
 - 스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표와 차액 수식 — https://no-office-work.github.io/guides/smartstore-settlement-reconcile.html
 - 쿠팡 마진율 계산 — 부가세·반품비·광고비 빠뜨리지 않는 순서(판매자배송·로켓그로스 10줄 마진표 포함) — https://no-office-work.github.io/guides/coupang-margin-vat.html
