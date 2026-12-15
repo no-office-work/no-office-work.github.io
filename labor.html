@@ -422,7 +422,7 @@
                   <option value="182.5|7">주 35시간 (1일 7시간)</option>
                   <option value="156.43|6">주 30시간 (1일 6시간)</option>
                   <option value="104.29|4">주 20시간 (1일 4시간)</option>
-                  <option value="custom|custom">직접 입력</option>
+                  <option value="custom">직접 입력</option>
                 </select>
               </div>
               <div class="field">
@@ -549,7 +549,7 @@
             <ol style="margin:6px 0;padding-left:18px">
               <li><b>12/31 소멸 예정 일수</b>를 먼저 확인 — 5일 이상이면 수당보다 사용 계획을 먼저 잡는 편이 손해가 적습니다.</li>
               <li><b>사용촉진 서면</b>을 받았는지 확인 — 회사가 §61 절차를 지켰다면 미사용수당 지급 의무가 없습니다.</li>
-              <li><b>회계연도 기준 입사자</b>는 비례 발생이라 남은 일수가 1~2일뿐일 수 있습니다.</li>
+              <li><b>회계연도 기준 회사에 중간 입사한 해</b>는 비례 발생이라 남은 일수가 1~2일뿐일 수 있습니다. 1월 1일부터 재직했다면 그 해 연차는 전부 발생합니다.</li>
             </ol>
           </div>
         </details>
@@ -704,11 +704,33 @@
           </div>
           <p class="hint" style="margin-top:-6px">상여금과 연차수당은 3개월분만 반영되므로 <b>× 3/12</b>로 계산합니다. 퇴직하면서 처음 받는 연차수당은 평균임금에 넣지 않습니다.</p>
 
-          <div class="field" style="margin-top:12px;margin-bottom:0">
-            <label for="sv-ord">월 통상임금 <span class="q">선택 — 평균임금과 비교</span></label>
-            <div class="inp"><input type="text" id="sv-ord" class="num" inputmode="numeric" value="3,200,000" autocomplete="off"><span class="unit">원</span></div>
-            <p class="hint">평균임금이 통상임금보다 낮으면 통상임금으로 계산합니다<span class="nb">(<span class="law">§2②</span>)</span>. 비워 두면 평균임금만 씁니다.</p>
+          <div class="row wide" style="margin-top:12px">
+            <div class="field">
+              <label for="sv-shape">근무 형태 <span class="q">1일 통상임금 환산</span></label>
+              <select id="sv-shape" class="shape" data-goatcounter-click="labor/sev-shape" data-goatcounter-title="퇴직금 — 근무 형태 선택">
+                <option value="209|8" selected>주 40시간 (1일 8시간)</option>
+                <option value="182.5|7">주 35시간 (1일 7시간)</option>
+                <option value="156.43|6">주 30시간 (1일 6시간)</option>
+                <option value="104.29|4">주 20시간 (1일 4시간)</option>
+                <option value="custom">직접 입력</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sv-ord">월 통상임금 <span class="q">선택 · 비교용</span></label>
+              <div class="inp"><input type="text" id="sv-ord" class="num" inputmode="numeric" value="3,200,000" autocomplete="off"><span class="unit">원</span></div>
+            </div>
           </div>
+          <div class="row sv-custom" hidden>
+            <div class="field">
+              <label for="sv-hours">1일 소정근로시간</label>
+              <div class="inp"><input type="text" id="sv-hours" class="num" inputmode="decimal" value="8" autocomplete="off"><span class="unit">시간</span></div>
+            </div>
+            <div class="field">
+              <label for="sv-mhours">월 기준시간 <span class="q">통상임금 ÷ 이 시간</span></label>
+              <div class="inp"><input type="text" id="sv-mhours" class="num" inputmode="decimal" value="209" autocomplete="off"><span class="unit">시간</span></div>
+            </div>
+          </div>
+          <p class="hint" style="margin-top:10px">평균임금이 통상임금보다 낮으면 통상임금으로 계산합니다<span class="nb">(<span class="law">§2②</span>)</span>. 비워 두면 평균임금만 씁니다. 1일 통상임금은 <b>월 통상임금 ÷ 월 기준시간 × 1일 소정근로시간</b>이라, 단시간 근로자는 <b>근무 형태</b>를 바꿔야 금액이 맞습니다(주 20시간이면 104.29시간 · 4시간).</p>
         </div>
 
         <div class="outcol">
@@ -725,7 +747,7 @@
         <div class="formula">
           1일 평균임금 = (퇴직 전 3개월 임금총액 + 상여금×3/12 + 기존 연차수당×3/12) ÷ 3개월 총일수<br>
           퇴직금 = 1일 평균임금 × 30 × (재직일수 ÷ 365)<br>
-          <span class="dim">평균임금 &lt; 통상임금이면 통상임금(= 월 통상임금 ÷ 209 × 8)으로 계산</span>
+          <span class="dim">평균임금 &lt; 통상임금이면 통상임금(= 월 통상임금 ÷ 월 기준시간 × 1일 소정근로시간, 주 40시간제 209 × 8시간)으로 계산</span>
         </div>
 
         <h3 class="sec">근거와 주의사항</h3>
@@ -1032,14 +1054,28 @@ var CALC = (function () {
       var fyStart = new Date(Date.UTC(base.getUTCFullYear(), fyStartMonth - 1, 1));
       if (fyStart > base) fyStart = new Date(Date.UTC(base.getUTCFullYear() - 1, fyStartMonth - 1, 1));
       var fyEnd = addDays(addMonths(fyStart, 12), -1);
-      var from = hire > fyStart ? hire : fyStart;
-      out.fyDays = Math.max(0, daysBetween(from, base) === null ? 0 : daysBetween(from, base));
-      var ratio = out.fyDays / (daysBetween(fyStart, fyEnd) + 1);
-      if (ratio > 1) ratio = 1;
+      var fyTotal = daysBetween(fyStart, fyEnd) + 1;      /* 회계연도 전체 일수(365·366) */
+      var fromStart = hire <= fyStart;                  /* 회계연도 시작일부터 재직 */
+      var ratio, fyDays;
+      if (fromStart) {
+        /* 시작일부터 재직한 근로자는 그 해 연차가 전부 발생합니다. 기준일(오늘)까지의 경과일로 깎지 않습니다. */
+        fyDays = fyTotal;
+        ratio = 1;
+      } else {
+        /* 회계연도 중간 입사 — 그 해 남은 기간(입사일~연도 끝)을 포함 일수로 비례 계산. 분자·분모 모두 '일수' 기준 */
+        var toEnd = base > fyEnd ? fyEnd : base;
+        var worked = daysBetween(hire, toEnd);
+        fyDays = Math.max(0, (worked === null ? 0 : worked) + 1);
+        ratio = fyTotal > 0 ? fyDays / fyTotal : 0;
+        if (ratio > 1) ratio = 1;
+      }
+      out.fyDays = fyDays;
       out.accrue = Math.round(ent * ratio * 100) / 100;
       out.accrueCeil = Math.ceil(ent * ratio * 10) / 10;
-      out.formula = ent + "일 × (" + out.fyDays + "일 ÷ " + (daysBetween(fyStart, fyEnd) + 1) + "일) = " + out.accrue + "일";
-      out.basisNote = "회계연도 기준(" + toISO(fyStart) + "~" + toISO(fyEnd) + ") 비례 발생. 소수점 처리(올림·버림)는 회사 규정에 따릅니다.";
+      out.formula = ratio === 1
+        ? ent + "일 (회계연도 " + toISO(fyStart) + "~" + toISO(fyEnd) + " 시작일부터 재직 — 전부 발생)"
+        : ent + "일 × (" + fyDays + "일 ÷ " + fyTotal + "일) = " + out.accrue + "일";
+      out.basisNote = "회계연도 기준(" + toISO(fyStart) + "~" + toISO(fyEnd) + ") — 시작일부터 재직했으면 그 해 연차 전부, 중간에 입사했으면 남은 기간 비례로 발생합니다. 소수점 처리(올림·버림)는 회사 규정에 따릅니다.";
       out.nextDate = toISO(addDays(fyEnd, 1));
     }
     return finish();
@@ -1418,6 +1454,20 @@ var CALC = (function () {
     $("sv-monthly").hidden = mode !== "monthly";
     $("sv-total").hidden = mode !== "total";
 
+    /* 통상임금 → 1일 통상임금 환산 기준(근무 형태). 단시간 근로자를 8시간·209시간으로 고정하지 않는다. */
+    var shape = $("sv-shape").value;
+    var dailyHours, monthlyHours;
+    if (shape === "custom") {
+      dailyHours = num($("sv-hours"));
+      monthlyHours = num($("sv-mhours"));
+      document.querySelector(".sv-custom").hidden = false;
+    } else {
+      var sp = shape.split("|");
+      monthlyHours = parseFloat(sp[0]);
+      dailyHours = parseFloat(sp[1]);
+      document.querySelector(".sv-custom").hidden = true;
+    }
+
     var r = CALC.calcSeverance({
       hire: $("sv-hire").value,
       quit: $("sv-quit").value,
@@ -1428,8 +1478,8 @@ var CALC = (function () {
       annualBonus: num($("sv-bonus")),
       priorLeavePay: num($("sv-leave")),
       monthlyOrdinaryWage: num($("sv-ord")),
-      dailyHours: 8,
-      monthlyHours: 209
+      dailyHours: dailyHours,
+      monthlyHours: monthlyHours
     });
     var box = $("sv-out");
     if (!r.valid) {
@@ -1446,7 +1496,7 @@ var CALC = (function () {
     if (r.bonusPart > 0) html += row("상여금 가산 (×3/12)", fmt(r.bonusPart), "원");
     if (r.leavePart > 0) html += row("연차수당 가산 (×3/12)", fmt(r.leavePart), "원");
     html += row("1일 평균임금", fmt(r.avgDaily), "원");
-    if (r.ordinaryDaily !== null) html += row("1일 통상임금", fmt(r.ordinaryDaily), "원");
+    if (r.ordinaryDaily !== null) html += row("1일 통상임금", fmt(r.ordinaryDaily), "원 · ÷" + monthlyHours + " ×" + dailyHours + "h");
     html += row("적용 기준", r.appliedBasis === "ordinary" ? "통상임금 (더 큼)" : "평균임금", "");
     html += row("퇴직금", fmt(r.appliedDaily) + " × 30 × " + r.workDays + "/365", "");
     html += "</div>";
@@ -1571,10 +1621,19 @@ var CALC = (function () {
     var v = $("lv-shape").value;
     if (v !== "custom") {
       var p = v.split("|");
-      $("lv-mhours").value = CALC.comma(parseFloat(p[0]));
+      $("lv-mhours").value = String(parseFloat(p[0]));   /* 104.29 같은 소수 유지(직접 입력으로 바꿔도 값이 맞게) */
       $("lv-hours").value = p[1];
     }
     renderLeave();
+  });
+  $("sv-shape").addEventListener("change", function () {
+    var v = $("sv-shape").value;
+    if (v !== "custom") {
+      var p = v.split("|");
+      $("sv-mhours").value = String(parseFloat(p[0]));
+      $("sv-hours").value = p[1];
+    }
+    renderSeverance();
   });
 
   // 초기화

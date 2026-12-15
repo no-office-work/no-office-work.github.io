@@ -645,11 +645,26 @@
     k5:"5. 정산서와 계산이 맞는가 (차액·누락)",
     k6:"6. 금액·날짜 형식이 섞여 있지 않은가"
   };
-  var STORE = "checklist-2026-12";
+  /* 저장 키 — 달마다 새로 시작한다(지난달 체크가 이번 달에 그대로 열리지 않게).
+     예전 고정 키(checklist-2026-12)에 남은 2026년 12월 상태는 그 달에 한해 이어받는다. */
+  var LEGACY_STORE = "checklist-2026-12";
+  var STORE = (function () {
+    var d = new Date();
+    var m = d.getMonth() + 1;
+    return "nooffice-checklist-v1-" + d.getFullYear() + "-" + (m < 10 ? "0" + m : m);
+  })();
   var MAIL = "212000@naver.com";
 
   function load(){
-    try { return JSON.parse(localStorage.getItem(STORE) || "{}"); } catch(e){ return {}; }
+    var raw = null;
+    try { raw = localStorage.getItem(STORE); } catch(e){ return {}; }
+    if (raw === null && STORE === "nooffice-checklist-v1-2026-12") {
+      try {
+        var old = localStorage.getItem(LEGACY_STORE);
+        if (old !== null) { localStorage.setItem(STORE, old); raw = old; }
+      } catch(e){}
+    }
+    try { return JSON.parse(raw || "{}"); } catch(e){ return {}; }
   }
   function save(o){
     try { localStorage.setItem(STORE, JSON.stringify(o)); } catch(e){}

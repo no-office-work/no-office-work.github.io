@@ -1075,7 +1075,9 @@ html{scroll-padding-top:84px}
         (bePrice === null ? "계산이 안 됩니다(수수료율이 매출 비중을 다 먹는 구조)" : won(bePrice)) +
         " — 지금 판매가 " + won(salePrice) + "보다 " +
         (bePrice === null ? "" : won(bePrice - salePrice) + " 높습니다.") +
-        (creditOn ? "" : " 수입 부가세를 매입세액공제로 돌려받으면 원가가 " + won(importVat) + " 줄어듭니다.");
+        (creditOn || !(importVat > 0)
+          ? (exempt ? " 면세 대상이라 관부가세가 붙지 않습니다 — 세금에서 더 줄일 몫은 없고, 국제운송비·배대지비·수수료를 봐야 합니다." : "")
+          : " 수입 부가세를 매입세액공제로 돌려받으면 원가가 " + won(importVat) + " 줄어듭니다.");
     }
     if (over) {
       verdict.innerHTML += " <span style=\"color:#f19a9a\">비용 합계가 매출보다 커서 막대가 100%를 넘습니다.</span>";
