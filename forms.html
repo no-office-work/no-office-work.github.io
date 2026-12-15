@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>견적서·거래명세서·발주서 양식 무료 3종 — 수식이 계산하는 엑셀 | 세팅 29,000원부터</title>
+<meta name="description" content="품목·수량·단가만 적으면 공급가액·부가세·합계가 계산되는 견적서·거래명세서·발주서 엑셀 양식 3종을 무료로 받으세요. 매크로 없음, A4 세로 1장, 11회 재계산에 수식 오류 0건. 우리 회사 양식 그대로 수식·번호·PDF를 넣는 세팅은 29,000원부터.">
+<link rel="canonical" href="https://no-office-work.github.io/forms.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="견적서·거래명세서·발주서 양식 무료 3종 — 수식이 계산합니다">
+<meta property="og:description" content="복사해서 고쳐 쓰던 견적서를 수식이 계산하게. 견적번호·부가세·합계·납기 D-day 자동, 매크로 없음, A4 1장. 우리 양식 그대로 세팅은 29,000원부터.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:url" content="https://no-office-work.github.io/forms.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="견적서·거래명세서·발주서 양식 무료 3종">
+<meta name="twitter:description" content="수량×단가·부가세·합계·문서번호·납기 D-day가 수식으로 계산되는 엑셀 양식 3종. 매크로 없음, A4 세로 1장, 무료.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+
+<style>
+  /* index.html과 같은 색 토큰·타이포를 씁니다 (테마 변경 없음) */
+  :root{
+    --ink:#0b1220; --body:#4a5568; --mute:#66707f;
+    --line:#e4e8ef; --line2:#cfd7e3;
+    --tint:#f6f8fb; --paper:#fff; --deep:#0b1a2e;
+    --brand:#0a6252; --brand-hover:#08473c; --brand-soft:#eef6f4;
+    --warn-bg:#fcf8ee; --warn-line:#eadfc2; --warn-ink:#6a4a0e;
+    --r:14px;
+    --t1:clamp(27px,3.1vw,40px);
+    --t2:clamp(21px,2.1vw,26px);
+    --t3:16px;
+    --t4:13px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-size:var(--t3);line-height:1.7;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  h1,h2,h3,h4{margin:0;letter-spacing:-.5px}
+  h1{font-size:var(--t1);line-height:1.28;letter-spacing:-.03em;font-weight:700}
+  h2{font-size:var(--t2);line-height:1.34;letter-spacing:-.025em;font-weight:700}
+  h3{font-size:var(--t3);line-height:1.45;letter-spacing:-.3px;font-weight:700}
+  p{margin:0 0 12px}
+  .kicker{font-size:var(--t4);font-weight:700;letter-spacing:.08em;color:var(--mute);margin:0 0 10px}
+  .sub{font-size:var(--t3);color:var(--body);max-width:680px;margin:12px 0 0}
+  .sec-head{margin-bottom:30px}
+  .small{font-size:var(--t4);color:var(--mute);line-height:1.66}
+  .small b{color:var(--body)}
+
+  nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .navin{max-width:1040px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:12px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.4px;font-size:15px;white-space:nowrap;text-decoration:none}
+  .logo .sq{width:26px;height:26px;border-radius:8px;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+  .navlinks{margin-left:auto;display:flex;gap:22px;font-size:var(--t4);color:var(--body)}
+  .navlinks a{text-decoration:none}
+  .navlinks a:hover{color:var(--ink)}
+  .navcta{background:var(--brand);color:#fff;padding:10px 16px;border-radius:9px;font-size:var(--t4);font-weight:700;text-decoration:none;white-space:nowrap;margin-left:20px}
+  .navcta:hover{background:var(--brand-hover)}
+  @media(max-width:880px){.navlinks{display:none}.navcta{margin-left:auto}}
+
+  .btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    padding:12px 20px;border-radius:10px;font-weight:700;font-size:var(--t3);text-decoration:none;
+    border:1.5px solid transparent;line-height:1.3;text-align:center;letter-spacing:-.2px}
+  .btn small{font-size:var(--t4);font-weight:500;opacity:.9}
+  .btn.primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(10,98,82,.16)}
+  .btn.primary:hover{background:var(--brand-hover)}
+  .btn.ghost{background:#fff;color:var(--ink);border-color:var(--line2)}
+  .btn.ghost:hover{background:var(--tint)}
+  .btns{display:flex;gap:10px;flex-wrap:wrap}
+
+  .hero{padding:52px 0 64px;background:linear-gradient(180deg,#f8fafb 0%,#fff 62%);border-bottom:1px solid var(--line)}
+  .hero h1{max-width:820px}
+  .hero h1 em{font-style:normal;color:var(--brand)}
+  .hero .sub{max-width:640px}
+  .offerline{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:22px 0 14px}
+  .offerline .p{font-size:var(--t2);font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.25}
+  .offerline .p small{font-size:var(--t3);font-weight:700}
+  .offerline .m{font-size:var(--t4);color:var(--mute)}
+  .micro{font-size:var(--t4);color:var(--mute);margin:14px 0 0;line-height:1.65}
+  .micro b{color:var(--body)}
+
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:30px}
+  .fact{background:#fff;padding:16px 18px}
+  .fact .n{display:block;font-size:var(--t4);color:var(--mute);margin-bottom:4px}
+  .fact b{display:block;font-size:19px;letter-spacing:-.5px}
+  .fact span{font-size:var(--t4);color:var(--mute)}
+  @media(max-width:760px){.facts{grid-template-columns:1fr 1fr}}
+
+  section{padding:64px 0}
+  .band{background:var(--tint);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .hair{border-top:1px solid var(--line)}
+
+  .grid2,.grid4{display:grid;gap:16px;min-width:0}
+  .grid2{grid-template-columns:1fr 1fr}
+  .grid4{grid-template-columns:repeat(4,1fr)}
+  .grid2>*,.grid4>*{min-width:0}
+  @media(max-width:900px){.grid4{grid-template-columns:1fr 1fr}}
+  @media(max-width:720px){.grid2,.grid4{grid-template-columns:1fr}}
+
+  .card{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:#fff}
+  .card h3{margin-bottom:6px}
+  .card p{font-size:var(--t4);line-height:1.72;color:var(--body);margin:0}
+  .card p b{color:var(--ink)}
+  .card .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;
+    background:var(--tint);border:1px solid var(--line);color:var(--brand);font-weight:800;font-size:12px;margin-right:8px;vertical-align:2px}
+  .card .out{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:var(--t4);color:var(--mute)}
+  .card .out b{color:var(--ink)}
+
+  /* 하루 타임라인 */
+  .day{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+  .dayrow{display:grid;grid-template-columns:74px 1fr 1fr;gap:0;border-bottom:1px solid var(--line)}
+  .dayrow:last-child{border-bottom:0}
+  .dayrow>div{padding:14px 16px;min-width:0}
+  .dayrow .t{font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--tint);border-right:1px solid var(--line)}
+  .dayrow .now{color:var(--body);font-size:var(--t4);border-right:1px solid var(--line)}
+  .dayrow .aft{font-size:var(--t4);color:var(--ink)}
+  .dayhead{background:var(--deep);color:#fff;font-size:var(--t4);font-weight:700}
+  .dayhead>div{border-right:1px solid rgba(255,255,255,.14)}
+  .dayhead>div:last-child{border-right:0}
+  @media(max-width:720px){
+    .dayrow{grid-template-columns:1fr}
+    .dayrow .t{background:var(--tint);border-right:0;padding-bottom:6px}
+    .dayrow .now{border-right:0;padding-top:0}
+    .dayhead{display:none}
+    .dayrow .now::before{content:"지금 — ";font-weight:700;color:var(--mute)}
+    .dayrow .aft::before{content:"세팅 후 — ";font-weight:700;color:var(--brand)}
+  }
+
+  .warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:16px 18px;margin:18px 0;font-size:var(--t4);line-height:1.72;color:var(--warn-ink)}
+  .warn b{color:#553a08}
+  .note{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:var(--t4);line-height:1.72;color:var(--body)}
+  .note b{color:var(--ink)}
+
+  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;min-width:0}
+  .pgrid>*{min-width:0}
+  @media(max-width:880px){.pgrid{grid-template-columns:1fr}}
+  .price{border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;background:#fff;display:flex;flex-direction:column;position:relative}
+  .price.rec{border:2px solid var(--deep);box-shadow:0 12px 30px rgba(11,26,46,.08)}
+  .recbadge{position:absolute;top:-12px;left:18px;background:var(--deep);color:#fff;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px}
+  .price .code{font-size:var(--t4);font-weight:700;color:var(--mute);letter-spacing:.08em;margin-bottom:6px}
+  .price h3{margin-bottom:8px}
+  .price .amt{font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1.2}
+  .price .amt small{font-size:var(--t3);font-weight:700}
+  .price .vat{font-size:var(--t4);color:var(--mute);margin:2px 0 14px}
+  .price h4{font-size:var(--t4);color:var(--mute);margin:12px 0 4px;letter-spacing:.04em}
+  .price ul{margin:0;padding:0;list-style:none}
+  .price li{font-size:var(--t4);line-height:1.68;color:var(--body);padding-left:18px;position:relative;margin:4px 0}
+  .price li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--brand)}
+  .price li.no{color:var(--mute)}
+  .price li.no::before{background:#cbd3de}
+  .price .meta{font-size:12px;color:var(--mute);margin-top:14px;padding-top:10px;border-top:1px solid var(--line);line-height:1.6}
+  .price .buy{margin-top:auto;padding-top:16px}
+  .price .buy .btn{width:100%}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 26px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .steps li{counter-increment:s;position:relative;padding-left:38px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:8px;
+    background:#fff;border:1px solid var(--line);color:var(--brand);font-weight:800;font-size:13px;display:grid;place-items:center}
+  .steps b{display:block;font-size:var(--t3)}
+  .steps span{font-size:var(--t4);color:var(--mute);line-height:1.66}
+
+  details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:8px 0;background:#fff}
+  details summary{cursor:pointer;font-weight:700;font-size:var(--t3);list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"Q.";color:var(--brand);font-weight:800;margin-right:6px}
+  details p{margin:10px 0 0;font-size:var(--t4);line-height:1.75;color:var(--body)}
+
+  .cta{background:var(--deep);color:#fff;border-radius:16px;padding:30px 26px}
+  .cta h2{color:#fff;margin-bottom:8px}
+  .cta p{color:#d8e1ec;font-size:var(--t4);line-height:1.75}
+  .cta .btns{margin-top:16px}
+  .cta .btn.primary{background:#fff;color:var(--ink);box-shadow:none}
+
+  footer{border-top:1px solid var(--line);background:var(--tint);padding:32px 0 44px}
+  footer .biz{display:flex;gap:14px;flex-wrap:wrap;font-size:var(--t4);color:var(--body);margin-bottom:8px}
+  footer .biz b{color:var(--ink)}
+  footer .flinks{font-size:var(--t4);color:var(--mute);margin-top:10px;line-height:1.9}
+  footer .flinks a{text-decoration:underline;text-underline-offset:2px}
+  footer p{font-size:var(--t4);color:var(--mute);line-height:1.7;margin:6px 0}
+</style>
+<style id="theme-dark">
+  /* ══════════════════════════════════════════════════════════════════
+     올블랙 테마 — index.html과 같은 색 토큰 (2026-12-10)
+     바탕 #0b0d10 · 카드 #141a20 · 선 #232b34 · 액센트 1색 #4ade80
+     ══════════════════════════════════════════════════════════════════ */
+  :root{
+    --ink:#e9edf1; --body:#b7bfc9; --body2:#b7bfc9; --mute:#98a1ac;
+    --line:#232b34; --line2:#2f3843; --tint:#10151a; --paper:#0b0d10; --deep:#0f1a24;
+    --brand:#4ade80; --brand-hover:#57e88c; --brand-soft:rgba(74,222,128,.13);
+    --warn-bg:#1c1a12; --warn-line:#3a3320; --warn-ink:#ecd9a8;
+    --card:#141a20; --card2:#11161b; --ink-on-brand:#08120c;
+  }
+  html{background:var(--paper)}
+  body{background:var(--paper);color:var(--ink)}
+  ::selection{background:rgba(74,222,128,.28);color:#fff}
+
+  nav{background:rgba(11,13,16,.86);border-bottom:1px solid #1b2229;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .logo{color:var(--ink)}
+  .logo .sq{background:var(--brand);color:var(--ink-on-brand)}
+  .navlinks{color:#a7b0bb}
+  .navlinks a{color:#a7b0bb}
+  .navlinks a:hover{color:var(--brand)}
+  .navcta{background:var(--brand);color:var(--ink-on-brand)}
+  .navcta:hover{background:var(--brand-hover);color:var(--ink-on-brand)}
+
+  .btn.primary{color:var(--ink-on-brand);box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 0 0 1px rgba(74,222,128,.25)}
+  .btn.primary:hover{background:var(--brand-hover)}
+  .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line2)}
+  .btn.ghost:hover{background:#1a2129;border-color:#3b4652}
+  :focus-visible{outline-color:var(--brand)}
+
+  .hero{background:radial-gradient(1100px 520px at 50% -8%,#151b22 0%,#0d1115 52%,#0b0d10 100%);
+    border-bottom:1px solid #1b2229}
+  .hero h1{color:#f3f6f9}
+  .hero h1 em{color:var(--brand)}
+  .kicker{color:var(--mute)}
+  .sub,.lead{color:var(--body)}
+
+  .facts{background:var(--line);border-color:var(--line)}
+  .fact{background:var(--card)}
+  .fact b{color:var(--ink)}
+  .band{background:var(--tint);border-color:var(--line)}
+  .hair{border-top-color:var(--line)}
+
+  .card{background:var(--card);border-color:var(--line)}
+  .card .num{background:#1a2129;border-color:var(--line);color:var(--brand)}
+  .day{background:var(--card)}
+  .dayrow{border-bottom-color:var(--line)}
+  .dayrow .t{background:var(--card2);border-right-color:var(--line);color:var(--ink)}
+  .dayrow .now{border-right-color:var(--line)}
+  .dayhead{background:#0b141c;color:#dbe6ef}
+  .dayhead>div{border-right-color:rgba(255,255,255,.10)}
+
+  .warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn-ink)}
+  .warn b{color:#f5e3b6}
+  .note{background:var(--card2);border-color:var(--line);color:var(--body)}
+  .note b{color:var(--ink)}
+
+  .price{background:var(--card);border-color:var(--line)}
+  .price.rec{border:2px solid rgba(74,222,128,.55);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+  .recbadge{background:var(--brand);color:var(--ink-on-brand)}
+  .price li.no{color:#8a93a0}
+  .price li.no::before{background:#3b4652}
+
+  .steps li::before{background:var(--card2);border-color:var(--line);color:var(--brand)}
+  details{background:var(--card);border-color:var(--line)}
+  details summary::before{color:var(--brand)}
+
+  .cta{background:#111a22;border:1px solid #22303b;color:#fff}
+  .cta h2{color:#fff}
+  .cta p{color:#c3cfdd}
+  .cta .btn.primary{background:var(--brand);color:var(--ink-on-brand);box-shadow:none}
+  .cta .btn.primary:hover{background:var(--brand-hover)}
+
+  footer{background:var(--card2);border-top-color:var(--line)}
+  footer .biz{color:var(--body)}
+  footer .biz b{color:var(--ink)}
+  footer a{color:#c2cad3}
+</style>
+<!-- ── 페이지 전용 스타일 (공통 CSS는 위 블록 그대로 사용) ── -->
+<style>
+  /* 파일 3종 카드 */
+  .fcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;background:var(--card)}
+  .fcard .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .fcard .fn{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--mute)}
+  .fcard .v{font-size:11px;font-weight:800;color:var(--brand);border:1px solid rgba(74,222,128,.32);background:rgba(74,222,128,.1);border-radius:999px;padding:2px 8px}
+  .fcard h3{font-size:17px;margin:0 0 8px}
+  .fcard p{font-size:13px;line-height:1.72;color:var(--body);margin:0 0 12px}
+  .fcard p b{color:var(--ink)}
+  .fcard .flist{margin:0 0 14px;padding:0;list-style:none}
+  .fcard .flist li{position:relative;padding-left:16px;font-size:12.5px;line-height:1.7;color:var(--body);margin:5px 0}
+  .fcard .flist li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:2px;background:var(--brand)}
+  .fcard .flist li.no{color:var(--mute)}
+  .fcard .flist li.no::before{background:#3b4652}
+  .fcard .flist b{color:var(--ink)}
+  .fcard .buy{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+  .fcard .buy .btn{width:100%}
+  /* 파일 카드 3열 — 900px 아래에서 2열, 720px 아래에서 1열 */
+  .grid3{display:grid;gap:16px;grid-template-columns:repeat(3,1fr);min-width:0}
+  .grid3>*{min-width:0}
+  @media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+  @media(max-width:720px){.grid3{grid-template-columns:1fr}}
+  /* 인라인 코드 — 어두운 배경에서 기본 서체로 떨어지지 않게 */
+  .fcard code,.warn code,.note code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:11.5px;background:#1a2129;border:1px solid var(--line);border-radius:4px;
+    padding:1px 5px;color:#cbd5e1;word-break:break-all}
+  /* 두 단 비교 (무료 / 유료) */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:820px){.split{grid-template-columns:1fr}}
+  .split .col{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--card)}
+  .split .col h3{margin:0 0 4px}
+  .split .col .amt{font-size:22px;font-weight:800;letter-spacing:-.8px;margin:2px 0 10px}
+  .split .col .amt small{font-size:13px;font-weight:700}
+  .split .col ul{margin:0;padding:0;list-style:none}
+  .split .col li{position:relative;padding-left:18px;font-size:13px;line-height:1.7;color:var(--body);margin:5px 0}
+  .split .col li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--brand)}
+  .split .col li.no{color:var(--mute)}
+  .split .col li.no::before{background:#3b4652}
+  .split .col li b{color:var(--ink)}
+  /* 인쇄 확인 5단계 */
+  .checks{counter-reset:c;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+  @media(max-width:760px){.checks{grid-template-columns:1fr}}
+  .checks li{counter-increment:c;position:relative;padding-left:38px}
+  .checks li::before{content:counter(c);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:8px;background:var(--card2);border:1px solid var(--line);color:var(--brand);font-weight:800;font-size:13px;display:grid;place-items:center}
+  .checks b{display:block;font-size:15px}
+  .checks span{font-size:13px;color:var(--mute);line-height:1.66}
+  .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:13px;color:var(--body);margin:12px 0 0}
+  .kv dt{color:var(--mute);font-weight:700;white-space:nowrap}
+  .kv dd{margin:0}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "견적서·거래명세서·발주서 — 무료 양식 3종과 양식 세팅",
+      "serviceType": "문서 양식 세팅(엑셀 수식 자동화)",
+      "provider": { "@id": "https://no-office-work.github.io/#org" },
+      "areaServed": { "@type": "Country", "name": "대한민국" },
+      "description": "품목·수량·단가만 적으면 공급가액·부가세·합계가 계산되는 견적서·거래명세서·발주서 엑셀 양식을 무료로 받고, 우리 회사 양식 그대로 수식·번호·PDF를 세팅합니다. 세금계산서 발행과 국세청 홈택스 전송 기능은 제공하지 않습니다.",
+      "availableChannel": {
+        "@type": "ServiceChannel",
+        "serviceUrl": "https://no-office-work.github.io/forms.html",
+        "availableLanguage": "ko"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "견적서·거래명세서·발주서",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "무료 양식 3종 내려받기",
+            "price": "0",
+            "priceCurrency": "KRW",
+            "availability": "https://schema.org/InStock",
+            "description": "견적서·거래명세서·발주서 xlsx 3종. 매크로 없음, A4 세로 1장, 품목 20행.",
+            "url": "https://no-office-work.github.io/forms.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "양식 1종 세팅",
+            "price": "29000",
+            "priceCurrency": "KRW",
+            "availability": "https://schema.org/InStock",
+            "description": "지금 쓰는 양식 그대로 수식·번호·인쇄 설정. 부가세 포함, 2영업일.",
+            "url": "https://no-office-work.github.io/forms.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "견적서+거래명세서 연동 세팅",
+            "price": "49000",
+            "priceCurrency": "KRW",
+            "availability": "https://schema.org/InStock",
+            "description": "2종 세팅에 품목 목록, 번호·품목 연동, PDF 일괄 저장 포함. 부가세 포함, 3영업일.",
+            "url": "https://no-office-work.github.io/forms.html"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "세금계산서도 이 양식으로 발행되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 이 파일은 견적서·거래명세서·발주서이고, 세금계산서 발행과 국세청 홈택스 전송 기능은 넣지 않았습니다. 세금계산서는 홈택스에서 따로 발행하시고, 이 양식은 그 앞단의 견적·납품·발주 기록으로 쓰시면 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "부가세 10%가 아닌 거래는 어떻게 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "세액 칸의 수식(공급가액×10%)을 지우고 금액을 직접 적으시면 됩니다. 면세·영세율·간이과세 거래처럼 세율이 다른 경우의 판단은 세무대리인에게 확인하세요. 저희는 계산식만 넣고 세무 판단은 하지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "매크로가 없는데 계산이 자동으로 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "됩니다. 매크로 없이 수식만으로 계산합니다. 그래서 내려받은 파일에 보안 경고가 뜨지 않고 회사 보안 정책에 막히지도 않습니다. 대신 버튼을 눌러 여러 파일을 합치는 일은 하지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "구글시트에서도 열리나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "열리고 값도 계산됩니다. 다만 A4 인쇄 여백과 '1페이지에 맞춤'은 엑셀에서 설정한 값이라 구글시트에서는 인쇄 미리보기에서 한 번 더 확인하셔야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "우리 회사 양식이 따로 있는데 그대로 쓸 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "무료 양식은 칸 배치가 정해져 있습니다. 지금 쓰는 양식의 배치·로고·도장 자리를 그대로 두고 수식과 번호만 넣는 작업은 유료 세팅에서 합니다. 양식 파일을 보내주시면 칸 이름이 같아도 합계 범위가 다른 경우를 먼저 확인해 드립니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "품목이 20개를 넘으면 어떻게 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "품목 행을 복사하면 수식도 함께 복사됩니다. 복사한 행이 합계 범위에 들어가는지만 확인하세요. 매달 같은 품목을 반복해서 적는다면 품목 목록에서 골라 넣는 형태로 세팅해 드립니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "수정은 몇 번까지 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "세팅 상품은 범위 안 수정 1회와 납품 후 14일 하자 수정이 포함입니다. 칸 배치를 크게 바꾸거나 기능을 더하는 일은 범위를 확인해 따로 견적합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "세금계산서 없이 경비 처리는 어떻게 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "간이과세 사업자라 세금계산서 대신 현금영수증(지출증빙)을 발행합니다. 소득세·법인세 경비로는 인정되지만 부가가치세 매입세액공제는 되지 않습니다. 매입세액공제가 꼭 필요하시면 결제 전에 말씀해 주세요." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* 앵커 이동 — sticky 내비(62~70px) 아래로 제목이 온전히 보이게 (2026-12-13) */
+html{scroll-padding-top:84px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="index.html"><span class="sq">업</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a href="#files">무료 3종</a>
+      <a href="#free">무료로 되는 것</a>
+      <a href="#paid">세팅 가격</a>
+      <a href="#print">인쇄 확인</a>
+      <a href="#faq">질문</a>
+    </div>
+    <a class="navcta" href="mailto:212000@naver.com?subject=%5B%EA%B2%AC%EC%A0%81%EC%84%9C%20%EC%84%B8%ED%8C%85%5D%20%EB%AC%B8%EC%9D%98&body=1%29%20%EC%97%85%EC%A2%85%20%EB%98%90%EB%8A%94%20%ED%95%98%EB%8A%94%20%EC%9D%BC%3A%20%0A2%29%20%EC%93%B0%EB%8A%94%20%EC%96%91%EC%8B%9D%28%EA%B2%AC%EC%A0%81%EC%84%9C/%EA%B1%B0%EB%9E%98%EB%AA%85%EC%84%B8%EC%84%9C/%EB%B0%9C%EC%A3%BC%EC%84%9C%29%3A%20%0A3%29%20%EC%A7%80%EA%B8%88%20%EA%B2%AA%EB%8A%94%20%EB%AC%B8%EC%A0%9C%20%ED%95%9C%20%EC%A4%84%3A%20" data-goatcounter-click="forms/mail-nav" data-goatcounter-title="메일로 문의 (상단)">메일로 문의</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">견적서 · 거래명세서 · 발주서 — 소상공인 · 1인 사업자 · 도매 · 학원 · 시설 관리</p>
+    <h1>지난 견적서 복사해서 이름만 바꾸고,<br><em>부가세는 계산기로 다시 두드리고</em> 있지 않으세요?</h1>
+    <p class="sub">
+      품목·수량·단가만 적으면 <b>공급가액과 부가세, 합계</b>가 계산되고,
+      <b>견적번호와 유효기간</b>이 날짜로 자동으로 붙는 엑셀 양식 3종을 그냥 드립니다.
+      매크로는 없습니다. 내려받아 열면 바로 인쇄됩니다.
+    </p>
+
+    <div class="offerline">
+      <p class="p">무료 양식 3종 <small>0원</small> · 우리 양식 그대로 세팅 <small>29,000원</small>부터</p>
+      <span class="m">부가세 포함 · 매크로 없음 · A4 세로 1장</span>
+    </div>
+
+    <div class="btns">
+      <a class="btn primary" href="templates/quotation-template.xlsx" download data-goatcounter-click="forms/dl-quote-hero" data-goatcounter-title="견적서 양식 내려받기 (첫 화면)">견적서 양식 받기 <small>xlsx · 매크로 없음</small></a>
+      <a class="btn ghost" href="templates/statement-template.xlsx" download data-goatcounter-click="forms/dl-statement-hero" data-goatcounter-title="거래명세서 양식 내려받기 (첫 화면)">거래명세서 양식</a>
+      <a class="btn ghost" href="templates/purchase-order-template.xlsx" download data-goatcounter-click="forms/dl-po-hero" data-goatcounter-title="발주서 양식 내려받기 (첫 화면)">발주서 양식</a>
+      <a class="btn ghost" href="guides/quotation-statement-excel.html" data-goatcounter-click="forms/guide-hero" data-goatcounter-title="가이드 — 양식 대신 수식을 보세요">읽을거리: 수식 6개</a>
+    </div>
+    <p class="micro">회원가입·이메일 없이 바로 받습니다. 파일에 회사 정보는 비어 있고 <b>수식만</b> 들어 있습니다 — 예시 값이 남아 나갈 일이 없습니다.</p>
+
+    <div class="facts">
+      <div class="fact"><span class="n">무료 양식</span><b>3종</b><span>견적서·명세서·발주서</span></div>
+      <div class="fact"><span class="n">수식 오류</span><b>0건</b><span>11회 재계산 검사</span></div>
+      <div class="fact"><span class="n">매크로</span><b>없음</b><span>보안 경고 없음</span></div>
+      <div class="fact"><span class="n">인쇄</span><b>A4 1장</b><span>세로·맞춤 설정 완료</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="files">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">무료 3종</p>
+      <h2>세 파일 모두 시트 3장 — 쓰는 안내 / 서식 / 발행 이력</h2>
+      <p class="sub">서식은 인쇄용 1장이고, 옆에 이력 시트가 붙어 있습니다. 견적과 납품을 <b>표로 남기는 것</b>이 나중에 “그때 얼마였지”를 없앱니다.</p>
+    </div>
+
+    <div class="grid3">
+      <div class="fcard">
+        <div class="top"><span class="v">무료</span><span class="fn">quotation-template.xlsx</span></div>
+        <h3>견적서</h3>
+        <p>받는 곳과 내 회사 정보를 한 번 적고, 표에 품목·수량·단가를 적습니다.</p>
+        <ul class="flist">
+          <li><b>자동</b> · 공급가액(수량×단가)·세액(10%)·합계·총액</li>
+          <li><b>자동</b> · 견적번호 <code>Q-20261215-01</code> (날짜+이력 기준)</li>
+          <li><b>자동</b> · 유효기간 = 견적일 + 15일</li>
+          <li><b>이력</b> · 수주 건수와 수주 금액 합계</li>
+          <li class="no">품목 20행 · A4 세로 1장</li>
+        </ul>
+        <div class="buy">
+          <a class="btn primary" href="templates/quotation-template.xlsx" download data-goatcounter-click="forms/dl-quote" data-goatcounter-title="견적서 양식 내려받기">견적서 양식 내려받기 <small>0원 · xlsx</small></a>
+        </div>
+      </div>
+
+      <div class="fcard">
+        <div class="top"><span class="v">무료</span><span class="fn">statement-template.xlsx</span></div>
+        <h3>거래명세서</h3>
+        <p>공급자와 공급받는자 사업자 정보를 각각 적고, 품목을 줄 단위로 남깁니다.</p>
+        <ul class="flist">
+          <li><b>자동</b> · 금액·세액(10%)·합계·총액</li>
+          <li><b>자동</b> · 명세서번호 <code>S-20261215-01</code></li>
+          <li><b>자동</b> · 이력에서 <b>발행 금액·미수 금액</b></li>
+          <li>인쇄·청구·영수 칸 (인쇄 후 날인)</li>
+          <li class="no">일금 한글 칸은 직접 적는 칸</li>
+        </ul>
+        <div class="buy">
+          <a class="btn primary" href="templates/statement-template.xlsx" download data-goatcounter-click="forms/dl-statement" data-goatcounter-title="거래명세서 양식 내려받기">거래명세서 내려받기 <small>0원 · xlsx</small></a>
+        </div>
+      </div>
+
+      <div class="fcard">
+        <div class="top"><span class="v">무료</span><span class="fn">purchase-order-template.xlsx</span></div>
+        <h3>발주서</h3>
+        <p>발주처와 공급처를 적고, 납기일을 넣으면 남은 날이 오늘 기준으로 다시 계산됩니다.</p>
+        <ul class="flist">
+          <li><b>자동</b> · 금액·세액(10%)·합계·총액</li>
+          <li><b>자동</b> · 발주번호 <code>PO-20261215-01</code></li>
+          <li><b>자동</b> · 납기까지 남은 날 / 지난 날</li>
+          <li><b>이력</b> · 납기 지난 미입고 건수</li>
+          <li class="no">자동 주문·자동 메일은 없음</li>
+        </ul>
+        <div class="buy">
+          <a class="btn primary" href="templates/purchase-order-template.xlsx" download data-goatcounter-click="forms/dl-po" data-goatcounter-title="발주서 양식 내려받기">발주서 양식 내려받기 <small>0원 · xlsx</small></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:20px">
+      <b>왜 그냥 드리나</b> — 이 양식은 검색해서 오신 분이 <b>먼저 써 보고</b> 판단하셔야 하는 물건입니다.
+      무료 3종은 표준 배치이고, 유료는 <b>지금 쓰는 우리 양식 그대로</b> 수식과 번호를 넣는 일입니다. 무료 파일로 충분하시면 그걸로 쓰세요.
+    </div>
+  </div>
+</section>
+
+<section id="free" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">무료로 되는 것 / 안 되는 것</p>
+      <h2>되는 일과 안 되는 일을 먼저 적습니다</h2>
+      <p class="sub">받고 나서 “이건 왜 안 되지”가 없도록, 파일에 들어 있는 것과 없는 것을 그대로 나눠 적었습니다.</p>
+    </div>
+
+    <div class="split">
+      <div class="col">
+        <h3>무료 파일에 들어 있는 것</h3>
+        <div class="amt">0원 <small>· 회원가입 없음</small></div>
+        <ul>
+          <li>수량×단가 → <b>공급가액</b>, 공급가액×10% → <b>세액</b></li>
+          <li>합계·총 금액(부가세 포함) 자동, 빈 칸은 0이 아니라 빈칸</li>
+          <li>문서번호 자동(<code>Q-</code>·<code>S-</code>·<code>PO-</code> + 날짜 + 순번)</li>
+          <li>견적 유효기간, 발주 납기 D-day</li>
+          <li>이력 장부: 수주 금액 · 미수 금액 · 납기 지난 미입고</li>
+          <li>A4 세로 1장 인쇄 설정, 품목 20행</li>
+          <li>엑셀 2016 이상 · 구글시트에서 열림</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>무료 파일로 안 되는 것</h3>
+        <div class="amt" style="color:var(--mute)">여기서부터 유료</div>
+        <ul>
+          <li class="no"><b>세금계산서 발행·홈택스 전송</b> — 이 파일은 하지 않습니다</li>
+          <li class="no">세율 판단(면세·영세율·간이과세)</li>
+          <li class="no">전자서명·도장 이미지 자동 삽입</li>
+          <li class="no">매크로·자동 실행(파일 합치기, 메일 발송)</li>
+          <li class="no">품목 20행 초과 자동 확장, 거래처·품목 DB</li>
+          <li class="no">견적서 → 거래명세서 자동 이관(무료는 따로)</li>
+          <li class="no">우리 회사 양식 배치 유지</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="paid">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">유료 세팅</p>
+      <h2>“우리 양식 그대로, 수식만 넣어 주세요”</h2>
+      <p class="sub">무료 양식이 우리 회사 서식과 달라 손이 안 가면, 지금 쓰는 파일을 보내주세요. <b>칸 배치·로고·도장 자리는 그대로 두고</b> 계산과 번호만 넣습니다.</p>
+    </div>
+
+    <div class="pgrid">
+      <div class="price">
+        <div class="code">1종</div>
+        <h3>문서 1종 세팅</h3>
+        <div class="amt">29,000<small>원</small></div>
+        <div class="vat">부가세 포함 · 2영업일</div>
+        <h4>되는 것</h4>
+        <ul>
+          <li>지금 쓰는 양식 그대로(배치·로고·도장 자리)</li>
+          <li>수량×단가·세액·합계·총액 수식</li>
+          <li>문서번호·이력 시트 연결</li>
+          <li>인쇄 영역·A4 1장 맞춤</li>
+          <li>범위 안 수정 1회 + 14일 하자 수정</li>
+        </ul>
+        <h4>안 되는 것</h4>
+        <ul>
+          <li class="no">다른 종류 문서와의 연동</li>
+          <li class="no">PDF 일괄 저장</li>
+        </ul>
+        <div class="buy"><a class="btn ghost" href="mailto:212000@naver.com?subject=%5B%EA%B2%AC%EC%A0%81%EC%84%9C%20%EC%84%B8%ED%8C%85%5D%20%EB%AC%B8%EC%9D%98&body=1%29%20%EC%97%85%EC%A2%85%20%EB%98%90%EB%8A%94%20%ED%95%98%EB%8A%94%20%EC%9D%BC%3A%20%0A2%29%20%EC%93%B0%EB%8A%94%20%EC%96%91%EC%8B%9D%28%EA%B2%AC%EC%A0%81%EC%84%9C/%EA%B1%B0%EB%9E%98%EB%AA%85%EC%84%B8%EC%84%9C/%EB%B0%9C%EC%A3%BC%EC%84%9C%29%3A%20%0A3%29%20%EC%A7%80%EA%B8%88%20%EA%B2%AA%EB%8A%94%20%EB%AC%B8%EC%A0%9C%20%ED%95%9C%20%EC%A4%84%3A%20" data-goatcounter-click="forms/mail-29000" data-goatcounter-title="1종 세팅 문의 29,000원">1종 문의</a></div>
+      </div>
+
+      <div class="price rec">
+        <span class="recbadge">추천</span>
+        <div class="code">2종 연동</div>
+        <h3>견적서 + 거래명세서</h3>
+        <div class="amt">49,000<small>원</small></div>
+        <div class="vat">부가세 포함 · 3영업일</div>
+        <h4>되는 것</h4>
+        <ul>
+          <li>1종 세팅 전체</li>
+          <li>견적번호를 넣으면 <b>고객·품목·금액이 명세서로</b></li>
+          <li>품목 목록 30개 → 골라 넣기</li>
+          <li>PDF 일괄 저장(한 장씩 파일로)</li>
+          <li>통화 1회 — 같이 한 장 돌려 봅니다</li>
+        </ul>
+        <h4>안 되는 것</h4>
+        <ul>
+          <li class="no">세금계산서 발행·홈택스 전송</li>
+          <li class="no">자동 메일·문자 발송</li>
+        </ul>
+        <div class="buy"><a class="btn primary" href="mailto:212000@naver.com?subject=%5B%EA%B2%AC%EC%A0%81%EC%84%9C%20%EC%84%B8%ED%8C%85%5D%20%EB%AC%B8%EC%9D%98&body=1%29%20%EC%97%85%EC%A2%85%20%EB%98%90%EB%8A%94%20%ED%95%98%EB%8A%94%20%EC%9D%BC%3A%20%0A2%29%20%EC%93%B0%EB%8A%94%20%EC%96%91%EC%8B%9D%28%EA%B2%AC%EC%A0%81%EC%84%9C/%EA%B1%B0%EB%9E%98%EB%AA%85%EC%84%B8%EC%84%9C/%EB%B0%9C%EC%A3%BC%EC%84%9C%29%3A%20%0A3%29%20%EC%A7%80%EA%B8%88%20%EA%B2%AA%EB%8A%94%20%EB%AC%B8%EC%A0%9C%20%ED%95%9C%20%EC%A4%84%3A%20" data-goatcounter-click="forms/mail-49000" data-goatcounter-title="2종 연동 세팅 문의 49,000원">2종 연동 신청</a></div>
+      </div>
+
+      <div class="price">
+        <div class="code">추가 옵션</div>
+        <h3>발주서 · PDF · 양식 정리</h3>
+        <div class="amt">10,000<small>원~</small></div>
+        <div class="vat">세팅에 붙이는 옵션</div>
+        <h4>되는 것</h4>
+        <ul>
+          <li>발주서까지 3종 연동 <b>+20,000원</b></li>
+          <li>거래처가 준 발주서 양식에 수식 넣기 <b>+15,000원</b></li>
+          <li>기존 파일 수식 오류 점검·수정 <b>+10,000원</b></li>
+        </ul>
+        <h4>안 되는 것</h4>
+        <ul>
+          <li class="no">양식 무제한 수정</li>
+          <li class="no">회계 프로그램(더존·이카운트) 연동</li>
+        </ul>
+        <div class="buy"><a class="btn ghost" href="mailto:212000@naver.com?subject=%5B%EA%B2%AC%EC%A0%81%EC%84%9C%20%EC%84%B8%ED%8C%85%5D%20%EC%98%B5%EC%85%98%20%EB%AC%B8%EC%9D%98" data-goatcounter-click="forms/mail-option" data-goatcounter-title="옵션 문의">옵션 문의</a></div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:20px">
+      <b>결제</b> 지금은 메일 상담 → 범위 확정 → 계좌이체(착수금 50%, 납품 확인 후 잔금 3일 내)입니다. 크몽에 같은 내용을 올리면 카드·간편결제도 되며, 그때 이 자리에 결제 링크를 붙입니다.<br>
+      <b>증빙</b> 현금영수증(지출증빙) 발행. 간이과세 사업자라 <b>세금계산서는 발행할 수 없고</b>, 간이과세자 발행분은 부가가치세 매입세액공제가 되지 않습니다.<br>
+      <b>환불</b> 착수 전 100% · 착수 후 50% · 납품 후에는 하자 수정(14일).
+    </div>
+
+    <ol class="steps" style="margin-top:26px">
+      <li><b>양식 파일과 한 줄</b><span>쓰는 양식 파일(또는 “무료 3종 그대로”)과 지금 겪는 문제 한 줄을 메일로</span></li>
+      <li><b>범위·기간 확정</b><span>무엇이 되고 무엇이 안 되는지, 며칠 걸리는지 먼저 문서로</span></li>
+      <li><b>착수금 50%</b><span>입금 확인 후 시작. 자료가 늦으면 기간도 그만큼 순연</span></li>
+      <li><b>완성본 확인</b><span>실제 값으로 한 장 돌린 파일을 먼저 보내 드립니다</span></li>
+      <li><b>인수 통화 · 잔금</b><span>같이 한 번 돌려 보고, 안내서와 함께 넘깁니다</span></li>
+      <li><b>14일 하자 수정</b><span>수식이 깨지거나 칸이 밀리면 그 기간 안에 고칩니다</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="print" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">인쇄 확인</p>
+      <h2>A4 세로 1장 — 설정은 이미 잡혀 있고, 확인은 5단계</h2>
+      <p class="sub">표 폭은 <b>184mm</b>로 A4 인쇄 가능 폭(여백 10mm씩, 190mm) 안에 들어갑니다. 프린터마다 미세하게 달라서, 처음 한 번만 미리보기로 확인하세요.</p>
+    </div>
+
+    <ol class="checks">
+      <li><b>페이지 레이아웃 → 용지 A4 · 세로</b><span>배율은 ‘1페이지에 맞춤’(너비 1, 높이 1)로 저장돼 있습니다</span></li>
+      <li><b>인쇄 영역 확인</b><span>서식 시트만 영역으로 잡혀 있어 사용안내·이력은 인쇄되지 않습니다</span></li>
+      <li><b>여백 10mm</b><span>기본 여백이 0.4인치(약 10mm)로 잡혀 있습니다. 회사 규정이 있으면 바꾸세요</span></li>
+      <li><b>미리보기에서 마지막 줄</b><span>맨 아래 회색 문구가 잘리면 배율을 95%로 한 번 낮춰 보세요</span></li>
+      <li><b>PDF로 저장</b><span>파일 이름은 견적번호 그대로 — 나중에 찾을 때 이게 제일 빠릅니다</span></li>
+    </ol>
+
+    <div class="warn" style="margin-top:20px">
+      <b>이 검사는 실제로 돌린 결과입니다</b> — 무료 3종을 빈 상태와 값을 넣은 사본(합계 11회 재계산)으로 다시 계산해 수식 오류 <b>0건</b>을 확인했고,
+      같은 값을 파이썬으로 따로 계산해 공급가액·세액·합계·총액·번호·납기 D-day가 일치하는지 대조했습니다.
+      모든 파일은 A4 세로·1페이지 맞춤·인쇄 영역 고정으로 저장돼 있습니다.
+    </div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">먼저 말씀드립니다</p>
+      <h2>이 양식이 하지 않는 것</h2>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>① 세금계산서를 발행하지 않습니다</h3>
+        <p>세금계산서 발행과 <b>국세청 홈택스 전송 기능은 없습니다</b>. 이 파일은 견적·납품·발주를 남기는 문서이고, 세금계산서는 홈택스에서 따로 발행합니다.</p>
+      </div>
+      <div class="card">
+        <h3>② 세무 판단을 하지 않습니다</h3>
+        <p>세액은 부가세 10%로 계산합니다. 면세·영세율·간이과세처럼 세율이 다른 거래의 판단은 세무대리인에게 확인하세요. <b>“공제된다”고 약속하는 문장은 쓰지 않습니다.</b></p>
+      </div>
+      <div class="card">
+        <h3>③ 매크로를 넣지 않습니다</h3>
+        <p>내려받은 매크로 파일은 회사 보안 정책에 막히고, 복구 과정에서 코드가 사라지기도 합니다. 그래서 <b>수식만</b> 씁니다. 대신 여러 파일을 자동으로 합치는 일은 이 양식이 하지 않습니다.</p>
+      </div>
+      <div class="card">
+        <h3>④ 개인정보를 받지 않습니다</h3>
+        <p>유료 세팅에서 양식을 보내주실 때 <b>거래처 이름·연락처는 가린 사본</b>으로 주세요(예: 김○○, 010-****-1234). 주민번호·계좌번호는 받지 않고, 작업 후 파기합니다.</p>
+      </div>
+      <div class="card">
+        <h3>⑤ 거래처 시스템에 접속하지 않습니다</h3>
+        <p>거래처 발주 시스템·홈택스·은행에 자동 로그인해서 자료를 가져오는 방식은 만들지 않습니다. <b>파일로 주고받는 것</b>까지만 합니다.</p>
+      </div>
+      <div class="card">
+        <h3>⑥ 후기·거래 수를 만들지 않습니다</h3>
+        <p>이 서비스는 2026년 12월에 시작했습니다. 없는 후기를 쓰지 않고, 범위·기간·환불 조건을 계약 전에 문서로 확정합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">질문</p>
+      <h2>받기 전에 확인하실 것</h2>
+    </div>
+
+    <details open>
+      <summary>세금계산서도 이 양식으로 발행되나요?</summary>
+      <p>아닙니다. 이 파일은 견적서·거래명세서·발주서이고, 세금계산서 발행과 국세청 홈택스 전송 기능은 넣지 않았습니다. 세금계산서는 홈택스에서 따로 발행하시고, 이 양식은 그 앞단의 견적·납품·발주 기록으로 쓰시면 됩니다.</p>
+    </details>
+
+    <details>
+      <summary>부가세 10%가 아닌 거래는 어떻게 하나요?</summary>
+      <p>세액 칸의 수식(공급가액×10%)을 지우고 금액을 직접 적으시면 됩니다. 면세·영세율·간이과세 거래처럼 세율이 다른 경우의 판단은 세무대리인에게 확인하세요. 저희는 계산식만 넣고 세무 판단은 하지 않습니다.</p>
+    </details>
+
+    <details>
+      <summary>매크로가 없는데 계산이 자동으로 되나요?</summary>
+      <p>됩니다. 매크로 없이 수식만으로 계산합니다. 그래서 내려받은 파일에 보안 경고가 뜨지 않고 회사 보안 정책에 막히지도 않습니다. 대신 버튼을 눌러 여러 파일을 합치는 일은 하지 않습니다.</p>
+    </details>
+
+    <details>
+      <summary>구글시트에서도 열리나요?</summary>
+      <p>열리고 값도 계산됩니다. 다만 A4 인쇄 여백과 '1페이지에 맞춤'은 엑셀에서 설정한 값이라 구글시트에서는 인쇄 미리보기에서 한 번 더 확인하셔야 합니다.</p>
+    </details>
+
+    <details>
+      <summary>우리 회사 양식이 따로 있는데 그대로 쓸 수 있나요?</summary>
+      <p>무료 양식은 칸 배치가 정해져 있습니다. 지금 쓰는 양식의 배치·로고·도장 자리를 그대로 두고 수식과 번호만 넣는 작업은 유료 세팅에서 합니다. 양식 파일을 보내주시면 칸 이름이 같아도 합계 범위가 다른 경우를 먼저 확인해 드립니다.</p>
+    </details>
+
+    <details>
+      <summary>품목이 20개를 넘으면 어떻게 하나요?</summary>
+      <p>품목 행을 복사하면 수식도 함께 복사됩니다. 복사한 행이 합계 범위에 들어가는지만 확인하세요. 매달 같은 품목을 반복해서 적는다면 품목 목록에서 골라 넣는 형태로 세팅해 드립니다.</p>
+    </details>
+
+    <details>
+      <summary>수정은 몇 번까지 되나요?</summary>
+      <p>세팅 상품은 범위 안 수정 1회와 납품 후 14일 하자 수정이 포함입니다. 칸 배치를 크게 바꾸거나 기능을 더하는 일은 범위를 확인해 따로 견적합니다.</p>
+    </details>
+
+    <details>
+      <summary>세금계산서 없이 경비 처리는 어떻게 하나요?</summary>
+      <p>간이과세 사업자라 세금계산서 대신 현금영수증(지출증빙)을 발행합니다. 소득세·법인세 경비로는 인정되지만 부가가치세 매입세액공제는 되지 않습니다. 매입세액공제가 꼭 필요하시면 결제 전에 말씀해 주세요.</p>
+    </details>
+  </div>
+</section>
+
+<section class="hair" style="padding:56px 0">
+  <div class="wrap">
+    <div class="cta">
+      <h2>무료 3종부터 받아서 한 장 써 보세요</h2>
+      <p>오늘 견적서 한 장을 이 파일로 써 보시면, 어디가 손에 안 붙는지 바로 보입니다. 그 부분만 말씀해 주시면 그게 세팅 범위입니다.</p>
+      <div class="btns">
+        <a class="btn primary" href="templates/quotation-template.xlsx" download data-goatcounter-click="forms/dl-quote-final" data-goatcounter-title="견적서 양식 내려받기 (마지막)">견적서 양식 받기 <small>0원</small></a>
+        <a class="btn ghost" href="templates/statement-template.xlsx" download data-goatcounter-click="forms/dl-statement-final" data-goatcounter-title="거래명세서 양식 내려받기 (마지막)">거래명세서</a>
+        <a class="btn ghost" href="templates/purchase-order-template.xlsx" download data-goatcounter-click="forms/dl-po-final" data-goatcounter-title="발주서 양식 내려받기 (마지막)">발주서</a>
+        <a class="btn ghost" href="mailto:212000@naver.com?subject=%5B%EA%B2%AC%EC%A0%81%EC%84%9C%20%EC%84%B8%ED%8C%85%5D%20%EB%AC%B8%EC%9D%98&body=1%29%20%EC%97%85%EC%A2%85%20%EB%98%90%EB%8A%94%20%ED%95%98%EB%8A%94%20%EC%9D%BC%3A%20%0A2%29%20%EC%93%B0%EB%8A%94%20%EC%96%91%EC%8B%9D%28%EA%B2%AC%EC%A0%81%EC%84%9C/%EA%B1%B0%EB%9E%98%EB%AA%85%EC%84%B8%EC%84%9C/%EB%B0%9C%EC%A3%BC%EC%84%9C%29%3A%20%0A3%29%20%EC%A7%80%EA%B8%88%20%EA%B2%AA%EB%8A%94%20%EB%AC%B8%EC%A0%9C%20%ED%95%9C%20%EC%A4%84%3A%20" data-goatcounter-click="forms/mail-final" data-goatcounter-title="메일로 세팅 문의 (마지막)">메일로 문의</a>
+      </div>
+      <p style="margin-top:14px">보내실 곳 <b style="color:#fff">212000@naver.com</b> · 양식 파일이 없어도 됩니다. <b style="color:#fff">업종</b>과 <b style="color:#fff">지금 겪는 문제 한 줄</b>만 적어 주세요. 영업일 하루 안에 답장드립니다.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>상호 <b>우아</b></span>
+      <span>대표 <b>함가영</b></span>
+      <span>사업자등록번호 <b>738-05-03771</b></span>
+      <span>문의 <a href="mailto:212000@naver.com"><b>212000@naver.com</b></a></span>
+    </div>
+    <p>표시된 금액은 부가세 포함 금액입니다. 간이과세 사업자로 <b>세금계산서를 발행할 수 없으며</b>, 현금영수증(지출증빙)을 발행합니다. 상품·납기·환불 조건은 계약서로 확정합니다.</p>
+    <p>무료 양식은 세금계산서가 아니며, 세무·회계·법률 판단을 제공하지 않습니다. 양식의 계산 결과는 입력한 값에 따릅니다.</p>
+    <div class="flinks">
+      무료 자료 · <a href="templates/quotation-template.xlsx" download>견적서 양식</a> · <a href="templates/statement-template.xlsx" download>거래명세서 양식</a> · <a href="templates/purchase-order-template.xlsx" download>발주서 양식</a> ·
+      <a href="templates/settlement-sample.xlsx" download>정산 대조 샘플</a> · <a href="templates/office-sample.xlsx" download>예약·보고 샘플</a>
+    </div>
+    <div class="flinks">
+      읽을거리 · <a href="guides/quotation-statement-excel.html">견적서·거래명세서 양식 — 수식 6개와 인쇄</a> · <a href="guides/">가이드 전체</a> · <a href="guides/vat-filing-prep.html">부가세 신고 준비 표 3장</a>
+    </div>
+    <div class="flinks">
+      다른 업무 · <a href="office.html">예약·안내·일일보고(사무)</a> · <a href="index.html">주문·정산 자동 취합</a> · <a href="margin.html">셀러 마진 계산기</a> · <a href="checklist.html">월말 정산 체크리스트</a>
+    </div>
+  </div>
+<p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
+</footer>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
