@@ -448,7 +448,7 @@
                 <label><input type="radio" name="lv-basis" id="lv-basis" value="ordinary" checked><span>통상임금 (기본)</span></label>
                 <label><input type="radio" name="lv-basis" value="average"><span>1일 평균임금 직접 입력</span></label>
               </div>
-              <div class="inp" id="lv-avgnum" style="margin-top:9px" hidden><input type="text" id="lv-avg" class="num" inputmode="numeric" value="120,000" autocomplete="off"><span class="unit">원 / 1일</span></div>
+              <div class="inp" id="lv-avgnum" style="margin-top:9px" hidden><input type="text" id="lv-avg" class="num" inputmode="numeric" value="120,000" autocomplete="off" aria-label="1일 평균임금 직접 입력 (원)"><span class="unit">원 / 1일</span></div>
               <p class="hint">취업규칙에 '평균임금'으로 지급한다고 정한 회사만 두 번째를 고르세요. 정함이 없으면 통상임금이 원칙입니다.</p>
             </div>
           </div>
@@ -890,7 +890,7 @@
       <a href="https://1350.moel.go.kr" target="_blank" rel="noopener nofollow" data-goatcounter-click="labor/foot-1350" data-goatcounter-title="하단 — 고용노동부 상담 1350">고용노동부 상담 1350</a>
     </div>
   
-    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p><p class="legal" style="margin:4px 0 0;font-size:12px;opacity:.9"><a href="/labor.html" data-goatcounter-click="foot/labor" data-goatcounter-title="근로 계산기 — 연차·주휴·퇴직금">근로 계산기(연차·주휴·퇴직금)</a></p>
   
     <p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
   </div>
@@ -1094,7 +1094,7 @@ var CALC = (function () {
     var out = {
       valid: false, errors: [], eligible: false, attended: attended,
       weeklyHours: weeklyHours, holidayHours: 0, weeklyPay: 0, weeklyBasePay: 0,
-      weeklyTotal: 0, monthlyPay: 0, monthlyTotal: 0, effectiveHourly: 0, reason: ""
+      weeklyTotal: 0, monthlyPay: 0, monthlyTotal: 0, effectiveHourly: 0, effectiveRatio: 0, reason: ""
     };
     if (!isFinite(hourly) || hourly <= 0) { out.errors.push("시급을 입력하세요."); return out; }
     if (!isFinite(weeklyHours) || weeklyHours <= 0 || weeklyHours > 68) {
@@ -1119,7 +1119,11 @@ var CALC = (function () {
     out.weeklyTotal = won(hourly * (weeklyHours + out.holidayHours));
     out.monthlyPay = won(out.weeklyPay * WEEKS_PER_MONTH);
     out.monthlyTotal = won(out.weeklyTotal * WEEKS_PER_MONTH);
-    out.effectiveHourly = won(hourly * 1.2);
+    /* 주휴 포함 시급은 1.2로 고정하지 않고 실제 주당 시간으로 나눈다(2026-12-16).
+       주 40시간이면 48/40=1.2로 같지만, 주 48시간이면 주휴가 8시간이라 56/48=1.1667이다.
+       예전에는 48시간에서도 ×1.2(12,384원)로 표시돼 실제 12,040원보다 344원 컸다. */
+    out.effectiveHourly = won(hourly * (weeklyHours + out.holidayHours) / weeklyHours);
+    out.effectiveRatio = Math.round((weeklyHours + out.holidayHours) / weeklyHours * 10000) / 10000;
     out.eligible = true;
     out.valid = true;
     return out;
@@ -1426,7 +1430,7 @@ var CALC = (function () {
       html += row("주휴시간", r.holidayHours, "시간");
       html += row("주급 (주휴 포함)", fmt(r.weeklyTotal), "원");
       html += row("월 환산 (주휴 포함)", fmt(r.monthlyTotal), "원 · ×4.345");
-      html += row("주휴 포함 시급", fmt(r.effectiveHourly), "원 · ×1.2");
+      html += row("주휴 포함 시급", fmt(r.effectiveHourly), "원 · 실효 ×" + (r.effectiveRatio || 1.2));
       html += "</div>";
       if (num($("wk-hours")) < 20) {
         html += noteHTML("info", "주휴시간은 근로기준법 시행령 별표2에 따라 통상 근로자(주 5일·40시간)와의 비율로 계산합니다.");
@@ -1487,7 +1491,11 @@ var CALC = (function () {
       lastText.sev = "";
       return;
     }
-    var html = amountHTML(r.amount, "퇴직금 (세전)");
+    /* 1년 미만(비대상)에는 큰 금액을 보여 주지 않는다(2026-12-16).
+       금액을 그대로 두면 복사·스크린샷에 "2,828,842원"만 남아 대상인 것처럼 읽혔다. */
+    var html = r.eligible
+      ? amountHTML(r.amount, "퇴직금 (세전)")
+      : '<div class="rlabel">퇴직금 (세전)</div><div class="amount is-zero">대상 아님 (0원)</div>';
     html += '<p class="subamount">재직 <b>' + fmt(r.workDays) + '일</b> · 1일 평균임금 <b>' + fmt(r.avgDaily) + '원</b>' +
       (r.appliedBasis === "ordinary" ? ' → 통상임금 적용' : "") + '</p>';
     html += '<div class="break">';
@@ -1512,11 +1520,12 @@ var CALC = (function () {
     box.innerHTML = html;
 
     lastText.sev = "[업무 자동화 세팅] 퇴직금 계산\n" +
+      (r.eligible ? "" : "※ 계속근로 1년 미만으로 법정 퇴직금 대상이 아닙니다.\n") +
       "· 입사일: " + $("sv-hire").value + " / 퇴직일자: " + $("sv-quit").value + " (재직 " + r.workDays + "일)\n" +
       "· 산정기간: " + r.periodStart + " ~ " + r.periodEnd + " (" + r.periodDays + "일)\n" +
       "· 3개월 임금총액: " + fmt(r.wage3m) + "원" + (r.bonusPart > 0 ? " + 상여 " + fmt(r.bonusPart) : "") + (r.leavePart > 0 ? " + 연차수당 " + fmt(r.leavePart) : "") + "\n" +
       "· 1일 평균임금: " + fmt(r.avgDaily) + "원\n" +
-      "· 퇴직금(세전): " + fmt(r.amount) + "원\n" +
+      "· 퇴직금(세전): " + (r.eligible ? fmt(r.amount) + "원" : "대상 아님 (0원) — 참고 계산값 " + fmt(r.amount) + "원") + "\n" +
       "※ 2026년 기준 참고용. 퇴직소득세·회사 규정에 따라 다릅니다.\n" + SITE;
   }
 

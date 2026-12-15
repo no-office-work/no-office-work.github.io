@@ -757,7 +757,8 @@ html{scroll-padding-top:84px}
         <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><b>② 정산서</b><i>정산관리 엑셀 CSV·TSV</i></span>
       </label>
     </div>
-    <p class="tiny" id="fileNote4">주문 상세: <b>주문번호 · 판매금액 · 배송비 · 카테고리 · 상태</b> / 정산서: <b>주문번호 · 판매수수료 · 배송비수수료 · 기타차감 · 지급액</b>. 이름이 달라도 자동으로 찾습니다.</p>
+    <p class="tiny" id="fileNote4">주문 상세: <b>주문번호 · 판매액(판매금액·주문금액) · 배송비 · 카테고리 · 상태</b> / 정산서: <b>주문번호 · 판매수수료 · 수수료부가세 · 배송비수수료 · 기타차감 · 지급액</b>. 이름이 달라도 자동으로 찾습니다.</p>
+    <div class="mapgrid" id="map4" style="margin-top:10px"></div>
     <div id="msg4"></div>
 
     <div id="res4" class="hidden">
@@ -894,7 +895,7 @@ html{scroll-padding-top:84px}
     <a href="guides/inventory-excel.html">재고 엑셀 기준 3개</a>
     <a href="guides/sheet-automation-first-step.html">구글시트 첫 자동화</a>
   
-    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p><p class="legal" style="margin:4px 0 0;font-size:12px;opacity:.9"><a href="/labor.html" data-goatcounter-click="foot/labor" data-goatcounter-title="근로 계산기 — 연차·주휴·퇴직금">근로 계산기(연차·주휴·퇴직금)</a></p>
   
     <p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
   </div>
@@ -978,7 +979,12 @@ html{scroll-padding-top:84px}
     var s = String(v).trim();
     if (!s) return NaN;
     var neg = /^\(.*\)$/.test(s);
-    s = s.replace(/[₩원\s,]/g,'').replace(/[^0-9.\-]/g,'');
+    s = s.replace(/[₩원\s,]/g,'');
+    /* 지수 표기(1E+20)는 금액으로 읽지 않는다(2026-12-16).
+       예전에는 E·+를 지워 '120'으로 읽어 금액이 조용히 틀어졌다. 엑셀에서 열 폭이 좁으면
+       자주 나오는 표기라, 숫자로 바꾸지 않고 '읽기 실패'로 남겨 사용자가 열 폭을 넓혀 다시 저장하게 한다. */
+    if (/[eE]/.test(s)) return NaN;
+    s = s.replace(/[^0-9.\-]/g,'');
     if (!s || s === '-' || s === '.') return NaN;
     var n = parseFloat(s);
     if (!isFinite(n)) return NaN;
@@ -1220,7 +1226,7 @@ html{scroll-padding-top:84px}
     return { score: score, n: n };
   }
   function detectHeader(table){
-    var best = null, limit = Math.min(table.length, 10);
+    var best = null, limit = Math.min(table.length, 30);   /* 2026-12-16: 10행 → 30행 (판매자센터 내려받기는 위쪽 안내·제목이 길게 붙는 경우가 있다) */
     for (var i = 0; i < limit; i++){
       var hs = rowHeaders(table, i);
       var map = autoMap(hs);
@@ -1254,9 +1260,16 @@ html{scroll-padding-top:84px}
       return rec.amount + (amtHasShip ? 0 : rec.ship) - rec.salesFee - rec.npayFee;
     }
     if (isNaN(rec.amount)) return null;
+    /* 쿠팡은 고객이 낸 배송비도 정산에 들어오지만, 배송비에는 3%(+VAT=3.3%)만 붙는다.
+       금액 열이 '결제금액·총결제금액'(배송비 포함)이고 배송비 열이 따로 있으면 배송비를 떼어 내
+       상품금액에는 판매수수료율, 배송비에는 3.3%를 각각 적용한다(2026-12-16).
+       예전에는 배송비에도 11.88%를 적용해 실제보다 적게 기대(예: 22,900+배송 3,000 → 183원 과소). */
+    if (amtHasShip && /쿠팡/.test(rec.channel) && rec.ship > 0){
+      var goodsAmt = Math.max(0, rec.amount - rec.ship);
+      return Math.round(goodsAmt * (1 - rec.rate) + rec.ship * (1 - 0.033));
+    }
     var base = rec.amount * (1 - rec.rate);
-    /* 쿠팡은 고객이 낸 배송비도 정산에 들어오고, 그 배송비에 3%(+VAT=3.3%) 수수료가 붙는다.
-       금액 열이 '결제금액'(배송비 포함)이면 이미 들어 있으니 더하지 않는다. 11번가·자사몰은
+    /* 금액 열이 상품금액만이면 고객이 낸 배송비를 따로 더한다. 11번가·자사몰은
        정산서 구조상 배송비가 따로 오므로 더하지 않는다. */
     if (!amtHasShip && /쿠팡/.test(rec.channel)) base += rec.ship * (1 - 0.033);
     return Math.round(base);
@@ -1322,9 +1335,20 @@ html{scroll-padding-top:84px}
       else if (rec.feeRate !== null){ rec.rate = rec.feeRate; }
       else { rec.rate = rateOf(rec.channel); }
       if (!rec.rateSrc) rec.rateSrc = '채널 가정';
-      if (!isNaN(rec.amount)) rec.base = baseOf(rec, headers, map, amtHasShip);
+      /* 음수 금액은 차감·환불로 보고 정산 대조에서 제외한다 — 정상 거래로 합산하면 매출이 틀어진다(2026-12-16) */
+      if (isNaN(rec.amount)) rec.base = null;
+      else if (rec.amount < 0){
+        rec.base = null;
+        rec.kind = '차감·환불';
+        rec.flags.push({ level: 2, text: '마이너스 금액 ' + fmt(rec.amount) + '원 — 차감·환불로만 표시(정산 비교 제외)' });
+      } else rec.base = baseOf(rec, headers, map, amtHasShip);
 
-      if (isNaN(rec.amount)) rec.flags.push({ level: 1, text: '금액 읽기 실패' });
+      if (isNaN(rec.amount)){
+        var amtRawTxt = String(get(r,'amount') === undefined ? '' : get(r,'amount')).trim();
+        rec.flags.push({ level: 1, text: /[eE][-+]?\d/.test(amtRawTxt.replace(/[\s,]/g, ''))
+          ? '금액 읽기 실패 — 지수 표기(' + amtRawTxt + ')입니다. 엑셀에서 열 폭을 넓혀 다시 저장하세요'
+          : '금액 읽기 실패' });
+      }
       else if (rec.amount === 0) rec.flags.push({ level: 1, text: '결제금액 0원' });
 
       if (!isNaN(rec.amount) && rec.amount > 0 && hasSettleCol){
@@ -1476,7 +1500,7 @@ html{scroll-padding-top:84px}
     if (!S1.headers.length){ box.innerHTML = ''; return; }
     var html = '';
     if (S1.table.length > 1){
-      var lim = Math.min(S1.table.length, 10);
+      var lim = Math.min(S1.table.length, 50);   /* 머리글 행 손수 고르기는 50행까지 */
       html += '<div><label>머리글 행</label><select data-head="1">';
       for (var hi = 0; hi < lim; hi++){
         var prev = rowHeaders(S1.table, hi).filter(function(x){ return x; }).join(' · ').slice(0, 28);
@@ -1507,7 +1531,7 @@ html{scroll-padding-top:84px}
   /* 머리글 행을 손으로 바꿨을 때 — 열 이름만 다시 잡고 데이터는 그 아래부터 쓴다 */
   function applyHeader(idx){
     if (!S1.table.length) return;
-    idx = Math.max(0, Math.min(idx || 0, Math.min(S1.table.length, 10) - 1));
+    idx = Math.max(0, Math.min(idx || 0, Math.min(S1.table.length, 50) - 1));
     S1.headerRow = idx;
     S1.headers = rowHeaders(S1.table, idx);
     S1.rows = S1.table.slice(idx + 1);
@@ -1629,6 +1653,16 @@ html{scroll-padding-top:84px}
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
   }
 
+  /* 파일 단위 실패 시 이전 결과 카드를 먼저 지운다(2026-12-16) —
+     예전에는 빈 파일·엑셀·오류 파일을 올리면 새 오류 문구 아래에 직전 파일의 숫자가 그대로
+     남아, 방금 올린 파일의 결과로 오인됐다. */
+  function clearResult1(){
+    S1.out = null;
+    var r = $('#res1'); if (r) r.classList.add('hidden');
+    var k = $('#kpi1'); if (k) k.innerHTML = '';
+    var t = $('#tbl1'); if (t) t.innerHTML = '';
+  }
+
   function describeSample(i){
     var s = ORDER_SAMPLES[i];
     if (!s) return;
@@ -1643,6 +1677,7 @@ html{scroll-padding-top:84px}
   function loadOrdersText(text, name, sampleIdx){
     var table = parseDelimited(text).filter(function(r){ return !isBlankRow(r); });
     if (table.length < 2){
+      clearResult1();
       $('#msg1').innerHTML = '<div class="note err" style="margin-top:12px"><b>읽을 내용이 없습니다.</b> 머리글 1줄 + 데이터 1줄 이상이 필요합니다.</div>';
       return;
     }
@@ -1685,6 +1720,7 @@ html{scroll-padding-top:84px}
   function readFile(file){
     if (!file) return;
     if (/\.(xlsx|xls)$/i.test(file.name)){
+      clearResult1();
       $('#msg1').innerHTML = '<div class="note err" style="margin-top:12px"><b>엑셀 파일은 직접 열 수 없습니다.</b> 엑셀에서 <b>파일 → 다른 이름으로 저장 → CSV(쉼표로 분리)</b>로 저장한 뒤 그 파일을 올려 주세요. (브라우저에서 엑셀을 읽으려면 외부 라이브러리를 불러와야 해서, 파일이 밖으로 나가지 않도록 일부러 넣지 않았습니다)</div>';
       return;
     }
@@ -1703,6 +1739,7 @@ html{scroll-padding-top:84px}
       loadOrdersText(text, file.name);
     };
     fr.onerror = function(){
+      clearResult1();
       $('#msg1').innerHTML = '<div class="note err" style="margin-top:12px">파일을 읽지 못했습니다. 다른 파일로 다시 시도해 주세요.</div>';
     };
     fr.readAsArrayBuffer(file);
@@ -2169,31 +2206,52 @@ html{scroll-padding-top:84px}
     var d = new Date(ms);
     return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '(' + WD3[d.getUTCDay()] + ')';
   }
-  function clock3(s){
+  /* 시각 — 범위를 벗어난 값(25시·99분)은 고쳐 쓰지 않고 bad 로 돌려준다(2026-12-16).
+     예전에는 25:99를 01:00로 보정해 잘못된 예약이 정상처럼 보였다. */
+  function clock3Detail(s){
     s = String(s == null ? '' : s);
-    var pm = /오후|PM|pm/.test(s), am = /오전|AM|am/.test(s);
     var m = s.match(/(\d{1,2})\s*[:시]\s*(\d{1,2})?/);
     if (!m) return null;
     var h = +m[1], mi = m[2] ? +m[2] : 0;
-    if (mi > 59) mi = 0;
+    if (h > 23 || mi > 59) return { bad: true, h: h, mi: mi, raw: m[0] };
+    var pm = /오후|PM|pm/.test(s), am = /오전|AM|am/.test(s);
     if (pm && h < 12) h += 12;
     if (am && h === 12) h = 0;
-    if (h > 23) h = h % 24;
     return { h: h, mi: mi };
   }
-  function parseDt3(v, baseISO){
+  function clock3(s){
+    var c = clock3Detail(s);
+    return (c && !c.bad) ? c : null;
+  }
+  var DIM3 = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  function daysInMonth3(y, mo){
+    if (mo === 2) return ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0) ? 29 : 28;
+    return DIM3[mo - 1];
+  }
+  /* 2026-12-16 — 2/31·25:99 처럼 없는 날짜·시각을 조용히 넘기지 않는다.
+     예전에는 Date.UTC 가 2/31 을 3/3 으로 바꾸고 시각을 01:00 로 보정해, 잘못된 줄이
+     정상 예약처럼 대상에 들어갔다. 이제는 사유를 붙여 대상에서 뺀다. */
+  function parseDt3Detail(v, baseISO){
     var s = String(v == null ? '' : v).trim();
-    if (!s) return null;
+    if (!s) return { ok: false, reason: '' };
     var y, mo, d, m = s.match(/(\d{4})\s*[-.\/년]\s*(\d{1,2})\s*[-.\/월]\s*(\d{1,2})/);
     if (m){ y = +m[1]; mo = +m[2]; d = +m[3]; }
     else {
       m = s.match(/(\d{1,2})\s*[-.\/]\s*(\d{1,2})/);
-      if (!m) return null;
+      if (!m) return { ok: false, reason: '날짜 형식이 아닙니다' };
       y = +(String(baseISO || today()).slice(0, 4)); mo = +m[1]; d = +m[2];
     }
-    if (!(mo >= 1 && mo <= 12) || !(d >= 1 && d <= 31)) return null;
-    var c = clock3(s);
-    return { y: y, mo: mo, d: d, h: c ? c.h : 0, mi: c ? c.mi : 0 };
+    if (!(mo >= 1 && mo <= 12)) return { ok: false, reason: '월이 1~12 범위 밖입니다(' + mo + '월)' };
+    if (!(d >= 1 && d <= 31)) return { ok: false, reason: '일이 1~31 범위 밖입니다(' + d + '일)' };
+    var dim = daysInMonth3(y, mo);
+    if (d > dim) return { ok: false, reason: y + '년 ' + mo + '월은 ' + dim + '일까지만 있습니다(' + mo + '/' + d + ')' };
+    var c = clock3Detail(s);
+    if (c && c.bad) return { ok: false, reason: '시각이 범위 밖입니다(' + String(c.raw).trim() + ')' };
+    return { ok: true, y: y, mo: mo, d: d, h: c ? c.h : 0, mi: c ? c.mi : 0 };
+  }
+  function parseDt3(v, baseISO){
+    var r = parseDt3Detail(v, baseISO);
+    return r.ok ? { y: r.y, mo: r.mo, d: r.d, h: r.h, mi: r.mi } : null;
   }
   function normPhone3(s){ return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
 
@@ -2225,14 +2283,18 @@ html{scroll-padding-top:84px}
         return (idx === undefined || idx === null || idx < 0) ? '' : String(cells[idx] == null ? '' : cells[idx]).trim();
       };
       var rawDt = g('dt');
-      var p = parseDt3(rawDt, S3.base);
+      var pd = parseDt3Detail(rawDt, S3.base);
+      var p = pd.ok ? { y: pd.y, mo: pd.mo, d: pd.d, h: pd.h, mi: pd.mi } : null;
+      var dtBad = pd.ok ? '' : (pd.reason || '');
       var timeCell = g('time');
-      if (p && timeCell && S3.map.time !== S3.map.dt){
-        var tc = clock3(timeCell);
-        if (tc){ p.h = tc.h; p.mi = tc.mi; }
+      var timeBad = '';
+      if (timeCell && S3.map.time !== S3.map.dt){
+        var tcd = clock3Detail(timeCell);
+        if (tcd && tcd.bad) timeBad = '시각이 범위 밖입니다(' + String(timeCell).trim() + ')';
+        else if (tcd && p){ p.h = tcd.h; p.mi = tcd.mi; }
       }
       var r = {
-        row: i + 2, raw: rawDt, dt: p,
+        row: i + 2, raw: rawDt, dt: p, dtBad: dtBad, timeBad: timeBad,
         status: g('status'), sent: g('sent'), name: g('name'), phone: g('phone'),
         item: g('item'), staff: g('staff'), chan: g('chan'), memo: g('memo'),
         dup: false, reasons: [], target: false, diff: null, wd: '', hhmm: ''
@@ -2259,7 +2321,10 @@ html{scroll-padding-top:84px}
     recs.forEach(function(r){
       var rs = [];
       if (!r.dt){
-        rs.push({ code: 'nodate', group: '예약일시 없음', text: '예약일시가 비었거나 날짜를 읽지 못함' });
+        rs.push({ code: 'nodate', group: '예약일시 없음',
+          text: r.dtBad ? ('예약일시 형식 확인 — ' + r.dtBad) : '예약일시가 비었거나 날짜를 읽지 못함' });
+      } else if (r.timeBad){
+        rs.push({ code: 'badtime', group: '시각 형식 확인', text: r.timeBad });
       } else if (r.diff < 0){
         rs.push({ code: 'past', group: '지난 예약', text: (-r.diff) + '일 전' });
       } else if (r.diff > 2){
@@ -2656,6 +2721,7 @@ html{scroll-padding-top:84px}
   var S4 = {
     or: [], sr: [],
     oName: '', sName: '', mode: 'weekly', sampleKey: '',
+    oTable: null, sTable: null, oHdr: 0, sHdr: 0, oText: '', sText: '',
     rates: JSON.parse(JSON.stringify(RATES4)),
     cfg: { vat: 10.0, shipFee: 3.3, diffTol: 100, feeTol: 100 },
     out: null
@@ -2757,15 +2823,15 @@ html{scroll-padding-top:84px}
       var day = addDays4(o.d < '2026-12-01' ? '2026-11-19' : '2026-12-17', i % 7);
       var c = calc(rate), k = o.k || 'ok';
       if (k === 'split' && ratio < 0.999){
-        rows.push({ d: day, kind: '주정산', no: o.no, amt: o.amt, fee: c.fee + c.feeVat, sf: c.sf, adj: 0, paid: c.pay });
-        rows.push({ d: day, kind: '최종정산', no: o.no, amt: o.amt, fee: 0, sf: 0, adj: 0, paid: c.base - c.pay });
+        rows.push({ d: day, kind: '주정산', no: o.no, amt: o.amt, fee: c.fee, feeVat: c.feeVat, sf: c.sf, adj: 0, paid: c.pay });
+        rows.push({ d: day, kind: '최종정산', no: o.no, amt: o.amt, fee: 0, feeVat: 0, sf: 0, adj: 0, paid: c.base - c.pay });
         return;
       }
       var paid = c.pay;
       if (k === 'diff') paid = c.pay + (o.dv || 0);
       else if (k === 'penny') paid = c.pay - 1;
       else if (k === 'fee'){ c = calc(rate + (o.fv || 0) / 100); paid = c.pay; }
-      rows.push({ d: day, kind: (ratio < 0.999 ? '주정산' : '월정산'), no: o.no, amt: o.amt, fee: c.fee + c.feeVat, sf: c.sf, adj: 0, paid: paid });
+      rows.push({ d: day, kind: (ratio < 0.999 ? '주정산' : '월정산'), no: o.no, amt: o.amt, fee: c.fee, feeVat: c.feeVat, sf: c.sf, adj: 0, paid: paid });
     });
     return rows;
   }
@@ -2776,72 +2842,146 @@ html{scroll-padding-top:84px}
   }
   function settlesCsv4(list){
     var rows = cpSettleRows4(list, S4.mode === 'monthly' ? 1 : 0.7);
-    var lines = ['정산일,정산유형,주문번호,판매금액,판매수수료,배송비수수료,기타차감,지급액'];
-    rows.forEach(function(r){ lines.push([r.d, r.kind, r.no, r.amt, r.fee, r.sf, r.adj, r.paid].map(csvCell).join(',')); });
+    /* 정산서는 판매수수료와 수수료부가세를 따로 주는 경우가 많다 — 샘플도 실제 모양대로 나눠 내보낸다 */
+    var lines = ['정산일,정산유형,주문번호,판매금액,판매수수료,수수료부가세,배송비수수료,기타차감,지급액'];
+    rows.forEach(function(r){ lines.push([r.d, r.kind, r.no, r.amt, r.fee, r.feeVat, r.sf, r.adj, r.paid].map(csvCell).join(',')); });
     return lines.join('\r\n');
   }
 
-  /* ── 파일 읽기 / 열 찾기 ── */
-  function parseOrders4(text){
-    var t = parseDelimited(text);
-    if (t.length < 2) return { err: '주문 상세 파일에서 읽을 행이 없습니다. 첫 줄이 열 이름, 둘째 줄부터 데이터인지 확인해 주세요.' };
-    var h = t[0].map(function(x){ return String(x).trim(); });
-    var iNo = find4(h, ['주문번호', '주문코드', '상품주문번호', '주문no', '주문일련번호']);
-    var iAmt = find4(h, ['판매금액', '매출금액', '주문금액', '결제금액', '상품금액', '판매가', '매출']);
-    var iShip = find4(h, ['배송비', '배송료', '배송비용']);
-    var iCat = find4(h, ['카테고리', '상품분류', '분류']);
-    var iSt = find4(h, ['주문상태', '진행상태', '상태']);
-    var iP = find4(h, ['상품명', '품목명', '품명']);
-    var iD = find4(h, ['주문일시', '주문일자', '주문일', '결제일', '일자']);
-    if (iNo < 0) return { err: '주문 상세에서 <b>주문번호</b> 열을 찾지 못했습니다. 첫 줄의 열 이름을 확인해 주세요.' };
-    if (iAmt < 0) return { err: '주문 상세에서 <b>판매금액</b>(주문금액·결제금액) 열을 찾지 못했습니다.' };
+  /* ── 파일 읽기 / 열 찾기 ──────────────────────────────────────────
+     2026-12-16 — 탭4도 탭1처럼 "상위 30행에서 머리글 찾기 + 손으로 머리글 행 고르기"를
+     적용했다. 윙 내려받기 파일은 첫 줄이 '쿠팡 매출내역 상세' 같은 제목인 경우가 흔한데,
+     예전에는 첫 줄을 무조건 열 이름으로 써서 그런 파일은 아예 읽지 못했다. */
+  var AMOUNT_ALIAS4 = ['판매액', '판매금액', '매출금액', '주문금액', '결제금액', '상품금액', '판매가', '매출'];
+
+  function colsOrd4(h){
+    return {
+      no: find4(h, ['주문번호', '주문코드', '상품주문번호', '주문no', '주문일련번호']),
+      amt: find4(h, AMOUNT_ALIAS4),
+      ship: find4(h, ['배송비', '배송료', '배송비용']),
+      cat: find4(h, ['카테고리', '상품분류', '분류']),
+      st: find4(h, ['주문상태', '진행상태', '상태']),
+      p: find4(h, ['상품명', '품목명', '품명']),
+      d: find4(h, ['주문일시', '주문일자', '주문일', '결제일', '일자'])
+    };
+  }
+  function colsSet4(h){
+    var c = {
+      no: find4(h, ['주문번호', '주문코드', '상품주문번호', '주문no', '주문일련번호']),
+      paid: find4(h, ['지급액', '지급금액', '정산금액', '입금액', '정산액']),
+      amt: find4(h, ['판매금액', '판매액', '주문금액', '매출금액']),
+      fee: -1, feeVat: -1, sf: -1,
+      adj: find4(h, ['기타차감', '차감', '공제']),
+      d: find4(h, ['정산일', '정산일자', '일자'])
+    };
+    /* 수수료는 열이 여러 개다 — 배송비수수료 · 수수료부가세를 판매수수료와 나눠 잡는다.
+       예전에는 배송비를 뺀 첫 '수수료' 열만 읽고 나머지를 버려서, 수수료부가세를 따로 주는
+       정산서가 전 행 '수수료 과소'로 오탐됐다. */
+    h.forEach(function(x, i){
+      var n = normHeader(x);
+      if (!n) return;
+      var isFee = n.indexOf('수수료') >= 0 || n.indexOf('commission') >= 0 || n === 'fee';
+      if (!isFee) return;
+      if (/율|rate/.test(n)) return;                 /* 수수료율 열은 금액이 아니다 */
+      if (n.indexOf('배송') >= 0){ if (c.sf < 0) c.sf = i; return; }
+      if (/부가세|vat/.test(n)){ if (c.feeVat < 0) c.feeVat = i; return; }
+      if (c.fee < 0) c.fee = i;
+    });
+    return c;
+  }
+  /* which: 'orders' | 'settlement'. headerIdx 를 주면 그 행을 머리글로 쓴다(손수 고르기). */
+  function pickHeader4(t, which, headerIdx){
+    var last = Math.min(t.length, 50) - 1;
+    if (headerIdx !== undefined && headerIdx !== null && !isNaN(+headerIdx)){
+      return Math.max(0, Math.min(Math.round(+headerIdx), last));
+    }
+    var keys = (which === 'orders') ? ['no', 'amt', 'p', 'st', 'd', 'ship', 'cat'] : ['no', 'paid', 'fee', 'feeVat', 'sf', 'amt', 'adj', 'd'];
+    var best = 0, bestN = 0, limit = Math.min(t.length, 30);
+    for (var i = 0; i < limit; i++){
+      var hs = rowHeaders(t, i);
+      var c = (which === 'orders') ? colsOrd4(hs) : colsSet4(hs);
+      var n = 0;
+      keys.forEach(function(k){ if (c[k] !== undefined && c[k] >= 0) n++; });
+      if (n > bestN){ bestN = n; best = i; }
+    }
+    return bestN >= 2 ? best : 0;
+  }
+
+  function parseOrders4(text, headerIdx){
+    var t = parseDelimited(text).filter(function(r){ return !isBlankRow(r); });
+    if (t.length < 2) return { err: '주문 상세 파일에서 읽을 행이 없습니다. 첫 줄이 열 이름, 둘째 줄부터 데이터인지 확인해 주세요.', table: t };
+    var hi = pickHeader4(t, 'orders', headerIdx);
+    var h = rowHeaders(t, hi);
+    var c = colsOrd4(h);
+    if (c.no < 0) return { err: '주문 상세에서 <b>주문번호</b> 열을 찾지 못했습니다. 아래 <b>머리글 행</b>을 바꾸거나 첫 줄의 열 이름을 확인해 주세요.', table: t, headerRow: hi };
+    if (c.amt < 0) return { err: '주문 상세에서 <b>판매액</b>(판매금액·주문금액·결제금액) 열을 찾지 못했습니다. 아래 <b>머리글 행</b>을 바꾸거나 열 이름을 확인해 주세요.', table: t, headerRow: hi };
     var rows = [];
-    t.slice(1).forEach(function(r){
-      var no = String(r[iNo] === undefined ? '' : r[iNo]).trim();
+    t.slice(hi + 1).forEach(function(r){
+      var no = String(r[c.no] === undefined ? '' : r[c.no]).trim();
       if (!no) return;
       rows.push({
         no: no,
-        d: iD >= 0 ? String(r[iD] || '').trim() : '',
-        p: iP >= 0 ? String(r[iP] || '').trim() : '',
-        c: iCat >= 0 ? String(r[iCat] || '').trim() : '',
-        amt: iAmt >= 0 ? num4(r[iAmt]) : 0,
-        ship: iShip >= 0 ? num4(r[iShip]) : 0,
-        st: iSt >= 0 ? (String(r[iSt] || '').trim() || '구매확정') : '구매확정'
+        d: c.d >= 0 ? String(r[c.d] || '').trim() : '',
+        p: c.p >= 0 ? String(r[c.p] || '').trim() : '',
+        c: c.cat >= 0 ? String(r[c.cat] || '').trim() : '',
+        amt: num4(r[c.amt]),
+        ship: c.ship >= 0 ? num4(r[c.ship]) : 0,
+        st: c.st >= 0 ? (String(r[c.st] || '').trim() || '구매확정') : '구매확정'
       });
     });
-    return { rows: rows, cols: { no: h[iNo], amt: h[iAmt], ship: iShip >= 0 ? h[iShip] : '', cat: iCat >= 0 ? h[iCat] : '', st: iSt >= 0 ? h[iSt] : '' } };
+    return { rows: rows, table: t, headerRow: hi,
+      cols: { no: h[c.no], amt: h[c.amt], ship: c.ship >= 0 ? h[c.ship] : '', cat: c.cat >= 0 ? h[c.cat] : '', st: c.st >= 0 ? h[c.st] : '' } };
   }
-  function parseSettle4(text){
-    var t = parseDelimited(text);
-    if (t.length < 2) return { err: '정산서 파일에서 읽을 행이 없습니다. 첫 줄이 열 이름, 둘째 줄부터 데이터인지 확인해 주세요.' };
-    var h = t[0].map(function(x){ return String(x).trim(); });
-    var iNo = find4(h, ['주문번호', '주문코드', '상품주문번호', '주문no', '주문일련번호']);
-    var iPaid = find4(h, ['지급액', '지급금액', '정산금액', '입금액', '정산액']);
-    var iFee = -1, iSf = -1, iAmt = find4(h, ['판매금액', '주문금액', '매출금액']);
-    h.forEach(function(x, i){
-      var n = normHeader(x);
-      if (n.indexOf('수수료') < 0) return;
-      if (n.indexOf('배송') >= 0){ if (iSf < 0) iSf = i; }
-      else if (iFee < 0) iFee = i;
-    });
-    var iAdj = find4(h, ['기타차감', '차감', '공제']);
-    if (iNo < 0) return { err: '정산서에서 <b>주문번호</b> 열을 찾지 못했습니다. 첫 줄의 열 이름을 확인해 주세요.' };
-    if (iPaid < 0) return { err: '정산서에서 <b>지급액</b>(정산금액·입금액) 열을 찾지 못했습니다.' };
+
+  function parseSettle4(text, headerIdx){
+    var t = parseDelimited(text).filter(function(r){ return !isBlankRow(r); });
+    if (t.length < 2) return { err: '정산서 파일에서 읽을 행이 없습니다. 첫 줄이 열 이름, 둘째 줄부터 데이터인지 확인해 주세요.', table: t };
+    var hi = pickHeader4(t, 'settlement', headerIdx);
+    var h = rowHeaders(t, hi);
+    var c = colsSet4(h);
+    if (c.no < 0) return { err: '정산서에서 <b>주문번호</b> 열을 찾지 못했습니다. 아래 <b>머리글 행</b>을 바꾸거나 첫 줄의 열 이름을 확인해 주세요.', table: t, headerRow: hi };
+    if (c.paid < 0) return { err: '정산서에서 <b>지급액</b>(정산금액·입금액) 열을 찾지 못했습니다. 아래 <b>머리글 행</b>을 바꾸거나 열 이름을 확인해 주세요.', table: t, headerRow: hi };
     var rows = [];
-    t.slice(1).forEach(function(r){
-      var no = String(r[iNo] === undefined ? '' : r[iNo]).trim();
+    t.slice(hi + 1).forEach(function(r){
+      var no = String(r[c.no] === undefined ? '' : r[c.no]).trim();
       if (!no) return;
       rows.push({
         no: no,
         d: '', kind: '',
-        amt: iAmt >= 0 ? num4(r[iAmt]) : 0,
-        fee: iFee >= 0 ? num4(r[iFee]) : 0,
-        sf: iSf >= 0 ? num4(r[iSf]) : 0,
-        adj: iAdj >= 0 ? num4(r[iAdj]) : 0,
-        paid: num4(r[iPaid])
+        amt: c.amt >= 0 ? num4(r[c.amt]) : 0,
+        fee: c.fee >= 0 ? num4(r[c.fee]) : 0,
+        feeVat: c.feeVat >= 0 ? num4(r[c.feeVat]) : 0,
+        sf: c.sf >= 0 ? num4(r[c.sf]) : 0,
+        adj: c.adj >= 0 ? num4(r[c.adj]) : 0,
+        paid: num4(r[c.paid])
       });
     });
-    return { rows: rows, cols: { no: h[iNo], paid: h[iPaid], fee: iFee >= 0 ? h[iFee] : '', sf: iSf >= 0 ? h[iSf] : '', adj: iAdj >= 0 ? h[iAdj] : '' } };
+    return { rows: rows, table: t, headerRow: hi,
+      cols: { no: h[c.no], paid: h[c.paid], fee: c.fee >= 0 ? h[c.fee] : '', feeVat: c.feeVat >= 0 ? h[c.feeVat] : '', sf: c.sf >= 0 ? h[c.sf] : '', adj: c.adj >= 0 ? h[c.adj] : '' } };
+  }
+
+  /* 머리글 행 손수 고르기 — 올린 두 파일의 머리글 행을 각각 바꿀 수 있다 */
+  function renderMap4(){
+    var box = $('#map4');
+    if (!box) return;
+    var html = '';
+    [['orders', S4.oTable, S4.oHdr, S4.oName], ['settlement', S4.sTable, S4.sHdr, S4.sName]].forEach(function(it){
+      var which = it[0], t = it[1], hidx = it[2] || 0, nm = it[3] || '';
+      if (!t || t.length < 2) return;
+      var lim = Math.min(t.length, 50);
+      html += '<div><label>머리글 행 — ' + (which === 'orders' ? '① 주문 상세' : '② 정산서') +
+        (nm ? ' <span class="muted">' + esc(nm) + '</span>' : '') + '</label>' +
+        '<select data-head4="' + which + '" aria-label="' + (which === 'orders' ? '주문 상세' : '정산서') + ' 머리글 행 선택">';
+      for (var i = 0; i < lim; i++){
+        var prev = rowHeaders(t, i).filter(function(x){ return x; }).join(' · ').slice(0, 30);
+        html += '<option value="' + i + '"' + (i === hidx ? ' selected' : '') + '>' + (i + 1) + '행' + (prev ? ' — ' + esc(prev) : ' (빈 줄)') + '</option>';
+      }
+      html += '</select></div>';
+    });
+    box.innerHTML = html;
+    Array.prototype.forEach.call(box.querySelectorAll('select'), function(sel){
+      sel.addEventListener('change', function(){ apply4(sel.getAttribute('data-head4'), parseInt(sel.value, 10)); });
+    });
   }
 
   /* ── 대조 ── */
@@ -2850,8 +2990,9 @@ html{scroll-padding-top:84px}
     S4.sr.forEach(function(r){
       var no = String(r.no || '').trim();
       if (!no) return;
-      var a = agg[no] || (agg[no] = { paid: 0, fee: 0, adj: 0, rows: 0 });
-      a.paid += num4(r.paid); a.fee += num4(r.fee) + num4(r.sf); a.adj += num4(r.adj); a.rows++;
+      var a = agg[no] || (agg[no] = { paid: 0, fee: 0, feeVat: 0, sf: 0, adj: 0, rows: 0 });
+      a.paid += num4(r.paid); a.fee += num4(r.fee); a.feeVat += num4(r.feeVat);
+      a.sf += num4(r.sf); a.adj += num4(r.adj); a.rows++;
     });
     var ratio = S4.mode === 'monthly' ? 1 : 0.7;
     var vat = S4.cfg.vat / 100, shipR = S4.cfg.shipFee / 100;
@@ -2867,9 +3008,11 @@ html{scroll-padding-top:84px}
       var amt = num4(o.amt), ship = num4(o.ship);
       var fee = xround4(amt * rate), feeVat = xround4(fee * vat), sf = xround4(ship * shipR);
       var base = amt + ship - fee - feeVat - sf;
-      var a = agg[String(o.no).trim()] || { paid: 0, fee: 0, adj: 0, rows: 0 };
+      var a = agg[String(o.no).trim()] || { paid: 0, fee: 0, feeVat: 0, sf: 0, adj: 0, rows: 0 };
       var payExp = xround4(base * ratio) - a.adj;
-      var paid = a.paid, feeAct = a.fee;
+      var paid = a.paid, feeAct = a.fee, feeVatAct = a.feeVat, sfAct = a.sf;
+      var feeExp = fee + feeVat + sf;
+      var feeActTotal = feeAct + feeVatAct + sfAct;
       var payDiff = null, feeDiff = null, why;
 
       if (st !== '구매확정'){
@@ -2877,7 +3020,9 @@ html{scroll-padding-top:84px}
       } else {
         if (a.rows) settledN++;
         payDiff = paid - payExp;
-        feeDiff = feeAct - (fee + feeVat + sf);
+        /* 실제 수수료 = 판매수수료 + 수수료부가세 + 배송비수수료를 모두 더한 값과 비교한다.
+           예전에는 수수료부가세 열을 버려서, 부가세를 따로 주는 정산서가 전 행 '수수료 과소'로 보였다. */
+        feeDiff = feeActTotal - feeExp;
         if (paid <= 0) why = '미정산';
         else if (Math.abs(feeDiff) > S4.cfg.feeTol) why = feeDiff > 0 ? '수수료 과다' : '수수료 과소';
         else if (Math.abs(payDiff) <= S4.cfg.diffTol) why = '일치';
@@ -2888,9 +3033,10 @@ html{scroll-padding-top:84px}
         no: String(o.no).trim(), d: o.d || '', p: o.p || '', c: cat,
         amt: amt, ship: ship, st: st, ratePct: ratePct, known: known,
         fee: fee, feeVat: feeVat, sf: sf, base: base,
-        paid: paid, feeAct: feeAct, payExp: payExp,
+        paid: paid, feeAct: feeAct, feeVatAct: feeVatAct, sfAct: sfAct,
+        feeActTotal: feeActTotal, feeExp: feeExp, payExp: payExp,
         payDiff: payDiff, feeDiff: feeDiff,
-        applied: (st === '구매확정' && amt > 0) ? ((feeAct - sf) / (1 + vat) / amt) : null,
+        applied: (st === '구매확정' && amt > 0) ? ((feeAct + feeVatAct) / (1 + vat) / amt) : null,
         why: why, check: (why !== '일치' && why !== '일치(100%)' && why !== '제외')
       });
     });
@@ -2900,10 +3046,12 @@ html{scroll-padding-top:84px}
       total: rows.length, buy: buy.length, excl: rows.length - buy.length,
       amt: 0, base: 0, paid: 0,
       miss: 0, missAmt: 0, diff: 0, diffAmt: 0,
-      feeOver: 0, feeOverAmt: 0, feeUnder: 0, ok: 0, open: 0
+      feeOver: 0, feeOverAmt: 0, feeUnder: 0, ok: 0, open: 0,
+      feeAct: 0, feeVatAct: 0, sfAct: 0
     };
     buy.forEach(function(r){
       sum.amt += r.amt; sum.base += r.base; sum.paid += r.paid;
+      sum.feeAct += r.feeAct; sum.feeVatAct += r.feeVatAct; sum.sfAct += r.sfAct;
       if (r.why === '미정산'){ sum.miss++; sum.missAmt += r.base; }
       else if (r.why === '차액'){ sum.diff++; sum.diffAmt += r.payDiff; }
       else if (r.why === '수수료 과다'){ sum.feeOver++; sum.feeOverAmt += r.feeDiff; }
@@ -2932,8 +3080,8 @@ html{scroll-padding-top:84px}
   function tbl4Html(rows, full){
     if (!rows.length) return '<div style="padding:16px" class="muted">해당하는 줄이 없습니다.</div>';
     var head = full
-      ? ['주문번호', '카테고리', '판매금액', '기대 정산대상', '기대 지급', '실제 지급', '지급 차액', '수수료 차이', '적용 요율', '판정']
-      : ['주문번호', '카테고리', '판매금액', '기대 지급', '실제 지급', '지급 차액', '수수료 차이', '판정'];
+      ? ['주문번호', '카테고리', '판매금액', '기대 정산대상', '기대 지급', '실제 지급', '실제 수수료', '지급 차액', '수수료 차이', '적용 요율', '판정']
+      : ['주문번호', '카테고리', '판매금액', '기대 지급', '실제 지급', '실제 수수료', '지급 차액', '수수료 차이', '판정'];
     var body = rows.map(function(r){
       var tds = '';
       tds += '<td data-label="주문번호">' + esc(r.no) + '</td>';
@@ -2942,6 +3090,9 @@ html{scroll-padding-top:84px}
       if (full) tds += '<td class="num" data-label="기대 정산대상">' + fmt(r.base) + '</td>';
       tds += '<td class="num" data-label="기대 지급">' + (r.st === '구매확정' ? fmt(r.payExp) : '—') + '</td>';
       tds += '<td class="num" data-label="실제 지급">' + (r.paid ? fmt(r.paid) : '없음') + '</td>';
+      /* 실제 수수료는 정산서의 판매수수료 + 수수료부가세 + 배송비수수료를 더한 값이다(마우스를 올리면 내역) */
+      tds += '<td class="num" data-label="실제 수수료" title="판매 ' + fmt(r.feeAct) + ' · 부가세 ' + fmt(r.feeVatAct) + ' · 배송 ' + fmt(r.sfAct) + '">' +
+        (r.paid ? fmt(r.feeActTotal) : '—') + '</td>';
       tds += '<td class="num" data-label="지급 차액">' + (r.st === '구매확정' ? signed4(r.payDiff) : '—') + '</td>';
       tds += '<td class="num" data-label="수수료 차이">' + (r.st === '구매확정' && r.why !== '미정산' ? signed4(r.feeDiff) : '—') + '</td>';
       if (full) tds += '<td class="num" data-label="적용 요율">' + (r.applied === null ? '—' : (r.applied * 100).toFixed(2) + '%') + '</td>';
@@ -2984,6 +3135,7 @@ html{scroll-padding-top:84px}
     ch.push('<span class="chip">정산 방식 <b>' + (S4.mode === 'monthly' ? '월정산 100%' : '주정산 70%') + '</b></span>');
     ch.push('<span class="chip">주문 <b>' + fmt(s.total) + '행</b> · 정산서 <b>' + fmt(S4.sr.length) + '행</b></span>');
     if (o.unknownCat) ch.push('<span class="chip">카테고리 미확인 <b>' + fmt(o.unknownCat) + '건</b> — 기타 ' + S4.rates['기타'] + '% 적용</span>');
+    ch.push('<span class="chip">정산서 수수료 <b>판매 ' + fmt(s.feeAct) + ' · 부가세 ' + fmt(s.feeVatAct) + ' · 배송 ' + fmt(s.sfAct) + '</b>원</span>');
     ch.push('<span class="chip">서비스 이용료 <b>' + (s.svc ? won(s.svc) : '0원') + '</b>' + (s.svc ? '' : ' (판매금액 100만원 미만)') + '</span>');
     ch.push('<span class="chip">허용오차 지급 <b>' + fmt(S4.cfg.diffTol) + '원</b> · 수수료 <b>' + fmt(S4.cfg.feeTol) + '원</b></span>');
     $('#chips4').innerHTML = ch.join('');
@@ -3013,6 +3165,8 @@ html{scroll-padding-top:84px}
     S4.or = po.rows; S4.sr = ps.rows;
     S4.sampleKey = idx === 0 ? 'a' : 'b';
     S4.oName = ''; S4.sName = '';
+    S4.oTable = null; S4.sTable = null; S4.oText = ''; S4.sText = '';   /* 샘플에는 머리글 행 고르기를 보이지 않는다 */
+    renderMap4();
     Array.prototype.forEach.call(document.querySelectorAll('#samplebar4 .sbtn'), function(b, i){
       b.setAttribute('aria-pressed', String(i === idx));
     });
@@ -3022,9 +3176,32 @@ html{scroll-padding-top:84px}
     document.getElementById('res4').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  /* 파일 단위 실패 시 이전 결과 카드를 지운다(2026-12-16) — 새 오류 아래에 직전 파일 결과가 남으면 오인된다 */
+  function clearResult4(){
+    S4.out = null;
+    var r = $('#res4'); if (r) r.classList.add('hidden');
+    var k = $('#kpi4'); if (k) k.innerHTML = '';
+    var c = $('#chips4'); if (c) c.innerHTML = '';
+    var t = $('#tbl4'); if (t) t.innerHTML = '';
+    var t2 = $('#tbl4all'); if (t2) t2.innerHTML = '';
+  }
+
   function loadText4(text, which, name){
-    var r = (which === 'orders') ? parseOrders4(text) : parseSettle4(text);
+    if (which === 'orders'){ S4.oText = text; S4.oName = name || ''; }
+    else { S4.sText = text; S4.sName = name || ''; }
+    return apply4(which, null);
+  }
+
+  /* 올린 파일을 (다시) 읽는다. headerIdx 를 주면 그 행을 머리글로 쓴다(머리글 행 손수 고르기). */
+  function apply4(which, headerIdx){
+    var text = (which === 'orders') ? S4.oText : S4.sText;
+    var r = (which === 'orders') ? parseOrders4(text, headerIdx) : parseSettle4(text, headerIdx);
+    if (which === 'orders'){ if (r.table) S4.oTable = r.table; if (r.headerRow !== undefined) S4.oHdr = r.headerRow; }
+    else { if (r.table) S4.sTable = r.table; if (r.headerRow !== undefined) S4.sHdr = r.headerRow; }
+    renderMap4();
     if (r.err){
+      clearResult4();
+      if (which === 'orders') S4.or = []; else S4.sr = [];   /* 읽지 못한 쪽은 비운다 — 화면과 상태를 맞춘다 */
       $('#msg4').innerHTML = '<div class="note err" style="margin-top:12px">' + (which === 'orders' ? '① 주문 상세: ' : '② 정산서: ') + r.err + '</div>';
       return false;
     }
@@ -3034,11 +3211,12 @@ html{scroll-padding-top:84px}
       S4.sampleKey = ''; S4.out = null;
       $('#res4').classList.add('hidden');
     }
-    if (which === 'orders'){ S4.or = r.rows; S4.oName = name || ''; }
-    else { S4.sr = r.rows; S4.sName = name || ''; }
+    if (which === 'orders'){ S4.or = r.rows; }
+    else { S4.sr = r.rows; }
     Array.prototype.forEach.call(document.querySelectorAll('#samplebar4 .sbtn'), function(b){ b.setAttribute('aria-pressed', 'false'); });
     $('#sampleDesc4').innerHTML = '내 파일로 계산 중입니다. 다른 파일로 바꾸려면 위 <b>① 주문 상세</b>·<b>② 정산서</b>를 다시 눌러 올려 주세요. <span class="muted">엑셀 파일은 CSV로 저장한 뒤 올리면 됩니다.</span>';
-    $('#fileNote4').innerHTML = '읽은 파일: 주문 상세 <b>' + esc(S4.oName || '—') + '</b> (' + S4.or.length + '행) · 정산서 <b>' + esc(S4.sName || '—') + '</b> (' + S4.sr.length + '행). 두 파일 다 서버로 전송되지 않았습니다.';
+    var hdrNote = (r.headerRow > 0) ? ' · 위쪽 제목 ' + r.headerRow + '행을 건너뛰고 <b>' + (r.headerRow + 1) + '행을 열 이름</b>으로 읽었습니다' : '';
+    $('#fileNote4').innerHTML = '읽은 파일: 주문 상세 <b>' + esc(S4.oName || '—') + '</b> (' + S4.or.length + '행) · 정산서 <b>' + esc(S4.sName || '—') + '</b> (' + S4.sr.length + '행)' + hdrNote + '. 두 파일 다 서버로 전송되지 않았습니다.';
     if (!S4.or.length || !S4.sr.length){
       $('#msg4').innerHTML = '<div class="note" style="margin-top:12px">' +
         (S4.or.length ? '<b>② 정산서</b> 파일을 올려 주세요.' : '<b>① 주문 상세</b> 파일을 올려 주세요.') +
@@ -3053,6 +3231,7 @@ html{scroll-padding-top:84px}
   function readFile4(file, which){
     if (!file) return;
     if (/\.(xlsx|xls)$/i.test(file.name)){
+      clearResult4();
       $('#msg4').innerHTML = '<div class="note err" style="margin-top:12px"><b>엑셀 파일은 직접 열 수 없습니다.</b> 엑셀에서 <b>파일 → 다른 이름으로 저장 → CSV(쉼표로 분리)</b>로 저장한 뒤 올려 주세요. (파일이 밖으로 나가지 않도록 브라우저에서 엑셀을 직접 읽지는 않습니다)</div>';
       return;
     }
@@ -3067,7 +3246,7 @@ html{scroll-padding-top:84px}
       } catch (e){ text = new TextDecoder('utf-8').decode(buf); }
       loadText4(text, which, file.name);
     };
-    fr.onerror = function(){ $('#msg4').innerHTML = '<div class="note err" style="margin-top:12px">파일을 읽지 못했습니다. 다른 파일로 다시 시도해 주세요.</div>'; };
+    fr.onerror = function(){ clearResult4(); $('#msg4').innerHTML = '<div class="note err" style="margin-top:12px">파일을 읽지 못했습니다. 다른 파일로 다시 시도해 주세요.</div>'; };
     fr.readAsArrayBuffer(file);
   }
 
@@ -3075,14 +3254,16 @@ html{scroll-padding-top:84px}
     var o = S4.out;
     if (!o || !o.all.length) return;
     var head = ['주문일', '주문번호', '상품명', '카테고리', '판매금액', '배송비', '상태', '적용요율(%)',
-      '기대판매수수료', '기대수수료부가세', '기대배송비수수료', '기대정산대상액', '실제지급액', '실제수수료',
+      '기대판매수수료', '기대수수료부가세', '기대배송비수수료', '기대정산대상액', '실제지급액',
+      '실제판매수수료', '실제수수료부가세', '실제배송비수수료', '실제수수료합계',
       '기대지급액', '지급차액', '수수료차이', '판정'];
     var lines = [head.map(csvCell).join(',')];
     o.all.forEach(function(r){
       lines.push([
         r.d, r.no, r.p, r.c, Math.round(r.amt), Math.round(r.ship), r.st,
         (r.applied === null ? '' : (r.applied * 100).toFixed(2)),
-        r.fee, r.feeVat, r.sf, r.base, Math.round(r.paid), Math.round(r.feeAct),
+        r.fee, r.feeVat, r.sf, r.base, Math.round(r.paid),
+        Math.round(r.feeAct), Math.round(r.feeVatAct), Math.round(r.sfAct), Math.round(r.feeActTotal),
         (r.st === '구매확정' ? r.payExp : ''),
         (r.payDiff === null ? '' : Math.round(r.payDiff)),
         (r.feeDiff === null ? '' : Math.round(r.feeDiff)),
@@ -3201,7 +3382,7 @@ html{scroll-padding-top:84px}
     lastRun: function(){ return lastRun; },
     /* 탭 3 */
     loadRes3: loadRes3, RES_SAMPLES: RES_SAMPLES, sampleToCsv3: sampleToCsv3,
-    parseDt3: parseDt3, message3: message3, buildRecords3: buildRecords3, eval3: eval3,
+    parseDt3: parseDt3, parseDt3Detail: parseDt3Detail, message3: message3, buildRecords3: buildRecords3, eval3: eval3,
     DEFAULT_TPL3: DEFAULT_TPL3,
     out3: function(){ return S3.out; },
     base3: function(){ return S3.base; },
@@ -3213,9 +3394,11 @@ html{scroll-padding-top:84px}
     out4: function(){ return S4.out; },
     CP_SAMPLE_A: CP_SAMPLE_A, CP_SAMPLE_B: CP_SAMPLE_B,
     ordersCsv4: ordersCsv4, settlesCsv4: settlesCsv4, loadText4: loadText4,
+    parseOrders4: parseOrders4, parseSettle4: parseSettle4, apply4: apply4,
+    state4: function(){ return { or: S4.or.length, sr: S4.sr.length, mode: S4.mode, sample: S4.sampleKey,
+      oHdr: S4.oHdr, sHdr: S4.sHdr, oRows: S4.oTable ? S4.oTable.length : 0, sRows: S4.sTable ? S4.sTable.length : 0 }; },
     setMode4: function(m){ S4.mode = m; $('#mode4').value = m; if (S4.or.length || S4.sr.length) render4(); return S4.out ? S4.out.sum : null; },
-    setRate4: function(k, v){ S4.rates[k] = v; if (S4.sampleKey) loadSample4(S4.sampleKey === 'a' ? 0 : 1, true); return S4.out ? S4.out.sum : null; },
-    state4: function(){ return { or: S4.or.length, sr: S4.sr.length, mode: S4.mode, sample: S4.sampleKey }; }
+    setRate4: function(k, v){ S4.rates[k] = v; if (S4.sampleKey) loadSample4(S4.sampleKey === 'a' ? 0 : 1, true); return S4.out ? S4.out.sum : null; }
   };
 })();
 </script>

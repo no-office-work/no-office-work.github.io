@@ -462,7 +462,7 @@ html{scroll-padding-top:84px}
             <input id="npayOn" type="checkbox" checked data-goatcounter-click="margin/npay-on" data-goatcounter-title="Npay 결제수수료 함께 계산 토글">
             <span>결제수수료(Npay)도 함께 계산 — 스마트스토어</span>
           </label>
-          <select id="npaySel" style="margin-top:8px" data-goatcounter-click="margin/npay-grade" data-goatcounter-title="Npay 등급 선택">
+          <select id="npaySel" style="margin-top:8px" aria-label="Npay 결제수수료 등급 선택" data-goatcounter-click="margin/npay-grade" data-goatcounter-title="Npay 등급 선택">
             <option value="1.947" selected>영세 1.947% (연매출 3억 이하 · 대부분)</option>
             <option value="2.563">중소1 2.563%</option>
             <option value="2.728">중소2 2.728%</option>
@@ -493,8 +493,8 @@ html{scroll-padding-top:84px}
             <input id="svcOn" type="checkbox" data-goatcounter-click="margin/svc-on" data-goatcounter-title="월 고정비(서비스 이용료) 건당 배분 토글">
             <span>월 고정비를 건당으로 나눠 빼기 — 쿠팡 서비스 이용료 <b>55,000원/월</b></span>
           </label>
-          <input id="units" type="number" min="0" step="1" value="0" inputmode="numeric" placeholder="월 예상 판매 건수">
-          <div class="hint">쿠팡은 배송비를 뺀 <b>월 판매금액 100만 원 이상</b>이면 월 55,000원(VAT 포함) 이용료가 붙습니다. 월 34건이면 건당 약 <b>1,618원</b>이 빠지고, 30건에서 40건으로 늘리면 건당 이익이 그만큼 줄어듭니다. 건수를 넣지 않으면 반영하지 않습니다.</div>
+          <input id="units" type="number" min="0" step="1" value="0" inputmode="numeric" placeholder="월 예상 판매 건수" aria-label="월 예상 판매 건수 (서비스 이용료 건당 배분)">
+          <div class="hint">쿠팡은 <b>배송비를 뺀 월 상품 판매금액</b>이 100만 원 이상이면 월 55,000원(VAT 포함) 이용료가 붙습니다. 금액은 <b>표시 판매가 기준(부가세 포함)</b>으로 계산합니다. 월 34건이면 건당 약 <b>1,618원</b>이 빠지고, 30건에서 40건으로 늘리면 건당 이익이 그만큼 줄어듭니다. 건수를 넣지 않으면 반영하지 않습니다.</div>
         </div>
 
         <div class="subhead">3. 부가세</div>
@@ -743,10 +743,10 @@ html{scroll-padding-top:84px}
     <div style="margin-top:12px">
       <a href="index.html" data-goatcounter-click="margin/foot-home" data-goatcounter-title="하단 — 서비스 소개">서비스 소개</a> · <a href="seller.html" data-goatcounter-click="margin/foot-seller" data-goatcounter-title="하단 — 셀러 자동화">셀러 자동화</a> · <a href="roi.html" data-goatcounter-click="margin/foot-roi" data-goatcounter-title="하단 — 도입 판단 계산">도입 판단 계산</a> ·
       <a href="checklist.html" data-goatcounter-click="margin/foot-checklist" data-goatcounter-title="하단 — 무료 체크리스트">무료 체크리스트</a> · <a href="guides/excel-settlement.html" data-goatcounter-click="margin/foot-excel-guide" data-goatcounter-title="하단 — 엑셀 정산 가이드">엑셀 정산 가이드</a> ·
-      <a href="guides/margin-settlement.html" data-goatcounter-click="margin/foot-margin-guide" data-goatcounter-title="하단 — 정산이 다른 5가지 이유">정산이 다른 5가지 이유</a> · <a href="guides/apps-script-trigger.html" data-goatcounter-click="margin/foot-apps-guide" data-goatcounter-title="하단 — 매일 아침 자동 실행">매일 아침 자동 실행</a>
+      <a href="guides/margin-settlement.html" data-goatcounter-click="margin/foot-margin-guide" data-goatcounter-title="하단 — 정산이 다른 5가지 이유">정산이 다른 5가지 이유</a> · <a href="guides/apps-script-trigger.html" data-goatcounter-click="margin/foot-apps-guide" data-goatcounter-title="하단 — 매일 아침 자동 실행">매일 아침 자동 실행</a> · <a href="labor.html" data-goatcounter-click="margin/foot-labor" data-goatcounter-title="하단 — 근로 계산기(연차·주휴·퇴직금)">근로 계산기</a>
     </div>
   
-    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p><p class="legal" style="margin:4px 0 0;font-size:12px;opacity:.9"><a href="/labor.html" data-goatcounter-click="foot/labor" data-goatcounter-title="근로 계산기 — 연차·주휴·퇴직금">근로 계산기(연차·주휴·퇴직금)</a></p>
   
     <p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
   </div>
@@ -838,9 +838,11 @@ html{scroll-padding-top:84px}
     var feeNpay = pay * (npayRate / 100);                     // Npay — 상품금액 + 받은 배송비
     var feeShip = shipIn * (shipFeeRate / 100);                // 배송비 수수료 — 받은 배송비에만(쿠팡 3.3%)
     /* 월 고정비(서비스 이용료) — 월 예상 판매 건수로 나눠 건당 부담으로 넣는다.
-       쿠팡은 배송비를 뺀 월 판매금액 100만 원 이상일 때만 붙는다. */
-    var monthPay = pay * unitsN;
-    var svcTotal = (svcOn && unitsN > 0 && monthPay >= SVC_BASE) ? SVC_FEE : 0;
+       쿠팡은 배송비를 뺀 월 상품 판매금액(100만 원) 이상일 때만 붙는다.
+       2026-12-16 — 예전에는 배송비까지 포함한 결제금액(pay)으로 판정해, 상품만 91만 원인데도
+       55,000원이 붙어 건당 이익이 실제보다 적게(예: 2,648원 vs 4,095원) 나왔다. */
+    var monthGoods = price * unitsN;
+    var svcTotal = (svcOn && unitsN > 0 && monthGoods >= SVC_BASE) ? SVC_FEE : 0;
     var svcPer = unitsN > 0 ? svcTotal / unitsN : 0;
     var fee = feeSales + feeNpay + feeShip + svcPer;
     var net = pay - fee;                                      // 마켓 정산 지급액(부가세 포함)
@@ -883,7 +885,7 @@ html{scroll-padding-top:84px}
     setText("netNote", "정산 지급액 " + won(net) + " — 결제금액에서 수수료 " + won(fee) +
       "을 뺀 통장 입금액입니다(부가세 포함). 부가세 신고는 매출 " + won(revenue) + " 기준입니다." +
       (svcOn && unitsN === 0 ? " 월 고정비는 월 예상 판매 건수를 넣어야 반영됩니다." :
-       (svcOn && svcTotal === 0 && unitsN > 0 ? " 월 판매금액이 100만 원 미만이라 서비스 이용료는 붙지 않았습니다." : "")));
+       (svcOn && svcTotal === 0 && unitsN > 0 ? " 월 상품 판매금액(배송비 제외 · 표시 판매가 기준) " + won(monthGoods) + "원이 100만 원 미만이라 서비스 이용료는 붙지 않았습니다." : "")));
 
     // 구성 막대 — 매출(공급가액) 기준, 순이익이 음수면 초과분을 빨갛게 덧붙임
     var base = revenue > 0 ? revenue : 1;

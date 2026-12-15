@@ -878,12 +878,37 @@ Send to: 212000@naver.com</pre>
     return text.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
   }
 
+  /* One CSV line -> cells. Handles quoted fields, so an item name containing a comma
+     ("Soy candle, cedar") keeps its place instead of pushing the price column aside.
+     Tab-separated paste still works. (2026-12-16) */
+  function splitLine(line) {
+    var delim = line.indexOf("\t") > -1 ? "\t" : ",";
+    var out = [], cur = "", q = false;
+    for (var i = 0; i < line.length; i++) {
+      var c = line[i];
+      if (q) {
+        if (c === '"') {
+          if (line[i + 1] === '"') { cur += '"'; i++; } else { q = false; }
+        } else { cur += c; }
+      } else if (c === '"') {
+        q = true;
+      } else if (c === delim) {
+        out.push(cur); cur = "";
+      } else {
+        cur += c;
+      }
+    }
+    out.push(cur);
+    return out.map(function (s) { return s.trim(); });
+  }
+
   function parseOrders(text) {
     var out = [];
     lines(text).forEach(function (line) {
-      var p = line.split(line.indexOf("\t") > -1 ? "\t" : ",").map(function (s) { return s.trim(); });
+      var p = splitLine(line);
       if (p.length < 5) { return; }
-      var sale = parseFloat(p[3].replace(/[^0-9.\-]/g, ""));
+      var sale = parseFloat(String(p[3]).replace(/[^0-9.\-]/g, ""));
+      if (isNaN(sale)) { sale = parseFloat(String(p[p.length - 2]).replace(/[^0-9.\-]/g, "")); }
       if (isNaN(sale)) { return; }
       out.push({ date: p[0], id: p[1], item: p.slice(2, p.length - 2).join(", "), sale: sale, status: p[p.length - 1] });
     });
@@ -893,7 +918,7 @@ Send to: 212000@naver.com</pre>
   function parsePayouts(text) {
     var map = {};
     lines(text).forEach(function (line) {
-      var p = line.split(line.indexOf("\t") > -1 ? "\t" : ",").map(function (s) { return s.trim(); });
+      var p = splitLine(line);
       if (p.length < 3) { return; }
       var amt = parseFloat(p[p.length - 1].replace(/[^0-9.\-]/g, ""));
       if (isNaN(amt)) { return; }
