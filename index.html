@@ -279,6 +279,8 @@
   .mini .amt small{font-size:13px;color:var(--mute);margin-left:3px}
   .mini p{font-size:13px;color:var(--body);margin-top:8px;line-height:1.65}
   .mini .tlink{margin-top:16px;font-size:13.5px;align-self:flex-start}
+  /* 2026-12-16 — 같은 상품을 크티(ctee.kr)에서도 판매. 두 번째 링크는 한 단계 작게 이어 붙인다. */
+  .mini .tlink+.tlink{margin-top:6px;font-size:12.5px;color:var(--mute);border-bottom-color:rgba(255,255,255,.18)}
   @media(max-width:700px){.minis{grid-template-columns:1fr}}
 
   /* 그 외 업무 */
@@ -791,12 +793,14 @@ html{scroll-padding-top:84px}
         <div class="amt">19,000<small>원</small></div>
         <p>정산 대조 엑셀(주문 500행) + 마진·ROAS 엑셀(상품 80개) + 10분 세팅 가이드 PDF. 직접 돌려보며 구조를 익힐 때.</p>
         <a class="tlink" href="https://litt.ly/noofiice" target="_blank" rel="noopener" data-goatcounter-click="index/kit-littly" data-goatcounter-title="완성본 키트 — 리틀리에서 결제">리틀리에서 바로 받기 (19,000원) →</a>
+        <a class="tlink" href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="index/kit-ctee" data-goatcounter-title="완성본 키트 — 크티에서 결제">크티에서도 받기 (19,000원) →</a>
       </div>
       <div class="mini" id="mini">
         <span class="code">단품 · 각 9,900원</span>
         <div class="amt">9,900<small>원</small></div>
         <p>정산 대조 60건 · 마진 30개 · CS 분류 40건 · 원고 검수 20편 중 한 가지만. 이번 달 계산 하나가 급할 때.</p>
         <a class="tlink" href="https://litt.ly/noofiice" target="_blank" rel="noopener" data-goatcounter-click="index/mini-littly" data-goatcounter-title="단품 시트 — 리틀리에서 결제">리틀리에서 바로 받기 (9,900원) →</a>
+        <a class="tlink" href="https://ctee.kr/place/noofficework" target="_blank" rel="noopener" data-goatcounter-click="index/mini-ctee" data-goatcounter-title="단품 시트 — 크티에서 결제">크티에서도 받기 (9,900원~) →</a>
       </div>
     </div>
 
