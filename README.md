@@ -62,6 +62,7 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - Payout Reconciler $19 · True Profit Calculator $9 · both $24 — single .xlsx + PDF quick start, one business, kept forever
 - Free guides: payout reconciliation checklist — https://no-office-work.github.io/guides/en/payout-reconciliation-checklist.html
 - Free guide: true margin & break-even ROAS — https://no-office-work.github.io/guides/en/true-margin-roas-guide.html
+- Free guide: Etsy deposits vs Shopify payouts — matching orders to cash — https://no-office-work.github.io/guides/en/etsy-shopify-payout-reconciliation.html
 
 ## 실전 가이드 23편 (무료)
 
@@ -81,6 +82,7 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - 반품·교환 왕복 택배비, 어디서 새는지 점검하는 방법 — https://no-office-work.github.io/guides/parcel-return-loss.html
 - 추가운임·부피무게·도서산간 할증, 청구서에서 점검하는 법 — https://no-office-work.github.io/guides/parcel-surcharge-audit.html
 - 택배 단가 재계약 전 정리할 5가지 지표 — https://no-office-work.github.io/guides/parcel-rate-negotiation.html
+- 운송장·발주서 자동화 — 복붙이 오배송이 되는 자리 4곳 (스마트스토어·쿠팡·카페24 업로드 조건) — https://no-office-work.github.io/guides/shipping-invoice-excel.html
 
 **재고·자동화**
 
