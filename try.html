@@ -1531,6 +1531,9 @@ html{scroll-padding-top:84px}
     }
     if (o.map.amount === undefined || o.map.amount < 0){
       $('#msg1').innerHTML = '<div class="note err" style="margin-top:12px"><b>금액 열을 찾지 못했습니다.</b> 아래 <b>‘읽은 열 맞추기’</b>에서 <b>주문금액</b> 열을 직접 골라 주세요. 열 이름이 위쪽 제목 행에 밀렸다면 <b>머리글 행</b>을 바꿔 보세요.</div>';
+      /* 안내한 조작이 접힌 칸 안에 있으면 소용없다 — 바로 펼쳐 준다(2026-12-15) */
+      var dmap = $('#map1') ? $('#map1').closest('details') : null;
+      if (dmap) dmap.open = true;
     }
 
     $('#kpi1').innerHTML =
