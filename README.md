@@ -24,22 +24,30 @@ https://no-office-work.github.io/try.html
 판매가·원가·배송비·포장비·광고비·마켓 수수료·부가세를 넣으면 건당 순이익, 실제 마진율, 마켓 정산 실수령액, 손익분기 ROAS, 월 목표 판매량이 바로 나옵니다. 입력값은 저장하지 않습니다.
 https://no-office-work.github.io/margin.html
 
-**③ 무료 진단 — 내 파일 1개로 결과물 1장**
+**③ 무료 양식 3종 — 견적서·거래명세서·발주서 (엑셀, 매크로 없음)**
+품목·수량·단가만 적으면 공급가액·부가세·합계가 계산되고, 문서번호(날짜+이력)·유효기간·납기 D-day가 자동으로 붙습니다. A4 세로 1장 인쇄 설정, 품목 20행, 엑셀 2016 이상·구글시트. 우리 회사 양식 그대로 수식만 넣는 세팅은 29,000원부터.
+- 안내: https://no-office-work.github.io/forms.html
+- 견적서: https://no-office-work.github.io/templates/quotation-template.xlsx
+- 거래명세서: https://no-office-work.github.io/templates/statement-template.xlsx
+- 발주서: https://no-office-work.github.io/templates/purchase-order-template.xlsx
+
+**④ 무료 진단 — 내 파일 1개로 결과물 1장**
 주문·정산 또는 문의·리뷰 CSV 1개와 한 줄 상황을 보내면 영업일 2일 안에 1쪽 진단 리포트를 만들어 보냅니다. 1인 1회·하루 3건, 계정·비밀번호·주민번호·카드번호는 받지 않고 30일 안에 지웁니다. 수취인명·전화번호·주소 세 열만 지우면 됩니다.
 https://no-office-work.github.io/diagnose.html
 
-**④ 월말 주문·정산 5분 체크리스트**
+**⑤ 월말 주문·정산 5분 체크리스트**
 중복 주문, 취소·반품 분리, 배송비 누락, 정산 차액 대조까지 — 정산 정리 전에 놓치기 쉬운 6가지 점검표입니다. 인쇄용으로도 쓰실 수 있습니다.
 https://no-office-work.github.io/checklist.html
 
-**⑤ 도입 판단 계산기 — 구축비가 몇 달이면 본전인지**
+**⑥ 도입 판단 계산기 — 구축비가 몇 달이면 본전인지**
 반복 업무에 쓰는 시간을 넣으면 월·연 절감 시간과 구축비 회수 개월을 계산합니다. 3개월 안에 회수되지 않으면 1단계만 권합니다.
 https://no-office-work.github.io/roi.html
 
-**⑥ 샘플 엑셀 2종 (가상 데이터로 채워 둠)**
+**⑦ 샘플 엑셀 2종 (가상 데이터로 채워 둠)**
 
 - 정산 대조 7시트(수식 500행)·마진·손익분기 ROAS 7시트(상품 80개) — https://no-office-work.github.io/templates/settlement-sample.xlsx
 - 예약·안내·일일보고 취합 7시트(가상 24건) — https://no-office-work.github.io/templates/office-sample.xlsx
+- 견적서·거래명세서·발주서 3종(빈 양식, 수식만) — 위 ③ 참고
 
 ## 택배비 청구서, 스스로 점검하는 무료 가이드 4편
 
@@ -66,7 +74,7 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 
 ## 실전 가이드 24편 (무료)
 
-전체 목록: https://no-office-work.github.io/guides/ (24편)
+전체 목록: https://no-office-work.github.io/guides/ (25편)
 
 **정산·마진**
 
