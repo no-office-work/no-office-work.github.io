@@ -120,7 +120,7 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 
 ## 실제로 돌려 본 데모 4종
 
-- **주문·정산 자동 정리** — 가상 주문 1,330행을 0.14초에 점검해 확인 필요 50건·차액 158,492원을 남깁니다. 결과 엑셀 7시트 내려받기 가능. https://no-office-work.github.io/demo1-order-settlement/out/report.html
+- **주문·정산 자동 정리** — 가상 주문 1,330행을 0.14초에 점검해 확인 필요 50건·확인이 필요한 차액 158,492원(차액 12건 32,600원 + 정산서에만 있는 주문 4건 125,892원)을 남깁니다. 결과 엑셀 7시트 내려받기 가능. https://no-office-work.github.io/demo1-order-settlement/out/report.html
 - **콘텐츠 원고·승인 대시보드** — 원고 생성 → 자동 점검 → 사람 승인 → 예약 발행. https://no-office-work.github.io/demo2-content-dashboard.html
 - **CS·리뷰 자동 분류** — 문의·리뷰 120건을 8유형으로 나누고, 홀드아웃 40건 정확도 92.5%, 자동 발송 0건(발송은 사람이). https://no-office-work.github.io/demo3-cs-classifier/out/report.html
 - **예약·일일보고 취합** — 예약 대장 24건에서 안내 대상 추출, 지점 보고 1장 취합. https://no-office-work.github.io/demo4-office-report.html
