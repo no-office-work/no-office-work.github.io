@@ -64,12 +64,13 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - Free guide: true margin & break-even ROAS — https://no-office-work.github.io/guides/en/true-margin-roas-guide.html
 - Free guide: Etsy deposits vs Shopify payouts — matching orders to cash — https://no-office-work.github.io/guides/en/etsy-shopify-payout-reconciliation.html
 
-## 실전 가이드 23편 (무료)
+## 실전 가이드 24편 (무료)
 
-전체 목록: https://no-office-work.github.io/guides/ (23편)
+전체 목록: https://no-office-work.github.io/guides/ (24편)
 
 **정산·마진**
 
+- 부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장 (매출장·매입장·증빙 분류표, 국세청·법령 원문 확인) — https://no-office-work.github.io/guides/vat-filing-prep.html
 - 쿠팡 로켓그로스 정산 — 70%만 들어오는 이유와 물류비 4종 대조 순서 — https://no-office-work.github.io/guides/coupang-rocketgrowth-settlement.html
 - 스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표와 차액 수식 — https://no-office-work.github.io/guides/smartstore-settlement-reconcile.html
 - 쿠팡 마진율 계산 — 부가세·반품비·광고비 빠뜨리지 않는 순서(판매자배송·로켓그로스 10줄 마진표 포함) — https://no-office-work.github.io/guides/coupang-margin-vat.html
