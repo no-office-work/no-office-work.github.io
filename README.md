@@ -78,12 +78,13 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - Free guide: true margin & break-even ROAS — https://no-office-work.github.io/guides/en/true-margin-roas-guide.html
 - Free guide: Etsy deposits vs Shopify payouts — matching orders to cash — https://no-office-work.github.io/guides/en/etsy-shopify-payout-reconciliation.html
 
-## 실전 가이드 26편 (무료)
+## 실전 가이드 27편 (무료)
 
-전체 목록: https://no-office-work.github.io/guides/ (26편)
+전체 목록: https://no-office-work.github.io/guides/ (27편)
 
 **정산·마진**
 
+- 스마트스토어 정산일 — 정산예정금과 입금액이 다른 이유 5가지 (정산 미확정건·자동 구매확정 8일·28일·배송비 전체 종료·혜택정산·7단계 체크리스트) — https://no-office-work.github.io/guides/smartstore-settlement-date-gap.html
 - 부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장 (매출장·매입장·증빙 분류표, 국세청·법령 원문 확인) — https://no-office-work.github.io/guides/vat-filing-prep.html
 - 배달앱 3사 정산서 합치기 — 배민·쿠팡이츠·요기요 숫자가 안 맞는 8가지 이유 — https://no-office-work.github.io/guides/delivery-app-settlement.html
 - 쿠팡 로켓그로스 정산 — 70%만 들어오는 이유와 물류비 4종 대조 순서 — https://no-office-work.github.io/guides/coupang-rocketgrowth-settlement.html

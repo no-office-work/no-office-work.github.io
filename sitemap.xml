@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://no-office-work.github.io/guides/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -164,7 +164,7 @@
   </url>
   <url>
     <loc>https://no-office-work.github.io/guides/smartstore-settlement-reconcile.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -213,6 +213,12 @@
   <url>
     <loc>https://no-office-work.github.io/guides/quotation-statement-excel.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://no-office-work.github.io/guides/smartstore-settlement-date-gap.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
