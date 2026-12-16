@@ -78,12 +78,13 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - Free guide: true margin & break-even ROAS — https://no-office-work.github.io/guides/en/true-margin-roas-guide.html
 - Free guide: Etsy deposits vs Shopify payouts — matching orders to cash — https://no-office-work.github.io/guides/en/etsy-shopify-payout-reconciliation.html
 
-## 실전 가이드 29편 (무료)
+## 실전 가이드 30편 (무료)
 
-전체 목록: https://no-office-work.github.io/guides/ (29편)
+전체 목록: https://no-office-work.github.io/guides/ (30편)
 
 **정산·마진**
 
+- 쿠팡 부가세 신고·수수료 세금계산서 대조 — 윙 매출자료와 정산금 차이 4가지 (매출인식일·판매수수료+판매자서비스이용료 계산서·주정산 70%·30% 유보·홈택스 칸·가상 예시 검산) — https://no-office-work.github.io/guides/coupang-vat-sales-vs-settlement.html
 - 스마트스토어 부가세 매출 vs 정산 입금액 차이 — 홈택스 신고 전 대조할 4가지 (세금신고기준일·수수료 세금계산서·스토어 쿠폰/할인지원금·배송비 변동·구매확정 후 취소, 가상 예시 검산) — https://no-office-work.github.io/guides/smartstore-vat-sales-vs-settlement.html
 - 쿠팡 정산 지급보류·마이너스 정산 — 0원이 뜬 회차에 먼저 볼 곳 (약관 제8조 보류 사유 7가지·7일 소명·최종지급액 D+E−F·광고비·반품·물류비 차감 대조) — https://no-office-work.github.io/guides/coupang-settlement-hold-minus.html
 - 스마트스토어 정산일 — 정산예정금과 입금액이 다른 이유 5가지 (정산 미확정건·자동 구매확정 8일·28일·배송비 전체 종료·혜택정산·7단계 체크리스트) — https://no-office-work.github.io/guides/smartstore-settlement-date-gap.html
