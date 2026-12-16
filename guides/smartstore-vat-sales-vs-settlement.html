@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>스마트스토어 부가세 매출 vs 정산 입금액 차이 — 홈택스 신고 전 대조할 4가지</title>
+<meta name="description" content="부가세신고 내역 3,010,000원, 통장 2,812,000원, 홈택스 2,530,000원 — 셋이 다른 이유는 네 가지입니다. 세금신고기준일(구매확정)과 정산예정일(+1영업일)의 차이, 수수료 세금계산서(다음 달 3영업일)와 매입세액, 스토어 쿠폰·네이버 할인지원금·Npay 포인트, 배송비 변동과 구매확정 후 취소까지 네이버 도움말·법령으로 확인해 표로 정리했습니다.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/smartstore-vat-sales-vs-settlement.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="스마트스토어 부가세 매출 vs 정산 입금액 차이 — 홈택스 신고 전 대조할 4가지">
+<meta property="og:description" content="신고는 정산 입금액이 아니라 세금신고기준일(구매확정) 기준 매출로 합니다. 차이는 기준일·수수료·할인/적립/지원금·배송비·취소 넷. 판매자센터 4개 화면에서 무엇을 내려받아 홈택스 어느 칸에 넣는지, 가상 예시로 검산까지.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/smartstore-vat-sales-vs-settlement.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="스마트스토어 부가세 매출 vs 정산 입금액 차이 — 홈택스 신고 전 대조할 4가지">
+<meta name="twitter:description" content="세금신고기준일 vs 정산예정일 · 수수료 세금계산서 다음 달 3영업일 · 스토어 쿠폰·할인지원금·포인트 · 배송비 변동·구매확정 후 취소.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="guide.css">
+<style>
+/* 제목 줄바꿈을 고르게 — 390px에서 마지막 줄에 한 단어만 남는 것을 막는다 */
+header.hero h1{text-wrap:balance}
+br.m{display:none}
+@media(max-width:640px){br.m{display:inline}}
+/* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+/* 표 머리글이 글자 중간에서 끊기지 않게 */
+#three th,#diff4 th,#where th,#nts th,#flow4 th,#boundary th,#mistake th,#faqtable th{word-break:keep-all}
+pre{white-space:pre-wrap;word-break:break-word}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "스마트스토어 부가세 매출 vs 정산 입금액 차이 — 홈택스 신고 전 대조할 4가지",
+      "description": "스마트스토어 부가세신고 내역의 매출금액, 통장 정산 입금액, 홈택스 카드·현금영수증 숫자가 서로 다른 이유를 네이버 스마트스토어 고객센터 도움말과 부가가치세법 기준으로 네 갈래(기준일, 수수료와 세금계산서, 할인·적립·지원금, 배송비·취소)로 정리하고, 판매자센터 네 화면에서 내려받아 홈택스 칸에 넣는 순서와 가상 예시 검산, 12월 결산 경계 체크리스트를 담는다.",
+      "keywords": "스마트스토어 부가세, 부가세신고 내역, 정산금 매출 차이, 세금신고기준일, 구매확정 기준, Npay 수수료 세금계산서, 매입세액 공제, 스토어 할인쿠폰, 네이버 할인지원금, Npay 포인트, 배송비 변동, 구매확정 후 취소, 홈택스 카드매출",
+      "articleSection": "셀러 세무 준비",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "ko-KR",
+      "author": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/smartstore-vat-sales-vs-settlement.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "부가세 신고를 정산 입금액으로 하면 왜 안 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정산 입금액은 수수료와 판매자 부담 혜택이 이미 빠진 뒤 금액입니다. 그 금액으로 신고하면 수수료만큼 매출이 작아지고, 동시에 수수료 세금계산서로 매입세액까지 공제받아 같은 수수료가 두 번 빠집니다. 네이버 도움말도 부가세신고 내역을 부가세와 수수료가 모두 포함된 자료로 설명하면서, 수수료가 포함된 매출금액으로 신고하고 발행된 세금계산서는 매입 세금계산서로 쓰라고 안내합니다. 정산 입금액을 매출로 잡으면 그만큼 매출 누락이 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "스마트스토어 부가세신고 내역은 어디서 보나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "스마트스토어센터의 정산관리 > 부가세신고 내역입니다. 매월 1일부터 말일까지 구매확정된 건으로 만들어져 다음 달 3일 이내에 올라오고, 월별·일별·건별로 내려받을 수 있습니다. 이 메뉴는 모바일 앱에서 보이지 않고 PC 또는 PC버전에서만 열립니다. 자료는 참고용이므로 신고 금액은 내 사업자 유형과 실제 거래를 확인해 정합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부가세신고 내역 금액과 통장 입금액이 다른 이유는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "크게 네 가지입니다. 기준일이 구매확정일과 정산예정일로 다르고, 결제·매출연동 수수료와 판매자 부담 적립이 정산에서 빠지고, 스토어 쿠폰이 기타 항목에 들어 있다가 차감되고, 배송비·취소·반품이 서로 다른 시점에 잡히기 때문입니다. 이 글의 4가지 대조표 순서로 하나씩 지우면 남는 차이는 대개 0원이 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수수료 세금계산서는 어디서 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네이버파이낸셜이 매월 1일부터 말일까지 구매확정된 주문에서 차감한 금액(수수료, 지정반품 택배비 등)에 대해 다음 달 3영업일 이내에 발행하고, 정산관리 > 세금계산서 조회에서 확인합니다. 판매자가 네이버에 세금계산서를 발행하면 안 되고, 발행된 계산서는 취소되지 않습니다. 구매확정 후 취소된 건은 취소일이 속한 달의 세금계산서에 마이너스로 반영됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "스토어 할인 쿠폰은 어떻게 처리하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네이버 도움말은 부가세신고 내역의 기타 항목에 스토어장바구니 할인쿠폰 금액이 있으면, 정산관리 > 항목별 정산 내역 > 혜택 정산에서 조회기간을 세금신고기준일로 두고 스토어할인 금액을 확인해 기타 매출에서 차감한 뒤 신고 자료로 쓰라고 안내합니다. 판매자가 부담한 할인은 공급가액에서 빼는 에누리에 해당하므로, 차감하지 않으면 매출이 그만큼 부풀려집니다. 쿠폰 전체를 임의로 빼지 말고 같은 기간의 혜택정산 금액만 대조하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "네이버 할인지원금과 Npay 포인트는 어디에 신고하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "둘 다 부가세신고 내역에서 기타로 잡히고, 기타 매출(정규영수증 외)로 신고합니다. 네이버 할인지원금은 Npay 수수료 산정에 포함되고 건별 정산기준금액에도 포함되어 노출되므로 따로 더하지 않습니다. 다만 국세청에 제출되는 판매대행자료에는 이 금액이 다르게 잡힐 수 있다는 설명이 있어, 홈택스 숫자와 차이가 나면 이 항목을 먼저 확인합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "홈택스 카드 매출과 판매자센터 금액이 다릅니다. 어느 쪽으로 신고하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "신고는 판매자센터의 부가세신고 내역을 기준으로 잡고, 홈택스 자료는 대조용으로 씁니다. 두 자료는 기준일과 포함 범위가 달라 원래 같지 않습니다. 카드·현금영수증 자료는 결제 승인일 기준, 판매자센터 신고자료는 구매확정일 기준이라는 정리가 있고, 판매대행자료는 분기별로 익월 15일까지 제출됩니다. 차이가 나는 금액은 주문 단위로 사유를 적어 두고, 판단이 어려우면 세무대리인이나 관할 세무서에 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배송비도 부가세 신고 매출에 들어가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고객이 결제한 배송비는 상품 대금과 함께 공급가액에 들어갑니다. 부가세신고 내역에도 배송비가 포함되어 만들어지고, 부분 취소·반품으로 배송비가 변동된 금액은 기타 항목의 주문후 변동금액으로 잡힙니다. 과세·면세 표기는 상품 등록 설정을 따르고, 한 주문에 과세 상품이 있으면 배송비도 과세로 구분된다는 설명이 2차 정리에 있습니다. 정확한 판단은 상품 유형과 함께 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "12월에 팔았는데 1월 구매확정이면 어느 신고에 들어가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "판매자센터 자료는 세금신고기준일(구매확정·반품완료·교환완료된 날)로 잘리기 때문에, 12월 말에 결제하고 1월에 확정된 주문은 1월 자료로 넘어갑니다. 2026년 2기 신고(2027년 1월 25일)에는 잡히지 않고 다음 과세기간 자료에 나옵니다. 실제 신고 귀속은 공급시기와 자료 일관성을 함께 보고 정하며, 연말 경계에 걸친 주문은 목록으로 남겨 두는 편이 안전합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "구매확정 후 취소된 건은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "구매확정 후 취소되면 세금신고기준일이 취소 처리일 쪽으로 움직여 다음 기간 자료에서 빠지거나 마이너스로 잡히고, 이미 발행된 수수료 세금계산서는 취소일이 속한 달 계산서에 마이너스로 반영됩니다. 발행된 세금계산서 자체는 취소할 수 없으므로, 정산서의 정산 후 취소 상태와 세금계산서 마이너스 줄을 같은 달에서 짝지어 확인합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-16 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실전 가이드 29편",
+      "item": "https://no-office-work.github.io/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "스마트스토어 부가세 매출 vs 정산 입금액 차이 — 홈택스 신고 전 대조할 4가지",
+      "item": "https://no-office-work.github.io/guides/smartstore-vat-sales-vs-settlement.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="/"><span class="sq">자</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a href="/">홈</a>
+      <a href="/guides/">실전 가이드</a>
+      <a href="/checklist.html">무료 체크리스트</a>
+    </div>
+    <a class="navcta" href="/#apply">상담 신청</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>부가세 매출 vs 정산 입금액</div>
+    <div class="eyebrow" style="margin-top:12px">실전 가이드 · 셀러 세무 준비</div>
+    <h1>부가세 매출과 정산 입금액,<br class="m"> 왜 셋 다 다른가 — <br class="m">신고 전에 대조할 4가지</h1>
+    <p class="lead">
+      통장에는 2,812,000원, 부가세신고 내역에는 3,010,000원, 홈택스 카드·현금영수증에는 2,530,000원이 찍혀 있습니다.
+      셋 다 같은 달, 같은 가게의 숫자입니다. 계산이 틀린 것이 아니라 <b>자르는 날짜</b>와 <b>빠지는 금액</b>이 다릅니다.
+      이 글은 <b>세 숫자의 정체 → 기준일 → 4가지 차이 → 판매자센터에서 무엇을 내려받나 → 홈택스 칸 → 검산</b> 순서로,
+      1월 25일 신고 전에 <b>설명할 수 있는 차액</b>으로 만드는 방법을 정리했습니다.
+      기준은 2026-12-16에 확인한 네이버 스마트스토어 고객센터 도움말과 부가가치세법이고, 예시 금액은 전부 가상입니다.
+    </p>
+    <div class="meta">
+      <span>✓ 네이버 도움말 7건 원문 확인</span>
+      <span>✓ 부가세법 조문·국세청 기한 확인</span>
+      <span>✓ 세 숫자가 닫히는 가상 예시</span>
+      <span>✓ 읽는 데 약 11분</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="kpis">
+      <div class="kpi"><div class="l">신고 기준일</div><div class="v">1<small>개</small></div><div class="n">세금신고기준일 = 구매확정·반품완료·교환완료일</div></div>
+      <div class="kpi"><div class="l">차이의 갈래</div><div class="v">4<small>가지</small></div><div class="n">기준일 · 수수료 · 할인/적립 · 배송비·취소</div></div>
+      <div class="kpi"><div class="l">수수료 세금계산서</div><div class="v">D+3<small>영업일</small></div><div class="n">구매확정분 기준, 네이버가 발행(매입)</div></div>
+      <div class="kpi"><div class="l">내려받을 화면</div><div class="v">4<small>곳</small></div><div class="n">부가세신고 내역 · 건별 정산내역 · 혜택 정산 · 세금계산서</div></div>
+    </div>
+
+    <p class="lead-in">
+      이 글의 근거는 ① 스마트스토어센터 고객센터 도움말(2026-12-16 열람, faqId로 남겼습니다) ② 부가가치세법 조문
+      ③ 국세청 신고 기한 안내입니다. 판매자센터 화면 이름·메뉴 위치는 개편으로 바뀔 수 있으니,
+      실제로는 <b>내 판매자센터 화면</b>을 기준으로 읽어 주세요.
+      이 글은 <b>세무·회계·법률 자문이 아니고, 신고서를 대신 써 드리는 글도 아닙니다.</b>
+      금액·날짜 예시는 설명을 위한 가상 값입니다.
+    </p>
+
+    <div class="tip">
+      <b>결론 3줄</b>
+      ① 부가세 신고는 <strong>통장 입금액이 아니라 「정산관리 &gt; 부가세신고 내역」의 세금신고기준일(구매확정·반품완료·교환완료일) 매출</strong>로 합니다. 이 자료는 부가세와 수수료가 <strong>모두 포함</strong>된 금액입니다.<br>
+      ② 차이는 네 갈래뿐입니다 — <strong>기준일 / 수수료(와 세금계산서) / 스토어 쿠폰·적립·네이버 할인지원금 / 배송비 변동·취소</strong>. 네 갈래를 하나씩 지우면 남는 차액은 대개 0원이 됩니다.<br>
+      ③ 수수료는 <strong>매출에서 빼지 않고</strong> 네이버가 발행한 세금계산서(구매확정분, 다음 달 3영업일)로 <strong>매입세액 공제</strong>합니다. 정산금으로 매출 잡고 수수료까지 공제하면 같은 돈을 두 번 빼게 됩니다.
+    </div>
+
+    <h2 id="toc" style="margin-top:26px">목차</h2>
+    <ul class="toc">
+      <li><a href="#three">1. 세 숫자가 다릅니다 — 무엇을 비교하고 있나</a></li>
+      <li><a href="#day">2. 기준일 — 결제일 · 세금신고기준일 · 정산예정일</a></li>
+      <li><a href="#four">3. 차이는 4가지 — 한 표로 먼저 가릅니다</a></li>
+      <li><a href="#fee">4. 수수료와 세금계산서 — 두 번 빼지 않는 법</a></li>
+      <li><a href="#coupon">5. 쿠폰 · 적립 · 지원금 — 누가 부담했나가 기준</a></li>
+      <li><a href="#ship">6. 배송비 · 변동배송비 · 취소·반품</a></li>
+      <li><a href="#where">7. 판매자센터 4개 화면 — 무엇을 어떤 기준일로 내려받나</a></li>
+      <li><a href="#nts">8. 홈택스 칸 — 부가세신고 내역을 어디에 넣나</a></li>
+      <li><a href="#sheet">9. 대조표 1장 — 차액을 원인별로 닫는 수식</a></li>
+      <li><a href="#example">10. 가상 예시 — 세 숫자가 0원으로 닫히는 한 달</a></li>
+      <li><a href="#boundary">11. 12월 결산 — 연말 경계에서 어긋나는 자리 7곳</a></li>
+      <li><a href="#mistake">12. 자주 하는 실수 6가지</a></li>
+      <li><a href="#free">13. 오늘 10분 — 무료로 확인하는 순서</a></li>
+      <li><a href="#faq">14. 자주 묻는 질문</a></li>
+      <li><a href="#source">확인한 공개 자료</a></li>
+    </ul>
+
+    <h2 id="three">1. 세 숫자가 다릅니다 — 무엇을 비교하고 있나</h2>
+    <p>
+      “정산금이 매출이 아니다”까지는 대부분 알고 있습니다. 그런데 신고 직전에 열어 보면 숫자가 <b>셋</b>입니다.
+      통장, 부가세신고 내역, 홈택스. 셋은 같은 거래를 서로 다른 자리에서 자른 결과이고, <b>비교 대상이 다릅니다</b>.
+      먼저 무엇을 무엇과 비교하는지 정리합니다.
+    </p>
+    <div class="tablewrap" id="diff4">
+      <table>
+        <thead><tr><th>자료</th><th>기준일</th><th>담고 있는 것</th><th>쓰는 용도</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>부가세신고 내역</b><br><span class="small">정산관리 &gt; 부가세신고 내역</span></td>
+            <td><b>세금신고기준일</b><br>구매확정·반품완료·교환완료된 날</td>
+            <td>부가세·수수료 포함 결제금액. 과세/면세 × 결제수단 3분류(신용카드 매출전표·현금영수증·기타)</td>
+            <td><b>신고 매출의 기준.</b> 매월 1~말일 구매확정분이 다음 달 3일 이내 올라옴</td>
+          </tr>
+          <tr>
+            <td><b>정산 내역·통장 입금</b><br><span class="small">정산관리 &gt; 정산 내역(일별/건별)</span></td>
+            <td><b>정산예정일</b><br>정산기준일 +1영업일</td>
+            <td>수수료·판매자 부담 혜택·공제가 <b>빠진 뒤</b> 실제 들어온 돈</td>
+            <td>현금 흐름 확인. 매출로 쓰면 안 됨</td>
+          </tr>
+          <tr>
+            <td><b>홈택스 카드·현금영수증</b><br><span class="small">국세청 조회 자료</span></td>
+            <td>결제 승인·발급일 <span class="tag">2차 정리</span></td>
+            <td>카드·현금영수증으로 <b>발급된</b> 금액. 기타 결제수단은 빠짐</td>
+            <td>대조. 그대로 더하면 같은 주문이 두 번 잡힘</td>
+          </tr>
+          <tr>
+            <td><b>판매대행자료</b><br><span class="small">국세청에 제출된 자료</span></td>
+            <td>분기별, <b>익월 15일까지</b> 제출</td>
+            <td>네이버파이낸셜이 제출한 판매·결제 자료</td>
+            <td>국세청이 보는 숫자. 신고와 대사됨</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn">
+      <b>세 자료를 더하지 마세요</b>
+      카드 매출 조회와 판매대행자료에 <strong>같은 주문</strong>이 함께 보입니다. 화면별 합계를 그냥 더하면 그 주문이 두 번 들어갑니다.
+      신고 금액은 <strong>부가세신고 내역 한 곳</strong>에서 잡고, 나머지 둘은 “왜 다른지 설명하는 자료”로만 씁니다.
+    </div>
+    <div class="note">
+      <b>“참고용 자료”라는 문구를 오해하지 않기</b>
+      네이버 도움말은 부가세신고 내역을 <strong>‘참고용 자료’</strong>라고 부릅니다(faqId=3771). 신고 주체가 판매자라는 뜻이고,
+      자료가 틀렸다는 뜻이 아닙니다. 다만 <strong>과세·면세 표시는 상품 등록 시 설정</strong>을 따르므로,
+      설정을 잘못 넣어 두면 실제와 다르게 보일 수 있습니다.
+    </div>
+
+    <h2 id="day">2. 기준일 — 결제일 · 세금신고기준일 · 정산예정일</h2>
+    <p>
+      주문 하나에도 날짜가 다섯 개 붙습니다. 이 중 <b>부가세 신고를 자르는 날</b>은 <b>세금신고기준일</b> 하나입니다.
+    </p>
+    <pre><code>결제일          구매자가 결제한 날            ← 홈택스 카드·현금영수증이 자르는 날(2차 정리)
+   ↓ 배송, 구매확정(또는 반품완료·교환완료)
+세금신고기준일   구매확정·반품완료·교환완료된 날  ← 부가세신고 내역이 자르는 날
+   ↓
+정산기준일       구매확정한 날 (빠른정산은 집화처리일)
+   ↓ +1영업일
+정산예정일       판매자 정산이 완료되는 날        ← 통장이 찍히는 날
+   ↓ (시스템 오류·지급보류 시 더 늦어짐)
+통장 입금</code></pre>
+    <p>
+      <b>세금신고기준일</b>의 도움말 정의는 “세금계산서 발행, 부가세신고의 기준이 되는 날(구매확정, 반품완료, 교환완료된 날)”입니다(faqId=4503).
+      정산기준일과 같아 보이지만, <b>빠른정산을 쓰면 갈립니다</b>. 빠른정산은 <b>집화처리일</b> 기준으로 돈이 먼저 들어오지만,
+      세금신고기준일은 여전히 <b>구매확정일</b>입니다. 그래서 빠른정산을 쓰는 달은 통장과 신고자료의 날짜 차이가 더 벌어집니다.
+    </p>
+    <div class="note">
+      <b>같은 기간으로 조회해야 비교가 됩니다</b>
+      네이버 도움말도 “부가세신고 내역의 매출금액과 건별 정산내역의 정산기준금액이 상이하다면 조회기준을
+      <strong>세금신고기준일</strong>로 바꿔 다시 조회·다운로드하라”고 안내합니다(faqId=5213).
+      결제일이나 정산예정일로 내려받은 파일과 비교하면 <strong>기간 귀속이 달라</strong> 아무리 맞춰도 맞지 않습니다.
+    </div>
+
+    <h3 id="boundary-year">12월 말 주문 하나가 어디로 가는가</h3>
+    <p>
+      가장 많이 걸리는 자리가 연말입니다. 2026년 2기 확정신고는 <b>2026.7.1~12.31</b> 실적을 <b>2027-01-25(월)</b>까지 냅니다.
+      그런데 12월 29일에 결제된 주문이 1월 3일에 구매확정되면, 판매자센터 자료에서는 <b>1월 자료</b>로 넘어갑니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>가상 주문</th><th>결제일</th><th>구매확정</th><th>부가세신고 내역</th><th>통장</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>2026-12-29</td><td>2027-01-03</td><td><b>2027년 1월 자료</b>(2기 신고에 없음)</td><td>2027-01-04</td></tr>
+          <tr><td>B</td><td>2026-12-30</td><td>2026-12-31</td><td>2026년 12월 자료(2기 신고)</td><td>2027-01-02</td></tr>
+          <tr><td>C</td><td>2026-12-15</td><td>2026-12-16 → 2027-01-05 취소</td><td>취소 처리 시점에 따라 다음 기간에서 빠지거나 마이너스</td><td>취소분 차감</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn">
+      <b>“12월에 팔았는데 신고 매출이 적다”는 대개 이 표 때문입니다</b>
+      결제일로 보면 12월인데, 세금신고기준일로 보면 1월입니다. 반대로 11월 결제·12월 확정 주문은 12월 신고에 들어갑니다.
+      이 경계 주문은 <strong>주문번호 목록으로 남겨</strong> 두면, 나중에 국세청에서 자료를 물어볼 때 설명이 됩니다.
+      실제 신고 귀속(어느 과세기간에 넣을지)은 공급시기와 자료 일관성을 함께 보고 판단할 일이라,
+      <strong>세무대리인·관할 세무서 확인</strong>이 필요한 영역입니다.
+    </div>
+
+    <h2 id="four">3. 차이는 4가지 — 한 표로 먼저 가릅니다</h2>
+    <p>
+      부가세신고 내역 금액과 통장 금액의 차이는 계산 실수가 아니라 <b>구조</b>입니다. 아래 네 갈래를 위에서부터 지웁니다.
+    </p>
+    <div class="tablewrap" id="flow4">
+      <table>
+        <thead><tr><th>갈래</th><th>화면에서 보이는 모습</th><th>확인 위치</th><th>금액이 어디로 가나</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>① 기준일</b></td>
+            <td>같은 기간으로 잘랐는데 주문 수가 다름. 월말·연말에 몰림</td>
+            <td>건별 정산내역을 <b>세금신고기준일</b>로 조회</td>
+            <td>차이가 아니라 <b>이월</b>. 다음 기간에 반대 방향으로 나타남</td>
+          </tr>
+          <tr>
+            <td><b>② 수수료</b></td>
+            <td>신고자료에는 있는데 통장에는 없음. 3~5% 남짓</td>
+            <td>세금계산서 조회(매입) · 정산 상세의 수수료 줄</td>
+            <td>매출은 <b>그대로</b>, 매입세액으로 <b>공제</b> (수수료에 붙은 부가세)</td>
+          </tr>
+          <tr>
+            <td><b>③ 할인·적립·지원금</b></td>
+            <td>‘기타’에 스토어 쿠폰·포인트·네이버 할인지원금이 섞여 있음</td>
+            <td>항목별 정산 내역 &gt; 혜택 정산(세금신고기준일 조회)</td>
+            <td>판매자 부담은 <b>매출에서 차감</b>(에누리), 네이버 부담은 기타 매출로 신고</td>
+          </tr>
+          <tr>
+            <td><b>④ 배송비·취소·반품</b></td>
+            <td>배송비가 따로, 변동배송비가 ‘주문후 변동금액’으로, 취소가 다음 달에</td>
+            <td>건별 정산내역 · 정산 후 취소 상태 · 세금계산서 마이너스</td>
+            <td>배송비는 <b>매출에 포함</b>, 변동분은 기타, 취소는 시점 따라 이월·차감</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      아래 4~6절이 이 표의 각 줄을 하나씩 풉니다. 급하면 <a href="#example">10절 가상 예시</a>로 바로 가서 숫자가 닫히는 것부터 보셔도 됩니다.
+    </p>
+
+    <h2 id="fee">4. 수수료와 세금계산서 — 두 번 빼지 않는 법</h2>
+    <p>
+      정산에서 빠지는 수수료는 <b>매출을 줄이는 항목이 아닙니다</b>. 내가 플랫폼에 지급한 <b>용역 대가</b>이고,
+      부가가치세법 제29조⑤가 공급가액에서 빼도록 정한 항목(에누리·환입·파손·연체이자 등)에 수수료는 없습니다.
+      그래서 처리 순서가 이렇게 갈립니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>하는 일</th><th>맞는 처리</th><th>틀린 처리</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>매출 잡기</td>
+            <td>부가세신고 내역의 <b>수수료 포함 금액</b></td>
+            <td>통장 입금액 → 수수료만큼 <b>매출 누락</b></td>
+          </tr>
+          <tr>
+            <td>수수료 부가세</td>
+            <td>네이버가 발행한 세금계산서로 <b>매입세액 공제</b></td>
+            <td>정산금으로 매출 잡고 수수료도 공제 → <b>이중 차감</b></td>
+          </tr>
+          <tr>
+            <td>수수료 비용(소득세)</td>
+            <td>사업 경비로 별도 기록</td>
+            <td>매출에서 상계해 순액만 남김</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>세금계산서는 네이버가 발행합니다</h3>
+    <p>
+      도움말(faqId=3687) 기준은 이렇습니다.
+    </p>
+    <ul>
+      <li>대상 — <b>매월 1일~말일 구매확정된 주문</b> 중 네이버파이낸셜이 차감한 금액(<b>수수료, 지정반품 택배비 등</b>)</li>
+      <li>시기 — <b>다음 달 3영업일 이내</b> 발행, <b>정산관리 &gt; 세금계산서 조회</b>에서 확인</li>
+      <li>방향 — <b>네이버가 판매자에게</b> 발행합니다. “판매자님이 네이버에게 세금계산서를 발행해서는 안 됩니다.”</li>
+      <li>취소 — <b>발행된 세금계산서는 취소 불가</b>. 구매확정 후 취소된 건은 <b>취소일이 속한 달</b> 계산서에 <b>마이너스</b>로 반영</li>
+    </ul>
+    <div class="note">
+      <b>12월 것을 1월에 확인한다는 뜻</b>
+      12월 구매확정분의 수수료 세금계산서는 <strong>2027년 1월 초(3영업일 이내)</strong>에 나옵니다.
+      1월 25일 신고 전에 매입세액을 챙기려면 이 계산서가 이미 들어와 있어야 하므로, 신고서를 만드는 순서에서
+      <strong>세금계산서 조회를 매출 확정 다음에</strong> 두는 편이 안전합니다.
+    </div>
+    <div class="warn">
+      <b>수수료 금액이 정산서와 계산서에서 조금 다를 수 있습니다</b>
+      계산서는 <strong>구매확정 주문</strong> 기준으로 묶이고, 정산서는 회차 기준으로 묶입니다.
+      구매확정 후 취소처럼 기준이 갈리는 건이 있으면 두 숫자는 그 달에 맞지 않습니다.
+      차이가 나면 그 달의 <strong>취소 처리일</strong>과 <strong>마이너스 줄</strong>을 먼저 봅니다.
+    </div>
+
+    <h2 id="coupon">5. 쿠폰 · 적립 · 지원금 — 누가 부담했나가 기준</h2>
+    <p>
+      할인은 “깎였다”로 끝나지 않습니다. <b>누가 돈을 냈는지</b>에 따라 매출이 달라집니다.
+      부가세신고 내역의 ‘기타’ 항목에는 서로 성격이 다른 네 가지가 섞여 있습니다(faqId=3772).
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>항목</th><th>누가 부담</th><th>신고에서</th><th>이 글에서 할 일</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>스토어장바구니 할인쿠폰</b></td>
+            <td>판매자</td>
+            <td>‘기타’에 <b>들어 있다가</b> 차감 대상</td>
+            <td>혜택 정산에서 같은 기간 <b>스토어할인 금액을 확인해 기타 매출에서 차감</b></td>
+          </tr>
+          <tr>
+            <td><b>구매적립·리뷰적립</b></td>
+            <td>판매자</td>
+            <td>매출 금액이 아니라 <b>정산에서 차감</b></td>
+            <td>정산 입금액 쪽에서만 빼기. 신고 매출에서 또 빼지 않음</td>
+          </tr>
+          <tr>
+            <td><b>네이버 할인지원금</b><br><span class="small">네이버 부담 쿠폰</span></td>
+            <td>네이버</td>
+            <td>‘기타’에 포함, 기타 매출로 신고</td>
+            <td>따로 더하지 않음(이미 포함). 홈택스와 차이 날 때 이 항목 확인</td>
+          </tr>
+          <tr>
+            <td><b>Npay 포인트</b><br><span class="small">적립된 포인트로 결제</span></td>
+            <td>결제수단</td>
+            <td>‘기타’에 포함, 기타 매출로 신고</td>
+            <td>카드·현금영수증 자료에 없으므로 홈택스와 차이의 단골</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>스토어 쿠폰은 “차감한 뒤” 씁니다</h3>
+    <p>
+      도움말(faqId=3772)은 순서를 이렇게 정해 둡니다.
+    </p>
+    <ol class="flow">
+      <li><b>정산관리 &gt; 항목별 정산 내역 &gt; 혜택 정산</b>으로 들어갑니다.</li>
+      <li>조회기간을 <b>세금신고기준일</b>로 선택합니다(최대 3개월).</li>
+      <li><b>스토어할인쿠폰 금액</b>을 확인해 <b>‘기타’ 매출에서 차감</b>한 뒤 신고 자료로 씁니다.</li>
+    </ol>
+    <p>
+      판매자가 부담한 할인은 <b>공급가액에서 빼는 에누리</b>에 해당합니다(부가가치세법 제29조⑤).
+      차감하지 않으면 그만큼 매출이 부풀려지고, 차감 없이 쿠폰 금액 전체를 임의로 빼면 다른 기간 금액까지 섞입니다.
+    </p>
+    <div class="note">
+      <b>네이버 부담 쿠폰은 반대로 봅니다</b>
+      쿠폰을 <strong>쇼핑몰이 자기 계산으로 발행</strong>하고 그 할인액을 판매자에게 줄 금액에서 정리하는 구조라면,
+      판매자의 과세표준은 <strong>할인 전 정상 판매가격</strong>이라는 정리가 있습니다(국세청 예규 법규부가2013-260 인용, <strong>2차 정리</strong>).
+      그래서 “할인이라는 이유로 쿠폰 금액을 전부 빼는” 처리는 위험합니다. 내 스토어 쿠폰이 어느 쪽인지는
+      정산서에서 <strong>판매자 부담으로 찍혔는지</strong>로 확인합니다.
+    </div>
+
+    <h2 id="ship">6. 배송비 · 변동배송비 · 취소·반품</h2>
+    <p>
+      고객이 결제한 배송비는 <b>상품 대금과 함께 공급가액</b>에 들어갑니다. 부가세신고 내역도 배송비를 포함해 만들어집니다.
+      문제는 <b>시점</b>과 <b>변동</b>입니다.
+    </p>
+    <ul>
+      <li><b>배송비 정산은 주문 전체가 끝나야</b> — 장바구니에 여러 상품을 담은 주문은 전체 주문이 종료되어야 배송비가 정산됩니다(27편 <a href="/guides/smartstore-settlement-date-gap.html" data-goatcounter-click="guide-smartstore-vat/date-gap" data-goatcounter-title="스마트스토어 정산일 — 정산예정금과 입금액이 다른 이유 5가지">스마트스토어 정산일 가이드</a>에서 정리). 그래서 같은 주문의 상품은 12월, 배송비는 1월에 들어오는 일이 생깁니다.</li>
+      <li><b>부분 취소·반품으로 배송비가 변동</b>되면 그 금액은 <b>‘기타’ 항목의 주문후 변동금액</b>으로 잡힙니다. 조회 위치는 <b>2026-06-24 이전 건</b>이면 `항목별 정산 내역 &gt; 일별공제/환급`, <b>2026-06-25 이후 건</b>이면 `정산 내역 &gt; 건별 정산내역`입니다(faqId=3772, 5213).</li>
+      <li><b>증빙은 원결제수단</b> — 배송비 변동 금액은 기타로 노출되지만 증빙은 원결제수단에 따라 현금 또는 카드 영수증으로 발급됩니다. 기타로 신고하지 않으려면 건별 정산내역에서 원결제수단을 확인해 현금/카드로 나눠 신고합니다.</li>
+      <li><b>과세·면세 표기</b> — 상품 등록 설정을 따릅니다. 한 주문에 과세 상품이 하나라도 있으면 배송비도 과세로 구분된다는 설명이 <b>2차 정리</b>에 있습니다(공식 문구는 이번에 확인하지 못했습니다).</li>
+    </ul>
+    <h3>취소·반품은 “어느 달에 찍히나”가 전부입니다</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>건</th><th>정산 상태</th><th>신고자료에서</th><th>세금계산서에서</th></tr></thead>
+        <tbody>
+          <tr><td>구매확정 <b>전</b> 취소·반품</td><td>정산 전 취소</td><td>매출에 잡히지 않음</td><td>수수료도 발생하지 않음</td></tr>
+          <tr><td>구매확정 <b>후</b> 취소</td><td>정산 후 취소</td><td>취소 처리일에 따라 다음 기간에서 빠지거나 마이너스</td><td><b>취소일이 속한 달</b> 계산서에 마이너스 반영</td></tr>
+          <tr><td>빠른정산 후 클레임</td><td>빠른정산 회수</td><td>회수분이 다음 정산에서 차감</td><td>수수료 계산서는 구매확정분 기준</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      “정산 후 취소”는 정산 상태 이름 그대로입니다(faqId=4503). 이 상태가 있는 달은 통장·신고자료·계산서 셋이 <b>가장 크게</b> 어긋납니다.
+      그 달만 따로 표시해 두면 나머지 달은 깔끔해집니다.
+    </p>
+
+    <h2 id="where">7. 판매자센터 4개 화면 — 무엇을 어떤 기준일로 내려받나</h2>
+    <p>
+      준비물은 새 프로그램이 아니라 <b>네 개의 파일</b>입니다. 같은 기간, 같은 기준일로 맞춰 내려받는 것이 핵심입니다.
+    </p>
+    <div class="tablewrap" id="where4">
+      <table>
+        <thead><tr><th>화면</th><th>내려받는 것</th><th>기준일</th><th>어디에 쓰나</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>정산관리 &gt; 부가세신고 내역</b></td>
+            <td>월별내역 · 일별/건별내역</td>
+            <td><b>세금신고기준일</b>(구매확정 등)</td>
+            <td>신고 매출의 기준표. 과세/면세 × 결제수단 3분류 합계가 서로 맞는지 확인</td>
+          </tr>
+          <tr>
+            <td><b>정산관리 &gt; 정산 내역(일별/건별) &gt; 건별 정산내역</b></td>
+            <td>건별 정산기준금액·수수료 상세·주문후 변동금액</td>
+            <td><b>세금신고기준일</b>로 변경해 조회</td>
+            <td>부가세신고 내역과 1:1 대조. 주문 단위 차이 추적</td>
+          </tr>
+          <tr>
+            <td><b>정산관리 &gt; 항목별 정산 내역 &gt; 혜택 정산</b></td>
+            <td>스토어할인쿠폰 · 구매/리뷰 적립</td>
+            <td><b>세금신고기준일</b>(최대 3개월)</td>
+            <td>‘기타’에서 차감할 스토어할인 금액 확인</td>
+          </tr>
+          <tr>
+            <td><b>정산관리 &gt; 세금계산서 조회</b></td>
+            <td>네이버파이낸셜 발행 수수료 계산서</td>
+            <td>구매확정 주문 기준, 다음 달 3영업일</td>
+            <td>매입세액 공제 금액. 마이너스 줄 확인</td>
+          </tr>
+          <tr>
+            <td><b>국세청 홈택스</b></td>
+            <td>카드·현금영수증 조회, 판매대행자료</td>
+            <td>결제 승인·발급일 <span class="tag">2차 정리</span> / 분기 제출</td>
+            <td>대조용. 그대로 더하지 않음</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <b>파일 이름에 조건을 남기세요</b>
+      `부가세신고내역_2026-11_세금신고기준일.xlsx` 처럼 <strong>기간·기준일·사업자번호</strong>를 파일명에 적어 두면,
+      나중에 세무대리인에게 넘기거나 국세청 자료와 비교할 때 같은 파일을 다시 찾는 일이 없습니다.
+      부가세신고 내역은 <strong>조회 가능 기간이 길지 않으니</strong>(화면 안내 기준) 지난 기간은 미리 받아 두는 편이 안전합니다.
+    </div>
+
+    <h2 id="nts">8. 홈택스 칸 — 부가세신고 내역을 어디에 넣나</h2>
+    <p>
+      부가세신고 내역의 세 칸은 신고서의 결제수단 칸과 대응합니다. 도움말(faqId=3772)이 정한 분류를 그대로 옮기면 이렇습니다.
+    </p>
+    <div class="tablewrap" id="nts">
+      <table>
+        <thead><tr><th>부가세신고 내역</th><th>담긴 결제</th><th>신고서에서</th><th>주의</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>신용카드 매출전표</b></td>
+            <td>신용카드 일반결제, 카드 간편결제</td>
+            <td>신용카드·현금영수증 발행분</td>
+            <td>네이버페이 가맹점 카드 매출과 <b>중복</b>되지 않는지 확인</td>
+          </tr>
+          <tr>
+            <td><b>현금영수증</b></td>
+            <td>무통장입금, 실시간 계좌이체, 계좌 간편결제, <b>Npay 머니</b></td>
+            <td>현금영수증 발행분</td>
+            <td>현금성 결제는 <b>현금영수증 신청 여부와 무관하게</b> 국세청으로 전송됨</td>
+          </tr>
+          <tr>
+            <td><b>기타</b></td>
+            <td>휴대폰 결제, Npay 포인트, 네이버 할인지원금, 주문후 변동금액, 스토어 쿠폰</td>
+            <td>기타(정규영수증 외) 매출</td>
+            <td>스토어 쿠폰은 <b>혜택 정산 금액을 빼고</b> 넣음</td>
+          </tr>
+          <tr>
+            <td><b>면세매출금액</b></td>
+            <td>면세 상품, 개인판매자·간이사업자(일반) 전체</td>
+            <td>면세 수입금액</td>
+            <td>과세로 팔았는데 면세로 보이면 <b>상품 등록 설정</b>을 확인</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>넣기 전에 두 가지 검산</h3>
+    <ol class="flow">
+      <li><b>과세+면세 = 신용카드+현금영수증+기타</b> — 이 등식이 깨지면 기간 설정이나 조회 조건이 틀린 것입니다.</li>
+      <li><b>기타에서 스토어 쿠폰을 뺀 뒤</b> 합계를 다시 확인 — 쿠폰을 빼고 나서 과세 합계가 줄어드는 것이 정상입니다.</li>
+    </ol>
+    <div class="warn">
+      <b>신고서 화면의 칸 이름은 개정으로 바뀝니다</b>
+      서식과 화면 구성은 바뀔 수 있으니, 실제 입력 전에 <strong>그 화면의 안내 문구</strong>를 먼저 읽으세요.
+      이 글은 <strong>어느 자료를 어느 칸에 대응시키는지</strong>까지만 정리하고, 신고서 작성 방법은 안내하지 않습니다.
+    </div>
+
+    <h2 id="sheet">9. 대조표 1장 — 차액을 원인별로 닫는 수식</h2>
+    <p>
+      표는 세 장까지 필요 없습니다. <b>월 × 채널 한 줄</b>로 두고, 차액 칸 아래에 원인 코드를 붙이면 끝납니다.
+      (매출장·매입장·증빙 분류표 3장은 <a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-smartstore-vat/vat-prep" data-goatcounter-title="부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장">부가세 신고 준비 가이드</a>에 있습니다.)
+    </p>
+    <pre><code>[대조표]  A=귀속월  B=채널  C=신고 매출(부가세신고 내역, 쿠폰 차감 후)
+          D=수수료(부가세 포함)  E=판매자 부담 혜택  F=통장 정산 입금
+          G=차액  H=원인 코드  I=메모(주문번호)
+
+G2 = C2 - D2 - E2 - F2        ← 0이면 그 달은 설명이 끝난 상태
+H2 = IF(ABS(G2)&lt;=10, "", "확인")   ← 반올림 10원 이하는 통과
+
+[원인 코드]  ① 기준일 이월  ② 수수료 계산서 시점  ③ 쿠폰·적립
+             ④ 배송비 변동   ⑤ 구매확정 후 취소      ⑥ 지급보류
+
+[월 합계 검산]
+=SUMPRODUCT((대조표!$A:$A=귀속월)*(대조표!$H:$H=""))   ← 설명 안 된 줄 수</code></pre>
+    <p>
+      이 표의 목적은 <b>합계를 0으로 맞추는 것</b>이 아니라, <b>설명되지 않는 줄을 남기는 것</b>입니다.
+      차액이 남은 줄은 그 자체가 “국세청에서 물어보면 답할 목록”이고, 다음 달에 반대 부호로 사라지는지 보면
+      ①번(이월)인지 아닌지가 바로 갈립니다.
+    </p>
+    <div class="note">
+      <b>원인 코드를 붙이는 순서</b>
+      같은 줄에 원인이 두 개 붙는 일이 흔합니다(예: ③+⑤). 그럴 때는 <strong>금액이 큰 원인 하나만</strong> 코드로 남기고
+      나머지는 메모로 두세요. 코드를 두 개 쓰기 시작하면 표가 다시 안 읽힙니다.
+    </div>
+
+    <h2 id="example">10. 가상 예시 — 세 숫자가 0원으로 닫히는 한 달</h2>
+    <p>
+      아래는 <b>전부 가상</b>입니다. 일반과세자, 2026년 11월 세금신고기준일 기준, 스토어 쿠폰과 판매자 부담 구매적립을 쓴 달,
+      수수료는 가정값입니다. 실제 요율은 계정·계약에 따라 다릅니다.
+    </p>
+
+    <h3>① 부가세신고 내역(11월) — 3,080,000원</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>칸</th><th class="num">금액</th><th>구성</th></tr></thead>
+        <tbody>
+          <tr><td>신용카드 매출전표</td><td class="num">2,090,000</td><td>카드 일반·간편결제</td></tr>
+          <tr><td>현금영수증</td><td class="num">550,000</td><td>무통장입금·계좌이체·Npay 머니</td></tr>
+          <tr><td>기타</td><td class="num">440,000</td><td>휴대폰 200,000 · Npay 포인트 40,000 · 네이버 할인지원금 100,000 · 변동배송비 30,000 · 스토어 쿠폰 70,000</td></tr>
+          <tr><td><b>합계</b></td><td class="num"><b>3,080,000</b></td><td>과세 합계 = 결제수단 합계</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>② 신고에 쓰는 매출 — 스토어 쿠폰 70,000원 차감</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>단계</th><th class="num">금액</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td>부가세신고 내역 합계</td><td class="num">3,080,000</td><td>부가세·수수료 포함</td></tr>
+          <tr><td>− 스토어할인쿠폰(혜택 정산)</td><td class="num">70,000</td><td>판매자 부담 →‘기타’ 매출에서 차감</td></tr>
+          <tr><td><b>신고 매출(공급대가)</b></td><td class="num"><b>3,010,000</b></td><td>카드 2,090,000 · 현금 550,000 · 기타 370,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>③ 통장 정산 입금 — 2,812,000원</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>단계</th><th class="num">금액</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td>신고 매출</td><td class="num">3,010,000</td><td>위 ②</td></tr>
+          <tr><td>− 결제·매출연동 수수료(가정)</td><td class="num">173,000</td><td>매출은 그대로, 매입세액 공제 대상</td></tr>
+          <tr><td>− 판매자 부담 구매적립</td><td class="num">25,000</td><td>혜택 정산에서 다음 영업일 차감</td></tr>
+          <tr><td><b>정산 입금</b></td><td class="num"><b>2,812,000</b></td><td>11월 확정분이 12월 초에 그대로 들어왔다고 단순화</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      신고 매출 − 정산 입금 = <b>198,000원</b> = 수수료 173,000 + 적립 25,000. 이 198,000원은 <b>사라진 돈이 아니라</b>
+      수수료(비용·매입)와 혜택(비용)입니다.
+    </p>
+
+    <h3>④ 홈택스 카드·현금영수증(11월) — 2,530,000원</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>단계</th><th class="num">금액</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td>신고 매출 중 카드+현금</td><td class="num">2,640,000</td><td>2,090,000 + 550,000</td></tr>
+          <tr><td>− 10월 결제·11월 확정</td><td class="num">330,000</td><td>결제일 기준이면 10월 자료에 잡힘</td></tr>
+          <tr><td>+ 11월 결제·12월 확정</td><td class="num">220,000</td><td>결제일 기준이면 11월 자료에 잡힘</td></tr>
+          <tr><td><b>홈택스 카드·현금영수증</b></td><td class="num"><b>2,530,000</b></td><td>기타 370,000은 이 자료에 없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      신고 매출 − 홈택스 = <b>480,000원</b> = 기타 370,000(포인트·지원금·변동배송비·쿠폰 차감 후) + 경계 110,000.
+      네이버 할인지원금·Npay 포인트는 카드·현금영수증 자료에 나타나지 않습니다.
+    </p>
+
+    <div class="tip">
+      <b>이 예시에서 배우는 것</b>
+      세 숫자는 <strong>하나의 매출을 서로 다르게 자른 결과</strong>입니다.
+      3,010,000(신고) → 2,812,000(통장)은 <strong>수수료·적립</strong>만큼, 3,010,000 → 2,530,000(홈택스)은 <strong>기타 결제수단과 기준일 경계</strong>만큼 줄어듭니다.
+      두 차액 모두 <strong>설명되는 금액</strong>이고, 설명이 안 되는 잔액만 다음 달에 반대 부호로 사라지는지 확인하면 됩니다.
+    </div>
+
+    <h2 id="boundary">11. 12월 결산 — 연말 경계에서 어긋나는 자리 7곳</h2>
+    <p>
+      12월은 다른 달보다 어긋나는 자리가 많습니다. 신고 직전에 이 일곱 줄만 확인해도 대부분의 질문이 끝납니다.
+    </p>
+    <div class="tablewrap" id="boundary">
+      <table>
+        <thead><tr><th>자리</th><th>무엇이 어긋나나</th><th>확인</th></tr></thead>
+        <tbody>
+          <tr><td>12월 말 결제 → 1월 구매확정</td><td>2기 신고에서 빠지고 다음 기간 자료로 넘어감</td><td>주문번호 목록으로 남겨 두기</td></tr>
+          <tr><td>11월 결제 → 12월 확정</td><td>12월 신고에 <b>더</b> 잡힘</td><td>경계 주문이 양방향으로 있는지 함께 보기</td></tr>
+          <tr><td>12월 구매확정분 수수료 계산서</td><td>1월 초(3영업일)에 발행 → 신고 직전에 확인</td><td>세금계산서 조회에서 12월분 유무</td></tr>
+          <tr><td>구매확정 후 취소</td><td>취소일이 1월이면 다음 기간·다음 계산서에 마이너스</td><td>정산 후 취소 상태 목록</td></tr>
+          <tr><td>조건부 무료배송 해제 배송비</td><td>변동배송비가 ‘주문후 변동금액’으로 뒤늦게</td><td>2026-06-25 이후 건은 건별 정산내역</td></tr>
+          <tr><td>스토어 쿠폰 연말 몰림</td><td>‘기타’에 쿠폰이 많이 섞여 과세가 부풀려짐</td><td>혜택 정산에서 같은 기간 금액 차감</td></tr>
+          <tr><td>판매대행자료 제출 시점</td><td>분기 자료가 익월 15일까지 제출 → 홈택스에 늦게 보임</td><td>“자료가 없다”와 “매출이 없다”를 구분</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="mistake">12. 자주 하는 실수 6가지</h2>
+    <div class="tablewrap" id="mistake">
+      <table>
+        <thead><tr><th>실수</th><th>결과</th><th>바로잡는 법</th></tr></thead>
+        <tbody>
+          <tr><td>통장 입금액을 매출로 신고</td><td>수수료만큼 매출 누락</td><td>부가세신고 내역(수수료 포함)으로 신고</td></tr>
+          <tr><td>정산금으로 매출 잡고 수수료도 공제</td><td>같은 수수료를 두 번 뺌</td><td>매출은 총액, 수수료는 매입으로 한 번만</td></tr>
+          <tr><td>결제일로 기간 조회해 대조</td><td>영원히 안 맞음</td><td>건별 정산내역을 <b>세금신고기준일</b>로 재조회</td></tr>
+          <tr><td>스토어 쿠폰을 빼지 않고 신고</td><td>매출이 쿠폰만큼 부풀려짐</td><td>혜택 정산에서 같은 기간 금액만 차감</td></tr>
+          <tr><td>카드 조회 + 판매대행자료 합산</td><td>같은 주문이 두 번</td><td>신고는 한 자료, 나머지는 대조용</td></tr>
+          <tr><td>12월 판매를 통장 입금일로 판단</td><td>기간 귀속이 한 달 밀림</td><td>세금신고기준일과 경계 주문 목록으로 확인</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="free">13. 오늘 10분 — 무료로 확인하는 순서</h2>
+    <p>
+      아래 도구는 <b>파일을 서버로 보내지 않고</b> 브라우저 안에서만 계산하는 무료 체험과,
+      파일 앞 10줄로 결과 1쪽을 받아 보는 무료 대조입니다. 신고서 작성·세무 판단은 하지 않습니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>도구</th><th>무엇을 해 주나</th><th>한계</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/try.html#orders" data-goatcounter-click="guide-smartstore-vat/try" data-goatcounter-title="내 파일로 무료 체험 — 주문·정산 대조">내 파일로 무료 체험</a></td><td>가상 샘플로 주문·정산 대조 결과(확인 필요 건수·차액)를 화면에서 확인</td><td>샘플 데이터. 내 파일 구조와 다를 수 있음</td></tr>
+          <tr><td><a href="/diagnose.html" data-goatcounter-click="guide-smartstore-vat/diagnose" data-goatcounter-title="무료 진단 — 내 파일 1개로 결과물 1장">무료 진단 1장</a></td><td>주문·정산 파일 1개와 한 줄 상황으로 진단 리포트 1쪽</td><td>1인 1회·하루 3건. 7일 이내 파기</td></tr>
+          <tr><td><a href="/#free10" data-goatcounter-click="guide-smartstore-vat/free10" data-goatcounter-title="앞 10줄 무료 대조 — 결과 1쪽">앞 10줄 무료 대조</a></td><td>주문·정산서 앞 10줄만 보내면 안 맞는 줄과 차액을 1쪽으로 정리(무료·1인 1회·영업일 하루)</td><td>이름·연락처·주소는 가려서 보내도 됨</td></tr>
+          <tr><td><a href="/checklist.html" data-goatcounter-click="guide-smartstore-vat/checklist" data-goatcounter-title="무료 체크리스트 — 월말 주문·정산 점검">무료 체크리스트</a></td><td>월말 주문·정산 점검 6항목을 인쇄해 쓰는 양식</td><td>점검표일 뿐, 파일 대조는 직접</td></tr>
+          <tr><td><a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-smartstore-vat/vat-prep2" data-goatcounter-title="부가세 신고 준비 — 매출장·매입장·증빙 분류표 3장">부가세 신고 준비 3장</a></td><td>매출장·매입장·증빙 분류표와 불공제 8가지, 일반·간이 계산식 차이</td><td>표 만드는 법. 대조·차액은 이 글</td></tr>
+          <tr><td><a href="/guides/smartstore-settlement-reconcile.html" data-goatcounter-click="guide-smartstore-vat/reconcile" data-goatcounter-title="스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표와 차액 수식">정산내역·주문내역 대조</a></td><td>두 파일의 핵심 열 8개 매칭, XLOOKUP·SUMIFS 수식, 10줄 예시</td><td>정산 대조 중심. 신고 기준일은 이 글</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cta">
+      <div class="eyebrow">무료 체험 · 무료 진단 · 파일 상품</div>
+      <h3>신고 전 대조, 파일로 먼저 확인하세요</h3>
+      <p>
+        주문 내역과 정산서의 앞 10줄만 보내주시면 <b>안 맞는 줄과 차액</b>을 먼저 1쪽으로 보여 드립니다(무료·1인 1회·영업일 하루).
+        파일 전체를 한 표로 합쳐 차액만 남기고 싶으면 아래 엑셀 상품을, 주문·정산 취합 세팅이 필요하면 크몽 49,000원 상품을 확인하세요.
+      </p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>상품</th><th class="num">가격</th><th>무엇을 받나</th><th>결제</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>정산 대조 시트</b> <span class="tag">단품</span></td>
+              <td class="num">9,900원</td>
+              <td>엑셀 1개(주문 60건·정산 80줄 대조) + 1쪽 사용설명. 매크로·설치 없음</td>
+              <td><a href="https://ctee.kr/item/store/125387" target="_blank" rel="noopener" data-goatcounter-click="guide-smartstore-vat/mini-ctee" data-goatcounter-title="정산 대조 시트 9,900원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/iZoRGdg" target="_blank" rel="noopener" data-goatcounter-click="guide-smartstore-vat/mini-littly" data-goatcounter-title="정산 대조 시트 9,900원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>완성본 키트</b> <span class="tag">엑셀 2종 + PDF</span></td>
+              <td class="num">19,000원</td>
+              <td>완성 엑셀 2종(주문·정산 대조 7시트·수식 500행 / 마진·ROAS 7시트·상품 80개) + 세팅 가이드 PDF 5쪽 + 체크리스트 12항목</td>
+              <td><a href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="guide-smartstore-vat/kit-ctee" data-goatcounter-title="완성본 키트 19,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice" target="_blank" rel="noopener" data-goatcounter-click="guide-smartstore-vat/kit-littly" data-goatcounter-title="완성본 키트 19,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>주문·정산 자동 취합</b> <span class="tag g">세팅</span></td>
+              <td class="num">49,000원</td>
+              <td>스마트스토어·쿠팡 주문 파일과 정산서를 한 표로 합치고 차액·누락만 뽑음. 결제 확인 후 영업일 3일·범위 안 수정 1회</td>
+              <td><a href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="guide-smartstore-vat/kmong-905853" data-goatcounter-title="크몽 — 주문·정산 자동 취합 49,000원">크몽</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btns">
+        <a class="btn p" href="/#free10" data-goatcounter-click="guide-smartstore-vat/free10-cta" data-goatcounter-title="하단 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a>
+        <a class="btn s" href="/try.html#orders" data-goatcounter-click="guide-smartstore-vat/try-cta" data-goatcounter-title="하단 — 내 파일로 무료 체험">내 파일로 무료 체험</a>
+        <a class="btn s" href="/diagnose.html" data-goatcounter-click="guide-smartstore-vat/diagnose-cta" data-goatcounter-title="하단 — 무료 진단 1장">무료 진단 1장</a>
+        <a class="btn s" href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="guide-smartstore-vat/kmong-cta" data-goatcounter-title="하단 — 크몽 주문·정산 자동 취합 49,000원">주문·정산 취합 — 크몽 49,000원</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        위 금액은 모두 부가세 포함입니다. 엑셀 상품은 크티·리틀리에서 카드 결제 후 바로 내려받고,
+        크몽 49,000원 상품은 결제 확인 후 영업일 3일·범위 안 수정 1회입니다.
+        계정 로그인 정보는 받지 않고 <b>내려받은 파일만</b> 다룹니다.
+        <b>부가세 신고서 작성·세무 판단을 대신하지 않습니다.</b> 신고서 작성과 공제 판단은 세무대리인·관할 세무서에 확인하세요.
+      </p>
+    </div>
+
+    <h2 id="faq">14. 자주 묻는 질문</h2>
+    <details>
+      <summary>부가세 신고를 정산 입금액으로 하면 왜 안 되나요?</summary>
+      <p>정산 입금액은 수수료와 판매자 부담 혜택이 이미 빠진 뒤 금액입니다. 그 금액으로 신고하면 수수료만큼 매출이 작아지고, 동시에 수수료 세금계산서로 매입세액까지 공제받아 같은 수수료가 두 번 빠집니다. 네이버 도움말도 부가세신고 내역을 부가세와 수수료가 모두 포함된 자료로 설명하면서, 수수료가 포함된 매출금액으로 신고하고 발행된 세금계산서는 매입 세금계산서로 쓰라고 안내합니다. 정산 입금액을 매출로 잡으면 그만큼 매출 누락이 됩니다.</p>
+    </details>
+    <details>
+      <summary>스마트스토어 부가세신고 내역은 어디서 보나요?</summary>
+      <p>스마트스토어센터의 정산관리 &gt; 부가세신고 내역입니다. 매월 1일부터 말일까지 구매확정된 건으로 만들어져 다음 달 3일 이내에 올라오고, 월별·일별·건별로 내려받을 수 있습니다. 이 메뉴는 모바일 앱에서 보이지 않고 PC 또는 PC버전에서만 열립니다. 자료는 참고용이므로 신고 금액은 내 사업자 유형과 실제 거래를 확인해 정합니다.</p>
+    </details>
+    <details>
+      <summary>부가세신고 내역 금액과 통장 입금액이 다른 이유는 무엇인가요?</summary>
+      <p>크게 네 가지입니다. 기준일이 구매확정일과 정산예정일로 다르고, 결제·매출연동 수수료와 판매자 부담 적립이 정산에서 빠지고, 스토어 쿠폰이 기타 항목에 들어 있다가 차감되고, 배송비·취소·반품이 서로 다른 시점에 잡히기 때문입니다. 이 글의 4가지 대조표 순서로 하나씩 지우면 남는 차이는 대개 0원이 됩니다.</p>
+    </details>
+    <details>
+      <summary>수수료 세금계산서는 어디서 받나요?</summary>
+      <p>네이버파이낸셜이 매월 1일부터 말일까지 구매확정된 주문에서 차감한 금액(수수료, 지정반품 택배비 등)에 대해 다음 달 3영업일 이내에 발행하고, 정산관리 &gt; 세금계산서 조회에서 확인합니다. 판매자가 네이버에 세금계산서를 발행하면 안 되고, 발행된 계산서는 취소되지 않습니다. 구매확정 후 취소된 건은 취소일이 속한 달의 세금계산서에 마이너스로 반영됩니다.</p>
+    </details>
+    <details>
+      <summary>스토어 할인 쿠폰은 어떻게 처리하나요?</summary>
+      <p>네이버 도움말은 부가세신고 내역의 기타 항목에 스토어장바구니 할인쿠폰 금액이 있으면, 정산관리 &gt; 항목별 정산 내역 &gt; 혜택 정산에서 조회기간을 세금신고기준일로 두고 스토어할인 금액을 확인해 기타 매출에서 차감한 뒤 신고 자료로 쓰라고 안내합니다. 판매자가 부담한 할인은 공급가액에서 빼는 에누리에 해당하므로, 차감하지 않으면 매출이 그만큼 부풀려집니다. 쿠폰 전체를 임의로 빼지 말고 같은 기간의 혜택정산 금액만 대조하세요.</p>
+    </details>
+    <details>
+      <summary>네이버 할인지원금과 Npay 포인트는 어디에 신고하나요?</summary>
+      <p>둘 다 부가세신고 내역에서 기타로 잡히고, 기타 매출(정규영수증 외)로 신고합니다. 네이버 할인지원금은 Npay 수수료 산정에 포함되고 건별 정산기준금액에도 포함되어 노출되므로 따로 더하지 않습니다. 다만 국세청에 제출되는 판매대행자료에는 이 금액이 다르게 잡힐 수 있다는 설명이 있어, 홈택스 숫자와 차이가 나면 이 항목을 먼저 확인합니다.</p>
+    </details>
+    <details>
+      <summary>홈택스 카드 매출과 판매자센터 금액이 다릅니다. 어느 쪽으로 신고하나요?</summary>
+      <p>신고는 판매자센터의 부가세신고 내역을 기준으로 잡고, 홈택스 자료는 대조용으로 씁니다. 두 자료는 기준일과 포함 범위가 달라 원래 같지 않습니다. 카드·현금영수증 자료는 결제 승인일 기준, 판매자센터 신고자료는 구매확정일 기준이라는 정리가 있고, 판매대행자료는 분기별로 익월 15일까지 제출됩니다. 차이가 나는 금액은 주문 단위로 사유를 적어 두고, 판단이 어려우면 세무대리인이나 관할 세무서에 확인하세요.</p>
+    </details>
+    <details>
+      <summary>배송비도 부가세 신고 매출에 들어가나요?</summary>
+      <p>고객이 결제한 배송비는 상품 대금과 함께 공급가액에 들어갑니다. 부가세신고 내역에도 배송비가 포함되어 만들어지고, 부분 취소·반품으로 배송비가 변동된 금액은 기타 항목의 주문후 변동금액으로 잡힙니다. 과세·면세 표기는 상품 등록 설정을 따르고, 한 주문에 과세 상품이 있으면 배송비도 과세로 구분된다는 설명이 2차 정리에 있습니다. 정확한 판단은 상품 유형과 함께 확인하세요.</p>
+    </details>
+    <details>
+      <summary>12월에 팔았는데 1월 구매확정이면 어느 신고에 들어가나요?</summary>
+      <p>판매자센터 자료는 세금신고기준일(구매확정·반품완료·교환완료된 날)로 잘리기 때문에, 12월 말에 결제하고 1월에 확정된 주문은 1월 자료로 넘어갑니다. 2026년 2기 신고(2027년 1월 25일)에는 잡히지 않고 다음 과세기간 자료에 나옵니다. 실제 신고 귀속은 공급시기와 자료 일관성을 함께 보고 정하며, 연말 경계에 걸친 주문은 목록으로 남겨 두는 편이 안전합니다.</p>
+    </details>
+    <details>
+      <summary>구매확정 후 취소된 건은 어떻게 되나요?</summary>
+      <p>구매확정 후 취소되면 세금신고기준일이 취소 처리일 쪽으로 움직여 다음 기간 자료에서 빠지거나 마이너스로 잡히고, 이미 발행된 수수료 세금계산서는 취소일이 속한 달 계산서에 마이너스로 반영됩니다. 발행된 세금계산서 자체는 취소할 수 없으므로, 정산서의 정산 후 취소 상태와 세금계산서 마이너스 줄을 같은 달에서 짝지어 확인합니다.</p>
+    </details>
+
+    <h2 id="source">확인한 공개 자료</h2>
+    <ul class="small">
+      <li>스마트스토어 고객센터 — 부가세신고 내역 자료의 부가세/수수료 포함 여부(수수료 포함 매출로 신고, 발행 계산서는 매입, 매월 구매확정 기준·다음 달 3일 이내, PC 전용): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3788" rel="nofollow noopener" target="_blank">faqId=3788</a></li>
+      <li>스마트스토어 고객센터 — 부가세신고 내역 자료의 매출금액과 실제 결제금액이 다른 경우(세금신고기준일로 재조회, 변동배송비 2026-06-24 전후 경로, 할인지원금 포함 수수료): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=5213" rel="nofollow noopener" target="_blank">faqId=5213</a></li>
+      <li>스마트스토어 고객센터 — 부가세신고 내역 '기타' 항목(휴대폰·Npay 포인트·네이버 할인지원금·주문후 변동금액·스토어 쿠폰, 결제수단 3분류, 쿠폰 차감 순서): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3772" rel="nofollow noopener" target="_blank">faqId=3772</a></li>
+      <li>스마트스토어 고객센터 — 부가세신고 관련 자주 묻는 질문(과세·면세는 상품 등록 설정, 개인판매자·간이사업자는 모두 면세, '참고용 자료'): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3771" rel="nofollow noopener" target="_blank">faqId=3771</a></li>
+      <li>스마트스토어 고객센터 — 항목별 정산 내역 메뉴 활용 방법(결제일·정산기준일·세금신고기준일·정산예정일 정의, 혜택정산 적립·쿠폰 차감, 정산 후 취소 상태): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=4503" rel="nofollow noopener" target="_blank">faqId=4503</a></li>
+      <li>스마트스토어 고객센터 — 세금계산서 발급기준 및 발급내역 확인 방법(구매확정분, 다음 달 3영업일, 구매확정 후 취소 마이너스, 판매자 발행 금지): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3687" rel="nofollow noopener" target="_blank">faqId=3687</a></li>
+      <li>스마트스토어 고객센터 — 부가세신고 관련 안내(네이버파이낸셜 분기별 판매대행자료 익월 15일 제출, 신고 대행 아님): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=4904" rel="nofollow noopener" target="_blank">faqId=4904</a></li>
+      <li>스마트스토어 고객센터 — 정산금액 입금 시기(주문 종료 +1영업일, 계좌이체 순차 지급): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=4121" rel="nofollow noopener" target="_blank">faqId=4121</a></li>
+      <li>국가법령정보센터 — 부가가치세법(제29조 공급가액·에누리, 제15조 공급시기, 제30조 매출세액, 제38조 매입세액, 제46조 신용카드 등 세액공제): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">law.go.kr 부가가치세법</a></li>
+      <li>국세청 — 부가가치세 신고납부기한(2026년 2기 확정신고 2027-01-25): <a href="https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7694&amp;mi=2273" rel="nofollow noopener" target="_blank">nts.go.kr 신고납부기한</a></li>
+      <li>참고(2차 정리) — 결제 승인일 기준 집계·쿠폰 부담 구분·홈택스 대조: <a href="https://pandasemusa.com/guide/smartstore-settlement-vs-sales-which-amount/" rel="nofollow noopener" target="_blank">판다세무사</a>, <a href="https://rgleetax.co.kr/online-seller" rel="nofollow noopener" target="_blank">이룡권 세무사</a>, <a href="https://nohtax.com/smartstore-vat/" rel="nofollow noopener" target="_blank">nohtax</a>, <a href="https://steptella.com/business/smartstore/smartstore-vat-sales-data" rel="nofollow noopener" target="_blank">Steptella</a>, <a href="https://www.tosspayments.com/blog/articles/21054" rel="nofollow noopener" target="_blank">토스페이먼츠</a></li>
+    </ul>
+
+    <div class="related">
+      <div class="h">실전 가이드 더 보기</div>
+      <div class="rgrid">
+        <a class="rcard" href="/guides/vat-filing-prep.html"><div class="k">부가세</div><div class="t">부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장</div></a>
+        <a class="rcard" href="/guides/smartstore-settlement-date-gap.html"><div class="k">정산일</div><div class="t">스마트스토어 정산일 — 정산예정금과 입금액이 다른 이유 5가지</div></a>
+        <a class="rcard" href="/guides/smartstore-settlement-reconcile.html"><div class="k">정산 대조</div><div class="t">스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표, 10줄 예시, 차액 수식</div></a>
+        <a class="rcard" href="/guides/coupang-settlement-hold-minus.html"><div class="k">쿠팡 정산</div><div class="t">쿠팡 정산 지급보류·마이너스 정산 — 0원이 뜬 회차에 먼저 볼 곳</div></a>
+        <a class="rcard" href="/guides/coupang-margin-vat.html"><div class="k">마진</div><div class="t">쿠팡 마진율 — 부가세·반품비·광고비 빠뜨리지 않는 순서</div></a>
+        <a class="rcard" href="/guides/return-cost.html"><div class="k">반품</div><div class="t">반품·교환 비용이 새는 곳 5가지</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>상호 <b>우아</b></span>
+      <span>대표 <b>함가영</b></span>
+      <span>사업자등록번호 <b>738-05-03771</b></span>
+      <span>문의 <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+      <span>통신판매업 신고 면제(간이과세자)</span>
+    </div>
+    <div>표시된 금액은 부가세 포함 금액입니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
+    <div class="demo-note">
+      <b>이 글의 수치에 대하여</b> — 부가세신고 내역의 기준일·구성·수수료 세금계산서 발행 기준·혜택정산 처리 순서는
+      2026-12-16에 확인한 스마트스토어 고객센터 도움말(faqId 3687·3771·3772·3788·4503·4904·5213)과 부가가치세법 조문을 바탕으로 정리한 일반 정보입니다.
+      화면·메뉴·정책은 변경될 수 있고, 이 글의 금액(3,080,000원·3,010,000원·2,812,000원·2,530,000원·198,000원·480,000원 등)은
+      조건을 가정한 <b>가상 예시</b>이며 실제 정산·신고 결과가 아닙니다.
+      <b>세무·회계·법률 자문이 아니고, 신고서 작성을 대신하지 않습니다.</b> 신고 귀속과 공제 판단은 세무대리인·관할 세무서에 확인하세요.
+    </div>
+  
+    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p><p class="legal" style="margin:4px 0 0;font-size:12px;opacity:.9"><a href="/labor.html" data-goatcounter-click="foot/labor" data-goatcounter-title="근로 계산기 — 연차·주휴·퇴직금">근로 계산기(연차·주휴·퇴직금)</a></p>
+  
+    <p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
+  </div>
+</footer>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
