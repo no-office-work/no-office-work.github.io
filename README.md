@@ -78,12 +78,13 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - Free guide: true margin & break-even ROAS — https://no-office-work.github.io/guides/en/true-margin-roas-guide.html
 - Free guide: Etsy deposits vs Shopify payouts — matching orders to cash — https://no-office-work.github.io/guides/en/etsy-shopify-payout-reconciliation.html
 
-## 실전 가이드 32편 (무료)
+## 실전 가이드 33편 (무료)
 
-전체 목록: https://no-office-work.github.io/guides/ (32편)
+전체 목록: https://no-office-work.github.io/guides/ (33편)
 
 **정산·마진**
 
+- 스마트스토어 수수료 구조와 실제 마진 계산 — 주문관리(Npay)·판매수수료·배송비 (수수료 2종의 과금 대상, 옛 매출연동 2% 폐지 2025-06-02, 등급 5개 1.947~3.630%, 29,000원+배송 3,000원 영세 30,507원·일반 29,969원 검산, 빠뜨리는 4가지, 46.8%→36.0% 마진표, 원 단위 미확정 표시) — https://no-office-work.github.io/guides/smartstore-fee-margin.html
 - 스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 — 1월 부가세·결산 전 한 시트로 합치기 (기준일·수수료 포함 여부·할인 주체·유보금 4가지 충돌, 공통 12열+현장수령 1열, 스마트스토어·쿠팡·배민·요기요·쿠팡이츠 원본 열 매핑, XLOOKUP·SUMIFS·COUNTIFS 수식 5개, 총매출 17,050,000→통장 12,350,000이 0원으로 닫히는 가상 예시) — https://no-office-work.github.io/guides/multi-channel-settlement-ledger.html
 - 배달앱 부가세 신고 — 배민·요기요·쿠팡이츠 총매출과 정산 입금액 차이 4가지 (결제수단 바로결제·만나서결제·수수료와 부가세·앱 부담/내 부담 할인·3·4·5영업일 정산과 월말 이월, 홈택스 중복 방지 8개, 가상 예시 검산) — https://no-office-work.github.io/guides/delivery-app-vat-sales-vs-settlement.html
 - 쿠팡 부가세 신고·수수료 세금계산서 대조 — 윙 매출자료와 정산금 차이 4가지 (매출인식일·판매수수료+판매자서비스이용료 계산서·주정산 70%·30% 유보·홈택스 칸·가상 예시 검산) — https://no-office-work.github.io/guides/coupang-vat-sales-vs-settlement.html
