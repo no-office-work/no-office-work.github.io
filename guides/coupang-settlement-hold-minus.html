@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>쿠팡 정산 지급보류·마이너스 정산 — 0원이 뜬 회차에 먼저 볼 곳</title>
+<meta name="description" content="쿠팡 정산이 0원·마이너스로 뜨거나 입금이 멈췄을 때, 정상 유보 30%와 지급보류·공제(상계)를 먼저 가르는 법. 약관 제8조 지급보류 7가지 사유와 통지 후 7일 소명, WING 최종지급액 공식(지급액+보류해제−공제금액), 광고비·반품비·물류비 차감 대조와 원인별 체크리스트.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/coupang-settlement-hold-minus.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="쿠팡 정산 지급보류·마이너스 정산 — 0원이 뜬 회차에 먼저 볼 곳">
+<meta property="og:description" content="정산금 0원·마이너스는 대개 유보 30%·지급보류·광고비/반품/물류비 차감·정산 전 넷 중 하나입니다. 보류 사유와 7일 소명, D+E−F 검산, 원인별 체크리스트.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/coupang-settlement-hold-minus.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿠팡 정산 지급보류·마이너스 정산 — 0원이 뜬 회차에 먼저 볼 곳">
+<meta name="twitter:description" content="지급보류 사유 7가지·7일 소명 · 최종지급액 D+E−F · 광고비·반품비·물류비 차감 대조 · 원인별 체크리스트.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="guide.css">
+<style>
+/* 제목 줄바꿈을 고르게 — 390px에서 마지막 줄에 한 단어만 남는 것을 막는다 */
+header.hero h1{text-wrap:balance}
+br.m{display:none}
+@media(max-width:640px){br.m{display:inline}}
+/* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+/* 표 머리글이 글자 중간에서 끊기지 않게 */
+#four th,#whereto th,#hold7 th,#minus5 th,#recon th,#symptom th,#mistake th,#faqtable th{word-break:keep-all}
+pre{white-space:pre-wrap;word-break:break-word}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "쿠팡 정산 지급보류·마이너스 정산 — 0원이 뜬 회차에 먼저 볼 곳",
+      "description": "쿠팡 정산금이 0원·마이너스로 뜨거나 입금이 멈췄을 때 정상 유보 30%·지급보류·공제(상계)·정산 전을 가르는 법, 약관 제8조의 지급보류 7가지 사유와 7일 소명 기한, WING 최종지급액 공식(지급액+보류해제−공제금액), 광고비·반품비·물류비 차감 대조, 원인별 체크리스트를 공개 자료 기준으로 정리한다.",
+      "keywords": "쿠팡 정산 지급보류, 쿠팡 마이너스 정산, 쿠팡 정산 0원, 정산보류 사유, 정산보류 풀리는 조건, 보류목록, 정산차감, 전주채권, 광고비 상계, 로켓그로스 물류비, 최종지급액",
+      "articleSection": "셀러 정산",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "ko-KR",
+      "author": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/coupang-settlement-hold-minus.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "쿠팡 정산금이 0원으로 떴는데 매출은 있습니다. 왜인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "지급액보다 그 회차에 빠지는 공제금액이 크면 최종지급액이 0원이 됩니다. 매출 상세내역의 공제금액에서 판매자서비스이용료·정산차감·전주채권을 차례로 확인하고, 광고비를 쓰고 있다면 광고센터의 광고비 정산 보고서와 차감 회차를 맞춰 보세요. 로켓그로스라면 추가 상계금액(광고비·밀크런·정산차감)과 풀필먼트서비스 비용을 봅니다. 차감이 더 큰 경우 남은 금액은 다음 정산으로 넘어갑니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정산금이 마이너스로 찍혔습니다. 손해를 본 건가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "먼저 공제금액(F)이 지급액(D)보다 큰 회차인지 확인하세요. 광고비·정산차감·전주채권이 이번 지급액보다 크면 최종지급액이 마이너스가 되고 지급은 0원, 남은 차감은 다음 정산으로 이월됩니다. 환불이 매출보다 큰 회차에도 마이너스 줄이 생깁니다. 어느 줄 때문인지 매출 상세내역과 정산차감액 상세에서 확인하면 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "쿠팡 지급보류는 어디서 확인하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WING의 정산 > 정산현황에서 정산상태 필터를 정산보류로 두고 조회하거나, 정산 > 보류목록의 보류내용 열에서 사유를 확인합니다. 정산현황은 전일 기준으로 갱신된다는 정리가 있으니, 당일 변동은 보류목록을 함께 봅니다. 메뉴 이름과 필터 구성은 개편될 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "쿠팡 지급보류는 언제 풀리나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "사유가 해소되고 요청한 자료를 제출하면, 자료가 적절한 경우 제출일로부터 가장 가까운 지급액에 보류액이 합류합니다. 윙 도움말을 인용한 정리에서 확인한 문구이고, 며칠 안에 풀린다는 공식 기한은 없습니다. 보류 통지를 받았다면 통지 후 7일 안에 설명 자료를 내야 하고, 내지 않거나 부족하면 원인이 없어질 때까지 보류가 이어집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보류 통지 후 7일이 지났습니다. 이제 늦었나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "약관은 7일 안에 자료를 내지 않거나 제출 자료가 충분하지 않으면 원인이 소멸될 때까지 보류를 계속할 수 있다고 정합니다. 기한이 지났어도 사유를 해소하는 자료를 준비해 제출하는 편이 낫고, 기간이 필요하면 불가피한 사유를 들어 연장 요청을 할 수 있습니다. 개별 판단은 WING 문의와 통지 내용을 기준으로 하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "주정산 나머지 30%도 보류인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 주정산은 정산 대상 금액의 70%를 먼저 지급하고 나머지 30%는 환불 등에 대비해 보관했다가 월 단위로 합산해 지급하는 정상 구조입니다. 쿠팡 Open API도 이 금액을 유보 성격의 최종액으로 부릅니다. 기다리면 지급되는 유보분과, 사유를 해소해야 풀리는 지급보류는 다릅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "광고비는 언제 정산금에서 빠지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "쿠팡 광고비는 판매 정산 금액에서 자동 차감되는 후불제이고, 별도로 정하지 않으면 월별로 정산됩니다. 세금계산서는 다음 달 영업일 기준 7일 이내 발행되고, 세금계산서 발행 3일 후부터 지급 예정액에서 차감됩니다. 월 광고비가 정산 금액을 넘으면 초과분은 기본적으로 다음 정산일에 자동 차감됩니다. 광고센터의 광고비 정산 보고서에서 일별·월별 내역을 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "반품·취소 차감은 어디서 대조하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "지급이 끝난 뒤 취소·환불된 건은 다음 정산의 차감 줄에 붙고, 쿠팡이 직접 환불·보상한 금액은 정산차감으로 잡힙니다. WING 매출내역의 정산차감액 상세와 주문별 상세 다운로드에서 주문번호로 확인하고, 같은 반품이 서로 다른 줄에 두 번 빠져 있지 않은지 봅니다. 구매확정 전 반품은 매출에 잡히지 않으므로 차감 줄에도 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "세금계산서를 못 받았다고 정산이 보류되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WING 마켓플레이스 지급보류 사유를 적은 약관 조항과 윙 도움말 정리에는 세금계산서 미발행이 보류 사유라는 문구가 확인되지 않았습니다. 광고비 세금계산서는 발행 3일 후 정산금에서 차감되고, 로켓배송은 서플라이어 허브의 역발행 세금계산서 승인 절차가 따로 있습니다. 내 계정에 세금계산서 관련 안내가 떴다면 그 문구를 기준으로 판매자센터에 문의하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-16 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실전 가이드 28편",
+      "item": "https://no-office-work.github.io/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "쿠팡 정산 지급보류·마이너스 정산 — 0원이 뜬 회차에 먼저 볼 곳",
+      "item": "https://no-office-work.github.io/guides/coupang-settlement-hold-minus.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="/"><span class="sq">자</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a href="/">홈</a>
+      <a href="/guides/">실전 가이드</a>
+      <a href="/checklist.html">무료 체크리스트</a>
+    </div>
+    <a class="navcta" href="/#apply">상담 신청</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>쿠팡 정산 지급보류</div>
+    <div class="eyebrow" style="margin-top:12px">실전 가이드 · 쿠팡 정산 지급보류</div>
+    <h1>쿠팡 정산이 0원·마이너스로 떴을 때,<br class="m"> 지급보류와 차감을 <br class="m">먼저 가르는 법</h1>
+    <p class="lead">
+      정산일이 지났는데 통장에 0원, 정산금이 마이너스, “보류” 표시가 멈춰 있습니다.
+      계산이 틀린 게 아니라 <b>정상 유보 30%</b>와 <b>지급보류(지급이 멈춘 상태)</b>,
+      <b>광고비·반품·물류비 차감(상계)</b>, <b>아직 정산 전</b>이 서로 다른 자리에 있는 것입니다.
+      이 글은 <b>네 갈래 구분 → 확인 위치 → 지급보류 사유와 7일 소명 → 0원·마이너스 검산 → 원인별 체크리스트</b> 순서입니다.
+      기준은 2026-12-16에 확인한 쿠팡 약관·정보센터·광고 FAQ·Open API 문서이고, 예시 금액은 전부 가상입니다.
+    </p>
+    <div class="meta">
+      <span>✓ 공개 약관·공식 안내 2026-12-16 확인</span>
+      <span>✓ 보류 사유 7가지 · 7일 소명</span>
+      <span>✓ D+E−F 가상 예시 4개</span>
+      <span>✓ 읽는 데 약 11분</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="kpis">
+      <div class="kpi"><div class="l">안 들어오는 이유</div><div class="v">4<small>갈래</small></div><div class="n">유보 30% · 지급보류 · 차감 · 정산 전</div></div>
+      <div class="kpi"><div class="l">소명 기한</div><div class="v">7<small>일</small></div><div class="n">보류 통지 후 자료 제출(약관 제8조⑤)</div></div>
+      <div class="kpi"><div class="l">카드 의심 거래 보류</div><div class="v">60<small>일</small></div><div class="n">신용카드 부당 사용 의심 시 상한</div></div>
+      <div class="kpi"><div class="l">최종지급액</div><div class="v">D+E−F</div><div class="n">지급액 + 보류(해제) − 공제금액</div></div>
+    </div>
+
+    <p class="lead-in">
+      정산 구조·지급보류 사유·최종지급액 계산은 2026-12-16에 확인한 <b>쿠팡 서비스 이용 약관-사업자용(발효 2026-10-31)</b>,
+      <b>쿠팡 마켓플레이스 정보센터</b>, <b>쿠팡 Open API 지급내역조회 문서</b>, <b>쿠팡 광고 FAQ</b>를 바탕으로 정리했습니다.
+      WING 화면의 정산상태 필터·보류목록 같은 위치는 2차 정리와 공개 화면 설명을 기준으로 했고,
+      메뉴 이름과 필터는 개편으로 바뀔 수 있습니다. 확정 금액은 항상 <b>내 판매자센터(WING) 정산 화면</b>에서 확인하세요.
+      아래 예시 금액과 날짜는 설명을 위한 가상 값이고, 이 글은 세무·회계·법률 자문이 아닙니다.
+    </p>
+
+    <div class="tip">
+      <b>결론 3줄</b>
+      ① “안 들어왔다”를 먼저 <strong>유보 30% / 지급보류 / 차감(상계) / 정산 전</strong> 네 갈래로 가릅니다. 주정산 30%는 기다리면 들어오는 정상 구조이고, 지급보류는 사유를 해소해야 풀립니다.<br>
+      ② 지급보류는 <strong>보류목록의 사유</strong>가 기준입니다. 통지를 받았다면 <strong>통지 후 7일 안에 소명 자료</strong>를 내야 하고, 7일을 넘기거나 자료가 부족하면 원인이 없어질 때까지 보류가 이어집니다.<br>
+      ③ 0원·마이너스는 대개 <strong>공제금액(F)이 지급액(D)보다 큰 회차</strong>입니다. 최종지급액 = 지급액 + 보류(해제)금액 − 공제금액 순서로 검산하고, 광고비·정산차감·전주채권·물류비 줄을 하나씩 지웁니다.
+    </div>
+
+    <h2 id="toc" style="margin-top:26px">목차</h2>
+    <ul class="toc">
+      <li><a href="#four">1. “안 들어온 돈”을 네 갈래로 먼저 가릅니다</a></li>
+      <li><a href="#whereto">2. 어디서 확인하나 — WING 화면 4곳과 최종지급액 공식</a></li>
+      <li><a href="#hold">3. 지급보류 — 사유 7가지와 풀리는 조건(7일 소명)</a></li>
+      <li><a href="#minus">4. 0원·마이너스 정산은 공제금액(F)에서 갈립니다</a></li>
+      <li><a href="#recon">5. 광고비·반품비·물류비 차감, 이렇게 대조합니다</a></li>
+      <li><a href="#example">6. 가상 예시 — 같은 정산대상액에서 435,000원 · 0원 · 680,000원</a></li>
+      <li><a href="#checklist">7. 원인별 체크리스트와 지급보류 7단계</a></li>
+      <li><a href="#mistake">8. 자주 하는 실수 6가지</a></li>
+      <li><a href="#free">9. 오늘 10분 — 무료로 확인하는 순서</a></li>
+      <li><a href="#faq">10. 자주 묻는 질문</a></li>
+      <li><a href="#source">확인한 공개 자료</a></li>
+    </ul>
+
+    <h2 id="four">1. “안 들어온 돈”을 네 갈래로 먼저 가릅니다</h2>
+    <p>
+      정산 화면에서 “돈이 안 보인다”는 증상은 네 가지가 섞여 생깁니다.
+      성격이 다르면 할 일도 정반대입니다. <b>기다리는 돈</b>과 <b>조치해야 풀리는 돈</b>,
+      <b>이미 빠진 돈</b>, <b>아직 시계가 돌지 않은 돈</b>을 먼저 가릅니다.
+    </p>
+    <div class="tablewrap" id="four">
+      <table>
+        <thead><tr><th>구분</th><th>화면에 보이는 모습</th><th>성격</th><th>지금 할 일</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>주정산 유보 30%</b><br>(최종액정산)</td>
+            <td>주정산 회차가 정산대상액의 70%만 들어오고, 나머지가 다음 회차로 보임</td>
+            <td>정상 구조. 환불 등에 대비해 보관했다가 월 단위로 합산 지급</td>
+            <td>달력에 70% 들어오는 날·30% 들어오는 날을 따로 표시. 조치 없음</td>
+          </tr>
+          <tr>
+            <td><b>지급보류</b></td>
+            <td>정산현황 정산상태 <code>정산보류</code>, 보류목록에 사유 표시. 입금 자체가 멈춤</td>
+            <td>약관 제8조 제4항 사유로 지급이 멈춘 예외 상태</td>
+            <td><b>보류목록의 사유 확인 → 사유 해소·7일 내 소명</b></td>
+          </tr>
+          <tr>
+            <td><b>차감·상계</b><br>(0원·마이너스)</td>
+            <td>매출 상세내역의 <code>공제금액(F)</code>이 크거나 지급액(D)보다 큼. 마이너스 줄</td>
+            <td>받을 돈에서 광고비·정산차감·전주채권·물류비를 먼저 뺌</td>
+            <td>공제금액 줄 이름을 하나씩 지우며 광고비·반품·물류비 보고서와 대조</td>
+          </tr>
+          <tr>
+            <td><b>아직 정산 전</b></td>
+            <td>정산현황·지급내역 어디에도 그 주문이 안 보임</td>
+            <td>구매확정 전이라 매출 인식·정산 시계가 시작되지 않음</td>
+            <td>배송완료 후 자동 구매확정(일반적으로 7일) 여부 확인</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <b>30% 유보는 “반품충당금”이나 “예치금”이 아닙니다</b>
+      쿠팡 공식 안내는 주정산 나머지 30%를 <strong>“환불 등에 대비해 보관되었다가 월 단위로 합산해 지급”</strong>하는 금액으로 설명합니다.
+      쿠팡 Open API 문서도 이 필드를 <code>lastAmount</code> — “최종액(유보성격의 금액) 주정산 30% 유보금액”, 정산유형 <code>RESERVE</code> — “최종액 지급”으로 부릅니다.
+      “판매예치금”은 G마켓·옥션 등 다른 플랫폼의 정산 용어입니다.
+    </div>
+    <div class="warn">
+      <b>유보 30%와 지급보류를 섞으면 영원히 안 풀립니다</b>
+      유보 30%는 정해진 최종액정산 일정에 맞춰 들어오고, 지급보류는 <strong>사유를 해소해야</strong> 풀립니다.
+      정산 상세에서 이 둘은 자리도 다릅니다. 지금 묶여 있는 보류금은 이번 회차의 최종지급액 공식에 잡히지 않고 <strong>보류목록</strong>에서 따로 봅니다.
+    </div>
+
+    <h2 id="whereto">2. 어디서 확인하나 — WING 화면 4곳과 최종지급액 공식</h2>
+    <p>
+      확인할 곳은 WING의 <code>정산</code> 메뉴 안에 다 있습니다. 화면마다 보여주는 값이 다르므로 순서를 정해 둡니다.
+      아래 경로·필터 이름은 2026년 공개 정리와 화면 설명을 기준으로 했고, 개편으로 달라질 수 있습니다.
+    </p>
+    <div class="tablewrap" id="whereto">
+      <table>
+        <thead><tr><th>화면 · 경로</th><th>무엇을 보나</th><th>주의</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>정산 &gt; 정산현황</b></td>
+            <td>정산일·정산유형(주정산·최종액·월정산·로켓그로스)·지급비율·구매확정기간·<b>최종지급액</b>. 정산상태 필터 <code>정산보류</code>로 보류 건을 검색</td>
+            <td>전일 기준으로 갱신된다는 정리(2차). 당일 변동은 보류목록을 함께 봄</td>
+          </tr>
+          <tr>
+            <td><b>최종지급액 클릭 &gt; 매출 상세내역</b></td>
+            <td>지급액(D) + 보류액(E) − 공제금액(F) = 최종지급액. 판매수수료·정산차감·전주채권 줄</td>
+            <td>보류액(E)은 <b>더하는</b> 자리. 빼는 자리는 공제금액(F)</td>
+          </tr>
+          <tr>
+            <td><b>정산 &gt; 보류목록</b></td>
+            <td>정산보류 내역과 <b>보류내용(사유)</b>. 보류처리일·보류해제일·지급일 기준 조회</td>
+            <td>사유 문구를 그대로 옮겨 적는 것이 첫 단계</td>
+          </tr>
+          <tr>
+            <td><b>정산 &gt; 지급내역 · 매출내역</b></td>
+            <td>회차별 지급액·최종액·보류(해제)금액·정산차감·전주채권 / 매출내역의 <b>정산차감액 상세</b>, 주문별 상세 다운로드</td>
+            <td>주문별 반품·취소 차감 역추적은 매출내역 상세에서</td>
+          </tr>
+          <tr>
+            <td><b>광고센터 &gt; 광고 보고서 &gt; 광고비 정산 보고서</b></td>
+            <td>일별·월별 광고비 정산 내역. 벤더 유형 Retail(로켓배송)·Seller(마켓플레이스/판매자로켓)</td>
+            <td>이번 달 내역은 <b>다음 달 첫째 주부터</b> 확인</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="formula">최종지급액 공식 — 쿠팡 Open API 문서 기준</h3>
+    <p>
+      쿠팡이 공개한 지급내역조회 API 문서는 정산 회차의 숫자 구성을 필드로 정의해 두었습니다.
+      WING 화면의 매출 상세내역도 같은 구조로 읽으면 됩니다.
+    </p>
+    <pre><code>정산대상액       = 총판매액 − 판매수수료
+지급액(D)        = 주정산이면 정산대상액 × 70% · 월정산이면 100%
+유보금(최종액)   = 주정산 잔여 30% (lastAmount) — 나중에 RESERVE 회차로 지급
+최종지급액       = 지급액(D) + 보류(해제)금액(E) − 공제금액(F)
+
+공제금액(F) 구성 (공식 API 필드)
+  = 판매자서비스이용료 + 정산차감 + 전주채권
+    (+ 전담택배비 · 쿠런티이용료/보상금 · 판매자 할인쿠폰 · 스토어이용료 할인금액 등)</code></pre>
+    <div class="note">
+      <b>보류액(E)은 “묶인 돈”이 아니라 “풀려서 이번에 합류한 돈”입니다</b>
+      API 문서는 <code>pendingReleasedAmount</code>를 “보류가 해제되면서 이번 지급에 포함될 금액”으로 정의합니다.
+      보류가 해제되면 이 자리에 더해져 입금이 커집니다. 지금 묶여 있는 금액은 보류목록에서 따로 확인합니다.
+    </div>
+    <div class="warn">
+      <b>공제금액(F)의 모든 줄이 API 필드와 똑같이 찍히지는 않습니다</b>
+      광고비 상계는 공식 광고 안내상 “정산 금액에서 자동 차감”되지만,
+      회차·화면에서 어떤 줄 이름으로 묶여 보이는지는 계정과 화면에 따라 다를 수 있습니다.
+      <strong>매출 상세내역과 정산차감액 상세에 찍힌 줄 이름을 그대로 적고</strong> 금액을 맞추는 것이 안전합니다.
+    </div>
+
+    <h2 id="hold">3. 지급보류 — 사유 7가지와 풀리는 조건(7일 소명)</h2>
+    <p>
+      지급보류를 다루는 조항은 <b>쿠팡 서비스 이용 약관-사업자용 제8조(지급 정산 및 유예)</b>입니다
+      (2026-10-31 발효본, 2026-12-16 확인). 제4항이 보류 사유 일곱 가지를 열거합니다.
+      실제 내 건의 사유는 약관 문구가 아니라 <b>WING 보류목록에 찍힌 문구</b>가 1차 기준입니다.
+    </p>
+    <div class="tablewrap" id="hold7">
+      <table>
+        <thead><tr><th>호</th><th>지급보류 사유(약관 제8조 제4항)</th><th>기한 · 풀리는 조건</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>구매자가 신용카드로 결제했고 이의 제기 등으로 <b>신용카드 부당 사용이 의심</b>되는 거래</td><td><b>최대 60일</b> 보류 가능. 유효성 확인 자료 제출 → 확인되면 지급</td></tr>
+          <tr><td>2</td><td>제3자의 <b>가압류·압류·추심</b> 등 법원 명령에 따른 정당한 권리로 보류 요청</td><td>요청 철회 또는 정당한 채권자에게 채무 제공 시까지, <b>해당 금액 상당액 일부</b></td></tr>
+          <tr><td>3</td><td><b>지급 불능·거래정지·회생·파산</b> 절차 개시</td><td>소명 미제출·불충분 시 원인 소멸 시까지</td></tr>
+          <tr><td>4</td><td>법률·규정, 약관, 서비스 T&amp;C, 이용정책 <b>위반</b></td><td>7일 내 소명. 미제출·불충분 시 원인 소멸 시까지</td></tr>
+          <tr><td>5</td><td>타인 권리 침해로 <b>정부 기관·제3자의 행정 행위·조사·민원</b> 발생</td><td>7일 내 소명. 미제출·불충분 시 원인 소멸 시까지</td></tr>
+          <tr><td>6</td><td><b>판매 부적합 상품</b> 판매 확인, 또는 이의제기·분쟁으로 <b>환불·교환의 객관적으로 명백한 사유</b></td><td>7일 내 소명. 미제출·불충분 시 원인 소멸 시까지</td></tr>
+          <tr><td>7</td><td>제1~6호에 준하는 합리적 사유</td><td>7일 내 소명. 미제출·불충분 시 원인 소멸 시까지</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>7일 소명 — 보류에서 판매자가 통제할 수 있는 변수</h3>
+    <p>
+      약관 제8조 제5항은 회사가 보류 조치를 하면 <b>취지와 사유를 통지</b>하고, 이용자는 <b>통지 후 7일 이내</b>에
+      관련 설명 자료를 제출하도록 정합니다. 불가피한 사유로 회사가 이용자의 기간 연장 요청에 동의하면 그 기간이 적용됩니다.
+      제6항은 <b>7일 안에 자료를 내지 않거나 낸 자료가 합법성을 뒷받침하기에 충분하지 않으면
+      원인이 소멸될 때까지 보류를 계속할 수 있다</b>고 정합니다. 그래서 보류를 받으면 기간을 세기보다
+      <b>7일 안에 무엇을 낼지</b>가 먼저입니다.
+    </p>
+    <p>
+      WING 도움말 「정산보류」를 인용한 2차 정리(실무팩, 2026-11-25 갱신)는 보류 상황을 네 가지로 묶고,
+      <b>“재제출하신 자료가 적절하다면, 제출일로부터 가장 가까운 지급액에 보류액을 지급합니다”</b>라고 안내한다고 전합니다.
+      며칠 안에 풀린다는 공식 기한은 확인되지 않았습니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>보류 상황(윙 도움말 정리 · 2차)</th><th>무엇을 보나</th><th>조치</th></tr></thead>
+        <tbody>
+          <tr><td><b>계좌오류 · 이체오류</b></td><td>사업자 대표자명과 정산계좌 <b>예금주 일치</b> 여부, 휴면·정지 계좌 여부</td><td>은행에 계좌 상태 확인 → 계좌 정정·증빙 제출</td></tr>
+          <tr><td><b>이체 오류</b></td><td>법적제한계좌, 해지·휴면·정지, 입금불가 계좌 등 은행 단 이체 실패</td><td>계좌 상태 해소 후 정산 계좌 재등록</td></tr>
+          <tr><td><b>서비스불가</b></td><td>법령·약관·고객서비스처리기준 등 이용정책 위반, 부도</td><td>통지 사유 소명·시정. 계정 제재가 먼저인지 구분</td></tr>
+          <tr><td><b>기타</b></td><td>법원·건강보험공단 <b>압류</b>, 그 밖의 보류 사유</td><td>압류 해제·채무 관계 정리 후 문의</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><b>고객확인제도(특정금융정보법)</b> — 쿠팡 공지(2024-03-22)는 입점 판매자 모두 <b>쿠팡페이 고객확인제도 정보등록</b>을 이행해야 하고, 기한 내 미이행 시 <b>정산 보류 등 조치</b>가 이루어질 수 있다고 안내합니다. 고객확인 완료 후에도 위험도에 따라 주기적(1~3년) 재이행 대상입니다.</li>
+      <li><b>폐업 이후 판매분</b> — 약관 제9조 제2항은 폐업한 판매자의 판매를 금지하고, <b>폐업 이후 판매한 상품의 판매대금은 정산해 주지 않습니다</b>.</li>
+      <li><b>장기 배송지연 건</b> — 약관 제9조 제7항은 장기 배송지연 건을 배송완료로 간주해 주문을 종료할 수 있고, <b>추후 환불 요청에 대비해 일정 기간 판매대금 정산을 보류</b>할 수 있다고 정합니다.</li>
+    </ul>
+    <div class="warn">
+      <b>“세금계산서 미발행 = 지급보류”라는 공식 문구는 확인되지 않았습니다</b>
+      약관 제8조 제4항과 윙 도움말의 보류 상황 목록에는 세금계산서가 보류 사유로 적혀 있지 않습니다.
+      세금계산서가 나오는 자리는 다른 곳입니다 — <strong>광고비 세금계산서는 발행 3일 후 정산금에서 차감</strong>되고,
+      <strong>로켓배송은 서플라이어 허브의 역발행 세금계산서 승인 절차</strong>가 따로 있습니다.
+      계정에 세금계산서 관련 안내가 떴다면 그 문구를 기준으로 문의하세요.
+    </div>
+    <div class="note">
+      <b>60일과 180일은 서로 다른 층입니다</b>
+      약관의 <strong>60일</strong>은 신용카드 부당 사용 의심 거래 <em>하나에만</em> 붙는 상한입니다.
+      가품·상표권 침해·사기 등 불법행위 대금 보류는 2025년 8월 별도 윙 공지에서 <strong>최대 180일, 연장 가능</strong>으로 안내됐다고 2차 정리(실무팩)가 전합니다.
+      현행 약관 본문에 일반적인 180일 조항은 없으므로, 통지에 적힌 사유·기한이 본인 건의 기준입니다.
+    </div>
+
+    <h2 id="minus">4. 0원·마이너스 정산은 공제금액(F)에서 갈립니다</h2>
+    <p>
+      매출이 있는데 최종지급액이 <b>0원</b>이거나 <b>마이너스</b>로 찍히는 자리는 대개
+      <b>지급액(D) + 보류(해제)금액(E) − 공제금액(F)</b>에서 F가 D보다 커진 회차입니다.
+      F 안에 들어오는 줄은 아래 다섯 갈래이고, 2차 정리 기준으로 환불이 매출보다 큰 회차에도 마이너스 매출 줄이 생깁니다.
+    </p>
+    <div class="tablewrap" id="minus5">
+      <table>
+        <thead><tr><th>공제 줄</th><th>무엇인가</th><th>확인 위치 · 주의</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>① 광고비 상계</b></td>
+            <td>쿠팡 광고비를 판매 정산 금액에서 <b>자동 차감</b>하는 후불제. 매출·반품·취소 여부와 무관하게 발생</td>
+            <td>광고센터 &gt; 광고 보고서 &gt; <b>광고비 정산 보고서</b>(일별·월별). 별도 설정이 없으면 월별 정산, <b>세금계산서 발행 3일 후 차감</b>. 정산금 초과분은 기본적으로 <b>다음 정산일 자동 차감</b></td>
+          </tr>
+          <tr>
+            <td><b>② 정산차감</b></td>
+            <td>고객 요청으로 쿠팡이 직접 환불·보상한 금액, 매출 취소 등(2차 정리). 최종액·월정산에서 공제</td>
+            <td>WING 매출내역 &gt; <b>정산차감액 상세</b>에서 주문번호로 확인</td>
+          </tr>
+          <tr>
+            <td><b>③ 전주채권</b></td>
+            <td>공식 API 정의: <b>전주에 발생한 손실 관련 차감액</b>. 지난주 환불이 매출보다 크면 가장 빠른 지급일부터 차감(2차)</td>
+            <td>주정산 회차의 공제금액(F) 줄. 매출내역 상세에서 지난주 반품·환불과 짝지어 봄</td>
+          </tr>
+          <tr>
+            <td><b>④ 판매자서비스이용료</b></td>
+            <td>배송비를 제외한 월 매출 100만 원 이상이면 월 1회 55,000원(부가세 포함). 가전·디지털 별도 기준은 공식 확인 필요</td>
+            <td>주정산은 최종액 지급 때, 월정산은 월정산 지급 때 차감된다는 정리(2차)</td>
+          </tr>
+          <tr>
+            <td><b>⑤ 로켓그로스 추가 상계·물류비</b></td>
+            <td><b>추가 상계금액</b>(광고비·밀크런 이용액·정산차감 등) + <b>풀필먼트서비스 비용</b>(입출고·배송·보관·반품). “다음 정산으로 이월”·“지난 정산 미납 비용” 줄도 있음</td>
+            <td>WING 로켓그로스 정산 리포트 상세. 물류비 4종·단가 구조는 <a href="/guides/coupang-rocketgrowth-settlement.html" data-goatcounter-click="guide-coupang-hold/rocketgrowth-guide" data-goatcounter-title="쿠팡 로켓그로스 정산 — 70%만 들어오는 이유와 물류비 4종 대조 순서">로켓그로스 정산 가이드</a>에 따로 정리</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <b>빠른정산·선정산을 쓴다면</b>
+      미리 받은 정산금의 상계가 차감 줄에 붙을 수 있습니다(2차 정리 — 매출채권 팩토링 상계 등).
+      빠른정산 이용분을 따로 분리해 두지 않으면, 이번 회차 차감이 실제보다 과해 보입니다.
+      내 계정에 어떤 빠른정산 상품을 쓰고 있는지부터 확인하세요.
+    </div>
+    <div class="warn">
+      <b>광고비는 “발생한 달”과 “차감된 회차”가 다를 수 있습니다</b>
+      광고비는 매출·반품·취소와 무관하게 발생하고, 정산금에서 자동 차감된 뒤 초과분은 다음 정산일로 넘어갑니다.
+      그래서 지난달 광고비 세금계산서분이 이번 회차에 한꺼번에 빠지기도 합니다.
+      <strong>이미 차감된 광고비를 마진표에서 또 빼면</strong> 손익이 실제보다 나쁘게 보입니다.
+    </div>
+    <p>
+      <b>0원이면 다음 회차로 이월됩니다.</b> 지급액보다 공제금액이 크면 이 회차 지급은 0원이 되고,
+      남은 차감은 다음 정산에서 이어집니다(2차 정리, 광고비 초과분의 공식 안내와 같은 구조).
+      다음 회차 매출 상세내역의 공제금액(F)에서 이월된 금액을 확인하세요.
+    </p>
+
+    <h2 id="recon">5. 광고비·반품비·물류비 차감, 이렇게 대조합니다</h2>
+    <p>
+      “어느 보고서의 어떤 숫자와 맞춰 보는가”만 정해 두면 오래 걸리지 않습니다.
+      열 이름을 맞추는 표와 엑셀 수식은 <a href="/guides/coupang-settlement-check.html" data-goatcounter-click="guide-coupang-hold/settlement-check-guide" data-goatcounter-title="쿠팡 정산서·주문내역서 대조 — 열 맞추기 표와 차액 수식, 10줄 예시">쿠팡 정산서·주문내역서 대조 가이드</a>에 있으니,
+      여기서는 차감 항목별 출처와 기준만 봅니다.
+    </p>
+    <div class="tablewrap" id="recon">
+      <table>
+        <thead><tr><th>차감 항목</th><th>맞출 보고서·화면</th><th>맞추는 기준</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>광고비</b></td>
+            <td>광고센터 &gt; 광고 보고서 &gt; <b>광고비 정산 보고서</b> 일별·월별</td>
+            <td><b>집행일이 아니라 차감된 회차·세금계산서</b>로 맞춤. 프로모션 지원금은 별도 표시. 월별 보고서가 정산 회차의 광고비 줄과 같은 크기인지 비교</td>
+          </tr>
+          <tr>
+            <td><b>반품 · 취소</b></td>
+            <td>WING 매출내역 &gt; 정산차감액 상세, 주문별 상세 다운로드</td>
+            <td>구매확정 <b>전</b> 반품은 매출에 잡히지 않아 차감 줄에도 없음. <b>지급 뒤</b> 취소·환불은 다음 정산 차감(전주채권 등)·정산차감으로 잡힘. 주문번호로 한 줄씩</td>
+          </tr>
+          <tr>
+            <td><b>판매자서비스이용료</b></td>
+            <td>매출 상세내역 &gt; 공제금액(F)</td>
+            <td>주정산은 최종액 지급 회차에 한 번, 월정산은 월정산 회차에. 회차마다 중복으로 보이지 않는지</td>
+          </tr>
+          <tr>
+            <td><b>로켓그로스 물류비</b></td>
+            <td>로켓그로스 정산 리포트 &gt; 풀필먼트서비스 비용</td>
+            <td>입출고·배송·보관·반품(회수·재입고)·반출. <b>VAT 별도</b>, “다음 정산으로 이월”·“지난 정산 미납 비용” 줄 확인</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>차감 대조 6단계</h3>
+    <ol class="flow">
+      <li><b>회차 성격부터 표시합니다</b> 정산현황의 정산유형·지급비율로 이 회차가 주정산 70%인지, 최종액 30%인지, 월정산 100%인지, 로켓그로스 회차인지 가립니다.</li>
+      <li><b>최종지급액을 D+E−F로 검산합니다</b> 매출 상세내역에서 지급액(D)·보류(해제)금액(E)·공제금액(F)을 읽고, 실제 통장 입금액과 같은지 봅니다.</li>
+      <li><b>공제금액(F) 줄 이름을 그대로 적습니다</b> 판매자서비스이용료·정산차감·전주채권(·광고비) 중 무엇이 얼마인지 화면에 찍힌 이름대로 옮깁니다.</li>
+      <li><b>광고비는 광고비 정산 보고서와 맞춥니다</b> 월별 보고서의 청구액과 차감된 회차의 금액이 같은지, 초과분이 다음 회차로 넘어갔는지 확인합니다.</li>
+      <li><b>반품·취소는 주문번호로 되짚습니다</b> 매출내역의 정산차감액 상세와 주문별 상세 파일에서 같은 주문이 서로 다른 줄에 두 번 빠지지 않았는지 봅니다.</li>
+      <li><b>설명되지 않는 금액만 문의합니다</b> 회차·정산일·최종지급액·공제 줄 이름·확인한 보고서와 금액을 적어 판매자센터에 문의합니다.</li>
+    </ol>
+    <div class="note">
+      같은 반품이 서로 다른 줄(주정산 차감과 정산차감, 로켓그로스의 반품 회수비와 재입고비)에 각각 마이너스로 찍혔다면 이중 차감을 의심합니다.
+      반품번호·주문번호로 두 줄을 맞춰 보고, 같은 건이면 금액·일자와 함께 문의하세요.
+      이중 차감 사례는 <a href="/guides/coupang-settlement-check.html" data-goatcounter-click="guide-coupang-hold/dup-check" data-goatcounter-title="쿠팡 정산서·주문내역서 대조 — 열 맞추기 표와 차액 수식, 10줄 예시">정산서 대조 가이드</a>의 10줄 예시에서도 다룹니다.
+    </div>
+
+    <h2 id="example">6. 가상 예시 — 같은 정산대상액에서 435,000원 · 0원 · 680,000원</h2>
+    <p>
+      아래는 이해를 돕기 위한 <b>가상 예시</b>입니다. 회차·금액·날짜는 모두 만들어 낸 값이고,
+      배송비를 제외한 월 매출이 100만 원 이상이라 판매자서비스이용료 55,000원이 붙는 달,
+      주정산 70% 회차, 보류 해제 0원이라고 가정했습니다.
+      공식은 쿠팡 Open API 문서의 최종지급액 공식(D+E−F)을 그대로 씁니다.
+    </p>
+
+    <h3>예시 A — 정상 회차: 700,000 − 265,000 = 435,000원</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>항목</th><th class="num">금액</th><th>계산 · 보는 곳</th></tr></thead>
+        <tbody>
+          <tr><td>정산대상액(C)</td><td class="num">1,000,000</td><td>총판매액 − 판매수수료</td></tr>
+          <tr><td>지급액(D) · 주정산 70%</td><td class="num">700,000</td><td>1,000,000 × 70%. 나머지 30% 300,000은 최종액정산(유보)</td></tr>
+          <tr><td>보류(해제)금액(E)</td><td class="num">0</td><td>이번 회차에 풀려 합류한 보류액 없음</td></tr>
+          <tr><td>− 판매자서비스이용료</td><td class="num">55,000</td><td>공제금액(F)</td></tr>
+          <tr><td>− 정산차감</td><td class="num">150,000</td><td>공제금액(F)</td></tr>
+          <tr><td>− 전주채권</td><td class="num">60,000</td><td>공제금액(F)</td></tr>
+          <tr><td><b>최종지급액</b> D + E − F</td><td class="num"><b>435,000</b></td><td>700,000 + 0 − 265,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>예시 B — 0원·마이너스 회차: 700,000 − 760,000 = −60,000원</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>항목</th><th class="num">금액</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td>지급액(D) · 주정산 70%</td><td class="num">700,000</td><td>예시 A와 같은 정산대상액</td></tr>
+          <tr><td>− 판매자서비스이용료</td><td class="num">55,000</td><td>공제금액(F)</td></tr>
+          <tr><td>− 정산차감</td><td class="num">280,000</td><td>공제금액(F). 고객 보상·매출 취소가 몰린 달</td></tr>
+          <tr><td>− 전주채권</td><td class="num">425,000</td><td>공제금액(F). 지난주 반품·환불 손실 차감액</td></tr>
+          <tr><td>공제금액(F) 합계</td><td class="num">760,000</td><td>55,000 + 280,000 + 425,000</td></tr>
+          <tr><td><b>최종지급액</b> D + E − F</td><td class="num"><b>0</b> (계산상 −60,000)</td><td>지급은 0원, 60,000원은 다음 정산에서 차감(2차 정리)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      여기서 “마이너스 정산”은 손실이 새로 난 것이 아니라 <b>이번 회차에 받을 돈보다 차감이 60,000원 컸다</b>는 뜻입니다.
+      다음 회차 매출 상세내역의 공제금액(F)에서 이월된 차감이 잡힙니다.
+      정산차감 280,000원·전주채권 425,000원이 각각 어느 주문인지는 매출내역의 정산차감액 상세에서 주문번호로 확인합니다.
+    </p>
+
+    <h3>예시 C — 보류가 풀려 합류한 회차: 500,000 + 300,000 − 120,000 = 680,000원</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>항목</th><th class="num">금액</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td>지급액(D)</td><td class="num">500,000</td><td>이번 회차 정산대상액의 지급 비율분</td></tr>
+          <tr><td>+ 보류(해제)금액(E)</td><td class="num">300,000</td><td>보류목록에 있던 금액이 해제돼 이번 지급에 합류</td></tr>
+          <tr><td>− 공제금액(F)</td><td class="num">120,000</td><td>판매자서비스이용료·정산차감 등</td></tr>
+          <tr><td><b>최종지급액</b></td><td class="num"><b>680,000</b></td><td>500,000 + 300,000 − 120,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      통장 입금이 예상보다 <b>크다면</b> 이렇게 지난 보류분이 E 자리에 합류했을 수 있고,
+      <b>적다면</b> 공제금액(F) 쪽을 먼저 봅니다.
+    </p>
+
+    <h3 id="example-rg">예시 D — 로켓그로스 회차 0원 (짧게)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>리포트 칸</th><th class="num">금액</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td>지급액(70% 또는 100%)</td><td class="num">420,000</td><td>회차 지급 비율 반영</td></tr>
+          <tr><td>− 추가 상계금액</td><td class="num">310,000</td><td>광고비 250,000 + 밀크런 60,000 (가정)</td></tr>
+          <tr><td>− 풀필먼트서비스 비용</td><td class="num">180,000</td><td>입출고·배송·보관·반품 (+VAT)</td></tr>
+          <tr><td><b>최종지급액</b></td><td class="num"><b>0</b> (계산상 −70,000)</td><td>420,000 − 310,000 − 180,000. 70,000원 다음 정산 이월</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tip">
+      <b>이 예시에서 배우는 것</b>
+      “정산금이 0원·마이너스”일 때는 금액을 다시 계산하기 전에 <strong>지급액(D)·보류해제(E)·공제금액(F)</strong> 세 칸만 읽으면 됩니다.
+      네 예시 모두 <strong>D + E − F</strong> 하나로 설명되고, 차액은 광고비·정산차감·전주채권·물류비 중 어느 줄인지로 좁혀집니다.
+    </div>
+
+    <h2 id="checklist">7. 원인별 체크리스트와 지급보류 7단계</h2>
+    <p>
+      화면에서 보이는 모습별로 먼저 볼 곳을 정리했습니다. 위에서부터 확인하고, 해당되면 그 줄의 조치만 하면 됩니다.
+    </p>
+    <div class="tablewrap" id="symptom">
+      <table>
+        <thead><tr><th>화면에서 보이는 모습</th><th>먼저 볼 곳</th><th>할 일</th></tr></thead>
+        <tbody>
+          <tr><td>정산일이 지났는데 입금이 아예 없다</td><td>정산현황 정산상태 <code>정산보류</code>, 정산 &gt; 보류목록</td><td>사유 문구 확인 → 사유별 조치. 보류가 아니면 정산일·구매확정부터 확인</td></tr>
+          <tr><td>보류 사유가 계좌오류·이체오류</td><td>대표자명과 정산계좌 예금주, 휴면·정지 계좌</td><td>은행에 계좌 상태 확인 → 사업자 정보·계좌 정정 후 증빙 제출</td></tr>
+          <tr><td>“고객확인제도” 안내가 떴다</td><td>쿠팡페이 고객확인제도 등록 상태</td><td>기한 내 정보·서류 등록(미이행 시 정산 보류 등 조치 안내)</td></tr>
+          <tr><td>매출은 있는데 정산금이 0원</td><td>매출 상세내역 공제금액(F)</td><td>판매자서비스이용료·정산차감·전주채권을 차례로 확인. 광고비는 광고비 정산 보고서와 대조</td></tr>
+          <tr><td>정산금이 마이너스로 찍혔다</td><td>D − F, 환불 매출</td><td>차감이 지급액보다 큰 회차인지 확인. 남은 차감은 다음 회차 공제 줄에서 확인</td></tr>
+          <tr><td>예상보다 30% 적다</td><td>정산현황 정산유형·지급비율</td><td>주정산이면 나머지 30%는 최종액정산(유보). 달력에 지급일 표시</td></tr>
+          <tr><td>로켓그로스가 0원</td><td>추가 상계금액·풀필먼트서비스 비용·이월 줄</td><td>광고비·밀크런·반품비·보관비와 “다음 정산으로 이월” 확인</td></tr>
+          <tr><td>광고비가 생각보다 크다</td><td>광고센터 &gt; 광고비 정산 보고서 월별</td><td>집행 기간·프로모션 지원금·초과분 이월 확인. 차감된 광고비를 마진에서 또 빼지 않기</td></tr>
+          <tr><td>같은 반품이 두 줄에 빠졌다</td><td>매출내역 &gt; 정산차감액 상세, 주문번호</td><td>같은 건이면 금액·일자와 함께 판매자센터 문의</td></tr>
+          <tr><td>법원·건강보험공단 압류 표시</td><td>보류목록 사유</td><td>압류 해제·채무 관계 정리 후 문의(금액 상당액만 보류)</td></tr>
+          <tr><td>가품·상표권·사기 등 통지</td><td>통지에 적힌 사유·기한</td><td><b>통지 후 7일 안에</b> 소명 자료 제출. 기한 연장이 필요하면 요청</td></tr>
+          <tr><td>신용카드 부정 사용 의심 알림</td><td>통지 사유</td><td>거래 유효성 확인 자료 제출. 확인되면 지급(최대 60일 보류)</td></tr>
+          <tr><td>주문이 어디에도 안 보인다</td><td>구매확정 여부(배송완료 후 자동 확정)</td><td>아직 정산 전. 확정되면 다음 정산 회차로 올라옴</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>지급보류가 떴을 때 7단계</h3>
+    <ol class="flow">
+      <li><b>사유 문구를 그대로 옮깁니다</b> 정산 &gt; 보류목록의 보류내용 열과 정산현황 정산상태 <code>정산보류</code> 화면에서 사유·처리일·금액을 적습니다.</li>
+      <li><b>사유 성격을 가릅니다</b> 계좌·이체·압류 계열인지, 정책 위반·분쟁·조사 계열인지, 신용카드 의심 거래인지 나눕니다. 준비물이 달라집니다.</li>
+      <li><b>통지일과 7일 기한을 확인합니다</b> 통지 메일·WING 알림의 사유와 제출 기한을 적습니다. 기간이 모자라면 연장 요청을 먼저 합니다.</li>
+      <li><b>계좌 계열이면 정보부터 대조합니다</b> 사업자 대표자명과 정산계좌 예금주가 같은지, 계좌가 휴면·정지·입금불가 상태가 아닌지 은행에 확인합니다.</li>
+      <li><b>요청 자료 목록을 받아 맞춰 제출합니다</b> 사유가 모호하면 판매자센터 문의로 필요 자료를 확인한 뒤, 요구 목록에 맞춰 제출합니다.</li>
+      <li><b>다음 지급 회차의 E 자리를 확인합니다</b> 보류가 해제되면 최종지급액의 <b>보류(해제)금액(E)</b>에 합류합니다. 통장 입금액과 맞춰 봅니다.</li>
+      <li><b>해제되지 않으면 처리 내역을 정리해 다시 문의합니다</b> 사유·제출일·제출 자료·회차·금액을 한 번에 적어 판매자센터에 문의합니다.</li>
+    </ol>
+
+    <h2 id="mistake">8. 자주 하는 실수 6가지</h2>
+    <div class="tablewrap" id="mistake">
+      <table>
+        <thead><tr><th>실수</th><th>결과</th><th>바로잡는 법</th></tr></thead>
+        <tbody>
+          <tr><td>주정산 30% 유보를 지급보류로 착각</td><td>없는 문제를 쫓음</td><td>최종액정산(RESERVE)은 기다리면 지급. 보류는 보류목록 사유가 있을 때</td></tr>
+          <tr><td>보류 사유를 모른 채 며칠 기다림</td><td>지급일을 놓침</td><td>정산 예정일 다음 날 보류목록부터 연다</td></tr>
+          <tr><td>통지 후 7일 소명 기한을 넘김</td><td>원인 소멸까지 보류 지속</td><td>기한 안에 자료 제출, 부족하면 연장 요청</td></tr>
+          <tr><td>보류액(E)을 빼는 항목으로 착각</td><td>최종지급액 계산이 반대</td><td>최종지급액 = 지급액 + 보류(해제) − 공제금액</td></tr>
+          <tr><td>광고비 집행 기간 = 차감 회차로 기대</td><td>이번 회차 차감을 오류로 오해</td><td>세금계산서 발행 3일 후 차감·초과분 다음 정산일 이월 확인</td></tr>
+          <tr><td>이미 차감된 광고비를 마진에서 또 뺌</td><td>손익이 실제보다 나쁨</td><td>정산금에서 빠진 광고비는 마진표에서 한 번만 반영</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="free">9. 오늘 10분 — 무료로 확인하는 순서</h2>
+    <p>
+      아래 도구는 <b>파일을 서버로 보내지 않고</b> 브라우저 안에서만 계산하는 무료 체험과,
+      파일 앞 10줄로 결과 1쪽을 받아 보는 무료 대조입니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>도구</th><th>무엇을 해 주나</th><th>한계</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/try.html#orders" data-goatcounter-click="guide-coupang-hold/try" data-goatcounter-title="내 파일로 무료 체험 — 주문·정산 대조">내 파일로 무료 체험</a></td><td>가상 샘플로 주문·정산 대조 결과(확인 필요 건수·차액)를 화면에서 확인</td><td>샘플 데이터. 내 파일 구조와 다를 수 있음</td></tr>
+          <tr><td><a href="/diagnose.html" data-goatcounter-click="guide-coupang-hold/diagnose" data-goatcounter-title="무료 진단 — 내 파일 1개로 결과물 1장">무료 진단 1장</a></td><td>주문·정산 파일 1개와 한 줄 상황으로 진단 리포트 1쪽</td><td>1인 1회·하루 3건. 7일 이내 파기</td></tr>
+          <tr><td><a href="/#free10" data-goatcounter-click="guide-coupang-hold/free10" data-goatcounter-title="앞 10줄 무료 대조 — 결과 1쪽">앞 10줄 무료 대조</a></td><td>주문·정산서 앞 10줄만 보내면 안 맞는 줄과 차액을 1쪽으로 정리(무료·1인 1회·영업일 하루)</td><td>이름·연락처·주소는 가려서 보내도 됨</td></tr>
+          <tr><td><a href="/checklist.html" data-goatcounter-click="guide-coupang-hold/checklist" data-goatcounter-title="무료 체크리스트 — 월말 주문·정산 점검">무료 체크리스트</a></td><td>월말 주문·정산 점검 6항목을 인쇄해 쓰는 양식</td><td>점검표일 뿐, 파일 대조는 직접</td></tr>
+          <tr><td><a href="/guides/coupang-settlement-check.html" data-goatcounter-click="guide-coupang-hold/settlement-check-guide2" data-goatcounter-title="쿠팡 정산서·주문내역서 대조 — 열 맞추기 표와 차액 수식">정산서·주문내역서 대조</a></td><td>WING 두 파일의 핵심 열 7개 매칭, XLOOKUP·FILTER 수식, 10줄 가상 예시</td><td>열과 수식 중심. 보류·차감 원인은 이 글</td></tr>
+          <tr><td><a href="/guides/coupang-rocketgrowth-settlement.html" data-goatcounter-click="guide-coupang-hold/rocketgrowth-guide2" data-goatcounter-title="쿠팡 로켓그로스 정산 — 70%만 들어오는 이유와 물류비 4종 대조 순서">로켓그로스 정산</a></td><td>정산 주기(20영업일)·물류비 4종+VAT 한 건 계산·5열 대조</td><td>로켓그로스 전용. WING 정산은 이 글</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cta">
+      <div class="eyebrow">무료 체험 · 무료 진단 · 파일 상품</div>
+      <h3>0원·마이너스 회차의 차감 줄부터 파일로 대조하세요</h3>
+      <p>
+        주문 내역과 정산서의 앞 10줄만 보내주시면 <b>안 맞는 줄과 차액</b>을 먼저 1쪽으로 보여 드립니다(무료·1인 1회·영업일 하루).
+        파일 전체를 직접 돌려보고 싶으면 아래 엑셀 상품을, 쿠팡 정산서 대조 세팅이 필요하면 크몽 49,000원 상품을 확인하세요.
+      </p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>상품</th><th class="num">가격</th><th>무엇을 받나</th><th>결제</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>정산 대조 시트</b> <span class="tag">단품</span></td>
+              <td class="num">9,900원</td>
+              <td>엑셀 1개(주문 60건·정산 80줄 대조) + 1쪽 사용설명. 매크로·설치 없음</td>
+              <td><a href="https://ctee.kr/item/store/125387" target="_blank" rel="noopener" data-goatcounter-click="guide-coupang-hold/mini-ctee" data-goatcounter-title="정산 대조 시트 9,900원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/iZoRGdg" target="_blank" rel="noopener" data-goatcounter-click="guide-coupang-hold/mini-littly" data-goatcounter-title="정산 대조 시트 9,900원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>완성본 키트</b> <span class="tag">엑셀 2종 + PDF</span></td>
+              <td class="num">19,000원</td>
+              <td>완성 엑셀 2종(주문·정산 대조 7시트·수식 500행 / 마진·ROAS 7시트·상품 80개) + 세팅 가이드 PDF 5쪽 + 체크리스트 12항목</td>
+              <td><a href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="guide-coupang-hold/kit-ctee" data-goatcounter-title="완성본 키트 19,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice" target="_blank" rel="noopener" data-goatcounter-click="guide-coupang-hold/kit-littly" data-goatcounter-title="완성본 키트 19,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>쿠팡 정산 대조</b> <span class="tag g">세팅</span></td>
+              <td class="num">49,000원</td>
+              <td>쿠팡 정산서 한 곳만 보고 미정산·차액·수수료 과다를 뽑음. 결제 확인 후 영업일 2일</td>
+              <td><a href="https://kmong.com/gig/908254" target="_blank" rel="noopener" data-goatcounter-click="guide-coupang-hold/kmong-908254" data-goatcounter-title="크몽 — 쿠팡 정산 대조 49,000원">크몽</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btns">
+        <a class="btn p" href="/#free10" data-goatcounter-click="guide-coupang-hold/free10-cta" data-goatcounter-title="하단 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a>
+        <a class="btn s" href="/try.html#orders" data-goatcounter-click="guide-coupang-hold/try-cta" data-goatcounter-title="하단 — 내 파일로 무료 체험">내 파일로 무료 체험</a>
+        <a class="btn s" href="/diagnose.html" data-goatcounter-click="guide-coupang-hold/diagnose-cta" data-goatcounter-title="하단 — 무료 진단 1장">무료 진단 1장</a>
+        <a class="btn s" href="https://kmong.com/gig/908254" target="_blank" rel="noopener" data-goatcounter-click="guide-coupang-hold/kmong-cta" data-goatcounter-title="하단 — 크몽 쿠팡 정산 대조 49,000원">쿠팡 정산 대조 — 크몽 49,000원</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        위 금액은 모두 부가세 포함입니다. 엑셀 상품은 크티·리틀리에서 카드 결제 후 바로 내려받고,
+        크몽 49,000원 상품은 결제 확인 후 영업일 2일·범위 안 수정 1회입니다.
+        쿠팡 계정 로그인 정보는 받지 않고 내려받은 파일만 다룹니다. 로켓그로스는 별도 상담입니다. 정산·세무 판단을 대신하지 않습니다.
+      </p>
+    </div>
+
+    <h2 id="faq">10. 자주 묻는 질문</h2>
+    <details>
+      <summary>쿠팡 정산금이 0원으로 떴는데 매출은 있습니다. 왜인가요?</summary>
+      <p>지급액보다 그 회차에 빠지는 공제금액이 크면 최종지급액이 0원이 됩니다. 매출 상세내역의 공제금액에서 판매자서비스이용료·정산차감·전주채권을 차례로 확인하고, 광고비를 쓰고 있다면 광고센터의 광고비 정산 보고서와 차감 회차를 맞춰 보세요. 로켓그로스라면 추가 상계금액(광고비·밀크런·정산차감)과 풀필먼트서비스 비용을 봅니다. 차감이 더 큰 경우 남은 금액은 다음 정산으로 넘어갑니다.</p>
+    </details>
+    <details>
+      <summary>정산금이 마이너스로 찍혔습니다. 손해를 본 건가요?</summary>
+      <p>먼저 공제금액(F)이 지급액(D)보다 큰 회차인지 확인하세요. 광고비·정산차감·전주채권이 이번 지급액보다 크면 최종지급액이 마이너스가 되고 지급은 0원, 남은 차감은 다음 정산으로 이월됩니다. 환불이 매출보다 큰 회차에도 마이너스 줄이 생깁니다. 어느 줄 때문인지 매출 상세내역과 정산차감액 상세에서 확인하면 됩니다.</p>
+    </details>
+    <details>
+      <summary>쿠팡 지급보류는 어디서 확인하나요?</summary>
+      <p>WING의 정산 &gt; 정산현황에서 정산상태 필터를 정산보류로 두고 조회하거나, 정산 &gt; 보류목록의 보류내용 열에서 사유를 확인합니다. 정산현황은 전일 기준으로 갱신된다는 정리가 있으니, 당일 변동은 보류목록을 함께 봅니다. 메뉴 이름과 필터 구성은 개편될 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>쿠팡 지급보류는 언제 풀리나요?</summary>
+      <p>사유가 해소되고 요청한 자료를 제출하면, 자료가 적절한 경우 제출일로부터 가장 가까운 지급액에 보류액이 합류합니다. 윙 도움말을 인용한 정리에서 확인한 문구이고, 며칠 안에 풀린다는 공식 기한은 없습니다. 보류 통지를 받았다면 통지 후 7일 안에 설명 자료를 내야 하고, 내지 않거나 부족하면 원인이 없어질 때까지 보류가 이어집니다.</p>
+    </details>
+    <details>
+      <summary>보류 통지 후 7일이 지났습니다. 이제 늦었나요?</summary>
+      <p>약관은 7일 안에 자료를 내지 않거나 제출 자료가 충분하지 않으면 원인이 소멸될 때까지 보류를 계속할 수 있다고 정합니다. 기한이 지났어도 사유를 해소하는 자료를 준비해 제출하는 편이 낫고, 기간이 필요하면 불가피한 사유를 들어 연장 요청을 할 수 있습니다. 개별 판단은 WING 문의와 통지 내용을 기준으로 하세요.</p>
+    </details>
+    <details>
+      <summary>주정산 나머지 30%도 보류인가요?</summary>
+      <p>아닙니다. 주정산은 정산 대상 금액의 70%를 먼저 지급하고 나머지 30%는 환불 등에 대비해 보관했다가 월 단위로 합산해 지급하는 정상 구조입니다. 쿠팡 Open API도 이 금액을 유보 성격의 최종액으로 부릅니다. 기다리면 지급되는 유보분과, 사유를 해소해야 풀리는 지급보류는 다릅니다.</p>
+    </details>
+    <details>
+      <summary>광고비는 언제 정산금에서 빠지나요?</summary>
+      <p>쿠팡 광고비는 판매 정산 금액에서 자동 차감되는 후불제이고, 별도로 정하지 않으면 월별로 정산됩니다. 세금계산서는 다음 달 영업일 기준 7일 이내 발행되고, 세금계산서 발행 3일 후부터 지급 예정액에서 차감됩니다. 월 광고비가 정산 금액을 넘으면 초과분은 기본적으로 다음 정산일에 자동 차감됩니다. 광고센터의 광고비 정산 보고서에서 일별·월별 내역을 확인하세요.</p>
+    </details>
+    <details>
+      <summary>반품·취소 차감은 어디서 대조하나요?</summary>
+      <p>지급이 끝난 뒤 취소·환불된 건은 다음 정산의 차감 줄에 붙고, 쿠팡이 직접 환불·보상한 금액은 정산차감으로 잡힙니다. WING 매출내역의 정산차감액 상세와 주문별 상세 다운로드에서 주문번호로 확인하고, 같은 반품이 서로 다른 줄에 두 번 빠져 있지 않은지 봅니다. 구매확정 전 반품은 매출에 잡히지 않으므로 차감 줄에도 없습니다.</p>
+    </details>
+    <details>
+      <summary>세금계산서를 못 받았다고 정산이 보류되나요?</summary>
+      <p>WING 마켓플레이스 지급보류 사유를 적은 약관 조항과 윙 도움말 정리에는 세금계산서 미발행이 보류 사유라는 문구가 확인되지 않았습니다. 광고비 세금계산서는 발행 3일 후 정산금에서 차감되고, 로켓배송은 서플라이어 허브의 역발행 세금계산서 승인 절차가 따로 있습니다. 내 계정에 세금계산서 관련 안내가 떴다면 그 문구를 기준으로 판매자센터에 문의하세요.</p>
+    </details>
+
+    <h2 id="source">확인한 공개 자료</h2>
+    <ul class="small">
+      <li>쿠팡 마켓플레이스 정보센터 — 「쿠팡 정산 완전 정복」(주정산 70%·30% 유보 후 월 합산, 월정산 월말부터 영업일 15일 후 100%): <a href="https://marketplace.coupang.com/information-center/salesnews4-20250729" rel="nofollow noopener" target="_blank">salesnews4-20250729</a></li>
+      <li>쿠팡 서비스 이용 약관-사업자용(발효 2026-10-31) — 제6조·제8조 지급 정산 및 유예(보류 사유 7호, 통지 후 7일 소명, 신용카드 의심 거래 최대 60일)·제9조 판매대금의 정산(폐업 후 미정산, 장기 배송지연 간주 보류): <a href="https://m.coupang.com/nm/policies/seller" rel="nofollow noopener" target="_blank">m.coupang.com/nm/policies/seller</a></li>
+      <li>쿠팡 Open API — 지급내역조회(지급액·최종액 유보·보류(해제)금액·정산차감·전주채권·최종지급액 공식 필드 정의): <a href="https://developers-v1.coupangcorp.com/hc/ko/articles/360034152213-%EC%A7%80%EA%B8%89%EB%82%B4%EC%97%AD%EC%A1%B0%ED%9A%8C" rel="nofollow noopener" target="_blank">지급내역조회</a></li>
+      <li>쿠팡 광고 — 광고비 정산 보고서 알아보기(정산 금액 자동 차감, 월별 정산, 익월 영업일 7일 이내 세금계산서 발행, 발행 3일 후 차감, 초과분 다음 정산일 차감, 보고서 위치): <a href="https://ads.coupang.com/analysis/02" rel="nofollow noopener" target="_blank">ads.coupang.com/analysis/02</a> · <a href="https://ads.coupang.com/faq" rel="nofollow noopener" target="_blank">자주 묻는 질문</a></li>
+      <li>쿠팡 공지 — 고객확인제도 이행 안내(2024-03-22, 특정금융정보법상 쿠팡페이 고객확인 미이행 시 정산 보류 등 조치 가능): <a href="https://www.esellers.co.kr/cms/notice/detail/23884?sub_channel=shopping_mall" rel="nofollow noopener" target="_blank">이셀러스 게재본</a></li>
+      <li>쿠팡 로켓그로스 비용·수수료 안내(물류비 항목·VAT 별도): <a href="https://marketplace.coupang.com/rocketgrowth-fee-after-zerocostpromotion" rel="nofollow noopener" target="_blank">로켓그로스 비용/수수료</a></li>
+      <li>참고(2차 정리) — 윙 화면 위치·보류 상황 4유형·보류목록·정산상태 필터·7일 소명·D+E−F 화면 확인: <a href="https://silmupack.com/%ec%bf%a0%ed%8c%a1-%ec%a0%95%ec%82%b0-%eb%b3%b4%eb%a5%98/" rel="nofollow noopener" target="_blank">실무팩 쿠팡 정산 보류</a>, <a href="https://sajangbu.com/blog/coupang-settlement-delay-reasons" rel="nofollow noopener" target="_blank">사장부 정산 보류·지연</a>, <a href="https://marketkok.co.kr/guide/%EC%BF%A0%ED%8C%A1-%EB%A1%9C%EC%BC%93%EA%B7%B8%EB%A1%9C%EC%8A%A4-%EC%A0%95%EC%82%B0-%EC%9C%A0%EB%B3%B4%EA%B8%88" rel="nofollow noopener" target="_blank">마켓콕 로켓그로스 유보금</a>, <a href="https://www.dashpanda.io/blog/coupang-payout-reconciliation" rel="nofollow noopener" target="_blank">대시판다 정산 대사</a></li>
+    </ul>
+
+    <div class="related">
+      <div class="h">실전 가이드 더 보기</div>
+      <div class="rgrid">
+        <a class="rcard" href="/guides/coupang-settlement-check.html"><div class="k">쿠팡 정산</div><div class="t">쿠팡 정산서·주문내역서 대조 — 열 맞추기 표와 차액 수식</div></a>
+        <a class="rcard" href="/guides/coupang-rocketgrowth-settlement.html"><div class="k">로켓그로스</div><div class="t">쿠팡 로켓그로스 정산 — 70%만 들어오는 이유와 물류비 4종 대조 순서</div></a>
+        <a class="rcard" href="/guides/smartstore-settlement-date-gap.html"><div class="k">정산일</div><div class="t">스마트스토어 정산일 — 정산예정금과 입금액이 다른 이유 5가지</div></a>
+        <a class="rcard" href="/guides/coupang-margin-vat.html"><div class="k">마진</div><div class="t">쿠팡 마진율 — 부가세·반품비·광고비 빠뜨리지 않는 순서</div></a>
+        <a class="rcard" href="/guides/return-cost.html"><div class="k">반품</div><div class="t">반품·교환 비용이 새는 곳 5가지</div></a>
+        <a class="rcard" href="/guides/vat-filing-prep.html"><div class="k">부가세</div><div class="t">부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>상호 <b>우아</b></span>
+      <span>대표 <b>함가영</b></span>
+      <span>사업자등록번호 <b>738-05-03771</b></span>
+      <span>문의 <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+      <span>통신판매업 신고 면제(간이과세자)</span>
+    </div>
+    <div>표시된 금액은 부가세 포함 금액입니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
+    <div class="demo-note">
+      <b>이 글의 수치에 대하여</b> — 정산 구조·지급보류 사유·최종지급액 공식·광고비 차감 기준은 2026-12-16에 확인한
+      쿠팡 서비스 이용 약관-사업자용(발효 2026-10-31)·마켓플레이스 정보센터·Open API 문서·쿠팡 광고 안내를 바탕으로 정리한 일반 정보입니다.
+      화면·메뉴·필터·정책은 변경될 수 있고, 계산 예시(1,000,000원·700,000원·435,000원·0원·680,000원·420,000원 등)는
+      조건을 가정한 <b>가상 예시</b>이며 실제 정산 결과가 아닙니다. 회차·금액은 모두 만들어 낸 값입니다.
+      세무·회계·법률 자문이 아닙니다.
+    </div>
+  
+    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p><p class="legal" style="margin:4px 0 0;font-size:12px;opacity:.9"><a href="/labor.html" data-goatcounter-click="foot/labor" data-goatcounter-title="근로 계산기 — 연차·주휴·퇴직금">근로 계산기(연차·주휴·퇴직금)</a></p>
+  
+    <p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
+  </div>
+</footer>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

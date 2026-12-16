@@ -143,7 +143,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "실전 가이드 27편",
+      "name": "실전 가이드 28편",
       "item": "https://no-office-work.github.io/guides/"
     },
     {
@@ -288,6 +288,11 @@
       <div class="st"><div class="n">원인 2</div><div class="t">기준일<br>(결제·확정·정산)</div><div class="d">같은 주문이 서로 다른 달에 잡힙니다. 월 단위 비교가 어긋나는 첫 이유입니다.</div></div>
       <div class="st"><div class="n">원인 3</div><div class="t">차감 항목<br>(수수료·부가세)</div><div class="d">카테고리 요율, 수수료 부가세, 배송비·쿠폰 분담이 각각 따로 빠집니다.</div></div>
       <div class="st"><div class="n">원인 4</div><div class="t">공제·보류<br>(이용료·차감)</div><div class="d">이용료, 정산차감, 전주채권이 회차에 따라 붙습니다. 보류는 풀리면 합류합니다.</div></div>
+    </div>
+    <div class="note">
+      <b>보류·차감으로 0원·마이너스가 뜬 회차라면</b>
+      지급보류 사유 7가지와 통지 후 7일 소명, 최종지급액 D+E−F 검산, 광고비·반품비·물류비 차감 대조는
+      <a href="/guides/coupang-settlement-hold-minus.html" data-goatcounter-click="guide-coupang-settlement/hold-guide" data-goatcounter-title="쿠팡 정산 지급보류·마이너스 정산 — 0원이 뜬 회차에 먼저 볼 곳">쿠팡 정산 지급보류·마이너스 정산 — 0원이 뜬 회차에 먼저 볼 곳</a>에 정리했습니다.
     </div>
 
     <h2 id="wing">3. WING에서 두 파일 꺼내는 경로</h2>
@@ -576,7 +581,7 @@ G2  =IFERROR(VLOOKUP($A2, 정산서!$A:$G, 7, FALSE), "미정산")   ← XLOOKUP
         <a class="rcard" href="/#free10" data-goatcounter-click="guide-coupang-settlement/free10" data-goatcounter-title="무료 10줄 대조 — 결과 1쪽 받기"><div class="k">무료 10줄 대조</div><div class="t">파일 앞 10줄만 보내 결과 1쪽 받기</div></a>
         <a class="rcard" href="/margin.html" data-goatcounter-click="guide-coupang-settlement/margin-calc" data-goatcounter-title="무료 계산기 — 건당 순이익"><div class="k">무료 계산기</div><div class="t">수수료·배송비 넣은 건당 순이익 계산</div></a>
         <a class="rcard" href="/checklist.html" data-goatcounter-click="guide-coupang-settlement/checklist" data-goatcounter-title="무료 체크리스트 — 6항목 점검표"><div class="k">무료 체크리스트</div><div class="t">월말 주문·정산 6항목 점검표</div></a>
-        <a class="rcard" href="/guides/" data-goatcounter-click="guide-coupang-settlement/guides-rcard" data-goatcounter-title="실전 가이드 27편 목록"><div class="k">가이드 목록</div><div class="t">실전 가이드 27편 한 번에 보기</div></a>
+        <a class="rcard" href="/guides/" data-goatcounter-click="guide-coupang-settlement/guides-rcard" data-goatcounter-title="실전 가이드 28편 목록"><div class="k">가이드 목록</div><div class="t">실전 가이드 28편 한 번에 보기</div></a>
       </div>
     </div>
 
@@ -654,6 +659,7 @@ G2  =IFERROR(VLOOKUP($A2, 정산서!$A:$G, 7, FALSE), "미정산")   ← XLOOKUP
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
       <div class="rgrid">
+        <a class="rcard" href="/guides/coupang-settlement-hold-minus.html"><div class="k">지급보류</div><div class="t">쿠팡 정산 지급보류·마이너스 정산 — 0원이 뜬 회차에 먼저 볼 곳</div></a>
         <a class="rcard" href="/guides/margin-settlement.html"><div class="k">정산</div><div class="t">정산 금액이 내 계산과 다른 이유 5가지</div></a>
         <a class="rcard" href="/guides/excel-settlement.html"><div class="k">주문·정산</div><div class="t">주문·정산 엑셀 합칠 때 가장 많이 틀리는 3가지</div></a>
         <a class="rcard" href="/guides/shipping-cost-calculation.html"><div class="k">배송비</div><div class="t">택배비가 계산되는 방식 — 크기·중량·권역</div></a>
