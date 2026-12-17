@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>스마트스토어·쿠팡 반품·취소 정산 차감과 부가세 — 구매확정 전후 4가지 경우</title>
+<meta name="description" content="구매확정 전 취소는 매출이 아니고, 구매확정 후 반품·취소는 반품완료·취소일이 속한 과세기간에서 빠집니다. 스마트스토어 반품배송비 차감과 수수료 환급, 쿠팡 반품 건(REFUND)과 정산차감, 110,000원 한 건이 정산 −102,707원·세금 −9,337원으로 움직이는 검산, 12월 판매·1월 반품이 1월 25일 신고에서 줄지 않는 이유까지 부가가치세법·국세청 예규·판매자센터 도움말로 정리했습니다.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/seller-return-refund-settlement-vat.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="스마트스토어·쿠팡 반품·취소 정산 차감과 부가세 — 구매확정 전후 4가지 경우">
+<meta property="og:description" content="정산은 주문 종료 다음 영업일에, 세금은 구매확정(공급시기)과 반품완료일에 움직입니다. 같은 반품 1건이 정산에서 −102,707원, 세금에서 −9,337원이 되는 계산과 1월 반품이 1월 25일 신고에서 빠지지 않는 이유.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/seller-return-refund-settlement-vat.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="반품·취소 정산 차감과 부가세 — 구매확정 전후 4가지 경우">
+<meta name="twitter:description" content="구매확정 전 취소는 매출 0, 구매확정 후 반품은 반품완료일이 속한 과세기간에서 차감. 반품배송비·수수료 환급·쿠팡 REFUND 건까지 110,000원 한 건으로 검산.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="guide.css">
+<style>
+/* 제목 줄바꿈을 고르게 — 390px에서 마지막 줄에 한 단어만 남는 것을 막는다 */
+header.hero h1{text-wrap:balance}
+br.m{display:none}
+@media(max-width:640px){br.m{display:inline}}
+/* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+/* 표 머리글이 글자 중간에서 끊기지 않게 */
+table th{word-break:keep-all}
+pre{white-space:pre-wrap;word-break:break-word}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "스마트스토어·쿠팡 반품·취소 정산 차감과 부가세 — 구매확정 전후 4가지 경우",
+      "description": "구매확정 전 취소·반품과 구매확정 후 취소·반품을 나눠, 스마트스토어·쿠팡의 정산 차감 구조와 부가세 신고 귀속 과세기간을 부가가치세법 제15조·제29조, 시행령 제70조, 국세청 예규와 판매자센터 도움말로 정리하고 110,000원 한 건을 정산 −102,707원·세금 −9,337원으로 검산한다.",
+      "keywords": "반품 부가세, 취소 부가세 신고, 구매확정 전 취소, 구매확정 후 취소, 반품배송비 정산 차감, 수수료 환급, 환입 수정세금계산서, 세금신고기준일, 쿠팡 매출인식일, 쿠팡 반품 정산차감, 스마트스토어 반품 매출 차감, 12월 판매 1월 반품 부가세, 간이과세 납부면제 반품, 교환 매출, 카드매출 취소 마이너스 신고",
+      "articleSection": "부가세",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "ko-KR",
+      "author": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/seller-return-refund-settlement-vat.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "구매확정 전에 취소된 주문도 부가세 신고에 잡히나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "잡히지 않습니다. 온라인 쇼핑몰은 약관상 구매확정(자동확정) 때가 공급시기라, 구매확정 전에 취소되면 공급 자체가 없었던 것이 되어 매출도 매입도 0입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "구매확정 후 취소는 어느 달 신고에 반영하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "취소가 완료된 날이 속한 과세기간입니다. 카드 매출전표 거래는 수정세금계산서를 발급할 수 없어 신고할 때 과세-신용카드 발행분에서 마이너스로 차감합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "12월에 팔고 1월에 반품되면 1월 25일 신고에서 빠지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "빠지지 않습니다. 반품은 환입된 날이 공급시기여서 그 날이 속한 과세기간, 즉 다음 해 1기 신고에서 차감됩니다. 1월 25일 신고는 12월 구매확정분 그대로 냅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "반품배송비를 고객이 부담하면 매출인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 스마트스토어는 부분취소·반품으로 발생한 배송비 변동금액을 부가세신고 내역의 기타 항목, 즉 기타 매출로 잡습니다. 증빙은 원결제수단으로 카드나 현금영수증이 발급됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "판매자 부담 반품택배비는 어떻게 처리하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "비용입니다. 네이버 지정택배로 수거하면 그 배송운임이 수수료 세금계산서 품목에 포함되어 매입세액으로 공제되고, 직접 결제했다면 운송용역 세금계산서나 카드전표로 공제합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "반품하면 수수료도 돌려받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "구매확정 후 취소는 이미 뺀 수수료가 플러스로 돌아옵니다. 스마트스토어 도움말의 예시도 정산기준금액 마이너스 1,000원에 수수료 플러스 100원으로 계산합니다. 구매확정 전에 끝난 주문은 정산 자체가 없어 수수료가 붙지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "쿠팡은 언제 매출로 잡나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "매출인식일 기준입니다. 구매확정일 또는 배송완료 후 7일 중 먼저 오는 날이고, 매출내역에 주문 건과 반품 건이 각각 나옵니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "쿠팡에서 정산을 받은 뒤 반품이 확정되면요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이미 지급한 금액은 다음 정산에서 차감됩니다. 지급 뒤 취소 완료 건은 주 정산 때, 쿠팡이 직접 환불·보상한 금액은 정산차감으로 최종액·월정산에서 공제됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "교환도 매출을 취소해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 같은 상품으로 바꾸는 교환은 매출이 유지됩니다. 금액이 달라졌다면 차액만 공급가액 변동으로 조정하고, 교환배송비는 쿠팡 정산 대상에서 빠집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세자는 반품을 어떻게 반영하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공급대가에서 뺍니다. 연 공급대가가 4,800만원 근처라면 반품 몇 건으로 납부면제 여부가 바뀌므로, 신고 직전에 반품완료분까지 넣어 합계를 다시 계산해야 합니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://no-office-work.github.io/"},
+        {"@type": "ListItem", "position": 2, "name": "실전 가이드", "item": "https://no-office-work.github.io/guides/"},
+        {"@type": "ListItem", "position": 3, "name": "반품·취소 정산 차감과 부가세(37편)"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="/"><span class="sq">자</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a href="/">홈</a>
+      <a href="/guides/">실전 가이드</a>
+      <a href="/checklist.html">무료 체크리스트</a>
+    </div>
+    <a class="navcta" href="/#apply">상담 신청</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>반품·취소 정산과 부가세</div>
+    <div class="eyebrow" style="margin-top:12px">실전 가이드 · 부가세</div>
+    <h1>반품 한 건,<br class="m"> 정산과 세금에서<br class="m"> 다른 날 움직입니다</h1>
+    <p class="lead">
+      같은 반품 1건이 <b>정산서에서는 −102,707원</b>, <b>부가세 신고에서는 −9,337원</b>으로 움직입니다.
+      <b>구매확정 전 취소</b>는 매출이 아예 없고, <b>구매확정 후 취소·반품</b>은 반품완료·취소일이 속한
+      <b>과세기간</b>에서 빠집니다. 12월에 팔고 1월에 반품되면 <b>1월 25일 신고에서는 줄지 않습니다.</b>
+      기준은 2026-12-17에 확인한 부가가치세법·국세청 예규와 스마트스토어 판매자센터·쿠팡 공식 안내이고,
+      금액 예시는 전부 가상입니다.
+    </p>
+    <div class="meta">
+      <span>✓ 법령·국세청·판매자센터 2026-12-17 확인</span>
+      <span>✓ 구매확정 전후 4가지 경우</span>
+      <span>✓ 정산·세금 검산 8개</span>
+      <span>✓ 읽는 데 약 16분</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="kpis">
+      <div class="kpi"><div class="l">구매확정 전 취소</div><div class="v">0<small>원</small></div><div class="n">매출도 수수료도 없음</div></div>
+      <div class="kpi"><div class="l">구매확정 후 취소</div><div class="v">−102,707</div><div class="n">110,000원 한 건 정산금</div></div>
+      <div class="kpi"><div class="l">같은 건의 세금</div><div class="v">−9,337</div><div class="n">납부세액 변화</div></div>
+      <div class="kpi"><div class="l">12월 판매·1월 반품</div><div class="v">차기</div><div class="n">1월 25일 신고는 그대로</div></div>
+    </div>
+
+    <p class="lead-in">
+      기준은 2026-12-17에 다시 확인한 <b>부가가치세법 §15(공급시기)·§29⑤(환입)·시행령 §70(수정세금계산서)</b>,
+      <b>국세청 예규·상담사례</b>, <b>네이버 스마트스토어 판매자센터 도움말</b>(세금신고기준일·구매확정 후 취소·부가세신고 내역·수수료 계산서),
+      <b>쿠팡 개발자 문서·고객 FAQ</b>입니다.
+      내 거래 구조·과세유형·증빙에 따라 결과가 달라지고, 확정 금액은 항상 <b>판매자센터 신고자료와 홈택스</b>가 기준입니다.
+      아래 숫자는 설명을 위한 가상 값이고, 이 글은 세무·회계 자문이 아닙니다.
+    </p>
+
+    <div class="tip">
+      <b>결론 3줄</b>
+      ① <strong>구매확정 전 취소</strong>는 공급이 확정되기 전이라 <strong>매출 0·수수료 0</strong>입니다. 장부에 마이너스 매출을 만들 필요가 없습니다.<br>
+      ② <strong>구매확정 후 취소·반품</strong>은 <strong>취소·반품완료일이 속한 과세기간</strong>에서 매출을 빼고, 이미 뺀 <strong>수수료는 플러스로 돌려받습니다</strong>.<br>
+      ③ 그래서 <strong>12월 판매·1월 반품</strong>은 <strong>1월 25일 신고에서 줄지 않고</strong> 다음 해 1기에서 줄어듭니다. 반품은 <strong>비용이 아니라 매출 차감</strong>입니다.
+    </div>
+
+    <h2 id="toc" style="margin-top:26px">목차</h2>
+    <ul class="toc">
+      <li><a href="#summary">1. 반품 한 건이 두 장부에서 갈라지는 이유</a></li>
+      <li><a href="#dates">2. 날짜가 6개입니다 — 어느 날짜가 무슨 기준인가</a></li>
+      <li><a href="#legal">3. 왜 구매확정이 공급시기인가 — 법령과 예규</a></li>
+      <li><a href="#before">4. 경우 ① 구매확정 전 취소 — 매출 0</a></li>
+      <li><a href="#beforereturn">5. 경우 ② 구매확정 전 반품 — 반품비만 남는다</a></li>
+      <li><a href="#aftercancel">6. 경우 ③ 구매확정 후 취소 — 정산이 마이너스로 뒤집힌다</a></li>
+      <li><a href="#afterreturn">7. 경우 ④ 구매확정 후 반품·교환 — 환입과 교환</a></li>
+      <li><a href="#shipfee">8. 반품배송비 — 누가 내고 어디서 빠지나</a></li>
+      <li><a href="#fee">9. 수수료 환급과 매입세액 — 계산서가 마이너스로 온다</a></li>
+      <li><a href="#coupang">10. 쿠팡 — 매출인식일과 반품 건(REFUND)</a></li>
+      <li><a href="#form">11. 신고서 칸 — 어디에 넣고 어디서 빼나</a></li>
+      <li><a href="#period">12. 기간 귀속 — 12월 판매, 1월 반품</a></li>
+      <li><a href="#simple">13. 간이과세자 — 반품이 납부면제 경계를 넘나든다</a></li>
+      <li><a href="#traps">14. 가장 많이 틀리는 7가지와 가산세</a></li>
+      <li><a href="#checklist">15. 1월 25일 전 체크리스트와 시트 3장</a></li>
+      <li><a href="#free">16. 오늘 10분 — 무료로 내 숫자 확인하기</a></li>
+      <li><a href="#faq">17. 자주 묻는 질문</a></li>
+      <li><a href="#source">확인한 공개 자료</a></li>
+    </ul>
+
+    <h2 id="summary">1. 반품 한 건이 두 장부에서 갈라지는 이유</h2>
+    <p>
+      셀러가 보는 숫자는 두 개입니다. <b>정산서에 찍힌 정산금</b>과 <b>부가세 신고서에 넣는 매출</b>입니다.
+      둘 다 "반품이 끝난 날"을 기준으로 삼는 것처럼 보이지만, 실제로 들어가는 항목이 다릅니다.
+      정산은 <b>고객에게 돌려준 돈 + 반품배송비 + 수수료 환급</b>이 한 줄에서 상계되고,
+      세금은 <b>상품 대가(공급가액)만</b> 빠집니다. 반품배송비는 별도 매출, 수수료는 매입세액입니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>구분</th><th>정산(통장)</th><th>부가세 신고</th></tr></thead>
+        <tbody>
+          <tr><td><b>기준 시점</b></td><td>주문 종료(구매확정·반품완료·교환완료) <b>+1영업일</b> 정산</td><td>공급시기 = <b>구매확정일</b>, 반품은 <b>환입된 날</b></td></tr>
+          <tr><td><b>반품 1건에서 움직이는 것</b></td><td>상품대금 환불 −110,000<br>반품배송비 +5,500<br>수수료 환급 +7,293</td><td>매출 −100,000 / 세액 −10,000<br>배송비 매출 +5,000 / 세액 +500<br>수수료 매입 −663</td></tr>
+          <tr><td><b>합계</b></td><td><b>−97,207</b></td><td><b>Δ납부 −8,837</b></td></tr>
+          <tr><td><b>장부에 적는 말</b></td><td>정산금 차감</td><td>매출 차감(환입), 매입세액 조정</td></tr>
+          <tr><td><b>틀리면</b></td><td>정산금을 매출로 착각</td><td>반품을 비용으로 또 빼서 이중 차감</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      같은 반품인데 <b>−97,207원</b>과 <b>−8,837원</b>이 나란히 있는 것이 정상입니다.
+      정산금에는 배송비와 수수료가 섞여 있고, 세금은 그중 <b>과세표준에 들어가는 부분만</b> 다룹니다.
+      이 차이를 한 줄로 맞추려다 보면 반품배송비를 매출에서 빼거나 수수료 환급을 놓치게 됩니다.
+    </p>
+
+    <h2 id="dates">2. 날짜가 6개입니다 — 어느 날짜가 무슨 기준인가</h2>
+    <p>
+      반품 하나에도 날짜가 여섯 개 붙습니다. 신고할 때 문제가 되는 것은 <b>세금신고기준일</b>이고,
+      통장이 안 맞을 때 문제가 되는 것은 <b>정산기준일·정산예정일</b>입니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>날짜</th><th>뜻</th><th>어디에 쓰나</th></tr></thead>
+        <tbody>
+          <tr><td><b>결제일</b></td><td>구매자가 결제한 날</td><td>수수료 산정 기준(Npay는 결제금액 기준)</td></tr>
+          <tr><td><b>배송완료일</b></td><td>택배사 배송완료 반영일</td><td>스마트스토어 자동 구매확정 <b>3일째</b>, 쿠팡 매출인식 <b>+7일</b>의 출발점</td></tr>
+          <tr><td><b>구매확정일</b></td><td>구매자가 확정했거나 자동 확정된 날</td><td><b>세금신고기준일</b>이자 <b>정산기준일</b> — 매출이 확정되는 날</td></tr>
+          <tr><td><b>반품완료·취소완료일</b></td><td>반품 수거·검수 후 환불이 끝난 날</td><td>반품의 <b>세금신고기준일</b>(환입일). 정산은 이 날 +1영업일</td></tr>
+          <tr><td><b>정산기준일</b></td><td>정산의 기준이 되는 일자</td><td>구매확정·반품완료·교환완료일 (빠른정산은 집화일)</td></tr>
+          <tr><td><b>정산예정일</b></td><td>정산기준일 +1영업일</td><td>통장에 찍히는 날. 시스템 오류·지급보류로 늦어질 수 있음</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      스마트스토어 도움말이 <b>세금신고기준일</b>을 "세금계산서 발행, 부가세신고의 기준이 되는 날(<b>구매확정, 반품완료, 교환완료된 날</b>)"로
+      못 박고 있습니다. 즉 <b>결제일이 아니라 주문이 끝난 날</b>입니다.
+      자동 구매확정은 배송완료 반영일로부터 <b>3일째</b>이고, 쿠팡은 <b>구매확정 또는 배송완료 +7일</b>이 매출인식일입니다.
+    </p>
+    <div class="note">
+      <b>빠른정산을 쓰면 정산일이 당겨집니다</b>
+      스마트스토어 빠른정산은 <b>집화처리일</b> 기준으로 먼저 지급하고, 클레임(교환·반품)이 들어오면
+      <b>빠른정산 회수</b>로 공제합니다. 세금신고기준일은 그대로 <b>구매확정일</b>이라
+      정산이 빨라져도 신고 귀속은 바뀌지 않습니다.
+    </div>
+
+    <h2 id="legal">3. 왜 구매확정이 공급시기인가 — 법령과 예규</h2>
+    <p>
+      "물건을 보냈으니 그때가 매출"이라고 생각하기 쉽지만, 온라인 쇼핑몰은 <b>조건부 판매</b>로 봅니다.
+      부가가치세법 §15②는 <b>할부 또는 조건부로 재화를 공급하는 경우</b>의 공급시기를 시행령에 맡기고,
+      시행령 §28②는 <b>조건이 성취되거나 기한이 지나 판매가 확정되는 때</b>를 공급시기로 정합니다.
+    </p>
+    <p>
+      국세청도 같은 구조를 확인했습니다. 약관에 따라 구매자가 일정 기간 안에 구매결정(확정)·교환·반품 의사표시를 하고,
+      의사표시가 없으면 기간 경과로 <b>자동 구매확정</b>되는 쇼핑몰이라면 <b>구매확정 때가 공급시기</b>입니다.
+      <b>신용카드 매출전표를 먼저 발급해도</b>(서면법규부가-1407, 2022.06.28.), <b>현금영수증을 먼저 발급해도</b>(사전법규부가-485, 2023.08.25.)
+      공급시기는 구매확정 때라는 회신이 있습니다(서면법령부가-1949, 2019.10.08. 포함, 국세청 예규 정리 인용).
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>사유</th><th>세무 처리</th><th>작성일·기한</th></tr></thead>
+        <tbody>
+          <tr><td><b>구매확정 전 취소</b></td><td>공급이 확정되지 않음 → <b>매출 없음</b>. 카드전표는 취소</td><td>—</td></tr>
+          <tr><td><b>구매확정 후 반품</b>(환입)</td><td>§29⑤2호 <b>환입된 재화의 가액은 공급가액에서 제외</b></td><td>환입일 기준, 다음 달 10일까지</td></tr>
+          <tr><td><b>구매확정 후 취소</b>(계약 해제·환입)</td><td>당초 공급 취소 → 매출 차감, 수수료 환급</td><td>취소일 기준, 다음 달 10일까지</td></tr>
+          <tr><td><b>금액만 깎아줌</b>(에누리)</td><td>§29⑤1호 공급조건에 따른 에누리 → 차액만 차감</td><td>증감 사유 발생일, 다음 달 10일까지</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      여기서 갈리는 것이 <b>세금계산서 거래</b>와 <b>카드·현금영수증 거래</b>입니다.
+      사업자에게 판 세금계산서 거래라면 시행령 §70①1호(환입)·2호(계약 해제)로 <b>수정세금계산서</b>를 발급합니다.
+      반면 소비자 카드 결제는 국세청이 <b>"신용카드 매출전표 발급분은 수정세금계산서를 발급할 수 없다"</b>고 안내합니다.
+      이때는 신고할 때 <b>취소·반품일이 속한 과세기간</b>의 과세-신용카드 발행분에서 <b>마이너스로 차감</b>합니다(국세청 상담사례, 2014.12.05.).
+    </p>
+    <div class="tip">
+      <b>두 방식의 결론은 같습니다 — "사유가 생긴 과세기간"</b>
+      수정세금계산서를 끊든, 신고서에서 마이너스로 넣든 <b>반품·취소가 일어난 과세기간</b>에 반영합니다.
+      당초 신고가 적법했다면 반품 때문에 그 신고가 잘못된 신고가 되는 것은 아니고, <b>수정신고 대상도 아닙니다</b>(국세청 수정세금계산서 안내).
+    </div>
+
+    <h2 id="before">4. 경우 ① 구매확정 전 취소 — 매출 0</h2>
+    <p>
+      가장 흔하고, 가장 틀리기 쉬운 경우입니다. 출고 전에 고객이 취소하면 정산 자체가 없습니다.
+      판매자센터에서는 <b>'정산 전 취소'</b> 상태로 보이고, 정산금은 0원입니다.
+      세금도 0원입니다. 매출이 확정되기 전에 공급이 없어진 것이라 <b>마이너스 매출을 만들 필요가 없습니다.</b>
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>확인할 것</th><th>어떻게 되나</th><th>장부에 적는 방법</th></tr></thead>
+        <tbody>
+          <tr><td>정산 상태</td><td><b>정산 전 취소</b> — 정산 대상 아님</td><td>정산 줄을 만들지 않음</td></tr>
+          <tr><td>수수료</td><td>정산이 없어 <b>붙지 않음</b></td><td>수수료 줄 없음</td></tr>
+          <tr><td>부가세</td><td><b>매출 0</b> — 신고자료에 잡히지 않음</td><td>신고서에 넣지 않음</td></tr>
+          <tr><td>카드 매출전표</td><td>승인 취소 — 국세청 카드자료에서 빠짐</td><td>카드 합계와 자동으로 맞음</td></tr>
+          <tr><td>주문 원장</td><td>상태만 '취소'로 남김</td><td>매출 0으로 이력 보존</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      구매확정 전 취소를 <b>취소 매출</b>로 잡아 마이너스를 넣으면, 그 달 매출이 실제보다 작아 보이고
+      다음 달 신고에서 다시 맞추다가 <b>이중 차감</b>이 생깁니다. 매출이 없었던 일이니 장부에도 금액을 만들지 않는 편이 안전합니다.
+    </p>
+
+    <h2 id="beforereturn">5. 경우 ② 구매확정 전 반품 — 반품비만 남는다</h2>
+    <p>
+      이미 배송이 시작돼 취소 대신 <b>반품</b>으로 접수된 경우입니다. 상품은 돌아오지만 아직 구매확정 전이므로
+      <b>매출은 여전히 0</b>입니다. 다만 반품배송비가 오가고, 빠른정산을 썼다면 <b>빠른정산 회수</b>가 발생합니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>항목</th><th>정산</th><th>부가세</th></tr></thead>
+        <tbody>
+          <tr><td>상품대금</td><td>정산 대상 아님(0)</td><td>매출 0</td></tr>
+          <tr><td>반품배송비(고객 부담)</td><td>판매자 정산에 <b>+</b>로 들어옴(또는 환불금에서 차감)</td><td><b>기타 매출</b>로 신고</td></tr>
+          <tr><td>반품배송비(판매자 부담)</td><td>정산에서 <b>−</b> 차감</td><td>비용 — 매입세액 공제</td></tr>
+          <tr><td>수수료</td><td>0(정산 전)</td><td>0</td></tr>
+          <tr><td>빠른정산 회수</td><td>이미 받은 빠른정산금을 <b>공제</b></td><td>매출 아님 — 정산금 흐름만</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      스마트스토어는 반품수거완료 후 <b>3영업일 이내</b>에 환불·반품거부·환불보류 중 하나를 처리해야 페널티가 없고,
+      아무 처리도 없으면 <b>수거완료일 +5영업일 +2일</b>이 지나 자동 환불됩니다.
+      이 기간을 넘기면 반품배송비를 청구할 기회를 잃고, 그 금액만큼 정산이 줄어듭니다.
+    </p>
+    <div class="warn">
+      <b>빠른정산 회수는 매출이 아닙니다</b>
+      빠른정산으로 이미 받은 돈을 돌려받는 것(공제)일 뿐이라 <b>부가세 신고와 무관</b>합니다.
+      정산서에서 마이너스로 보이는 금액을 매출 차감으로 옮기면, 세금은 그대로인데 신고 매출만 줄어 <b>과소신고</b>가 됩니다.
+    </div>
+
+    <h2 id="aftercancel">6. 경우 ③ 구매확정 후 취소 — 정산이 마이너스로 뒤집힌다</h2>
+    <p>
+      구매확정이 지나면 구매자는 반품을 신청할 수 없고, 판매자가
+      <b>[판매관리 &gt; 구매확정 내역 &gt; 구매확정 후 취소처리]</b>로 환불합니다.
+      이때 정산은 <b>받았던 금액을 그대로 되돌리는 마이너스</b>가 됩니다. 스마트스토어 도움말의 공식 예시는 이렇습니다.
+    </p>
+    <pre>구매확정 시      : 정산기준금액  1,000 − 수수료 100 = 정산금액    900
+구매확정 후 취소 : 정산기준금액 −1,000 + 수수료 100 = 정산금액   −900</pre>
+    <p>
+      포인트는 <b>수수료가 플러스로 돌아온다</b>는 것입니다. 이미 뺀 수수료를 다시 얹어 주니,
+      되돌리는 금액은 애초에 받은 정산금과 같습니다. 110,000원 한 건에 그대로 적용해 보겠습니다
+      (일반과세자, Npay 일반 등급 3.630%, 판매수수료 3%).
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>단계</th><th class="num">금액</th><th>계산</th></tr></thead>
+        <tbody>
+          <tr><td>고객 결제(부가세 포함)</td><td class="num">110,000</td><td>공급가액 100,000 + 세액 10,000</td></tr>
+          <tr><td>Npay 수수료(3.630%, VAT 포함)</td><td class="num">3,993</td><td>110,000 × 3.630%</td></tr>
+          <tr><td>판매수수료(3%, VAT 포함)</td><td class="num">3,300</td><td>110,000 × 3%</td></tr>
+          <tr><td>수수료 합</td><td class="num">7,293</td><td>공급가액 6,630 + 세액 663</td></tr>
+          <tr><td><b>구매확정 시 정산금</b></td><td class="num"><b>102,707</b></td><td>110,000 − 7,293</td></tr>
+          <tr><td><b>구매확정 후 취소</b></td><td class="num"><b>−102,707</b></td><td>−110,000 + 7,293</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      세금은 이렇게 움직입니다. 매출 <b>−100,000</b>·매출세액 <b>−10,000</b>, 수수료 매입 <b>−6,630</b>·매입세액 <b>−663</b>.
+      납부세액은 <b>−10,000 + 663 = −9,337</b>만큼 줄어듭니다.
+      매출이 110,000원 줄었는데 세금이 11,000원 줄지 않는 이유는, 카드 결제액에 들어 있던 부가세 10,000원과
+      수수료에 붙어 있던 매입세액 663원이 함께 조정되기 때문입니다.
+    </p>
+    <div class="note">
+      <b>정산금이 마이너스면 충전금이 필요합니다</b>
+      구매확정 후 취소 금액이 그날 구매확정된 금액보다 크면 취소가 막히고, 차액만큼 <b>충전금</b>을 채워야 처리됩니다.
+      취소로 생긴 배송비는 <b>환불금에서 차감할 수 없어</b> 고객에게 따로 받아야 하고, Npay 반품수거도 신청할 수 없습니다.
+      이 두 가지는 정산서가 아니라 <b>현금 흐름</b>에서 손실이 나는 자리입니다.
+    </div>
+
+    <h2 id="afterreturn">7. 경우 ④ 구매확정 후 반품·교환 — 환입과 교환</h2>
+    <p>
+      구매확정 후 반품은 원칙적으로 막혀 있지만, 협의해 처리하면 위 취소와 같은 회계가 됩니다.
+      이때 세법 용어는 <b>환입</b>입니다. 부가가치세법 §29⑤2호가 "환입된 재화의 가액"을 공급가액에서 빼도록 정하고 있고,
+      세금계산서 거래라면 환입일을 작성일로 한 <b>음(-)의 수정세금계산서</b>를 끊습니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>구분</th><th>매출</th><th>정산</th><th>주의</th></tr></thead>
+        <tbody>
+          <tr><td><b>반품</b></td><td><b>차감</b><br>(환입)</td><td>상품대금 −<br>배송비·수수료 상계</td><td>반품완료일이<br>신고 기준일</td></tr>
+          <tr><td><b>취소</b><br>(확정 후)</td><td><b>차감</b><br>(계약 해제)</td><td>−정산금<br>(수수료 환급 포함)</td><td>일부 수량<br>취소 불가</td></tr>
+          <tr><td><b>교환</b><br>(같은 상품)</td><td><b>유지</b></td><td>교환배송비<br>정산 대상 아님(쿠팡)</td><td>매출 취소 처리 시<br>재매출이 꼬임</td></tr>
+          <tr><td><b>부분 반품</b></td><td>반품분만<br><b>차감</b></td><td>무료배송 깨지면<br>초기배송비 차감</td><td>변동배송비는<br>'주문후 변동금액'</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      교환은 <b>매출이 유지</b>됩니다. 물건만 바뀌었지 판 거래는 그대로이기 때문입니다.
+      금액이 달라졌다면(더 비싼 옵션으로 교환 등) <b>차액만</b> 공급가액 변동으로 조정합니다.
+      교환을 반품으로 처리해 매출을 뺐다가 다시 매출로 넣으면, 두 과세기간에 걸쳐 <b>같은 매출이 두 번</b> 잡히거나 빠집니다.
+    </p>
+    <p>
+      같은 반품이라도 <b>반품배송비를 누가 부담하느냐</b>로 정산금과 세금이 갈립니다.
+      110,000원 건, 반품배송비 5,500원(공급가액 5,000 + 세액 500)으로 두 경우를 나란히 계산했습니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>반품 정산</th><th class="num">고객 부담<br>(단순 변심)</th><th class="num">판매자 부담<br>(불량·오배송)</th></tr></thead>
+        <tbody>
+          <tr><td>상품대금 환불</td><td class="num">−110,000</td><td class="num">−110,000</td></tr>
+          <tr><td>반품배송비</td><td class="num">+5,500</td><td class="num">−5,500</td></tr>
+          <tr><td>수수료 환급</td><td class="num">+7,293</td><td class="num">+7,293</td></tr>
+          <tr><td><b>정산금 변화</b></td><td class="num"><b>−97,207</b></td><td class="num"><b>−108,207</b></td></tr>
+          <tr><td>고객이 받는 환불액</td><td class="num">104,500</td><td class="num">110,000</td></tr>
+          <tr><td><b>부가세 Δ납부</b></td><td class="num"><b>−8,837</b></td><td class="num"><b>−9,837</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      두 경우의 차이는 <b>1,000원</b>입니다. 고객이 반품비를 내면 그 5,500원이 <b>매출(5,000+500)</b>로 들어와 납부세액이 500원 덜 줄고,
+      판매자가 부담하면 <b>매입세액 500원</b>이 늘어 500원 더 줄어듭니다. 5,500 − 500 = 5,000이 정산금 차이(−97,207 vs −108,207)가 되고,
+      세금에서는 500 + 500 = 1,000원 차이가 됩니다. 반품비를 어디에 적느냐가 이 1,000원을 만듭니다.
+    </p>
+
+    <h2 id="shipfee">8. 반품배송비 — 누가 내고 어디서 빠지나</h2>
+    <p>
+      반품배송비는 <b>누가 부담하느냐</b>에 따라 정산 위치도, 부가세 처리도 달라집니다.
+      스마트스토어는 구매자가 결제방식을 정하고('환불금 차감'·'선결제'·'직접 송금'·'상품 동봉'),
+      판매자 귀책이면 <b>초도배송비를 자동 차감하지 않습니다.</b> 쿠팡은 판매자 배송 상품의 단순 변심 반품이면
+      <b>최초 배송비를 포함한 왕복 배송비를 차감한 뒤 환불</b>합니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>귀책</th><th>스마트스토어</th><th>쿠팡(판매자 배송)</th></tr></thead>
+        <tbody>
+          <tr><td><b>구매자 단순 변심</b></td><td>반품배송비 구매자 부담. 환불금 차감 또는 추가 결제</td><td>최초 배송비 포함 <b>왕복 배송비 차감</b> 후 환불</td></tr>
+          <tr><td><b>판매자 귀책</b>(불량·오배송)</td><td>판매자 부담. 초도배송비 자동차감 없음</td><td>고객 비용 <b>없음</b>, 판매자 정산에서 차감</td></tr>
+          <tr><td><b>Npay 지정택배 수거</b></td><td>배송운임이 <b>판매자 정산 대금에서 차감</b>(수거완료일 +1영업일)</td><td>—</td></tr>
+          <tr><td><b>교환배송비</b></td><td>정산 내역에서 별도 확인</td><td><b>정산 대상 제외</b></td></tr>
+          <tr><td><b>부가세</b></td><td>고객 부담분은 <b>기타 매출</b>, 판매자 부담분은 <b>비용(매입세액)</b></td><td>같은 원칙</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      스마트스토어 <b>부가세신고 내역</b>의 '기타' 항목에는 휴대폰 결제·Npay 포인트·네이버 할인지원금과 함께
+      <b>"부분 취소/반품으로 발생된 배송비 변동 금액"</b>이 들어갑니다. 도움말은 이 기타 항목을 <b>기타 매출로 신고</b>하라고 안내합니다.
+      배송비 변동금액은 기타로 보이지만 <b>증빙은 원결제수단</b>으로 카드·현금영수증이 발급되므로,
+      카드분과 현금분을 나눠 신고하고 싶으면 건별 정산내역에서 결제수단을 확인하면 됩니다.
+    </p>
+    <div class="warn">
+      <b>고객이 낸 반품비를 매출에서 빼면 안 됩니다</b>
+      반품배송비 5,500원을 받았다면 그건 <b>운송 용역 대가</b>입니다. 공급가액 5,000원·세액 500원으로 <b>매출</b>에 더합니다.
+      반대로 판매자가 부담한 5,500원은 <b>비용</b>이고, 운송용역 증빙이 있으면 매입세액 500원을 공제합니다.
+      반품 정산을 "상품대금 − 반품비"로만 적으면 이 두 가지가 모두 사라집니다.
+      반품비가 어디서 새는지는 <a href="/guides/return-cost.html" data-goatcounter-click="guide-return-vat/return-cost" data-goatcounter-title="반품·교환 비용이 새는 곳 5가지 — 반품 배송비·도서산간 미청구">반품·교환 비용이 새는 곳 5가지</a>에서 더 자세히 다룹니다.
+    </p>
+
+    <h2 id="fee">9. 수수료 환급과 매입세액 — 계산서가 마이너스로 온다</h2>
+    <p>
+      네이버파이낸셜은 매월 1일~말일 <b>구매확정 주문</b> 가운데 자기가 차감한 금액(<b>수수료, 지정반품 택배비 등</b>)에 대해
+      <b>다음 달 3영업일 이내</b> 세금계산서를 발행합니다. 그리고 <b>구매확정 후 취소</b>가 계산서 발행 뒤에 이뤄지면
+      <b>취소일이 속한 달의 계산서에서 마이너스</b>로 처리됩니다.
+    </p>
+    <p>
+      그래서 반품·취소가 있는 달은 수수료 계산서 금액이 <b>줄어들거나 마이너스</b>가 됩니다.
+      이때 매입세액도 같이 줄여야 합니다. 110,000원 한 건을 예로 들면 이렇습니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>항목</th><th class="num">원래</th><th class="num">반품 반영 후</th><th>차이</th></tr></thead>
+        <tbody>
+          <tr><td>수수료(부가세 포함)</td><td class="num">7,293</td><td class="num">0 (환급)</td><td class="num">−7,293</td></tr>
+          <tr><td>수수료 공급가액</td><td class="num">6,630</td><td class="num">0</td><td class="num">−6,630</td></tr>
+          <tr><td><b>수수료 매입세액</b></td><td class="num">663</td><td class="num">0</td><td class="num"><b>−663</b></td></tr>
+          <tr><td>매출세액</td><td class="num">10,000</td><td class="num">0</td><td class="num">−10,000</td></tr>
+          <tr><td><b>납부세액</b></td><td class="num">9,337</td><td class="num">0</td><td class="num"><b>−9,337</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      반품이 한 해 <b>24건</b>이면 수수료 환급은 <b>175,032원</b>(24 × 7,293), 그 안의 매입세액은 <b>15,912원</b>입니다.
+      계산서 마이너스를 반영하지 않고 매입세액을 그대로 두면 <b>15,912원을 덜 내는</b> 셈이 되고,
+      과소신고 10% 가산세가 붙으면 <b>1,591원</b>이 더해집니다. 금액은 작아 보이지만, 이 오류는 매년 반복됩니다.
+    </p>
+    <div class="note">
+      <b>지정반품 택배비도 계산서에 들어 있습니다</b>
+      네이버가 지정택배로 반품을 수거하고 그 운임을 판매자 정산에서 차감하면, 그 금액이 <b>수수료 계산서 품목</b>에 포함됩니다.
+      따로 계산서를 받을 필요 없이 매입세액으로 공제되고, 정산서에는 <b>N_지정반품택배</b>로 보입니다.
+      매입자료를 모으는 순서는
+      <a href="/guides/seller-vat-purchase-records.html" data-goatcounter-click="guide-return-vat/purchase-records" data-goatcounter-title="셀러 부가세 매입자료 정리 — 세금계산서·사업용카드·현금영수증 누락 막는 5단계">셀러 부가세 매입자료 5단계</a>에 정리해 두었습니다.
+    </div>
+
+    <h2 id="coupang">10. 쿠팡 — 매출인식일과 반품 건(REFUND)</h2>
+    <p>
+      쿠팡도 같은 구조입니다. 매출내역은 <b>매출인식일(구매확정일 또는 배송완료 +7일)</b> 기준으로 조회되고,
+      응답에는 <b>SALE(주문 건)</b>과 <b>REFUND(반품 건)</b>이 나뉘어 들어옵니다.
+      정산금액은 <b>매출금액 − (서비스이용료 + 서비스이용 부가세)</b>이고,
+      매출금액은 <b>판매액 − 쿠팡지원할인</b>입니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>항목</th><th class="num">주문(SALE)</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td>판매액</td><td class="num">22,000</td><td>공급가액 20,000 + 세액 2,000</td></tr>
+          <tr><td>판매수수료(10%, VAT 별도)</td><td class="num">2,200 + 220</td><td>서비스이용료와 그 부가세</td></tr>
+          <tr><td><b>정산금액</b></td><td class="num"><b>19,580</b></td><td>22,000 − 2,420</td></tr>
+          <tr><td>반품(REFUND) 시 매출세액</td><td class="num">−2,000</td><td>매출 차감</td></tr>
+          <tr><td>반품 시 매입세액</td><td class="num">−220</td><td>수수료 환급분 조정</td></tr>
+          <tr><td><b>Δ납부세액</b></td><td class="num"><b>−1,780</b></td><td>−2,000 + 220</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      실무에서 걸리는 곳은 세 군데입니다. 첫째, <b>REFUND 행의 부호</b>입니다. 매출내역 응답 예시를 보면 반품 건도
+      판매액·수수료·정산금액이 <b>양수 크기</b>로 실립니다. 장부에 붙일 때 <b>부호를 직접</b> 붙여야 합니다.
+      둘째, <b>70%·30%</b>입니다. 주정산으로 70%를 먼저 받고 30%는 뒤에 받기 때문에, 한 회차만 보면 입금이 작아 보입니다.
+      셋째, <b>지급 뒤 반품</b>입니다. 이미 지급한 금액은 다음 정산에서 차감되고,
+      쿠팡이 직접 환불·보상한 금액은 <b>정산차감</b>으로 최종액·월정산에서 공제됩니다(쿠팡 윙 도움말 인용).
+    </p>
+    <div class="warn">
+      <b>반품비용 수수료는 내 정산서로 확인하세요</b>
+      쿠팡 반품비용은 <b>정산에 포함</b>되고 교환배송비는 <b>정산 대상에서 제외</b>됩니다(쿠팡 Open API 안내).
+      반품비용에도 정산 수수료가 붙는데, 공식 문서에서 요율을 확인하지 못했으므로
+      이 글에서는 <b>숫자를 단정하지 않습니다.</b> 윙 정산서의 '반품비용 수수료' 항목 금액을 그대로 쓰세요.
+      정산서와 매출내역을 맞추는 순서는
+      <a href="/guides/coupang-vat-sales-vs-settlement.html" data-goatcounter-click="guide-return-vat/coupang-vat" data-goatcounter-title="쿠팡 부가세 신고·수수료 세금계산서 대조 — 윙 매출자료와 정산금 차이 4가지">쿠팡 부가세 대조 4가지</a>에 있습니다.
+    </div>
+
+    <h2 id="form">11. 신고서 칸 — 어디에 넣고 어디서 빼나</h2>
+    <p>
+      스마트스토어 <b>부가세신고 내역</b>은 결제수단별로 세 칸으로 나뉩니다. 그대로 홈택스 칸에 옮기면 되고,
+      반품은 <b>원래 들어 있던 칸에서</b> 빼야 합니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>스마트스토어 칸</th><th>들어 있는 것</th><th>홈택스</th></tr></thead>
+        <tbody>
+          <tr><td><b>신용카드 매출전표</b></td><td>카드 일반·간편결제</td><td>신용카드·현금영수증 발행분(카드)</td></tr>
+          <tr><td><b>현금영수증</b></td><td>무통장·계좌이체·계좌 간편결제 + Npay 머니</td><td>현금영수증 발행분</td></tr>
+          <tr><td><b>기타</b></td><td>휴대폰 결제, Npay 포인트, 네이버 할인지원금, <b>반품·부분취소 배송비 변동</b>, 장바구니 쿠폰</td><td>과세 매출 기타</td></tr>
+          <tr><td><b>면세</b></td><td>면세 상품(개인판매자·간이과세자는 전부 면세로 표시)</td><td>면세 수입금액</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      금액은 모두 <b>부가세·수수료 포함</b>입니다. 수수료는 매출에서 빼지 말고 <b>매입 세금계산서</b>로 넣습니다.
+      반품이 있던 달은 같은 칸에 <b>마이너스</b>로 들어가거나 기간 내 순액으로 표시됩니다.
+      장부에서 한 번 더 빼면 이중 차감이 됩니다.
+    </p>
+    <div class="note">
+      <b>판매대행자료와 카드자료는 같은 거래입니다</b>
+      홈택스에는 판매·결제대행 자료와 카드·현금영수증 자료가 따로 올라옵니다.
+      두 자료를 그대로 더하면 같은 주문이 두 번 잡히고, 반품도 두 번 빠집니다.
+      스마트스토어 신고자료를 기준으로 삼고 홈택스 자료는 <b>대조용</b>으로만 쓰세요.
+      대조 순서는 <a href="/guides/smartstore-vat-sales-vs-settlement.html" data-goatcounter-click="guide-return-vat/smartstore-vat" data-goatcounter-title="스마트스토어 부가세 매출 vs 정산 입금액 차이 — 홈택스 신고 전 대조할 4가지">스마트스토어 부가세 매출 vs 정산 입금액</a>에 정리해 두었습니다.
+    </div>
+
+    <h2 id="period">12. 기간 귀속 — 12월 판매, 1월 반품</h2>
+    <p>
+      이 글에서 가장 중요한 부분입니다. 1월 25일 신고를 앞두고 12월 매출에서 1월 반품을 빼고 싶어지지만,
+      <b>그렇게 하면 안 됩니다.</b> 반품은 <b>환입된 날</b>이 공급시기여서, 그 날이 속한 과세기간에서 빠집니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>상황</th><th>2026 제2기 신고(2027-01-25)</th><th>2027 제1기 신고(2027-07-25)</th></tr></thead>
+        <tbody>
+          <tr><td>12월 판매 → <b>12월 반품완료</b></td><td>매출 차감 반영 <b>327,663</b></td><td>—</td></tr>
+          <tr><td>12월 판매 → <b>1월 반품완료</b></td><td><b>337,000 그대로</b></td><td>반품분 <b>9,337</b> 차감</td></tr>
+          <tr><td>1월 판매 → 1월 반품완료</td><td>—</td><td>매출·차감 모두 1기</td></tr>
+          <tr><td>1월 판매 → 7월 반품완료</td><td>—</td><td>1기 매출, 반품은 2기</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      숫자로 보겠습니다. 2026 제2기 매출세액 1,000,000원, 수수료 매입세액 663,000원이면 납부세액은 <b>337,000원</b>입니다.
+      그중 110,000원 건이 <b>2027년 1월 3일</b> 반품완료되면 1월 25일 신고는 <b>337,000원 그대로</b>이고,
+      반품분 <b>9,337원</b>은 2027년 7월 25일 신고에서 줄어 납부세액이 <b>327,663원</b>이 됩니다.
+      같은 반품이 12월 31일 이전에 끝났다면 2기에서 바로 빠져 327,663원이 됩니다.
+    </p>
+    <div class="tip">
+      <b>1월에 할 일은 "빼는 것"이 아니라 "남기는 것"</b>
+      1월 25일 신고에서는 12월 구매확정분을 그대로 냅니다. 대신 <b>1월에 완료된 반품·취소 목록</b>을 따로 만들어
+      다음 기간 신고 때 쓸 수 있게 남겨 두세요. 반품완료일·주문번호·환불액 세 개만 있으면 됩니다.
+    </div>
+
+    <h2 id="simple">13. 간이과세자 — 반품이 납부면제 경계를 넘나든다</h2>
+    <p>
+      간이과세자는 매출세액을 <b>공급대가 × 업종별 부가가치율 × 10%</b>로 계산합니다(소매업 15% → 사실상 1.5%).
+      반품은 이 <b>공급대가</b>에서 빠지고, 그해 공급대가가 <b>4,800만원 미만</b>이면 <b>납부면제</b>가 됩니다.
+      그래서 연말에 반품이 몇 건만 늘어도 세금이 0원이 될 수 있습니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>구분</th><th class="num">공급대가</th><th class="num">매출 15%<br>/ 매입 0.5%</th><th class="num">납부</th></tr></thead>
+        <tbody>
+          <tr><td>반영 전</td><td class="num">48,400,000</td><td class="num">726,000<br>/ 242,000</td><td class="num"><b>484,000</b></td></tr>
+          <tr><td>반품 후</td><td class="num">47,850,000</td><td class="num">—</td><td class="num"><b>0<br>면제</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      4,800만원은 <b>"그해 공급대가"</b> 기준이고, 세금계산서 발급의무는 <b>직전 연도</b> 기준이라는 두 가지 기준이 따로 있습니다.
+      반품을 반영해 면제가 되더라도, 직전 연도 기준으로 세금계산서 발급 대상이면 그 의무는 남습니다.
+      간이과세 계산 구조는
+      <a href="/guides/simplified-taxpayer-seller-vat.html" data-goatcounter-click="guide-return-vat/simplified" data-goatcounter-title="간이과세자 셀러 부가세 신고 — 소매업 15%·매입 0.5%·납부면제 4,800만원">간이과세자 셀러 부가세</a>에 정리해 두었습니다.
+    </p>
+
+    <h2 id="traps">14. 가장 많이 틀리는 7가지와 가산세</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>틀리는 자리</th><th>무슨 일이 생기나</th><th>바로잡는 법</th></tr></thead>
+        <tbody>
+          <tr><td><b>① 정산금을 매출로 신고</b></td><td>수수료만큼 매출 과소(110,000원 건이면 7,293원)</td><td>수수료 차감 <b>전</b> 금액이 매출</td></tr>
+          <tr><td><b>② 반품을 매출에서 안 빼고 비용으로</b></td><td>매출 과대 → 부가세 과납</td><td>환입은 <b>매출 차감</b></td></tr>
+          <tr><td><b>③ 반품을 매출에서 빼고 환불액도 비용으로</b></td><td>이중 차감 → 과소신고</td><td>한 번만, 원래 칸에서</td></tr>
+          <tr><td><b>④ 수수료 환급을 매입에 그대로</b></td><td>매입 과대 → 과소납부</td><td>계산서 마이너스만큼 <b>매입세액 차감</b></td></tr>
+          <tr><td><b>⑤ 구매확정 전 취소를 마이너스 매출로</b></td><td>있지도 않은 매출 차감</td><td>매출 줄을 만들지 않음</td></tr>
+          <tr><td><b>⑥ 1월 반품을 12월 매출에서</b></td><td>기간 귀속 오류 → 과소신고</td><td>반품완료일이 속한 과세기간</td></tr>
+          <tr><td><b>⑦ 고객 부담 반품비를 매출에서 누락</b></td><td>배송비 매출 누락</td><td>기타 매출로 더함</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      가산세는 무신고 <b>20%</b>(부정 40%), 과소신고 <b>10%</b>(부정 40%)에 납부·환급불실 가산세가 더해집니다.
+      위 ④처럼 <b>15,912원</b> 차이도 과소신고에 해당할 수 있고, 금액이 작다고 자동으로 면제되지 않습니다.
+      반대로 반품을 과하게 빼서 환급을 많이 받으면 그때는 <b>환급불성실</b> 쪽에서 문제가 됩니다.
+    </p>
+
+    <h2 id="checklist">15. 1월 25일 전 체크리스트와 시트 3장</h2>
+    <p>
+      12월 결산과 1월 신고 사이에 확인할 것은 <b>세 장의 표</b>로 끝납니다.
+      파일을 새로 만들지 말고, 이미 내려받은 신고자료·정산내역·매출내역에 <b>열 두 개</b>만 붙이세요.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>시트</th><th>열</th><th>무엇을 확인하나</th></tr></thead>
+        <tbody>
+          <tr><td><b>① 반품·취소 원장</b></td><td>주문번호 · <b>반품완료일</b> · 상품금액 · 반품배송비 · 부담주체 · 수수료 환급 · 신고 귀속 기간</td><td>어느 과세기간에서 빼야 하는지</td></tr>
+          <tr><td><b>② 정산 차감 대조</b></td><td>정산기준일 · 정산상태(정산 전/후 취소) · 정산금 · 수수료 · N_지정반품택배</td><td>통장과 정산서가 맞는지</td></tr>
+          <tr><td><b>③ 신고 칸 매핑</b></td><td>카드 · 현금영수증 · 기타 · 면세 · 수수료 매입세액</td><td>신고서에 그대로 옮길 수 있는지</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      체크리스트는 여덟 개입니다.
+      ① 12월 구매확정분이 신고자료에 모두 있는가,
+      ② 1월 반품을 12월에서 빼지 않았는가,
+      ③ 구매확정 전 취소를 매출로 잡지 않았는가,
+      ④ 고객 부담 반품비가 기타 매출에 있는가,
+      ⑤ 수수료 계산서 마이너스가 매입세액에 반영됐는가,
+      ⑥ 쿠팡 REFUND 행에 부호를 붙였는가,
+      ⑦ 70%·30%에서 30% 유보분을 미수로 잡았는가,
+      ⑧ 간이과세라면 반품 반영 후 공급대가를 다시 계산했는가.
+    </p>
+    <p class="small">
+      채널이 셋 이상이면 채널별로 이 표를 따로 만들고 마지막에 한 줄씩 합칩니다.
+      합치는 공통 12열과 수식은
+      <a href="/guides/multi-channel-settlement-ledger.html" data-goatcounter-click="guide-return-vat/ledger" data-goatcounter-title="스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 — 한 시트로 합치기">정산 통합 엑셀 장부</a>에 있습니다.
+    </p>
+
+    <h2 id="free">16. 오늘 10분 — 무료로 내 숫자 확인하기</h2>
+    <p>
+      아래 도구는 <b>파일을 서버로 보내지 않고</b> 브라우저 안에서만 계산하는 무료 체험과,
+      파일 앞 10줄로 결과 1쪽을 받아 보는 무료 대조입니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>도구</th><th>무엇을 해 주나</th><th>한계</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/try.html#orders" data-goatcounter-click="guide-return-vat/try" data-goatcounter-title="내 파일로 무료 체험 — 주문·정산 대조">내 파일로 무료 체험</a></td><td>가상 샘플로 주문·정산 대조 결과(확인 필요 건수·차액)를 화면에서 확인</td><td>샘플 데이터</td></tr>
+          <tr><td><a href="/#free10" data-goatcounter-click="guide-return-vat/free10" data-goatcounter-title="앞 10줄 무료 대조 — 결과 1쪽">앞 10줄 무료 대조</a></td><td>주문·정산서 앞 10줄만 보내면 안 맞는 줄과 차액을 1쪽으로 정리(무료·1인 1회·영업일 하루)</td><td>이름·연락처·주소는 가려서 보내도 됨</td></tr>
+          <tr><td><a href="/margin.html" data-goatcounter-click="guide-return-vat/margin" data-goatcounter-title="마진 계산기 — 판매수수료·Npay 등급 반영">마진 계산기(무료)</a></td><td>수수료 2종을 넣어 건당 순이익·손익분기 광고비 계산</td><td>부가세 신고 계산은 이 글</td></tr>
+          <tr><td><a href="/checklist.html" data-goatcounter-click="guide-return-vat/checklist" data-goatcounter-title="월말 주문·정산 체크리스트">월말 정산 체크리스트</a></td><td>매출·매입·반품을 월 단위로 남기는 항목</td><td>신고서 제출은 홈택스</td></tr>
+          <tr><td><a href="/diagnose.html" data-goatcounter-click="guide-return-vat/diagnose" data-goatcounter-title="무료 진단 — 내 파일 1개로 결과물 1장">무료 진단 1장</a></td><td>주문·정산 CSV 1개와 한 줄 상황으로 진단 리포트 1쪽</td><td>1인 1회·하루 3건. 7일 이내 파기</td></tr>
+          <tr><td><a href="/forms.html#kit" data-goatcounter-click="guide-return-vat/forms" data-goatcounter-title="견적서·거래명세서·발주서 양식 — 무료 3종과 9,900원 세트">거래명세서·견적서 양식</a></td><td>B2B 거래처에 붙일 명세서·발주서(무료 3종, 9,900원 세트)</td><td>세금계산서 발행은 홈택스·발급 대행</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cta">
+      <div class="eyebrow">무료 대조 · 엑셀 상품 · 세팅</div>
+      <h3>1월 25일 전에, 반품 줄부터 맞춰 두세요</h3>
+      <p>
+        주문·정산 파일 앞 10줄만 보내주시면 <b>안 맞는 줄과 차액</b>을 1쪽으로 먼저 보여 드립니다(무료·1인 1회·영업일 하루).
+        반품·취소가 많은 달이면 9,900원 정산 대조 시트로 정산금·수수료 환급·반품배송비를 같은 표에 붙일 수 있습니다.
+      </p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>상품</th><th class="num">가격</th><th>무엇을 받나</th><th>결제</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>정산 대조 시트</b> <span class="tag">단품</span></td>
+              <td class="num">9,900원</td>
+              <td>엑셀 1개(주문 60건·정산 80줄 대조) + 1쪽 사용설명. 매크로·설치 없음</td>
+              <td><a href="https://ctee.kr/item/store/125387" target="_blank" rel="noopener" data-goatcounter-click="guide-return-vat/mini-ctee" data-goatcounter-title="정산 대조 시트 9,900원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/iZoRGdg" target="_blank" rel="noopener" data-goatcounter-click="guide-return-vat/mini-littly" data-goatcounter-title="정산 대조 시트 9,900원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>마진·정산 완성본 키트</b> <span class="tag">엑셀 2종 + PDF</span></td>
+              <td class="num">19,000원</td>
+              <td>완성 엑셀 2종(주문·정산 대조 7시트 / 마진·ROAS 7시트) + 세팅 가이드 PDF 5쪽 + 체크리스트 12항목</td>
+              <td><a href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="guide-return-vat/kit-ctee" data-goatcounter-title="마진·정산 완성본 키트 19,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice" target="_blank" rel="noopener" data-goatcounter-click="guide-return-vat/kit-littly" data-goatcounter-title="마진·정산 완성본 키트 19,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>주문·정산 자동 취합</b> <span class="tag g">세팅</span></td>
+              <td class="num">49,000원</td>
+              <td>채널 2곳 주문 파일과 정산서 1개를 한 표로 취합·대조, 차액·누락만 추출. 결과 엑셀 7시트 + 리포트 1장. 결제 확인 후 3영업일 · 범위 안 수정 1회</td>
+              <td><a href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="guide-return-vat/kmong-905853" data-goatcounter-title="크몽 — 주문·정산 자동 취합 49,000원">크몽</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btns">
+        <a class="btn p" href="/#free10" data-goatcounter-click="guide-return-vat/free10-cta" data-goatcounter-title="하단 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a>
+        <a class="btn s" href="/try.html#orders" data-goatcounter-click="guide-return-vat/try-cta" data-goatcounter-title="하단 — 내 파일로 무료 체험">내 파일로 무료 체험</a>
+        <a class="btn s" href="/margin.html" data-goatcounter-click="guide-return-vat/margin-cta" data-goatcounter-title="하단 — 마진 계산기(무료)">마진 계산기(무료)</a>
+        <a class="btn s" href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="guide-return-vat/kmong-cta" data-goatcounter-title="하단 — 크몽 주문·정산 자동 취합 49,000원">주문·정산 취합 — 크몽 49,000원</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        위 금액은 모두 부가세 포함입니다. 엑셀 상품은 크티·리틀리에서 카드 결제 후 바로 내려받고,
+        크몽 49,000원 상품은 결제 확인 후 3영업일·범위 안 수정 1회입니다.
+        플랫폼 로그인 정보는 받지 않고 내려받은 파일만 다룹니다. 세무 신고를 대신하지 않습니다.
+      </p>
+    </div>
+
+    <h2 id="faq">17. 자주 묻는 질문</h2>
+    <details>
+      <summary>구매확정 전에 취소된 주문도 부가세 신고에 잡히나요?</summary>
+      <p>잡히지 않습니다. 온라인 쇼핑몰은 약관상 구매확정(자동확정) 때가 공급시기라, 구매확정 전에 취소되면 공급 자체가 없었던 것이 되어 매출도 매입도 0입니다.</p>
+    </details>
+    <details>
+      <summary>구매확정 후 취소는 어느 달 신고에 반영하나요?</summary>
+      <p>취소가 완료된 날이 속한 과세기간입니다. 카드 매출전표 거래는 수정세금계산서를 발급할 수 없어 신고할 때 과세-신용카드 발행분에서 마이너스로 차감합니다.</p>
+    </details>
+    <details>
+      <summary>12월에 팔고 1월에 반품되면 1월 25일 신고에서 빠지나요?</summary>
+      <p>빠지지 않습니다. 반품은 환입된 날이 공급시기여서 그 날이 속한 과세기간, 즉 다음 해 1기 신고에서 차감됩니다. 1월 25일 신고는 12월 구매확정분 그대로 냅니다.</p>
+    </details>
+    <details>
+      <summary>반품배송비를 고객이 부담하면 매출인가요?</summary>
+      <p>네. 스마트스토어는 부분취소·반품으로 발생한 배송비 변동금액을 부가세신고 내역의 기타 항목, 즉 기타 매출로 잡습니다. 증빙은 원결제수단으로 카드나 현금영수증이 발급됩니다.</p>
+    </details>
+    <details>
+      <summary>판매자 부담 반품택배비는 어떻게 처리하나요?</summary>
+      <p>비용입니다. 네이버 지정택배로 수거하면 그 배송운임이 수수료 세금계산서 품목에 포함되어 매입세액으로 공제되고, 직접 결제했다면 운송용역 세금계산서나 카드전표로 공제합니다.</p>
+    </details>
+    <details>
+      <summary>반품하면 수수료도 돌려받나요?</summary>
+      <p>구매확정 후 취소는 이미 뺀 수수료가 플러스로 돌아옵니다. 스마트스토어 도움말의 예시도 정산기준금액 마이너스 1,000원에 수수료 플러스 100원으로 계산합니다. 구매확정 전에 끝난 주문은 정산 자체가 없어 수수료가 붙지 않습니다.</p>
+    </details>
+    <details>
+      <summary>쿠팡은 언제 매출로 잡나요?</summary>
+      <p>매출인식일 기준입니다. 구매확정일 또는 배송완료 후 7일 중 먼저 오는 날이고, 매출내역에 주문 건과 반품 건이 각각 나옵니다.</p>
+    </details>
+    <details>
+      <summary>쿠팡에서 정산을 받은 뒤 반품이 확정되면요?</summary>
+      <p>이미 지급한 금액은 다음 정산에서 차감됩니다. 지급 뒤 취소 완료 건은 주 정산 때, 쿠팡이 직접 환불·보상한 금액은 정산차감으로 최종액·월정산에서 공제됩니다.</p>
+    </details>
+    <details>
+      <summary>교환도 매출을 취소해야 하나요?</summary>
+      <p>아니요. 같은 상품으로 바꾸는 교환은 매출이 유지됩니다. 금액이 달라졌다면 차액만 공급가액 변동으로 조정하고, 교환배송비는 쿠팡 정산 대상에서 빠집니다.</p>
+    </details>
+    <details>
+      <summary>간이과세자는 반품을 어떻게 반영하나요?</summary>
+      <p>공급대가에서 뺍니다. 연 공급대가가 4,800만원 근처라면 반품 몇 건으로 납부면제 여부가 바뀌므로, 신고 직전에 반품완료분까지 넣어 합계를 다시 계산해야 합니다.</p>
+    </details>
+
+    <h2 id="source">확인한 공개 자료</h2>
+    <ul class="small">
+      <li>법령 — 공급시기(§15)·공급시기 특례(§17): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=001500&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">부가가치세법 §15</a> · <a href="https://lawtrack.kr/law/001571/001700" rel="nofollow noopener" target="_blank">§17 전문</a></li>
+      <li>법령 — 과세표준과 제외 항목(환입된 재화의 가액): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=002900&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">부가가치세법 §29</a></li>
+      <li>법령 — 수정세금계산서 발급사유·절차(환입·계약해제·공급가액 변동): <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1018093643" rel="nofollow noopener" target="_blank">부가가치세법 시행령 §70</a></li>
+      <li>법령 — 가산세: 국세기본법 §47의2·§47의3 · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7697&amp;mi=2405" rel="nofollow noopener" target="_blank">국세청 가산세 안내</a></li>
+      <li>국세청 — 수정세금계산서 발급방법(사유별 작성일·발급기한·수정신고 대상 여부): <a href="https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7791&amp;mi=2465" rel="nofollow noopener" target="_blank">cntntsId=7791</a></li>
+      <li>국세청 — 자주묻는Q&amp;A 수정세금계산서(신용카드 매출전표 발급분은 수정세금계산서 불가, 환입은 반품 금액만 음(-)): <a href="https://call.nts.go.kr/call/qna/selectHomeQnaInfo.do?ctgId=CTG11712&amp;mi=12941" rel="nofollow noopener" target="_blank">국세상담센터 Q&amp;A</a></li>
+      <li>국세청 — 신고기간(개인 일반 7.25./1.25., 간이 1.25.): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7694&amp;mi=2458" rel="nofollow noopener" target="_blank">cntntsId=7694</a></li>
+      <li>국세청 — 온라인 쇼핑몰 구매확정이 공급시기라는 예규 정리(서면법령부가-1949, 사전법규부가-485, 서면법규부가-1407): <a href="https://www.taxnet.co.kr/contents/journalweekly/taxtation/taxtation-detail?id=2042&amp;webbookId=2048" rel="nofollow noopener" target="_blank">택스넷 「부가가치세법상 재화의 공급시기」</a></li>
+      <li>국세청 — 반품에 따른 카드매출 취소 시 신고(취소일이 속하는 과세기간 마이너스): <a href="https://m.blog.naver.com/cms515515/221067348022" rel="nofollow noopener" target="_blank">국세청 상담사례 정리</a></li>
+      <li>네이버 스마트스토어 판매자센터 — 항목별 정산 내역(세금신고기준일·정산 예정일): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=4503" rel="nofollow noopener" target="_blank">도움말 4503</a> · 정산 내역: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3604" rel="nofollow noopener" target="_blank">3604</a> · 정산 시기: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3630" rel="nofollow noopener" target="_blank">3630</a></li>
+      <li>네이버 스마트스토어 판매자센터 — 구매확정 후 취소(수수료 환급 구조·충전금·배송비 차감 불가): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3820" rel="nofollow noopener" target="_blank">도움말 3820</a> · <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3898" rel="nofollow noopener" target="_blank">3898</a></li>
+      <li>네이버 스마트스토어 판매자센터 — 자동 구매확정 기준(배송완료 3일째): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3765" rel="nofollow noopener" target="_blank">도움말 3765</a> · <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3749" rel="nofollow noopener" target="_blank">3749</a></li>
+      <li>네이버 스마트스토어 판매자센터 — 반품배송비·공제·환급·실처리 기한: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3884" rel="nofollow noopener" target="_blank">도움말 3884</a> · <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3858" rel="nofollow noopener" target="_blank">3858</a></li>
+      <li>네이버 스마트스토어 판매자센터 — 부가세신고 내역(기준일·3분류·기타 항목·수수료 포함): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3788" rel="nofollow noopener" target="_blank">도움말 3788</a> · <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3772" rel="nofollow noopener" target="_blank">3772</a> · <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=5213" rel="nofollow noopener" target="_blank">5213</a></li>
+      <li>네이버 스마트스토어 판매자센터 — 수수료 세금계산서(구매확정 기준, 취소 시 마이너스): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3687" rel="nofollow noopener" target="_blank">도움말 3687</a> · 수수료 과금 기준: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3558" rel="nofollow noopener" target="_blank">3558</a> · 수수료율: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=15759" rel="nofollow noopener" target="_blank">15759</a> · Npay 등급: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3713" rel="nofollow noopener" target="_blank">3713</a></li>
+      <li>쿠팡 — 매출내역 조회(매출인식일 = 구매확정 or 배송완료+7일, SALE/REFUND, 정산금액 산식): <a href="https://developers.coupang.com/ko/api/settlement/sales-detail-query?market=KR" rel="nofollow noopener" target="_blank">Coupang Developer Center</a></li>
+      <li>쿠팡 — 취소·교환·반품 FAQ(판매자 배송 왕복 배송비 차감, 귀책별 부담, 반품 가능 기간): <a href="https://news.coupang.com/archives/63773/" rel="nofollow noopener" target="_blank">ep.3</a> · <a href="https://news.coupang.com/archives/63796/" rel="nofollow noopener" target="_blank">ep.5</a></li>
+      <li>쿠팡 — 반품배송비는 정산 포함·교환배송비는 제외: <a href="https://developers-v1.coupangcorp.com/hc/ko/articles/360023112273" rel="nofollow noopener" target="_blank">Open API Q&amp;A</a></li>
+      <li>참고(2차) — 쿠팡 정산 대조(주정산 70%·정산차감, 윙 도움말 인용): <a href="https://silmupack.com/%ec%bf%a0%ed%8c%a1-%ec%a0%95%ec%82%b0-%eb%8c%80%ec%a1%b0/" rel="nofollow noopener" target="_blank">실무팩</a> · 반품 정책·반품비용 수수료: <a href="https://www.windly.cc/blog/coupangwing-return-management-seller-guide" rel="nofollow noopener" target="_blank">windly</a></li>
+      <li>참고(2차) — 스마트스토어 부가세신고 내역 해설: <a href="https://rgleetax.co.kr/online-seller" rel="nofollow noopener" target="_blank">이룡권 세무사</a> · <a href="https://m.blog.naver.com/bittax_/222850305330" rel="nofollow noopener" target="_blank">빛셈 세무회계</a> · <a href="https://taxcompass.kr/online-shop-return-vat-sales-return/" rel="nofollow noopener" target="_blank">김만복 세무사</a> · <a href="https://xn--vj5bv2ew3n.com/notes/vat/contract-cancellation-returns-settlement" rel="nofollow noopener" target="_blank">허진영 변호사</a></li>
+    </ul>
+
+    <div class="related">
+      <div class="h">실전 가이드 더 보기</div>
+      <div class="rgrid">
+        <a class="rcard" href="/guides/smartstore-vat-sales-vs-settlement.html"><div class="k">부가세 대조</div><div class="t">스마트스토어 부가세 매출 vs 정산 입금액 차이 — 홈택스 신고 전 대조할 4가지</div></a>
+        <a class="rcard" href="/guides/coupang-vat-sales-vs-settlement.html"><div class="k">쿠팡 부가세</div><div class="t">쿠팡 부가세 신고·수수료 세금계산서 대조 — 윙 매출자료와 정산금 차이 4가지</div></a>
+        <a class="rcard" href="/guides/smartstore-settlement-date-gap.html"><div class="k">정산일</div><div class="t">스마트스토어 정산일 — 정산예정금과 입금액이 다른 이유 5가지</div></a>
+        <a class="rcard" href="/guides/return-cost.html"><div class="k">반품 비용</div><div class="t">반품·교환 비용이 새는 곳 5가지 — 반품 배송비·도서산간 미청구·반품비 한도</div></a>
+        <a class="rcard" href="/guides/seller-vat-purchase-records.html"><div class="k">매입자료</div><div class="t">셀러 부가세 매입자료 정리 — 세금계산서·사업용카드·현금영수증 누락 막는 5단계</div></a>
+        <a class="rcard" href="/guides/simplified-taxpayer-seller-vat.html"><div class="k">간이과세·부가세</div><div class="t">간이과세자 셀러 부가세 신고 — 소매업 15%·매입 0.5%·납부면제 4,800만원 계산 체크리스트</div></a>
+        <a class="rcard" href="/guides/multi-channel-settlement-ledger.html"><div class="k">통합 장부</div><div class="t">스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 — 한 시트로 합치기</div></a>
+        <a class="rcard" href="/margin.html"><div class="k">무료 계산기</div><div class="t">스마트스토어·쿠팡 셀러 마진 계산기 — 건당 순이익·손익분기 광고비</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>상호 <b>우아</b></span>
+      <span>대표 <b>함가영</b></span>
+      <span>사업자등록번호 <b>738-05-03771</b></span>
+      <span>문의 <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+      <span>통신판매업 신고 면제(간이과세자)</span>
+    </div>
+    <div>표시된 금액은 부가세 포함 금액입니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
+    <div class="demo-note">
+      <b>이 글의 수치에 대하여</b> — 공급시기·과세표준·수정세금계산서·신고기한은 2026-12-17에 확인한 부가가치세법·시행령,
+      국세청 안내·예규, 스마트스토어 판매자센터·쿠팡 공식 안내를 바탕으로 정리한 일반 정보입니다. 제도와 화면은 변경될 수 있고,
+      계산 예시(110,000원·22,000원·48,400,000원 등)는 거래 구조를 가정한 <b>가상 예시</b>이며 실제 신고 결과가 아닙니다.
+      세무·회계·법률 자문이 아닙니다.
+    </div>
+  
+    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p><p class="legal" style="margin:4px 0 0;font-size:12px;opacity:.9"><a href="/labor.html" data-goatcounter-click="foot/labor" data-goatcounter-title="근로 계산기 — 연차·주휴·퇴직금">근로 계산기(연차·주휴·퇴직금)</a></p>
+  
+    <p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
+  </div>
+</footer>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
