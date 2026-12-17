@@ -323,7 +323,7 @@
           "name": "스마트스토어인데 수수료가 3%보다 크게 나옵니다",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "스마트스토어 수수료는 두 줄입니다. 매출연동수수료 3%(상품금액만)와 결제수수료(Npay, 상품금액+받은 배송비, 등급별 1.947~3.630%)가 각각 붙습니다. 위에서 Npay 등급을 고르고 ‘결제수수료(Npay)도 함께 계산’을 켜 두세요. 등급은 판매자센터 > 정산 내역 > 나의 수수료 정보에서 확인합니다."
+            "text": "스마트스토어 수수료는 두 줄입니다. 판매수수료 3%(상품금액만)와 결제수수료(Npay, 상품금액+받은 배송비, 등급별 1.947~3.630%)가 각각 붙습니다. 위에서 Npay 등급을 고르고 ‘결제수수료(Npay)도 함께 계산’을 켜 두세요. 등급은 판매자센터 > 정산 내역 > 나의 수수료 정보에서 확인합니다."
           }
         },
         {
@@ -375,7 +375,7 @@ html{scroll-padding-top:84px}
     <h1>팔면 남는 게 얼마인지,<br><span>광고비 상한선</span>부터 먼저 봅니다</h1>
     <p class="lead">
       상품 판매가·원가·수수료만 넣으면 <b>건당 순이익·실제 마진율·마켓 정산 지급액·손익분기 광고비(ROAS)·월 목표 판매량</b>이 바로 나옵니다.
-      스마트스토어는 매출연동 3%와 <b>Npay 결제수수료</b>를 두 줄로 빼고, 쿠팡은 <b>배송비 3.3% 수수료</b>와 켜면 <b>월 이용료 55,000원</b>까지 건당으로 나눠 뺍니다.
+      스마트스토어는 판매수수료 3%와 <b>Npay 결제수수료</b>를 두 줄로 빼고, 쿠팡은 <b>배송비 3.3% 수수료</b>와 켜면 <b>월 이용료 55,000원</b>까지 건당으로 나눠 뺍니다.
       계산은 지금 보고 있는 화면 안에서만 하고, 입력한 값은 어디에도 저장하지 않습니다.
     </p>
     <div class="trust">
@@ -441,12 +441,12 @@ html{scroll-padding-top:84px}
             <option value="own">자사몰 PG — 참고 3.3%</option>
             <option value="etc">직접 입력</option>
           </select>
-          <div class="hint">요율은 카테고리·계약·결제수단에 따라 다릅니다. 판매자센터에 찍힌 <b>실제 요율</b>로 고쳐 쓰세요. 스마트스토어는 수수료가 <b>두 줄</b>입니다 — 매출연동수수료(표기 2.73% + 부가세 = 정산 3%)와 결제수수료(Npay, 아래 등급)입니다.</div>
+          <div class="hint">요율은 카테고리·계약·결제수단에 따라 다릅니다. 판매자센터에 찍힌 <b>실제 요율</b>로 고쳐 쓰세요. 스마트스토어는 수수료가 <b>두 줄</b>입니다 — 판매수수료(공지 표기 2.73% + 부가세 = 정산 3%)와 결제수수료(Npay, 아래 등급)입니다.</div>
         </div>
 
         <div class="f2">
           <div class="fld">
-            <label class="f" for="fee">매출연동(판매) 수수료율 (%)</label>
+            <label class="f" for="fee">판매수수료율 (%)</label>
             <input id="fee" type="number" min="0" max="60" step="0.1" value="3" inputmode="decimal">
           </div>
           <div class="fld" style="display:flex;flex-direction:column;justify-content:flex-end">
@@ -469,7 +469,7 @@ html{scroll-padding-top:84px}
             <option value="3.003">중소3 3.003%</option>
             <option value="3.63">일반 3.630%</option>
           </select>
-          <div class="hint">요율은 2025-10-01 결제분부터 적용된 <b>부가세 포함</b> 값입니다. 카드 우대수수료 적용 가맹점이 전체의 95.7%이고 <b>영세는 연매출 3억 원 이하</b>라, 기본값을 영세로 두었습니다. 내 등급은 판매자센터 &gt; 정산 내역 &gt; <b>나의 수수료 정보</b>에서 확인하세요. Npay는 <b>상품금액 + 받은 배송비</b>에 붙고, 매출연동 수수료는 상품금액에만 붙습니다.</div>
+          <div class="hint">요율은 2025-10-01 결제분부터 적용된 <b>부가세 포함</b> 값입니다. 카드 우대수수료 적용 가맹점이 전체의 95.7%이고 <b>영세는 연매출 3억 원 이하</b>라, 기본값을 영세로 두었습니다. 내 등급은 판매자센터 &gt; 정산 내역 &gt; <b>나의 수수료 정보</b>에서 확인하세요. Npay는 <b>상품금액 + 받은 배송비</b>에 붙고, 판매수수료는 상품금액에만 붙습니다.</div>
         </div>
 
         <div class="subhead">2-1. 배송비 수수료 · 고정비</div>
@@ -483,7 +483,7 @@ html{scroll-padding-top:84px}
           <div class="fld" id="mkField" style="display:flex;flex-direction:column;justify-content:flex-end">
             <label class="check" for="mkOn">
               <input id="mkOn" type="checkbox" data-goatcounter-click="margin/mk-on" data-goatcounter-title="판매자 마케팅 유입 1% 토글">
-              <span>스마트스토어 판매자 마케팅 유입 — 매출연동 <b>1%</b><br><span class="muted" style="font-size:11px">2025-06-02 개편: ADVoost 등 판매자 마케팅으로 유입된 주문은 0.91%+VAT=1%</span></span>
+              <span>스마트스토어 판매자 마케팅 유입 — 판매수수료 <b>1%</b><br><span class="muted" style="font-size:11px">2025-06-02 개편: ADVoost 등 판매자 마케팅으로 유입된 주문은 0.91%+VAT=1%</span></span>
             </label>
           </div>
         </div>
@@ -561,7 +561,7 @@ html{scroll-padding-top:84px}
           <div class="cr"><span>고객 결제금액</span><b id="bPay">0원</b></div>
           <div class="cr minus"><span>− 부가세 (매출에서 제외)</span><b id="bVat">0원</b></div>
           <div class="cr"><span>= 매출(공급가액)</span><b id="bRev">0원</b></div>
-          <div class="cr minus"><span>− 매출연동 수수료</span><b id="bFee">0원</b></div>
+          <div class="cr minus"><span>− 판매수수료</span><b id="bFee">0원</b></div>
           <div class="cr minus" id="npayRow"><span>− 결제수수료(Npay)</span><b id="bNpay">0원</b></div>
           <div class="cr minus" id="shipFeeRow"><span>− 배송비 수수료</span><b id="bShipFee">0원</b></div>
           <div class="cr minus" id="svcRow"><span>− 월 고정비(건당)</span><b id="bSvc">0원</b></div>
@@ -653,7 +653,7 @@ html{scroll-padding-top:84px}
         <div class="crows" style="margin-top:6px">
           <div class="cr"><span>결제금액</span><b>상품 판매가 + 받은 배송비</b></div>
           <div class="cr"><span>매출(공급가액)</span><b>결제금액 ÷ 1.1 (부가세 포함일 때)</b></div>
-          <div class="cr"><span>매출연동 수수료</span><b>상품 판매가 × 요율 (+부가세)</b></div>
+          <div class="cr"><span>판매수수료</span><b>상품 판매가 × 요율 (+부가세)</b></div>
           <div class="cr"><span>결제수수료(Npay)</span><b>(상품 판매가 + 받은 배송비) × 등급 요율</b></div>
           <div class="cr"><span>배송비 수수료</span><b>받은 배송비 × 배송비 수수료율 (쿠팡 3.3%)</b></div>
           <div class="cr"><span>월 고정비(건당)</span><b>서비스 이용료 55,000원 ÷ 월 예상 판매 건수</b></div>
@@ -713,7 +713,8 @@ html{scroll-padding-top:84px}
       </details>
       <details>
         <summary data-goatcounter-click="margin/faq-smartstore" data-goatcounter-title="FAQ — 스마트스토어인데 수수료가 3%보다 크게 나옵니다">스마트스토어인데 수수료가 3%보다 크게 나옵니다</summary>
-        <p>스마트스토어 수수료는 두 줄입니다. 매출연동수수료 3%(상품금액만)와 결제수수료(Npay, 상품금액+받은 배송비, 등급별 1.947~3.630%)가 각각 붙습니다. 위에서 <b>Npay 등급</b>을 고르고 <b>‘결제수수료(Npay)도 함께 계산’</b>을 켜 두세요. 등급은 판매자센터 &gt; 정산 내역 &gt; 나의 수수료 정보에서 확인합니다.</p>
+        <p>스마트스토어 수수료는 두 줄입니다. 판매수수료 3%(상품금액만)와 결제수수료(Npay, 상품금액+받은 배송비, 등급별 1.947~3.630%)가 각각 붙습니다. 위에서 <b>Npay 등급</b>을 고르고 <b>‘결제수수료(Npay)도 함께 계산’</b>을 켜 두세요. 등급은 판매자센터 &gt; 정산 내역 &gt; 나의 수수료 정보에서 확인합니다.
+        수수료 2종이 <b>어디에</b> 붙는지는 <a href="guides/smartstore-fee-margin.html" data-goatcounter-click="margin/faq-fee-guide" data-goatcounter-title="FAQ — 스마트스토어 수수료 구조 가이드">스마트스토어 수수료 구조 가이드</a>에 정리해 두었습니다.</p>
       </details>
       <details>
         <summary data-goatcounter-click="margin/faq-privacy" data-goatcounter-title="FAQ — 입력한 값이 저장되나요">입력한 값이 저장되나요?</summary>
@@ -744,7 +745,10 @@ html{scroll-padding-top:84px}
     <div style="margin-top:12px">
       <a href="index.html" data-goatcounter-click="margin/foot-home" data-goatcounter-title="하단 — 서비스 소개">서비스 소개</a> · <a href="seller.html" data-goatcounter-click="margin/foot-seller" data-goatcounter-title="하단 — 셀러 자동화">셀러 자동화</a> · <a href="roi.html" data-goatcounter-click="margin/foot-roi" data-goatcounter-title="하단 — 도입 판단 계산">도입 판단 계산</a> ·
       <a href="checklist.html" data-goatcounter-click="margin/foot-checklist" data-goatcounter-title="하단 — 무료 체크리스트">무료 체크리스트</a> · <a href="guides/excel-settlement.html" data-goatcounter-click="margin/foot-excel-guide" data-goatcounter-title="하단 — 엑셀 정산 가이드">엑셀 정산 가이드</a> ·
-      <a href="guides/margin-settlement.html" data-goatcounter-click="margin/foot-margin-guide" data-goatcounter-title="하단 — 정산이 다른 5가지 이유">정산이 다른 5가지 이유</a> · <a href="guides/apps-script-trigger.html" data-goatcounter-click="margin/foot-apps-guide" data-goatcounter-title="하단 — 매일 아침 자동 실행">매일 아침 자동 실행</a> · <a href="labor.html" data-goatcounter-click="margin/foot-labor" data-goatcounter-title="하단 — 근로 계산기(연차·주휴·퇴직금)">근로 계산기</a>
+      <a href="guides/margin-settlement.html" data-goatcounter-click="margin/foot-margin-guide" data-goatcounter-title="하단 — 정산이 다른 5가지 이유">정산이 다른 5가지 이유</a> ·
+      <a href="guides/smartstore-fee-margin.html" data-goatcounter-click="margin/foot-fee-guide" data-goatcounter-title="하단 — 스마트스토어 수수료 구조 가이드">수수료가 어디에 붙는지</a> ·
+      <a href="guides/seller-vat-purchase-records.html" data-goatcounter-click="margin/foot-vat-purchase" data-goatcounter-title="하단 — 부가세 매입자료 5단계">부가세 매입자료 5단계</a> ·
+      <a href="guides/apps-script-trigger.html" data-goatcounter-click="margin/foot-apps-guide" data-goatcounter-title="하단 — 매일 아침 자동 실행">매일 아침 자동 실행</a> · <a href="labor.html" data-goatcounter-click="margin/foot-labor" data-goatcounter-title="하단 — 근로 계산기(연차·주휴·퇴직금)">근로 계산기</a>
     </div>
   
     <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p><p class="legal" style="margin:4px 0 0;font-size:12px;opacity:.9"><a href="/labor.html" data-goatcounter-click="foot/labor" data-goatcounter-title="근로 계산기 — 연차·주휴·퇴직금">근로 계산기(연차·주휴·퇴직금)</a></p>
@@ -807,7 +811,7 @@ html{scroll-padding-top:84px}
     var ship = num("ship");
     var pack = num("pack");
     var ad = num("ad");
-    var mkOn = $("mkOn") ? $("mkOn").checked : false;          /* 판매자 마케팅 유입 — 매출연동 1% */
+    var mkOn = $("mkOn") ? $("mkOn").checked : false;          /* 판매자 마케팅 유입 — 판매수수료 1% */
     var rate = mkOn ? 1 : Math.min(60, num("fee"));
     var feeVat = $("feeVat").checked && !mkOn;                  /* 1%는 부가세 포함 값 */
     var npayOn = $("npayOn") ? $("npayOn").checked : false;
@@ -835,7 +839,7 @@ html{scroll-padding-top:84px}
       vatOut = goods - revenue;
     }
 
-    var feeSales = price * (rate / 100) * (feeVat ? 1.1 : 1); // 매출연동 — 상품금액만
+    var feeSales = price * (rate / 100) * (feeVat ? 1.1 : 1); // 판매수수료 — 상품금액만
     var feeNpay = pay * (npayRate / 100);                     // Npay — 상품금액 + 받은 배송비
     var feeShip = shipIn * (shipFeeRate / 100);                // 배송비 수수료 — 받은 배송비에만(쿠팡 3.3%)
     /* 월 고정비(서비스 이용료) — 월 예상 판매 건수로 나눠 건당 부담으로 넣는다.
@@ -934,7 +938,7 @@ html{scroll-padding-top:84px}
       "[셀러 마진 계산]",
       "상품 " + won(num("price")) + " · 받은 배송비 " + won(num("shipIn")) + " · 원가 " + won(num("cost")) +
         " · 내 배송비 " + won(num("ship")) + " · 포장 " + won(num("pack")),
-      "광고비 " + won(num("ad")) + " · 매출연동 " + (($("mkOn").checked) ? "1%(판매자 마케팅 유입)" : num("fee") + "%" + ($("feeVat").checked ? " (+VAT)" : "")) +
+      "광고비 " + won(num("ad")) + " · 판매수수료 " + (($("mkOn").checked) ? "1%(판매자 마케팅 유입)" : num("fee") + "%" + ($("feeVat").checked ? " (+VAT)" : "")) +
         ($("npayOn").checked ? " · Npay " + $("npaySel").value + "%" : "") +
         (num("shipFee") ? " · 배송비 수수료 " + num("shipFee") + "%" : "") +
         ($("svcOn").checked ? " · 월 이용료 55,000원 ÷ " + num("units") + "건" : ""),

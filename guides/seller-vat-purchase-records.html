@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>셀러 부가세 매입자료 정리 — 세금계산서·사업용카드·현금영수증 누락 막는 5단계</title>
+<meta name="description" content="부가세는 매출보다 매입 증빙에서 새기 쉽습니다. 스마트스토어 수수료 계산서(Npay, 구매확정 기준 다음 달 3영업일), 쿠팡 윙 매입 세금계산서, 네이버 검색광고 비즈머니 소진액 계산서, 사업용 신용카드 등록(홈택스·최대 50장·다음 달부터), 지출증빙용 현금영수증, 홈택스 불러오기(다음 달 11일 전송분)까지 5단계로 정리하고, 일반과세자 180,000원 vs 간이과세자 9,900원을 검산했습니다.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/seller-vat-purchase-records.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="셀러 부가세 매입자료 정리 — 세금계산서·사업용카드·현금영수증 누락 막는 5단계">
+<meta property="og:description" content="플랫폼 수수료 계산서·사업용 카드·지출증빙 현금영수증을 5단계로 모으고, 신고 전 3중 대조로 누락을 잡습니다. 일반 180,000원 / 간이 9,900원 검산 포함.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/seller-vat-purchase-records.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="셀러 부가세 매입자료 정리 — 세금계산서·사업용카드·현금영수증 누락 막는 5단계">
+<meta name="twitter:description" content="수수료 계산서는 구매확정 기준 다음 달 3영업일, 광고는 소진액 기준, 카드는 등록한 다음 달부터. 매입 증빙 5단계와 검산.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="guide.css">
+<style>
+/* 제목 줄바꿈을 고르게 — 390px에서 마지막 줄에 한 단어만 남는 것을 막는다 */
+header.hero h1{text-wrap:balance}
+br.m{display:none}
+@media(max-width:640px){br.m{display:inline}}
+/* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+/* 표 머리글이 글자 중간에서 끊기지 않게 */
+table th{word-break:keep-all}
+pre{white-space:pre-wrap;word-break:break-word}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "셀러 부가세 매입자료 정리 — 세금계산서·사업용카드·현금영수증 누락 막는 5단계",
+      "description": "스마트스토어·쿠팡 셀러가 부가세 신고 전에 모아야 하는 매입 증빙(플랫폼 수수료 세금계산서, 광고비 계산서, 사업용 신용카드, 지출증빙용 현금영수증)을 국세청·플랫폼 공식 안내 기준으로 5단계 정리하고, 일반과세자와 간이과세자의 공제액 차이를 검산한다.",
+      "keywords": "부가세 매입자료, 매입세액공제, 사업용 신용카드 등록, 지출증빙 현금영수증, 스마트스토어 수수료 세금계산서, Npay 수수료 계산서, 쿠팡 매입 세금계산서, 네이버 검색광고 세금계산서, 비즈머니 부가세, 간이과세자 매입세액공제 0.5%, 홈택스 전자세금계산서 불러오기, 신용카드매출전표 등 수령명세서",
+      "articleSection": "부가세",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "ko-KR",
+      "author": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/seller-vat-purchase-records.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "매입세액공제는 매출보다 왜 더 자주 새나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "매출은 플랫폼이 신고 자료를 만들어 주지만 매입은 셀러가 직접 모아야 하기 때문입니다. 스마트스토어·쿠팡 수수료, 광고비, 사업용 카드, 현금영수증은 각각 발행 시점과 조회 화면이 달라 한 곳만 빠져도 그 부가세를 그대로 냅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "사업용 신용카드는 언제 등록해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "쓸 카드를 산 즉시 등록하는 편이 안전합니다. 홈택스 기준으로 등록한 다음 달부터 사용내역이 조회되고, 등록 전 거래는 자동으로 올라오지 않아 카드사·가맹점 정보를 직접 정리해 제출해야 합니다. 개인사업자는 본인 명의 카드를 최대 50개까지 등록할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "스마트스토어 수수료 세금계산서는 어디서 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "스마트스토어센터의 정산관리, 세금계산서 조회에서 확인합니다. 매월 1일부터 말일까지 구매확정된 주문에서 네이버파이낸셜이 차감한 수수료에 대해 다음 달 3영업일 이내에 발행되고, 판매자가 네이버에 세금계산서를 발행하는 것이 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "네이버 검색광고 비용은 카드전표로 공제받으면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "안 됩니다. 비즈머니 충전은 부가가치세 과세 대상이 아니어서 충전 카드전표로는 신고할 수 없고, 실제로 광고로 소진된 금액에 대해 다음 달 초 발행되는 세금계산서로만 공제받습니다. 둘 다 넣으면 같은 광고비를 두 번 공제하는 셈입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "쿠팡 수수료도 세금계산서가 발행되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "발행됩니다. 쿠팡 이용약관은 서비스 이용 수수료에 대해 지정된 날짜에 세금계산서를 발행하도록 정하고 있고, 실무에서는 쿠팡 윙의 정산, 매입 세금계산서 메뉴에서 월별로 확인합니다. 판매수수료와 광고비는 발행 시점이 달라 각각 챙겨야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "현금영수증은 사업자번호로 받아야만 인정되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "꼭 사업자번호만 되는 것은 아닙니다. 사업자용 현금영수증카드나 사업장에서 쓰는 카드, 근무처 사업자번호를 등록한 휴대전화번호로도 지출증빙용으로 받을 수 있습니다. 다만 개인 인증수단으로 받았다면 홈택스에서 지출증빙 귀속 사업장을 지정해야 그 사업자 매입으로 잡힙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "홈택스에서 전자세금계산서가 자동으로 다 올라오나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "매입처별 세금계산서 합계표의 불러오기는 과세기간 종료일 다음 달 11일까지 전송된 전자세금계산서를 자동으로 채웁니다. 그 뒤에 전송됐거나 종이로 받은 계산서는 직접 입력해야 해서, 늦게 발행된 플랫폼 계산서는 따로 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세자는 매입세액을 얼마나 돌려받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반과세자처럼 10%를 공제받지 못하고 매입 공급대가의 0.5%만 공제됩니다. 같은 매입 1,980,000원이라면 일반과세자는 180,000원, 간이과세자는 9,900원입니다. 세금계산서뿐 아니라 부가세가 따로 표시된 신용카드전표와 현금영수증도 이 0.5% 계산에 포함됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공제받으면 안 되는 매입은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "사업과 직접 관련 없는 지출, 접대성 비용, 가사 지출, 비영업용 승용차 관련 비용은 공제되지 않습니다. 또 간이과세자나 면세사업자와의 거래는 당연 불공제이고, 카드 사용내역에 섞여 있으면 홈택스에서 불공제로 바꿔 두어야 나중에 추징당하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "플랫폼 계산서 금액과 정산서 수수료가 다르면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "조회 기준일부터 맞춥니다. 스마트스토어는 건별 정산내역의 조회기준을 세금신고기준일로 바꿔 같은 달을 다시 내려받고, 그래도 차이가 남으면 변동배송비 같은 별도 공제 항목과 취소로 마이너스 처리된 금액을 확인합니다. 쿠팡은 건별 부가세와 월 합산 부가세 차이로 단수가 생길 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1월 신고 전에 무엇부터 하면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "12월 마감 뒤 발행되는 계산서를 기다리는 동안 사업용 카드 등록과 현금영수증 귀속부터 정리하세요. 1월 초에 플랫폼 계산서와 광고 계산서를 내려받고, 홈택스에서 매입 자료를 불러온 뒤 세 화면의 합계를 맞추면 1월 25일 신고에서 막히지 않습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-17 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실전 가이드 34편",
+      "item": "https://no-office-work.github.io/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "셀러 부가세 매입자료 정리 — 세금계산서·사업용카드·현금영수증 누락 막는 5단계",
+      "item": "https://no-office-work.github.io/guides/seller-vat-purchase-records.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="/"><span class="sq">자</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a href="/">홈</a>
+      <a href="/guides/">실전 가이드</a>
+      <a href="/checklist.html">무료 체크리스트</a>
+    </div>
+    <a class="navcta" href="/#apply">상담 신청</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>부가세 매입자료</div>
+    <div class="eyebrow" style="margin-top:12px">실전 가이드 · 부가세</div>
+    <h1>부가세는 매출에서 새지 않고,<br class="m"> 매입 증빙에서 <br class="m">샙니다</h1>
+    <p class="lead">
+      “매출은 플랫폼이 자료를 주는데, 왜 세금은 더 나오죠?”
+      매입은 아무도 모아 주지 않습니다. <b>수수료 계산서·광고 계산서·사업용 카드·현금영수증</b>이
+      각각 다른 화면과 다른 날짜에 생기기 때문에, 한 곳만 빠져도 그 부가세를 그대로 냅니다.
+      이 글은 <b>증빙 3종 지도 → 5단계로 모으기 → 3중 대조 → 일반 180,000원·간이 9,900원 검산</b> 순서입니다.
+      기준은 2026-12-17에 확인한 국세청·플랫폼 공식 안내이고, 예시 금액은 전부 가상입니다.
+    </p>
+    <div class="meta">
+      <span>✓ 국세청·플랫폼 공식 안내 2026-12-17 확인</span>
+      <span>✓ 5단계 · 대조표 3장</span>
+      <span>✓ 일반 vs 간이 검산</span>
+      <span>✓ 읽는 데 약 13분</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="kpis">
+      <div class="kpi"><div class="l">가상 매입 6장의 세액</div><div class="v">180,000<small>원</small></div><div class="n">일반과세자. 공급가액 1,800,000 × 10%</div></div>
+      <div class="kpi"><div class="l">간이과세자 공제</div><div class="v">9,900<small>원</small></div><div class="n">공급대가 1,980,000 × 0.5%</div></div>
+      <div class="kpi"><div class="l">스마트스토어 수수료 계산서</div><div class="v">3<small>영업일</small></div><div class="n">구매확정 기준 월별, 다음 달 3영업일 이내</div></div>
+      <div class="kpi"><div class="l">홈택스 자동 반영 마감</div><div class="v">11<small>일</small></div><div class="n">과세기간 종료일 다음 달 11일까지 전송분</div></div>
+    </div>
+
+    <p class="lead-in">
+      매입 증빙의 종류·공제율·발행 시점은 2026-12-17에 다시 확인한 <b>국세청 안내와 부가가치세법</b>,
+      <b>스마트스토어 고객센터</b>, <b>쿠팡 약관·쿠팡광고 안내</b>, <b>네이버애즈 도움말</b>을 바탕으로 정리했습니다.
+      공제 여부는 사업 내용과 거래 상대에 따라 달라지고, 확정 금액은 항상 <b>홈택스 신고 화면과 내 계정의 계산서</b>가 기준입니다.
+      아래 예시 금액은 설명을 위한 가상 값이고, 이 글은 세무·회계 자문이 아닙니다.
+    </p>
+
+    <div class="tip">
+      <b>결론 3줄</b>
+      ① 매입은 <strong>세 종류</strong>입니다. <strong>세금계산서</strong>(플랫폼 수수료·광고·매입처), <strong>사업용 신용카드·현금영수증</strong>(지출증빙), <strong>계산서</strong>(면세 매입) — 이 셋이 신고서의 다른 칸으로 들어갑니다.<br>
+      ② 빠지는 자리는 <strong>플랫폼 수수료 계산서</strong>와 <strong>광고비 계산서</strong>입니다. 발행 시점이 “다음 달 초”라 12월 마감 뒤에 오고, 그때는 이미 신고 준비가 시작된 뒤입니다.<br>
+      ③ 신고 전에는 <strong>계산서 합계 · 정산서 수수료 합계 · 홈택스 매입 합계</strong> 세 숫자를 맞춥니다. 셋이 안 맞으면 그 차액이 곧 내가 더 낼 세금입니다.
+    </div>
+
+    <h2 id="toc" style="margin-top:26px">목차</h2>
+    <ul class="toc">
+      <li><a href="#why">1. 매출은 맞는데 왜 더 내나 — 수수료는 비용입니다</a></li>
+      <li><a href="#types">2. 매입 증빙 3종 지도 — 어디로 들어가나</a></li>
+      <li><a href="#step1">3. 1단계 — 사업용 신용카드 등록</a></li>
+      <li><a href="#step2">4. 2단계 — 플랫폼 수수료·광고 계산서 받기</a></li>
+      <li><a href="#step3">5. 3단계 — 지출증빙용 현금영수증</a></li>
+      <li><a href="#step4">6. 4단계 — 홈택스에서 한 번에 모으기</a></li>
+      <li><a href="#step5">7. 5단계 — 신고 전 3중 대조</a></li>
+      <li><a href="#example">8. 한 달 6장 검산 — 180,000 vs 9,900</a></li>
+      <li><a href="#traps">9. 가장 많이 틀리는 6가지</a></li>
+      <li><a href="#simple">10. 간이과세자는 계산이 다릅니다</a></li>
+      <li><a href="#calendar">11. 12월 마감에서 1월 25일까지 역산</a></li>
+      <li><a href="#sheet">12. 매입자료 시트에 넣을 열 8개</a></li>
+      <li><a href="#free">13. 오늘 10분 — 무료로 내 숫자 확인하기</a></li>
+      <li><a href="#faq">14. 자주 묻는 질문</a></li>
+      <li><a href="#source">확인한 공개 자료</a></li>
+    </ul>
+
+    <h2 id="why">1. 매출은 맞는데 왜 더 내나 — 수수료는 비용입니다</h2>
+    <p>
+      셀러가 가장 자주 하는 계산은 <b>“통장에 들어온 돈 × 10%”</b>입니다.
+      그런데 부가세 신고서의 매출은 <b>통장 입금액이 아니라 고객이 결제한 금액</b>입니다.
+      수수료는 매출에서 빼는 것이 아니라 <b>따로 매입으로 잡는 비용</b>이고,
+      그 매입에 붙은 부가세를 <b>매입세액</b>으로 빼야 납부액이 줄어듭니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>같은 33,000원 결제 한 건</th><th class="num">금액</th><th>신고서에서 어디로</th></tr></thead>
+        <tbody>
+          <tr><td>고객 결제금액(공급대가)</td><td class="num">33,000</td><td>매출 (부가세 포함)</td></tr>
+          <tr><td>공급가액</td><td class="num">30,000</td><td>매출 과세표준</td></tr>
+          <tr><td>매출 부가세</td><td class="num">3,000</td><td>매출세액 (33,000 ÷ 11)</td></tr>
+          <tr><td>플랫폼 수수료(예: 10%)</td><td class="num">−3,000</td><td><b>매입</b> — 계산서로 공제</td></tr>
+          <tr><td>수수료에 붙은 부가세</td><td class="num">273</td><td>매입세액 (3,000 ÷ 11)</td></tr>
+          <tr><td>통장에 들어온 정산금</td><td class="num">30,000</td><td><b>매출 아님</b>. 참고값</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      여기서 <b>273원</b>이 이 글의 주인공입니다. 한 건은 작지만,
+      월 1,000건이면 <b>273,000원</b>이고, 그 계산서를 못 챙기면 그대로 더 냅니다.
+      매출은 플랫폼이 신고 자료까지 만들어 주지만, 매입은 <b>셀러가 직접 모아야</b> 하기 때문에 새는 자리가 생깁니다.
+    </p>
+    <div class="note">
+      <b>“정산금으로 신고했는데 왜 문제가 되나요”</b>
+      정산금으로 매출을 잡으면 매출이 줄어 당장은 세금이 적어 보입니다.
+      그런데 카드·현금영수증 매출 자료는 결제 시점에 국세청으로 이미 넘어가 있어,
+      신고 매출과 자료가 어긋나면 소명 요청으로 돌아옵니다. 매출은 <strong>결제금액</strong>,
+      수수료는 <strong>매입</strong> — 이 두 줄을 섞지 않는 것이 시작입니다.
+      매출 쪽 대조는 <a href="/guides/smartstore-vat-sales-vs-settlement.html" data-goatcounter-click="guide-vat-purchase/smartstore-vat" data-goatcounter-title="스마트스토어 부가세 매출 vs 정산 입금액 차이 — 홈택스 신고 전 대조할 4가지">스마트스토어 부가세 매출 vs 정산 입금액 차이</a>,
+      <a href="/guides/coupang-vat-sales-vs-settlement.html" data-goatcounter-click="guide-vat-purchase/coupang-vat" data-goatcounter-title="쿠팡 부가세 신고·수수료 세금계산서 대조 — 윙 매출자료와 정산금 차이 4가지">쿠팡 부가세·수수료 세금계산서 대조</a>에 있습니다.
+    </div>
+
+    <h2 id="types">2. 매입 증빙 3종 지도 — 어디로 들어가나</h2>
+    <p>
+      매입 증빙은 이름이 비슷해도 <b>신고서의 다른 칸</b>으로 들어갑니다.
+      칸을 잘못 넣으면 금액이 맞아도 신고가 틀어지므로, 먼저 세 갈래로 나눠 두는 편이 빠릅니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>증빙</th><th>어디서 생기나</th><th>신고서 칸 · 일반과세자 공제</th></tr></thead>
+        <tbody>
+          <tr><td><b>세금계산서</b><br>(전자·종이)</td><td>플랫폼 수수료(Npay·쿠팡), 광고비(네이버·쿠팡), 상품 매입처, 택배사</td><td>매입처별 세금계산서 합계표<br><b>세액 전액</b>(10%)</td></tr>
+          <tr><td><b>신용카드·<br>현금영수증</b></td><td>사업용 카드, 지출증빙용 현금영수증, 직불·선불카드 영수증</td><td>신용카드매출전표 등 수령명세서<br><b>공급가액의 10%</b></td></tr>
+          <tr><td><b>계산서</b><br>(면세)</td><td>면세사업자와의 거래(일부 농산물·도서 등)</td><td>매입처별 계산서 합계표<br><b>공제 없음</b>(비용으로만)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      셀러에게 <b>가장 금액이 큰 칸</b>은 첫 줄입니다. 월 매출 3,000만원, 수수료율 6%면
+      수수료가 180만원이고 그 부가세만 <b>16만원대</b>입니다.
+      그런데 이 계산서는 대부분 <b>다음 달 초</b>에 발행됩니다. 신고 준비를 1월 20일에 시작하면 이미 늦습니다.
+    </p>
+    <p class="small">
+      거래 상대가 <b>간이과세자·면세사업자</b>면 카드로 결제했더라도 매입세액공제가 되지 않습니다(당연 불공제).
+      반대로 내가 간이과세자면 공제 방식이 아예 달라집니다 — <a href="#simple">10장</a>에서 따로 다룹니다.
+    </p>
+
+    <h2 id="step1">3. 1단계 — 사업용 신용카드 등록</h2>
+    <p>
+      가장 먼저 할 일은 <b>카드를 국세청에 등록하는 것</b>입니다.
+      등록하면 그 카드 사용분을 국세청이 카드사에서 받아 모아 주고,
+      신고 때 「신용카드매출전표 등 수령명세서」에 <b>거래처별 내역이 아니라 합계금액만</b> 적으면 됩니다.
+      등록하지 않으면 영수증을 한 장씩 모아 직접 정리해야 합니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>홈택스 경로</td><td><b>계산서·영수증·카드 → 신용카드 매입 → 사업용신용카드 등록 및 조회</b></td></tr>
+          <tr><td>손택스 경로</td><td>전체메뉴 → 전자(세금)계산서·현금영수증·신용카드 → 신용카드 매입 → 사업용신용카드 등록</td></tr>
+          <tr><td>등록 가능</td><td>개인사업자 <b>본인 명의</b> 신용카드·체크카드, <b>최대 50개</b></td></tr>
+          <tr><td>등록 불가</td><td>가족카드, 기프트카드, 직불카드, 무기명 충전식 선불카드, 백화점 전용 카드</td></tr>
+          <tr><td>법인</td><td>법인 명의 카드는 <b>별도 등록 없이</b> 사업용으로 처리</td></tr>
+          <tr><td>반영 시점</td><td><b>등록한 다음 달부터</b> 월별 사용내역 조회 가능</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      조회와 공제 판단은 같은 메뉴 안에서 끝납니다.
+      <code>사업용신용카드 사용내역 → 매입세액 공제 확인/변경</code>에서 이번 과세기간 사용분을 보고,
+      <b>공제</b>와 <b>불공제</b>를 정한 뒤 <b>공제대상 합계금액만</b> 신고서에 적습니다.
+      국세청이 공급자의 업종·과세 유형을 미리 분류해 주지만, 최종 판단은 사업자 몫입니다.
+    </p>
+    <div class="warn">
+      <b>등록 전에 쓴 카드는 자동으로 올라오지 않습니다</b>
+      카드를 새로 만들었거나 재발급으로 번호가 바뀌었다면 다시 등록해야 합니다.
+      등록 전 거래를 공제받으려면 카드사·가맹점 사업자번호·합계금액을 별도로 정리해 제출해야 하므로,
+      <strong>카드를 받은 달에 등록</strong>하는 것이 가장 싸게 끝나는 방법입니다.
+    </div>
+    <p class="small">
+      공제가 안 되는 지출은 카드내역에도 섞여 있습니다. 사업과 무관한 지출, 접대성 비용, 가사 지출,
+      비영업용 승용차 관련 비용(구입·임차·유지)은 불공제입니다.
+      음식·숙박·주유·과세유흥·골프연습장 같은 업종은 기본적으로 ‘선택 불공제’로 분류되니,
+      사업 용도라면 그 건만 공제로 바꿔 두세요.
+    </p>
+
+    <h2 id="step2">4. 2단계 — 플랫폼 수수료·광고 계산서 받기</h2>
+    <p>
+      두 번째는 <b>플랫폼이 나에게 발행하는 계산서</b>입니다.
+      여기가 가장 크게 새고, 가장 늦게 도착합니다. 플랫폼마다 발행 주체·기준일·조회 화면이 다릅니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>발행 주체 · 무엇에 대해</th><th>기준·시점</th><th>어디서 확인</th></tr></thead>
+        <tbody>
+          <tr><td><b>네이버파이낸셜</b><br>(스마트스토어)<br>Npay 수수료, 지정반품 택배비</td><td>매월 1일~말일 <b>구매확정</b> 기준, <b>다음 달 3영업일 이내</b></td><td>정산관리 &gt;<br><b>세금계산서 조회</b></td></tr>
+          <tr><td><b>쿠팡(주)</b><br>판매수수료, 서비스 이용료 등 <span class="tag a">2차 안내</span></td><td>익월 초<br>(2차 안내 <b>5영업일 이내</b>)</td><td>윙 &gt; 정산 &gt;<br><b>매입 세금계산서</b></td></tr>
+          <tr><td><b>네이버(광고)</b><br><b>유상 비즈머니 소진액</b></td><td>계정당 1장,<br>매월 <b>영업일 3일차</b></td><td>네이버애즈 &gt;<br>결제 관리 &gt; 세금계산서</td></tr>
+          <tr><td><b>쿠팡(광고)</b><br>쿠팡 광고비</td><td>월별 정산,<br><b>익월 영업일 7일 이내</b></td><td>쿠팡광고 &gt;<br>광고비 정산 보고서</td></tr>
+          <tr><td><b>택배사·매입처</b><br>운송료·매입·포장재</td><td>계약 조건에 따름<br>(월 마감 뒤 발행)</td><td>홈택스 &gt;<br>전자세금계산서 조회</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      스마트스토어는 <b>방향을 반대로 이해하면 큰일</b>입니다.
+      공식 안내는 “세금계산서는 Npay가 정산 시 차감한 수수료금액에 대해 발행하며,
+      <b>판매자가 네이버에게 세금계산서를 발행해서는 안 된다</b>”고 적습니다.
+      내가 끊는 문서가 아니라 <b>받는 문서</b>입니다. 같은 이유로 쿠팡 수수료도 내가 쿠팡에 발행하지 않습니다.
+    </p>
+    <div class="note">
+      <b>스마트스토어 계산서에서 자주 걸리는 세 가지</b>
+      ① 구매확정 후 취소되면 <strong>취소일이 속한 달</strong> 계산서에서 마이너스로 잡힙니다.
+      ② 발행된 계산서는 <strong>취소가 불가</strong>합니다 — 금액이 이상하면 발행 전 ‘세금계산서 발행 예정내역’에서 확인하세요.
+      ③ 부가세신고 내역은 <strong>수수료·부가세가 모두 포함</strong>된 매출 자료이고, 그 계산서는 <strong>매입</strong>으로 씁니다.
+    </div>
+    <p>
+      광고비는 <b>충전이 아니라 소진</b>이 기준입니다.
+      네이버 광고 도움말은 “비즈머니는 일종의 사이버머니로 <b>부가가치세 과세 대상이 아니다</b>”라며
+      <b>충전에 쓴 신용카드 전표로는 부가세 신고를 할 수 없다</b>고 명시합니다.
+      실제 공제는 광고로 소진된 금액에 대해 다음 달 초 발행되는 계산서로 받습니다.
+      쿠팡 광고비도 월별 정산 뒤 계산서가 발행되고, 발행 3일 후부터 지급 예정액에서 차감됩니다.
+    </p>
+    <p class="small">
+      로켓그로스를 같이 한다면 발행 주체가 둘로 나뉩니다. 판매수수료는 쿠팡(주), 풀필먼트·로지스틱스 이용료는
+      쿠팡풀필먼트서비스(유)가 발행하고, (구)로켓그로스 계산서는 역발행이라 <b>판매자 승인</b>이 필요합니다.
+      정산 구조는 <a href="/guides/coupang-rocketgrowth-settlement.html" data-goatcounter-click="guide-vat-purchase/rocketgrowth" data-goatcounter-title="쿠팡 로켓그로스 정산 — 70%만 들어오는 이유와 물류비 4종 대조 순서">쿠팡 로켓그로스 정산 — 70%만 들어오는 이유</a>에 있습니다.
+    </p>
+
+    <h2 id="step3">5. 3단계 — 지출증빙용 현금영수증</h2>
+    <p>
+      카드로 결제하지 못한 매입(인쇄·부자재·소규모 거래처)은 <b>현금영수증</b>으로 증빙을 남깁니다.
+      핵심은 표기입니다. 사업자에게 발급되는 것은 <b>‘현금(지출증빙)’</b>이고,
+      소비자용 ‘현금(소득공제)’와 이름이 다릅니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>구분</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>받는 법</td><td>사업자등록번호·사업자용 현금영수증카드 등 <b>사업자 인증수단을 제시</b>하고 “사업자용(지출증빙)”으로 요청</td></tr>
+          <tr><td>사업자번호만?</td><td>아닙니다. 사업자용 카드, 사업장에서 쓰는 카드, <b>근무처 사업자번호를 등록한 휴대전화번호</b>도 가능</td></tr>
+          <tr><td>개인 수단으로 받았다면</td><td>홈택스 → 현금영수증(근로자·소비자) → 소비자 발급수단·전용카드 → <b>지출증빙 귀속 사업장 입력</b></td></tr>
+          <tr><td>조회</td><td>계산서·영수증·카드 → 현금영수증(매입·지출증빙) → 사업자 매입·지출증빙 조회/변경</td></tr>
+          <tr><td>공제 한도</td><td>일반과세자는 <b>공급가액의 10%</b>를 매입세액으로 공제(카드와 동일)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn">
+      <b>같은 거래를 두 번 받을 수 없습니다</b>
+      현금영수증과 세금계산서는 <strong>중복 수취가 안 됩니다</strong>(부가가치세법 §33).
+      계산서를 받기로 한 거래라면 현금영수증을 먼저 끊지 마세요.
+      카드로 결제한 거래도 마찬가지입니다 — 카드전표와 세금계산서를 둘 다 공제에 넣으면 과다공제입니다.
+    </div>
+
+    <h2 id="step4">6. 4단계 — 홈택스에서 한 번에 모으기</h2>
+    <p>
+      증빙이 모였으면 홈택스 신고 화면에서 <b>불러오기</b>로 채웁니다.
+      여기에 <b>숫자 하나를 꼭 기억</b>해야 합니다 — <b>다음 달 11일</b>입니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>신고서 칸</th><th>버튼</th><th>자동으로 채워지는 범위</th><th>직접 입력해야 하는 것</th></tr></thead>
+        <tbody>
+          <tr><td>매입처별 세금계산서 합계표</td><td><b>불러오기</b></td><td>과세기간 종료일 <b>다음 달 11일까지 전송된</b> 전자세금계산서</td><td>종이계산서, 마감 뒤 전송분</td></tr>
+          <tr><td>매입처별 계산서 합계표</td><td>전자계산서 자료조회·불러오기</td><td>같은 기준의 전자계산서(면세)</td><td>종이계산서, 마감 뒤 전송분</td></tr>
+          <tr><td>신용카드매출전표 등 수령명세서</td><td>사업용 신용카드 <b>조회(수정)하기 → 조회 → 조회결과 집계</b></td><td>등록한 사업용 카드 사용분</td><td>그 밖의 카드, 현금영수증(귀속 처리분)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      조회된 금액이 <b>전부 공제 대상은 아닙니다</b>. 불공제 지출이 섞여 있으므로 공제 대상만 남겨야 하고,
+      조회 결과를 그대로 넣으면 과다공제가 됩니다.
+      신고 기한은 개인 일반과세자 2기 확정이 <b>2027년 1월 1일~1월 25일</b>, 간이과세자는 1년 과세기간으로 <b>1월 25일</b>입니다.
+    </p>
+    <div class="tip">
+      <b>11일이 왜 중요하나</b>
+      플랫폼 계산서는 “다음 달 3영업일”에 오는데, 전자세금계산서 전송 마감은 <b>다음 달 11일</b>입니다.
+      대부분 11일 전에 들어와 자동 반영되지만, 12월 마감이 늦거나 발행이 밀리면 <strong>직접 입력</strong>해야 합니다.
+      “불러왔으니 끝”이 아니라 <strong>불러온 합계와 플랫폼 화면의 합계를 한 번 더 맞추는 것</strong>이 이 단계의 일입니다.
+    </div>
+
+    <h2 id="step5">7. 5단계 — 신고 전 3중 대조</h2>
+    <p>
+      마지막은 <b>세 화면의 합계를 맞추는 일</b>입니다. 이 대조만 해도 누락의 대부분이 잡힙니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>맞출 숫자</th><th>어디서</th><th>무엇과 비교</th></tr></thead>
+        <tbody>
+          <tr><td>A. 플랫폼 계산서 합계</td><td>스마트스토어 세금계산서 조회 / 쿠팡 윙 매입 세금계산서</td><td>B. 정산서의 수수료 합계</td></tr>
+          <tr><td>B. 정산서 수수료 합계</td><td>건별 정산내역(조회기준 <b>세금신고기준일</b>)</td><td>A와 같은 달·같은 기준일인지</td></tr>
+          <tr><td>C. 홈택스 매입 합계</td><td>매입처별 세금계산서 합계표(불러오기 결과)</td><td>A + 광고 + 매입처 계산서</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      A와 B가 다르면 <b>기준일</b>부터 의심합니다. 스마트스토어 공식 안내는 두 자료가 다를 때
+      건별 정산내역의 조회기준을 <b>세금신고기준일(구매확정일)</b>로 바꿔 다시 조회하라고 안내합니다.
+      그래도 남는 차이는 조건부 무료배송이 깨져 생긴 <b>변동배송비</b> 같은 별도 공제 항목입니다
+      (2026-06-24까지는 항목별 정산내역의 일별공제/환급, 2026-06-25부터는 건별 정산내역의 ‘주문후 변동금액’).
+      쿠팡은 건별로 부가세를 잡고 계산서는 월 합산으로 잡아 <b>단수 차이</b>가 날 수 있습니다.
+    </p>
+    <div class="note">
+      <b>대조 체크 8개</b>
+      ① 12월 구매확정분 계산서가 1월에 발행됐는지 ② 11월 구매확정 후 취소된 건이 12월 계산서에 마이너스로 들어갔는지
+      ③ 광고 계산서를 <b>소진액</b> 기준으로 잡았는지 ④ 카드전표와 계산서가 <b>같은 거래에 이중</b>으로 들어가지 않았는지
+      ⑤ 배송비·반품배송비 수수료가 계산서에 포함됐는지 ⑥ 불공제 지출을 공제로 남겨 두지 않았는지
+      ⑦ 간이과세자·면세사업자 거래가 섞이지 않았는지 ⑧ 마감 뒤 발행분을 직접 입력했는지
+    </div>
+
+    <h2 id="example">8. 한 달 6장 검산 — 180,000 vs 9,900</h2>
+    <p>
+      아래는 이해를 돕기 위한 <b>가상 예시</b>입니다. 2026년 12월, 셀러 A가 받은 매입 자료 6장입니다.
+      모두 부가세 포함 금액이고, 공급가액은 ÷1.1로 계산했습니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>매입 자료</th><th class="num">공급대가</th><th class="num">공급가액</th><th class="num">세액</th></tr></thead>
+        <tbody>
+          <tr><td>스마트스토어 Npay 수수료 계산서</td><td class="num">660,000</td><td class="num">600,000</td><td class="num">60,000</td></tr>
+          <tr><td>쿠팡 판매수수료 계산서</td><td class="num">550,000</td><td class="num">500,000</td><td class="num">50,000</td></tr>
+          <tr><td>쿠팡 광고비 계산서</td><td class="num">110,000</td><td class="num">100,000</td><td class="num">10,000</td></tr>
+          <tr><td>네이버 검색광고 계산서(소진액)</td><td class="num">330,000</td><td class="num">300,000</td><td class="num">30,000</td></tr>
+          <tr><td>사업용 카드(포장재·소모품)</td><td class="num">220,000</td><td class="num">200,000</td><td class="num">20,000</td></tr>
+          <tr><td>현금영수증 지출증빙(인쇄·부자재)</td><td class="num">110,000</td><td class="num">100,000</td><td class="num">10,000</td></tr>
+          <tr><td><b>합계</b></td><td class="num"><b>1,980,000</b></td><td class="num"><b>1,800,000</b></td><td class="num"><b>180,000</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th></th><th class="num">일반과세자</th><th class="num">간이과세자</th></tr></thead>
+        <tbody>
+          <tr><td>매입 공제 계산</td><td class="num">1,800,000 × 10%</td><td class="num">1,980,000 × 0.5%</td></tr>
+          <tr><td><b>공제액</b></td><td class="num"><b>180,000</b></td><td class="num"><b>9,900</b></td></tr>
+          <tr><td>12월 매출세액(결제 33,000,000 ÷ 11)</td><td class="num">3,000,000</td><td class="num">업종 부가가치율로 계산</td></tr>
+          <tr><td><b>일반과세자 납부세액</b></td><td class="num"><b>2,820,000</b></td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      같은 매입인데 <b>공제액이 170,100원 차이</b>입니다(180,000 − 9,900).
+      간이과세자는 공제율이 0.5%라 매입을 아무리 모아도 납부액이 크게 줄지 않습니다.
+      대신 이 매입들은 <b>종합소득세 필요경비</b>로는 쓰이므로 증빙을 버리면 안 됩니다.
+    </p>
+    <h3>빠뜨렸을 때의 값 — 60,000원, 90,000원</h3>
+    <p>
+      쿠팡 수수료 계산서(50,000)와 광고 계산서(10,000)를 못 챙기면 <b>60,000원</b>을 더 냅니다.
+      네이버 검색광고 계산서(30,000)까지 빠뜨리면 <b>90,000원</b>입니다.
+      월 매출 3,000만원 셀러가 1년에 세 번만 이렇게 놓쳐도 <b>100만원 안팎</b>이 됩니다.
+    </p>
+    <h3>반대로 과다공제 — 60,909원</h3>
+    <p>
+      광고비를 <b>충전한 금액</b>으로 공제하면 어떻게 되는지 보겠습니다.
+      12월에 비즈머니 1,000,000원을 충전하고 330,000원어치를 소진했다면,
+      충전 카드전표로는 공제할 수 없고 소진액 계산서로 <b>30,000원</b>만 공제됩니다.
+      충전액으로 계산하면 1,000,000 ÷ 11 = <b>90,909원</b>이 되어 <b>60,909원</b>을 더 공제한 셈이 됩니다.
+      이 금액은 나중에 <b>추징 + 가산세</b>로 돌아옵니다.
+    </p>
+
+    <h2 id="traps">9. 가장 많이 틀리는 6가지</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>틀리는 것</th><th class="num">금액 예</th><th>그래서 생기는 일</th></tr></thead>
+        <tbody>
+          <tr><td><b>① 비즈머니 충전 카드전표로 공제</b></td><td class="num">과다 60,909</td><td>충전은 과세 대상이 아님. 소진액 계산서로만 공제</td></tr>
+          <tr><td><b>② 플랫폼 수수료 계산서 누락</b></td><td class="num">누락 60,000</td><td>구매확정 기준·다음 달 발행이라 신고 준비 때 놓침</td></tr>
+          <tr><td><b>③ 정산금을 매출로 신고</b></td><td class="num">과소 신고</td><td>카드·현금영수증 자료와 어긋나 소명 요청으로 돌아옴</td></tr>
+          <tr><td><b>④ 간이과세자에게 10% 기대</b></td><td class="num">차 170,100</td><td>간이는 공급대가의 0.5%만 공제</td></tr>
+          <tr><td><b>⑤ 불공제 지출을 그대로 공제</b></td><td class="num">건별</td><td>접대·가사·승용차는 추징 대상. 조회≠공제</td></tr>
+          <tr><td><b>⑥ 현금영수증·계산서 중복</b></td><td class="num">건별</td><td>법으로 중복 수취 금지. 같은 거래를 두 번 공제</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      여섯 가지 중 실제로 가장 큰 돈이 걸린 것은 <b>②와 ③</b>입니다.
+      둘 다 “신고서를 잘못 쓴 문제”가 아니라 <b>자료를 언제 어디서 가져오는지</b>의 문제라,
+      결제·정산 단계에서 자동으로 파일이 쌓이게 해 두면 반복되지 않습니다.
+    </p>
+
+    <h2 id="simple">10. 간이과세자는 계산이 다릅니다</h2>
+    <p>
+      간이과세자는 매출세액을 <b>공급대가 × 업종별 부가가치율 × 10%</b>로 계산하고,
+      매입은 <b>공급대가의 0.5%</b>만 공제합니다. 일반과세자처럼 10%를 돌려받지 못합니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>구분</th><th>일반과세자</th><th>간이과세자</th></tr></thead>
+        <tbody>
+          <tr><td>매입세액공제</td><td>세금계산서 세액 <b>전액</b>, 카드·현금영수증 <b>공급가액 10%</b></td><td>세금계산서등 수취분 <b>공급대가 × 0.5%</b></td></tr>
+          <tr><td>카드·현금영수증 매입</td><td>공제 대상</td><td><b>0.5% 계산에 포함</b>(부가세가 따로 표시된 전표)</td></tr>
+          <tr><td>의제매입세액공제</td><td>해당 시 적용</td><td><b>적용 배제</b>(2021-07-01 이후 공급분)</td></tr>
+          <tr><td>신고 주기</td><td>예정·확정(연 4회)</td><td>1년 1회(다음 해 1월 25일)</td></tr>
+          <tr><td>납부의무</td><td>항상</td><td>공급대가 <b>4,800만원 미만</b>이면 면제</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn">
+      <b>간이과세자에게는 가산세도 따로 있습니다</b>
+      세금계산서 발급의무가 있는 사업자에게서 받고도 계산서를 받지 않으면
+      <strong>공급대가의 0.5%</strong>가 납부세액에 더해집니다(영수증 발급 기간 거래는 제외).
+      공제 0.5%를 챙기려다 가산세 0.5%를 맞는 셈이니, 애매하면 발급 여부를 먼저 확인하세요.
+    </div>
+    <p class="small">
+      납부의무가 면제되는 구간이어도 매입 자료는 남겨 두세요. 과세유형이 바뀌거나 매출이 늘면 그때부터 쓰이고,
+      종합소득세 필요경비로도 필요합니다. 공제·불공제 판단 전체는
+      <a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-vat-purchase/vat-filing" data-goatcounter-title="부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장">부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장</a>에 표로 정리해 두었습니다.
+    </p>
+
+    <h2 id="calendar">11. 12월 마감에서 1월 25일까지 역산</h2>
+    <p>
+      매입 자료는 <b>12월 31일에 끝나는 것이 아니라 1월 중순까지 이어집니다.</b>
+      발행 시점이 서로 달라서, 기다리는 순서를 정해 두면 신고 마지막 날에 몰리지 않습니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>시점</th><th>무엇이 생기나</th><th>할 일</th></tr></thead>
+        <tbody>
+          <tr><td>12월 중</td><td>사업용 카드 사용분, 현금영수증</td><td>카드 등록 상태 확인, 개인 수단으로 받은 현금영수증 <b>귀속 사업장</b> 지정</td></tr>
+          <tr><td>12월 31일</td><td>과세기간 종료(2기)</td><td>정산서·주문 내역 <b>세금신고기준일</b>로 내려받아 보관</td></tr>
+          <tr><td>1월 6일(수)</td><td>네이버 광고 계산서(영업일 3일차), 스마트스토어 계산서(3영업일 이내)</td><td>정산관리·광고 계정에서 내려받아 합계 기록</td></tr>
+          <tr><td>1월 8일(금) 무렵</td><td>쿠팡 판매수수료 계산서(2차 안내 5영업일)</td><td>쿠팡 윙 매입 세금계산서 확인</td></tr>
+          <tr><td>1월 11일(월)</td><td>전자세금계산서 <b>전송 마감</b></td><td>홈택스 <b>불러오기</b>로 매입 합계표 작성, 마감 뒤 발행분은 직접 입력</td></tr>
+          <tr><td>1월 12일(화)</td><td>쿠팡 광고비 계산서(영업일 7일 이내)</td><td>광고비 매입 누락 확인</td></tr>
+          <tr><td>1월 25일(월)</td><td>부가세 확정신고 기한</td><td>3중 대조 후 신고·납부</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      날짜는 2027년 1월 기준 영업일을 세어 적은 값입니다. 회사·계정 사정으로 하루 이틀 밀릴 수 있으니
+      <b>내 화면에 발행된 날짜</b>를 기준으로 삼으세요. 쿠팡 수수료 계산서 발행일은 공식 페이지에서 확인하지 못해
+      2차 안내 값을 표기했습니다.
+    </p>
+
+    <h2 id="sheet">12. 매입자료 시트에 넣을 열 8개</h2>
+    <p>
+      엑셀이나 구글시트로 매입을 관리한다면, 아래 여덟 열이면 이 글의 대조가 그대로 재현됩니다.
+      증빙 종류마다 들어가는 칸이 다르므로 <b>종류를 열로 두는 것</b>이 핵심입니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>열</th><th>값</th><th>어디서 가져오나</th></tr></thead>
+        <tbody>
+          <tr><td>증빙 종류</td><td>세금계산서 / 카드 / 현금영수증 / 계산서</td><td>증빙 원본</td></tr>
+          <tr><td>공급자</td><td>네이버파이낸셜·쿠팡(주)·네이버·택배사 등</td><td>계산서 공급자란</td></tr>
+          <tr><td>귀속 월</td><td>구매확정일·소진월·사용일 기준</td><td>플랫폼 화면 기준일</td></tr>
+          <tr><td>공급대가</td><td>부가세 포함 금액</td><td>계산서 합계금액</td></tr>
+          <tr><td>공급가액</td><td>공급대가 ÷ 1.1</td><td>계산서 또는 역산</td></tr>
+          <tr><td>세액</td><td>공급가액 × 10%</td><td>계산서 세액란</td></tr>
+          <tr><td>공제 여부</td><td>공제 / 불공제(사유)</td><td>홈택스 매입세액 공제 확인/변경</td></tr>
+          <tr><td>신고서 칸</td><td>합계표 / 수령명세서 / 계산서 합계표</td><td>증빙 종류에 따라</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      월별로 한 줄씩 합계를 남기면 3중 대조가 5분으로 줄어듭니다.
+      채널이 셋 이상이면 정산 통합 장부에 이 여덟 열을 그대로 붙이면 됩니다 —
+      <a href="/guides/multi-channel-settlement-ledger.html" data-goatcounter-click="guide-vat-purchase/ledger" data-goatcounter-title="스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 — 한 시트로 합치기">스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부</a>.
+    </p>
+
+    <h2 id="free">13. 오늘 10분 — 무료로 내 숫자 확인하기</h2>
+    <p>
+      아래 도구는 <b>파일을 서버로 보내지 않고</b> 브라우저 안에서만 계산하는 무료 체험과,
+      파일 앞 10줄로 결과 1쪽을 받아 보는 무료 대조입니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>도구</th><th>무엇을 해 주나</th><th>한계</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/margin.html" data-goatcounter-click="guide-vat-purchase/margin" data-goatcounter-title="마진 계산기 — 판매수수료·Npay 등급 반영">마진 계산기(무료)</a></td><td>수수료 2종을 넣어 건당 순이익·손익분기 광고비 계산</td><td>매입 증빙 정리는 이 글</td></tr>
+          <tr><td><a href="/try.html#orders" data-goatcounter-click="guide-vat-purchase/try" data-goatcounter-title="내 파일로 무료 체험 — 주문·정산 대조">내 파일로 무료 체험</a></td><td>가상 샘플로 주문·정산 대조 결과(확인 필요 건수·차액)를 화면에서 확인</td><td>샘플 데이터</td></tr>
+          <tr><td><a href="/#free10" data-goatcounter-click="guide-vat-purchase/free10" data-goatcounter-title="앞 10줄 무료 대조 — 결과 1쪽">앞 10줄 무료 대조</a></td><td>주문·정산서 앞 10줄만 보내면 안 맞는 줄과 차액을 1쪽으로 정리(무료·1인 1회·영업일 하루)</td><td>이름·연락처·주소는 가려서 보내도 됨</td></tr>
+          <tr><td><a href="/diagnose.html" data-goatcounter-click="guide-vat-purchase/diagnose" data-goatcounter-title="무료 진단 — 내 파일 1개로 결과물 1장">무료 진단 1장</a></td><td>주문·정산 CSV 1개와 한 줄 상황으로 진단 리포트 1쪽</td><td>1인 1회·하루 3건. 7일 이내 파기</td></tr>
+          <tr><td><a href="/guides/seller-vat-purchase-records.html#sheet" data-goatcounter-click="guide-vat-purchase/sheet" data-goatcounter-title="매입자료 시트 열 8개">매입자료 시트 열 8개</a></td><td>이 글 12장의 표를 그대로 시트로 옮기는 기준</td><td>수식은 사용 중인 양식에 맞게</td></tr>
+          <tr><td><a href="/guides/smartstore-fee-margin.html" data-goatcounter-click="guide-vat-purchase/fee-guide" data-goatcounter-title="스마트스토어 수수료 구조와 실제 마진 계산 — 주문관리(Npay)·판매수수료·배송비">스마트스토어 수수료 구조</a></td><td>계산서에 찍히는 수수료 2종이 어디에 붙는지</td><td>수수료 구조. 매입 정리는 이 글</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cta">
+      <div class="eyebrow">무료 대조 · 엑셀 상품 · 세팅</div>
+      <h3>매입 자료, 1월 25일 전에 한 번 맞춰 두세요</h3>
+      <p>
+        주문·정산 파일 앞 10줄만 보내주시면 <b>안 맞는 줄과 차액</b>을 1쪽으로 먼저 보여 드립니다(무료·1인 1회·영업일 하루).
+        채널이 둘 이상이면 9,900원 정산 대조 시트로 매입·정산을 같은 표에 붙일 수 있습니다.
+      </p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>상품</th><th class="num">가격</th><th>무엇을 받나</th><th>결제</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>정산 대조 시트</b> <span class="tag">단품</span></td>
+              <td class="num">9,900원</td>
+              <td>엑셀 1개(주문 60건·정산 80줄 대조) + 1쪽 사용설명. 매크로·설치 없음</td>
+              <td><a href="https://ctee.kr/item/store/125387" target="_blank" rel="noopener" data-goatcounter-click="guide-vat-purchase/mini-ctee" data-goatcounter-title="정산 대조 시트 9,900원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/iZoRGdg" target="_blank" rel="noopener" data-goatcounter-click="guide-vat-purchase/mini-littly" data-goatcounter-title="정산 대조 시트 9,900원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>마진·정산 완성본 키트</b> <span class="tag">엑셀 2종 + PDF</span></td>
+              <td class="num">19,000원</td>
+              <td>완성 엑셀 2종(주문·정산 대조 7시트 / 마진·ROAS 7시트) + 세팅 가이드 PDF 5쪽 + 체크리스트 12항목</td>
+              <td><a href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="guide-vat-purchase/kit-ctee" data-goatcounter-title="마진·정산 완성본 키트 19,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice" target="_blank" rel="noopener" data-goatcounter-click="guide-vat-purchase/kit-littly" data-goatcounter-title="마진·정산 완성본 키트 19,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>주문·정산 자동 취합</b> <span class="tag g">세팅</span></td>
+              <td class="num">49,000원</td>
+              <td>채널 2곳 주문 파일과 정산서 1개를 한 표로 취합·대조, 차액·누락만 추출. 결과 엑셀 7시트 + 리포트 1장. 결제 확인 후 3영업일 · 범위 안 수정 1회</td>
+              <td><a href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="guide-vat-purchase/kmong-905853" data-goatcounter-title="크몽 — 주문·정산 자동 취합 49,000원">크몽</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btns">
+        <a class="btn p" href="/#free10" data-goatcounter-click="guide-vat-purchase/free10-cta" data-goatcounter-title="하단 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a>
+        <a class="btn s" href="/margin.html" data-goatcounter-click="guide-vat-purchase/margin-cta" data-goatcounter-title="하단 — 마진 계산기(무료)">마진 계산기(무료)</a>
+        <a class="btn s" href="/try.html#orders" data-goatcounter-click="guide-vat-purchase/try-cta" data-goatcounter-title="하단 — 내 파일로 무료 체험">내 파일로 무료 체험</a>
+        <a class="btn s" href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="guide-vat-purchase/kmong-cta" data-goatcounter-title="하단 — 크몽 주문·정산 자동 취합 49,000원">주문·정산 취합 — 크몽 49,000원</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        위 금액은 모두 부가세 포함입니다. 엑셀 상품은 크티·리틀리에서 카드 결제 후 바로 내려받고,
+        크몽 49,000원 상품은 결제 확인 후 3영업일·범위 안 수정 1회입니다.
+        플랫폼 로그인 정보는 받지 않고 내려받은 파일만 다룹니다. 정산·세무 판단을 대신하지 않습니다.
+      </p>
+    </div>
+
+    <h2 id="faq">14. 자주 묻는 질문</h2>
+    <details>
+      <summary>매입세액공제는 매출보다 왜 더 자주 새나요?</summary>
+      <p>매출은 플랫폼이 신고 자료를 만들어 주지만 매입은 셀러가 직접 모아야 하기 때문입니다. 스마트스토어·쿠팡 수수료, 광고비, 사업용 카드, 현금영수증은 각각 발행 시점과 조회 화면이 달라 한 곳만 빠져도 그 부가세를 그대로 냅니다.</p>
+    </details>
+    <details>
+      <summary>사업용 신용카드는 언제 등록해야 하나요?</summary>
+      <p>쓸 카드를 산 즉시 등록하는 편이 안전합니다. 홈택스 기준으로 등록한 다음 달부터 사용내역이 조회되고, 등록 전 거래는 자동으로 올라오지 않아 카드사·가맹점 정보를 직접 정리해 제출해야 합니다. 개인사업자는 본인 명의 카드를 최대 50개까지 등록할 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>스마트스토어 수수료 세금계산서는 어디서 받나요?</summary>
+      <p>스마트스토어센터의 정산관리, 세금계산서 조회에서 확인합니다. 매월 1일부터 말일까지 구매확정된 주문에서 네이버파이낸셜이 차감한 수수료에 대해 다음 달 3영업일 이내에 발행되고, 판매자가 네이버에 세금계산서를 발행하는 것이 아닙니다.</p>
+    </details>
+    <details>
+      <summary>네이버 검색광고 비용은 카드전표로 공제받으면 되나요?</summary>
+      <p>안 됩니다. 비즈머니 충전은 부가가치세 과세 대상이 아니어서 충전 카드전표로는 신고할 수 없고, 실제로 광고로 소진된 금액에 대해 다음 달 초 발행되는 세금계산서로만 공제받습니다. 둘 다 넣으면 같은 광고비를 두 번 공제하는 셈입니다.</p>
+    </details>
+    <details>
+      <summary>쿠팡 수수료도 세금계산서가 발행되나요?</summary>
+      <p>발행됩니다. 쿠팡 이용약관은 서비스 이용 수수료에 대해 지정된 날짜에 세금계산서를 발행하도록 정하고 있고, 실무에서는 쿠팡 윙의 정산, 매입 세금계산서 메뉴에서 월별로 확인합니다. 판매수수료와 광고비는 발행 시점이 달라 각각 챙겨야 합니다.</p>
+    </details>
+    <details>
+      <summary>현금영수증은 사업자번호로 받아야만 인정되나요?</summary>
+      <p>꼭 사업자번호만 되는 것은 아닙니다. 사업자용 현금영수증카드나 사업장에서 쓰는 카드, 근무처 사업자번호를 등록한 휴대전화번호로도 지출증빙용으로 받을 수 있습니다. 다만 개인 인증수단으로 받았다면 홈택스에서 지출증빙 귀속 사업장을 지정해야 그 사업자 매입으로 잡힙니다.</p>
+    </details>
+    <details>
+      <summary>홈택스에서 전자세금계산서가 자동으로 다 올라오나요?</summary>
+      <p>매입처별 세금계산서 합계표의 불러오기는 과세기간 종료일 다음 달 11일까지 전송된 전자세금계산서를 자동으로 채웁니다. 그 뒤에 전송됐거나 종이로 받은 계산서는 직접 입력해야 해서, 늦게 발행된 플랫폼 계산서는 따로 확인해야 합니다.</p>
+    </details>
+    <details>
+      <summary>간이과세자는 매입세액을 얼마나 돌려받나요?</summary>
+      <p>일반과세자처럼 10%를 공제받지 못하고 매입 공급대가의 0.5%만 공제됩니다. 같은 매입 1,980,000원이라면 일반과세자는 180,000원, 간이과세자는 9,900원입니다. 세금계산서뿐 아니라 부가세가 따로 표시된 신용카드전표와 현금영수증도 이 0.5% 계산에 포함됩니다.</p>
+    </details>
+    <details>
+      <summary>공제받으면 안 되는 매입은 무엇인가요?</summary>
+      <p>사업과 직접 관련 없는 지출, 접대성 비용, 가사 지출, 비영업용 승용차 관련 비용은 공제되지 않습니다. 또 간이과세자나 면세사업자와의 거래는 당연 불공제이고, 카드 사용내역에 섞여 있으면 홈택스에서 불공제로 바꿔 두어야 나중에 추징당하지 않습니다.</p>
+    </details>
+    <details>
+      <summary>플랫폼 계산서 금액과 정산서 수수료가 다르면 어떻게 하나요?</summary>
+      <p>조회 기준일부터 맞춥니다. 스마트스토어는 건별 정산내역의 조회기준을 세금신고기준일로 바꿔 같은 달을 다시 내려받고, 그래도 차이가 남으면 변동배송비 같은 별도 공제 항목과 취소로 마이너스 처리된 금액을 확인합니다. 쿠팡은 건별 부가세와 월 합산 부가세 차이로 단수가 생길 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>1월 신고 전에 무엇부터 하면 되나요?</summary>
+      <p>12월 마감 뒤 발행되는 계산서를 기다리는 동안 사업용 카드 등록과 현금영수증 귀속부터 정리하세요. 1월 초에 플랫폼 계산서와 광고 계산서를 내려받고, 홈택스에서 매입 자료를 불러온 뒤 세 화면의 합계를 맞추면 1월 25일 신고에서 막히지 않습니다.</p>
+    </details>
+
+    <h2 id="source">확인한 공개 자료</h2>
+    <ul class="small">
+      <li>국세청 — 사업용 신용카드 등록 제도·경로·최대 50개·등록 다음 달부터 조회·매입세액 공제 확인/변경: <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7799" rel="nofollow noopener" target="_blank">nts.go.kr 사업용 신용카드</a></li>
+      <li>국세청 — 현금영수증 발급의무·지출증빙 표기·매입세액 공제(부가세법 §46③): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7794" rel="nofollow noopener" target="_blank">nts.go.kr 현금영수증발급의무</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7796" rel="nofollow noopener" target="_blank">전자세금계산서/현금영수증/신용카드</a></li>
+      <li>국세상담센터 — 지출증빙용 현금영수증 수취 방법·귀속 사업장·중복수취 금지: <a href="https://call.nts.go.kr/call/qna/selectHomeQnaInfo.do?ctgId=CTG11726&amp;mi=12943" rel="nofollow noopener" target="_blank">지출증빙용 현금영수증 Q&amp;A</a></li>
+      <li>국세청 — 일반·간이과세자 과세기간·신고기한·세액 계산(간이 매입 공제 0.5%): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7693" rel="nofollow noopener" target="_blank">세액계산 흐름도</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7695" rel="nofollow noopener" target="_blank">간이과세자 세액 계산</a></li>
+      <li>국세청 — 홈택스 전자신고: 매입처별 세금계산서 합계표 ‘불러오기’(다음 달 11일까지 전송분)·사업용 카드 조회·집계: <a href="https://www.nts.go.kr/nts/na/ntt/selectNttList.do?bbsId=50701" rel="nofollow noopener" target="_blank">간이과세자 전자신고 안내</a></li>
+      <li>법령 — 간이과세자 매입세액 공제(공급대가 0.5%): <a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031739209" rel="nofollow noopener" target="_blank">부가가치세법 §63③</a> · 납부의무 면제(4,800만원): <a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031180739" rel="nofollow noopener" target="_blank">§69①</a> · 간이과세자 가산세(미수취 0.5%): <a href="https://www.law.go.kr/lsLinkProc.do?joNo=006802&amp;lsClsCd=L&amp;mode=11" rel="nofollow noopener" target="_blank">§68의2</a></li>
+      <li>스마트스토어 고객센터 — 세금계산서 발급기준(구매확정 기준, 다음 달 3영업일, 취소 불가, 판매자 발행 금지): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3687" rel="nofollow noopener" target="_blank">faqId=3687</a></li>
+      <li>스마트스토어 고객센터 — 부가세신고 내역의 부가세·수수료 포함 여부(계산서는 매입으로): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3788" rel="nofollow noopener" target="_blank">faqId=3788</a></li>
+      <li>스마트스토어 고객센터 — 부가세신고 내역과 건별 정산내역 금액 차이(세금신고기준일·변동배송비): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=5213" rel="nofollow noopener" target="_blank">faqId=5213</a></li>
+      <li>스마트스토어 고객센터 — 수수료 종류·과금 대상(2025-06-02 판매수수료 개편): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3558" rel="nofollow noopener" target="_blank">faqId=3558</a></li>
+      <li>쿠팡 — 서비스 이용약관-사업자용 §7⑤(수수료 세금계산서 발행 의무): <a href="https://m.coupang.com/nm/policies/seller" rel="nofollow noopener" target="_blank">쿠팡 사업자 약관</a> · 수수료 기준·월 이용료: <a href="https://marketplace.coupang.com/information-center/almyeon-alsurog-deo-joheun-kupang-susuryo-2" rel="nofollow noopener" target="_blank">쿠팡 수수료 안내</a></li>
+      <li>쿠팡광고 — 광고비 월별 정산, 익월 영업일 7일 이내 계산서, 발행 3일 후 차감: <a href="https://ads.coupang.com/analysis/02" rel="nofollow noopener" target="_blank">광고비 정산 보고서</a></li>
+      <li>네이버애즈 — 광고 세금계산서(유상 비즈머니 소진액 기준, 영업일 3일차 발행): <a href="https://ads.naver.com/help/faq/1176" rel="nofollow noopener" target="_blank">FAQ 1176</a> · 충전 카드전표는 부가세 신고 불가: <a href="https://ads.naver.com/help/faq/224" rel="nofollow noopener" target="_blank">FAQ 224</a> · 발행 기준·수정 마감: <a href="https://ads.naver.com/adguide/policy" rel="nofollow noopener" target="_blank">운영정책 §4</a></li>
+      <li>참고(2차 정리) — 쿠팡 매입 세금계산서 조회 경로·익월 5영업일, 로켓그로스 발행 주체 분리: <a href="https://sajangbu.com/blog/coupang-seller-tax-invoice" rel="nofollow noopener" target="_blank">사장부 쿠팡 세금계산서</a>, <a href="https://ai.bznav.com/contents/3099845" rel="nofollow noopener" target="_blank">BizNav 로켓그로스 계산서 Q&amp;A</a></li>
+    </ul>
+
+    <div class="related">
+      <div class="h">실전 가이드 더 보기</div>
+      <div class="rgrid">
+        <a class="rcard" href="/guides/vat-filing-prep.html"><div class="k">부가세</div><div class="t">부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장</div></a>
+        <a class="rcard" href="/guides/smartstore-vat-sales-vs-settlement.html"><div class="k">부가세 대조</div><div class="t">스마트스토어 부가세 매출 vs 정산 입금액 차이 — 홈택스 신고 전 대조할 4가지</div></a>
+        <a class="rcard" href="/guides/coupang-vat-sales-vs-settlement.html"><div class="k">쿠팡 부가세</div><div class="t">쿠팡 부가세 신고·수수료 세금계산서 대조 — 윙 매출자료와 정산금 차이 4가지</div></a>
+        <a class="rcard" href="/guides/smartstore-fee-margin.html"><div class="k">수수료·마진</div><div class="t">스마트스토어 수수료 구조와 실제 마진 계산 — 주문관리(Npay)·판매수수료·배송비</div></a>
+        <a class="rcard" href="/guides/multi-channel-settlement-ledger.html"><div class="k">통합 장부</div><div class="t">스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 — 한 시트로 합치기</div></a>
+        <a class="rcard" href="/guides/coupang-rocketgrowth-settlement.html"><div class="k">로켓그로스</div><div class="t">쿠팡 로켓그로스 정산 — 70%만 들어오는 이유와 물류비 4종 대조 순서</div></a>
+        <a class="rcard" href="/margin.html"><div class="k">무료 계산기</div><div class="t">스마트스토어·쿠팡 셀러 마진 계산기 — 건당 순이익·손익분기 광고비</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>상호 <b>우아</b></span>
+      <span>대표 <b>함가영</b></span>
+      <span>사업자등록번호 <b>738-05-03771</b></span>
+      <span>문의 <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+      <span>통신판매업 신고 면제(간이과세자)</span>
+    </div>
+    <div>표시된 금액은 부가세 포함 금액입니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
+    <div class="demo-note">
+      <b>이 글의 수치에 대하여</b> — 공제율·발행 시점·조회 경로는 2026-12-17에 확인한 국세청·플랫폼 공개 안내를
+      바탕으로 정리한 일반 정보입니다. 제도와 화면은 변경될 수 있고, 계산 예시(1,980,000원·180,000원·9,900원 등)는
+      거래 구성을 가정한 <b>가상 예시</b>이며 실제 신고 결과가 아닙니다. 세무·회계·법률 자문이 아닙니다.
+    </div>
+  
+    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p><p class="legal" style="margin:4px 0 0;font-size:12px;opacity:.9"><a href="/labor.html" data-goatcounter-click="foot/labor" data-goatcounter-title="근로 계산기 — 연차·주휴·퇴직금">근로 계산기(연차·주휴·퇴직금)</a></p>
+  
+    <p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
+  </div>
+</footer>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
