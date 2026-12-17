@@ -78,12 +78,13 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - Free guide: true margin & break-even ROAS — https://no-office-work.github.io/guides/en/true-margin-roas-guide.html
 - Free guide: Etsy deposits vs Shopify payouts — matching orders to cash — https://no-office-work.github.io/guides/en/etsy-shopify-payout-reconciliation.html
 
-## 실전 가이드 39편 (무료)
+## 실전 가이드 40편 (무료)
 
-전체 목록: https://no-office-work.github.io/guides/ (39편)
+전체 목록: https://no-office-work.github.io/guides/ (40편)
 
 **정산·마진**
 
+- 12월 주문·1월 정산 부가세 귀속시기 총정리 — 스마트스토어·쿠팡·배달앱 1월 25일 신고 기준 (12월 결제·1월 구매확정은 2026년 2기가 아닌 2027년 1기, 결제일·정산일 아닌 구매확정일 공급시기·국세청 예규 3건, 스마트스토어 세금신고기준일·자동확정 8일·쿠팡 매출인식일 배송완료+7일·주정산 70/30·배달앱 주문·배달일과 3·4·5영업일, 홈택스와 판매자센터가 12월 말~1월 초에 어긋나는 3가지 이유(기준일·판매대행 자료 1.16·연말 이월과 반품)·확인 4단계, 주문 6건 726,000원 → 2기 165,000원 + 1기 506,000원 검산) — https://no-office-work.github.io/guides/seller-year-end-order-vat-cutoff.html
 - 간이과세자 vs 일반과세자 전환 기준 — 연매출 1억 400만원·세금계산서·재고매입세액 판단법 (직전 연도 공급대가 1억 400만원·부동산임대 4,800만원, 다음 해 7월 1일 전환·통지 6월 11일, 4,800만원 세금계산서 발급 의무와 문서 10% vs 신고 1.5%, 도매업 겸영 시 다음 과세기간부터 배제, 재고매입세액 재고금액×10/110×0.945(3,300만원 → 2,835,000원)·재고품등 신고서, 일반→간이 재고납부세액 10%×0.945, 마진율 11.64%(매입률 88.36%) 손익분기, 2026년 매출 1억 500만원 → 간이 64,000원 vs 일반 2,622,182원, 간이과세 기준 2억원 개정안은 심사 중) — https://no-office-work.github.io/guides/seller-tax-type-switch-vat.html
 - 오픈마켓 부가세 매출과 홈택스 카드·현금영수증 자료 중복 막는 대조법 (신용카드·제로페이 / 판매(결제)대행 / 현금영수증 세 자료의 제출자·기준일, 중복 5곳, 판매자센터 8,404,000원 vs 홈택스 7,810,000원 차이 594,000원을 기간 경계·네이버 할인지원금으로 닫는 검산, 신고서 카드·현금영수증 발행분(부가세 포함)과 기타(정규영수증 외) 공급가액 입력, 1월 17일경 제공 시점) — https://no-office-work.github.io/guides/open-market-hometax-sales-reconciliation.html
 - 스마트스토어·쿠팡 반품·취소 정산 차감과 부가세 — 구매확정 전후 4가지 경우 (구매확정 전 취소=매출 0, 구매확정 후 취소·반품은 반품완료일이 속한 과세기간에서 차감, 110,000원 한 건 정산 −102,707원·세금 −9,337원 검산, 반품배송비 기타 매출·수수료 환급 마이너스 계산서, 쿠팡 REFUND 건·70%·30%·정산차감, 12월 판매·1월 반품은 1월 25일 신고에서 줄지 않음, 간이과세 4,800만원 경계) — https://no-office-work.github.io/guides/seller-return-refund-settlement-vat.html
