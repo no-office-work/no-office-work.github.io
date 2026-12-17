@@ -78,12 +78,13 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - Free guide: true margin & break-even ROAS — https://no-office-work.github.io/guides/en/true-margin-roas-guide.html
 - Free guide: Etsy deposits vs Shopify payouts — matching orders to cash — https://no-office-work.github.io/guides/en/etsy-shopify-payout-reconciliation.html
 
-## 실전 가이드 37편 (무료)
+## 실전 가이드 38편 (무료)
 
-전체 목록: https://no-office-work.github.io/guides/ (37편)
+전체 목록: https://no-office-work.github.io/guides/ (38편)
 
 **정산·마진**
 
+- 오픈마켓 부가세 매출과 홈택스 카드·현금영수증 자료 중복 막는 대조법 (신용카드·제로페이 / 판매(결제)대행 / 현금영수증 세 자료의 제출자·기준일, 중복 5곳, 판매자센터 8,404,000원 vs 홈택스 7,810,000원 차이 594,000원을 기간 경계·네이버 할인지원금으로 닫는 검산, 신고서 카드·현금영수증 발행분(부가세 포함)과 기타(정규영수증 외) 공급가액 입력, 1월 17일경 제공 시점) — https://no-office-work.github.io/guides/open-market-hometax-sales-reconciliation.html
 - 스마트스토어·쿠팡 반품·취소 정산 차감과 부가세 — 구매확정 전후 4가지 경우 (구매확정 전 취소=매출 0, 구매확정 후 취소·반품은 반품완료일이 속한 과세기간에서 차감, 110,000원 한 건 정산 −102,707원·세금 −9,337원 검산, 반품배송비 기타 매출·수수료 환급 마이너스 계산서, 쿠팡 REFUND 건·70%·30%·정산차감, 12월 판매·1월 반품은 1월 25일 신고에서 줄지 않음, 간이과세 4,800만원 경계) — https://no-office-work.github.io/guides/seller-return-refund-settlement-vat.html
 - 위탁판매·구매대행 부가세 신고 기준 — 총매출 신고 vs 마진(수수료) 신고 차이와 증빙 4가지 (국내 위탁판매=고객 결제 전액·도매처 세금계산서 매입공제, 해외구매대행=요건 4가지·증빙 4가지(주문내역·해외결제영수증·송장번호·정산내역) 갖추면 대행수수료만 매출, 일반 1,800,000원·간이 660,000원·해외 일반 1,514,000원·간이 0원·총매출 오신고 19,514,000원 검산, 현금영수증 의무발행·가산세) — https://no-office-work.github.io/guides/consignment-purchasing-vat.html
 - 간이과세자 셀러 부가세 신고 — 소매업 15%·매입 0.5%·납부면제 4,800만원 계산 체크리스트 (공급대가 × 15% × 10% = 1.5%, 매입 공급대가 0.5%, 카드·현금영수증 1.3%·연 1,000만원, 납부면제는 그해·세금계산서 발급의무는 직전연도 4,800만원, 예정부과 7월 25일, 별지 제44호 신고서 칸 지도, 5,200만원 → 60,500원 검산) — https://no-office-work.github.io/guides/simplified-taxpayer-seller-vat.html
