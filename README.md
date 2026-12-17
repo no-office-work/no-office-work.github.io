@@ -78,12 +78,13 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - Free guide: true margin & break-even ROAS — https://no-office-work.github.io/guides/en/true-margin-roas-guide.html
 - Free guide: Etsy deposits vs Shopify payouts — matching orders to cash — https://no-office-work.github.io/guides/en/etsy-shopify-payout-reconciliation.html
 
-## 실전 가이드 34편 (무료)
+## 실전 가이드 35편 (무료)
 
-전체 목록: https://no-office-work.github.io/guides/ (34편)
+전체 목록: https://no-office-work.github.io/guides/ (35편)
 
 **정산·마진**
 
+- 간이과세자 셀러 부가세 신고 — 소매업 15%·매입 0.5%·납부면제 4,800만원 계산 체크리스트 (공급대가 × 15% × 10% = 1.5%, 매입 공급대가 0.5%, 카드·현금영수증 1.3%·연 1,000만원, 납부면제는 그해·세금계산서 발급의무는 직전연도 4,800만원, 예정부과 7월 25일, 별지 제44호 신고서 칸 지도, 5,200만원 → 60,500원 검산) — https://no-office-work.github.io/guides/simplified-taxpayer-seller-vat.html
 - 셀러 부가세 매입자료 정리 — 세금계산서·사업용카드·현금영수증 누락 막는 5단계 (플랫폼 수수료 계산서 구매확정 기준 다음 달 3영업일·쿠팡 윙 매입 계산서·네이버 광고 소진액 기준·비즈머니 충전전표 공제 불가·홈택스 사업용카드 최대 50장·지출증빙 현금영수증·불러오기 다음 달 11일·3중 대조 8개·일반 180,000원 vs 간이 9,900원 검산) — https://no-office-work.github.io/guides/seller-vat-purchase-records.html
 - 스마트스토어 수수료 구조와 실제 마진 계산 — 주문관리(Npay)·판매수수료·배송비 (수수료 2종의 과금 대상, 옛 매출연동 2% 폐지 2025-06-02, 등급 5개 1.947~3.630%, 29,000원+배송 3,000원 영세 30,507원·일반 29,969원 검산, 빠뜨리는 4가지, 46.8%→36.0% 마진표, 원 단위 미확정 표시) — https://no-office-work.github.io/guides/smartstore-fee-margin.html
 - 스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 — 1월 부가세·결산 전 한 시트로 합치기 (기준일·수수료 포함 여부·할인 주체·유보금 4가지 충돌, 공통 12열+현장수령 1열, 스마트스토어·쿠팡·배민·요기요·쿠팡이츠 원본 열 매핑, XLOOKUP·SUMIFS·COUNTIFS 수식 5개, 총매출 17,050,000→통장 12,350,000이 0원으로 닫히는 가상 예시) — https://no-office-work.github.io/guides/multi-channel-settlement-ledger.html

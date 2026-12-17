@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>간이과세자 셀러 부가세 신고 — 소매업 15%·매입 0.5%·납부면제 4,800만원 계산 체크리스트</title>
+<meta name="description" content="간이과세자 셀러의 1월 부가세는 매출 × 10%가 아닙니다. 소매업 부가가치율 15%로 매출세액 1.5%, 매입 공급대가 0.5% 공제, 카드·현금영수증 1.3% 발행세액공제, 납부면제 4,800만원(당해)·세금계산서 발급의무 4,800만원(직전연도)·예정부과 7월 25일까지 국세청·법령 원문으로 정리하고, 5,200만원 매출이 60,500원이 되는 과정을 검산했습니다.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/simplified-taxpayer-seller-vat.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="간이과세자 셀러 부가세 신고 — 소매업 15%·매입 0.5%·납부면제 4,800만원 계산 체크리스트">
+<meta property="og:description" content="부가세 1.5%에서 카드분 1.3%를 빼고 냅니다. 매출 5,200만원이 60,500원이 되는 3단 계산, 납부면제와 세금계산서 발급의무의 4,800만원이 서로 다른 기준이라는 점, 신고서 칸 지도까지.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/simplified-taxpayer-seller-vat.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="간이과세자 셀러 부가세 신고 — 소매업 15%·매입 0.5%·납부면제 4,800만원">
+<meta name="twitter:description" content="매출세액은 공급대가 × 15% × 10% = 1.5%, 매입 공제는 0.5%, 카드·현금영수증은 1.3%. 4,800만원이 두 군데서 다른 뜻이고, 7월에도 신고하는 경우가 있습니다.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="guide.css">
+<style>
+/* 제목 줄바꿈을 고르게 — 390px에서 마지막 줄에 한 단어만 남는 것을 막는다 */
+header.hero h1{text-wrap:balance}
+br.m{display:none}
+@media(max-width:640px){br.m{display:inline}}
+/* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+/* 표 머리글이 글자 중간에서 끊기지 않게 */
+table th{word-break:keep-all}
+pre{white-space:pre-wrap;word-break:break-word}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "간이과세자 셀러 부가세 신고 — 소매업 15%·매입 0.5%·납부면제 4,800만원 계산 체크리스트",
+      "description": "간이과세자 온라인 셀러가 1월 확정신고 전에 확인할 계산 구조(소매업 부가가치율 15%, 매입 공급대가 0.5% 공제, 카드·현금영수증 발행세액공제 1.3%)와 납부면제·세금계산서 발급의무의 4,800만원 기준 차이, 예정부과 7월 25일, 신고서 칸 배치를 국세청·부가가치세법 원문으로 정리하고 가상 예시로 검산한다.",
+      "keywords": "간이과세자 부가세 신고, 간이과세자 부가가치율 15%, 소매업 부가가치율, 매입세금계산서 수취세액공제 0.5%, 신용카드매출전표 발행세액공제 1.3%, 납부의무 면제 4800만원, 세금계산서 발급의무 4800만원, 예정부과 7월 25일, 간이과세자 부가세 신고서 별지 제44호, 전자상거래 소매업 525101, 부가세 1.5%",
+      "articleSection": "부가세",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "ko-KR",
+      "author": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "업무 자동화 세팅",
+        "url": "https://no-office-work.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/simplified-taxpayer-seller-vat.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "간이과세자는 부가세를 안 내도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 연 공급대가가 4,800만원 미만이면 납부만 면제되고 신고는 해야 합니다. 4,800만원 이상이면 매출세액(공급대가 × 15% × 10%)에서 매입 공제(공급대가 × 0.5%)와 카드·현금영수증 발행공제(결제금액 × 1.3%)를 빼고 냅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "4,800만원은 언제 기준인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "납부면제는 그해(해당 과세기간) 공급대가로 따지고, 세금계산서 발급의무는 직전 연도 공급대가로 따집니다. 같은 4,800만원인데 보는 기간이 달라서, 2026년에 4,800만원을 넘겼다면 2026년 납부는 면제되지 않고 세금계산서 발급의무는 2027년 7월 1일부터 생깁니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연 매출 5,200만원이면 부가세는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "매출이 전부 카드·현금영수증(4,900만원)이고 매입 공급대가가 1,650만원이라면 매출세액 780,000원에서 매입 공제 82,500원과 카드 발행공제 637,000원을 빼 60,500원입니다. 실제 금액은 결제수단 구성과 매입 증빙에 따라 달라지므로 홈택스 신고 화면에서 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "매입세액을 10% 돌려받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 간이과세자는 세금계산서든 카드전표든 매입 공급대가의 0.5%만 공제합니다. 매입 1,650만원이면 82,500원이고, 일반과세자 기준 150만원과 1,417,500원 차이가 납니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "카드 매출 1.3% 공제는 아무나 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "소매업처럼 주로 소비자에게 파는 개인사업자(직전연도 공급가액 10억원 이하)와 영수증을 발급하는 간이과세자가 대상입니다. 법인은 받지 못하고, 세금계산서를 발급한 매출과 포인트 결제처럼 전표가 없는 기타매출은 빠집니다. 2026년 공급분은 1.3%·연 1,000만원 한도입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "세금계산서는 언제부터 발급하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "직전 연도 공급대가가 4,800만원 이상이면 그 다음 해 7월 1일부터 그 다음 해 6월 30일까지 발급 의무가 생깁니다. 2026년에 5,200만원을 팔았다면 2027년 7월 1일부터입니다. 신규사업자이거나 4,800만원 미만이면 영수증을 발급합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "세금계산서를 발급하면 10%를 내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계산서에는 공급가액의 10%를 세액으로 적지만, 내가 내는 부가세는 계산서 세액이 아니라 공급대가 × 15% × 10%로 따로 계산합니다. 공급가액 100만원 계산서 한 장이면 상대는 10만원을 공제하고, 내 매출세액은 16,500원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "7월에도 신고해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "예정부과기간(1월 1일~6월 30일)에 세금계산서를 발급한 간이과세자만 7월 25일까지 신고합니다. 발급한 적이 없으면 1월 확정신고만 하면 되고, 1월에는 1~12월 전체 실적을 신고하면서 7월에 낸 세액을 예정부과(신고)세액란에 적습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정산금으로 매출을 신고하면 안 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "안 됩니다. 간이과세자 과세표준은 부가세가 포함된 공급대가이고, 카드·현금영수증 자료는 결제 시점에 이미 국세청으로 넘어갑니다. 정산금으로 신고하면 매출이 줄어 소명 요청으로 돌아옵니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공제가 납부세액보다 크면 돌려받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "돌려받지 못합니다. 간이과세자는 매입 공제와 카드 발행공제를 합쳐도 납부세액을 넘는 부분은 없는 것으로 봅니다. 그래서 4,800만원 미만으로 납부가 면제되는 해에는 공제를 계산할 이유도 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "신고하고 나면 납부는 자동인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 신고서를 제출한 뒤 홈택스 납부 메뉴에서 따로 납부해야 하고, 기한은 신고기한과 같은 1월 25일입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- seo-2026-12-17 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "실전 가이드 35편",
+      "item": "https://no-office-work.github.io/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "간이과세자 셀러 부가세 신고 — 소매업 15%·매입 0.5%·납부면제 4,800만원 계산 체크리스트",
+      "item": "https://no-office-work.github.io/guides/simplified-taxpayer-seller-vat.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="/"><span class="sq">자</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a href="/">홈</a>
+      <a href="/guides/">실전 가이드</a>
+      <a href="/checklist.html">무료 체크리스트</a>
+    </div>
+    <a class="navcta" href="/#apply">상담 신청</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>간이과세 부가세</div>
+    <div class="eyebrow" style="margin-top:12px">실전 가이드 · 부가세</div>
+    <h1>부가세 1.5%에서<br class="m"> 카드분 1.3%를 <br class="m">빼고 냅니다</h1>
+    <p class="lead">
+      간이과세자 셀러가 1월에 가장 많이 하는 계산은 <b>“매출 × 10%”</b>입니다.
+      실제로는 <b>공급대가 × 15% × 10% = 1.5%</b>에서 <b>매입 0.5%</b>와 <b>카드·현금영수증 1.3%</b>를 빼고,
+      <b>4,800만원 미만이면 납부만 면제</b>됩니다.
+      문제는 <b>4,800만원이 두 군데</b>(납부면제·세금계산서)에 나오는데 <b>보는 기간이 다르다</b>는 것입니다.
+      기준은 2026-12-17에 확인한 국세청 안내와 부가가치세법 원문이고, 예시 금액은 전부 가상입니다.
+    </p>
+    <div class="meta">
+      <span>✓ 국세청·법령 원문 2026-12-17 확인</span>
+      <span>✓ 계산 3단 · 검산 5개</span>
+      <span>✓ 신고서 칸 지도</span>
+      <span>✓ 읽는 데 약 14분</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="kpis">
+      <div class="kpi"><div class="l">소매업 매출세액</div><div class="v">1.5<small>%</small></div><div class="n">공급대가 × 15% × 10%</div></div>
+      <div class="kpi"><div class="l">매입 공제</div><div class="v">0.5<small>%</small></div><div class="n">세금계산서등 공급대가 기준</div></div>
+      <div class="kpi"><div class="l">카드·현금영수증</div><div class="v">1.3<small>%</small></div><div class="n">2026년 공급분, 연 1,000만원 한도</div></div>
+      <div class="kpi"><div class="l">납부면제 경계</div><div class="v">4,800<small>만원</small></div><div class="n">그해 공급대가 기준. 신고는 따로</div></div>
+    </div>
+
+    <p class="lead-in">
+      계산식과 기준금액은 2026-12-17에 다시 확인한 <b>부가가치세법·시행령</b>,
+      <b>국세청 과세기간·세율·세액계산 안내</b>, <b>2026년 1기 확정 신고안내 매뉴얼</b>,
+      <b>국세청 자주묻는 Q&amp;A</b>를 바탕으로 정리했습니다.
+      내 업종·과세유형·매입 구성에 따라 결과가 달라지고, 확정 금액은 항상 <b>홈택스 신고 화면과 내 사업자 자료</b>가 기준입니다.
+      아래 숫자는 설명을 위한 가상 값이고, 이 글은 세무·회계 자문이 아닙니다.
+    </p>
+
+    <div class="tip">
+      <b>결론 3줄</b>
+      ① 간이과세자 소매업의 매출세액은 <strong>공급대가의 1.5%</strong>입니다. 여기서 <strong>매입 0.5%</strong>와 <strong>카드·현금영수증 1.3%</strong>를 뺍니다. 빼는 항목을 챙기는 것이 절반입니다.<br>
+      ② <strong>납부면제 4,800만원은 “그해”</strong>, <strong>세금계산서 발급의무 4,800만원은 “직전 연도”</strong>입니다. 같은 숫자를 두 번 다르게 읽습니다.<br>
+      ③ <strong>납부면제 ≠ 신고면제</strong>입니다. 0원이어도 1월 25일까지 신고서는 내야 하고, 상반기에 세금계산서를 발급했다면 <strong>7월 25일에도</strong> 신고합니다.
+    </div>
+
+    <h2 id="toc" style="margin-top:26px">목차</h2>
+    <ul class="toc">
+      <li><a href="#why">1. 세 개의 숫자 — 1억 400만·4,800만·15%</a></li>
+      <li><a href="#rate">2. 내 업종이 15%인지부터 확인</a></li>
+      <li><a href="#calc">3. 계산은 3단 — 매출세액에서 두 번 뺀다</a></li>
+      <li><a href="#sales">4. 1단계 — 매출은 정산금이 아니라 공급대가</a></li>
+      <li><a href="#purchase">5. 2단계 — 매입 공제 0.5%, 제출해야 받습니다</a></li>
+      <li><a href="#card">6. 3단계 — 카드·현금영수증 발행공제 1.3%</a></li>
+      <li><a href="#exempt">7. 납부면제 4,800만원 — 납부만 면제</a></li>
+      <li><a href="#invoice">8. 세금계산서 4,800만원 — 다음 해 7월 1일부터</a></li>
+      <li><a href="#prepaid">9. 예정부과 — 상반기 계산서를 냈다면 7월 25일</a></li>
+      <li><a href="#check">10. 한 해 검산 — 간이 60,500원 vs 일반 2,590,272원</a></li>
+      <li><a href="#form">11. 신고서 칸 지도 — 별지 제44호서식</a></li>
+      <li><a href="#traps">12. 가장 많이 틀리는 7가지와 가산세</a></li>
+      <li><a href="#calendar">13. 12월 31일에서 1월 25일까지 역산</a></li>
+      <li><a href="#free">14. 오늘 10분 — 무료로 내 숫자 확인하기</a></li>
+      <li><a href="#faq">15. 자주 묻는 질문</a></li>
+      <li><a href="#source">확인한 공개 자료</a></li>
+    </ul>
+
+    <h2 id="why">1. 세 개의 숫자 — 1억 400만·4,800만·15%</h2>
+    <p>
+      간이과세자 이야기가 매번 어긋나는 이유는 <b>같은 숫자를 서로 다른 자리에서 읽기 때문</b>입니다.
+      세금계산서를 발급해야 하는 사람과 납부를 면제받는 사람을 같은 4,800만원으로 가르는데,
+      한쪽은 <b>직전 연도</b>를 보고 다른 쪽은 <b>그해</b>를 봅니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>숫자</th><th>무엇을 가르나</th><th>보는 기간</th></tr></thead>
+        <tbody>
+          <tr><td><b>1억 400만원</b></td><td>간이과세자인가. 넘으면 일반과세자로 전환</td><td><b>직전 연도</b> 공급대가</td></tr>
+          <tr><td><b>4,800만원</b></td><td>납부의무 면제 (미만이면 납부 0원)</td><td><b>그해(해당 과세기간)</b> 공급대가</td></tr>
+          <tr><td><b>4,800만원</b></td><td>세금계산서 발급의무 (이상이면 발급)</td><td><b>직전 연도</b> 공급대가</td></tr>
+          <tr><td><b>15%</b></td><td>소매업 부가가치율 — 매출세액 1.5%의 근거</td><td>업종(한국표준산업분류)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      그래서 <b>“우리 매출이 4,800만원을 넘었으니 세금계산서를 끊어야 하나요”</b>라는 질문에는 답이 두 개입니다.
+      2026년에 넘겼다면 <b>2026년 납부는 면제되지 않고</b>, 세금계산서 발급의무는 <b>2027년 7월 1일</b>부터 생깁니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>내 자리 (2026년 공급대가)</th><th>납부</th><th>발급</th><th>카드 1.3% 공제</th></tr></thead>
+        <tbody>
+          <tr><td><b>4,800만원 미만</b></td><td>면제(신고는 함)</td><td>영수증</td><td>낼 세액이 없어 의미 없음</td></tr>
+          <tr><td><b>4,800만원 ~ 1억 400만원</b></td><td>있음</td><td>영수증. 세금계산서는 다음 해 7월 1일부터</td><td><b>실제로 줄어드는 돈</b></td></tr>
+          <tr><td><b>1억 400만원 이상</b></td><td>있음</td><td>영수증(2026년 기준)</td><td>2027년 7월 1일부터 일반과세자</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      정확히 <b>4,800만원</b>이면 “미만”이 아니므로 면제 대상이 아닙니다. 1억 400만원도 마찬가지로, 정확히 그 금액이면 간이과세자가 아닙니다.
+      부동산임대업·과세유흥장소는 간이과세 기준 자체가 4,800만원입니다.
+    </p>
+
+    <h2 id="rate">2. 내 업종이 15%인지부터 확인</h2>
+    <p>
+      매출세액은 <b>업종별 부가가치율</b>로 정해집니다. 온라인 셀러 대부분은 <b>소매업 15%</b>지만,
+      같은 셀러라도 무엇을 파는지에 따라 업종코드가 달라지고 비율도 달라집니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>업종</th><th class="num">부가가치율</th><th class="num">공급대가 대비</th></tr></thead>
+        <tbody>
+          <tr><td><b>소매업</b>, 재생용 재료수집·판매업, 음식점업</td><td class="num"><b>15%</b></td><td class="num"><b>1.5%</b></td></tr>
+          <tr><td>제조업, 농업·임업·어업, 소화물 전문 운송업</td><td class="num">20%</td><td class="num">2.0%</td></tr>
+          <tr><td>숙박업</td><td class="num">25%</td><td class="num">2.5%</td></tr>
+          <tr><td>건설업, 운수·창고업, 정보통신업, 그 밖의 서비스업</td><td class="num">30%</td><td class="num">3.0%</td></tr>
+          <tr><td>금융·보험, 전문·과학·기술, 사업시설관리·임대, 부동산 관련·임대업</td><td class="num">40%</td><td class="num">4.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      국세청 업종코드 기준으로 <b>전자상거래 소매업(525101)</b>은 “일반 대중을 대상으로 온라인 통신망을 통해 각종 상품을 소매하는 산업활동”이고,
+      <b>오픈마켓 판매자</b>가 여기에 들어갑니다. SNS마켓(525104), 기타 통신판매업(525102), 해외직구 대행업(525105)도 소매업으로 15%입니다.
+      사업자등록증의 업태·종목, 홈택스의 업종코드에서 내 코드를 먼저 확인하세요.
+    </p>
+    <div class="warn">
+      <b>세 가지는 소매업이 아닙니다</b>
+      ① 제조 사업체가 전자상거래로 <strong>자기 제품</strong>을 팔면 제조업(20%)입니다.
+      ② <strong>도매업(소매업을 겸영해도 포함)·상품중개업</strong>은 애초에 <strong>간이과세 배제 업종</strong>이라 간이과세자가 될 수 없습니다.
+      ③ 매장을 두고 그 매장에서 주로 팔면서 온라인을 병행하면 소매업 코드가 달라질 수 있습니다.
+      업종이 바뀌면 비율이 1.5%에서 2.0%로 뛰므로, 한 번은 확인할 값어치가 있습니다.
+    </div>
+
+    <h2 id="calc">3. 계산은 3단 — 매출세액에서 두 번 뺀다</h2>
+    <p>
+      구조는 단순합니다. <b>매출세액을 만들고, 매입 공제와 카드 공제를 뺍니다.</b>
+      여기서 중요한 것은 <b>매출세액이 매출의 1.5%</b>라는 점입니다. 10%가 아닙니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>단계</th><th>계산</th><th class="num">금액</th></tr></thead>
+        <tbody>
+          <tr><td>매출 공급대가</td><td>결제금액 합계(부가세 포함)</td><td class="num">52,000,000</td></tr>
+          <tr><td>① 매출세액</td><td>52,000,000 × 15% × 10%</td><td class="num"><b>780,000</b></td></tr>
+          <tr><td>② 매입 공제</td><td>매입 공급대가 16,500,000 × 0.5%</td><td class="num">−82,500</td></tr>
+          <tr><td>③ 카드·현금영수증 공제</td><td>결제 49,000,000 × 1.3%</td><td class="num">−637,000</td></tr>
+          <tr><td><b>납부세액</b></td><td>① − ② − ③</td><td class="num"><b>60,500</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      매출 5,200만원에 부가세가 <b>60,500원</b>입니다. 매출의 <b>0.12%</b>입니다.
+      “간이과세자는 세금을 거의 안 낸다”는 말이 여기서 나옵니다.
+      다만 이 숫자는 <b>매출이 거의 전부 카드·현금영수증</b>이고 <b>매입 증빙을 빠짐없이 냈을 때</b>의 값입니다.
+      결제수단이 기타매출로 잡히거나 매입 명세서를 안 내면 이만큼 오르지 않습니다.
+    </p>
+    <div class="note">
+      <b>1.5%는 어디서 나오나</b>
+      부가가치세법 §63②의 계산식이 <strong>과세표준 × 업종별 부가가치율 × 10%</strong>입니다.
+      과세표준이 공급가액이 아니라 <strong>공급대가</strong>(부가세 포함)라서, 소매업은 15% × 10% = 1.5%가 됩니다.
+      일반과세자의 10%와 비교하면 <strong>6.7분의 1</strong>입니다.
+    </div>
+
+    <h2 id="sales">4. 1단계 — 매출은 정산금이 아니라 공급대가</h2>
+    <p>
+      간이과세자의 과세표준은 <b>공급대가</b>, 즉 <b>부가세가 포함된 결제금액</b>입니다.
+      통장에 들어온 정산금이 아닙니다. 신고서에도 이 금액을 넣고, 세액은 화면이 <b>금액 × 15% × 10%</b>로 계산합니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>같은 33,000원 결제 한 건</th><th class="num">금액</th><th>신고서에서</th></tr></thead>
+        <tbody>
+          <tr><td>고객 결제금액 = 공급대가</td><td class="num">33,000</td><td>과세표준 (부가세 포함)</td></tr>
+          <tr><td>매출세액 (33,000 × 1.5%)</td><td class="num">495</td><td>매출세액</td></tr>
+          <tr><td>플랫폼 수수료·배송비를 뺀 정산금</td><td class="num">30,000</td><td><b>매출 아님</b>. 참고값</td></tr>
+          <tr><td>정산금으로 신고했다면</td><td class="num">450</td><td>45원 <b>과소</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      한 건에 45원입니다. 액수만 보면 작아 보이지만, <b>카드 매출 자료에는 33,000원이 찍혀</b> 있고 신고서에는 30,000원이 적히니
+      두 숫자가 3,000원 어긋납니다. 월 1,000건이면 <b>300만원</b> 차이이고, 이 불일치는 금액과 상관없이 <b>소명 요청</b>으로 돌아옵니다.
+      수수료는 매출에서 빼는 것이 아니라 <b>매입으로 따로 잡는 비용</b>입니다.
+    </p>
+    <p class="small">
+      채널별 신고자료가 정산금과 왜 다른지는
+      <a href="/guides/smartstore-vat-sales-vs-settlement.html" data-goatcounter-click="guide-simplified-vat/smartstore-vat" data-goatcounter-title="스마트스토어 부가세 매출 vs 정산 입금액 차이 — 홈택스 신고 전 대조할 4가지">스마트스토어 부가세 매출 vs 정산 입금액</a>,
+      <a href="/guides/coupang-vat-sales-vs-settlement.html" data-goatcounter-click="guide-simplified-vat/coupang-vat" data-goatcounter-title="쿠팡 부가세 신고·수수료 세금계산서 대조 — 윙 매출자료와 정산금 차이 4가지">쿠팡 부가세·수수료 세금계산서 대조</a>,
+      <a href="/guides/delivery-app-vat-sales-vs-settlement.html" data-goatcounter-click="guide-simplified-vat/delivery-vat" data-goatcounter-title="배달앱 부가세 신고 — 총매출과 정산 입금액 차이 4가지">배달앱 총매출과 정산 입금액</a>에 갈래별로 정리해 두었습니다.
+    </p>
+
+    <h2 id="purchase">5. 2단계 — 매입 공제 0.5%, 제출해야 받습니다</h2>
+    <p>
+      간이과세자의 매입 공제는 <b>공급대가의 0.5%</b>입니다. 세금계산서든 카드전표든 현금영수증이든 같은 0.5%입니다.
+      그리고 <b>명세서를 제출해야</b> 공제가 됩니다. 조회만 하고 넘기면 공제되지 않습니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>공제액</td><td>세금계산서등을 발급받은 재화·용역 <b>공급대가 × 0.5%</b></td></tr>
+          <tr><td>필요한 제출</td><td><b>매입처별 세금계산서합계표</b> 또는 <b>신용카드매출전표등 수령명세서</b></td></tr>
+          <tr><td>자동 채움</td><td>합계표의 <b>불러오기</b>는 과세기간 종료일 <b>다음 달 11일까지 전송된</b> 전자세금계산서</td></tr>
+          <tr><td>직접 입력</td><td>종이계산서, 마감 후 전송분, 사업용 카드로 등록하지 않은 카드</td></tr>
+          <tr><td>공제 안 되는 것</td><td>접대·가사·비영업용 승용차 등 불공제 매입, 간이·면세사업자와의 거래</td></tr>
+          <tr><td>환급</td><td><b>없음</b>. 공제가 매출세액을 넘어도 초과분은 사라짐</td></tr>
+          <tr><td>의제매입세액공제</td><td>2021년 7월 1일 이후 공급분부터 <b>적용 배제</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      여기서 가장 큰 오해가 <b>“매입 1,650만원이면 165만원 돌려받는다”</b>입니다.
+      실제 공제는 <b>82,500원</b>입니다. 차이가 <b>1,417,500원</b>입니다.
+      매입을 아무리 많이 모아도 부가세가 크게 줄지 않는 것이 간이과세의 구조이고,
+      대신 그 매입은 <b>종합소득세 필요경비</b>로 쓰입니다. 증빙을 버리면 두 번 손해입니다.
+    </p>
+    <p class="small">
+      카드·현금영수증 매입분도 이 0.5% 계산에 들어갈 수 있지만, 영수증 발급 기간의 전표 등 개별 조건이 붙습니다.
+      신고 화면에서 <b>공제 대상으로 실제 잡히는 금액</b>을 확인하고, 조회 금액 전체를 그대로 넣지는 마세요.
+      증빙을 모으는 순서는
+      <a href="/guides/seller-vat-purchase-records.html" data-goatcounter-click="guide-simplified-vat/purchase-records" data-goatcounter-title="셀러 부가세 매입자료 정리 — 세금계산서·사업용카드·현금영수증 누락 막는 5단계">셀러 부가세 매입자료 5단계</a>에 있습니다.
+    </p>
+
+    <h2 id="card">6. 3단계 — 카드·현금영수증 발행공제 1.3%</h2>
+    <p>
+      간이과세자 소매업의 부가세가 0.2% 수준으로 내려가는 이유가 이 공제입니다.
+      <b>카드·현금영수증으로 결제받은 금액의 1.3%</b>를 납부세액에서 뺍니다.
+      매출세액이 1.5%이므로, 매출이 전부 카드면 <b>남는 것이 0.2%</b>입니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>구분</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>공제율·한도</td><td><b>1.3% · 연 1,000만원</b> (2026년 12월 31일까지 공급분)</td></tr>
+          <tr><td>대상</td><td>소매업 등 주로 소비자에게 파는 개인사업자(직전연도 공급가액 <b>10억원 이하</b>), 영수증을 발급하는 간이과세자. <b>법인 제외</b></td></tr>
+          <tr><td>플랫폼 결제</td><td>판매를 대행·중개하는 부가통신사업자를 통해 대금을 받고 <b>월별 거래 명세로 확인</b>되면 포함</td></tr>
+          <tr><td>빠지는 것</td><td><b>세금계산서를 발급한 매출</b>, 포인트·적립금처럼 전표가 없는 <b>기타매출</b></td></tr>
+          <tr><td>한도</td><td>공제액이 납부세액보다 크면 <b>초과분 없음</b>(환급 아님)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      간이과세 구간에서는 <b>연 1,000만원 한도에 사실상 걸리지 않습니다</b>.
+      간이과세 상한인 1억 400만원의 1.3%가 <b>1,352,000원</b>이라 한도까지 8배 넘게 남습니다.
+      한도보다 <b>납부세액 한도</b>가 먼저 걸립니다. 매출세액보다 공제가 크면 그 차액은 돌아오지 않습니다.
+    </p>
+    <div class="note">
+      <b>2027년 공급분은 어떻게 되나</b>
+      2026년 12월 2일 국회 본회의에서 부가가치세법 일부개정안이 의결되면서 이 우대(1.3%·연 1,000만원)의 적용기한이
+      <b>2027년 12월 31일까지 1년 연장</b>되었습니다. 2026-12-17 기준 <b>공포 전</b>이라, 2027년 신고 때는 공포된 법률을 한 번 확인하세요.
+      이 글의 계산은 <b>2026년 공급분</b> 기준입니다.
+    </div>
+    <p class="small">
+      홈택스에서는 이 공제가 매출 자료에서 <b>자동으로 채워지는 칸</b>입니다. 그래서 그대로 두면
+      기타매출까지 공제 대상으로 잡히거나, 반대로 플랫폼 자료가 빠져 덜 잡힙니다.
+      플랫폼의 부가세 신고 자료와 홈택스 조회 금액을 결제수단별로 맞춘 뒤 넘기는 것이 이 단계의 일입니다.
+    </p>
+
+    <h2 id="exempt">7. 납부면제 4,800만원 — 납부만 면제</h2>
+    <p>
+      “4,800만원 미만이면 부가세를 안 낸다”는 말은 절반만 맞습니다.
+      <b>납부 의무만</b> 면제되고 <b>신고 의무는 그대로</b>입니다.
+      국세청 답변도 “납부 의무를 면제하고 있으나 신고 의무는 면제하고 있지 않으므로 과세기간이 끝난 후 25일 이내에 신고하여야 한다”고 적습니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>확인할 것</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>기준</td><td><b>그해(해당 과세기간) 공급대가</b> 합계 4,800만원 <b>미만</b></td></tr>
+          <tr><td>정확히 4,800만원</td><td>“미만”이 아니므로 <b>면제 아님</b></td></tr>
+          <tr><td>12개월 환산</td><td>신규 개업, 휴업·폐업, 과세유형 전환은 환산한 금액으로 판단</td></tr>
+          <tr><td>면제돼도 내는 것</td><td>일반과세자에서 간이로 바뀔 때의 <b>재고품 등 매입세액 가산</b></td></tr>
+          <tr><td>신고</td><td>면제여도 <b>1월 25일까지 신고서 제출</b>(0원 신고)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      환산은 실제로 자주 걸립니다. 7월에 개업해 6개월 동안 3,000만원을 팔았다면 실제 매출은 4,800만원 미만이지만,
+      12개월로 환산하면 <b>6,000만원</b>이라 면제되지 않습니다. 국세청이 드는 예시 그대로입니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>2026년 공급대가</th><th class="num">계산상 납부세액</th><th class="num">실제 납부</th></tr></thead>
+        <tbody>
+          <tr><td>42,000,000 (4,200만원)</td><td class="num">83,000</td><td class="num"><b>0</b> (면제)</td></tr>
+          <tr><td>48,000,000 (4,800만원)</td><td class="num">60,000</td><td class="num">60,000</td></tr>
+          <tr><td>52,000,000 (5,200만원)</td><td class="num">60,500</td><td class="num">60,500</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      4,200만원 쪽은 매출세액 630,000원에서 매입 40,000원과 카드 공제 507,000원을 빼면 <b>83,000원</b>이 남지만,
+      면제라서 0원이 됩니다. 반대로 4,800만원을 정확히 넘기면 <b>60,000원</b>을 냅니다.
+      경계 한 칸 차이로 6만원이 갈립니다.
+    </p>
+
+    <h2 id="invoice">8. 세금계산서 4,800만원 — 다음 해 7월 1일부터</h2>
+    <p>
+      세금계산서 발급의무는 <b>직전 연도</b> 공급대가로 정하고, <b>다음 해 7월 1일</b>부터 <b>그 다음 해 6월 30일</b>까지 적용됩니다.
+      2026년에 5,200만원을 팔았다면 2027년 7월 1일부터 2028년 6월 30일까지입니다.
+      2026년 신고 때는 여전히 <b>영수증 발급 사업자</b>입니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>구분</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>영수증 발급</td><td>직전연도 4,800만원 <b>미만</b>, 신규 개업 최초 과세기간</td></tr>
+          <tr><td>세금계산서 발급</td><td>직전연도 4,800만원 <b>이상</b> ~ 1억 400만원 미만</td></tr>
+          <tr><td>적용기간</td><td>4,800만원에 이상이 된 해의 <b>다음 해 7월 1일 ~ 그 다음 해 6월 30일</b></td></tr>
+          <tr><td>통지</td><td>기간 시작 <b>20일 전까지</b> 관할세무서가 통지, 개시일까지 사업자등록증 정정</td></tr>
+          <tr><td>발급 세율</td><td>공급가액의 <b>10%</b> (일반과세자와 같은 서식)</td></tr>
+          <tr><td>대신 발급</td><td>공급시기에 현금영수증·카드전표를 발행하면 세금계산서 발급의무 없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <b>계산서에 10%를 적는데 왜 1.5%만 내나</b>
+      발급하는 세금계산서에는 공급가액의 10%를 세액으로 적습니다. 그 10%는 <strong>받는 사업자가 매입세액으로 공제</strong>합니다.
+      내가 내는 부가세는 계산서에 적은 세액이 아니라 <strong>공급대가 × 15% × 10%</strong>로 따로 계산합니다.
+      공급가액 100만원 계산서 한 장이면 상대는 100,000원을 공제하고, 내 매출세액은 <strong>16,500원</strong>입니다.
+      이 차이 때문에 거래처가 계산서를 요구하고, 그래서 발급의무 구간이 따로 있는 것입니다.
+    </div>
+    <div class="warn">
+      <b>영수증 발급 기간에도 계산서를 요구받으면</b>
+      소매업처럼 영수증을 발급하는 사업자도 상대가 사업자등록증을 제시하고 요구하면 세금계산서를 발급해야 합니다.
+      다만 간이과세자가 <strong>영수증 발급 적용기간</strong>에 공급한 경우에는 이 규정이 적용되지 않아 발급할 수 없습니다.
+      계산서가 꼭 필요한 거래처가 생겼다면 <strong>간이과세 포기</strong>로 일반과세자 전환을 검토해야 하고, 그러면 매입 0.5% 공제 대신 10% 공제로 바뀝니다.
+    </div>
+
+    <h2 id="prepaid">9. 예정부과 — 상반기 계산서를 냈다면 7월 25일</h2>
+    <p>
+      간이과세자는 1년에 한 번 신고하지만, <b>상반기에 세금계산서를 발급했다면 7월에도 한 번 더</b> 신고합니다.
+      또 매년 7월 25일에는 <b>직전 과세기간 납부세액의 50%</b>가 예정부과로 고지됩니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>구분</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>예정부과기간</td><td><b>1월 1일 ~ 6월 30일</b> (간이과세자는 이 기간만 6개월)</td></tr>
+          <tr><td>예정부과세액</td><td>직전 과세기간 납부세액의 <b>50%</b></td></tr>
+          <tr><td>징수하지 않는 경우</td><td>징수할 금액이 <b>50만원 미만</b>이면 고지 없음</td></tr>
+          <tr><td>신고 의무</td><td>예정부과기간에 <b>세금계산서를 발급한</b> 간이과세자는 <b>7월 25일까지</b> 신고·납부</td></tr>
+          <tr><td>1월 확정신고</td><td>1~12월 전체 실적. 7월에 낸 세액은 <b>예정부과(신고)세액</b>란에 기재</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      앞의 예시(납부 60,500원)라면 2027년 예정부과는 50%인 <b>30,250원</b>이라 <b>50만원 미만으로 고지되지 않습니다</b>.
+      규모가 커지면 고지서가 오고, 그때는 확정신고에서 기납부세액으로 빼면 됩니다.
+    </p>
+    <p class="small">
+      상반기에 세금계산서를 발급했더라도 <b>예정부과기간 공급대가가 4,800만원 미만이면 납부는 면제</b>됩니다(국세청 매뉴얼).
+      신고서는 내되 낼 세액이 0원인 경우입니다. 7월에 낼 세액을 빠뜨리고 1월에 전체를 신고하면 이중으로 낼 수 있으니,
+      7월 신고분은 따로 기록해 두세요.
+    </p>
+
+    <h2 id="check">10. 한 해 검산 — 간이 60,500원 vs 일반 2,590,272원</h2>
+    <p>
+      같은 매출·같은 매입으로 일반과세자였다면 얼마였는지 비교해 보겠습니다.
+      이 차이가 간이과세의 실체입니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>2026년 가상 예시</th><th class="num">간이과세자(소매업)</th><th class="num">일반과세자</th></tr></thead>
+        <tbody>
+          <tr><td>매출 공급대가</td><td class="num">52,000,000</td><td class="num">52,000,000</td></tr>
+          <tr><td>매출세액</td><td class="num"><b>780,000</b><br>× 15% × 10%</td><td class="num"><b>4,727,272</b><br>÷ 11</td></tr>
+          <tr><td>매입 공제·매입세액</td><td class="num"><b>82,500</b><br>16,500,000 × 0.5%</td><td class="num"><b>1,500,000</b><br>16,500,000 ÷ 11</td></tr>
+          <tr><td>카드·현금영수증 공제</td><td class="num"><b>637,000</b><br>49,000,000 × 1.3%</td><td class="num"><b>637,000</b><br>49,000,000 × 1.3%</td></tr>
+          <tr><td><b>납부세액</b></td><td class="num"><b>60,500</b></td><td class="num"><b>2,590,272</b></td></tr>
+          <tr><td>매출 대비</td><td class="num">0.12%</td><td class="num">4.98%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      차이는 <b>2,529,772원</b>입니다. 간이과세자인 것이 1년에 250만원을 남기는 셈입니다.
+      그래서 매출이 1억 400만원에 가까워지면 <b>일반과세로 넘어가는 순간 부담이 크게 뛴다</b>는 것을 미리 계산해 둬야 합니다.
+      반대로 매입이 많은 사업(원가율이 높은 상품)은 일반과세가 유리할 수 있습니다.
+    </p>
+    <div class="tip">
+      <b>경계에서 숫자가 튀는 이유</b>
+      4,800만원 아래에서는 납부가 0원이라 카드 공제를 계산할 이유가 없고, 넘는 순간 1.5% − 1.3% = 0.2%가 그대로 살아납니다.
+      매출이 4,200만원에서 5,200만원으로 <strong>1,000만원 늘어도 세금은 60,500원</strong>입니다.
+      이 구조를 모르면 “매출이 늘었는데 세금이 왜 이렇게 많이 나오나”로 오해하게 됩니다.
+    </div>
+
+    <h2 id="form">11. 신고서 칸 지도 — 별지 제44호서식</h2>
+    <p>
+      간이과세자 신고서(시행규칙 별지 제44호서식)는 일반과세자와 칸 번호가 다릅니다.
+      홈택스가 대부분 채워 주지만, <b>어느 칸에 무엇이 들어가는지</b>를 알면 검산이 빨라집니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>란</th><th>무엇이 들어가나</th><th>어디서 가져오나</th></tr></thead>
+        <tbody>
+          <tr><td><b>(5)</b> 소매업 2021.7.1 이후</td><td>공급대가. 세액은 금액 × 15% × 10%</td><td>채널별 신고자료 합계(결제금액 기준)</td></tr>
+          <tr><td>(10)(11) 영세율</td><td>수출 등 영세율 매출</td><td>해당 시</td></tr>
+          <tr><td><b>(13)</b> 합계 ㉮</td><td>매출세액 합계</td><td>자동</td></tr>
+          <tr><td><b>(15)</b> 매입세금계산서등 수취세액공제</td><td>매입 공급대가 × 0.5%</td><td>매입처별 합계표·카드 수령명세서</td></tr>
+          <tr><td><b>(22)</b> 신용카드매출전표등 발행세액공제</td><td>카드·현금영수증 결제금액 × 1.3%</td><td>매출 자료의 결제수단별 집계</td></tr>
+          <tr><td>(24) 공제세액 합계 ㉯</td><td>공제 합계</td><td>자동</td></tr>
+          <tr><td><b>(26)</b> 예정부과(신고)세액 ㉱</td><td>7월에 낸 세액</td><td>7월 신고 접수증</td></tr>
+          <tr><td>(28) 가산세액계 ㉳</td><td>무신고·미수취·미발급 등</td><td>해당 시</td></tr>
+          <tr><td><b>(29)</b> 차감 납부할 세액</td><td>㉮ − ㉯ − ㉰ − ㉱ − ㉲ + ㉳</td><td>자동 계산</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      첨부는 <b>매입처별 세금계산서합계표</b>가 기본이고, 세금계산서를 발급한 경우에만 <b>매출처별 세금계산서합계표</b>를 냅니다.
+      영수증만 발급했다면 매출 합계표는 해당 없음입니다. 신고서를 내도 <b>납부는 별개</b>라서 홈택스 납부 메뉴에서 따로 내야 합니다.
+    </p>
+
+    <h2 id="traps">12. 가장 많이 틀리는 7가지와 가산세</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>틀리는 것</th><th class="num">금액 예</th><th>그래서 생기는 일</th></tr></thead>
+        <tbody>
+          <tr><td><b>① 정산금을 매출로 신고</b></td><td class="num">건당 45 과소</td><td>카드 자료와 어긋나 소명 요청</td></tr>
+          <tr><td><b>② 납부면제를 신고면제로 오해</b></td><td class="num">0원이어도 신고</td><td>무신고 가산세 대상이 될 수 있음</td></tr>
+          <tr><td><b>③ 4,800만원을 직전연도로 착각</b></td><td class="num">60,000</td><td>납부면제는 그해 기준. 넘기면 내야 함</td></tr>
+          <tr><td><b>④ 매입 10% 기대</b></td><td class="num">차 1,417,500</td><td>실제 공제는 0.5%뿐</td></tr>
+          <tr><td><b>⑤ 카드 공제를 매출 전액에</b></td><td class="num">한도 초과분</td><td>계산서 발급분·기타매출은 제외</td></tr>
+          <tr><td><b>⑥ 공제가 크면 환급된다고 기대</b></td><td class="num">초과분 0</td><td>간이과세자는 환급 없음</td></tr>
+          <tr><td><b>⑦ 신고서에 공급가액을 넣음</b></td><td class="num">매출 과소</td><td>간이과세자 과세표준은 공급대가</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      실제로 돈이 걸리는 것은 <b>①과 ③</b>입니다. 둘 다 계산 실수가 아니라 <b>기준을 잘못 읽은 문제</b>라,
+      결제·정산 단계에서 파일이 자동으로 쌓이게 해 두면 반복되지 않습니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>가산세</th><th class="num">기준</th><th>예 (앞의 60,500원 사업자)</th></tr></thead>
+        <tbody>
+          <tr><td>무신고</td><td>납부세액의 20%(부정 40%)</td><td class="num">12,100</td></tr>
+          <tr><td>세금계산서 미수취</td><td>공급대가의 0.5%</td><td class="num">550,000 → 2,750</td></tr>
+          <tr><td>세금계산서 지연발급</td><td>공급가액의 1%</td><td class="num">1,100,000 → 11,000</td></tr>
+          <tr><td>세금계산서 미발급</td><td>공급가액의 2%</td><td class="num">1,100,000 → 22,000</td></tr>
+          <tr><td>매출처별 합계표 미제출</td><td>공급가액의 0.5%</td><td class="num">발급분 기준</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      납부가 면제되는 해에도 세금계산서 미수취 가산세처럼 <b>납부세액에 더하는 세액</b>은 남습니다.
+      “0원이니 아무것도 안 해도 된다”가 아닙니다.
+    </p>
+
+    <h2 id="calendar">13. 12월 31일에서 1월 25일까지 역산</h2>
+    <p>
+      간이과세자 신고는 12월에 끝나지 않습니다. 플랫폼 계산서가 1월 초에 오고, 매입 자료는 1월 11일까지 들어옵니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>시점</th><th>무엇이 생기나</th><th>할 일</th></tr></thead>
+        <tbody>
+          <tr><td>12월 중</td><td>사업용 카드 사용분, 현금영수증</td><td>카드 등록 상태 확인, 지출증빙 귀속 사업장 지정</td></tr>
+          <tr><td>12월 31일</td><td>과세기간 종료</td><td>채널별 부가세 신고자료를 <b>결제금액(공급대가)</b> 기준으로 내려받아 보관</td></tr>
+          <tr><td>1월 초</td><td>플랫폼 수수료·광고 계산서</td><td>매입 자료로 합계 기록</td></tr>
+          <tr><td>1월 11일</td><td>전자세금계산서 전송 마감</td><td>홈택스 <b>불러오기</b>로 매입 합계표 작성</td></tr>
+          <tr><td>1월 중</td><td>카드·현금영수증 결제금액 집계</td><td>기타매출을 빼고 공제 대상 금액 확정</td></tr>
+          <tr><td><b>1월 25일(월)</b></td><td>확정신고·납부 기한</td><td>신고서 제출 후 <b>납부도 따로</b></td></tr>
+          <tr><td>7월 25일</td><td>예정부과 고지·예정신고</td><td>상반기 계산서 발급분이 있으면 신고</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      2027년 1월 25일은 월요일입니다. 기한이 토요일·공휴일이면 다음 날로 넘어가지만, 그날 신고하면 납부까지 같은 날 끝내야 합니다.
+    </p>
+    <h3>신고 전에 만드는 시트 3장</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>시트</th><th>열</th><th>무엇에 쓰나</th></tr></thead>
+        <tbody>
+          <tr><td><b>매출장</b></td><td>채널 · 기준일 · 주문번호 · <b>공급대가</b> · 결제수단</td><td>(5)란 금액과 카드 공제 대상 분리</td></tr>
+          <tr><td><b>매입장</b></td><td>증빙 종류 · 공급자 · 귀속 월 · <b>공급대가</b> · 공제 여부</td><td>(15)란 금액과 불공제 제외</td></tr>
+          <tr><td><b>공제장</b></td><td>결제수단 · 결제금액 · 1.3% 계산액 · 연 누계</td><td>(22)란 검산과 한도 확인</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      채널이 셋 이상이면 공통 열로 합쳐 두는 편이 낫습니다 —
+      <a href="/guides/multi-channel-settlement-ledger.html" data-goatcounter-click="guide-simplified-vat/ledger" data-goatcounter-title="스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 — 한 시트로 합치기">스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부</a>의 12열에 이 세 시트를 그대로 붙일 수 있습니다.
+    </p>
+
+    <h2 id="free">14. 오늘 10분 — 무료로 내 숫자 확인하기</h2>
+    <p>
+      아래 도구는 <b>파일을 서버로 보내지 않고</b> 브라우저 안에서만 계산하는 무료 체험과,
+      파일 앞 10줄로 결과 1쪽을 받아 보는 무료 대조입니다.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>도구</th><th>무엇을 해 주나</th><th>한계</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/try.html#orders" data-goatcounter-click="guide-simplified-vat/try" data-goatcounter-title="내 파일로 무료 체험 — 주문·정산 대조">내 파일로 무료 체험</a></td><td>가상 샘플로 주문·정산 대조 결과(확인 필요 건수·차액)를 화면에서 확인</td><td>샘플 데이터</td></tr>
+          <tr><td><a href="/#free10" data-goatcounter-click="guide-simplified-vat/free10" data-goatcounter-title="앞 10줄 무료 대조 — 결과 1쪽">앞 10줄 무료 대조</a></td><td>주문·정산서 앞 10줄만 보내면 안 맞는 줄과 차액을 1쪽으로 정리(무료·1인 1회·영업일 하루)</td><td>이름·연락처·주소는 가려서 보내도 됨</td></tr>
+          <tr><td><a href="/margin.html" data-goatcounter-click="guide-simplified-vat/margin" data-goatcounter-title="마진 계산기 — 판매수수료·Npay 등급 반영">마진 계산기(무료)</a></td><td>수수료 2종을 넣어 건당 순이익·손익분기 광고비 계산</td><td>부가세 신고 계산은 이 글</td></tr>
+          <tr><td><a href="/checklist.html" data-goatcounter-click="guide-simplified-vat/checklist" data-goatcounter-title="월말 주문·정산 체크리스트">월말 정산 체크리스트</a></td><td>매출·매입·증빙을 월 단위로 남기는 항목</td><td>신고서 제출은 홈택스</td></tr>
+          <tr><td><a href="/diagnose.html" data-goatcounter-click="guide-simplified-vat/diagnose" data-goatcounter-title="무료 진단 — 내 파일 1개로 결과물 1장">무료 진단 1장</a></td><td>주문·정산 CSV 1개와 한 줄 상황으로 진단 리포트 1쪽</td><td>1인 1회·하루 3건. 7일 이내 파기</td></tr>
+          <tr><td><a href="/forms.html#kit" data-goatcounter-click="guide-simplified-vat/forms" data-goatcounter-title="견적서·거래명세서·발주서 양식 — 무료 3종과 9,900원 세트">거래명세서·견적서 양식</a></td><td>B2B 거래처에 붙일 명세서·발주서(무료 3종, 9,900원 세트)</td><td>세금계산서 발행은 홈택스·발급 대행</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cta">
+      <div class="eyebrow">무료 대조 · 엑셀 상품 · 세팅</div>
+      <h3>1월 25일 전에, 내 숫자로 한 번 맞춰 두세요</h3>
+      <p>
+        주문·정산 파일 앞 10줄만 보내주시면 <b>안 맞는 줄과 차액</b>을 1쪽으로 먼저 보여 드립니다(무료·1인 1회·영업일 하루).
+        채널이 둘 이상이면 9,900원 정산 대조 시트로 매출·매입을 같은 표에 붙일 수 있습니다.
+      </p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>상품</th><th class="num">가격</th><th>무엇을 받나</th><th>결제</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>정산 대조 시트</b> <span class="tag">단품</span></td>
+              <td class="num">9,900원</td>
+              <td>엑셀 1개(주문 60건·정산 80줄 대조) + 1쪽 사용설명. 매크로·설치 없음</td>
+              <td><a href="https://ctee.kr/item/store/125387" target="_blank" rel="noopener" data-goatcounter-click="guide-simplified-vat/mini-ctee" data-goatcounter-title="정산 대조 시트 9,900원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/iZoRGdg" target="_blank" rel="noopener" data-goatcounter-click="guide-simplified-vat/mini-littly" data-goatcounter-title="정산 대조 시트 9,900원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>마진·정산 완성본 키트</b> <span class="tag">엑셀 2종 + PDF</span></td>
+              <td class="num">19,000원</td>
+              <td>완성 엑셀 2종(주문·정산 대조 7시트 / 마진·ROAS 7시트) + 세팅 가이드 PDF 5쪽 + 체크리스트 12항목</td>
+              <td><a href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="guide-simplified-vat/kit-ctee" data-goatcounter-title="마진·정산 완성본 키트 19,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice" target="_blank" rel="noopener" data-goatcounter-click="guide-simplified-vat/kit-littly" data-goatcounter-title="마진·정산 완성본 키트 19,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>주문·정산 자동 취합</b> <span class="tag g">세팅</span></td>
+              <td class="num">49,000원</td>
+              <td>채널 2곳 주문 파일과 정산서 1개를 한 표로 취합·대조, 차액·누락만 추출. 결과 엑셀 7시트 + 리포트 1장. 결제 확인 후 3영업일 · 범위 안 수정 1회</td>
+              <td><a href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="guide-simplified-vat/kmong-905853" data-goatcounter-title="크몽 — 주문·정산 자동 취합 49,000원">크몽</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btns">
+        <a class="btn p" href="/#free10" data-goatcounter-click="guide-simplified-vat/free10-cta" data-goatcounter-title="하단 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a>
+        <a class="btn s" href="/try.html#orders" data-goatcounter-click="guide-simplified-vat/try-cta" data-goatcounter-title="하단 — 내 파일로 무료 체험">내 파일로 무료 체험</a>
+        <a class="btn s" href="/margin.html" data-goatcounter-click="guide-simplified-vat/margin-cta" data-goatcounter-title="하단 — 마진 계산기(무료)">마진 계산기(무료)</a>
+        <a class="btn s" href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="guide-simplified-vat/kmong-cta" data-goatcounter-title="하단 — 크몽 주문·정산 자동 취합 49,000원">주문·정산 취합 — 크몽 49,000원</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        위 금액은 모두 부가세 포함입니다. 엑셀 상품은 크티·리틀리에서 카드 결제 후 바로 내려받고,
+        크몽 49,000원 상품은 결제 확인 후 3영업일·범위 안 수정 1회입니다.
+        플랫폼 로그인 정보는 받지 않고 내려받은 파일만 다룹니다. 세무 신고를 대신하지 않습니다.
+      </p>
+    </div>
+
+    <h2 id="faq">15. 자주 묻는 질문</h2>
+    <details>
+      <summary>간이과세자는 부가세를 안 내도 되나요?</summary>
+      <p>아닙니다. 연 공급대가가 4,800만원 미만이면 납부만 면제되고 신고는 해야 합니다. 4,800만원 이상이면 매출세액(공급대가 × 15% × 10%)에서 매입 공제(공급대가 × 0.5%)와 카드·현금영수증 발행공제(결제금액 × 1.3%)를 빼고 냅니다.</p>
+    </details>
+    <details>
+      <summary>4,800만원은 언제 기준인가요?</summary>
+      <p>납부면제는 그해(해당 과세기간) 공급대가로 따지고, 세금계산서 발급의무는 직전 연도 공급대가로 따집니다. 같은 4,800만원인데 보는 기간이 달라서, 2026년에 4,800만원을 넘겼다면 2026년 납부는 면제되지 않고 세금계산서 발급의무는 2027년 7월 1일부터 생깁니다.</p>
+    </details>
+    <details>
+      <summary>연 매출 5,200만원이면 부가세는 얼마인가요?</summary>
+      <p>매출이 전부 카드·현금영수증(4,900만원)이고 매입 공급대가가 1,650만원이라면 매출세액 780,000원에서 매입 공제 82,500원과 카드 발행공제 637,000원을 빼 60,500원입니다. 실제 금액은 결제수단 구성과 매입 증빙에 따라 달라지므로 홈택스 신고 화면에서 확인해야 합니다.</p>
+    </details>
+    <details>
+      <summary>매입세액을 10% 돌려받을 수 있나요?</summary>
+      <p>아닙니다. 간이과세자는 세금계산서든 카드전표든 매입 공급대가의 0.5%만 공제합니다. 매입 1,650만원이면 82,500원이고, 일반과세자 기준 150만원과 1,417,500원 차이가 납니다.</p>
+    </details>
+    <details>
+      <summary>카드 매출 1.3% 공제는 아무나 받나요?</summary>
+      <p>소매업처럼 주로 소비자에게 파는 개인사업자(직전연도 공급가액 10억원 이하)와 영수증을 발급하는 간이과세자가 대상입니다. 법인은 받지 못하고, 세금계산서를 발급한 매출과 포인트 결제처럼 전표가 없는 기타매출은 빠집니다. 2026년 공급분은 1.3%·연 1,000만원 한도입니다.</p>
+    </details>
+    <details>
+      <summary>세금계산서는 언제부터 발급하나요?</summary>
+      <p>직전 연도 공급대가가 4,800만원 이상이면 그 다음 해 7월 1일부터 그 다음 해 6월 30일까지 발급 의무가 생깁니다. 2026년에 5,200만원을 팔았다면 2027년 7월 1일부터입니다. 신규사업자이거나 4,800만원 미만이면 영수증을 발급합니다.</p>
+    </details>
+    <details>
+      <summary>세금계산서를 발급하면 10%를 내나요?</summary>
+      <p>계산서에는 공급가액의 10%를 세액으로 적지만, 내가 내는 부가세는 계산서 세액이 아니라 공급대가 × 15% × 10%로 따로 계산합니다. 공급가액 100만원 계산서 한 장이면 상대는 10만원을 공제하고, 내 매출세액은 16,500원입니다.</p>
+    </details>
+    <details>
+      <summary>7월에도 신고해야 하나요?</summary>
+      <p>예정부과기간(1월 1일~6월 30일)에 세금계산서를 발급한 간이과세자만 7월 25일까지 신고합니다. 발급한 적이 없으면 1월 확정신고만 하면 되고, 1월에는 1~12월 전체 실적을 신고하면서 7월에 낸 세액을 예정부과(신고)세액란에 적습니다.</p>
+    </details>
+    <details>
+      <summary>정산금으로 매출을 신고하면 안 되나요?</summary>
+      <p>안 됩니다. 간이과세자 과세표준은 부가세가 포함된 공급대가이고, 카드·현금영수증 자료는 결제 시점에 이미 국세청으로 넘어갑니다. 정산금으로 신고하면 매출이 줄어 소명 요청으로 돌아옵니다.</p>
+    </details>
+    <details>
+      <summary>공제가 납부세액보다 크면 돌려받나요?</summary>
+      <p>돌려받지 못합니다. 간이과세자는 매입 공제와 카드 발행공제를 합쳐도 납부세액을 넘는 부분은 없는 것으로 봅니다. 그래서 4,800만원 미만으로 납부가 면제되는 해에는 공제를 계산할 이유도 없습니다.</p>
+    </details>
+    <details>
+      <summary>신고하고 나면 납부는 자동인가요?</summary>
+      <p>아닙니다. 신고서를 제출한 뒤 홈택스 납부 메뉴에서 따로 납부해야 하고, 기한은 신고기한과 같은 1월 25일입니다.</p>
+    </details>
+
+    <h2 id="source">확인한 공개 자료</h2>
+    <ul class="small">
+      <li>법령 — 간이과세자의 과세표준·세액(공급대가 × 부가가치율 × 10%, 매입 0.5% 공제, 환급 없음, 전자세금계산서 발급세액공제 제외): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=006300&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">부가가치세법 §63</a></li>
+      <li>법령 — 간이과세자 범위·기준금액 위임: <a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lspttninfSeq=112707" rel="nofollow noopener" target="_blank">부가가치세법 시행령 §109</a> · 업종별 부가가치율(소매업 15%): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261104&amp;joNo=011100&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" rel="nofollow noopener" target="_blank">시행령 §111②</a> · 매입 공제 제출 서류: 시행령 §111③</li>
+      <li>법령 — 납부의무 면제(해당 과세기간 4,800만원 미만, 12개월 환산): <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033432931" rel="nofollow noopener" target="_blank">부가가치세법 §69</a></li>
+      <li>법령 — 신고·납부 기한: <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=006700&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">부가가치세법 §67</a> · 예정부과(직전 납부세액 50%, 50만원 미만 미징수, 계산서 발급 시 신고 의무): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=006600&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">§66</a></li>
+      <li>법령 — 영수증 발급 대상과 적용기간: <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=003600&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">§36</a> · <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=003602&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">§36의2</a> · 시행령 §73</li>
+      <li>법령 — 신용카드·현금영수증 등 세액공제(1.3%·연 1,000만원, 2026.12.31.까지): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=004600&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">§46</a> · 대상·플랫폼 결제·10억원 기준: <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=008800&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" rel="nofollow noopener" target="_blank">시행령 §88</a></li>
+      <li>법령 — 간이과세자 가산세(세금계산서 미수취 0.5%, 매출처별 합계표 0.5%): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=006802&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">§68의2</a></li>
+      <li>국세청 — 과세기간·신고납부기간(간이 1.1.~12.31. → 다음 해 1.25., 예정부과 7.25.): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7693" rel="nofollow noopener" target="_blank">nts.go.kr 과세기간 및 신고납부</a></li>
+      <li>국세청 — 간이과세자 세액계산 흐름(과세분 × 부가가치율 × 세율, 매입 0.5%, 의제매입 배제): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7695" rel="nofollow noopener" target="_blank">nts.go.kr 세액계산</a></li>
+      <li>국세청 — 업종별 부가가치율(2021.7.1. 이후): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7696" rel="nofollow noopener" target="_blank">nts.go.kr 세율</a></li>
+      <li>국세청 — 납부면제여도 신고 의무는 있음: <a href="https://nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=40581&amp;nttSn=1322109" rel="nofollow noopener" target="_blank">FAQ 4,800만원 미만 신고·납부</a></li>
+      <li>국세청 — 간이과세 기준금액·납부면제 환산·세금계산서 발급·예정부과 Q&amp;A: <a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11937&amp;mi=1329" rel="nofollow noopener" target="_blank">국세상담센터 간이과세</a></li>
+      <li>국세청 — 2026년 제1기 확정 부가가치세 신고안내 매뉴얼(홈택스 경로, 예정부과 신고 의무, 무신고 20%): <a href="https://www.taxnet.co.kr/upload-file-domain/20267/2026%EB%85%84_1%EA%B8%B0_%ED%99%95%EC%A0%95_%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8_%EC%8B%A0%EA%B3%A0%EC%95%88%EB%82%B4_%EB%A7%A4%EB%89%B4%EC%96%BC_9df3ade0.pdf" rel="nofollow noopener" target="_blank">신고안내 매뉴얼(PDF)</a></li>
+      <li>국세청 — 업종코드 적용범위(525101 전자상거래 소매업, 오픈마켓 판매자 포함): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239004" rel="nofollow noopener" target="_blank">nts.go.kr 통신판매업 업종코드</a></li>
+      <li>국세청 — 간이과세자 홈택스 전자신고 절차(합계표 불러오기 = 다음 달 11일까지 전송분): <a href="https://www.nts.go.kr/nts/na/ntt/selectNttList.do?bbsId=50701" rel="nofollow noopener" target="_blank">간이과세자 전자신고 안내</a></li>
+      <li>서식 — [별지 제44호서식] 간이과세자 부가가치세 신고서(개정 2026.3.20.): <a href="https://law.go.kr/LSW/flDownload.do?flSeq=162620005" rel="nofollow noopener" target="_blank">시행규칙 별지 제44호</a></li>
+      <li>기획재정부 — 2026년 세제개편 국회 의결(신용카드 등 우대 세액공제 2027.12.31.까지 연장): <a href="https://www.korea.kr/common/download.do?fileId=198602440&amp;tblKey=GMN" rel="nofollow noopener" target="_blank">보도참고자료(2026.12.3.)</a></li>
+      <li>국회 — 부가가치세법 일부개정법률안(대안) 2026-12-02 본회의 의결: <a href="https://www.viewpoint.ai.kr/votes/8691" rel="nofollow noopener" target="_blank">표결·주요내용</a></li>
+    </ul>
+
+    <div class="related">
+      <div class="h">실전 가이드 더 보기</div>
+      <div class="rgrid">
+        <a class="rcard" href="/guides/seller-vat-purchase-records.html"><div class="k">매입자료</div><div class="t">셀러 부가세 매입자료 정리 — 세금계산서·사업용카드·현금영수증 누락 막는 5단계</div></a>
+        <a class="rcard" href="/guides/vat-filing-prep.html"><div class="k">부가세</div><div class="t">부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장</div></a>
+        <a class="rcard" href="/guides/smartstore-vat-sales-vs-settlement.html"><div class="k">부가세 대조</div><div class="t">스마트스토어 부가세 매출 vs 정산 입금액 차이 — 홈택스 신고 전 대조할 4가지</div></a>
+        <a class="rcard" href="/guides/coupang-vat-sales-vs-settlement.html"><div class="k">쿠팡 부가세</div><div class="t">쿠팡 부가세 신고·수수료 세금계산서 대조 — 윙 매출자료와 정산금 차이 4가지</div></a>
+        <a class="rcard" href="/guides/delivery-app-vat-sales-vs-settlement.html"><div class="k">배달앱 부가세</div><div class="t">배달앱 부가세 신고 — 배민·요기요·쿠팡이츠 총매출과 정산 입금액 차이 4가지</div></a>
+        <a class="rcard" href="/guides/multi-channel-settlement-ledger.html"><div class="k">통합 장부</div><div class="t">스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 — 한 시트로 합치기</div></a>
+        <a class="rcard" href="/margin.html"><div class="k">무료 계산기</div><div class="t">스마트스토어·쿠팡 셀러 마진 계산기 — 건당 순이익·손익분기 광고비</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>상호 <b>우아</b></span>
+      <span>대표 <b>함가영</b></span>
+      <span>사업자등록번호 <b>738-05-03771</b></span>
+      <span>문의 <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+      <span>통신판매업 신고 면제(간이과세자)</span>
+    </div>
+    <div>표시된 금액은 부가세 포함 금액입니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
+    <div class="demo-note">
+      <b>이 글의 수치에 대하여</b> — 부가가치율·공제율·기준금액·신고기한은 2026-12-17에 확인한 국세청 안내와
+      부가가치세법·시행령 원문을 바탕으로 정리한 일반 정보입니다. 제도와 화면은 변경될 수 있고,
+      계산 예시(52,000,000원·780,000원·60,500원 등)는 거래 구성을 가정한 <b>가상 예시</b>이며 실제 신고 결과가 아닙니다.
+      세무·회계·법률 자문이 아닙니다.
+    </div>
+  
+    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p><p class="legal" style="margin:4px 0 0;font-size:12px;opacity:.9"><a href="/labor.html" data-goatcounter-click="foot/labor" data-goatcounter-title="근로 계산기 — 연차·주휴·퇴직금">근로 계산기(연차·주휴·퇴직금)</a></p>
+  
+    <p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
+  </div>
+</footer>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
