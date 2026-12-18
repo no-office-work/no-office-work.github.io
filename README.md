@@ -78,9 +78,9 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - Free guide: true margin & break-even ROAS — https://no-office-work.github.io/guides/en/true-margin-roas-guide.html
 - Free guide: Etsy deposits vs Shopify payouts — matching orders to cash — https://no-office-work.github.io/guides/en/etsy-shopify-payout-reconciliation.html
 
-## 실전 가이드 41편 (무료)
+## 실전 가이드 42편 (무료)
 
-전체 목록: https://no-office-work.github.io/guides/ (41편)
+전체 목록: https://no-office-work.github.io/guides/ (42편)
 
 **정산·마진**
 
