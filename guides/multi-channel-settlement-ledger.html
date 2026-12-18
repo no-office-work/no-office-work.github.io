@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <title>스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 — 1월 부가세·결산 전 한 시트로 합치기</title>
-<meta name="description" content="스마트스토어 3,290,000원·쿠팡 8,800,000원·배민 4,360,000원을 한 장부에 놓으면 총매출 17,050,000원, 통장 12,350,000원, 차이 4,700,000원이 남습니다. 그 차이는 현장결제 600,000 + 수수료 1,386,000 + 이월 2,714,000으로 정확히 닫힙니다. 채널별 원본이 어긋나는 4가지 충돌(기준일·수수료 포함 여부·할인 주체·유보금)과, 공통 12열 설계, 스마트스토어·쿠팡·배민·요기요·쿠팡이츠 원본 열 매핑, XLOOKUP·SUMIFS·COUNTIFS 수식 5개, 0원으로 닫히는 가상 예시를 공식 안내로 확인해 정리했습니다.">
+<meta name="description" content="스마트스토어·쿠팡·배민 정산을 한 장부로 합치는 공통 12열 설계와 채널별 열 매핑. 17,050,000원과 통장 12,350,000원의 차이 4,700,000원을 닫는 수식 5개.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/multi-channel-settlement-ledger.html">
 
 <meta property="og:type" content="article">
@@ -192,6 +192,7 @@ pre{white-space:pre-wrap;word-break:break-word}
   ]
 }
 </script>
+<link rel="icon" href="/favicon.ico">
 </head>
 <body>
 
@@ -733,7 +734,7 @@ pre{white-space:pre-wrap;word-break:break-word}
               <td><b>완성본 키트</b> <span class="tag">엑셀 2종 + PDF</span></td>
               <td class="num">19,000원</td>
               <td>완성 엑셀 2종(주문·정산 대조 7시트·수식 500행 / 마진·ROAS 7시트·상품 80개) + 세팅 가이드 PDF 5쪽 + 체크리스트 12항목</td>
-              <td><a href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="guide-multi-ledger/kit-ctee" data-goatcounter-title="완성본 키트 19,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice" target="_blank" rel="noopener" data-goatcounter-click="guide-multi-ledger/kit-littly" data-goatcounter-title="완성본 키트 19,000원 — 리틀리에서 결제">리틀리</a></td>
+              <td><a href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="guide-multi-ledger/kit-ctee" data-goatcounter-title="완성본 키트 19,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/jdN8zW6" target="_blank" rel="noopener" data-goatcounter-click="guide-multi-ledger/kit-littly" data-goatcounter-title="완성본 키트 19,000원 — 리틀리에서 결제">리틀리</a></td>
             </tr>
             <tr>
               <td><b>채널 통합 정산 세팅</b> <span class="tag g">세팅</span></td>

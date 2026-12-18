@@ -421,6 +421,7 @@
 /* 앵커 이동 — sticky 내비(62~70px) 아래로 제목이 온전히 보이게 (2026-12-13) */
 html{scroll-padding-top:84px}
 </style>
+<link rel="icon" href="/favicon.ico">
 </head>
 <body>
 
@@ -524,13 +525,13 @@ html{scroll-padding-top:84px}
       <div class="row">
         <label class="muted" for="npaySel1" style="margin:0">Npay 등급 (스마트스토어 행만 적용)</label>
         <select id="npaySel1" style="width:auto;min-width:200px;max-width:100%">
-          <option value="1.947">영세 1.947%</option>
+          <option value="1.947" selected>영세 1.947% (가장 많음)</option>
           <option value="2.563">중소1 2.563%</option>
           <option value="2.728">중소2 2.728%</option>
           <option value="3.003">중소3 3.003%</option>
-          <option value="3.63" selected>일반 3.630% (샘플 기준·영세 1.947%가 대부분)</option>
+          <option value="3.63">일반 3.630% (샘플 ②·⑤ 기준)</option>
         </select>
-        <span class="tiny" style="margin:0">내 등급은 스마트스토어센터 &gt; 정산관리 &gt; 정산 내역의 <b>나의 수수료 정보</b>에서 확인합니다.</span>
+        <span class="tiny" style="margin:0">내 등급은 스마트스토어센터 &gt; 정산관리 &gt; 정산 내역의 <b>나의 수수료 정보</b>에서 확인합니다. 샘플 ②·⑤는 일반 3.630% 기준으로 계산합니다.</span>
       </div>
       <div class="row">
         <label class="muted" for="basisSel1" style="margin:0">정산 방식</label>
@@ -544,7 +545,7 @@ html{scroll-padding-top:84px}
       <div class="row">
         <label class="muted" for="rateIn1" style="margin:0">수수료율 직접 입력 (%)</label>
         <input id="rateIn1" type="number" min="0" max="60" step="0.01" inputmode="decimal" placeholder="비우면 자동" style="width:auto;min-width:150px">
-        <span class="tiny" style="margin:0">카테고리 요율이 가정값과 다르면(예: 가전 7.8%, 패션 10.5%) 내 요율을 넣으세요. 넣으면 <b>이 요율 하나로</b> 계산합니다 — 스마트스토어는 Npay까지 더한 실효 요율(예: 6.63%)을 넣으세요.</span>
+        <span class="tiny" style="margin:0">카테고리 요율이 가정값과 다르면(예: 가전 7.8%, 패션 10.5%) 내 요율을 넣으세요. 넣으면 <b>이 요율 하나로</b> 계산합니다 — 스마트스토어는 Npay까지 더한 실효 요율(예: 4.95% 영세 · 6.63% 일반)을 넣으세요.</span>
       </div>
 
       <div class="secrow"><h3>확인이 필요한 행</h3><span class="muted" id="flagCount1"></span></div>
@@ -560,7 +561,7 @@ html{scroll-padding-top:84px}
         <div class="body">
           <div class="mapgrid" id="map1"></div>
           <p class="muted" style="margin:14px 0 0">
-            파일에 수수료 열이 있으면 그 값을 먼저 씁니다. 없으면 채널 가정값 — 스마트스토어는 <b>판매수수료 3%(상품금액만) + Npay 수수료(상품금액+배송비, 기본 3.63%)</b>, 쿠팡 11.9%(10.8% 카테고리 + VAT) · 11번가 13%(VAT 포함) · 자사몰 3.3% · 기타 5%.
+            파일에 수수료 열이 있으면 그 값을 먼저 씁니다. 없으면 채널 가정값 — 스마트스토어는 <b>판매수수료 3%(상품금액만) + Npay 수수료(상품금액+배송비, 기본 영세 1.947% · 샘플 ②·⑤는 일반 3.63%)</b>, 쿠팡 11.9%(10.8% 카테고리 + VAT) · 11번가 13%(VAT 포함) · 자사몰 3.3% · 기타 5%.
           </p>
         </div>
       </details>
@@ -868,7 +869,7 @@ html{scroll-padding-top:84px}
 
     <div class="miniband kit" id="kit">
       <p><b>직접 쓰는 키트 19,000원</b> — 완성 엑셀 2종(수식 500행·상품 80개) + 10분 세팅 가이드 PDF</p>
-      <a class="btn p small" href="https://litt.ly/noofiice" target="_blank" rel="noopener" data-goatcounter-click="try/kit-littly" data-goatcounter-title="완성본 키트 19,000원 — 리틀리에서 결제">리틀리에서 받기 (19,000원)</a>
+      <a class="btn p small" href="https://litt.ly/noofiice/sale/jdN8zW6" target="_blank" rel="noopener" data-goatcounter-click="try/kit-littly" data-goatcounter-title="완성본 키트 19,000원 — 리틀리에서 결제">리틀리에서 받기 (19,000원)</a>
       <a class="btn s small" href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="try/kit-ctee" data-goatcounter-title="완성본 키트 19,000원 — 크티에서 결제">크티에서 받기 (19,000원)</a>
     </div>
 
@@ -1042,7 +1043,7 @@ html{scroll-padding-top:84px}
       tab: '② 스마트스토어',
       full: '스마트스토어 자체배송 주문·정산',
       fee: '수수료 계산 — 판매수수료 <b>3%</b>(상품금액만 · 32,900원 → 987원) + Npay <b>3.63%</b>(상품금액+배송비 · 1,194원) = 예상 정산 <b>30,719원</b>. 내 등급이 다르면 결과 화면에서 바꾸세요.',
-      what: '셀러가 직접 포장·발송하는 스마트스토어 주문내역입니다. 수수료가 두 줄이라 판매수수료 3%(상품금액만)와 Npay 수수료(상품금액+초기배송비, 기본 3.63%)를 함께 빼야 예상 정산이 맞습니다 — 예) 32,900원 → 30,719원. 정산은 구매확정 다음 영업일에 100% 들어옵니다. B-202처럼 배송비가 붙은 주문은 Npay 기준금액이 상품금액+배송비이고, B-204 행은 정산서가 1,300원 적게 찍힌 차액 예시입니다.',
+      what: '셀러가 직접 포장·발송하는 스마트스토어 주문내역입니다. 수수료가 두 줄이라 판매수수료 3%(상품금액만)와 Npay 수수료(상품금액+초기배송비, 기본 영세 1.947% · 이 샘플은 일반 3.63%)를 함께 빼야 예상 정산이 맞습니다 — 예) 32,900원 → 30,719원. 정산은 구매확정 다음 영업일에 100% 들어옵니다. B-202처럼 배송비가 붙은 주문은 Npay 기준금액이 상품금액+배송비이고, B-204 행은 정산서가 1,300원 적게 찍힌 차액 예시입니다.',
       csv: [
         '상품주문번호,주문일시,상품명,수량,상품금액,배송비,주문상태,정산예정금액',
         '20261102-2001,2026-11-02 10:24:00,B-201 무선 미니 가습기 500ml,1,32900,0,배송완료,30719',
@@ -1151,7 +1152,8 @@ html{scroll-padding-top:84px}
   /* Npay 수수료율(%) — 스마트스토어센터 > 정산관리 > 정산 내역 > '나의 수수료 정보'에서 확인.
      2025-10-01 결제분부터 영세 1.947 · 중소1 2.563 · 중소2 2.728 · 중소3 3.003 · 일반 3.630 (VAT 포함).
      판매수수료 3%는 상품금액만, Npay 수수료는 상품금액 + 초기배송비에 붙는다. */
-  var NPAY = { rate: 3.63 };
+  var NPAY = { rate: 1.947 };
+  var npayManual = false;   /* 사용자가 등급을 직접 바꿨으면 파일을 올려도 그 등급을 유지한다(2026-12-18) */
   function isSmartstore(ch){ return /스마트스토어|네이버/.test(String(ch || '')); }
 
   function rateOf(channel){
@@ -1715,6 +1717,16 @@ html{scroll-padding-top:84px}
       var rs = $('#rateSel1'); if (rs) rs.value = '';
       S1.mode = 'auto'; var bs = $('#basisSel1'); if (bs) bs.value = 'auto';
       S1.rateOverride = null; var ri = $('#rateIn1'); if (ri) ri.value = '';
+      /* 샘플 ②·⑤(스마트스토어 포함)는 일반 3.63% 기준으로 만든 데이터라 그 등급으로 맞춘다.
+         나머지 샘플은 기본(영세 1.947%)으로 돌린다. 사용자가 직접 고른 등급은 파일 올리기에서 유지. */
+      var oS = ORDER_SAMPLES[sampleIdx] || {};
+      var hasSS = oS.key === 'smartstore' || /스마트스토어/.test(oS.csv || '');
+      var ns = $('#npaySel1');
+      if (ns) ns.value = hasSS ? '3.63' : (npayManual ? ns.value : '1.947');
+      NPAY.rate = parseFloat(ns ? ns.value : '') || (hasSS ? 3.63 : 1.947);
+    } else if (!npayManual) {
+      var ns2 = $('#npaySel1'); if (ns2) ns2.value = '1.947';
+      NPAY.rate = 1.947;
     }
     $('#fileNote1').innerHTML = '읽은 파일: <b>' + esc(name || '가상 샘플') + '</b> · ' + (S1.rows.length) + '행 · 열 ' + headers.length + '개' +
       (det.idx > 0 ? ' · 위쪽 제목 ' + det.idx + '행을 건너뛰고 <b>' + (det.idx + 1) + '행을 열 이름</b>으로 읽었습니다' : '') +
@@ -1769,7 +1781,8 @@ html{scroll-padding-top:84px}
     if (S1.headers.length) render1();
   });
   $('#npaySel1').addEventListener('change', function(e){
-    NPAY.rate = parseFloat(e.target.value) || 3.63;
+    npayManual = true;
+    NPAY.rate = parseFloat(e.target.value) || 1.947;
     if (S1.headers.length) render1();
   });
   $('#basisSel1').addEventListener('change', function(e){

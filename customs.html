@@ -378,6 +378,7 @@
 /* 앵커 이동 — sticky 내비(62~70px) 아래로 제목이 온전히 보이게 (2026-12-13) */
 html{scroll-padding-top:84px}
 </style>
+<link rel="icon" href="/favicon.ico">
 </head>
 <body>
 
@@ -998,7 +999,7 @@ html{scroll-padding-top:84px}
     setText("cGoodsUsd", "US$" + (Math.round(goodsUsd * 100) / 100).toLocaleString("ko-KR") + " (" + won(goodsKrw) + ")");
     var limitNote = (isUS && !excluded) ? " · 미국발 목록통관"
       : (isUS && excluded ? " · 미국발이지만 배제 품목" : " · 미국발 외 / 우편물");
-    setText("cLimit", "US$" + limit + limitNote);
+    setText("cLimit", business ? "해당 없음 · 판매용은 소액 면세 대상 아님" : "US$" + limit + limitNote);
     setText("cValue", won(valueKrw));
     setText("cDutyRate", dutyRate.toLocaleString("ko-KR"));
     setText("cDuty", exempt ? won(0) : won(duty));
@@ -1015,11 +1016,18 @@ html{scroll-padding-top:84px}
     setText("rBENote", mode === "included" ? "(부가세 포함)" : "(부가세 별도 기준)");
     setText("rEff", pct(effRate));
 
-    setHTML("rProfit", won(profit) + "<small></small>");
-    $("rProfit").className = "big" + (profit < 0 ? " neg" : "");
-    setText("rProfitNote", profit < 0
-      ? "한 건 팔 때마다 " + won(-profit) + "씩 손해"
-      : "한 건 팔 때 실제로 남는 돈");
+    if (revenue <= 0) {
+      /* 판매가가 비어 있으면 원가 합계를 '손해'로 보여 주지 않는다(2026-12-18) */
+      setHTML("rProfit", "—<small></small>");
+      $("rProfit").className = "big";
+      setText("rProfitNote", "국내 판매가를 입력하면 계산됩니다");
+    } else {
+      setHTML("rProfit", won(profit) + "<small></small>");
+      $("rProfit").className = "big" + (profit < 0 ? " neg" : "");
+      setText("rProfitNote", profit < 0
+        ? "한 건 팔 때마다 " + won(-profit) + "씩 손해"
+        : "한 건 팔 때 실제로 남는 돈");
+    }
 
     // ── 손익 rows ───────────────────────────────────
     setText("bPay", won(pay));
@@ -1035,7 +1043,7 @@ html{scroll-padding-top:84px}
     setText("bDomShip", domShip > 0 ? "-" + won(domShip) : won(0));
     setText("bPack", pack > 0 ? "-" + won(pack) : won(0));
     setText("bAd", ad > 0 ? "-" + won(ad) : won(0));
-    setText("bProfit", won(profit));
+    setText("bProfit", revenue <= 0 ? "—" : won(profit));
 
     setText("netNote", "플랫폼 정산 지급액 " + won(settle) + " — 고객 결제금액에서 수수료 " + won(fee) +
       "을 뺀 통장 입금액입니다. 부가세 신고는 매출 " + won(revenue) + " 기준" +

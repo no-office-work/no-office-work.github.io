@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <title>쿠팡 부가세 신고·수수료 세금계산서 대조 — 윙 매출자료와 정산금 차이 4가지</title>
-<meta name="description" content="쿠팡 윙 부가세 신고내역 11,000,000원, 통장 6,785,000원+2,615,000원, 수수료 세금계산서 1,155,000원 — 셋이 다른 이유는 네 가지입니다. 매출인식일(구매확정·배송완료+7일)과 지급예정일, 수수료와 수수료 부가세, 주정산 70%·30% 유보와 공제, 판매자 할인·배송비·반품·로켓그로스 물류비까지. 윙 4개 화면 내려받기 경로와 홈택스 칸·판매대행자료 대조, 숫자가 0원으로 닫히는 가상 예시를 쿠팡 공개 문서와 법령으로 확인해 정리했습니다.">
+<meta name="description" content="쿠팡 윙 부가세 신고내역 11,000,000원, 통장 9,400,000원, 수수료 세금계산서 1,155,000원이 다른 4가지 이유. 매출인식일, 수수료 부가세, 주정산 70%·30% 유보, 할인·반품.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/coupang-vat-sales-vs-settlement.html">
 
 <meta property="og:type" content="article">
@@ -184,6 +184,7 @@ pre{white-space:pre-wrap;word-break:break-word}
   ]
 }
 </script>
+<link rel="icon" href="/favicon.ico">
 </head>
 <body>
 
@@ -457,7 +458,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       “주 단위로 지급 … <b>정산 금액의 70%를 지급하며, 나머지 30%는 환불 등에 대비해 보관되었다가 월 단위로 합산하여 지급</b>됩니다.”
       월 정산은 “구매 확정된 주문의 정산 금액을 매달 마지막 날로부터 영업일 기준 15일 후 <b>100%</b> 지급”입니다.
     </p>
-    <div class="tablewrap" id="round">
+    <div class="tablewrap">
       <table>
         <thead><tr><th>회차</th><th>이번 회차 지급액</th><th>이 회차에 붙는 공제</th><th>통장</th></tr></thead>
         <tbody>
@@ -592,7 +593,7 @@ pre{white-space:pre-wrap;word-break:break-word}
     <p>
       부가세 신고내역의 세 칸은 신고서의 결제수단 칸과 대응합니다. 화면에서 본 분류를 그대로 옮기면 이렇습니다.
     </p>
-    <div class="tablewrap" id="nts">
+    <div class="tablewrap">
       <table>
         <thead><tr><th>부가세 신고내역</th><th>담긴 결제</th><th>신고서에서</th><th>주의</th></tr></thead>
         <tbody>
@@ -772,7 +773,7 @@ I2 = IF(ABS(H2)&lt;=10, "", "확인")   ← 반올림 10원 이하는 통과
     <p>
       12월은 다른 달보다 어긋나는 자리가 많습니다. 신고 직전에 이 일곱 줄만 확인해도 대부분의 질문이 끝납니다.
     </p>
-    <div class="tablewrap" id="boundary">
+    <div class="tablewrap">
       <table>
         <thead><tr><th>자리</th><th>무엇이 어긋나나</th><th>확인</th></tr></thead>
         <tbody>
@@ -792,7 +793,7 @@ I2 = IF(ABS(H2)&lt;=10, "", "확인")   ← 반올림 10원 이하는 통과
     </p>
 
     <h2 id="mistake">12. 자주 하는 실수 6가지</h2>
-    <div class="tablewrap" id="mistake">
+    <div class="tablewrap">
       <table>
         <thead><tr><th>실수</th><th>결과</th><th>바로잡는 법</th></tr></thead>
         <tbody>
@@ -848,7 +849,7 @@ I2 = IF(ABS(H2)&lt;=10, "", "확인")   ← 반올림 10원 이하는 통과
               <td><b>완성본 키트</b> <span class="tag">엑셀 2종 + PDF</span></td>
               <td class="num">19,000원</td>
               <td>완성 엑셀 2종(주문·정산 대조 7시트·수식 500행 / 마진·ROAS 7시트·상품 80개) + 세팅 가이드 PDF 5쪽 + 체크리스트 12항목</td>
-              <td><a href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="guide-coupang-vat/kit-ctee" data-goatcounter-title="완성본 키트 19,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice" target="_blank" rel="noopener" data-goatcounter-click="guide-coupang-vat/kit-littly" data-goatcounter-title="완성본 키트 19,000원 — 리틀리에서 결제">리틀리</a></td>
+              <td><a href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="guide-coupang-vat/kit-ctee" data-goatcounter-title="완성본 키트 19,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/jdN8zW6" target="_blank" rel="noopener" data-goatcounter-click="guide-coupang-vat/kit-littly" data-goatcounter-title="완성본 키트 19,000원 — 리틀리에서 결제">리틀리</a></td>
             </tr>
             <tr>
               <td><b>쿠팡 정산 대조 세팅</b> <span class="tag g">세팅</span></td>

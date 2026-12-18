@@ -346,6 +346,7 @@
   ]
 }
 </script>
+<link rel="icon" href="/favicon.ico">
 </head>
 <body>
 
@@ -626,7 +627,7 @@
               <li>15시간은 <b>실제 일한 시간</b>이 아니라 계약상 소정근로시간으로 따집니다.</li>
               <li>주마다 시간이 다르면 4주 평균으로 판단합니다(예: 14·16·14·16 → 평균 15시간).</li>
               <li>두 곳에서 일해도 사업장별로 따로 봅니다. 10시간 + 10시간은 합산되지 않습니다.</li>
-              <li>'주휴 포함 시급'은 시급 × 1.2로 계산합니다. 계약서에 포함이라고 적혀 있으면 별도 지급 의무가 없습니다.</li>
+              <li>'주휴 포함 시급'은 주 40시간 이하이면 시급 × 1.2이고(주휴시간 = 소정근로시간 ÷ 5), 40시간을 넘으면 주휴가 8시간으로 정해져 비율이 낮아집니다(48시간 → ×1.1667). 계약서에 포함이라고 적혀 있으면 별도 지급 의무가 없습니다.</li>
             </ul>
           </div>
         </details>
@@ -635,10 +636,10 @@
           <div class="body">
             <p style="margin:4px 0">2026년 시급 10,320원 · 개근 기준</p>
             <ul>
-              <li>주 15시간 → 주휴 3시간 → <b>30,960원</b> (월 약 134,520원)</li>
-              <li>주 20시간 → 주휴 4시간 → <b>41,280원</b> (월 약 179,360원)</li>
-              <li>주 30시간 → 주휴 6시간 → <b>61,920원</b> (월 약 269,040원)</li>
-              <li>주 40시간 → 주휴 8시간 → <b>82,560원</b> (월 약 358,720원)</li>
+              <li>주 15시간 → 주휴 3시간 → <b>30,960원</b> (월 약 134,521원)</li>
+              <li>주 20시간 → 주휴 4시간 → <b>41,280원</b> (월 약 179,362원)</li>
+              <li>주 30시간 → 주휴 6시간 → <b>61,920원</b> (월 약 269,042원)</li>
+              <li>주 40시간 → 주휴 8시간 → <b>82,560원</b> (월 약 358,723원)</li>
             </ul>
             <p>2027년 1월 1일부터는 시급 10,700원이 적용됩니다(고용노동부 고시 제2026-60호).</p>
           </div>
@@ -730,7 +731,7 @@
               <div class="inp"><input type="text" id="sv-mhours" class="num" inputmode="decimal" value="209" autocomplete="off"><span class="unit">시간</span></div>
             </div>
           </div>
-          <p class="hint" style="margin-top:10px">평균임금이 통상임금보다 낮으면 통상임금으로 계산합니다<span class="nb">(<span class="law">§2②</span>)</span>. 비워 두면 평균임금만 씁니다. 1일 통상임금은 <b>월 통상임금 ÷ 월 기준시간 × 1일 소정근로시간</b>이라, 단시간 근로자는 <b>근무 형태</b>를 바꿔야 금액이 맞습니다(주 20시간이면 104.29시간 · 4시간).</p>
+          <p class="hint" style="margin-top:10px">평균임금이 통상임금보다 낮으면 통상임금으로 계산합니다<span class="nb">(<span class="law">§2②</span>)</span>. 비워 두면 평균임금만 씁니다. 월 급여로 입력하면 기본급과 정기수당을 더한 금액이 자동으로 들어가고, 직접 고치면 그 금액을 씁니다. 1일 통상임금은 <b>월 통상임금 ÷ 월 기준시간 × 1일 소정근로시간</b>이라, 단시간 근로자는 <b>근무 형태</b>를 바꿔야 금액이 맞습니다(주 20시간이면 104.29시간 · 4시간).</p>
         </div>
 
         <div class="outcol">
@@ -829,7 +830,7 @@
       <p style="margin:0;font-size:13.5px"><b>직장인용 엑셀을 찾으신다면</b> — 2027 직장인 올인원 대시보드(업무·경비·연차 자동 집계) <b>9,900원</b></p>
       <span style="display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn ghost" href="https://ctee.kr/item/store/125398" target="_blank" rel="noopener" data-goatcounter-click="labor/ctee-dashboard" data-goatcounter-title="2027 직장인 올인원 대시보드 9,900원 — 크티에서 보기">크티에서 보기</a>
-        <a class="btn ghost" href="https://litt.ly/noofiice" target="_blank" rel="noopener" data-goatcounter-click="labor/littly-dashboard" data-goatcounter-title="2027 직장인 올인원 대시보드 9,900원 — 리틀리에서 보기">리틀리에서 보기</a>
+        <a class="btn ghost" href="https://litt.ly/noofiice/sale/32eQs5H" target="_blank" rel="noopener" data-goatcounter-click="labor/littly-dashboard" data-goatcounter-title="2027 직장인 올인원 대시보드 9,900원 — 리틀리에서 보기">리틀리에서 보기</a>
       </span>
     </div>
   </div>
@@ -1598,10 +1599,28 @@ var CALC = (function () {
     (function (b) {
       b.addEventListener("click", function () {
         for (var i = 0; i < sevBtns.length; i++) sevBtns[i].setAttribute("aria-pressed", sevBtns[i] === b ? "true" : "false");
+        syncOrd();
         renderSeverance();
       });
     })(sevBtns[vi]);
   }
+
+  /* 월 통상임금은 월 급여로 입력할 때 '월 기본급 + 월 정기수당'을 자동으로 채운다(2026-12-18).
+     예전에는 기본값 3,200,000원이 고정돼 있어 기본급을 250만 원으로 낮춰도 통상임금 320만 원이
+     그대로 남아 퇴직금이 과다 계산됐다. 직접 고치거나 비우면 사용자가 정한 값(빈 칸 = 평균임금만)을 쓴다. */
+  var ordManual = false;
+  function syncOrd() {
+    if (ordManual) return;
+    var mb = document.querySelector('.mode[data-sevmode][aria-pressed="true"]');
+    var mode = mb ? mb.getAttribute("data-sevmode") : "monthly";
+    if (mode !== "monthly") return;
+    var b = num($("sv-base")), a = num($("sv-allow"));
+    var sum = (isFinite(b) ? b : 0) + (isFinite(a) ? a : 0);
+    $("sv-ord").value = sum > 0 ? CALC.comma(sum) : "";
+  }
+  $("sv-base").addEventListener("input", syncOrd);
+  $("sv-allow").addEventListener("input", syncOrd);
+  $("sv-ord").addEventListener("input", function () { ordManual = true; });
   // 시급 칩
   var chips = document.querySelectorAll(".chip[data-rate]");
   for (var ci = 0; ci < chips.length; ci++) {
