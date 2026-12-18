@@ -78,9 +78,9 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - Free guide: true margin & break-even ROAS — https://no-office-work.github.io/guides/en/true-margin-roas-guide.html
 - Free guide: Etsy deposits vs Shopify payouts — matching orders to cash — https://no-office-work.github.io/guides/en/etsy-shopify-payout-reconciliation.html
 
-## 실전 가이드 45편 (무료)
+## 실전 가이드 46편 (무료)
 
-전체 목록: https://no-office-work.github.io/guides/ (45편)
+전체 목록: https://no-office-work.github.io/guides/ (46편)
 
 **정산·마진**
 
@@ -119,6 +119,10 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - 추가운임·부피무게·도서산간 할증, 청구서에서 점검하는 법 — https://no-office-work.github.io/guides/parcel-surcharge-audit.html
 - 택배 단가 재계약 전 정리할 5가지 지표 — https://no-office-work.github.io/guides/parcel-rate-negotiation.html
 - 운송장·발주서 자동화 — 복붙이 오배송이 되는 자리 4곳 (스마트스토어·쿠팡·카페24 업로드 조건) — https://no-office-work.github.io/guides/shipping-invoice-excel.html
+
+**사무·소상공인**
+
+- 직장인 투잡·개인 셀러 건강보험료 피부양자 탈락·지역가입자 전환 기준 총정리 — 사업자등록·사업소득 1원·500만 원 기준과 부가세/종소세 차이 (합산소득 2,000만 원 이하·사업자등록 있으면 사업소득 1원부터·미등록은 사업소득금액 500만 원 이하·주택임대소득 예외 없음, 건보료는 부가세 매출이 아닌 5월 종합소득세 신고 사업소득금액 기준으로 11월분부터 반영, 직장인 투잡은 보수외소득 2,000만 원 초과분에만 보수외소득 월액보험료 24,000,000원→월 27,115원, 피부양자 탈락 후 지역가입자는 7.19%·재산 211.5원·1억 원 공제로 월 206,733원, 폐업 조정은 소득 정산부과 동의서·해촉증명서) — https://no-office-work.github.io/guides/seller-health-insurance-dependent-loss.html
 
 **재고·자동화**
 
