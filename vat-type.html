@@ -1690,7 +1690,7 @@
     if (isSimple) {
       dRows += row('2026년 간이과세 부가세 총액 (예정부과 포함)', won(j.exempt ? 0 : CALC.floor10(Math.max(0, s.net))));
       if (j.converted) {
-        dRows += row('2027년 상반기 간이 (' + pct(cv.share * 100, 0) + ' 비중)', cv.h1Exempt ? '면제 0원' : won(cv.payable1));
+        dRows += row('2027년 상반기 간이 (' + pct(cv.share, 0) + ' 비중)', cv.h1Exempt ? '면제 0원' : won(cv.payable1));
         dRows += row('2027년 하반기 일반 제2기 (재고매입세액 ' + won(cv.invCredit + cv.assetCredit) + ' 반영)', cv.refund2 > 0 ? '환급 ' + won(cv.refund2) : won(cv.payable2));
         dRows += row('= 2027년 한 해 부가세 합계', won(cv.total), 'total');
         dRows += row('재고매입세액을 반영하지 않으면', won(cv.totalNoInv), j.converted ? 'minus' : '');
