@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Web font Pretendard (variable, dynamic subset) — same as en.html and guides/en -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>Landed Cost &amp; De Minimis Calculator 2026 (Free) — US, EU, UK, Korea</title>
+<meta name="description" content="Free 2026 landed cost calculator for the US, EU, UK and Korea: duty, Section 301, EU €3/item duty, €2/item fee, CBP fees, import VAT and your price floor.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://no-office-work.github.io/landed-cost.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="no-office-work">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Landed Cost &amp; De Minimis Calculator 2026 (Free) — US, EU, UK, Korea">
+<meta property="og:description" content="US de minimis suspended, EU €3/item + €2 handling fee, UK £135, Korea $150/$200 — duty, import VAT, CBP fees and the price floor, in your browser.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:url" content="https://no-office-work.github.io/landed-cost.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Landed Cost &amp; De Minimis Calculator 2026 (Free)">
+<meta name="twitter:description" content="What does your parcel cost after duty, VAT and the 2026 de minimis changes? US, EU, UK and Korea rules in one free calculator.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<meta name="theme-color" content="#0b0d10">
+<style>
+  /* All-black theme — same colour tokens as index.html · labor.html · vat-type.html
+     paper #0b0d10 · card #141a20 · line #232b34
+     title #e9edf1 · body #b7bfc9 · secondary #98a1ac · one accent #4ade80
+     text on accent #08120c */
+  :root{
+    --ink:#e9edf1; --ink2:#b7bfc9; --mut:#98a1ac;
+    --line:#232b34; --line2:#2f3843; --soft:#10151a;
+    --card:#141a20; --card2:#11161b; --paper:#0b0d10;
+    --brand:#4ade80; --brand-hover:#57e88c; --brand-soft:rgba(74,222,128,.12);
+    --brand-line:rgba(74,222,128,.28); --ink-on-brand:#08120c;
+    --amber:#e6bf72; --amber-bg:#1c1a12; --amber-line:#3a3320; --amber-ink:#ecd9a8;
+    --red:#f19a9a; --red-bg:#1b1315; --red-line:#3a2427; --red-ink:#f2c3c3;
+    --num:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{background:var(--paper);scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);line-height:1.65;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;font-size:15px;overflow-wrap:break-word}
+  a{color:inherit}
+  ::selection{background:rgba(74,222,128,.28);color:#fff}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--brand);text-transform:uppercase}
+  h2{font-size:25px;line-height:1.35;letter-spacing:-.02em;margin:10px 0 12px;font-weight:700;color:var(--ink)}
+  h3{font-size:16px;margin:0 0 6px;letter-spacing:-.3px}
+  p{margin:0 0 12px}
+  .lead{font-size:16px;color:var(--ink2)}
+  .muted{color:var(--mut);font-size:13.5px}
+  b,strong{color:#f1f5f9;font-weight:700}
+
+  /* ── top nav ─────────────────────────────────────────── */
+  nav{position:sticky;top:0;z-index:30;background:rgba(11,13,16,.88);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #1b2229}
+  .navin{max-width:1000px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:16px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.4px;text-decoration:none;white-space:nowrap;color:var(--ink)}
+  .logo .sq{width:26px;height:26px;border-radius:7px;background:var(--brand);color:var(--ink-on-brand);display:grid;place-items:center;font-size:13px}
+  .navlinks{margin-left:auto;display:flex;gap:16px;font-size:13.5px;white-space:nowrap}
+  .navlinks a{text-decoration:none;color:#a7b0bb}
+  .navlinks a:hover,.navlinks a.on{color:var(--brand)}
+  .navcta{background:var(--brand);color:var(--ink-on-brand);padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .navcta:hover{background:var(--brand-hover);color:var(--ink-on-brand)}
+  @media(max-width:880px){.navlinks{display:none} .navcta{margin-left:auto}}
+
+  /* ── hero ─────────────────────────────────────────────── */
+  .hero{padding:46px 0 34px;border-bottom:1px solid #1b2229;
+    background:radial-gradient(1100px 520px at 50% -8%,#151b22 0%,#0d1115 52%,#0b0d10 100%)}
+  .hero h1{font-size:34px;line-height:1.28;letter-spacing:-.03em;margin:14px 0 14px;font-weight:700;color:#f3f6f9;max-width:900px}
+  .hero h1 span{color:var(--brand)}
+  .hero .lead{max-width:760px}
+  .trust{display:flex;gap:12px 18px;flex-wrap:wrap;margin-top:20px;font-size:13px;color:var(--ink2)}
+  .trust div{display:flex;gap:6px;align-items:center}
+  .tick{color:var(--brand);font-weight:900}
+  @media(max-width:640px){.hero h1{font-size:26px} .hero{padding:34px 0 26px}}
+
+  /* ── destination tabs ─────────────────────────────────── */
+  .destbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 12px}
+  .destlab{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+  .seg{display:flex;gap:6px;flex:1 1 420px;min-width:0}
+  .seg label{position:relative;flex:1 1 0;min-width:0;margin:0}
+  .seg input{position:absolute;opacity:0;width:1px;height:1px}
+  .seg span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 6px;
+    border:1px solid var(--line2);border-radius:11px;font-size:13px;font-weight:700;color:#a7b0bb;
+    background:var(--card2);cursor:pointer;text-align:center;line-height:1.35}
+  .seg input:checked + span{border-color:var(--brand);background:var(--brand-soft);color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+  .seg input:focus-visible + span{outline:2px solid var(--brand);outline-offset:2px}
+  @media(max-width:560px){.seg{flex-wrap:wrap}.seg label{flex:1 1 calc(50% - 3px)}}
+
+  /* ── calculator common ────────────────────────────────── */
+  section.calc{padding:8px 0 38px}
+  .calcgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:14px;align-items:start}
+  @media(max-width:920px){.calcgrid{grid-template-columns:minmax(0,1fr)}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+  .outcol{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .cardttl{font-size:16px;font-weight:800;letter-spacing:-.03em;margin:0 0 2px;display:flex;align-items:center;gap:7px}
+  .cardttl .n{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:7px;
+    background:var(--brand-soft);color:var(--brand);font-size:11px;box-shadow:inset 0 0 0 1px var(--brand-line)}
+  .card .sub{margin:0 0 14px;font-size:12.5px;color:var(--mut)}
+  h3.sec{font-size:13px;font-weight:800;color:var(--ink);margin:22px 0 8px;letter-spacing:-.02em;display:flex;align-items:center;gap:7px}
+  h3.sec::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--brand)}
+  h3.sec:first-child{margin-top:0}
+  .rtag{font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid var(--brand-line);
+    border-radius:999px;padding:2px 9px;letter-spacing:0}
+
+  /* ── inputs ───────────────────────────────────────────── */
+  .field{margin-bottom:12px;min-width:0}
+  .field > label,.field > .flabel{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:5px;letter-spacing:-.02em}
+  .hint{font-size:11.5px;color:var(--mut);margin-top:5px;line-height:1.55}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:440px){.row{grid-template-columns:1fr}}
+  .inp{position:relative;display:flex;align-items:center}
+  input[type=text],input[type=number],select{
+    width:100%;font:inherit;font-size:16px;font-weight:600;color:var(--ink);
+    background:#0f141a;border:1px solid var(--line2);border-radius:11px;padding:12px 14px;min-height:48px;
+    letter-spacing:-.01em;transition:border-color .12s,box-shadow .12s;
+    -webkit-appearance:none;appearance:none}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2398a1ac' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+  input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(74,222,128,.16)}
+  input::placeholder{color:#7e8794}
+  .inp .unit{position:absolute;right:14px;font-size:13px;color:var(--mut);font-weight:600;pointer-events:none}
+  .inp input{padding-right:44px;font-variant-numeric:tabular-nums}
+  .inp input.pct{padding-right:34px}
+
+  .check{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--ink2);margin:2px 0 0;line-height:1.5;cursor:pointer}
+  .check input{width:17px;height:17px;margin:2px 0 0;padding:0;flex:none;accent-color:var(--brand)}
+  .check b{color:var(--ink)}
+
+  details.fold{border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:0 14px;margin-top:12px}
+  details.fold > summary{cursor:pointer;font-size:13.5px;font-weight:800;color:var(--ink);list-style:none;
+    display:flex;align-items:center;gap:8px;min-height:46px;letter-spacing:-.02em}
+  details.fold > summary::-webkit-details-marker{display:none}
+  details.fold > summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
+    border-radius:5px;background:#1a2129;color:var(--ink2);font-size:13px;font-weight:700;flex:0 0 auto}
+  details.fold[open] > summary::before{content:"–";background:var(--brand-soft);color:var(--brand)}
+  details.fold > summary .opt{font-weight:500;font-size:11.5px;color:var(--mut);margin-left:auto}
+  .foldbody{padding:4px 0 14px;border-top:1px solid var(--line);padding-top:12px}
+  .ractions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+  /* ── results ──────────────────────────────────────────── */
+  .result{border:1px solid var(--brand-line);border-radius:16px;padding:18px;min-width:0;
+    background:linear-gradient(180deg,rgba(74,222,128,.07) 0%,var(--card) 58%)}
+  .result .rlabel{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.02em;display:flex;align-items:center;gap:6px}
+  .result .rlabel::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand)}
+  .amount{font-size:clamp(28px,6.4vw,38px);font-weight:800;letter-spacing:-.045em;line-height:1.15;
+    margin:8px 0 2px;font-variant-numeric:tabular-nums;color:#f5f8fb;word-break:keep-all;overflow-wrap:anywhere}
+  .subamount{font-size:13px;color:var(--ink2);margin:0 0 4px}
+  .subamount b{font-variant-numeric:tabular-nums}
+  .ractions .btn, .btn{appearance:none;cursor:pointer;font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;
+    border-radius:11px;padding:12px 16px;min-height:44px;border:1px solid transparent;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+  .btn.primary{background:var(--brand);color:var(--ink-on-brand)}
+  .btn.primary:hover{background:var(--brand-hover)}
+  .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line2)}
+  .btn.ghost:hover{background:#1a2129}
+  .btn.sm{padding:8px 12px;min-height:38px;font-size:12.5px}
+
+  .rescard h2{font-size:18px;margin:0 0 2px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .rescard h2 .rn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;
+    background:var(--brand-soft);color:var(--brand);font-size:11px;box-shadow:inset 0 0 0 1px var(--brand-line);flex:none}
+  .rescard .rsub{margin:0 0 12px;font-size:12.5px;color:var(--mut)}
+  .status{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;border-radius:999px;
+    padding:5px 12px;margin-bottom:10px;border:1px solid var(--line2)}
+  .status.ok{background:var(--brand-soft);border-color:var(--brand-line);color:var(--brand)}
+  .status.warn{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber)}
+  .status.bad{background:var(--red-bg);border-color:var(--red-line);color:var(--red-ink)}
+  .bignum{font-size:clamp(26px,5.4vw,34px);font-weight:800;letter-spacing:-.04em;line-height:1.15;
+    margin:4px 0 8px;font-variant-numeric:tabular-nums;color:#f5f8fb;overflow-wrap:anywhere}
+  .bignum.zero{color:var(--brand)}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  @media(max-width:420px){.kpis{grid-template-columns:1fr}}
+  .kpi{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--card2);min-width:0}
+  .kpi .l{font-size:11.5px;color:var(--mut);line-height:1.4}
+  .kpi .v{font-size:16px;font-weight:800;letter-spacing:-.4px;margin-top:2px;font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:anywhere}
+  .kpi .v small{font-size:11px;font-weight:600;color:var(--mut);margin-left:2px}
+  .crows{margin-top:10px}
+  .cr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--ink2);
+    border-top:1px solid var(--line);padding:7px 2px}
+  .cr:first-child{border-top:0}
+  .cr span{color:var(--mut);min-width:0;overflow-wrap:anywhere}
+  .cr b{font-weight:800;color:var(--ink);font-size:13.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cr.plus b{color:var(--brand)}
+  .cr.total{border-top:2px solid #3a4552;margin-top:3px;padding-top:9px}
+  .cr.total b{font-size:15.5px}
+  .calcnote{font-size:11.5px;color:var(--mut);line-height:1.6;margin:8px 0 0}
+  .notice{margin-top:10px;border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.65}
+  .notice.warn{background:var(--amber-bg);border:1px solid var(--amber-line);color:var(--amber-ink)}
+  .notice.bad{background:var(--red-bg);border:1px solid var(--red-line);color:var(--red-ink)}
+  .notice.info{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.25);color:#c8e7d3}
+  .notice b{color:#f5e3b6}
+  .notice.info b{color:var(--brand)}
+
+  .ulnotes{margin:8px 0 0;padding:0 0 0 18px;font-size:12.5px;color:var(--ink2);line-height:1.7}
+  .ulnotes li{margin:4px 0}
+  .ulnotes b{color:var(--ink)}
+
+  /* desktop sticky summary bar */
+  .dbar{display:none}
+  @media(min-width:921px){
+    .dbar{display:block;position:sticky;top:70px;z-index:8;background:#0f141a;border:1px solid var(--brand-line);
+      border-radius:10px;padding:9px 13px;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.45;
+      box-shadow:0 6px 18px rgba(0,0,0,.4)}
+  }
+
+  /* ── basis & FAQ ──────────────────────────────────────── */
+  section.band{padding:46px 0;background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:1fr 1fr}
+  @media(max-width:860px){.g2{grid-template-columns:1fr}}
+  .card h3{color:var(--ink);font-weight:800}
+  .formula{background:#0d1216;border:1px solid var(--line);border-radius:11px;padding:11px 13px;
+    font-size:12.5px;color:var(--ink2);line-height:1.85;overflow-x:auto}
+  .formula code{font-family:var(--num);font-size:12px;background:#1a2129;border:1px solid var(--line);
+    border-radius:5px;padding:1px 5px;white-space:nowrap;color:#d5dbe2}
+  .formula .dim{color:var(--mut)}
+  @media(max-width:440px){.formula{font-size:12px} .formula code{white-space:normal;word-break:break-word}}
+  details.faq{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 16px;margin-top:10px}
+  details.faq > summary{cursor:pointer;font-size:14px;font-weight:800;color:var(--ink);list-style:none;
+    display:flex;align-items:center;gap:9px;min-height:50px;letter-spacing:-.02em}
+  details.faq > summary::-webkit-details-marker{display:none}
+  details.faq > summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;
+    border-radius:5px;background:#1a2129;color:var(--ink2);font-size:13px;font-weight:700;flex:0 0 auto}
+  details.faq[open] > summary::before{content:"–";background:var(--brand-soft);color:var(--brand)}
+  details.faq .body{padding:0 0 15px 28px;font-size:13.5px;color:var(--ink2);line-height:1.8}
+  details.faq .body p{margin:0 0 8px}
+  .note{background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:12px;padding:14px 16px;
+    font-size:13px;color:var(--amber-ink);margin-top:14px;line-height:1.7}
+  .note b{color:#f5e3b6}
+  .info{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.25);border-radius:12px;
+    padding:14px 16px;font-size:13px;color:#c8e7d3;line-height:1.7}
+  .info b{color:var(--brand)}
+  .srclist{font-size:12px;color:var(--mut);line-height:1.7;margin:8px 0 0;padding-left:18px;overflow-wrap:anywhere}
+  .srclist a{color:#9fd9b5}
+
+  /* ── next-step CTA ────────────────────────────────────── */
+  section.next{padding:46px 0;border-top:1px solid var(--line)}
+  .cta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  @media(max-width:860px){.cta-grid{grid-template-columns:1fr}}
+  .prod{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px;position:relative;min-width:0}
+  .prod.rec{border-color:var(--brand-line);box-shadow:inset 0 0 0 1px var(--brand-line)}
+  .prod .rec-tag{display:none;position:absolute;top:-10px;left:16px;background:var(--brand);color:var(--ink-on-brand);
+    font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;letter-spacing:0}
+  .prod.rec .rec-tag{display:inline-block}
+  .prod .k{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--brand)}
+  .prod h3{font-size:16px;margin:0;color:var(--ink);font-weight:800;line-height:1.4}
+  .prod .price{font-size:26px;font-weight:800;letter-spacing:-.03em;color:#f5f8fb;margin:2px 0 2px;font-variant-numeric:tabular-nums}
+  .prod .price small{font-size:12px;color:var(--mut);font-weight:600;margin-left:4px;letter-spacing:0}
+  .prod p{font-size:12.5px;color:var(--ink2);line-height:1.65;margin:0 0 6px}
+  .prod .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+  .prod .tiny{font-size:11px;color:var(--mut);line-height:1.55;margin:2px 0 0}
+  .cta-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .rel{margin-top:22px}
+  .rel h3{font-size:14px;margin:0 0 10px;color:var(--ink);font-weight:800}
+  .rellist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:640px){.rellist{grid-template-columns:1fr}}
+  .rellist a{display:block;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:11px 13px;text-decoration:none}
+  .rellist a:hover{border-color:var(--brand-line)}
+  .rellist .rk{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--brand)}
+  .rellist .rt{display:block;font-size:13px;font-weight:700;color:var(--ink);line-height:1.45;margin-top:2px}
+  .rellist .rd{display:block;font-size:11.5px;color:var(--mut);line-height:1.5;margin-top:2px}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 46px;font-size:12.5px;color:var(--mut)}
+  footer .biz{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px;color:var(--ink2)}
+  footer a{color:#c2cad3;text-decoration:none}
+  footer a:hover{color:var(--brand)}
+  .demo-note{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:12px;line-height:1.65}
+  footer .links{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:12.5px;font-weight:700}
+
+  .toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);background:#1c242d;color:var(--ink);
+    font-size:13px;font-weight:700;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;
+    border:1px solid var(--line2);transition:opacity .2s,transform .2s;z-index:60}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* ── mobile bottom summary bar ────────────────────────── */
+  .mbar{display:none}
+  @media(max-width:720px){
+    body{padding-bottom:64px}
+    .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:10px;align-items:center;
+      padding:10px 14px;background:rgba(12,17,22,.96);border-top:1px solid var(--line);
+      backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .mbar .mt{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.35;
+      overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .mbar a{flex:none;background:var(--brand);color:var(--ink-on-brand);font-size:12.5px;font-weight:800;
+      text-decoration:none;padding:9px 13px;border-radius:9px;white-space:nowrap}
+    .toast{bottom:72px}
+  }
+
+  @media print{
+    nav,.hero,.destbar,.mbar,.toast,section.next,section.faqsec,section.band,footer,.ractions,.dbar{display:none!important}
+    body{background:#fff!important;color:#000!important;padding:0!important;font-size:11px}
+    .calc{padding:0}
+    .calcgrid{display:block}
+    *{color:#000!important;background:#fff!important;border-color:#aaa!important;box-shadow:none!important}
+    .rescard,.result{break-inside:avoid;margin-bottom:8px;page-break-inside:avoid}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Landed Cost & De Minimis Calculator 2026 (Free)",
+      "url": "https://no-office-work.github.io/landed-cost.html",
+      "description": "Free 2026 landed cost calculator for the US, EU, UK and Korea: duty, Section 301, EU €3/item duty, €2/item fee, CBP fees, import VAT and your price floor.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web browser (desktop, mobile)",
+      "browserRequirements": "JavaScript enabled",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "US duty after the de minimis suspension: MFN, Section 301 forced-labor floor, Section 232 input, FY2027 MPF, informal and express fees, HMF",
+        "EU €3 per item temporary duty up to €150, €2 per item Union handling fee, IOSS and import VAT",
+        "UK £135 rule, UK VAT at the point of sale, import duty and import VAT above £135",
+        "Korea $150 personal-use exemption ($200 US-origin express), duty and 10% VAT on the whole customs value, simplified tariff rate mode",
+        "Price floor and contribution margin from landed cost",
+        "Nothing typed is uploaded — the calculation runs in the browser"
+      ],
+      "provider": {
+        "@id": "https://no-office-work.github.io/#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the $800 de minimis still in effect?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Duty-free de minimis treatment for commercial shipments was suspended for all countries and all modes on 29 August 2025, continued by Executive Order 14388 on 24 February 2026, and made indefinite by a CBP interim final rule on 24 June 2026. The statute itself repeals the $800 exemption on 1 July 2027. Bona fide gifts of $100 or less ($200 from US territories) and personal articles of $200 or less accompanying travellers remain separate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Did the EU €150 threshold end?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The customs duty exemption for consignments up to €150 ended on 1 July 2026 under Council Regulation (EU) 2026/382. A temporary flat duty of €3 per item applies to distance-sale consignments with an intrinsic value of €150 or less until 1 July 2028, after which the normal tariff applies. Import VAT has applied at every value since 2021."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the €3 per item and the €2 handling fee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The €3 is a temporary customs duty per item type, not per unit, on consignments up to €150 from 1 July 2026 to 1 July 2028. An item is one or more goods sharing the same tariff classification, description and, where applicable, origin: five T-shirts are one item (€3) and a T-shirt plus a watch is two (€6). The €2 Union handling fee applies per item from 1 November 2026 at any value, including consignments above €150, and is non-refundable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the UK £135 threshold still in force?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, as of 19 December 2026. Consignments of £135 or less are charged UK VAT at the point of sale by the seller (UK VAT registration required) and pay no customs duty on non-excise goods. The duty relief has been legislated to be removed, in force by October 2028 at the latest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is import VAT calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under standard procedures import VAT is charged on the customs value plus duty. In the EU the €3 duty and the €2 Union handling fee form part of the VAT base where import VAT is due; with IOSS, VAT is collected at checkout on sales up to €150 instead. In the UK above £135, import VAT is charged on the customs value plus duty. Korea charges 10% on the customs value plus duty."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Section 301 forced-labor tariff for Korean goods?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under the Section 301 action effective 24 July 2026 (91 FR 47318), a product of Korea with an MFN rate below 12.5% pays Section 301 duty so that MFN plus Section 301 equals 12.5% of the goods value; if MFN is 12.5% or higher, Section 301 is zero. Japan and Switzerland are capped at 12.5% net of MFN and the EU and Taiwan at 10% net of MFN. Annexes I and II list the product exemptions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does freight count in the customs value?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the route. The US generally excludes international freight and insurance from the customs value. The EU adds them for the normal tariff above €150 (the €150 test uses the goods value alone) and the UK adds them for duty above £135. Korea adds international shipping and insurance to the customs value once the parcel is over the exemption line."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the FY2027 CBP fees (MPF, informal, express, HMF)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From 1 October 2026 through 30 September 2027: the merchandise processing fee on formal entries is 0.3464% with a minimum of $34.58 and a maximum of $670.86; informal entry is $2.77 automated, $8.30 manual and $12.45 if prepared by CBP; the express consignment fee is $1.38 per waybill; and the harbour maintenance fee is 0.125% on ocean cargo on formal entries (19 CFR 24.24)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I split an order into smaller parcels?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Korea applies anti-splitting rules to parcels from the same order or supplier, the EU charges €3 duty and €2 handling fee per item so splitting does not save them, and the US now has no duty-free threshold to split under. The de minimis statute also denies the privilege when a single order is forwarded in separate lots."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this customs or tax advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This calculator is a planning tool built from U.S. CBP, USTR, European Commission, HMRC and Korea Customs rules as checked on 19 December 2026. Classification, origin, valuation (including AD/CVD, quotas and excise), trade-agreement preference and carrier charges can change the result; your entry, broker or customs authority is the authority."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "no-office-work",
+          "item": "https://no-office-work.github.io/en.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Landed Cost & De Minimis Calculator 2026",
+          "item": "https://no-office-work.github.io/landed-cost.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="en.html" data-goatcounter-click="landedcalc/nav-home" data-goatcounter-title="Top nav — no-office-work English"><span class="sq">n</span> no-office-work</a>
+    <div class="navlinks">
+      <a href="en.html#how" data-goatcounter-click="landedcalc/nav-how" data-goatcounter-title="Top nav — How it works">How it works</a>
+      <a href="en.html#pricing" data-goatcounter-click="landedcalc/nav-pricing" data-goatcounter-title="Top nav — Pricing $9 / $19 / $24">Pricing</a>
+      <a href="en.html#free10" data-goatcounter-click="landedcalc/nav-free10" data-goatcounter-title="Top nav — Free 10-row audit">Free audit</a>
+      <a href="guides/en/" data-goatcounter-click="landedcalc/nav-guides" data-goatcounter-title="Top nav — English guides">Guides</a>
+      <a href="landed-cost.html" class="on" data-goatcounter-click="landedcalc/nav-self" data-goatcounter-title="Top nav — Landed cost calculator">Landed cost calculator</a>
+    </div>
+    <a class="navcta" href="en.html#pricing" data-goatcounter-click="landedcalc/nav-cta" data-goatcounter-title="Top button — See the three options">See the options</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Free calculator · Landed cost &amp; de minimis 2026</div>
+    <h1>What does your parcel cost after duty, VAT and the <span>2026 de minimis changes</span>?</h1>
+    <p class="lead">
+      Enter the goods value, origin and the duty rate from your HS/HTS code. See duty, import VAT,
+      the per-item EU charges and CBP fees — plus the price floor your margin needs.
+      Runs in your browser; nothing is uploaded.
+    </p>
+    <div class="trust">
+      <div><span class="tick">✓</span> No sign-up</div>
+      <div><span class="tick">✓</span> Nothing uploaded</div>
+      <div><span class="tick">✓</span> Rules checked 2026-12-19</div>
+      <div><span class="tick">✓</span> US · EU · UK · Korea</div>
+      <div><span class="tick">✓</span> Not customs or tax advice</div>
+    </div>
+  </div>
+</header>
+
+<section class="calc" id="calc">
+  <div class="wrap">
+    <div class="destbar">
+      <span class="destlab" id="destLab">Destination</span>
+      <div class="seg destseg" role="radiogroup" aria-labelledby="destLab">
+        <label><input type="radio" name="dest" value="US" checked data-goatcounter-click="landedcalc-us" data-goatcounter-title="Destination — United States"><span>United States · US</span></label>
+        <label><input type="radio" name="dest" value="EU" data-goatcounter-click="landedcalc-eu" data-goatcounter-title="Destination — European Union"><span>European Union · EU</span></label>
+        <label><input type="radio" name="dest" value="UK" data-goatcounter-click="landedcalc-uk" data-goatcounter-title="Destination — United Kingdom"><span>United Kingdom · UK</span></label>
+        <label><input type="radio" name="dest" value="KR" data-goatcounter-click="landedcalc-kr" data-goatcounter-title="Destination — Korea"><span>Korea · KR</span></label>
+      </div>
+    </div>
+
+    <div class="calcgrid">
+      <!-- input -->
+      <div class="card" id="inputCard">
+        <h2 class="cardttl"><span class="n">1</span> Enter the parcel</h2>
+        <p class="sub">Numbers recalculate as you type. Defaults are a sample parcel — replace them with your own.</p>
+
+        <h3 class="sec">Goods &amp; duty rate</h3>
+        <div class="row">
+          <div class="field">
+            <label for="goods">Goods value <span id="curLabel1">(USD)</span></label>
+            <div class="inp"><input type="text" id="goods" inputmode="decimal" value="120" autocomplete="off" data-goatcounter-click="landedcalc-start" data-goatcounter-title="Landed calc — start"><span class="unit" id="curSym1">$</span></div>
+            <div class="hint" id="goodsHint">What you paid your supplier for the goods. US: invoice price FOB. EU: the goods price alone (excl. freight/insurance if separate). UK: goods price. Korea: goods price incl. local tax/inland freight, excl. international shipping if separate.</div>
+          </div>
+          <div class="field">
+            <label for="freight">International freight</label>
+            <div class="inp"><input type="text" id="freight" inputmode="decimal" value="10" autocomplete="off"><span class="unit" id="curSym2">$</span></div>
+            <div class="hint">US excludes international freight from the duty base; EU, UK (over £135) and Korea (over the line) add it.</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="insurance">Cargo insurance</label>
+            <div class="inp"><input type="text" id="insurance" inputmode="decimal" value="0" autocomplete="off"><span class="unit" id="curSym3">$</span></div>
+          </div>
+          <div class="field">
+            <label for="dutyRate">Duty rate % <span style="font-weight:500;color:var(--mut)">(MFN or basic tariff)</span></label>
+            <div class="inp"><input type="text" id="dutyRate" class="pct" inputmode="decimal" value="8" autocomplete="off"><span class="unit">%</span></div>
+            <div class="hint" id="dutyHint">From your HS / HTS code: USITC HTS Search · EU TARIC · UK Trade Tariff · Korea Customs. Enter the MFN rate; Section 301 and Section 232 are added below for the US.</div>
+          </div>
+        </div>
+
+        <h3 class="sec">Route rules <span class="rtag" id="routeTag">United States</span></h3>
+
+        <div class="route" id="panelUS" data-route="US">
+          <div class="field">
+            <label for="origin301">Origin — Section 301 forced-labour group</label>
+            <select id="origin301" data-goatcounter-click="landedcalc-origin" data-goatcounter-title="US — Section 301 origin group">
+              <option value="KR_JP_CH" selected>Korea / Japan / Switzerland — 12.5% floor (net of MFN)</option>
+              <option value="EU_TW">EU / Taiwan — 10% floor (net of MFN)</option>
+              <option value="flat10">10% list — UK, India, Canada, Mexico, Indonesia, Bangladesh …</option>
+              <option value="flat125">Other investigated economy — 12.5% added to MFN</option>
+              <option value="none">Exempt (Annex I / II) or not covered — 0%</option>
+            </select>
+            <div class="hint">Origin = where the goods were made, not where they ship from. Annexes I and II of the 2026 notice list product exemptions.</div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="s232Rate">Section 232 / other additional duty %</label>
+              <div class="inp"><input type="text" id="s232Rate" class="pct" inputmode="decimal" value="0" autocomplete="off"><span class="unit">%</span></div>
+              <div class="hint">Your product's effective rate. AD/CVD and quotas are outside this calculator.</div>
+            </div>
+            <div class="field">
+              <label for="entry">CBP user fee</label>
+              <select id="entry" data-goatcounter-click="landedcalc-entry" data-goatcounter-title="US — CBP user fee">
+                <option value="none" selected>None — carrier all-in</option>
+                <option value="express">Express waybill — $1.38</option>
+                <option value="auto">Informal, automated — $2.77</option>
+                <option value="manual">Informal, manual — $8.30</option>
+                <option value="cbp">Informal, prepared by CBP — $12.45</option>
+                <option value="formal">Formal entry — MPF 0.3464% ($34.58–$670.86)</option>
+              </select>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="ocean" data-goatcounter-click="landedcalc-ocean" data-goatcounter-title="US — arrives by ocean (HMF)"> <span><b>Arrives by ocean</b> — harbour maintenance fee 0.125% on formal entries (19 CFR 24.24). Informal entries do not pay HMF.</span></label>
+        </div>
+
+        <div class="route" id="panelEU" data-route="EU" hidden>
+          <div class="row">
+            <div class="field">
+              <label for="itemTypes">Item types in the parcel</label>
+              <div class="inp"><input type="number" id="itemTypes" min="1" max="999" step="1" value="1" inputmode="numeric"><span class="unit">items</span></div>
+              <div class="hint">Not units. One item = goods sharing the same tariff classification, description and, where applicable, origin — 5 T-shirts = 1 item (€3); a T-shirt + a watch = 2 items (€6).</div>
+            </div>
+            <div class="field">
+              <label for="vatRateEU">Destination VAT rate %</label>
+              <div class="inp"><input type="text" id="vatRateEU" class="pct" inputmode="decimal" value="20" autocomplete="off"><span class="unit">%</span></div>
+              <div class="hint">Germany 19%, France 20% — use the destination country's standard rate.</div>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="ioss" checked data-goatcounter-click="landedcalc-ioss" data-goatcounter-title="EU — IOSS VAT at checkout"> <span><b>VAT collected at checkout with IOSS</b> — for consignments up to €150. Off: import VAT is due at the border on (customs value + duty + UHF).</span></label>
+          <label class="check" style="margin-top:8px"><input type="checkbox" id="uhf" checked data-goatcounter-click="landedcalc-uhf" data-goatcounter-title="EU — include €2/item Union handling fee"> <span><b>Include the €2/item Union handling fee</b> — from 1 November 2026, any value. Uncheck for a pre-November comparison.</span></label>
+        </div>
+
+        <div class="route" id="panelUK" data-route="UK" hidden>
+          <div class="field">
+            <label for="vatRateUK">UK VAT rate %</label>
+            <div class="inp"><input type="text" id="vatRateUK" class="pct" inputmode="decimal" value="20" autocomplete="off"><span class="unit">%</span></div>
+            <div class="hint">20% standard (5% reduced, 0% zero-rated).</div>
+          </div>
+        </div>
+
+        <div class="route" id="panelKR" data-route="KR" hidden>
+          <div class="field">
+            <label for="krRateMode">Which rate applies?</label>
+            <select id="krRateMode" data-goatcounter-click="landedcalc-kr-mode" data-goatcounter-title="Korea — duty rate mode">
+              <option value="basic" selected>Basic / MFN duty rate — 10% VAT is added</option>
+              <option value="simplified">Simplified tariff rate (all-in: 15% general · 18% clothing, shoes, textiles · 19% fur) — includes VAT and internal taxes</option>
+            </select>
+            <div class="hint">Korea Customs may apply the simplified tariff rate (간이세율) to personal-use mail and parcels. It is an all-in rate that already covers VAT and internal taxes, so no 10% VAT is added. Ask KCS or your carrier which rate applies.</div>
+          </div>
+          <label class="check"><input type="checkbox" id="personalUse" checked data-goatcounter-click="landedcalc-kr-personal" data-goatcounter-title="Korea — personal use"> <span><b>Personal use</b> (자가사용) — goods for sale are taxable at any value.</span></label>
+          <label class="check" style="margin-top:8px"><input type="checkbox" id="usOriginExpress" data-goatcounter-click="landedcalc-kr-usexpress" data-goatcounter-title="Korea — US-origin express consignment ($200)"> <span><b>US-origin express consignment (KORUS $200 limit)</b> — only US-origin goods sent by express; EMS/mail stays at $150.</span></label>
+        </div>
+
+        <details class="fold" id="fold3">
+          <summary>2 <span>More: units, carrier fee, VAT recovery</span><span class="opt">optional</span></summary>
+          <div class="foldbody">
+            <div class="row">
+              <div class="field">
+                <label for="units">Units in the consignment</label>
+                <div class="inp"><input type="number" id="units" min="1" max="9999" step="1" value="1" inputmode="numeric"><span class="unit">units</span></div>
+                <div class="hint">Shows the landed cost per unit.</div>
+              </div>
+              <div class="field">
+                <label for="carrierFee">Carrier clearance / handling fee</label>
+                <div class="inp"><input type="text" id="carrierFee" inputmode="decimal" value="0" autocomplete="off"><span class="unit" id="curSym4">$</span></div>
+                <div class="hint">Ask your carrier; check whether it already includes the CBP user fee or the EU handling fee.</div>
+              </div>
+            </div>
+            <div class="field" id="vatRecWrap">
+              <label class="check"><input type="checkbox" id="vatRecoverable" data-goatcounter-click="landedcalc-vat-rec" data-goatcounter-title="Import VAT is reclaimable"> <span><b>Import VAT is reclaimable</b> (VAT-registered business) — taken out of the cost line and shown separately.</span></label>
+            </div>
+          </div>
+        </details>
+
+        <details class="fold" id="fold4">
+          <summary>3 <span>Price floor &amp; margin</span><span class="opt">optional</span></summary>
+          <div class="foldbody">
+            <div class="row">
+              <div class="field">
+                <label for="retail">Retail price</label>
+                <div class="inp"><input type="text" id="retail" inputmode="decimal" value="" placeholder="e.g. 30" autocomplete="off"><span class="unit" id="curSym5">$</span></div>
+              </div>
+              <div class="field">
+                <label for="feeRate">Marketplace + payment fees %</label>
+                <div class="inp"><input type="text" id="feeRate" class="pct" inputmode="decimal" value="12" autocomplete="off"><span class="unit">%</span></div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="targetMargin">Target contribution margin %</label>
+                <div class="inp"><input type="text" id="targetMargin" class="pct" inputmode="decimal" value="30" autocomplete="off"><span class="unit">%</span></div>
+              </div>
+              <div class="field">
+                <label for="outbound">Outbound shipping you pay per unit</label>
+                <div class="inp"><input type="text" id="outbound" inputmode="decimal" value="0" autocomplete="off"><span class="unit" id="curSym6">$</span></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fixedFee">Fixed cost per order</label>
+              <div class="inp"><input type="text" id="fixedFee" inputmode="decimal" value="0" autocomplete="off"><span class="unit" id="curSym7">$</span></div>
+              <div class="hint">Enter a retail price to see the price floor and your contribution margin.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="ractions">
+          <button class="btn ghost sm" type="button" id="resetBtn" data-goatcounter-click="landedcalc/reset" data-goatcounter-title="Reset to defaults">Reset to defaults</button>
+          <button class="btn ghost sm" type="button" id="copyBtn2" data-goatcounter-click="landedcalc-copy" data-goatcounter-title="Copy result as text">Copy result as text</button>
+          <button class="btn ghost sm" type="button" id="printBtn2" data-goatcounter-click="landedcalc/print" data-goatcounter-title="Print result">Print</button>
+        </div>
+        <p class="calcnote">Nothing you type is sent anywhere. The calculation runs in this browser only; refresh and the numbers reset. No account, no email, no stored figures.</p>
+      </div>
+
+      <!-- results -->
+      <div class="outcol" id="results">
+        <div class="dbar" id="dbar">—</div>
+        <div class="result" id="summaryCard" aria-live="polite">
+          <div class="rlabel" id="sumLabel">LANDED COST · UNITED STATES</div>
+          <div class="amount" id="sumAmount">—</div>
+          <p class="subamount" id="sumSub"></p>
+          <div class="ractions">
+            <button class="btn primary sm" type="button" id="copyBtn" data-goatcounter-click="landedcalc-copy" data-goatcounter-title="Copy result as text">Copy result as text</button>
+            <button class="btn ghost sm" type="button" id="printBtn" data-goatcounter-click="landedcalc/print" data-goatcounter-title="Print result">Print</button>
+          </div>
+        </div>
+
+        <section class="card rescard" id="cardA">
+          <h2><span class="rn">A</span> De minimis check</h2>
+          <div class="status" id="aBadge">—</div>
+          <p class="rsub" id="aText" style="color:var(--ink2);margin:0 0 8px"></p>
+          <div class="notice info" id="aNote"></div>
+        </section>
+
+        <section class="card rescard" id="cardB">
+          <h2><span class="rn">B</span> What's added at the border</h2>
+          <div class="crows" id="bRows"></div>
+          <div class="crows" id="bTotals"></div>
+          <p class="calcnote" id="bNote"></p>
+        </section>
+
+        <section class="card rescard" id="cardC">
+          <h2><span class="rn">C</span> Landed cost</h2>
+          <div class="bignum" id="cLanded">—</div>
+          <p class="rsub" id="cSub"></p>
+          <div class="crows" id="cRows"></div>
+          <p class="calcnote" id="cNote"></p>
+        </section>
+
+        <section class="card rescard" id="cardD" hidden>
+          <h2><span class="rn">D</span> Cliff alert — one cent over the line</h2>
+          <p class="rsub" id="dText"></p>
+          <div class="crows" id="dRows"></div>
+          <p class="calcnote" id="dNote"></p>
+        </section>
+
+        <section class="card rescard" id="cardE" hidden>
+          <h2><span class="rn">E</span> Price floor &amp; margin</h2>
+          <div class="bignum" id="eFloor">—</div>
+          <p class="rsub" id="eText"></p>
+          <div class="crows" id="eRows"></div>
+          <div class="status" id="eVerdict">—</div>
+          <p class="calcnote" id="eNote"></p>
+        </section>
+
+        <section class="card rescard" id="cardF">
+          <h2><span class="rn">F</span> Watch-outs</h2>
+          <ul class="ulnotes" id="watchList"></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="eyebrow">Basis</div>
+    <h2>How each number is calculated</h2>
+    <p class="lead" style="max-width:800px">
+      Enter the duty rate once from your official tariff (USITC HTS, EU TARIC, UK Trade Tariff, Korea Customs).
+      The calculator applies the 2026 rules that change what is added on top, with the date each rule was checked.
+    </p>
+
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card">
+        <h3>United States</h3>
+        <div class="formula">
+          <code>customs value = goods</code> <span class="dim">(international freight and insurance excluded)</span><br>
+          <code>MFN duty = r2(goods × duty rate)</code><br>
+          <code>Section 301 = r2(goods × max(0, floor − duty rate))</code> <span class="dim">KR/JP/CH 12.5% · EU/TW 10% · lists 10% or 12.5% added to MFN</span><br>
+          <code>Section 232 = r2(goods × your rate)</code><br>
+          <code>MPF (formal) = min(max(r2(goods × 0.3464%), $34.58), $670.86)</code><br>
+          <code>Informal = $2.77 automated · $8.30 manual · $12.45 CBP-prepared · express $1.38</code><br>
+          <code>HMF = r2(goods × 0.125%)</code> <span class="dim">ocean + formal entries only</span><br>
+          <code>landed = goods + freight + insurance + duty + fees + carrier fee</code>
+        </div>
+        <p class="calcnote">No US import VAT; state sales tax is collected at the point of sale. Duty-free de minimis is suspended for all countries and all modes since 29 August 2025 and is repealed by statute on 1 July 2027 (OBBBA §70531(b)).</p>
+      </div>
+
+      <div class="card">
+        <h3>European Union</h3>
+        <div class="formula">
+          <code>intrinsic value = goods</code> <span class="dim">(€150 test — freight and insurance excluded)</span><br>
+          <code>if goods ≤ €150: duty = r2(€3 × item types)</code><br>
+          <code>if goods &gt; €150: duty = r2((goods + freight + insurance) × duty rate)</code><br>
+          <code>UHF = r2(€2 × item types)</code> <span class="dim">from 1 Nov 2026, any value</span><br>
+          <code>IOSS ≤ €150: VAT at checkout = r2(goods × VAT%)</code><br>
+          <code>otherwise import VAT = r2((goods + freight + insurance + duty + UHF) × VAT%)</code><br>
+          <code>landed = goods + freight + insurance + duty + UHF + import VAT + carrier fee</code>
+        </div>
+        <p class="calcnote">An item is one or more goods sharing the same tariff classification, description and, where applicable, origin — not a unit. The €3 duty runs 1 July 2026 to 1 July 2028; the €2 handling fee is not temporary and is non-refundable.</p>
+      </div>
+
+      <div class="card">
+        <h3>United Kingdom</h3>
+        <div class="formula">
+          <code>if goods ≤ £135: duty = £0 · UK VAT at the point of sale = r2(goods × VAT%)</code><br>
+          <code>if goods &gt; £135: customs value = goods + freight + insurance</code><br>
+          <code>&nbsp;&nbsp;duty = r2(customs value × duty rate)</code><br>
+          <code>&nbsp;&nbsp;import VAT = r2((customs value + duty) × VAT%)</code><br>
+          <code>landed = goods + freight + insurance + duty + import VAT + carrier fee</code>
+        </div>
+        <p class="calcnote">£135 applies to the goods price (transport, insurance and tax only if they are part of the price). A seller charging UK VAT at the point of sale must be UK VAT registered. The £135 duty relief is legislated to be removed by October 2028 at the latest.</p>
+      </div>
+
+      <div class="card">
+        <h3>Korea</h3>
+        <div class="formula">
+          <code>limit = $200 if US-origin express consignment, else $150</code><br>
+          <code>if personal use and goods ≤ limit: exempt — duty $0, VAT $0</code><br>
+          <code>else customs value = goods + freight + insurance</code><br>
+          <code>&nbsp;&nbsp;duty = r2(customs value × duty rate)</code><br>
+          <code>&nbsp;&nbsp;VAT = r2((customs value + duty) × 10%)</code> <span class="dim">basic rate mode</span><br>
+          <code>&nbsp;&nbsp;simplified rate mode: an all-in rate (15% / 18% / 19%) — no extra VAT</code><br>
+          <code>landed = goods + freight + insurance + duty + VAT + carrier fee</code>
+        </div>
+        <p class="calcnote">Over the line, duty and VAT apply to the whole customs value, including international shipping and insurance. Goods for sale are taxable at any value. The $200 limit applies only to US-origin goods sent by express consignment (KORUS FTA); EMS and mail stay at $150.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>Constants &amp; rules used — checked 19 December 2026</h3>
+      <div class="formula">
+        <b>US</b> <span class="dim">FY2027 CBP fees, 1 Oct 2026 – 30 Sep 2027 (FR 2026-15530 / CBP Dec. 26-14)</span><br>
+        <code>MPF 0.3464% · min $34.58 · max $670.86</code> <code>informal $2.77 / $8.30 / $12.45</code> <code>express $1.38</code> <code>formal manual surcharge $4.15</code> <code>HMF 0.125%</code><br>
+        <code>Section 301 forced labour (91 FR 47318, from 24 Jul 2026): KR/JP/CH 12.5% net of MFN · EU/TW 10% net of MFN · 10% list × 17 · 12.5% others</code><br>
+        <code>Section 122 10% surcharge: 24 Feb – 24 Jul 2026 only — not applied</code><br>
+        <b>EU</b> <span class="dim">Council Reg. (EU) 2026/382 · EC guidance v5 (5 Oct 2026)</span><br>
+        <code>€150 duty exemption ended 1 Jul 2026</code> <code>€3 per item to 1 Jul 2028</code> <code>€2 per item UHF from 1 Nov 2026, any value</code><br>
+        <b>UK</b> <span class="dim">GOV.UK, updated 28 Oct 2026</span><br>
+        <code>£135 duty relief still current</code> <code>removal legislated, in force by October 2028 at the latest</code><br>
+        <b>Korea</b> <span class="dim">Customs Act §94(4), Enforcement Rule §45(2)1; KORUS FTA express rule</span><br>
+        <code>personal-use list clearance $150</code> <code>US-origin express $200</code> <code>VAT 10% on customs value + duty</code> <code>simplified rate 15% / 18% / 19% includes VAT</code>
+      </div>
+      <p class="calcnote">Rounding: every money line is rounded half-up to cents, then the lines are added. Threshold comparisons use the unrounded goods value. Nothing you type is sent anywhere.</p>
+      <h3 style="margin-top:16px">Sources</h3>
+      <ul class="srclist">
+        <li>U.S. CBP — E-Commerce Frequently Asked Questions (updated 2026-11-06) — <a href="https://www.cbp.gov/trade/basic-import-export/e-commerce/faqs" rel="noopener">cbp.gov</a></li>
+        <li>U.S. CBP — CBP modernizes low-value shipment processing (2026-06-24) — <a href="https://www.cbp.gov/newsroom/national-media-release/cbp-modernizes-low-value-shipment-processing" rel="noopener">cbp.gov</a></li>
+        <li>Executive Order 14324 — Suspending Duty-Free De Minimis Treatment for All Countries (2025-07-30, effective 2025-08-29) — <a href="https://www.whitehouse.gov/presidential-actions/2025/07/suspending-duty-free-de-minimis-treatment-for-all-countries/" rel="noopener">whitehouse.gov</a></li>
+        <li>Executive Order 14388 — Continuing the Suspension (91 FR 9433, 2026-02-25) — <a href="https://www.federalregister.gov/documents/2026/02/25/2026-03829/continuing-the-suspension-of-duty-free-de-minimis-treatment-for-all-countries" rel="noopener">federalregister.gov</a></li>
+        <li>Federal Register — Indefinite Suspension of the De Minimis Exemption for Mail Shipments (91 FR 37801, 2026-06-24) and non-postal rule (CBP Dec. 26-12) — <a href="https://www.federalregister.gov/documents/2026/06/24/2026-12669/indefinite-suspension-of-the-de-minimis-exemption-for-mail-shipments-and-new-postal-informal-entry" rel="noopener">federalregister.gov</a></li>
+        <li>Federal Register — Delayed Compliance Extension (compliance date 2027-01-20, 2026-10-22) — <a href="https://www.federalregister.gov/documents/2026/10/22/2026-21600/indefinite-suspension-of-the-de-minimis-exemption-for-mail-shipments-and-new-postal-informal-entry" rel="noopener">federalregister.gov</a></li>
+        <li>One Big Beautiful Bill Act, Pub. L. 119-21, §70531 — repeal of 19 U.S.C. 1321(a)(2)(C) effective 2027-07-01 — <a href="https://uscode.house.gov/us/usc/t19/s1321/" rel="noopener">19 U.S.C. 1321</a></li>
+        <li>USTR — Notice of Actions in Section 301 Investigations (91 FR 47318, 2026-07-28; effective 2026-07-24) — <a href="https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies" rel="noopener">federalregister.gov</a></li>
+        <li>Federal Register — Customs User Fees To Be Adjusted for Inflation in Fiscal Year 2027 (2026-15530, effective 2026-10-01) — <a href="https://www.federalregister.gov/documents/2026/07/31/2026-15530/customs-user-fees-to-be-adjusted-for-inflation-in-fiscal-year-2027" rel="noopener">federalregister.gov</a></li>
+        <li>19 CFR 24.23 (processing fees) · 19 CFR 24.24 (harbour maintenance fee: formal entries only, 0.125% of value) · 19 U.S.C. 1401a (customs value)</li>
+        <li>Council Regulation (EU) 2026/382 of 11 February 2026 — €3 per item duty, 2026-07-01 to 2028-07-01 — <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AL_202600382" rel="noopener">EUR-Lex</a></li>
+        <li>European Commission — The temporary EUR 3 customs duty and the Union handling fee, Guidance version 5 October 2026 — <a href="https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en" rel="noopener">taxation-customs.ec.europa.eu</a></li>
+        <li>European Commission — Access2Markets, EU applies €3 customs duty per item (2026-06-30) — <a href="https://trade.ec.europa.eu/access-to-markets/en/news/eu-applies-eu3-customs-duty-item-low-value-e-commerce-consignments" rel="noopener">trade.ec.europa.eu</a></li>
+        <li>European Commission — EU Customs Reform (Union handling fee; 2026-10-08) — <a href="https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en" rel="noopener">taxation-customs.ec.europa.eu</a></li>
+        <li>GOV.UK — Reforming the customs treatment of low value imports into the UK (updated 2026-10-28) — <a href="https://www.gov.uk/government/publications/reforming-customs-rules-for-low-value-imports/reforming-the-customs-treatment-of-low-value-imports-into-the-uk" rel="noopener">gov.uk</a></li>
+        <li>GOV.UK — Tax and customs for goods sent from abroad — <a href="https://www.gov.uk/goods-sent-from-abroad/tax-and-duty" rel="noopener">gov.uk</a></li>
+        <li>Korea Customs Service — Express Cargo Clearance (list clearance $150 / US-origin $200; simplified declaration) — <a href="https://www.customs.go.kr/kcs_english/cm/cntnts/cntntsView.do?cntntsId=2733&amp;mi=8057" rel="noopener">customs.go.kr</a></li>
+        <li>Korea Customs Service — 예상세액 조회 — <a href="https://customs.go.kr/kcs/ad/tax/BuyTaxCalculation.do" rel="noopener">customs.go.kr</a></li>
+      </ul>
+      <p class="calcnote">This calculator is a planning tool built from U.S. CBP, USTR, European Commission, HM Revenue &amp; Customs and Korea Customs rules as checked on 19 December 2026. It is not customs, tax or legal advice.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band faqsec" id="faq" style="background:var(--paper);border-bottom:0">
+  <div class="wrap">
+    <div class="eyebrow">FAQ</div>
+    <h2>Landed cost, de minimis and the 2026 changes</h2>
+
+    <details class="faq"><summary>Is the $800 de minimis still in effect?</summary><div class="body"><p>No. Duty-free de minimis treatment for commercial shipments was suspended for all countries and all modes on 29 August 2025, continued by Executive Order 14388 on 24 February 2026, and made indefinite by a CBP interim final rule on 24 June 2026. The statute itself repeals the $800 exemption on 1 July 2027. Bona fide gifts of $100 or less ($200 from US territories) and personal articles of $200 or less accompanying travellers remain separate.</p></div></details>
+
+    <details class="faq"><summary>Did the EU €150 threshold end?</summary><div class="body"><p>Yes. The customs duty exemption for consignments up to €150 ended on 1 July 2026 under Council Regulation (EU) 2026/382. A temporary flat duty of €3 per item applies to distance-sale consignments with an intrinsic value of €150 or less until 1 July 2028, after which the normal tariff applies. Import VAT has applied at every value since 2021.</p></div></details>
+
+    <details class="faq"><summary>What is the €3 per item and the €2 handling fee?</summary><div class="body"><p>The €3 is a temporary customs duty per item type, not per unit, on consignments up to €150 from 1 July 2026 to 1 July 2028. An item is one or more goods sharing the same tariff classification, description and, where applicable, origin: five T-shirts are one item (€3) and a T-shirt plus a watch is two (€6). The €2 Union handling fee applies per item from 1 November 2026 at any value, including consignments above €150, and is non-refundable.</p></div></details>
+
+    <details class="faq"><summary>Is the UK £135 threshold still in force?</summary><div class="body"><p>Yes, as of 19 December 2026. Consignments of £135 or less are charged UK VAT at the point of sale by the seller (UK VAT registration required) and pay no customs duty on non-excise goods. The duty relief has been legislated to be removed, in force by October 2028 at the latest.</p></div></details>
+
+    <details class="faq"><summary>How is import VAT calculated?</summary><div class="body"><p>Under standard procedures import VAT is charged on the customs value plus duty. In the EU the €3 duty and the €2 Union handling fee form part of the VAT base where import VAT is due; with IOSS, VAT is collected at checkout on sales up to €150 instead. In the UK above £135, import VAT is charged on the customs value plus duty. Korea charges 10% on the customs value plus duty.</p></div></details>
+
+    <details class="faq"><summary>What is the Section 301 forced-labor tariff for Korean goods?</summary><div class="body"><p>Under the Section 301 action effective 24 July 2026 (91 FR 47318), a product of Korea with an MFN rate below 12.5% pays Section 301 duty so that MFN plus Section 301 equals 12.5% of the goods value; if MFN is 12.5% or higher, Section 301 is zero. Japan and Switzerland are capped at 12.5% net of MFN and the EU and Taiwan at 10% net of MFN. Annexes I and II list the product exemptions.</p></div></details>
+
+    <details class="faq"><summary>Does freight count in the customs value?</summary><div class="body"><p>It depends on the route. The US generally excludes international freight and insurance from the customs value. The EU adds them for the normal tariff above €150 (the €150 test uses the goods value alone) and the UK adds them for duty above £135. Korea adds international shipping and insurance to the customs value once the parcel is over the exemption line.</p></div></details>
+
+    <details class="faq"><summary>What are the FY2027 CBP fees (MPF, informal, express, HMF)?</summary><div class="body"><p>From 1 October 2026 through 30 September 2027: the merchandise processing fee on formal entries is 0.3464% with a minimum of $34.58 and a maximum of $670.86; informal entry is $2.77 automated, $8.30 manual and $12.45 if prepared by CBP; the express consignment fee is $1.38 per waybill; and the harbour maintenance fee is 0.125% on ocean cargo on formal entries (19 CFR 24.24).</p></div></details>
+
+    <details class="faq"><summary>Can I split an order into smaller parcels?</summary><div class="body"><p>No. Korea applies anti-splitting rules to parcels from the same order or supplier, the EU charges €3 duty and €2 handling fee per item so splitting does not save them, and the US now has no duty-free threshold to split under. The de minimis statute also denies the privilege when a single order is forwarded in separate lots.</p></div></details>
+
+    <details class="faq"><summary>Is this customs or tax advice?</summary><div class="body"><p>No. This calculator is a planning tool built from U.S. CBP, USTR, European Commission, HMRC and Korea Customs rules as checked on 19 December 2026. Classification, origin, valuation (including AD/CVD, quotas and excise), trade-agreement preference and carrier charges can change the result; your entry, broker or customs authority is the authority.</p></div></details>
+  </div>
+</section>
+
+<section class="next" id="funnel">
+  <div class="wrap">
+    <div class="eyebrow">Next step</div>
+    <h2>Put this landed cost in the right cell</h2>
+    <div class="info" id="ctaReco" style="margin-top:4px">Enter a parcel to see what fits your result best.</div>
+
+    <div class="cta-grid">
+      <div class="prod" id="prodTpc">
+        <span class="rec-tag">Recommended</span>
+        <span class="k">Excel workbook · $9</span>
+        <h3>True Profit Calculator</h3>
+        <div class="price">$9</div>
+        <p>Landed cost goes in as the product-cost line and comes back as contribution margin, break-even ROAS, allowed ad spend and max discount — 60 product rows, one .xlsx, no macros. Excel 2016+, Google Sheets and LibreOffice.</p>
+        <div class="btns">
+          <a class="btn primary sm" href="mailto:212000@naver.com?subject=Order%20-%20True%20Profit%20Calculator%20(%249)" data-goatcounter-click="landedcalc-cta-tpc9" data-goatcounter-title="Order by email — True Profit Calculator $9">Order by email — $9</a>
+          <a class="btn ghost sm" href="en.html#pricing" data-goatcounter-click="landedcalc-cta-pricing" data-goatcounter-title="See the three options — $9 / $19 / $24">See the three options →</a>
+        </div>
+        <p class="tiny">One .xlsx plus the PDF quick start · no subscription · one licence, one business · 100% refund before the file is sent.</p>
+      </div>
+
+      <div class="prod" id="prodBoth">
+        <span class="rec-tag">Recommended</span>
+        <span class="k">Workbooks · $24 both</span>
+        <h3>Both workbooks — True Profit + Payout Reconciler</h3>
+        <div class="price">$24</div>
+        <p>True Profit Calculator ($9) prices the product with its landed cost; Payout Reconciler ($19) matches 500 orders to payouts with seven codes, including chargeback and refund lines. $4 less than buying them separately.</p>
+        <div class="btns">
+          <a class="btn ghost sm" href="mailto:212000@naver.com?subject=Order%20-%20Both%20workbooks%20(%2424)" data-goatcounter-click="landedcalc-cta-bundle24" data-goatcounter-title="Order by email — Both workbooks $24">Order by email — $24</a>
+        </div>
+        <p class="tiny">Checkout is not live yet: email us and we send the file plus an invoice, usually the same day.</p>
+      </div>
+
+      <div class="prod" id="prodFree10">
+        <span class="rec-tag">Recommended</span>
+        <span class="k">Free · first 10 rows</span>
+        <h3>Send ten rows before you buy anything</h3>
+        <div class="price">Free</div>
+        <p>Take the first ten lines of your order export and your payout export — header row included, names, emails and addresses deleted — and email them. One page comes back: which rows do not match, by how much, and the likely reason. One audit per business, usually one business day.</p>
+        <div class="btns">
+          <a class="btn primary sm" href="mailto:212000@naver.com?subject=10-row%20free%20payout%20audit" data-goatcounter-click="landedcalc-cta-free10" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+          <a class="btn ghost sm" href="en.html#free10" data-goatcounter-click="landedcalc/free10-more" data-goatcounter-title="Free 10-row audit — how it works">How the free audit works →</a>
+        </div>
+        <p class="tiny">No files leave your machine until you send them yourself.</p>
+      </div>
+    </div>
+
+    <div class="cta-links">
+      <a class="btn ghost sm" href="guides/en/landed-cost-duty-de-minimis-2026.html" data-goatcounter-click="landedcalc-cta-guide" data-goatcounter-title="Read the field guide — Landed cost in 2026">Read the field guide: Landed cost in 2026 →</a>
+      <a class="btn ghost sm" href="guides/en/true-margin-roas-guide.html" data-goatcounter-click="landedcalc-cta-margin-guide" data-goatcounter-title="Margin and break-even ROAS guide">Margin &amp; break-even ROAS →</a>
+      <a class="btn ghost sm" href="guides/en/seller-cash-conversion-cycle.html" data-goatcounter-click="landedcalc-cta-cashcycle" data-goatcounter-title="Seller cash conversion cycle guide">The cash cycle →</a>
+      <a class="btn ghost sm" href="guides/en/chargeback-rate-dispute-playbook.html" data-goatcounter-click="landedcalc-cta-chargeback" data-goatcounter-title="Chargeback rate and dispute playbook">Chargebacks 2026 →</a>
+    </div>
+
+    <div class="rel">
+      <h3>More from no-office-work</h3>
+      <div class="rellist">
+        <a href="guides/en/landed-cost-duty-de-minimis-2026.html" data-goatcounter-click="landedcalc-guide" data-goatcounter-title="Field guide — landed cost in 2026">
+          <span class="rk">Field guide · Landed cost</span>
+          <span class="rt">Landed cost in 2026: duty, import VAT and what happened to de minimis</span>
+          <span class="rd">The formula, three worked examples, the price-floor formula and a 10-step monthly check.</span>
+        </a>
+        <a href="guides/en/true-margin-roas-guide.html" data-goatcounter-click="landedcalc-guide-margin" data-goatcounter-title="Field guide — true margin and break-even ROAS">
+          <span class="rk">Field guide · Margin</span>
+          <span class="rt">True net margin and the break-even ROAS after fees, shipping and duties</span>
+          <span class="rd">Contribution margin per order and the price floor behind it.</span>
+        </a>
+        <a href="guides/en/payout-reconciliation-checklist.html" data-goatcounter-click="landedcalc-guide-payout" data-goatcounter-title="Field guide — payout reconciliation checklist">
+          <span class="rk">Field guide · Payouts</span>
+          <span class="rt">Payout reconciliation checklist — match payouts to orders in 12 steps</span>
+          <span class="rd">Seven codes that explain the gap between orders and the bank.</span>
+        </a>
+        <a href="en.html#pricing" data-goatcounter-click="landedcalc-guide-pricing" data-goatcounter-title="Workbooks — $9 / $19 / $24">
+          <span class="rk">Workbooks · $9 / $19 / $24</span>
+          <span class="rt">True Profit Calculator · Payout Reconciler · both workbooks</span>
+          <span class="rd">Excel and Google Sheets, no macros, nothing uploaded.</span>
+        </a>
+        <a href="en.html#free10" data-goatcounter-click="landedcalc-guide-free10" data-goatcounter-title="Free 10-row payout audit">
+          <span class="rk">Free first</span>
+          <span class="rt">Send ten rows before you buy anything</span>
+          <span class="rd">One page back: which rows do not match, by how much, and why.</span>
+        </a>
+        <a href="customs.html" hreflang="ko" lang="ko" data-goatcounter-click="landedcalc-guide-customs-ko" data-goatcounter-title="한국어 — 관부가세 계산기">
+          <span class="rk">한국어 · 관부가세</span>
+          <span class="rt">관부가세 계산기 — 해외직구·구매대행 원가와 마진</span>
+          <span class="rd">한국어로 보는 관세·부가세 계산기.</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>no-office-work</span>
+      <span>Wooa · Business Registration No. 738-05-03771</span>
+      <span>Contact <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+      <span>Mail-order sales report exempt (simplified tax payer)</span>
+    </div>
+    <div class="demo-note">
+      <b>Disclaimer</b> — This calculator is a planning tool built from U.S. CBP, USTR, European Commission, HM Revenue &amp; Customs and Korea Customs rules as checked on <b>19 December 2026</b>. It is not customs, tax or legal advice. Classification, origin, valuation (including AD/CVD, quotas and excise), trade-agreement preference and carrier charges can change the result; your entry, broker or customs authority is the authority.
+    </div>
+    <div class="demo-note">
+      <b>Dates that change the answer</b> — U.S. duty-free de minimis has been suspended since 29 August 2025 and is repealed on 1 July 2027. The EU's €150 duty exemption ended on 1 July 2026 (temporary €3 per item until 1 July 2028) and the €2 per item handling fee applies from 1 November 2026. The UK £135 duty relief is legislated to be removed by October 2028. CBP user fees shown are FY2027 (from 1 October 2026). Check the official notice before you import.
+    </div>
+    <div class="demo-note">
+      <b>Outside this calculator</b> — anti-dumping/countervailing duties, quotas, excise (alcohol, tobacco, perfume), FTA preferential rates, Section 232 product coverage (enter your own effective rate), U.S. state sales tax, Korea's excluded-item list and individual consumption tax, and currency conversion. For those, use the official tariff lookup or your broker.
+    </div>
+    <div class="links">
+      <a href="en.html">no-office-work in English</a>
+      <a href="guides/en/">English guides</a>
+      <a href="guides/en/landed-cost-duty-de-minimis-2026.html">Landed cost guide</a>
+      <a href="customs.html" hreflang="ko" lang="ko">한국어 관부가세 계산기</a>
+      <a href="index.html" hreflang="ko" lang="ko">한국어 홈</a>
+    </div>
+  
+    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">Terms of Service</a> · <a href="/privacy.html">Privacy Policy</a></p>
+  
+    <p style="font-size:12px;opacity:.75;margin-top:14px">Visit counting — page views only, counted anonymously without cookies (GoatCounter). Nothing that identifies a visitor is stored.</p>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <div class="mt" id="mbarText">—</div>
+  <a href="#results" data-goatcounter-click="landedcalc/mbar-results" data-goatcounter-title="Mobile bottom — see results">Results</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr" id="sr-live" aria-live="polite"></div>
+
+<script id="calc-core">
+/* ============================================================
+   Landed Cost & De Minimis Calculator 2026 — pure calculation core (no DOM)
+   Rules checked 2026-12-19 (KST).
+   US: CBP E-Commerce FAQ (2026-11-06), EO 14324 / 14388, 91 FR 37801 (2026-06-24),
+       OBBBA §70531(b) (repeal 2027-07-01), USTR 91 FR 47318 (2026-07-24),
+       FY2027 CBP user fees FR 2026-15530 (2026-10-01), 19 CFR 24.23 · 24.24.
+   EU: Council Regulation (EU) 2026/382, EC guidance v5 (2026-10-05),
+       VAT e-Commerce explanatory notes addendum (2026-10-06).
+   UK: GOV.UK low value imports (updated 2026-10-28).
+   KR: Customs Act §94(4), Enforcement Rule §45(2)1, KORUS FTA express rule.
+   Every money line is rounded half-up to 2 decimals; totals are sums of rounded lines.
+   ============================================================ */
+(function (root) {
+  "use strict";
+
+  var RULES = {
+    checked: "2026-12-19",
+    us: {
+      mpfRate: 0.003464, mpfMin: 34.58, mpfMax: 670.86,
+      informal: { express: 1.38, auto: 2.77, manual: 8.30, cbp: 12.45 },
+      hmfRate: 0.00125,
+      s301: { KR_JP_CH: 0.125, EU_TW: 0.10 },
+      s301Flat: { flat10: 0.10, flat125: 0.125 }
+    },
+    eu: { lowLimit: 150, flatDuty: 3, uhf: 2 },
+    uk: { lvi: 135 },
+    kr: { limit: 150, limitUsExpress: 200, vat: 0.10 }
+  };
+
+  function n2(x) { var v = Number(x); return isFinite(v) ? v : 0; }
+  /* half-up rounding to cents (non-negative amounts) */
+  function r2(x) { return Math.round((n2(x) + 1e-9) * 100) / 100; }
+  /* ratio -> percentage with 2 decimals */
+  function pct2(ratio) { return Math.round((n2(ratio) * 100 + 1e-9) * 100) / 100; }
+
+  function usLanded(o) {
+    o = o || {};
+    var goods = n2(o.goods), freight = n2(o.freight), insurance = n2(o.insurance);
+    var dutyRate = n2(o.dutyRate), s232Rate = n2(o.s232Rate), carrierFee = n2(o.carrierFee);
+    var origin301 = o.origin301 || "none";
+    var entry = o.entry || "none";
+    var ocean = !!o.ocean;
+
+    var mfn = r2(goods * dutyRate);
+    var s301 = 0;
+    if (Object.prototype.hasOwnProperty.call(RULES.us.s301, origin301)) {
+      s301 = r2(goods * Math.max(0, RULES.us.s301[origin301] - dutyRate));
+    } else if (Object.prototype.hasOwnProperty.call(RULES.us.s301Flat, origin301)) {
+      s301 = r2(goods * RULES.us.s301Flat[origin301]);
+    }
+    var s232 = r2(goods * s232Rate);
+    var duty = r2(mfn + s301 + s232);
+
+    var mpf = 0;
+    if (entry === "formal") {
+      mpf = Math.min(Math.max(r2(goods * RULES.us.mpfRate), RULES.us.mpfMin), RULES.us.mpfMax);
+    } else if (Object.prototype.hasOwnProperty.call(RULES.us.informal, entry)) {
+      mpf = RULES.us.informal[entry];
+    }
+    /* 19 CFR 24.24(d)(3)(i) — HMF is not assessed on shipments entered under informal entry procedures */
+    var hmf = (ocean && entry === "formal") ? r2(goods * RULES.us.hmfRate) : 0;
+
+    var fees = r2(mpf + hmf + carrierFee);
+    var added = r2(duty + fees);
+    var landed = r2(goods + freight + insurance + duty + fees);
+    return {
+      destination: "US", customsValue: goods, mfn: mfn, s301: s301, s232: s232, duty: duty,
+      mpf: mpf, hmf: hmf, importVat: 0, vatAtCheckout: 0, fees: fees,
+      landed: landed, total: landed, addedAtBorder: added,
+      effectiveRate: goods ? pct2(added / goods) : 0,
+      hmfSkipped: (ocean && entry !== "formal")
+    };
+  }
+
+  function euLanded(o) {
+    o = o || {};
+    var goods = n2(o.goods), freight = n2(o.freight), insurance = n2(o.insurance);
+    var dutyRate = n2(o.dutyRate), vatRate = n2(o.vatRate), carrierFee = n2(o.carrierFee);
+    var itemTypes = Math.max(1, Math.floor(n2(o.itemTypes) || 1));
+    var ioss = o.ioss !== false;
+    var uhfOn = o.uhf !== false;
+
+    var intrinsic = goods;
+    var cv = r2(goods + freight + insurance);
+    var low = intrinsic <= RULES.eu.lowLimit;
+    var duty, dutyMode;
+    if (low) { duty = r2(RULES.eu.flatDuty * itemTypes); dutyMode = "flat3"; }
+    else { duty = r2(cv * dutyRate); dutyMode = "tariff"; }
+    var u = uhfOn ? r2(RULES.eu.uhf * itemTypes) : 0;
+
+    var vatAtCheckout = 0, importVat = 0;
+    if (low && ioss) {
+      vatAtCheckout = r2(goods * vatRate);
+    } else {
+      importVat = r2((cv + duty + u) * vatRate);
+    }
+
+    var fees = r2(u + carrierFee);
+    var added = r2(duty + u + importVat + carrierFee);
+    var landed = r2(goods + freight + insurance + duty + u + importVat + carrierFee);
+    var total = r2(landed + vatAtCheckout);
+    return {
+      destination: "EU", dutyMode: dutyMode, intrinsic: intrinsic, customsValue: cv,
+      duty: duty, uhf: u, importVat: importVat, vatAtCheckout: vatAtCheckout, fees: fees,
+      landed: landed, total: total, addedAtBorder: added,
+      effectiveRate: goods ? pct2(added / goods) : 0
+    };
+  }
+
+  function ukLanded(o) {
+    o = o || {};
+    var goods = n2(o.goods), freight = n2(o.freight), insurance = n2(o.insurance);
+    var dutyRate = n2(o.dutyRate), vatRate = n2(o.vatRate), carrierFee = n2(o.carrierFee);
+    var cv = r2(goods + freight + insurance);
+    var regime, duty = 0, importVat = 0, vatAtCheckout = 0;
+    if (goods <= RULES.uk.lvi) {
+      regime = "lvi_135";
+      vatAtCheckout = r2(goods * vatRate);
+    } else {
+      regime = "standard";
+      duty = r2(cv * dutyRate);
+      importVat = r2((cv + duty) * vatRate);
+    }
+    var fees = r2(carrierFee);
+    var added = r2(duty + importVat + carrierFee);
+    var landed = r2(goods + freight + insurance + duty + importVat + carrierFee);
+    var total = r2(landed + vatAtCheckout);
+    return {
+      destination: "UK", regime: regime, customsValue: cv,
+      duty: duty, importVat: importVat, vatAtCheckout: vatAtCheckout, fees: fees,
+      landed: landed, total: total, addedAtBorder: added,
+      effectiveRate: goods ? pct2(added / goods) : 0
+    };
+  }
+
+  function krLanded(o) {
+    o = o || {};
+    var goods = n2(o.goods), freight = n2(o.freight), insurance = n2(o.insurance);
+    var dutyRate = n2(o.dutyRate), carrierFee = n2(o.carrierFee);
+    var personalUse = o.personalUse !== false;
+    var usOriginExpress = !!o.usOriginExpress;
+    var rateMode = o.rateMode || "basic"; /* basic = duty rate + 10% VAT; simplified = all-in rate, no VAT */
+    var threshold = usOriginExpress ? RULES.kr.limitUsExpress : RULES.kr.limit;
+    var exempt = personalUse && goods <= threshold;
+    var cv = r2(goods + freight + insurance);
+    var duty = 0, vat = 0;
+    if (!exempt) {
+      duty = r2(cv * dutyRate);
+      vat = (rateMode === "simplified") ? 0 : r2((cv + duty) * RULES.kr.vat);
+    }
+    var fees = r2(carrierFee);
+    var added = r2(duty + vat + carrierFee);
+    var landed = r2(goods + freight + insurance + duty + vat + carrierFee);
+    return {
+      destination: "KR", threshold: threshold, exempt: exempt, rateMode: rateMode,
+      customsValue: cv, duty: duty, importVat: vat, vatAtCheckout: 0, fees: fees,
+      landed: landed, total: landed, addedAtBorder: added,
+      effectiveRate: goods ? pct2(added / goods) : 0
+    };
+  }
+
+  function priceFloor(landedPerUnit, feeRate, targetMargin, outbound, fixed) {
+    var denom = 1 - n2(feeRate) - n2(targetMargin);
+    if (denom <= 0) return null;
+    return r2((n2(landedPerUnit) + n2(outbound) + n2(fixed)) / denom);
+  }
+
+  function contribution(retail, landedPerUnit, feeRate, outbound, fixed) {
+    retail = n2(retail);
+    var c = retail * (1 - n2(feeRate)) - n2(landedPerUnit) - n2(outbound) - n2(fixed);
+    return { contribution: r2(c), marginPct: retail ? pct2(c / retail) : 0 };
+  }
+
+  root.LandedCostCalc = {
+    RULES: RULES, r2: r2, pct2: pct2,
+    usLanded: usLanded, euLanded: euLanded, ukLanded: ukLanded, krLanded: krLanded,
+    priceFloor: priceFloor, contribution: contribution
+  };
+})(typeof window !== "undefined" ? window : this);
+</script>
+
+<script id="calc-ui">
+(function () {
+  "use strict";
+  var LC = window.LandedCostCalc;
+  if (!LC) return;
+  function $(id) { return document.getElementById(id); }
+
+  var DEST = {
+    US: { name: "United States", sym: "$", cur: "USD", label: "LANDED COST · UNITED STATES" },
+    EU: { name: "European Union", sym: "€", cur: "EUR", label: "LANDED COST · EUROPEAN UNION" },
+    UK: { name: "United Kingdom", sym: "£", cur: "GBP", label: "LANDED COST · UNITED KINGDOM" },
+    KR: { name: "Korea", sym: "$", cur: "USD", label: "LANDED COST · KOREA" }
+  };
+  var ORIGIN_LABEL = {
+    KR_JP_CH: "Korea / Japan / Switzerland · 12.5% floor",
+    EU_TW: "EU / Taiwan · 10% floor",
+    flat10: "10% list",
+    flat125: "12.5% list",
+    none: "exempt / not covered"
+  };
+  var ENTRY_ROW = {
+    express: "Express waybill fee · $1.38",
+    auto: "Informal entry · automated $2.77",
+    manual: "Informal entry · manual $8.30",
+    cbp: "Informal entry · CBP-prepared $12.45"
+  };
+
+  var cliffSeen = false, floorSeen = false;
+
+  function r2(x) { return LC.r2(x); }
+  function num(v, d) {
+    if (v === null || v === undefined) return d || 0;
+    var s = String(v).replace(/,/g, "").trim();
+    if (s === "") return d || 0;
+    var n = parseFloat(s);
+    return isFinite(n) ? n : (d || 0);
+  }
+  function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+  function money(sym, n) {
+    var a = Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (n < 0 ? "-" : "") + sym + a;
+  }
+  function pctStr(ratio) {
+    var p = Math.round((ratio * 100 + 1e-9) * 100) / 100;
+    return (Math.abs(p - Math.round(p)) < 1e-9 ? String(Math.round(p)) : p.toFixed(2)) + "%";
+  }
+  function rowHtml(label, value, cls) {
+    return '<div class="cr' + (cls ? " " + cls : "") + '"><span>' + label + '</span><b>' + value + '</b></div>';
+  }
+  function gc(path, title) {
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: path, event: true, title: title });
+    }
+  }
+  function toast(msg) {
+    var t = $("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("on"); }, 1800);
+  }
+
+  function currentDest() {
+    var el = document.querySelector('input[name="dest"]:checked');
+    return el ? el.value : "US";
+  }
+
+  function read() {
+    var dest = currentDest();
+    var inp = {
+      dest: dest,
+      goods: clamp(num($("goods").value, 0), 0, 9999999.99),
+      freight: clamp(num($("freight").value, 0), 0, 9999999.99),
+      insurance: clamp(num($("insurance").value, 0), 0, 9999999.99),
+      dutyRate: clamp(num($("dutyRate").value, 0), 0, 100) / 100,
+      units: Math.max(1, Math.min(9999, Math.floor(num($("units").value, 1)))),
+      carrierFee: clamp(num($("carrierFee").value, 0), 0, 9999999.99),
+      vatRecoverable: $("vatRecoverable").checked
+    };
+    if (dest === "US") {
+      inp.origin301 = $("origin301").value;
+      inp.s232Rate = clamp(num($("s232Rate").value, 0), 0, 100) / 100;
+      inp.entry = $("entry").value;
+      inp.ocean = $("ocean").checked;
+    } else if (dest === "EU") {
+      inp.itemTypes = Math.max(1, Math.min(999, Math.floor(num($("itemTypes").value, 1))));
+      inp.vatRate = clamp(num($("vatRateEU").value, 0), 0, 30) / 100;
+      inp.ioss = $("ioss").checked;
+      inp.uhf = $("uhf").checked;
+    } else if (dest === "UK") {
+      inp.vatRate = clamp(num($("vatRateUK").value, 0), 0, 30) / 100;
+    } else {
+      inp.krRateMode = $("krRateMode").value;
+      inp.rateMode = inp.krRateMode;
+      inp.personalUse = $("personalUse").checked;
+      inp.usOriginExpress = $("usOriginExpress").checked;
+    }
+    var retailRaw = $("retail").value.trim();
+    inp.retail = retailRaw === "" ? null : clamp(num(retailRaw, 0), 0, 9999999.99);
+    inp.feeRate = clamp(num($("feeRate").value, 12), 0, 100) / 100;
+    inp.targetMargin = clamp(num($("targetMargin").value, 30), 0, 100) / 100;
+    inp.outbound = clamp(num($("outbound").value, 0), 0, 9999999.99);
+    inp.fixedFee = clamp(num($("fixedFee").value, 0), 0, 9999999.99);
+    return inp;
+  }
+
+  function compute(inp) {
+    var res;
+    if (inp.dest === "US") res = LC.usLanded(inp);
+    else if (inp.dest === "EU") res = LC.euLanded(inp);
+    else if (inp.dest === "UK") res = LC.ukLanded(inp);
+    else res = LC.krLanded(inp);
+
+    var importVat = res.importVat || 0;
+    var reclaim = (inp.vatRecoverable && importVat > 0) ? importVat : 0;
+    var landedCost = r2(res.landed - reclaim);
+    var totalAfterRec = r2(res.total - reclaim);
+    var perUnit = r2(landedCost / inp.units);
+    var floor = null, contrib = null;
+    if (inp.retail !== null && inp.retail > 0) {
+      floor = LC.priceFloor(perUnit, inp.feeRate, inp.targetMargin, inp.outbound, inp.fixedFee);
+      contrib = LC.contribution(inp.retail, perUnit, inp.feeRate, inp.outbound, inp.fixedFee);
+    }
+    return { res: res, reclaim: reclaim, landedCost: landedCost, totalAfterRec: totalAfterRec,
+             perUnit: perUnit, floor: floor, contrib: contrib };
+  }
+
+  /* ---------- card A ---------- */
+  function renderA(inp, out) {
+    var r = out.res, sym = DEST[inp.dest].sym;
+    var badge = $("aBadge"), text = $("aText"), note = $("aNote");
+    badge.className = "status";
+    if (inp.dest === "US") {
+      badge.classList.add("bad"); badge.textContent = "No duty-free de minimis";
+      text.innerHTML = "Duty-free de minimis is <b>suspended for all countries and all modes since 29 Aug 2025</b> · <b>repealed 1 Jul 2027</b>. Gifts of $100 or less ($200 from US territories) and travellers' $200 are separate.";
+      note.innerHTML = "<b>Every commercial parcel is dutiable</b> — there is no $800 line to split under. Regular duties (MFN, Section 232, Section 301) apply to postal shipments too.";
+    } else if (inp.dest === "EU") {
+      var n = inp.itemTypes;
+      var ns = n === 1 ? "item type" : "item types";
+      if (r.dutyMode === "flat3") {
+        badge.classList.add("warn"); badge.textContent = "€150 duty exemption ended 1 Jul 2026";
+        text.innerHTML = "This parcel: <b>€3 × " + n + " " + ns + " = " + money("€", r.duty) + "</b> temporary duty (to 1 Jul 2028) + <b>€2 × " + n + " = " + money("€", r.uhf) + "</b> Union handling fee.";
+        note.innerHTML = "<b>Item type ≠ unit.</b> 5 T-shirts = 1 item (€3); a T-shirt + a watch = 2 items (€6). " + (inp.ioss ? "IOSS: VAT is collected at checkout on sales up to €150." : "No IOSS: import VAT is due at the border on customs value + duty + UHF.");
+      } else {
+        badge.classList.add("warn"); badge.textContent = "Over €150 — the normal tariff applies";
+        text.innerHTML = "Customs duty at <b>" + pctStr(inp.dutyRate) + "</b> on the customs value (" + money("€", r.customsValue) + ") + <b>€2 × " + n + " = " + money("€", r.uhf) + "</b> Union handling fee. The €2 fee applies at any value.";
+        note.innerHTML = "<b>IOSS cannot be used above €150</b> — import VAT is due at the border on customs value + duty + UHF.";
+      }
+    } else if (inp.dest === "UK") {
+      if (r.regime === "lvi_135") {
+        badge.classList.add("ok"); badge.textContent = "£135 still stands — until Oct 2028";
+        text.innerHTML = "No customs duty on non-excise goods. <b>UK VAT is charged at the point of sale</b> by the seller (UK VAT registration required): " + money(sym, r.vatAtCheckout) + ".";
+        note.innerHTML = "The £135 duty relief has been legislated away; new Low Value Import rules apply <b>by October 2028 at the latest</b>.";
+      } else {
+        badge.classList.add("warn"); badge.textContent = "Over £135 — duty + import VAT";
+        text.innerHTML = "Customs duty on goods + freight + insurance, plus <b>import VAT on the customs value + duty</b>.";
+        note.innerHTML = "From 2028 the £135 relief is removed — re-check this page when the new rules are published.";
+      }
+    } else {
+      if (r.exempt) {
+        badge.classList.add("ok");
+        badge.textContent = inp.usOriginExpress ? "$200 duty & VAT exempt (US-origin express)" : "$150 duty & VAT exempt";
+        text.innerHTML = "Goods value <b>" + money("$", inp.goods) + "</b> is at or under the <b>$" + r.threshold + "</b> line. Duty and VAT: <b>$0.00</b>.";
+        note.innerHTML = "Under the line today. <b>One cent over taxes the whole customs value</b>, international shipping included.";
+      } else {
+        badge.classList.add("warn"); badge.textContent = "Over the line — duty and VAT on the whole value";
+        var why = inp.personalUse ? "personal use" : "goods for sale — no exemption at any value";
+        if (inp.krRateMode === "simplified") {
+          text.innerHTML = "Goods value <b>" + money("$", inp.goods) + "</b> is over the <b>$" + r.threshold + "</b> line (" + why + "). Simplified tariff rate (all-in) applied on the whole customs value — no separate 10% VAT.";
+        } else {
+          text.innerHTML = "Goods value <b>" + money("$", inp.goods) + "</b> is over the <b>$" + r.threshold + "</b> line (" + why + "). Duty and <b>10% VAT</b> apply to the whole customs value, including international shipping and insurance.";
+        }
+        note.innerHTML = "List clearance excludes foods, cosmetics, health supplements, medicines, alcohol and tobacco — those are taxed even below $150.";
+      }
+    }
+  }
+
+  /* ---------- card B ---------- */
+  function renderB(inp, out) {
+    var r = out.res, sym = DEST[inp.dest].sym;
+    var rows = [];
+    var totals = "";
+    var note = "";
+    if (inp.dest === "US") {
+      rows.push(rowHtml("MFN duty · " + pctStr(inp.dutyRate), money(sym, r.mfn)));
+      if (inp.origin301 !== "none") rows.push(rowHtml("Section 301 forced labour · " + ORIGIN_LABEL[inp.origin301], money(sym, r.s301)));
+      if (inp.s232Rate > 0) rows.push(rowHtml("Section 232 / other duty · " + pctStr(inp.s232Rate), money(sym, r.s232)));
+      if (inp.entry === "formal") rows.push(rowHtml("MPF · 0.3464% (min $34.58, max $670.86)", money(sym, r.mpf)));
+      else if (ENTRY_ROW[inp.entry]) rows.push(rowHtml(ENTRY_ROW[inp.entry], money(sym, r.mpf)));
+      if (inp.ocean) {
+        if (inp.entry === "formal") rows.push(rowHtml("HMF · 0.125% (ocean, formal entry)", money(sym, r.hmf)));
+        else rows.push(rowHtml("HMF · ocean, informal entry", money(sym, 0) + " <small>exempt</small>"));
+      }
+      if (inp.carrierFee > 0) rows.push(rowHtml("Carrier clearance / handling fee", money(sym, inp.carrierFee)));
+      totals = rowHtml("Added at the border", money(sym, r.addedAtBorder), "total");
+      note = "No US import VAT — state sales tax is collected at the point of sale.";
+      if (inp.entry === "formal") note += " A formal manual entry adds a $4.15 surcharge (19 CFR 24.23(b)(1)(ii)) — not added automatically.";
+      if (inp.entry === "express") note += " The $1.38 express waybill fee is charged to the carrier and commonly passed on to you.";
+    } else if (inp.dest === "EU") {
+      var n = inp.itemTypes;
+      var ns = n === 1 ? "item type" : "item types";
+      if (r.dutyMode === "flat3") rows.push(rowHtml("Temporary flat duty · €3 × " + n + " " + ns, money("€", r.duty)));
+      else rows.push(rowHtml("Customs duty · " + pctStr(inp.dutyRate) + " of " + money("€", r.customsValue), money("€", r.duty)));
+      if (inp.uhf) rows.push(rowHtml("Union handling fee · €2 × " + n + " " + ns, money("€", r.uhf)));
+      else rows.push(rowHtml("Union handling fee", money("€", 0) + " <small>excluded</small>"));
+      if (r.importVat > 0) rows.push(rowHtml("Import VAT · " + pctStr(inp.vatRate) + " of customs value + duty + UHF", money("€", r.importVat)));
+      if (inp.carrierFee > 0) rows.push(rowHtml("Carrier clearance / handling fee", money("€", inp.carrierFee)));
+      totals = rowHtml("Added at the border", money("€", r.addedAtBorder), "total");
+      if (r.vatAtCheckout > 0) totals += rowHtml("VAT at checkout (IOSS) · " + pctStr(inp.vatRate) + " of goods", money("€", r.vatAtCheckout), "plus");
+      note = "Customs value " + money("€", r.customsValue) + " = goods + freight + insurance. The €150 test uses the goods value alone (" + money("€", inp.goods) + ")." + (r.vatAtCheckout > 0 ? " VAT at checkout is collected on the sale, not at the border, so it is not in the border total." : "");
+    } else if (inp.dest === "UK") {
+      if (r.regime === "lvi_135") {
+        rows.push(rowHtml("Customs duty", money(sym, 0) + " <small>£135 rule</small>"));
+        rows.push(rowHtml("Import VAT", money(sym, 0) + " <small>see point of sale</small>"));
+      } else {
+        rows.push(rowHtml("Customs duty · " + pctStr(inp.dutyRate) + " of " + money(sym, r.customsValue), money(sym, r.duty)));
+        rows.push(rowHtml("Import VAT · " + pctStr(inp.vatRate) + " of customs value + duty", money(sym, r.importVat)));
+      }
+      if (inp.carrierFee > 0) rows.push(rowHtml("Carrier clearance / handling fee", money(sym, inp.carrierFee)));
+      totals = rowHtml("Added at the border", money(sym, r.addedAtBorder), "total");
+      if (r.vatAtCheckout > 0) totals += rowHtml("UK VAT at the point of sale · " + pctStr(inp.vatRate) + " of goods", money(sym, r.vatAtCheckout), "plus");
+      note = r.regime === "lvi_135" ? "Consignments of £135 or less: no customs duty on non-excise goods; the seller charges UK VAT at the point of sale." : "Customs value " + money(sym, r.customsValue) + " = goods + freight + insurance (parcels over £135).";
+    } else {
+      if (r.exempt) {
+        rows.push(rowHtml("Customs duty", money("$", 0) + " <small>exempt</small>"));
+        rows.push(rowHtml("Import VAT · 10%", money("$", 0) + " <small>exempt</small>"));
+      } else if (inp.krRateMode === "simplified") {
+        rows.push(rowHtml("Simplified tariff rate (all-in) · " + pctStr(inp.dutyRate) + " of " + money("$", r.customsValue), money("$", r.duty)));
+        rows.push(rowHtml("Import VAT", money("$", 0) + " <small>included in the simplified rate</small>"));
+      } else {
+        rows.push(rowHtml("Customs duty · " + pctStr(inp.dutyRate) + " of " + money("$", r.customsValue), money("$", r.duty)));
+        rows.push(rowHtml("Import VAT · 10% of customs value + duty", money("$", r.importVat)));
+      }
+      if (inp.carrierFee > 0) rows.push(rowHtml("Carrier clearance / handling fee", money("$", inp.carrierFee)));
+      totals = rowHtml("Added at the border", money("$", r.addedAtBorder), "total");
+      note = "Customs value " + money("$", r.customsValue) + " = goods + freight + insurance. The exemption test uses the goods value alone (" + money("$", inp.goods) + ").";
+      if (!inp.personalUse) note += " Sale goods: no exemption at any value.";
+    }
+    $("bRows").innerHTML = rows.join("");
+    $("bTotals").innerHTML = totals;
+    $("bNote").innerHTML = note;
+  }
+
+  /* ---------- card C ---------- */
+  function renderC(inp, out) {
+    var r = out.res, sym = DEST[inp.dest].sym, D = DEST[inp.dest];
+    $("cLanded").textContent = money(sym, out.landedCost);
+    var sub = D.name + " · goods " + money(sym, inp.goods) + " · " + inp.units + " unit" + (inp.units === 1 ? "" : "s");
+    if (r.vatAtCheckout > 0) {
+      sub += ". + " + money(sym, r.vatAtCheckout) + (inp.dest === "EU" ? " VAT at checkout (IOSS)" : " UK VAT at the point of sale") + " = " + money(sym, out.totalAfterRec) + " total";
+    }
+    $("cSub").textContent = sub;
+    var rows = [];
+    rows.push(rowHtml("Landed cost per unit", money(sym, out.perUnit)));
+    rows.push(rowHtml("Added at the border · " + r.effectiveRate.toFixed(2) + "% of goods", money(sym, r.addedAtBorder)));
+    if (out.reclaim > 0) rows.push(rowHtml("Import VAT reclaimable (excluded from the cost line)", money(sym, out.reclaim), "plus"));
+    if (r.vatAtCheckout > 0) rows.push(rowHtml("Total incl. VAT at checkout", money(sym, out.totalAfterRec), "total"));
+    $("cRows").innerHTML = rows.join("");
+    $("cNote").innerHTML = "Landed cost = goods + international freight + insurance + duty + fees + import VAT (if not reclaimable)." + (out.reclaim > 0 ? " Import VAT of " + money(sym, out.reclaim) + " is shown separately because you marked it reclaimable." : "");
+  }
+
+  /* ---------- card D — cliff alert ---------- */
+  function renderD(inp, out) {
+    var card = $("cardD");
+    if (inp.dest === "US") { card.hidden = true; return; }
+    var t = inp.dest === "EU" ? 150 : inp.dest === "UK" ? 135 : (inp.usOriginExpress ? 200 : 150);
+    if (Math.abs(inp.goods - t) > t * 0.01) { card.hidden = true; return; }
+    var sym = DEST[inp.dest].sym;
+    var lo, hi, rows = [], text = "", note = "";
+    if (inp.dest === "EU") {
+      lo = LC.euLanded(Object.assign({}, inp, { goods: 150 }));
+      hi = LC.euLanded(Object.assign({}, inp, { goods: 150.01 }));
+      text = "One cent over the line. At €150.00 the border charge is " + money(sym, lo.addedAtBorder) + ". At €150.01 it is " + money(sym, hi.addedAtBorder) + ".";
+      rows.push(rowHtml("At €150.00 — duty " + money(sym, lo.duty) + " · UHF " + money(sym, lo.uhf) + "", money(sym, lo.addedAtBorder)));
+      if (lo.vatAtCheckout > 0) rows.push(rowHtml("VAT at checkout at €150.00 (IOSS)", money(sym, lo.vatAtCheckout), "plus"));
+      rows.push(rowHtml("At €150.01 — duty " + money(sym, hi.duty) + " · import VAT " + money(sym, hi.importVat) + " · UHF " + money(sym, hi.uhf), money(sym, hi.addedAtBorder)));
+      note = "The €150 test uses the goods value alone (intrinsic value); freight and insurance are added only when the normal tariff applies. Item types and the VAT rate stay as you entered them.";
+    } else if (inp.dest === "UK") {
+      lo = LC.ukLanded(Object.assign({}, inp, { goods: 135 }));
+      hi = LC.ukLanded(Object.assign({}, inp, { goods: 135.01 }));
+      text = "One cent over the line. At £135.00 the border charge is £0.00 (UK VAT at the point of sale " + money(sym, lo.vatAtCheckout) + "). At £135.01 it is " + money(sym, hi.addedAtBorder) + ".";
+      rows.push(rowHtml("At £135.00 — duty £0.00 · UK VAT at the point of sale " + money(sym, lo.vatAtCheckout), money(sym, lo.addedAtBorder)));
+      rows.push(rowHtml("At £135.01 — duty " + money(sym, hi.duty) + " · import VAT " + money(sym, hi.importVat), money(sym, hi.addedAtBorder)));
+      note = "The £135 test uses the goods price alone; freight and insurance are added for the duty base only above the line.";
+    } else {
+      lo = LC.krLanded(Object.assign({}, inp, { goods: t, rateMode: inp.krRateMode }));
+      hi = LC.krLanded(Object.assign({}, inp, { goods: t + 0.01, rateMode: inp.krRateMode }));
+      text = "One cent over the line. At $" + t.toFixed(2) + " the parcel is duty and VAT exempt. At $" + (t + 0.01).toFixed(2) + " the border charge is " + money(sym, hi.addedAtBorder) + " on the whole customs value.";
+      rows.push(rowHtml("At $" + t.toFixed(2) + " — exempt · duty $0.00 · VAT $0.00", money(sym, lo.addedAtBorder)));
+      rows.push(rowHtml("At $" + (t + 0.01).toFixed(2) + " — duty " + money(sym, hi.duty) + " · VAT " + money(sym, hi.importVat), money(sym, hi.addedAtBorder)));
+      note = "Over the line, duty and VAT apply to the whole customs value including international shipping and insurance.";
+    }
+    $("dText").textContent = text;
+    $("dRows").innerHTML = rows.join("");
+    $("dNote").textContent = note;
+    card.hidden = false;
+    if (!cliffSeen) { cliffSeen = true; gc("landedcalc-cliff", "Cliff alert shown"); }
+  }
+
+  /* ---------- card E — price floor ---------- */
+  function renderE(inp, out) {
+    var card = $("cardE");
+    if (inp.retail === null || out.floor === null || out.contrib === null) { card.hidden = true; return; }
+    card.hidden = false;
+    var sym = DEST[inp.dest].sym, floor = out.floor, c = out.contrib;
+    $("eFloor").textContent = money(sym, floor);
+    $("eText").textContent = "Price floor for a " + pctStr(inp.targetMargin) + " contribution margin at " + pctStr(inp.feeRate) + " fees — landed cost per unit " + money(sym, out.perUnit) + (inp.outbound > 0 ? " + outbound " + money(sym, inp.outbound) : "") + (inp.fixedFee > 0 ? " + fixed " + money(sym, inp.fixedFee) : "") + ".";
+    var fees = r2(inp.retail * inp.feeRate);
+    var rows = [];
+    rows.push(rowHtml("Retail price", money(sym, inp.retail)));
+    rows.push(rowHtml("Marketplace + payment fees · " + pctStr(inp.feeRate), "−" + money(sym, fees)));
+    rows.push(rowHtml("Landed cost per unit", "−" + money(sym, out.perUnit)));
+    if (inp.outbound > 0) rows.push(rowHtml("Outbound shipping", "−" + money(sym, inp.outbound)));
+    if (inp.fixedFee > 0) rows.push(rowHtml("Fixed cost per order", "−" + money(sym, inp.fixedFee)));
+    rows.push(rowHtml("Contribution · margin", money(sym, c.contribution) + " · " + c.marginPct.toFixed(2) + "%", "total"));
+    $("eRows").innerHTML = rows.join("");
+    var v = $("eVerdict"); v.className = "status";
+    if (c.contribution < 0) { v.classList.add("bad"); v.textContent = "Below cost — every order loses money."; }
+    else if (inp.retail < floor) { v.classList.add("warn"); v.textContent = "Below your price floor — you need " + money(sym, floor) + " at this margin and fee rate."; }
+    else { v.classList.add("ok"); v.textContent = "Clears the floor — " + money(sym, r2(inp.retail - floor)) + " above the minimum."; }
+    $("eNote").innerHTML = "Price floor = (landed cost per unit + outbound shipping + fixed per-order cost) ÷ (1 − fee rate − target margin). Contribution = retail × (1 − fee rate) − landed cost per unit − outbound − fixed.";
+    if (!floorSeen) { floorSeen = true; gc("landedcalc-floor", "Price floor shown"); }
+  }
+
+  /* ---------- card F — watch-outs ---------- */
+  function renderF(inp, out) {
+    var W = [];
+    if (inp.dest === "US") {
+      W.push("<b>Origin, not shipping country.</b> Section 301 forced-labour duty follows where the goods were made. Annexes I and II of the 2026 notice list product exemptions.");
+      if (inp.ocean && inp.entry !== "formal") W.push("<b>HMF not added.</b> The 0.125% harbour maintenance fee is collected on formal entries only — shipments entered under informal procedures are exempt (19 CFR 24.24(d)(3)).");
+      if (inp.entry === "formal") W.push("<b>Manual formal entry</b> adds a $4.15 surcharge (19 CFR 24.23(b)(1)(ii)) — not added here.");
+      W.push("<b>FY2027 CBP fees</b> run 1 October 2026 – 30 September 2027; CBP adjusts them every year (Federal Register, effective 1 October).");
+      W.push("<b>USMCA-originating goods</b> are exempt from MPF and the COBRA user fees (19 CFR 24.23(c)(3)) — not modelled here.");
+      W.push("<b>Not included:</b> AD/CVD, quotas, Section 232 product coverage (enter your own effective rate), state sales tax.");
+    } else if (inp.dest === "EU") {
+      W.push("<b>Distance sales (B2C) only.</b> The temporary €3 duty applies to consignments with an intrinsic value up to €150 sold to a consumer; B2B imports and FTA preferences are outside this calculator.");
+      W.push("<b>Item type ≠ unit.</b> An item is goods sharing the same tariff classification, description and, where applicable, origin — 5 T-shirts = €3; a T-shirt + a watch = €6.");
+      W.push("<b>The €2 Union handling fee</b> is non-refundable and applies from 1 November 2026 at any value, including consignments above €150.");
+      if (inp.ioss && inp.goods <= 150) W.push("<b>IOSS:</b> VAT on the goods is collected at checkout. If you charge the UHF or postage to the buyer at sale, include it in the IOSS VAT base.");
+      W.push("<b>€3 ends 1 July 2028</b>; the Commission may propose an extension if the EU Customs Data Hub is not operational by then.");
+      W.push("<b>Not included:</b> AD/CVD, quotas, excise (alcohol, tobacco, perfume), FTA preferences, national rules.");
+    } else if (inp.dest === "UK") {
+      W.push("<b>The £135 duty relief is legislated to be removed by October 2028 at the latest.</b> New Low Value Import rules will change this answer.");
+      W.push("<b>Northern Ireland and excise goods</b> (alcohol, tobacco, vaping) follow different rules — outside this calculator.");
+      if (out.res.regime === "lvi_135") W.push("<b>VAT at the point of sale</b> is shown on the goods value only; if you charge postage, UK VAT is due on the full sale price.");
+      W.push("<b>Carrier clearance fees</b> are shown separately and are not included in the import VAT base here.");
+      W.push("<b>Not included:</b> AD/CVD, quotas, FTA preferences, excise.");
+    } else {
+      if (inp.krRateMode === "simplified") W.push("<b>Simplified tariff rate</b> is an all-in rate that already includes VAT and internal taxes (15% general · 18% clothing, shoes, textiles · 19% fur). Do not add 10% VAT to it.");
+      W.push("<b>Personal use only.</b> Goods for sale are taxable at any value. List clearance excludes foods, cosmetics, health supplements, medicines, alcohol, tobacco and other restricted goods — those are taxed even below $150.");
+      W.push("<b>The $200 limit</b> applies only to US-origin goods sent by express consignment (KORUS FTA); EMS and mail stay at $150.");
+      if (!inp.personalUse) W.push("<b>Sale goods selected:</b> no exemption applies — duty and VAT are charged at any value.");
+      W.push("<b>Anti-splitting:</b> parcels from the same order or supplier can be aggregated for tax.");
+      W.push("<b>Over $2,000</b> or excluded goods need a general import declaration. Individual consumption tax (high-value bags, watches) is outside this calculator.");
+      W.push("<b>Not included:</b> individual consumption tax, education tax, liquor or tobacco taxes, FTA preference rates, the exchange rate.");
+    }
+    W.push("<b>Classify first.</b> The duty rate comes from your HS/HTS code — USITC HTS Search, EU TARIC, UK Trade Tariff, Korea Customs — not from this page.");
+    W.push("<b>Not customs, tax or legal advice.</b> Rules checked 19 December 2026; check the official notice before you import.");
+    $("watchList").innerHTML = W.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+  }
+
+  /* ---------- CTA recommendation ---------- */
+  function setRec(ids) {
+    ["prodTpc", "prodBoth", "prodFree10"].forEach(function (id) {
+      $(id).classList.toggle("rec", ids.indexOf(id) >= 0);
+    });
+  }
+  function renderCTA(inp, out) {
+    var r = out.res, msg, ids = ["prodTpc"];
+    var pressure = !!(out.contrib && (out.contrib.contribution < 0 || inp.retail < out.floor || out.perUnit >= 0.30 * inp.retail));
+    if (pressure) {
+      ids = ["prodTpc", "prodFree10"];
+      msg = "<b>Margin pressure.</b> Your floor is " + money(DEST[inp.dest].sym, out.floor) + " at a " + pctStr(inp.targetMargin) + " margin. Below it, every order pays you less — start with the $9 True Profit Calculator and send ten rows for the free audit.";
+    } else if (inp.dest === "US") {
+      if (r.addedAtBorder / (inp.goods || 1) >= 0.25 || inp.s232Rate > 0) {
+        ids = ["prodTpc", "prodBoth"];
+        msg = "<b>High duty stack.</b> Duty is now a cost you price for, not a fee you absorb — and the rate can change again. Use the $9 True Profit Calculator, or the $24 bundle for the month's payouts too.";
+      } else {
+        msg = "<b>There is no $800 line to split under.</b> Put the duty in the cost line before you re-price — the $9 True Profit Calculator takes landed cost as the product-cost line.";
+      }
+    } else if (inp.dest === "EU") {
+      if (r.dutyMode === "flat3") {
+        msg = "<b>€3 is per item type, not per parcel.</b> Put the duty in the product-cost line with the $9 True Profit Calculator — and read §4 of the guide for the item-type rule.";
+      } else {
+        ids = ["prodTpc", "prodBoth", "prodFree10"];
+        msg = "<b>Over €150 the normal tariff is back and the €2 handling fee stays.</b> The $9 True Profit Calculator prices it; the $24 bundle handles the month's payouts too.";
+      }
+    } else if (inp.dest === "UK") {
+      if (r.regime === "lvi_135") {
+        ids = ["prodFree10"];
+        msg = "<b>£135 still stands — until October 2028.</b> Read the guide and build the change into your next price list; the 10-row audit is free if you want a second pair of eyes.";
+      } else {
+        msg = "<b>Duty raises the VAT base too.</b> Put the full landed cost in the cost line — the $9 True Profit Calculator.";
+      }
+    } else {
+      if (r.exempt) {
+        ids = ["prodFree10"];
+        msg = "<b>Under the line today.</b> One cent over taxes the whole customs value — read §6 of the guide before your next order.";
+      } else {
+        msg = "<b>Over the line, duty and VAT apply to the whole customs value, shipping included.</b> Use the $9 True Profit Calculator; the Korean customs calculator is at /customs.html.";
+      }
+    }
+    setRec(ids);
+    $("ctaReco").innerHTML = msg;
+  }
+
+  /* ---------- summary bars ---------- */
+  function summaryLine(inp, out) {
+    var r = out.res, sym = DEST[inp.dest].sym;
+    if (inp.dest === "US") return "US · " + money(sym, inp.goods) + " goods → landed " + money(sym, out.landedCost);
+    if (inp.dest === "EU") {
+      var base = "EU · " + money(sym, inp.goods) + " · " + inp.itemTypes + " item type" + (inp.itemTypes === 1 ? "" : "s") + " → landed " + money(sym, out.landedCost);
+      if (r.vatAtCheckout > 0) base += " + " + money(sym, r.vatAtCheckout) + " VAT at checkout";
+      return base;
+    }
+    if (inp.dest === "UK") {
+      var b = "UK · " + money(sym, inp.goods) + " → landed " + money(sym, out.landedCost);
+      if (r.vatAtCheckout > 0) b += " + " + money(sym, r.vatAtCheckout) + " VAT at point of sale";
+      return b;
+    }
+    return "Korea · " + money(sym, inp.goods) + (r.exempt ? " → duty & VAT exempt" : " → taxed") + " · landed " + money(sym, out.landedCost);
+  }
+
+  function render() {
+    var inp = read();
+    var out = compute(inp);
+    var r = out.res, sym = DEST[inp.dest].sym;
+    $("sumLabel").textContent = DEST[inp.dest].label;
+    $("sumAmount").textContent = money(sym, out.landedCost);
+    var sub = "Goods " + money(sym, inp.goods) + " · " + inp.units + " unit" + (inp.units === 1 ? "" : "s") + " · " + (inp.dest === "US" ? "added at the border " : "border + fees ") + money(sym, r.addedAtBorder);
+    if (r.vatAtCheckout > 0) sub += " · + " + money(sym, r.vatAtCheckout) + " VAT at checkout = " + money(sym, out.totalAfterRec);
+    $("sumSub").textContent = sub;
+    var line = summaryLine(inp, out);
+    $("dbar").textContent = line;
+    $("mbarText").textContent = line;
+    renderA(inp, out);
+    renderB(inp, out);
+    renderC(inp, out);
+    renderD(inp, out);
+    renderE(inp, out);
+    renderF(inp, out);
+    renderCTA(inp, out);
+    window.__lastOut = out;
+  }
+
+  /* ---------- destination UI ---------- */
+  function updateDestUI(dest) {
+    ["US", "EU", "UK", "KR"].forEach(function (d) {
+      $("panel" + d).hidden = (d !== dest);
+    });
+    var D = DEST[dest];
+    $("routeTag").textContent = D.name;
+    ["curSym1", "curSym2", "curSym3", "curSym4", "curSym5", "curSym6", "curSym7"].forEach(function (id) { $(id).textContent = D.sym; });
+    $("curLabel1").textContent = "(" + D.cur + ")";
+    $("vatRecWrap").hidden = (dest === "US");
+    var hints = {
+      US: "From your HTS code (USITC HTS Search). Enter the MFN rate; Section 301 and Section 232 are added below.",
+      EU: "From EU TARIC. Only used above €150 — up to €150 the temporary flat €3/item duty applies instead.",
+      UK: "From the UK Trade Tariff. Only used above £135.",
+      KR: "From Korea Customs. With the basic rate, 10% VAT is added on top; simplified rate mode treats the rate as all-in."
+    };
+    $("dutyHint").textContent = hints[dest];
+  }
+
+  function onDestChange() {
+    var dest = currentDest();
+    updateDestUI(dest);
+    try { history.replaceState(null, "", "#" + dest.toLowerCase()); } catch (e) { }
+    render();
+  }
+
+  /* ---------- copy result as text ---------- */
+  function resultText() {
+    var inp = read(), out = compute(inp);
+    var r = out.res, sym = DEST[inp.dest].sym, D = DEST[inp.dest];
+    var lines = [];
+    lines.push("Landed Cost & De Minimis Calculator — rules checked 2026-12-19 — " + D.name);
+    lines.push("Goods " + money(sym, inp.goods) + " · freight " + money(sym, inp.freight) + " · insurance " + money(sym, inp.insurance) + " · duty rate " + pctStr(inp.dutyRate));
+    if (inp.dest === "US") {
+      lines.push("MFN duty " + money(sym, r.mfn) + " · Section 301 " + money(sym, r.s301) + " · Section 232 " + money(sym, r.s232) + " · duty " + money(sym, r.duty) + " · MPF/fee " + money(sym, r.mpf) + " · HMF " + money(sym, r.hmf));
+    } else if (inp.dest === "EU") {
+      lines.push("Duty " + money(sym, r.duty) + " · Union handling fee " + money(sym, r.uhf) + " · import VAT " + money(sym, r.importVat) + (r.vatAtCheckout > 0 ? " · VAT at checkout (IOSS) " + money(sym, r.vatAtCheckout) : ""));
+    } else if (inp.dest === "UK") {
+      lines.push("Duty " + money(sym, r.duty) + " · import VAT " + money(sym, r.importVat) + (r.vatAtCheckout > 0 ? " · UK VAT at the point of sale " + money(sym, r.vatAtCheckout) : ""));
+    } else {
+      lines.push("Threshold $" + r.threshold + " · " + (r.exempt ? "exempt" : "taxable") + " · duty " + money(sym, r.duty) + " · import VAT " + money(sym, r.importVat));
+    }
+    lines.push("Added at the border " + money(sym, r.addedAtBorder) + " · Landed cost " + money(sym, out.landedCost) + " · per unit " + money(sym, out.perUnit));
+    if (r.vatAtCheckout > 0) lines.push("VAT at checkout " + money(sym, r.vatAtCheckout) + " → total " + money(sym, out.totalAfterRec));
+    if (out.reclaim > 0) lines.push("Import VAT reclaimable " + money(sym, out.reclaim));
+    if (out.floor !== null) lines.push("Price floor " + money(sym, out.floor) + " for a " + pctStr(inp.targetMargin) + " margin at " + pctStr(inp.feeRate) + " fees; at " + money(sym, inp.retail) + " contribution " + money(sym, out.contrib.contribution) + " (" + out.contrib.marginPct.toFixed(2) + "%)");
+    lines.push("Not customs, tax or legal advice. https://no-office-work.github.io/landed-cost.html");
+    return lines.join("\n");
+  }
+
+  function copyResult() {
+    var text = resultText();
+    function done() { toast("Copied to clipboard"); $("sr-live").textContent = "Result copied"; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else { fallbackCopy(text, done); }
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { toast("Long-press to copy"); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- reset ---------- */
+  var defaults = null;
+  function snapshot() {
+    var snap = {};
+    document.querySelectorAll("#inputCard input, #inputCard select, .destseg input").forEach(function (el) {
+      if (el.type === "radio") { if (el.checked) snap[el.name] = el.value; }
+      else if (el.type === "checkbox") snap[el.id] = el.checked;
+      else snap[el.id] = el.value;
+    });
+    return snap;
+  }
+  function resetAll() {
+    if (!defaults) return;
+    document.querySelectorAll("#inputCard input, #inputCard select, .destseg input").forEach(function (el) {
+      if (el.type === "radio") el.checked = (el.value === defaults[el.name]);
+      else if (el.type === "checkbox") el.checked = !!defaults[el.id];
+      else el.value = defaults[el.id];
+    });
+    var dest = currentDest();
+    updateDestUI(dest);
+    try { history.replaceState(null, "", "#" + dest.toLowerCase()); } catch (e) { }
+    cliffSeen = false; floorSeen = false;
+    render();
+  }
+
+  /* ---------- wire ---------- */
+  function wire() {
+    document.querySelectorAll("#inputCard input, #inputCard select, .destseg input").forEach(function (el) {
+      var ev = (el.tagName === "SELECT" || el.type === "checkbox" || el.type === "radio") ? "change" : "input";
+      el.addEventListener(ev, function () {
+        if (el.name === "dest") { onDestChange(); return; }
+        render();
+      });
+    });
+    $("resetBtn").addEventListener("click", resetAll);
+    $("copyBtn").addEventListener("click", copyResult);
+    $("copyBtn2").addEventListener("click", copyResult);
+    $("printBtn").addEventListener("click", function () { window.print(); });
+    $("printBtn2").addEventListener("click", function () { window.print(); });
+  }
+
+  function init() {
+    defaults = snapshot();
+    var h = (location.hash || "").replace("#", "").toUpperCase();
+    if (["US", "EU", "UK", "KR"].indexOf(h) >= 0) {
+      var radio = document.querySelector('input[name="dest"][value="' + h + '"]');
+      if (radio) radio.checked = true;
+    }
+    updateDestUI(currentDest());
+    wire();
+    render();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

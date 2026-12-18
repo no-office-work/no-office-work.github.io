@@ -59,6 +59,10 @@ https://no-office-work.github.io/customs.html
 2026년 공급대가를 넣으면 2027년 7월 1일 일반과세 전환 여부를 판정하고, 2027-01-25·2027-07-26·2028-01-25 세 번의 신고 세액과 재고매입세액, 손익분기 매입률을 계산합니다. 회원가입 없고 입력값은 저장·전송하지 않습니다.
 https://no-office-work.github.io/vat-type.html
 
+**⑩ English — Landed Cost & De Minimis Calculator (US · EU · UK · Korea)**
+영문 무료 계산기입니다. 상품가·운임·관세율을 넣으면 미국(Section 301·FY2027 MPF/HMF)·EU(€3/품목·€2 UHF·IOSS VAT)·영국(£135)·한국($150/$200) 규정으로 관세·수입 부가세·landed cost·가격 하한을 계산합니다. 회원가입 없고 입력값은 저장·전송하지 않습니다.
+https://no-office-work.github.io/landed-cost.html
+
 ## 택배비 청구서, 스스로 점검하는 무료 가이드 4편
 
 택배비·물류 진단 상품은 운영하지 않습니다. 청구서 구조를 이해하고 직접 점검하실 수 있게 정리한 무료 글만 남겨 두었습니다.
