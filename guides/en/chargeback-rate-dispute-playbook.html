@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>Chargeback rate 2026 — Visa VAMP, Mastercard ECM and the dispute file</title>
+<meta name="description" content="How Visa and Mastercard really calculate a chargeback rate, the 2026 thresholds (VAMP, ECM, HECM), what one dispute costs, and the evidence file to keep.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/en/chargeback-rate-dispute-playbook.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="no-office-work">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Chargeback rate 2026 — what Visa and Mastercard actually measure">
+<meta property="og:description" content="Visa VAMP starts at 0.5% and 5 events. Mastercard ECM at 100 chargebacks and 1.5% — this month's chargebacks over last month's sales. The arithmetic, the 2026 thresholds and the evidence file.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/en/chargeback-rate-dispute-playbook.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chargeback rate 2026 — Visa VAMP, Mastercard ECM, the dispute file">
+<meta name="twitter:description" content="The threshold arithmetic, what one dispute really costs, Compelling Evidence 3.0 and the 8-item evidence file.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="../guide.css">
+<style>
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","DejaVu Sans",sans-serif;word-break:normal}
+pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono",monospace}
+pre code{background:none!important;border:0!important;padding:0!important;color:inherit!important}
+.tag.v{background:#221830;color:#c084fc;border-color:#4a2f63}
+.tag.t{background:#102522;color:#5eead4;border-color:#2a5b52}
+.key{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
+  padding:2px 7px;border-radius:6px;border:1px solid var(--line2,#2f3843);background:#1a2129;color:#d5dbe2;white-space:nowrap}
+/* Free 10-row audit — conversion banner */
+.f10bar{border:1px solid rgba(74,222,128,.28);background:linear-gradient(120deg,rgba(74,222,128,.10),#141a20);border-radius:12px;padding:14px 16px;margin:18px 0 22px}
+.f10bar p{font-size:13.5px;line-height:1.65;color:#c8e7d3;margin:0 0 11px}
+.f10bar p:last-child{margin-bottom:0}
+.f10bar b{font-weight:800;color:#eaf7ef}
+.f10bar-b{display:flex;gap:8px;flex-wrap:wrap}
+.f10bar .btn{padding:10px 15px;font-size:13px}
+@media(max-width:560px){.f10bar-b .btn{flex:1 1 100%;justify-content:center}.cta .btns .btn{flex:1 1 100%;justify-content:center}}
+/* 400px 이하: 내비 CTA 와 숫자 열이 화면을 넘지 않게 (2026-12-15) */
+@media screen and (max-width:400px){
+  .navin{padding:11px 12px;gap:10px}
+  .logo{font-size:14px}
+  .navcta{padding:7px 10px;font-size:12px}
+  .tablewrap td.num,.tablewrap th.num{white-space:normal}
+}
+/* 340px 이하(구형 소형 화면): 3열 표를 고정 배치로 접어 가로스크롤을 없앤다 */
+@media screen and (max-width:340px){
+  .tablewrap table{font-size:11px;table-layout:fixed}
+  .tablewrap th,.tablewrap td{padding:6px 5px;overflow-wrap:anywhere;word-break:break-word}
+  .key{font-size:10px;padding:1px 4px;white-space:normal}
+}
+@media print{.tag.v,.tag.t{background:#fff!important;color:#0b1220!important;border-color:#cfd8e3!important}.f10bar{background:#fff!important;border-color:#cdeee9!important}.f10bar p,.f10bar b{color:#134e4a!important}.key{background:#fff;color:#0b1220;border-color:#cfd8e3}}
+/* 2026-12-18 신규 EN 가이드 — 360px에서도 표 안 가로스크롤 0 */
+@media screen and (max-width:380px){
+  .tablewrap table{table-layout:fixed}
+  .tablewrap th,.tablewrap td{overflow-wrap:anywhere;word-break:break-word}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Chargeback rate 2026 — Visa VAMP, Mastercard ECM and the dispute file",
+      "description": "How Visa and Mastercard calculate a chargeback rate, the 2026 monitoring thresholds (Visa VAMP, Mastercard ECM/HECM, PayPal), what one dispute costs, Compelling Evidence 3.0 and the evidence file.",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "en-US",
+      "author": {
+        "@type": "Organization",
+        "name": "no-office-work",
+        "url": "https://no-office-work.github.io/en.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "no-office-work",
+        "url": "https://no-office-work.github.io/en.html"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/en/chargeback-rate-dispute-playbook.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a chargeback rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a count of chargebacks divided by a count of transactions. Visa (VAMP) divides disputes plus early fraud warnings by captured payments in the same month; Mastercard divides this month's chargebacks by last month's captured payments; PayPal divides disputed amount by net sales over the previous three calendar months."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Did Visa retire VDMP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Visa retired its Dispute Monitoring Program and Fraud Monitoring Program on 31 March 2025, and VAMP took effect on 1 April 2025. For 2026 the excessive threshold is 1.5% and 1,500 events in Asia Pacific, Canada, Europe, the US and Latin America (2.2% and 150 events in CEMEA), and the non-compliant tier starts at 0.5% and five events. Confirm the current figures with your acquirer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "If I win the dispute, does it come off my rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Both networks count the chargeback regardless of outcome, and Mastercard counts it even if the order was refunded. Only prevention — pre-dispute refunds and, on Visa, Compelling Evidence 3.0 — keeps events out of the count."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the most useful evidence for a chargeback?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the reason. For \"item not received\", tracking with delivery confirmation. For fraud (10.4), prior undisputed orders on the same card plus matching IP or device data (Compelling Evidence 3.0). For \"not as described\", the listing exactly as it stood on the order date and your messages with the buyer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which fees do I get back if I win?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stripe keeps the $15 dispute received fee and returns the $15 countered fee on a win. PayPal does not charge its $15 Standard Dispute Fee on disputes decided in your favour, but the $20 card chargeback fee stays, and the $30 high-volume fee is never refunded. The original processing fee is normally not returned."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do I have to respond?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Etsy asks sellers to reply within five calendar days of its request. PayPal gives 10 days (3 days for high-volume-tier sellers). Stripe shows the network's response deadline on the dispute in your dashboard."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a refund prevent a chargeback?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if it happens before the buyer files, or before the dispute reaches the network. Mastercard counts a chargeback even if the order was refunded, but Visa excludes disputes resolved through pre-dispute products from the VAMP count. On Etsy a buyer gets one route: a case or a chargeback, not both."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do early fraud warnings count as chargebacks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For Visa VAMP, yes. TC40 early fraud warnings are added to TC15 disputes in the VAMP count, and a payment that appears in both is counted twice. They never show up as a chargeback in your dashboard."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I reduce the rate fastest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stop the events that would enter the count: refund before a dispute through pre-dispute alerts, answer every dispute in time, and get a recognisable statement descriptor in place. Every event avoided is one you do not have to win later."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this legal or financial advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is an operational procedure based on published network and processor rules checked on 2026-12-18; thresholds differ by region and change, and your acquirer's notice is the authority."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "English guides",
+      "item": "https://no-office-work.github.io/guides/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Chargebacks & disputes",
+      "item": "https://no-office-work.github.io/guides/en/chargeback-rate-dispute-playbook.html"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="../../en.html"><span class="sq">n</span> no-office-work</a>
+    <div class="navlinks">
+      <a href="../../en.html#how">How it works</a>
+      <a href="../../en.html#demo">Try it</a>
+      <a href="../../en.html#free10" data-goatcounter-click="guide-en-chargeback/free10-nav" data-goatcounter-title="Free 10-row payout audit">Free audit</a>
+      <a href="../../en.html#pricing" data-goatcounter-click="guide-en-chargeback/pricing-nav" data-goatcounter-title="Pricing — $9 / $19 / $24">Pricing</a>
+      <a href="./" class="on">Guides</a>
+    </div>
+    <a class="navcta" href="../../en.html#free10" data-goatcounter-click="guide-en-chargeback/free10-navcta" data-goatcounter-title="Free 10-row payout audit">Free 10-row audit</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="../../en.html">Home</a><span>›</span><a href="./">Guides</a><span>›</span>Chargebacks &amp; disputes</div>
+    <div class="eyebrow" style="margin-top:12px">Field guide · Chargebacks and disputes</div>
+    <h1>Your chargeback rate is 0.6%.<br>That is enough to get monitored.</h1>
+    <p class="lead">
+      Visa's acquirer monitoring program (VAMP) puts an account into its non-compliant tier at a <b>0.5% ratio
+      and just five disputes or fraud reports in a month</b>. Mastercard pairs a count with a rate too —
+      <b>100 chargebacks and 1.5%</b> — and divides this month's chargebacks by <em>last month's</em>
+      transactions. This is how both programs do the arithmetic in 2026, what one lost dispute really costs,
+      and the evidence file to keep before you need it.
+    </p>
+    <div class="meta">
+      <span>✓ Thresholds checked 2026-12-18 (US)</span>
+      <span>✓ Visa VAMP · Mastercard ECM/HECM · PayPal</span>
+      <span>✓ About 12 minutes</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="f10bar">
+      <p><b>Free before you pay.</b> Take the first ten lines of your order export and of your payout or deposit
+        export — header row included, names, emails and addresses deleted — and email them. One page comes back:
+        which rows do not match, by how much, and the likely reason. One audit per business, usually within one
+        business day.</p>
+      <div class="f10bar-b">
+        <a class="btn p" href="../../en.html#free10" data-goatcounter-click="guide-en-chargeback/free10-top" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+        <a class="btn s" href="../../en.html#pricing" data-goatcounter-click="guide-en-chargeback/pricing-top" data-goatcounter-title="Workbooks — $9 / $19 / $24">Workbooks — $9 / $19 / $24</a>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>The short version</b>
+      ① A chargeback rate is <strong>a count divided by a count</strong>. Visa divides (disputes + early fraud warnings) by card-not-present payments in the <em>same</em> month; Mastercard divides <em>this</em> month's chargebacks by <em>last</em> month's captured payments. Amounts are in neither ratio.<br>
+      ② Both networks need <strong>a count floor and a ratio together</strong> — but the floor is small at the bottom: Visa's non-compliant tier starts at 5 events and 0.5%; Mastercard's ECM at 100 chargebacks and 1.5%; PayPal's high-volume fee at a 1.5% dispute rate with over 100 sales.<br>
+      ③ <strong>Winning a dispute does not remove it from the ratio.</strong> Only prevention and, on Visa, qualifying exclusions (pre-dispute refunds and Compelling Evidence 3.0) keep events out. Build the evidence file before the first dispute, not after it.
+    </div>
+
+    <h2 id="toc" style="margin-top:26px">Contents</h2>
+    <ul class="toc">
+      <li><a href="#cost">1. What one chargeback actually costs</a></li>
+      <li><a href="#formula">2. The chargeback rate formula the networks use</a></li>
+      <li><a href="#thresholds">3. The 2026 thresholds — Visa VAMP, Mastercard ECM/HECM, PayPal</a></li>
+      <li><a href="#example">4. Worked example — a store with 4,900 payments</a></li>
+      <li><a href="#refund-fight">5. Refund or fight? The decision in one table</a></li>
+      <li><a href="#evidence">6. The evidence file — what to keep on every order</a></li>
+      <li><a href="#ce3">7. Compelling Evidence 3.0 — the 2026 rules</a></li>
+      <li><a href="#prevent">8. Five ways to prevent the next one</a></li>
+      <li><a href="#review">9. The month-end chargeback review (10 steps)</a></li>
+      <li><a href="#faq">10. Questions</a></li>
+      <li><a href="#source">Sources</a></li>
+    </ul>
+
+    <h2 id="cost">1. What one chargeback actually costs</h2>
+    <p>
+      A chargeback is not a refund with a different name. A refund is you giving the sale back. A chargeback is the
+      buyer's bank taking it back — plus a fee, plus a count in the network's monthly statistics, and usually with
+      the product already out the door.
+    </p>
+    <p>One $60 order, compared two ways (fictional order; card rate 2.9% + $0.30, dispute fee $15 as at Stripe's US standard pricing):</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Line</th><th>A good order</th><th>A lost chargeback</th></tr></thead>
+        <tbody>
+          <tr><td>Sale</td><td>$60.00</td><td>$60.00 reversed (debited back)</td></tr>
+          <tr><td>Card processing / dispute fee</td><td>−$2.04</td><td>−$15.00 dispute fee (the original processing fee is not returned)</td></tr>
+          <tr><td>Product and postage you already paid</td><td>−$22.00</td><td>−$22.00</td></tr>
+          <tr><td><b>Result on this order</b></td><td><b>+$35.96</b></td><td><b>−$39.04</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The swing is <b>$75.00</b> — the $60 sale reversed plus the $15 dispute fee. At $35.96 contribution per good
+      order, you need <b>three more $60 orders</b> just to get back to where you were.
+    </p>
+    <h3>Who charges what (US standard pricing, checked 2026-11-04 to 2026-12-18)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Provider</th><th>Fee when a dispute arrives</th><th>Returned if you win?</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Stripe</b></td>
+            <td>$15 dispute received fee</td>
+            <td>No (unless your contract says otherwise)</td>
+            <td>$15 dispute countered fee if you submit evidence; that one is returned on a win. Smart Disputes takes 30% of the disputed amount on each win.</td>
+          </tr>
+          <tr>
+            <td><b>PayPal</b> — payments through a PayPal account or guest checkout</td>
+            <td>$15 Standard Dispute Fee</td>
+            <td>Not charged on disputes decided in your favour</td>
+            <td><b>$30 High Volume Dispute Fee</b> if your dispute rate is 1.5% or more and you had &gt;100 sales in the previous 3 full calendar months</td>
+          </tr>
+          <tr>
+            <td><b>PayPal</b> — card processed directly (unbranded)</td>
+            <td>$20 chargeback fee</td>
+            <td>No — charged whether or not the buyer succeeds</td>
+            <td>Seller Protection can waive it when its requirements are met</td>
+          </tr>
+          <tr>
+            <td><b>Etsy</b></td>
+            <td>No published per-chargeback fee; Etsy answers the bank for you and <b>may recoup the disputed amount from your Payment account</b></td>
+            <td>Depends on the case</td>
+            <td>Etsy's Payments Policy asks sellers to provide requested information <b>within five calendar days</b> of Etsy's request. Etsy is typically given 30–45 days to respond to the bank. Once a chargeback is filed, Etsy cannot refund the order.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><b>Where the fee lands is not the same everywhere.</b> Stripe, Shopify Payments, Wix Payments and WooPayments debit on the day the dispute arrives; PayPal's $20 card fee and Etsy's recoup land on the outcome.</li>
+      <li><b>A refund is the cheaper exit only before a dispute exists.</b> After a chargeback is filed, the fee runs whichever way you go.</li>
+      <li><b>These are US standard prices.</b> UK, euro-area, Canadian and Australian fees differ — Stripe, for example, lists £20 / €20 / CAD 15 / AUD 25 per dispute. Your own processor's pricing page is the authority.</li>
+    </ul>
+
+    <h2 id="formula">2. The chargeback rate formula the networks use</h2>
+    <p>There is no single "chargeback rate". There are four, and the programs only use three of them.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Rate</th><th>Formula</th><th>Period</th><th>Used by</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Visa VAMP ratio</b></td>
+            <td>(Visa disputes TC15 + early fraud warnings TC40 − exclusions) ÷ (captured Visa payments) × 100</td>
+            <td>Same calendar month; Visa reviews the previous month</td>
+            <td>Visa Acquirer Monitoring Program</td>
+          </tr>
+          <tr>
+            <td><b>Mastercard chargeback rate</b></td>
+            <td>(Mastercard chargebacks raised this month) ÷ (captured Mastercard payments <b>in the preceding month</b>) × 100</td>
+            <td>Two different months</td>
+            <td>Mastercard Excessive Chargeback Program</td>
+          </tr>
+          <tr>
+            <td><b>PayPal dispute rate</b></td>
+            <td>(total disputed amount: item-not-received and not-as-described claims filed with PayPal or the buyer's bank/card issuer) ÷ (total net sales) × 100</td>
+            <td>Previous 3 calendar months</td>
+            <td>PayPal High Volume Dispute Fee tier</td>
+          </tr>
+          <tr>
+            <td>Value rate (internal)</td>
+            <td>(disputed value) ÷ (sales value) × 100</td>
+            <td>Any</td>
+            <td>Your own margin analysis — not a network threshold</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Three details decide whether your own spreadsheet matches the network's:</p>
+    <ul>
+      <li><b>Visa counts a payment twice</b> if it appears in both a TC40 early fraud warning and a TC15 dispute. Stripe's own documentation says so. Visa also excludes disputes resolved through pre-dispute products (for example Stripe's dispute prevention) and TC40 fraud reports that qualified for Compelling Evidence 3.0.</li>
+      <li><b>Mastercard counts the chargeback regardless of outcome</b> — won, lost, or the order already refunded. And because the denominator is <em>last</em> month's captured payments, a soft month raises this month's rate, and a growth month hides it.</li>
+      <li><b>PayPal is the only one of the three that measures value</b>, not count: a $12 item and a $240 item count differently, and unauthorized-transaction and billing-error claims are excluded from the calculation.</li>
+    </ul>
+
+    <h2 id="thresholds">3. The 2026 thresholds — Visa VAMP, Mastercard ECM/HECM, PayPal</h2>
+    <h3>Visa — VAMP (Visa Acquirer Monitoring Program)</h3>
+    <p>
+      Visa retired the old dispute and fraud programs (VDMP, VFMP) on <b>31 March 2025</b>; VAMP took effect on
+      <b>1 April 2025</b>. For 2026 the Visa monitoring thresholds for disputes and fraud are:
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Criteria</th><th>Non-compliant</th><th>Excessive</th></tr></thead>
+        <tbody>
+          <tr><td>VAMP count (disputes + fraud reports)</td><td><b>5</b></td><td><b>1,500</b> a month in AP, Canada, Europe, US and LAC · <b>150</b> in CEMEA</td></tr>
+          <tr><td>VAMP ratio</td><td><b>0.5%</b></td><td><b>1.5%</b> in AP, Canada, Europe, US and LAC · <b>2.2%</b> in CEMEA</td></tr>
+          <tr><td>VAMP volume</td><td>—</td><td>$75,000 in CEMEA only</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>Visa may assess fees to merchants above the <b>non-compliant</b> line, and assesses fees above the <b>excessive</b> line; Stripe notifies the account when a network fee is passed on.</li>
+      <li>The excessive ratio for <b>Asia Pacific, Canada, Europe and the US was cut from 2.2% to 1.5% on 1 April 2026</b> (LAC was already at 1.5%; CEMEA stays at 2.2%) — Visa's VAMP fact sheet, Checkout.com's summary and Stripe's docs, checked 2026-12-18.</li>
+      <li><b>From October 2026</b>, Visa also runs the <b>Merchant Elevated Risk Program (MERP)</b> in Asia Pacific: an early-stage program for low-volume businesses, with unpublished thresholds, and consequences that include <b>backdated fraud disputes</b> and possible account closure. A brand-new store does not need to hit 1,500 events to feel Visa.</li>
+      <li>Acquirers have their own, much lower line (a portfolio "Above Standard" from 0.5%, "Excessive" from 0.7%) and may pass requirements down to you.</li>
+    </ul>
+
+    <h3>Mastercard — Excessive Chargeback Program (ECM / HECM)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Tier</th><th>Chargebacks in the month</th><th>Chargeback rate</th><th>Fine schedule (Stripe)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>ECM</b> — Excessive Chargeback Merchant</td>
+            <td><b>100–299</b></td>
+            <td><b>1.5%–2.99%</b></td>
+            <td>Month 1 $0 · 2–3 $1,000 · 4–6 $5,000 · 7–11 $25,000 · 12–18 $50,000 · 19+ $100,000</td>
+          </tr>
+          <tr>
+            <td><b>HECM</b> — High Excessive Chargeback Merchant</td>
+            <td><b>300+</b></td>
+            <td><b>3.00%+</b></td>
+            <td>Month 1 $0 · 2 $1,000 · 3 $2,000 · 4–6 $10,000 · 7–11 $50,000 · 12–18 $100,000 · 19+ $200,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>From month 4, an <b>issuer recovery assessment</b> adds <b>$5 per chargeback over 300</b>.</li>
+      <li>Mastercard removes an account after <b>three consecutive months</b> below the threshold (HECM can drop to ECM).</li>
+      <li>Mastercard also runs a separate <b>Excessive Fraud Merchant (EFM)</b> program: it bites at 1,000+ e-commerce Mastercard payments, net fraud volume above $50,000 (15,000 AUD for Australia), a fraud chargeback rate above 0.50% (0.20% for Australia), and <b>a low 3-D Secure share</b> (≤10% of Mastercard payments in non-regulated countries, ≤50% in regulated ones).</li>
+    </ul>
+
+    <h3>PayPal</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Threshold</th><th>Consequence</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Dispute rate <b>1.5% or more</b> and <b>more than 100 sales</b> in the previous 3 full calendar months</td>
+            <td><b>High Volume Dispute Fee $30</b> per dispute (instead of $15); possible loss of Seller Protection eligibility; response time cut to <b>3 days</b> instead of 10</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      The Standard Dispute Fee is not charged on cases decided in the seller's favour, cases resolved directly with
+      the buyer, claims filed as an unauthorized transaction, cases eligible for Seller Protection, or claims whose
+      transaction value is less than twice the Standard Dispute Fee.
+    </p>
+
+    <h2 id="example">4. Worked example — a store with 4,900 payments</h2>
+    <p>November 2026, fictional store, US processor:</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Metric</th><th>Number</th><th>Rate</th><th>Against the line</th></tr></thead>
+        <tbody>
+          <tr><td>Visa captured payments, November</td><td>4,900</td><td>—</td><td>—</td></tr>
+          <tr><td>Visa disputes (TC15), November</td><td>18</td><td>—</td><td>—</td></tr>
+          <tr><td>Visa early fraud warnings (TC40), November</td><td>12</td><td>—</td><td>—</td></tr>
+          <tr><td><b>VAMP count</b></td><td><b>30</b></td><td><b>0.61%</b> (30 ÷ 4,900)</td><td>Above <b>non-compliant</b> (5 events and 0.5%). Below excessive (1,500 events).</td></tr>
+          <tr><td>Mastercard chargebacks raised, November</td><td>24</td><td><b>0.57%</b> (24 ÷ 4,200 October payments)</td><td>Below ECM (needs <b>100</b> chargebacks).</td></tr>
+          <tr><td>Mastercard captured payments, October</td><td>4,200</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>What moves the needle:</p>
+    <ul>
+      <li><b>Visa is one dispute away from nothing and a handful away from everything.</b> With 4,900 payments, the 0.5% line sits at <b>25 events</b> (25 ÷ 4,900 = 0.51%). The store was at 30 before it noticed.</li>
+      <li><b>Mastercard's count floor dominates at this size.</b> Even 100 chargebacks on 4,200 payments would be 2.38% — straight into ECM. But if October's payments had been 10,000, the same 100 chargebacks would be 1.0%, below the ratio. Same behaviour, different denominator month.</li>
+      <li><b>The 18 disputes and 12 fraud reports that count against Visa are 5× the count of resolved cases</b> a small store typically watches; the early fraud warnings (TC40) never appear as a chargeback at all, yet they count.</li>
+    </ul>
+
+    <h2 id="refund-fight">5. Refund or fight? The decision in one table</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Situation</th><th>Better move</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Item not received; tracking shows <b>delivered</b></td><td><b>Fight</b> — upload tracking + delivery confirmation</td><td>The strongest file there is; non-delivery disputes are usually winnable with proof of delivery</td></tr>
+          <tr><td>Item not received; no tracking scan or delivered to a different address</td><td><b>Refund</b> (and claim with the carrier)</td><td>Without delivery evidence the dispute is lost, and the fee is spent either way</td></tr>
+          <tr><td>Buyer says <b>"I don't recognise this charge"</b> and your statement descriptor is a website URL or initials</td><td>Fix the descriptor, then <b>fight</b> with the order + account history</td><td>Most of these are a descriptor problem; the bank sees a name it can't place</td></tr>
+          <tr><td><b>Digital order</b>; buyer says unauthorized, but has two prior undisputed orders on the same card 120–365 days earlier</td><td><b>Fight with Compelling Evidence 3.0</b></td><td>Two prior orders plus matching IP or device data is Visa's route to invalidate a 10.4 fraud dispute</td></tr>
+          <tr><td>Order value at or below the dispute fee ($15–$20), evidence thin</td><td><b>Refund before a dispute is filed</b></td><td>A refund costs the sale; a chargeback costs the sale + $15–$20 + a count in the ratio</td></tr>
+          <tr><td>Buyer threatens a chargeback in a message and asks for a refund</td><td><b>Refund immediately</b></td><td>The message is a warning, not a dispute. A refund on Etsy closes the case route; the buyer gets one route, not both</td></tr>
+          <tr><td>Repeated disputes on the same listing ("not as described")</td><td><b>Fix the listing, then fight only the clear ones</b></td><td>The file will show your own words; the second dispute will read the same</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Rule of thumb: fight when the disputed amount is <b>at least 3× the dispute fee</b> and the reason is one you
+      have hard evidence for (delivered, or documented prior use). Refund when the evidence is missing — a $60 refund
+      is cheaper than a $75 swing.
+    </p>
+
+    <h2 id="evidence">6. The evidence file — what to keep on every order</h2>
+    <p>
+      Keep these eight items per order; the file is assembled automatically if you know where each field lives
+      before the first dispute arrives.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Item</th><th>Where it comes from</th><th>Answers</th></tr></thead>
+        <tbody>
+          <tr><td>1. Order ID, date, amount, currency, item description</td><td>Order export / dashboard</td><td>All</td></tr>
+          <tr><td>2. Buyer's account / login ID and email at purchase</td><td>Store account record</td><td>Fraud, "not me"</td></tr>
+          <tr><td>3. <b>IP address and device fingerprint at checkout</b> (IP in clear text; device fingerprint may be hashed)</td><td>Payment gateway / Stripe Radar / Shopify risk</td><td>Fraud, CE 3.0</td></tr>
+          <tr><td>4. Full shipping address <em>as entered</em>, and AVS/CVV result</td><td>Checkout record</td><td>Fraud, "not as described"</td></tr>
+          <tr><td>5. Carrier, tracking number, delivery confirmation (date/time, signature)</td><td>Carrier scan / postage label</td><td>"Not received"</td></tr>
+          <tr><td>6. Listing snapshot on the date of sale (title, photos, description)</td><td>Screenshot or archived page</td><td>"Not as described"</td></tr>
+          <tr><td>7. Buyer messages and the refund/return policy they saw</td><td>Inbox, checkout policy</td><td>"Not as described", "unauthorized"</td></tr>
+          <tr><td>8. Prior undisputed orders on the same card or token</td><td>Order history, gateway</td><td>Visa CE 3.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      <b>How long to keep it:</b> at least <b>180 days</b> for delivery and messages, and <b>13 months</b> for
+      IP/device and order history — the CE 3.0 window reaches back 365 days before the dispute.
+    </p>
+
+    <h2 id="ce3">7. Compelling Evidence 3.0 — the 2026 rules</h2>
+    <p>
+      For a Visa fraud dispute with reason code <b>10.4</b>, Visa lets your acquirer submit "compelling evidence" that
+      the cardholder did make the purchase, based on their own undisputed history. It is the one place where your
+      order history is worth more than your delivery proof.
+    </p>
+    <p><b>As of 24 October 2026, the rules are:</b></p>
+    <ul>
+      <li><b>Two prior transactions</b> on the <b>same card or a linked credential (such as a token)</b>, not disputed and with no active fraud report. Since 24 October 2026 they may come from <b>one or more merchants</b>, but only from transaction data your acquirer itself processed.</li>
+      <li>Each prior transaction was processed <b>more than 120 days and no more than 365 days</b> before the dispute was submitted. (Measure from the dispute, not from the purchase.)</li>
+      <li>You supply a <b>product description</b> for the disputed transaction and for both prior ones.</li>
+      <li><b>Two data elements match</b> across all three transactions, and <b>one must be an anchor</b>: the cardholder's public <b>IP address</b> or a <b>device ID / device fingerprint</b>. The second can be a <b>login ID</b>, the <b>full delivery address</b>, or the other of IP and device.</li>
+      <li><b>Device ID and device fingerprint count as "similar elements"</b> — you can use one, never both together. A store-pickup location is not a delivery address. Checkout email or phone alone does not count unless it authenticated the customer. Proxy IPs don't count.</li>
+      <li>The acquirer submits it; the deadline sits inside the network's dispute response window (Visa pre-arbitration: 30 calendar days from the dispute processing date).</li>
+      <li>A fraud report that qualifies for CE 3.0 is <b>also taken out of your VAMP count</b> (Stripe docs). A prior transaction that later picks up a delayed fraud report is spoiled — check before you choose which two to use.</li>
+    </ul>
+    <p>
+      Ask your processor what data it can actually submit before you rely on CE 3.0; the cross-merchant change helps
+      only inside the data your acquirer holds.
+    </p>
+
+    <h2 id="prevent">8. Five ways to prevent the next one</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Move</th><th>What it does</th><th>The number to watch</th></tr></thead>
+        <tbody>
+          <tr><td><b>Clear statement descriptor</b> (a name the buyer recognises and a phone number)</td><td>Kills "I don't recognise this" disputes before they are filed</td><td>Check your descriptor in the bank statement preview</td></tr>
+          <tr><td><b>3-D Secure on first orders and high-risk carts</b></td><td>Shifts fraud liability on authenticated Visa payments; a low 3DS share is also one of Mastercard EFM's tests</td><td>3DS share: Mastercard EFM applies below 10% (non-regulated) / 50% (regulated) of Mastercard payments</td></tr>
+          <tr><td><b>Tracking and delivery confirmation on every parcel</b></td><td>Wins almost every "not received" dispute; Etsy recommends labels bought on Etsy with tracking</td><td>% of orders with a delivery scan (aim for 100%)</td></tr>
+          <tr><td><b>Pre-dispute alerts (Ethoca, Verifi/RDR) and fast refunds</b></td><td>A refund before the dispute keeps the event out of Visa's VAMP count (disputes resolved through pre-dispute products are excluded)</td><td>Disputes stopped pre-dispute per month</td></tr>
+          <tr><td><b>Reply inside the deadline</b></td><td>Etsy: five calendar days from Etsy's request. PayPal: 10 days (3 days in the high-volume tier). Stripe: the deadline shown on the dispute</td><td>Days to respond — set a same-day rule</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      And one negative rule: <b>don't switch off 3DS or auto-approve everything to chase conversion.</b> One point of
+      conversion is cheap; a 1.5% VAMP ratio and a year of fines is not.
+    </p>
+
+    <h2 id="review">9. The month-end chargeback review (10 steps)</h2>
+    <ol>
+      <li><b>Freeze the month the way the network does.</b> Visa: payments captured and events received in the same calendar month. Mastercard: this month's chargebacks over <em>last</em> month's captured payments.</li>
+      <li><b>Export disputes and early fraud warnings</b> from your gateway, filtered by card network and by the month the network received them (not the order date).</li>
+      <li><b>Add TC40 early fraud warnings</b> to the Visa side — and count a payment twice if it is in both TC40 and TC15.</li>
+      <li><b>Subtract only what Visa excludes</b>: disputes resolved through pre-dispute products, and TC40s that qualified for CE 3.0.</li>
+      <li><b>Calculate the VAMP count and ratio</b> — compare against 5 events / 0.5% (non-compliant) and 1,500 / 1.5% (excessive; 150 / 2.2% in CEMEA).</li>
+      <li><b>Calculate the Mastercard rate and count</b> — this month's chargebacks ÷ last month's captured payments; compare against 100 / 1.5% (ECM) and 300 / 3% (HECM).</li>
+      <li><b>Calculate the PayPal dispute rate by amount</b> over the previous 3 calendar months; compare against 1.5% with &gt;100 sales.</li>
+      <li><b>Write down the value rate</b> (disputed value ÷ sales) for your own margin.</li>
+      <li><b>Log every dispute</b>: reason code, amount, outcome, refund-or-fight, fee paid, fee returned.</li>
+      <li><b>Set alerts at half the program limit</b> and pick one prevention move for next month.</li>
+    </ol>
+
+    <div class="f10bar">
+      <p><b>Do it on ten rows first.</b> Before you spend that first evening on a dispute spreadsheet, pull the first ten lines of both exports — header row included, names removed — and send them. One page comes back: which rows do not match, by how much, and the likely reason. Free, one audit per business, usually within one business day.</p>
+      <div class="f10bar-b">
+        <a class="btn p" href="../../en.html#free10" data-goatcounter-click="guide-en-chargeback/free10-mid" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+        <a class="btn s" href="../../en.html#demo" data-goatcounter-click="guide-en-chargeback/demo-mid" data-goatcounter-title="Try the reconciler in your browser">Or run the demo in your browser</a>
+      </div>
+    </div>
+
+    <div class="rgrid" style="margin-bottom:18px">
+      <a class="rcard" href="seller-cash-conversion-cycle.html" data-goatcounter-click="guide-en-chargeback/cashcycle-tools" data-goatcounter-title="Cash conversion cycle for marketplace sellers"><div class="k">Next</div><div class="t">A dispute debit is a cash event too — the seller cash conversion cycle</div></a>
+      <a class="rcard" href="etsy-shopify-payout-reconciliation.html" data-goatcounter-click="guide-en-chargeback/etsy-tools" data-goatcounter-title="Etsy &amp; Shopify payout reconciliation"><div class="k">Related</div><div class="t">How chargeback debits show up in an Etsy or Shopify payout</div></a>
+      <a class="rcard" href="../../en.html#free10" data-goatcounter-click="guide-en-chargeback/free10-tools" data-goatcounter-title="Send 10 rows — free payout audit"><div class="k">Free first</div><div class="t">Send ten rows before you buy anything</div></a>
+    </div>
+
+    <div class="cta">
+      <div class="eyebrow">Two workbooks · Excel and Google Sheets</div>
+      <h3>If you would rather not build this in a blank sheet</h3>
+      <p>
+        The <b>Payout Reconciler</b> ($19) does the matching, the split payouts and the seven codes for 500 orders, with a 12-step month-end checklist on the summary tab — chargeback and refund lines included. The <b>True Profit Calculator</b> ($9) answers the other question — what each product keeps after fees, ads, returns and shipping. Both together are <b>$24</b>. One .xlsx plus a PDF quick start, no subscription, no account, and the file never leaves your machine. Not ready to buy? The ten-row audit is free — the same two exports, the first ten lines only.
+      </p>
+      <div class="btns">
+        <a class="btn p" href="../../en.html#pricing" data-goatcounter-click="guide-en-chargeback/pricing-cta" data-goatcounter-title="See the three options — $9 / $19 / $24">See the three options</a>
+        <a class="btn s" href="../../en.html#free10" data-goatcounter-click="guide-en-chargeback/free10-cta" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows instead — free</a>
+        <a class="btn s" href="../../en.html#demo" data-goatcounter-click="guide-en-chargeback/demo-cta" data-goatcounter-title="Try the demo first">Try the demo first</a>
+        <a class="btn s" href="mailto:212000@naver.com?subject=Order%20-%20Payout%20Reconciler%20(%2419)" data-goatcounter-click="guide-en-chargeback/mail" data-goatcounter-title="Order by email">Order by email</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        Checkout is not live yet: email us and we send the file plus an invoice, usually the same day. Digital
+        download — no refunds once downloaded; if a file will not open or a formula breaks, write to us and it gets
+        fixed or refunded.
+      </p>
+    </div>
+
+    <h2 id="faq">10. Questions</h2>
+    <details>
+      <summary>What is a chargeback rate?</summary>
+      <p>It is a count of chargebacks divided by a count of transactions. Visa (VAMP) divides disputes plus early fraud warnings by captured payments in the same month; Mastercard divides this month's chargebacks by last month's captured payments; PayPal divides disputed amount by net sales over the previous three calendar months.</p>
+    </details>
+    <details>
+      <summary>Did Visa retire VDMP?</summary>
+      <p>Yes. Visa retired its Dispute Monitoring Program and Fraud Monitoring Program on 31 March 2025, and VAMP took effect on 1 April 2025. For 2026 the excessive threshold is 1.5% and 1,500 events in Asia Pacific, Canada, Europe, the US and Latin America (2.2% and 150 events in CEMEA), and the non-compliant tier starts at 0.5% and five events. Confirm the current figures with your acquirer.</p>
+    </details>
+    <details>
+      <summary>If I win the dispute, does it come off my rate?</summary>
+      <p>No. Both networks count the chargeback regardless of outcome, and Mastercard counts it even if the order was refunded. Only prevention — pre-dispute refunds and, on Visa, Compelling Evidence 3.0 — keeps events out of the count.</p>
+    </details>
+    <details>
+      <summary>What is the most useful evidence for a chargeback?</summary>
+      <p>It depends on the reason. For "item not received", tracking with delivery confirmation. For fraud (10.4), prior undisputed orders on the same card plus matching IP or device data (Compelling Evidence 3.0). For "not as described", the listing exactly as it stood on the order date and your messages with the buyer.</p>
+    </details>
+    <details>
+      <summary>Which fees do I get back if I win?</summary>
+      <p>Stripe keeps the $15 dispute received fee and returns the $15 countered fee on a win. PayPal does not charge its $15 Standard Dispute Fee on disputes decided in your favour, but the $20 card chargeback fee stays, and the $30 high-volume fee is never refunded. The original processing fee is normally not returned.</p>
+    </details>
+    <details>
+      <summary>How long do I have to respond?</summary>
+      <p>Etsy asks sellers to reply within five calendar days of its request. PayPal gives 10 days (3 days for high-volume-tier sellers). Stripe shows the network's response deadline on the dispute in your dashboard.</p>
+    </details>
+    <details>
+      <summary>Does a refund prevent a chargeback?</summary>
+      <p>Only if it happens before the buyer files, or before the dispute reaches the network. Mastercard counts a chargeback even if the order was refunded, but Visa excludes disputes resolved through pre-dispute products from the VAMP count. On Etsy a buyer gets one route: a case or a chargeback, not both.</p>
+    </details>
+    <details>
+      <summary>Do early fraud warnings count as chargebacks?</summary>
+      <p>For Visa VAMP, yes. TC40 early fraud warnings are added to TC15 disputes in the VAMP count, and a payment that appears in both is counted twice. They never show up as a chargeback in your dashboard.</p>
+    </details>
+    <details>
+      <summary>How do I reduce the rate fastest?</summary>
+      <p>Stop the events that would enter the count: refund before a dispute through pre-dispute alerts, answer every dispute in time, and get a recognisable statement descriptor in place. Every event avoided is one you do not have to win later.</p>
+    </details>
+    <details>
+      <summary>Is this legal or financial advice?</summary>
+      <p>No. It is an operational procedure based on published network and processor rules checked on 2026-12-18; thresholds differ by region and change, and your acquirer's notice is the authority.</p>
+    </details>
+
+    <h2 id="source">Sources</h2>
+    <ul class="small">
+      <li>Stripe Docs — Dispute and fraud card monitoring programs (VAMP thresholds, ECM/HECM fines, EFM, MERP) <a href="https://docs.stripe.com/disputes/monitoring-programs" rel="noopener">https://docs.stripe.com/disputes/monitoring-programs</a> (checked 2026-12-18)</li>
+      <li>Stripe Docs — Visa Compelling Evidence 3.0 disputes <a href="https://docs.stripe.com/disputes/api/visa-ce3" rel="noopener">https://docs.stripe.com/disputes/api/visa-ce3</a> (checked 2026-12-18)</li>
+      <li>Stripe Docs — Disputes (dispute received, countered and Smart Disputes fees) <a href="https://docs.stripe.com/disputes" rel="noopener">https://docs.stripe.com/disputes</a> · <a href="https://docs.stripe.com/disputes/how-disputes-work" rel="noopener">how disputes work</a> (checked 2026-12-18)</li>
+      <li>Stripe — Pricing (US dispute fees: $15 received, $15 countered, Smart Disputes 30% of a won dispute) <a href="https://stripe.com/pricing" rel="noopener">https://stripe.com/pricing</a> (checked 2026-12-18)</li>
+      <li>Checkout.com — Scheme monitoring programs (VAMP effective 1 April 2025; 1 April 2026 threshold change; MERP; ECM/HECM/EFM) <a href="https://www.checkout.com/docs/business-operations/manage-disputes/scheme-monitoring-programs" rel="noopener">https://www.checkout.com/docs/business-operations/manage-disputes/scheme-monitoring-programs</a> (checked 2026-12-18)</li>
+      <li>Visa — Visa Acquirer Monitoring Program fact sheet (2025) (VAMP ratio formula, thresholds, 1 April 2026 LAC/AP/EU/US change) <a href="https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf" rel="noopener">https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf</a> (checked 2026-12-18)</li>
+      <li>Visa — Introducing the Visa Acquirer Monitoring Program (VAMP effective 1 April 2025) <a href="https://corporate.visa.com/en/sites/visa-perspectives/security-trust/introducing-visa-acquirer-monitoring-program.html" rel="noopener">https://corporate.visa.com/en/sites/visa-perspectives/security-trust/introducing-visa-acquirer-monitoring-program.html</a> (checked 2026-12-18)</li>
+      <li>PayPal US — Merchant fees, last updated 2026-11-04 (chargeback fee $20, standard dispute fee $15, high-volume dispute fee $30) <a href="https://www.paypal.com/us/business/paypal-business-fees" rel="noopener">https://www.paypal.com/us/business/paypal-business-fees</a> (checked 2026-12-18)</li>
+      <li>PayPal US — When is the dispute rate applied and how is it calculated? <a href="https://www.paypal.com/us/cshelp/article/when-is-the-dispute-rate-applied-and-how-is-it-calculated-help350" rel="noopener">https://www.paypal.com/us/cshelp/article/when-is-the-dispute-rate-applied-and-how-is-it-calculated-help350</a> (checked 2026-12-18)</li>
+      <li>Etsy Help — Chargebacks on Etsy (30–45 day response window; no refund once a chargeback is filed; one dispute route per buyer) <a href="https://help.etsy.com/hc/en-us/articles/4403482405527-Chargebacks-on-Etsy" rel="noopener">https://help.etsy.com/hc/en-us/articles/4403482405527-Chargebacks-on-Etsy</a> (checked 2026-12-18)</li>
+      <li>Etsy Help — What to Do If There's a Chargeback in Your Shop <a href="https://help.etsy.com/hc/en-gb/articles/115015729027-What-to-Do-If-There-s-a-Chargeback-in-Your-Shop" rel="noopener">https://help.etsy.com/hc/en-gb/articles/115015729027-What-to-Do-If-There-s-a-Chargeback-in-Your-Shop</a> (checked 2026-12-18)</li>
+      <li>Etsy Payments Policy — five-calendar-day response to Etsy requests and recoupment of chargeback funds (quoted in Etsy Payments Policy summaries, checked 2026-12-18; policy page <a href="https://www.etsy.com/legal/etsy-payments/" rel="noopener">https://www.etsy.com/legal/etsy-payments/</a>)</li>
+      <li>Flux Payments — Visa Compelling Evidence 3.0: rule changes from 24 October 2026 (two prior transactions, cross-merchant, data elements) <a href="https://fluxpayments.com/blog/2026-11-19-compelling-evidence-3-0-visa-fraud-disputes/" rel="noopener">https://fluxpayments.com/blog/2026-11-19-compelling-evidence-3-0-visa-fraud-disputes/</a> (checked 2026-12-18)</li>
+    </ul>
+    <p class="small">
+      Thresholds shown are published card-network and processor figures as of 2026-12-18 (US standard where prices are shown) and change by region and over time. Every order, amount and store on this page is a fictional example. This page is not legal, financial or accounting advice.
+    </p>
+
+    <div class="related">
+      <div class="h">More guides</div>
+      <div class="rgrid">
+        <a class="rcard" href="seller-cash-conversion-cycle.html" data-goatcounter-click="guide-en-chargeback/cashcycle-rcard" data-goatcounter-title="Cash conversion cycle for marketplace sellers"><div class="k">Next · Cash</div><div class="t">The cash conversion cycle — payout lag, inventory and the cash you need</div></a>
+        <a class="rcard" href="etsy-shopify-payout-reconciliation.html" data-goatcounter-click="guide-en-chargeback/etsy-rcard" data-goatcounter-title="Etsy &amp; Shopify payout reconciliation"><div class="k">Related · Payouts</div><div class="t">Etsy &amp; Shopify payout reconciliation — where a dispute debit lands</div></a>
+        <a class="rcard" href="../../en.html#free10" data-goatcounter-click="guide-en-chargeback/free10-rcard" data-goatcounter-title="Free 10-row payout audit"><div class="k">Free first</div><div class="t">Send ten rows before you buy anything</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>no-office-work</span>
+      <span>Wooa · Business Registration No. 738-05-03771</span>
+      <span>Contact <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+      <span>Mail-order sales report exempt (simplified tax payer)</span>
+    </div>
+    <div class="demo-note">
+      <b>About the numbers on this page</b> — thresholds are the published card-network and processor rules we could read on 2026-12-18 and may change; every order, amount and store in the examples is fictional. This page describes a procedure and a workbook, and is not financial, accounting or tax advice.
+    </div>
+  
+    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+  
+    <p style="font-size:12px;opacity:.75;margin-top:14px">Visit counting — page views only, counted anonymously without cookies (GoatCounter). Nothing that identifies a visitor is stored.</p>
+  </div>
+</footer>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

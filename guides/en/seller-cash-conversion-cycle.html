@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>Cash conversion cycle for sellers — payout lag, inventory and cash</title>
+<meta name="description" content="How much cash your online store ties up: the seller cash conversion cycle formula, 2026 payout timing for Etsy, Amazon, Shopify, eBay and Gumroad.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/en/seller-cash-conversion-cycle.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="no-office-work">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The seller cash conversion cycle — how much cash your store really needs">
+<meta property="og:description" content="Payout lag is a sum of reserves, settlement cycles, schedules and bank time. The formula, five platforms' payout rules, and a $60,000-store worked example.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/en/seller-cash-conversion-cycle.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The seller cash conversion cycle — payout lag, inventory and cash">
+<meta name="twitter:description" content="Inventory days + payout lag − supplier terms. Five platforms' 2026 payout rules and a worked $60,000 store.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="../guide.css">
+<style>
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","DejaVu Sans",sans-serif;word-break:normal}
+pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono",monospace}
+pre code{background:none!important;border:0!important;padding:0!important;color:inherit!important}
+.tag.v{background:#221830;color:#c084fc;border-color:#4a2f63}
+.tag.t{background:#102522;color:#5eead4;border-color:#2a5b52}
+.key{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
+  padding:2px 7px;border-radius:6px;border:1px solid var(--line2,#2f3843);background:#1a2129;color:#d5dbe2;white-space:nowrap}
+/* Free 10-row audit — conversion banner */
+.f10bar{border:1px solid rgba(74,222,128,.28);background:linear-gradient(120deg,rgba(74,222,128,.10),#141a20);border-radius:12px;padding:14px 16px;margin:18px 0 22px}
+.f10bar p{font-size:13.5px;line-height:1.65;color:#c8e7d3;margin:0 0 11px}
+.f10bar p:last-child{margin-bottom:0}
+.f10bar b{font-weight:800;color:#eaf7ef}
+.f10bar-b{display:flex;gap:8px;flex-wrap:wrap}
+.f10bar .btn{padding:10px 15px;font-size:13px}
+@media(max-width:560px){.f10bar-b .btn{flex:1 1 100%;justify-content:center}.cta .btns .btn{flex:1 1 100%;justify-content:center}}
+/* 400px 이하: 내비 CTA 와 숫자 열이 화면을 넘지 않게 (2026-12-15) */
+@media screen and (max-width:400px){
+  .navin{padding:11px 12px;gap:10px}
+  .logo{font-size:14px}
+  .navcta{padding:7px 10px;font-size:12px}
+  .tablewrap td.num,.tablewrap th.num{white-space:normal}
+}
+/* 340px 이하(구형 소형 화면): 3열 표를 고정 배치로 접어 가로스크롤을 없앤다 */
+@media screen and (max-width:340px){
+  .tablewrap table{font-size:11px;table-layout:fixed}
+  .tablewrap th,.tablewrap td{padding:6px 5px;overflow-wrap:anywhere;word-break:break-word}
+  .key{font-size:10px;padding:1px 4px;white-space:normal}
+}
+@media print{.tag.v,.tag.t{background:#fff!important;color:#0b1220!important;border-color:#cfd8e3!important}.f10bar{background:#fff!important;border-color:#cdeee9!important}.f10bar p,.f10bar b{color:#134e4a!important}.key{background:#fff;color:#0b1220;border-color:#cfd8e3}}
+/* 2026-12-18 신규 EN 가이드 — 360px에서도 표 안 가로스크롤 0 */
+@media screen and (max-width:380px){
+  .tablewrap table{table-layout:fixed}
+  .tablewrap th,.tablewrap td{overflow-wrap:anywhere;word-break:break-word}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Cash conversion cycle for marketplace sellers — payout lag, inventory and the cash you need",
+      "description": "How to work out how much cash your online store ties up: the seller cash conversion cycle formula, 2026 payout timing for Etsy, Amazon, Shopify, eBay and Gumroad, and a $60,000-store worked example.",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "en-US",
+      "author": {
+        "@type": "Organization",
+        "name": "no-office-work",
+        "url": "https://no-office-work.github.io/en.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "no-office-work",
+        "url": "https://no-office-work.github.io/en.html"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/en/seller-cash-conversion-cycle.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long does Amazon take to pay sellers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Amazon generally settles every two weeks. Amazon's standard reserve is DD+7: funds are reserved until seven days after the confirmed delivery date — the remaining US and Canadian accounts were moved to it on 12 March 2026, and most sellers worldwide were already on it. Once initiated, a payment can take up to five business days to reach your bank. Disburse on Demand lets eligible sellers request a disbursement once every 24 hours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does Etsy pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Etsy's deposit schedule is daily, weekly, biweekly or monthly; new sellers default to weekly on Monday. New sellers generally have funds eligible 14 days after a sale; established shops may have funds available the next business day. Your bank then takes 1–5 business days. Daily deposits need the daily minimum (US $25), and instant transfer is a limited beta for select US sellers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a Shopify payment take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The minimum settlement time in the US is 3 business days (2 in Australia, 3 in the UK and EU, 4 in Hong Kong and Singapore, 5 in Japan, up to 7 in Mexico), then your payout schedule (daily, weekly or monthly), then 1–3 business days at the bank."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does eBay take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Funds are typically available for payout within about 2 days of payment confirmation, or after delivery confirmation if a hold applies. New sellers can face holds: a new business seller 24 hours after delivery with an eBay label or 15 days after payment otherwise; a new private seller 2 days after delivery with an eBay label, 7 days with a third-party label, or 31 days after payment without tracking. Payouts are daily by default or on a weekly, biweekly or monthly schedule, and banks take 1–3 business days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Gumroad pay a Korean seller?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gumroad bank payouts in Korea are made in KRW, with a KRW 40,000 minimum, on Wednesdays. Payouts cover sales through the previous Friday UTC and sales sit at least 7 days on weekly, monthly or quarterly schedules; the first payout waits for a 1–3 week review, and bank transfer takes 2–7 business days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use gross sales or net payout in the formula?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use net payout (after fees) for the cash-in-transit line. Gross sales gives a conservative ceiling, which is fine for a quick check but overstates the amount."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the cash conversion cycle be negative?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — if supplier terms are longer than inventory days plus payout lag, customers and suppliers fund your growth. Pre-orders and deposits paid before shipping also shorten it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the fastest way to free cash without selling more?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The payout schedule (Etsy daily, eBay daily, Shopify daily, Amazon Disburse on Demand), then supplier terms, then inventory days. On the worked example these are worth $8,800, $12,000 and $8,000 respectively."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this accounting or tax advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a cash-planning formula; your statements and accountant are the authority."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "English guides",
+      "item": "https://no-office-work.github.io/guides/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Seller cash conversion cycle",
+      "item": "https://no-office-work.github.io/guides/en/seller-cash-conversion-cycle.html"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="../../en.html"><span class="sq">n</span> no-office-work</a>
+    <div class="navlinks">
+      <a href="../../en.html#how">How it works</a>
+      <a href="../../en.html#demo">Try it</a>
+      <a href="../../en.html#free10" data-goatcounter-click="guide-en-cashcycle/free10-nav" data-goatcounter-title="Free 10-row payout audit">Free audit</a>
+      <a href="../../en.html#pricing" data-goatcounter-click="guide-en-cashcycle/pricing-nav" data-goatcounter-title="Pricing — $9 / $19 / $24">Pricing</a>
+      <a href="./" class="on">Guides</a>
+    </div>
+    <a class="navcta" href="../../en.html#free10" data-goatcounter-click="guide-en-cashcycle/free10-navcta" data-goatcounter-title="Free 10-row payout audit">Free 10-row audit</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="../../en.html">Home</a><span>›</span><a href="./">Guides</a><span>›</span>Seller cash conversion cycle</div>
+    <div class="eyebrow" style="margin-top:12px">Field guide · Cash and payout timing</div>
+    <h1>You sold $60,000 last month.<br>The bank saw less than half of it.</h1>
+    <p class="lead">
+      Not lost — moving. Between an order and your bank account sit an inventory bill, a delivery-date reserve, a
+      settlement cycle, a payout schedule and two days of bank processing, and each one has its own clock. The
+      <b>seller cash conversion cycle</b> turns those clocks into one number — the days your money is tied up —
+      and into the dollar amount of working capital your next month of sales will need.
+    </p>
+    <div class="meta">
+      <span>✓ Payout rules checked 2026-12-18</span>
+      <span>✓ Etsy · Amazon · Shopify · eBay · Gumroad</span>
+      <span>✓ About 11 minutes</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="f10bar">
+      <p><b>Free before you pay.</b> Take the first ten lines of your order export and of your payout or deposit
+        export — header row included, names, emails and addresses deleted — and email them. One page comes back:
+        which rows do not match, by how much, and the likely reason. One audit per business, usually within one
+        business day.</p>
+      <div class="f10bar-b">
+        <a class="btn p" href="../../en.html#free10" data-goatcounter-click="guide-en-cashcycle/free10-top" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+        <a class="btn s" href="../../en.html#pricing" data-goatcounter-click="guide-en-cashcycle/pricing-top" data-goatcounter-title="Workbooks — $9 / $19 / $24">Workbooks — $9 / $19 / $24</a>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>The short version</b>
+      ① <strong>Cash conversion cycle = inventory days + payout lag − supplier terms.</strong> Every day of that cycle costs you one day of cost of goods in cash.<br>
+      ② <strong>Payout lag is not "when the platform pays" alone.</strong> It is delivery-date reserve + settlement cycle + payout schedule + bank processing. Amazon's DD+7 reserve plus a 14-day settlement can make one order wait up to about 28 days; a new Etsy shop's funds are generally eligible 14 days after the sale, then wait for the Monday deposit.<br>
+      ③ <strong>Growth eats cash first.</strong> A 20% sales increase next month needs roughly 20% more working capital — before it pays you back.
+    </div>
+
+    <h2 id="toc" style="margin-top:26px">Contents</h2>
+    <ul class="toc">
+      <li><a href="#clocks">1. The three clocks between a sale and your bank</a></li>
+      <li><a href="#formula">2. The formula — CCC and cash tied up</a></li>
+      <li><a href="#platforms">3. The payout lag, platform by platform (2026)</a></li>
+      <li><a href="#example">4. Worked example — a $60,000 store across three channels</a></li>
+      <li><a href="#levers">5. The four levers, and what each one frees</a></li>
+      <li><a href="#holds">6. Reserves, holds and minimums you cannot schedule around</a></li>
+      <li><a href="#growth">7. The growth trap — why a record month can empty your account</a></li>
+      <li><a href="#check">8. The monthly cash check (10 steps)</a></li>
+      <li><a href="#faq">9. Questions</a></li>
+      <li><a href="#source">Sources</a></li>
+    </ul>
+
+    <h2 id="clocks">1. The three clocks between a sale and your bank</h2>
+    <ol>
+      <li><b>Inventory clock</b> — from paying the supplier to selling the unit. You paid for the stock; the money is in boxes.</li>
+      <li><b>Payout clock</b> — from the sale to cash in your bank account. The platform holds, settles, schedules and your bank posts.</li>
+      <li><b>Payables clock</b> — from receiving the supplier's invoice to paying it. This one works <em>for</em> you: the longer the terms, the less cash you need.</li>
+    </ol>
+    <p>
+      Put the three together and you get the <b>cash conversion cycle (CCC)</b>: how many days a dollar stays tied up
+      between leaving your account for inventory and coming back as a payout.
+    </p>
+
+    <h2 id="formula">2. The formula — CCC and cash tied up</h2>
+    <pre><code>DIO (inventory days)  = average inventory at cost ÷ (COGS ÷ days)
+payout lag (days)     = average (bank-credit date − sale date), weighted by sales
+DPO (payable days)    = average accounts payable ÷ (COGS ÷ days)
+
+CCC = DIO + payout lag − DPO
+
+cash tied up ($) = daily COGS × DIO
+                 + daily payout (net of fees) × payout lag
+                 − daily COGS × DPO
+
+next month's working capital = cash tied up × (1 + expected sales growth)</code></pre>
+    <ul>
+      <li><b>Measure the payout lag from your own payout lines</b>, not from the help page: for every order, <code>bank credit date − order date</code>, averaged by channel and weighted by sales.</li>
+      <li><b>Use net payout (after fees) for the cash-in-transit line</b> if you want the exact figure; gross sales is a conservative ceiling.</li>
+      <li><b>A negative CCC is allowed.</b> If a supplier gives you 60 days and you sell the stock in 20 with a 10-day payout, the customer funds your supplier.</li>
+    </ul>
+
+    <h2 id="platforms">3. The payout lag, platform by platform (2026)</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Platform</th><th>When the money becomes available</th><th>Payout schedule · bank</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Etsy</b></td>
+            <td>New sellers: funds generally eligible <b>14 days after a sale</b>. Established shops: as soon as the next business day. A <b>payment account reserve</b> can hold a percentage rolling</td>
+            <td><b>Daily, weekly, biweekly or monthly</b>; new sellers default to <b>weekly on Monday</b>. "Request it now" sends the next business day where eligible; instant transfer (select US sellers, limited beta) up to <b>$500/day</b> for a 1% fee (minimum 25¢, maximum $1). Bank <b>1–5 business days</b>. Daily deposits need the daily minimum (US <b>$25</b>). Sellers on Payoneer accounts: Mondays only</td>
+          </tr>
+          <tr>
+            <td><b>Amazon</b></td>
+            <td><b>DD+7</b>: funds are reserved until <b>7 days after the confirmed delivery date</b> — Amazon's standard reserve period; the remaining US and Canadian accounts were moved to it on <b>12 March 2026</b> (most sellers worldwide were already on DD+7). An <b>account-level reserve</b> can hold more</td>
+            <td>Generally settles <b>every two weeks</b>. <b>Disburse on Demand</b> once per 24 hours once available. Bank <b>up to 5 business days</b> after initiation</td>
+          </tr>
+          <tr>
+            <td><b>Shopify Payments</b></td>
+            <td>Minimum settlement time <b>3 business days</b> in the US (EU/UK/Canada 3; Australia 2; Hong Kong / Singapore 4; Japan 5; Mexico 7). New merchants start longer</td>
+            <td><b>Daily, weekly or monthly</b> payout schedule. Bank <b>1–3 business days</b>. Higher-risk accounts can be put on custom schedules of <b>5–20 business days</b></td>
+          </tr>
+          <tr>
+            <td><b>eBay</b></td>
+            <td>Available for payout <b>within about 2 days</b> of confirming the buyer's payment. New sellers: holds until delivery — new business seller 24 hours after delivery with an eBay label, 15 days after payment otherwise; new private seller 2 days after delivery with an eBay label, 7 days with a third-party label, 31 days after payment without tracking</td>
+            <td><b>Daily</b> (within 2 days of payment confirmation), <b>weekly/biweekly on Tuesdays</b>, <b>monthly on the first Tuesday</b>. On-demand withdrawal for weekly+ schedules. Bank <b>1–3 business days</b>. From 4 November 2026 eBay is gradually introducing eBay balance to eligible US private sellers and sole proprietors, with withdrawal at any time</td>
+          </tr>
+          <tr>
+            <td><b>Gumroad</b></td>
+            <td>Balance must reach the <b>payout minimum</b> (standard <b>$100</b>; <b>Korea: KRW 40,000</b>). Sales are paid out through the <b>previous Friday (UTC)</b>, with a <b>minimum 7-day hold</b> on weekly/monthly/quarterly schedules</td>
+            <td>Daily (US accounts with at least 4 prior payouts), weekly, monthly or quarterly; <b>bank payouts to Korea are sent on Wednesdays</b>. Instant payouts (US only) 3%, up to $10K, no $100 minimum. Bank <b>2–7 business days</b>. PayPal payouts 2%. First payout: <b>1–3 week review</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Two rules apply to all of them:</p>
+    <ul>
+      <li><b>Weekends and holidays don't count.</b> Settlement and payout schedules run on business days; a Saturday sale and a Friday sale can land in the same payout.</li>
+      <li><b>Rates of the lag are per channel.</b> A store that moves 20% of its sales from Amazon to Shopify cuts the weighted lag by several days even if nothing else changes.</li>
+    </ul>
+
+    <h2 id="example">4. Worked example — a $60,000 store across three channels</h2>
+    <p>Fictional store, 30-day month, all figures rounded:</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Input</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Monthly sales</td><td>$60,000</td></tr>
+          <tr><td>COGS (40% of sales)</td><td>$24,000 → <b>$800 a day</b></td></tr>
+          <tr><td>Average inventory at cost</td><td>$36,000 → DIO = 36,000 ÷ 800 = <b>45 days</b></td></tr>
+          <tr><td>Supplier terms</td><td><b>30 days</b> (DPO = 30)</td></tr>
+          <tr><td>Channels: Amazon 50% / Shopify 30% / Etsy 20%</td><td>Lag: Amazon 21 days (delivery + DD+7 + wait for the 14-day settlement + bank), Shopify 6 days, Etsy 12 days → weighted <b>0.5×21 + 0.3×6 + 0.2×12 = 14.7 ≈ 15 days</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <pre><code>CCC = 45 (inventory) + 15 (payout lag) − 30 (supplier terms) = 30 days
+
+cash tied up = 800 × 45          (inventory)          = $36,000
+             + 2,000 × 15 × 0.88  (sales in transit, net of 12% fees) = $26,400
+             − 800 × 30           (supplier credit)    = −$24,000
+             = $38,400</code></pre>
+    <p>
+      That is the real answer to "how much cash does this store need?" — <b>about $38,000 of working capital</b> for
+      $60,000 of monthly sales, or 64% of one month's sales. A store at 30-day CCC with 20% growth next month needs
+      roughly <b>$7,700 more</b> before the extra sales pay for themselves.
+    </p>
+
+    <h2 id="levers">5. The four levers, and what each one frees</h2>
+    <p>Using the same store:</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Lever</th><th>Change</th><th class="num">Days freed</th><th class="num">Cash freed (approx.)</th></tr></thead>
+        <tbody>
+          <tr><td><b>Payout schedule</b></td><td>Etsy weekly → daily (meets the $25 daily minimum); eBay daily; Shopify daily; Amazon Disburse on Demand once 24 h after DD+7</td><td class="num">about 5 days weighted</td><td class="num">~$8,800</td></tr>
+          <tr><td><b>Supplier terms</b></td><td>Negotiate 30 → 45 days, or split a second order on net-45</td><td class="num">15 days</td><td class="num"><b>$12,000</b></td></tr>
+          <tr><td><b>Inventory</b></td><td>Cut 45 → 35 days with a reorder point instead of a gut-feel reorder</td><td class="num">10 days</td><td class="num"><b>$8,000</b></td></tr>
+          <tr><td><b>Delivery speed</b></td><td>3 days faster delivery cuts the Amazon DD+7 lag by 3 days (Amazon is 50% of sales here) — and may move you into an earlier settlement cycle</td><td class="num">up to 3 days on Amazon</td><td class="num">~$2,600</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Combine the first three: CCC falls from 30 days to <b>zero</b>, and cash tied up from $38,400 to about <b>$9,600</b>.
+    </p>
+
+    <h2 id="holds">6. Reserves, holds and minimums you cannot schedule around</h2>
+    <ul>
+      <li><b>Etsy payment account reserves</b> — Etsy may hold a percentage of sales when a shop is new or risk is high; releases roll and can be reviewed.</li>
+      <li><b>Amazon account-level reserve</b> — money kept for potential refunds, A-to-Z claims and chargebacks, separate from DD+7.</li>
+      <li><b>eBay transaction holds</b> — new sellers and high-priced items are held until delivery or for a set number of days.</li>
+      <li><b>Shopify custom payout schedules</b> — 5–20 business days for accounts classed higher risk.</li>
+      <li><b>Gumroad</b> — the balance minimum (KRW 40,000 for Korea), the 7-day hold, and the 1–3 week first-payout review.</li>
+      <li><b>Bank processing</b> — 1–5 business days after the payout leaves the platform, so "paid on Monday" is not "cash on Monday".</li>
+    </ul>
+    <p>Plan these as <b>cash you cannot use</b>, not as cash you are owed.</p>
+
+    <h2 id="growth">7. The growth trap — why a record month can empty your account</h2>
+    <p>
+      Sales double in November. COGS doubles with them; inventory must be paid for before the units sell; the payout for
+      December's sales arrives in January. On the numbers in section 4: a 20% sales increase raises the working
+      capital requirement by 20% (~$7,700) <b>in the month you grow</b>. That is why "we are busier and the bank account
+      is empty" is not a contradiction — it is the CCC doing its arithmetic. Before a promotion or a wholesale order,
+      re-run the formula with the new sales figure and put the difference in the cash forecast.
+    </p>
+
+    <h2 id="check">8. The monthly cash check (10 steps)</h2>
+    <ol>
+      <li><b>Export every payout file</b> (Etsy deposits, Shopify payouts, Amazon settlement, eBay payouts, Gumroad payouts).</li>
+      <li>For each order or payout, calculate <b>bank credit date − sale date</b>; average by channel and weight by sales.</li>
+      <li><b>Compute DIO</b> = average inventory at cost ÷ (COGS ÷ days).</li>
+      <li><b>Compute DPO</b> from supplier invoices and payment dates.</li>
+      <li><b>CCC = DIO + payout lag − DPO.</b> Write it down with the date.</li>
+      <li><b>Cash tied up</b> = daily COGS × DIO + daily net payout × lag − daily COGS × DPO.</li>
+      <li><b>Add reserves currently withheld</b> (from each dashboard) as cash not available.</li>
+      <li>Compare with your cash balance and an <b>8-week forecast</b>: any week below two weeks of supplier payments plus fixed costs is a red flag.</li>
+      <li><b>Apply next month's growth</b>: tied-up cash × growth % = the extra cash to have ready.</li>
+      <li><b>Pick one lever</b> for the month: payout schedule, supplier terms, inventory days or delivery speed.</li>
+    </ol>
+
+    <div class="f10bar">
+      <p><b>Do it on ten rows first.</b> Before you build the cash model, pull the first ten lines of both exports — header row included, names removed — and send them. One page comes back: which rows do not match, by how much, and the likely reason. Free, one audit per business, usually within one business day.</p>
+      <div class="f10bar-b">
+        <a class="btn p" href="../../en.html#free10" data-goatcounter-click="guide-en-cashcycle/free10-mid" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+        <a class="btn s" href="../../en.html#demo" data-goatcounter-click="guide-en-cashcycle/demo-mid" data-goatcounter-title="Try the reconciler in your browser">Or run the demo in your browser</a>
+      </div>
+    </div>
+
+    <div class="rgrid" style="margin-bottom:18px">
+      <a class="rcard" href="payout-reconciliation-checklist.html" data-goatcounter-click="guide-en-cashcycle/payout-tools" data-goatcounter-title="Payout reconciliation checklist — 12 steps"><div class="k">Related</div><div class="t">Payout reconciliation: the 12-step month-end checklist</div></a>
+      <a class="rcard" href="chargeback-rate-dispute-playbook.html" data-goatcounter-click="guide-en-cashcycle/chargeback-tools" data-goatcounter-title="Chargeback rate 2026 — Visa VAMP and Mastercard ECM"><div class="k">Next</div><div class="t">Chargeback rate 2026 — a dispute debit is a cash event too</div></a>
+      <a class="rcard" href="../../en.html#free10" data-goatcounter-click="guide-en-cashcycle/free10-tools" data-goatcounter-title="Send 10 rows — free payout audit"><div class="k">Free first</div><div class="t">Send ten rows before you buy anything</div></a>
+    </div>
+
+    <div class="cta">
+      <div class="eyebrow">Two workbooks · Excel and Google Sheets</div>
+      <h3>If you would rather not build this in a blank sheet</h3>
+      <p>
+        The <b>Payout Reconciler</b> ($19) matches order exports to payouts and stamps the seven codes on every row for 500 orders, with a 12-step month-end checklist on the summary tab — the payout side of the cycle. The <b>True Profit Calculator</b> ($9) answers what each product keeps after fees, ads, returns and shipping. Both together are <b>$24</b>. One .xlsx plus a PDF quick start, no subscription, no account, and the file never leaves your machine. Not ready to buy? The ten-row audit is free — the same two exports, the first ten lines only.
+      </p>
+      <div class="btns">
+        <a class="btn p" href="../../en.html#pricing" data-goatcounter-click="guide-en-cashcycle/pricing-cta" data-goatcounter-title="See the three options — $9 / $19 / $24">See the three options</a>
+        <a class="btn s" href="../../en.html#free10" data-goatcounter-click="guide-en-cashcycle/free10-cta" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows instead — free</a>
+        <a class="btn s" href="../../en.html#demo" data-goatcounter-click="guide-en-cashcycle/demo-cta" data-goatcounter-title="Try the demo first">Try the demo first</a>
+        <a class="btn s" href="mailto:212000@naver.com?subject=Order%20-%20Payout%20Reconciler%20(%2419)" data-goatcounter-click="guide-en-cashcycle/mail" data-goatcounter-title="Order by email">Order by email</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        Checkout is not live yet: email us and we send the file plus an invoice, usually the same day. Digital
+        download — no refunds once downloaded; if a file will not open or a formula breaks, write to us and it gets
+        fixed or refunded.
+      </p>
+    </div>
+
+    <h2 id="faq">9. Questions</h2>
+    <details>
+      <summary>How long does Amazon take to pay sellers?</summary>
+      <p>Amazon generally settles every two weeks. Amazon's standard reserve is DD+7: funds are reserved until seven days after the confirmed delivery date — the remaining US and Canadian accounts were moved to it on 12 March 2026, and most sellers worldwide were already on it. Once initiated, a payment can take up to five business days to reach your bank. Disburse on Demand lets eligible sellers request a disbursement once every 24 hours.</p>
+    </details>
+    <details>
+      <summary>When does Etsy pay?</summary>
+      <p>Etsy's deposit schedule is daily, weekly, biweekly or monthly; new sellers default to weekly on Monday. New sellers generally have funds eligible 14 days after a sale; established shops may have funds available the next business day. Your bank then takes 1–5 business days. Daily deposits need the daily minimum (US $25), and instant transfer is a limited beta for select US sellers.</p>
+    </details>
+    <details>
+      <summary>How long does a Shopify payment take?</summary>
+      <p>The minimum settlement time in the US is 3 business days (2 in Australia, 3 in the UK and EU, 4 in Hong Kong and Singapore, 5 in Japan, up to 7 in Mexico), then your payout schedule (daily, weekly or monthly), then 1–3 business days at the bank.</p>
+    </details>
+    <details>
+      <summary>How long does eBay take?</summary>
+      <p>Funds are typically available for payout within about 2 days of payment confirmation, or after delivery confirmation if a hold applies. New sellers can face holds: a new business seller 24 hours after delivery with an eBay label or 15 days after payment otherwise; a new private seller 2 days after delivery with an eBay label, 7 days with a third-party label, or 31 days after payment without tracking. Payouts are daily by default or on a weekly, biweekly or monthly schedule, and banks take 1–3 business days.</p>
+    </details>
+    <details>
+      <summary>How does Gumroad pay a Korean seller?</summary>
+      <p>Gumroad bank payouts in Korea are made in KRW, with a KRW 40,000 minimum, on Wednesdays. Payouts cover sales through the previous Friday UTC and sales sit at least 7 days on weekly, monthly or quarterly schedules; the first payout waits for a 1–3 week review, and bank transfer takes 2–7 business days.</p>
+    </details>
+    <details>
+      <summary>Should I use gross sales or net payout in the formula?</summary>
+      <p>Use net payout (after fees) for the cash-in-transit line. Gross sales gives a conservative ceiling, which is fine for a quick check but overstates the amount.</p>
+    </details>
+    <details>
+      <summary>Can the cash conversion cycle be negative?</summary>
+      <p>Yes — if supplier terms are longer than inventory days plus payout lag, customers and suppliers fund your growth. Pre-orders and deposits paid before shipping also shorten it.</p>
+    </details>
+    <details>
+      <summary>What is the fastest way to free cash without selling more?</summary>
+      <p>The payout schedule (Etsy daily, eBay daily, Shopify daily, Amazon Disburse on Demand), then supplier terms, then inventory days. On the worked example these are worth $8,800, $12,000 and $8,000 respectively.</p>
+    </details>
+    <details>
+      <summary>Is this accounting or tax advice?</summary>
+      <p>No. It is a cash-planning formula; your statements and accountant are the authority.</p>
+    </details>
+
+    <h2 id="source">Sources</h2>
+    <ul class="small">
+      <li>Etsy Help — How to Receive Your Etsy Payments Deposit (deposit schedule, daily minimum $25, instant transfer $500/day beta, 1–5 business days) <a href="https://help.etsy.com/hc/en-us/articles/360046998234-How-to-Receive-Your-Etsy-Payments-Deposit" rel="noopener">https://help.etsy.com/hc/en-us/articles/360046998234-How-to-Receive-Your-Etsy-Payments-Deposit</a> (checked 2026-12-18)</li>
+      <li>Etsy Help — Why Hasn't My Money Been Deposited Yet (14 days for new sellers, next business day for established shops; Payoneer accounts Mondays only) <a href="https://help.etsy.com/hc/en-us/articles/360002080688-Why-Hasn-t-My-Money-Been-Deposited-Yet" rel="noopener">https://help.etsy.com/hc/en-us/articles/360002080688-Why-Hasn-t-My-Money-Been-Deposited-Yet</a> (checked 2026-12-18)</li>
+      <li>Etsy Help — How to Manage Your Payment Account (Current / Pending / Total; reserves) <a href="https://help.etsy.com/hc/en-us/articles/115015747228-How-to-Manage-Your-Payment-Account" rel="noopener">https://help.etsy.com/hc/en-us/articles/115015747228-How-to-Manage-Your-Payment-Account</a> (checked 2026-12-18)</li>
+      <li>Amazon — How Amazon seller payments work (two-week settlement, up to five business days to bank, DD+7 deferred transactions) <a href="https://sell.amazon.com/blog/amazon-seller-payments" rel="noopener">https://sell.amazon.com/blog/amazon-seller-payments</a> (checked 2026-12-18)</li>
+      <li>Amazon Seller Forums — DD+7 March 12, 2026 (standard reserve of seven days after delivery; once-daily Disburse on Demand) <a href="https://sellercentral.amazon.com/seller-forums/discussions/t/cd0dfc4d-fbc5-4ded-a0b1-4c7ed989c107" rel="noopener">https://sellercentral.amazon.com/seller-forums/discussions/t/cd0dfc4d-fbc5-4ded-a0b1-4c7ed989c107</a> (checked 2026-12-18)</li>
+      <li>Shopify Help Center — How Shopify Payments payout timing works (minimum settlement time by country, 1–3 days at bank, custom schedules 5–20 business days) <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing" rel="noopener">https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing</a> (checked 2026-12-18)</li>
+      <li>Shopify Help Center — Scheduling Shopify Payments payouts <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/schedule-payouts" rel="noopener">https://help.shopify.com/en/manual/payments/shopify-payments/payouts/schedule-payouts</a> (checked 2026-12-18)</li>
+      <li>eBay Seller Center — Payments and earnings (funds available within 2 days of payment confirmation; daily/weekly/biweekly/monthly schedule; 1–3 business days at bank) <a href="https://www.ebay.com/sellercenter/payments-and-fees/payments-and-earnings" rel="noopener">https://www.ebay.com/sellercenter/payments-and-fees/payments-and-earnings</a> (checked 2026-12-18)</li>
+      <li>eBay Help — Getting paid for items you've sold (eBay balance from 4 November 2026; payout schedule details) <a href="https://www.ebay.com/help/selling/getting-paid/payouts-work-managed-payments-sellers?id=4814" rel="noopener">https://www.ebay.com/help/selling/getting-paid/payouts-work-managed-payments-sellers?id=4814</a> (checked 2026-12-18)</li>
+      <li>eBay Help — Transaction holds (new private seller 2/7/31 days; new business seller 24 hours or 15 days) <a href="https://www.ebay.com/help/selling/getting-paid/payments-holds?id=4816" rel="noopener">https://www.ebay.com/help/selling/getting-paid/payments-holds?id=4816</a> (checked 2026-12-18)</li>
+      <li>Gumroad Help — Getting paid by Gumroad (KRW 40,000 Korea minimum; Wednesday payout day for South Korea; 7-day hold; 1–3 week review; instant payout 3%) <a href="https://gumroad.com/help/article/13-getting-paid" rel="noopener">https://gumroad.com/help/article/13-getting-paid</a> (checked 2026-12-18)</li>
+      <li>Gumroad Help — The payouts dashboard (sales up to the previous Friday UTC; at least 7 days in balance) <a href="https://gumroad.com/help/article/269-balance-page" rel="noopener">https://gumroad.com/help/article/269-balance-page</a> (checked 2026-12-18)</li>
+    </ul>
+    <p class="small">
+      Payout rules as of 2026-12-18 from the platforms' own help pages; schedules, reserves and minimums change and differ by country. Every store, order and amount on this page is a fictional example. This page is a cash-planning procedure, not accounting, tax or financial advice.
+    </p>
+
+    <div class="related">
+      <div class="h">More guides</div>
+      <div class="rgrid">
+        <a class="rcard" href="payout-reconciliation-checklist.html" data-goatcounter-click="guide-en-cashcycle/payout-rcard" data-goatcounter-title="Payout reconciliation checklist — 12 steps"><div class="k">Related · Payouts</div><div class="t">Payout reconciliation checklist — matching marketplace payouts to your order log</div></a>
+        <a class="rcard" href="chargeback-rate-dispute-playbook.html" data-goatcounter-click="guide-en-cashcycle/chargeback-rcard" data-goatcounter-title="Chargeback rate 2026 — Visa VAMP, Mastercard ECM"><div class="k">Next · Disputes</div><div class="t">Chargeback rate 2026 — Visa VAMP, Mastercard ECM and the dispute file</div></a>
+        <a class="rcard" href="../../en.html#free10" data-goatcounter-click="guide-en-cashcycle/free10-rcard" data-goatcounter-title="Free 10-row payout audit"><div class="k">Free first</div><div class="t">Send ten rows before you buy anything</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>no-office-work</span>
+      <span>Wooa · Business Registration No. 738-05-03771</span>
+      <span>Contact <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+      <span>Mail-order sales report exempt (simplified tax payer)</span>
+    </div>
+    <div class="demo-note">
+      <b>About the numbers on this page</b> — payout rules are the platforms' own published help pages as of 2026-12-18 and may change; every store, order and amount in the examples is fictional. This page describes a cash-planning procedure and a workbook, and is not accounting, tax or financial advice.
+    </div>
+  
+    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+  
+    <p style="font-size:12px;opacity:.75;margin-top:14px">Visit counting — page views only, counted anonymously without cookies (GoatCounter). Nothing that identifies a visitor is stored.</p>
+  </div>
+</footer>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

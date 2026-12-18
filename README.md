@@ -77,6 +77,9 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - Free guides: payout reconciliation checklist — https://no-office-work.github.io/guides/en/payout-reconciliation-checklist.html
 - Free guide: true margin & break-even ROAS — https://no-office-work.github.io/guides/en/true-margin-roas-guide.html
 - Free guide: Etsy deposits vs Shopify payouts — matching orders to cash — https://no-office-work.github.io/guides/en/etsy-shopify-payout-reconciliation.html
+- Free guide: chargeback rate 2026 — Visa VAMP, Mastercard ECM and the dispute file — https://no-office-work.github.io/guides/en/chargeback-rate-dispute-playbook.html
+- Free guide: landed cost in 2026 — duty, import VAT and de minimis (US · EU · UK · Korea) — https://no-office-work.github.io/guides/en/landed-cost-duty-de-minimis-2026.html
+- Free guide: cash conversion cycle for marketplace sellers — payout lag, inventory and cash — https://no-office-work.github.io/guides/en/seller-cash-conversion-cycle.html
 
 ## 실전 가이드 49편 (무료)
 

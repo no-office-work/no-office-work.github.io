@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>Landed cost in 2026: duty, import VAT and what happened to de minimis</title>
+<meta name="description" content="The landed cost formula for 2026: US de minimis suspended, EU €3 duty per item, UK £135 and Korea $150 — with worked examples.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/en/landed-cost-duty-de-minimis-2026.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="no-office-work">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Landed cost in 2026 — the de minimis shortcuts are gone">
+<meta property="og:description" content="What a parcel really costs to land in the US, EU, UK and Korea now: customs value, duty, import VAT, the €3-per-item EU duty and the 12.5% US forced-labor tariff for Korea.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/en/landed-cost-duty-de-minimis-2026.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Landed cost in 2026 — duty, import VAT and the de minimis shortcuts">
+<meta name="twitter:description" content="US de minimis suspended, EU €3 per item from July 2026, UK £135, Korea $150 — the formula and three worked examples.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="../guide.css">
+<style>
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","DejaVu Sans",sans-serif;word-break:normal}
+pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono",monospace}
+pre code{background:none!important;border:0!important;padding:0!important;color:inherit!important}
+.tag.v{background:#221830;color:#c084fc;border-color:#4a2f63}
+.tag.t{background:#102522;color:#5eead4;border-color:#2a5b52}
+.key{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
+  padding:2px 7px;border-radius:6px;border:1px solid var(--line2,#2f3843);background:#1a2129;color:#d5dbe2;white-space:nowrap}
+/* Free 10-row audit — conversion banner */
+.f10bar{border:1px solid rgba(74,222,128,.28);background:linear-gradient(120deg,rgba(74,222,128,.10),#141a20);border-radius:12px;padding:14px 16px;margin:18px 0 22px}
+.f10bar p{font-size:13.5px;line-height:1.65;color:#c8e7d3;margin:0 0 11px}
+.f10bar p:last-child{margin-bottom:0}
+.f10bar b{font-weight:800;color:#eaf7ef}
+.f10bar-b{display:flex;gap:8px;flex-wrap:wrap}
+.f10bar .btn{padding:10px 15px;font-size:13px}
+@media(max-width:560px){.f10bar-b .btn{flex:1 1 100%;justify-content:center}.cta .btns .btn{flex:1 1 100%;justify-content:center}}
+/* 400px 이하: 내비 CTA 와 숫자 열이 화면을 넘지 않게 (2026-12-15) */
+@media screen and (max-width:400px){
+  .navin{padding:11px 12px;gap:10px}
+  .logo{font-size:14px}
+  .navcta{padding:7px 10px;font-size:12px}
+  .tablewrap td.num,.tablewrap th.num{white-space:normal}
+}
+/* 340px 이하(구형 소형 화면): 3열 표를 고정 배치로 접어 가로스크롤을 없앤다 */
+@media screen and (max-width:340px){
+  .tablewrap table{font-size:11px;table-layout:fixed}
+  .tablewrap th,.tablewrap td{padding:6px 5px;overflow-wrap:anywhere;word-break:break-word}
+  .key{font-size:10px;padding:1px 4px;white-space:normal}
+}
+@media print{.tag.v,.tag.t{background:#fff!important;color:#0b1220!important;border-color:#cfd8e3!important}.f10bar{background:#fff!important;border-color:#cdeee9!important}.f10bar p,.f10bar b{color:#134e4a!important}.key{background:#fff;color:#0b1220;border-color:#cfd8e3}}
+/* 2026-12-18 신규 EN 가이드 — 360px에서도 표 안 가로스크롤 0 */
+@media screen and (max-width:380px){
+  .tablewrap table{table-layout:fixed}
+  .tablewrap th,.tablewrap td{overflow-wrap:anywhere;word-break:break-word}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Landed cost in 2026 — duty, import VAT and what happened to de minimis",
+      "description": "The landed cost formula for cross-border sellers in 2026: US duty-free de minimis suspended, EU €3 per item duty and €2 handling fee from July and November 2026, UK £135, Korea $150, and the 12.5% net-of-MFN US Section 301 tariff for Korea.",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "en-US",
+      "author": {
+        "@type": "Organization",
+        "name": "no-office-work",
+        "url": "https://no-office-work.github.io/en.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "no-office-work",
+        "url": "https://no-office-work.github.io/en.html"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/en/landed-cost-duty-de-minimis-2026.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the $800 de minimis still valid for the US?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Duty-free de minimis treatment was suspended for all countries on 29 August 2025, continued by Executive Order 14388 effective 24 February 2026, and made indefinite for mail shipments by CBP on 24 June 2026. Only bona fide gifts up to $100 ($200 from US territories) and personal articles accompanying travellers remain exempt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the EU still have a €150 duty-free threshold?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The customs duty exemption was abolished on 1 July 2026. A temporary flat €3 customs duty per item applies to consignments up to €150 until 1 July 2028, after which the normal tariff applies. A €2 Union handling fee per item applies from 1 November 2026 at any value. Import VAT has applied at every value since 2021."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the UK £135 threshold still in force?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, in December 2026: consignments of £135 or less are subject to UK VAT charged at the point of sale by the seller, with no customs duty (excise goods excepted). The relief has been legislated to be removed, in force by October 2028 at the latest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is import VAT calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Import VAT = (customs value + duty + excise) × the VAT rate. In the EU with IOSS, VAT is collected from the buyer at checkout on sales up to €150 instead. In the UK, for consignments up to £135, the seller charges UK VAT at the point of sale."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does \"12.5% net of MFN\" mean for Korean goods going to the US?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under the July 2026 Section 301 forced-labor action, if a Korean product's MFN rate is below 12.5%, the Section 301 duty is added so that MFN + Section 301 equals 12.5%; if MFN is already 12.5% or higher, the Section 301 duty is zero. Check the USTR annex for product exemptions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does freight count in the customs value?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the destination: the US generally excludes international freight from the customs value; the EU and UK include freight and insurance for duty; Korea includes international shipping and insurance in the taxable value once the parcel is over the exemption line."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I split an order into smaller parcels to stay under a threshold?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Korea applies anti-splitting rules, the EU €3 duty and €2 handling fee are charged per item, and the US has no duty-free threshold to split under."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this tax or customs advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a costing procedure based on official notices checked on 2026-12-18. Tariff lines, exemptions and postal rules change; confirm the current rate for your product code with the customs authority or your broker before you import."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "English guides",
+      "item": "https://no-office-work.github.io/guides/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Landed cost & de minimis",
+      "item": "https://no-office-work.github.io/guides/en/landed-cost-duty-de-minimis-2026.html"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="../../en.html"><span class="sq">n</span> no-office-work</a>
+    <div class="navlinks">
+      <a href="../../en.html#how">How it works</a>
+      <a href="../../en.html#demo">Try it</a>
+      <a href="../../en.html#free10" data-goatcounter-click="guide-en-landed/free10-nav" data-goatcounter-title="Free 10-row payout audit">Free audit</a>
+      <a href="../../en.html#pricing" data-goatcounter-click="guide-en-landed/pricing-nav" data-goatcounter-title="Pricing — $9 / $19 / $24">Pricing</a>
+      <a href="./" class="on">Guides</a>
+    </div>
+    <a class="navcta" href="../../en.html#free10" data-goatcounter-click="guide-en-landed/free10-navcta" data-goatcounter-title="Free 10-row payout audit">Free 10-row audit</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="../../en.html">Home</a><span>›</span><a href="./">Guides</a><span>›</span>Landed cost &amp; de minimis</div>
+    <div class="eyebrow" style="margin-top:12px">Field guide · Landed cost and duties</div>
+    <h1>The $800 parcel is dutiable.<br>The €120 parcel is too.</h1>
+    <p class="lead">
+      The shortcut most checklists still print — "under $800 to the US, under €150 to the EU, under £135 to the UK, so no duty" — is no longer true on three of those four routes. The <b>US suspended duty-free de minimis for every country</b> in August 2025 and has kept it suspended; the <b>EU replaced its €150 duty exemption with a €3-per-item duty</b> from 1 July 2026; the <b>UK still has £135</b>, but has legislated it away by 2028. This is the landed-cost formula each route uses now, worked with numbers.
+    </p>
+    <div class="meta">
+      <span>✓ Rules checked 2026-12-18</span>
+      <span>✓ US · EU · UK · Korea</span>
+      <span>✓ About 13 minutes</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="f10bar">
+      <p><b>Free before you pay.</b> Take the first ten lines of your order export and of your payout or deposit
+        export — header row included, names, emails and addresses deleted — and email them. One page comes back:
+        which rows do not match, by how much, and the likely reason. One audit per business, usually within one
+        business day.</p>
+      <div class="f10bar-b">
+        <a class="btn p" href="../../en.html#free10" data-goatcounter-click="guide-en-landed/free10-top" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+        <a class="btn s" href="../../en.html#pricing" data-goatcounter-click="guide-en-landed/pricing-top" data-goatcounter-title="Workbooks — $9 / $19 / $24">Workbooks — $9 / $19 / $24</a>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>The short version</b>
+      ① <strong>Landed cost = goods + freight + insurance + duty + import VAT (+ handling fee).</strong> Duty is charged on the customs value; import VAT is charged on (customs value + duty + excise), not on the goods alone.<br>
+      ② <strong>The three numbers people still quote have changed.</strong> US: no duty-free de minimis since 29 August 2025. EU: €3 per item on consignments up to €150 since 1 July 2026, plus a €2-per-item handling fee from 1 November 2026. UK: £135 still applies today; removal is legislated for October 2028 at the latest. Korea: $150 ($200 for US-origin consignments) for personal-use parcels.<br>
+      ③ <strong>Put landed cost into the product's cost line before you price.</strong> A $30 retail item with an 8% duty rate can turn a 40% margin into a 20% margin at the border — and it is not a fee you can negotiate away.
+    </div>
+
+    <h2 id="toc" style="margin-top:26px">Contents</h2>
+    <ul class="toc">
+      <li><a href="#formula">1. The landed cost formula, line by line</a></li>
+      <li><a href="#changes">2. What changed — the four routes in one table</a></li>
+      <li><a href="#us">3. United States — no de minimis, and what is added on top</a></li>
+      <li><a href="#eu">4. European Union — €3 per item and VAT from the first euro</a></li>
+      <li><a href="#uk">5. United Kingdom — £135 still stands (until it doesn't)</a></li>
+      <li><a href="#korea">6. Korea — $150 for personal use ($200 from the US)</a></li>
+      <li><a href="#examples">7. Three worked examples</a></li>
+      <li><a href="#margin">8. What this does to your margin — and your price floor</a></li>
+      <li><a href="#mistakes">9. Six ways sellers get landed cost wrong</a></li>
+      <li><a href="#check">10. The monthly landed-cost check (10 steps)</a></li>
+      <li><a href="#faq">11. Questions</a></li>
+      <li><a href="#source">Sources</a></li>
+    </ul>
+
+    <h2 id="formula">1. The landed cost formula, line by line</h2>
+    <pre><code>customs value   = price paid for the goods
+                  (plus freight and insurance where the country includes them — see below)
+duty            = customs value × tariff rate
+                  (+ any trade-remedy or country tariff that applies)
+import VAT/GST  = (customs value + duty + excise) × VAT rate
+landed unit cost = (goods invoice + freight + insurance
+                    + duty + import VAT (if not reclaimable) + carrier handling fee)
+                    ÷ units</code></pre>
+    <ul>
+      <li><b>Customs value is not your retail price.</b> It is the transaction value of the goods — normally what you paid the supplier for the goods. Whether international freight and insurance are added depends on the country: the <b>US</b> generally excludes international freight from the customs value; the <b>EU</b> and <b>UK</b> add it for duty; <b>Korea</b> adds it when the parcel is over the exemption.</li>
+      <li><b>Import VAT is recoverable only if you are registered for it.</b> If your business can claim input VAT on import, take it out of the cost line; if not, it is cash you never see again.</li>
+      <li><b>The carrier's handling fee is real.</b> Couriers and postal operators charge a clearance or disbursement fee on top of duty and VAT. Ask for the rate card; it is usually a flat amount per parcel, not a percentage, and it hurts small orders most.</li>
+    </ul>
+
+    <h2 id="changes">2. What changed — the four routes in one table</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Route</th><th>What most guides still say</th><th>What actually applies on 2026-12-18 (checked from)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>United States</b></td>
+            <td>Up to $800 duty-free (Section 321 de minimis)</td>
+            <td><b>Duty-free de minimis suspended for all countries and all transport modes</b> since 29 August 2025; continued 24 February 2026; made <b>indefinite for mail shipments</b> on 24 June 2026; a new postal informal entry process has applied since 24 July 2026 (compliance extension to 20 January 2027 for some categories). Regular duties (MFN, Section 232, Section 301) now apply to postal shipments as well.<br><span class="small">Checked from: CBP E-Commerce FAQ (2026-11-06); EO 14388 (Feb 2026); CBP interim final rule (2026-06-24).</span></td>
+          </tr>
+          <tr>
+            <td><b>European Union</b></td>
+            <td>Up to €150 no customs duty; VAT collected via IOSS</td>
+            <td><b>€150 customs duty exemption abolished on 1 July 2026.</b> A temporary flat <b>€3 customs duty per item</b> applies to distance-sale consignments up to €150 until 1 July 2028, then the normal tariff. Import VAT applies at every value (IOSS or import VAT). A <b>€2 Union handling fee per item</b> applies from 1 November 2026, at any value. Council Reg. (EU) 2026/382.<br><span class="small">Checked from: EC Access2Markets (2026-06-30); EC Customs Guidance (2026-10-05); EC Customs Reform (2026-10-08).</span></td>
+          </tr>
+          <tr>
+            <td><b>United Kingdom</b></td>
+            <td>Up to £135 no customs duty; seller charges UK VAT</td>
+            <td><b>Still current:</b> consignments up to £135 — seller charges and accounts for UK VAT at the point of sale (excise goods excepted), no customs duty. Over £135: import VAT and Customs Duty on price + postage + insurance. Reform <b>removing the £135 duty relief</b> is legislated, in force <b>by October 2028 at the latest</b>.<br><span class="small">Checked from: GOV.UK (updated 2026-01-30 and 2026-10-28).</span></td>
+          </tr>
+          <tr>
+            <td><b>Korea</b></td>
+            <td>$150 duty-free ($200 from the US)</td>
+            <td><b>Personal-use inbound:</b> list clearance up to <b>$150 ($200 for US-origin consignments under the KORUS FTA express-consignment rule)</b>; duty and VAT exempt up to the same line; over it, duty and VAT are charged on the <b>whole</b> customs value including international shipping and insurance. $150–$2,000 simplified declaration; over $2,000 general import declaration.<br><span class="small">Checked from: Korea Customs Service express-cargo pages and the duty calculator.</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="us">3. United States — no de minimis, and what is added on top</h2>
+    <p>The $800 de minimis exemption under 19 U.S.C. 1321(a)(2)(C) is <b>not available</b> in December 2026. The timeline:</p>
+    <ul>
+      <li><b>30 July 2025</b> — Executive Order 14324 suspended duty-free de minimis treatment for all countries, effective <b>29 August 2025</b>. Every shipment, postal or commercial, became dutiable unless covered by another exception.</li>
+      <li><b>20 February 2026</b> — Executive Order 14388 continued the suspension after the Supreme Court struck down the IEEPA tariffs; it also replaced the flat postal duty with the rate in the 20 February proclamation. IEEPA-based additional duties ended on 24 February 2026.</li>
+      <li><b>20 February 2026</b> — a temporary <b>10% Section 122 import surcharge</b> applied from 24 February to 24 July 2026 (it lapsed at its 150-day statutory limit; no extension was published).</li>
+      <li><b>24 June 2026</b> — CBP published an interim final rule (91 FR 37801) making the suspension <b>indefinite for mail shipments</b> (19 CFR 145.31, effective 24 June 2026) and creating a new postal informal entry process for merchandise valued up to $2,500. The process has been in effect since <b>24 July 2026</b>; certain categories (partner-agency goods, Chapter 98/99 goods, FTA preference claims) got a compliance extension to <b>20 January 2027</b>.</li>
+      <li><b>24 July 2026</b> — the same day the surcharge lapsed, a new <b>Section 301 forced-labor tariff</b> took effect on goods of 60 economies (USTR Notice, 91 FR 47318): <b>10% or 12.5% by country of origin</b>, with certain economies capped <b>net of MFN</b>.</li>
+    </ul>
+    <p>
+      For a <b>Korean-origin</b> product, the USTR notice sets the Section 301 rate so that <b>MFN + Section 301 = 12.5% of
+      the goods value</b> when MFN is below 12.5%, and <b>Section 301 = 0</b> when MFN is already 12.5% or higher. The
+      EU and Taiwan are capped the same way at 10%; Japan, Korea and Switzerland at 12.5%. Product exemptions sit in
+      Annexes I and II to the notice — check them.
+    </p>
+    <p>
+      What still does not change: <b>bona fide gifts up to $100</b> ($200 from US territories) and <b>personal articles
+      accompanying travellers</b> remain exempt — that is not a shipped commercial parcel. Anti-dumping/countervailing
+      duties and quotas still apply, and goods subject to quotas or AD/CVD must be entered through the normal entry
+      process.
+    </p>
+    <p>What to put in the landed cost calculation for a US parcel now:</p>
+    <pre><code>US landed cost = goods invoice
+               + freight to the US
+               + MFN duty (HTSUS code) OR the Section 301 forced-labor total (12.5% for Korea, net of MFN)
+                 + any Section 232 duty if the product is covered
+               + carrier clearance / handling fee</code></pre>
+    <p>
+      Import VAT does not exist in the US (sales tax is collected at the point of sale; with the de minimis gone, check
+      whether the marketplace collects state sales tax on your channel).
+    </p>
+
+    <h2 id="eu">4. European Union — €3 per item and VAT from the first euro</h2>
+    <ul>
+      <li><b>Until 30 June 2026</b>, goods of €150 or less entered the EU without customs duty. <b>From 1 July 2026</b>, Council Regulation (EU) 2026/382 abolished that exemption and put a <b>temporary flat €3 customs duty per item</b> on consignments worth up to €150, sold as distance sales (B2C).</li>
+      <li><b>Per item, not per unit.</b> The Commission's own example: five T-shirts in one parcel = €3 (one item type); one T-shirt plus one watch = €6 (two item types). "Item" means goods sharing the same tariff classification, description and origin.</li>
+      <li>It applies whichever VAT route you use — IOSS, the Special Arrangements, or standard import VAT — and whether or not the goods are shipped directly to the buyer.</li>
+      <li><b>From 1 July 2028</b> the €3 flat duty ends and the normal tariff by product code applies.</li>
+      <li><b>Import VAT</b> has applied at every value since 1 July 2021. With <b>IOSS</b>, VAT is collected from the buyer at checkout on sales up to €150 and there is no import VAT at the border. Above €150, import VAT is due at the border and, under standard procedures, is calculated on <b>customs value + duty</b>. With the standard procedure or the Special Arrangements, the €3 duty forms part of the VAT base.</li>
+      <li>A <b>€2 Union handling fee per item</b> applies from <b>1 November 2026</b>, <b>at any value</b> — consignments over €150 pay it too (European Commission Customs Guidance, 5 October 2026). Check whether your carrier has already built it into its clearance line.</li>
+    </ul>
+    <p>Worked shape for one parcel to the EU, two item types, €120 goods value, VAT 20%:</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Line</th><th class="num">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Goods + freight</td><td class="num">€120.00</td></tr>
+          <tr><td>Customs duty: €3 per item × 2 item types</td><td class="num">€6.00</td></tr>
+          <tr><td>VAT (IOSS, collected at checkout): 20% of €120</td><td class="num">€24.00</td></tr>
+          <tr><td>Union handling fee: €2 per item × 2 item types (from 1 Nov 2026)</td><td class="num">€4.00</td></tr>
+          <tr><td><b>Added at the border and at checkout</b></td><td class="num"><b>€34.00</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="uk">5. United Kingdom — £135 still stands (until it doesn't)</h2>
+    <p>The UK is the one route where the old number still works in 2026.</p>
+    <ul>
+      <li><b>Consignment value £135 or less</b> (the price of the goods, not including transport, insurance or tax unless they are part of the price): the <b>seller charges and accounts for UK VAT at the point of sale</b> — you need a UK VAT registration — and no customs duty is due on non-excise goods. If the buyer is a UK VAT-registered business, the reverse-charge procedure applies instead.</li>
+      <li><b>Over £135</b>: import VAT is charged at the border, and Customs Duty is charged on the price paid <b>plus postage, packaging and insurance</b>. Use the UK Trade Tariff for the duty rate.</li>
+      <li><b>Coming:</b> HMRC has legislated the removal of the £135 customs duty relief, with the new low-value-import arrangements in force <b>on a day appointed by the Treasury, by October 2028 at the latest</b> (GOV.UK, updated 2026-10-28). Build it into your 2027–28 forecasts.</li>
+      <li><b>Northern Ireland</b> has its own EU-facing rules; if you sell there, read the "at risk" goods note on GOV.UK before assuming the GB rule applies.</li>
+    </ul>
+
+    <h2 id="korea">6. Korea — $150 for personal use ($200 from the US)</h2>
+    <p>Korea is an import market for other people's parcels, and its own de minimis rule is still standing:</p>
+    <ul>
+      <li><b>List clearance:</b> personal-use goods or commercial samples valued at <b>$150 or less</b> — <b>$200 or less</b> for US-origin consignments that meet the KORUS FTA express-consignment rule.</li>
+      <li><b>Duty and VAT exemption:</b> personal-use goods whose customs value (goods price including the sending country's taxes and inland freight/insurance; international freight and insurance may be excluded if clearly separated) is <b>$150 or less ($200 or less from the US)</b>. Over the line, duty and VAT are charged on the <b>whole</b> customs value, with the international shipping and insurance added.</li>
+      <li><b>$150–$2,000</b>: simplified import declaration. <b>Over $2,000</b> or excluded goods: general import declaration. Foods, cosmetics, health supplements, medicines, alcohol and tobacco have their own lists and are often excluded from list clearance.</li>
+      <li><b>For a Korean seller shipping abroad</b>, the destination country's rules (US, EU, UK above) are what apply — this Korean rule matters to you when you buy stock or samples from abroad, or sell into the Korean market from overseas.</li>
+    </ul>
+
+    <h2 id="examples">7. Three worked examples</h2>
+    <p>All rates and values are <b>fictional examples</b>; your HTS/tariff code is the authority.</p>
+    <h3>A. Korea → US: one cotton T-shirt, goods $14, freight $4</h3>
+    <ul>
+      <li>Customs value: $14 (US customs value = transaction value; international freight excluded).</li>
+      <li>HTS MFN rate (example): 16.5%. MFN ≥ 12.5% → Section 301 forced-labor tariff = <b>0</b>. Duty = $14 × 16.5% = <b>$2.31</b>.</li>
+      <li>Carrier clearance fee (example): $1.00. Import VAT: none.</li>
+      <li>Landed cost = $14 + $4 + $2.31 + $1.00 = <b>$21.31 per unit</b>.</li>
+      <li>Sold at $29.99 with 12% marketplace fees on the item: contribution = $29.99 × 0.88 − $21.31 = <b>$5.08</b> before outbound shipping and ads.</li>
+    </ul>
+    <h3>B. Korea → US: a $9 small accessory with an 8% MFN rate</h3>
+    <ul>
+      <li>MFN 8% &lt; 12.5% → Section 301 fills the gap: <b>12.5% − 8% = 4.5%</b>. Total duty on the goods value = <b>12.5%</b> = $1.13.</li>
+      <li>Freight $3.50, carrier fee $1.00 → landed cost = $9 + $3.50 + $1.13 + $1.00 = <b>$14.63</b>. A $19.99 retail price leaves $17.59 after 12% fees — $2.96 before ads and outbound shipping. This is the low-ticket parcel the old $800 de minimis used to make work.</li>
+    </ul>
+    <h3>C. EU parcel: €120, two item types, IOSS, VAT 20%; and UK £160 consignment</h3>
+    <ul>
+      <li><b>EU</b>: goods €120 + duty €3 × 2 = €6 + handling €2 × 2 = €4 (from Nov 2026) → landed cost <b>€130</b> plus the €24 VAT collected at checkout.</li>
+      <li><b>UK, £160 consignment</b> above £135: duty example 12% on £160 (price + postage + insurance) = £19.20; import VAT 20% on (£160 + £19.20) = £35.84 → <b>£55.04</b> added before the carrier's fee.</li>
+    </ul>
+
+    <h2 id="margin">8. What this does to your margin — and your price floor</h2>
+    <p>A $30 product (fictional example), 12% marketplace fee + payment cost built into the 12%:</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Line</th><th class="num">Before (no duty)</th><th class="num">Now (12.5% duty, $1 clearance fee)</th></tr></thead>
+        <tbody>
+          <tr><td>Retail price</td><td class="num">$30.00</td><td class="num">$30.00</td></tr>
+          <tr><td>Fees at 12%</td><td class="num">−$3.60</td><td class="num">−$3.60</td></tr>
+          <tr><td>Goods</td><td class="num">−$8.00</td><td class="num">−$8.00</td></tr>
+          <tr><td>Freight</td><td class="num">−$4.00</td><td class="num">−$4.00</td></tr>
+          <tr><td>Duty (12.5% of $8 example)</td><td class="num">$0.00</td><td class="num">−$1.00</td></tr>
+          <tr><td>Carrier / clearance fee</td><td class="num">$0.00</td><td class="num">−$1.00</td></tr>
+          <tr><td><b>Contribution</b></td><td class="num"><b>$14.40 (48.0%)</b></td><td class="num"><b>$12.40 (41.3%)</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>Price floor formula:</b></p>
+    <pre><code>minimum price = (landed cost per unit + outbound shipping you absorb
+                 + fixed per-order fee)
+                ÷ (1 − fee rate − target contribution margin)</code></pre>
+    <p>
+      On the numbers above (landed cost $14 with duty and fee; buyer pays outbound shipping at cost): $14 ÷ (1 − 0.12
+      − 0.30) = <b>$24.14 minimum</b> for a 30% contribution margin. Before the duty it was $12 ÷ 0.58 = <b>$20.69</b>.
+      Duty is not a cost you can sell your way out of unless you re-price.
+    </p>
+
+    <h2 id="mistakes">9. Six ways sellers get landed cost wrong</h2>
+    <ol>
+      <li><b>Using the retail price or the customer's invoice as the customs value.</b> Customs value is the transaction value of the goods, not what you resell them for.</li>
+      <li><b>Forgetting that freight and insurance are in the VAT/duty base in the EU, UK (over £135) and Korea (over the line).</b></li>
+      <li><b>Quoting the old thresholds in your FAQ or checkout.</b> "No customs under $800" is a returned parcel and a negative review in 2026; check every auto-reply and listing FAQ before Q1.</li>
+      <li><b>Splitting a parcel to slip under a threshold.</b> Korea's anti-splitting rules catch parcels split from the same order or shipped by the same supplier on the same day; the EU duty and handling fee are charged per item, so splitting does not save the €3 or the €2; and the US has no threshold to split under.</li>
+      <li><b>Forgetting the carrier's clearance/handling fee and the 2%–3% FX margin on the duty it advances.</b> Ask the carrier for the exact line before you quote "duty included".</li>
+      <li><b>Treating the personal-use exemption as a business exemption.</b> Korea's $150/$200 line is for personal use; commercial imports and goods on the exclusion list follow different routes.</li>
+    </ol>
+
+    <h2 id="check">10. The monthly landed-cost check (10 steps)</h2>
+    <ol>
+      <li>List every product's <b>HTS / CN / UK Trade Tariff code</b> and current MFN rate with the date checked.</li>
+      <li>For the US, note the <b>Section 301 forced-labor rate</b> for your origin (Korea 12.5% total, net of MFN) and any Section 232 coverage.</li>
+      <li>For the EU, confirm the <b>€3 per item</b> duty and the <b>€2-per-item</b> handling fee with your carrier; above €150, apply the normal tariff (and the €2 handling fee still applies).</li>
+      <li>For the UK, check whether the £135 rule still applies (it changes by October 2028).</li>
+      <li>Recalculate <b>landed unit cost</b> for your top 20 SKUs with today's freight and fees.</li>
+      <li>Put landed cost, not goods cost, into your margin sheet (True Profit Calculator's product cost line).</li>
+      <li>Re-run the <b>price floor formula</b>; flag every SKU below it.</li>
+      <li>Update listing/checkout FAQ language that still promises "no duty".</li>
+      <li>Note the change dates you are waiting on (EU 2028-07-01 €3 duty end; UK by 2028-10; US postal compliance 2027-01-20).</li>
+      <li>Repeat on the first Monday of each month, and immediately after any tariff or postal notice.</li>
+    </ol>
+
+    <div class="f10bar">
+      <p><b>Do it on ten rows first.</b> Before you rebuild your price list, pull the first ten lines of both exports — header row included, names removed — and send them. One page comes back: which rows do not match, by how much, and the likely reason. Free, one audit per business, usually within one business day.</p>
+      <div class="f10bar-b">
+        <a class="btn p" href="../../en.html#free10" data-goatcounter-click="guide-en-landed/free10-mid" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+        <a class="btn s" href="../../en.html#demo" data-goatcounter-click="guide-en-landed/demo-mid" data-goatcounter-title="Try the reconciler in your browser">Or run the demo in your browser</a>
+      </div>
+    </div>
+
+    <div class="rgrid" style="margin-bottom:18px">
+      <a class="rcard" href="true-margin-roas-guide.html" data-goatcounter-click="guide-en-landed/margin-tools" data-goatcounter-title="True margin and break-even ROAS"><div class="k">Related</div><div class="t">Landed cost is one line in the contribution margin behind break-even ROAS</div></a>
+      <a class="rcard" href="seller-cash-conversion-cycle.html" data-goatcounter-click="guide-en-landed/cashcycle-tools" data-goatcounter-title="Cash conversion cycle for marketplace sellers"><div class="k">Next</div><div class="t">Duty paid up front is cash tied up — the seller cash conversion cycle</div></a>
+      <a class="rcard" href="../../en.html#free10" data-goatcounter-click="guide-en-landed/free10-tools" data-goatcounter-title="Send 10 rows — free payout audit"><div class="k">Free first</div><div class="t">Send ten rows before you buy anything</div></a>
+    </div>
+
+    <div class="cta">
+      <div class="eyebrow">Two workbooks · Excel and Google Sheets</div>
+      <h3>If you would rather not build this in a blank sheet</h3>
+      <p>
+        The <b>True Profit Calculator</b> ($9) takes landed cost as the product-cost line and returns contribution margin and the break-even ROAS per product, so a duty change is one cell to edit. The <b>Payout Reconciler</b> ($19) matches order exports to payouts and stamps the seven codes on every row for 500 orders. Both together are <b>$24</b>. One .xlsx plus a PDF quick start, no subscription, no account, and the file never leaves your machine. Not ready to buy? The ten-row audit is free — the same two exports, the first ten lines only.
+      </p>
+      <div class="btns">
+        <a class="btn p" href="../../en.html#pricing" data-goatcounter-click="guide-en-landed/pricing-cta" data-goatcounter-title="See the three options — $9 / $19 / $24">See the three options</a>
+        <a class="btn s" href="../../en.html#free10" data-goatcounter-click="guide-en-landed/free10-cta" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows instead — free</a>
+        <a class="btn s" href="../../en.html#demo" data-goatcounter-click="guide-en-landed/demo-cta" data-goatcounter-title="Try the demo first">Try the demo first</a>
+        <a class="btn s" href="mailto:212000@naver.com?subject=Order%20-%20Payout%20Reconciler%20(%2419)" data-goatcounter-click="guide-en-landed/mail" data-goatcounter-title="Order by email">Order by email</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        Checkout is not live yet: email us and we send the file plus an invoice, usually the same day. Digital
+        download — no refunds once downloaded; if a file will not open or a formula breaks, write to us and it gets
+        fixed or refunded.
+      </p>
+    </div>
+
+    <h2 id="faq">11. Questions</h2>
+    <details>
+      <summary>Is the $800 de minimis still valid for the US?</summary>
+      <p>No. Duty-free de minimis treatment was suspended for all countries on 29 August 2025, continued by Executive Order 14388 effective 24 February 2026, and made indefinite for mail shipments by CBP on 24 June 2026. Only bona fide gifts up to $100 ($200 from US territories) and personal articles accompanying travellers remain exempt.</p>
+    </details>
+    <details>
+      <summary>Does the EU still have a €150 duty-free threshold?</summary>
+      <p>No. The customs duty exemption was abolished on 1 July 2026. A temporary flat €3 customs duty per item applies to consignments up to €150 until 1 July 2028, after which the normal tariff applies. A €2 Union handling fee per item applies from 1 November 2026 at any value. Import VAT has applied at every value since 2021.</p>
+    </details>
+    <details>
+      <summary>Is the UK £135 threshold still in force?</summary>
+      <p>Yes, in December 2026: consignments of £135 or less are subject to UK VAT charged at the point of sale by the seller, with no customs duty (excise goods excepted). The relief has been legislated to be removed, in force by October 2028 at the latest.</p>
+    </details>
+    <details>
+      <summary>How is import VAT calculated?</summary>
+      <p>Import VAT = (customs value + duty + excise) × the VAT rate. In the EU with IOSS, VAT is collected from the buyer at checkout on sales up to €150 instead. In the UK, for consignments up to £135, the seller charges UK VAT at the point of sale.</p>
+    </details>
+    <details>
+      <summary>What does "12.5% net of MFN" mean for Korean goods going to the US?</summary>
+      <p>Under the July 2026 Section 301 forced-labor action, if a Korean product's MFN rate is below 12.5%, the Section 301 duty is added so that MFN + Section 301 equals 12.5%; if MFN is already 12.5% or higher, the Section 301 duty is zero. Check the USTR annex for product exemptions.</p>
+    </details>
+    <details>
+      <summary>Does freight count in the customs value?</summary>
+      <p>It depends on the destination: the US generally excludes international freight from the customs value; the EU and UK include freight and insurance for duty; Korea includes international shipping and insurance in the taxable value once the parcel is over the exemption line.</p>
+    </details>
+    <details>
+      <summary>Can I split an order into smaller parcels to stay under a threshold?</summary>
+      <p>No. Korea applies anti-splitting rules, the EU €3 duty and €2 handling fee are charged per item, and the US has no duty-free threshold to split under.</p>
+    </details>
+    <details>
+      <summary>Is this tax or customs advice?</summary>
+      <p>No. It is a costing procedure based on official notices checked on 2026-12-18. Tariff lines, exemptions and postal rules change; confirm the current rate for your product code with the customs authority or your broker before you import.</p>
+    </details>
+
+    <h2 id="source">Sources</h2>
+    <ul class="small">
+      <li>U.S. CBP — E-Commerce Frequently Asked Questions (updated 2026-11-06) <a href="https://www.cbp.gov/trade/basic-import-export/e-commerce/faqs" rel="noopener">https://www.cbp.gov/trade/basic-import-export/e-commerce/faqs</a> (checked 2026-12-18)</li>
+      <li>U.S. CBP — CBP modernizes low-value shipment processing (2026-06-24) <a href="https://www.cbp.gov/newsroom/national-media-release/cbp-modernizes-low-value-shipment-processing" rel="noopener">https://www.cbp.gov/newsroom/national-media-release/cbp-modernizes-low-value-shipment-processing</a> (checked 2026-12-18)</li>
+      <li>Executive Order 14324 — Suspending Duty-Free De Minimis Treatment for All Countries (30 July 2025; effective 29 August 2025) <a href="https://www.whitehouse.gov/presidential-actions/2025/07/suspending-duty-free-de-minimis-treatment-for-all-countries/" rel="noopener">https://www.whitehouse.gov/presidential-actions/2025/07/suspending-duty-free-de-minimis-treatment-for-all-countries/</a> (checked 2026-12-18)</li>
+      <li>Federal Register — EO 14388, Continuing the Suspension of Duty-Free De Minimis Treatment for All Countries (91 FR 9433, 2026-02-25; effective 24 February 2026) <a href="https://www.federalregister.gov/documents/2026/02/25/2026-03829/continuing-the-suspension-of-duty-free-de-minimis-treatment-for-all-countries" rel="noopener">https://www.federalregister.gov/documents/2026/02/25/2026-03829/continuing-the-suspension-of-duty-free-de-minimis-treatment-for-all-countries</a> (checked 2026-12-18)</li>
+      <li>CBP CSMS # 67844987 — Imposing Temporary Section 122 Duties (10% surcharge, 24 February to 24 July 2026) <a href="https://content.govdelivery.com/accounts/USDHSCBP/bulletins/40b3b7b" rel="noopener">https://content.govdelivery.com/accounts/USDHSCBP/bulletins/40b3b7b</a> (checked 2026-12-18)</li>
+      <li>Federal Register — Indefinite Suspension of the De Minimis Exemption for Mail Shipments and New Postal Informal Entry Process (91 FR 37801, 2026-06-24; 19 CFR 145.31 effective 24 June 2026, remainder 24 July 2026) <a href="https://www.federalregister.gov/documents/2026/06/24/2026-12669/indefinite-suspension-of-the-de-minimis-exemption-for-mail-shipments-and-new-postal-informal-entry" rel="noopener">https://www.federalregister.gov/documents/2026/06/24/2026-12669/indefinite-suspension-of-the-de-minimis-exemption-for-mail-shipments-and-new-postal-informal-entry</a> (checked 2026-12-18)</li>
+      <li>Federal Register — Delayed Compliance Extension (compliance date 20 January 2027) <a href="https://www.federalregister.gov/documents/2026/10/22/2026-21600/indefinite-suspension-of-the-de-minimis-exemption-for-mail-shipments-and-new-postal-informal-entry" rel="noopener">https://www.federalregister.gov/documents/2026/10/22/2026-21600/indefinite-suspension-of-the-de-minimis-exemption-for-mail-shipments-and-new-postal-informal-entry</a> (checked 2026-12-18)</li>
+      <li>Federal Register — USTR Notice of Actions in Section 301 Investigations (2026-07-28, 91 FR 47318) <a href="https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies" rel="noopener">https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies</a> (checked 2026-12-18)</li>
+      <li>USTR — USTR Takes Action in Forced Labor Section 301 Investigations (2026-07-23) <a href="https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ustr-takes-action-forced-labor-section-301-investigations" rel="noopener">https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ustr-takes-action-forced-labor-section-301-investigations</a> (checked 2026-12-18)</li>
+      <li>European Commission — Access2Markets: EU applies €3 customs duty per item on low-value e-commerce consignments (2026-06-30) <a href="https://trade.ec.europa.eu/access-to-markets/en/news/eu-applies-eu3-customs-duty-item-low-value-e-commerce-consignments" rel="noopener">https://trade.ec.europa.eu/access-to-markets/en/news/eu-applies-eu3-customs-duty-item-low-value-e-commerce-consignments</a> (checked 2026-12-18)</li>
+      <li>European Commission — Customs Guidance on EUR 3 customs duty and the Union handling fee (version 5 October 2026; UHF €2 per item, any value, from 1 November 2026) <a href="https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs+Guidance+on+EUR+3+customs+duty.pdf" rel="noopener">https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en</a> (checked 2026-12-18)</li>
+      <li>European Commission — EU Customs Reform (Union handling fee; 2026-10-08) <a href="https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en" rel="noopener">https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en</a> (checked 2026-12-18)</li>
+      <li>GOV.UK — Reforming the customs treatment of low value imports into the UK (updated 2026-10-28; in force by October 2028 at the latest) <a href="https://www.gov.uk/government/publications/reforming-customs-rules-for-low-value-imports/reforming-the-customs-treatment-of-low-value-imports-into-the-uk" rel="noopener">https://www.gov.uk/government/publications/reforming-customs-rules-for-low-value-imports/reforming-the-customs-treatment-of-low-value-imports-into-the-uk</a> (checked 2026-12-18)</li>
+      <li>GOV.UK — Tax and customs for goods sent from abroad <a href="https://www.gov.uk/goods-sent-from-abroad/tax-and-duty" rel="noopener">https://www.gov.uk/goods-sent-from-abroad/tax-and-duty</a> · Charging VAT on goods sold direct to customers in the UK <a href="https://www.gov.uk/guidance/charging-vat-on-goods-sold-direct-to-customers-in-the-uk" rel="noopener">https://www.gov.uk/guidance/charging-vat-on-goods-sold-direct-to-customers-in-the-uk</a> (checked 2026-12-18)</li>
+      <li>Korea Customs Service — Import Declaration by Item List / Duty Exemption for Express Cargo (US$150; US$200 under the KORUS FTA express-consignment rule) <a href="https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=819&amp;mi=2821" rel="noopener">https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=819&amp;mi=2821</a> (checked 2026-12-18)</li>
+      <li>Korea Customs Service — 예상세액 조회 (personal-use exemption $150 / $200 from the US) <a href="https://customs.go.kr/kcs/ad/tax/BuyTaxCalculation.do" rel="noopener">https://customs.go.kr/kcs/ad/tax/BuyTaxCalculation.do</a> (checked 2026-12-18)</li>
+    </ul>
+    <p class="small">
+      Duty, VAT and de minimis rules as of 2026-12-18, from the official notices listed above; they change and differ by product, origin and value. Every product, price and calculation on this page is a fictional example. This page is a costing procedure, not tax, legal or customs advice.
+    </p>
+
+    <div class="related">
+      <div class="h">More guides</div>
+      <div class="rgrid">
+        <a class="rcard" href="true-margin-roas-guide.html" data-goatcounter-click="guide-en-landed/margin-rcard" data-goatcounter-title="True margin and break-even ROAS"><div class="k">Related · Margin</div><div class="t">True net margin and the break-even ROAS after fees, shipping and duties</div></a>
+        <a class="rcard" href="seller-cash-conversion-cycle.html" data-goatcounter-click="guide-en-landed/cashcycle-rcard" data-goatcounter-title="Cash conversion cycle for marketplace sellers"><div class="k">Next · Cash</div><div class="t">The cash conversion cycle — payout lag, inventory and the cash you need</div></a>
+        <a class="rcard" href="../../en.html#free10" data-goatcounter-click="guide-en-landed/free10-rcard" data-goatcounter-title="Free 10-row payout audit"><div class="k">Free first</div><div class="t">Send ten rows before you buy anything</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>no-office-work</span>
+      <span>Wooa · Business Registration No. 738-05-03771</span>
+      <span>Contact <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+      <span>Mail-order sales report exempt (simplified tax payer)</span>
+    </div>
+    <div class="demo-note">
+      <b>About the numbers on this page</b> — duty, VAT and de minimis rules are those published in the official notices we could read on 2026-12-18 and may change; every product, price and calculation in the examples is fictional. This page describes a costing procedure, not tax, legal or customs advice.
+    </div>
+  
+    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+  
+    <p style="font-size:12px;opacity:.75;margin-top:14px">Visit counting — page views only, counted anonymously without cookies (GoatCounter). Nothing that identifies a visitor is stored.</p>
+  </div>
+</footer>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
