@@ -78,12 +78,13 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - Free guide: true margin & break-even ROAS — https://no-office-work.github.io/guides/en/true-margin-roas-guide.html
 - Free guide: Etsy deposits vs Shopify payouts — matching orders to cash — https://no-office-work.github.io/guides/en/etsy-shopify-payout-reconciliation.html
 
-## 실전 가이드 42편 (무료)
+## 실전 가이드 43편 (무료)
 
-전체 목록: https://no-office-work.github.io/guides/ (42편)
+전체 목록: https://no-office-work.github.io/guides/ (43편)
 
 **정산·마진**
 
+- 스마트스토어·쿠팡 현금영수증·세금계산서 발행 기준 총정리 — 셀러 직접 발행 여부·결제수단별 대행·이중발행 막는 법 (12월 매출 3,520,000원·부가세 320,000원 중 셀러가 직접 발행할 건은 자사몰 계좌이체 440,000원 한 건, 카드·간편결제는 카드사·PG가 전표를 발급하면 부가세법 §33②로 세금계산서 발급 금지(소매업도 요구 시 발급이지만 카드분은 불가), 스마트스토어는 Npay가 판매자 명의로 현금영수증 대행(국세청고시 제2025-20호 §4②)·세금계산서 미제공·현금성 결제는 신청 여부와 무관하게 국세청 전송, 수수료 계산서는 Npay→셀러 방향, 쿠팡은 카드전표·현금영수증으로 갈음하고 §33로 세금계산서 미발행·거래명세서는 별개, 포인트는 ‘기타’ 매출, 직거래 계좌이체는 전자상거래 소매업 현금영수증 의무발행(10만원·5일·20%=440,000원이면 88,000원), 4,800만원 미만 간이과세자 발급 불가·1억 400만원 일반 전환, 카드 2,200,000원에 세금계산서를 이중 발급하면 과세표준 5,200,000원·매출세액 520,000원(과다 200,000원)+가산세 40,000원(§60③5호 2%), §46① 1.3% 공제 28,600원 흔들림, 신고서 3줄 대조) — https://no-office-work.github.io/guides/seller-cash-receipt-tax-invoice.html
 - 온라인 셀러 광고비·택배비·포장재 부가세 매입세액 공제 — 네이버·쿠팡·메타 광고와 택배비 증빙 (12월 지출 1,265,000원의 부가세 115,000원 → 일반과세자 105,000원·간이과세자 4,950원·차이 100,050원, 부가세법 §38·§39·§46·§63·시행령 §88·§73, 네이버는 충전이 아니라 유상 소진액 기준·매월 영업일 3일차·비즈머니 충전 카드전표 신고 불가(과다 15,455원), 쿠팡 광고는 정산금 자동 차감·익월 영업일 7일 이내 계산서·발행 3일 후 차감, 로켓그로스 물류비는 쿠팡풀필먼트서비스 발행·VAT 별도, 메타는 간편사업자등록 외국법인이라 계산서 없음·국세청 사전-2019-법령해석부가-0404로 공제 0원·VAT ID 넣으면 부가세 미부과, 택배는 계약 계산서 vs 일반과세자 소매점 카드전표 vs 4,800만원 미만 간이과세자 대리점 0원, 포장재 소매 카드전표·사업용 카드 등록 50개·다음 달부터 조회, 신고 전 3분 점검) — https://no-office-work.github.io/guides/seller-ad-shipping-vat-deduction.html
 
 - 정산 엑셀 깨짐·비밀번호·날짜 오류 5가지 해결법 — 1월 부가세 신고 전 바로 여는 법 (스마트스토어 주문 엑셀 암호 4~16자·1만 건·해제법·푼 사본 주의, 정산내역은 암호 없음, CSV 한글 깨짐 UTF-8 BOM·텍스트/CSV에서 65001·949, 16자리 주문번호 4.12E+15와 15자리 정밀도·VLOOKUP 오염, 텍스트 숫자 SUM 누락 184,500원 검산, 2026.12.18 vs 2026-12-18 날짜 정렬, 병합 셀·상단 요약 행, 신고 전 3분 점검) — https://no-office-work.github.io/guides/seller-settlement-excel-errors.html
