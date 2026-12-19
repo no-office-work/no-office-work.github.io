@@ -27,22 +27,138 @@
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <link rel="stylesheet" href="guide.css">
 <style>
+/* 제목 줄바꿈을 고르게 — 390px에서 마지막 줄에 한 단어만 남는 것을 막는다 */
+header.hero h1{text-wrap:balance}
+br.m{display:none}
+@media(max-width:640px){br.m{display:inline}}
+/* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
 .toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
-/* 본문 코드 — 표 머리글·수식이 모바일에서 잘리지 않게 줄바꿈 허용 */
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
+/* 표 머리글이 글자 중간에서 끊기지 않게 */
+table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
-/* 세 갈래 비교 — 넓은 표는 390px에서 글자가 한 자씩 끊겨 카드로 */
-.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 8px}
-.cmp .c{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
-.cmp .h{font-size:14.5px;font-weight:800;letter-spacing:-.2px;line-height:1.4}
-.cmp .p{font-size:12.5px;color:var(--mut);margin:5px 0 0}
-.cmp .p b{color:var(--ink);font-size:15px;letter-spacing:-.3px}
-.cmp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 9px;margin:11px 0 0;font-size:12.5px;line-height:1.6}
-.cmp dt{color:var(--mut);font-weight:700;white-space:nowrap}
-.cmp dd{margin:0;color:var(--body)}
-@media(max-width:760px){.cmp{grid-template-columns:1fr}}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 24편에서만: 조문 인용(.quote)·계산 박스(.mono) — 원문 CSS 유지 */
+.quote{border-left:4px solid var(--teal2);border-radius:0 10px 10px 0;background:var(--soft);padding:10px 14px;margin:12px 0 0;font-size:14px;line-height:1.7;color:var(--ink)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0 0;overflow-x:auto}
+.tablewrap table.fit{table-layout:fixed}
+.tablewrap table.fit th,.tablewrap table.fit td{padding:7px 6px}
+.tablewrap table.compact th,.tablewrap table.compact td{word-break:keep-all;overflow-wrap:anywhere}
+@media screen and (max-width:640px){
+  .tablewrap table.fit{font-size:11px}
+  .tablewrap table.fit th,.tablewrap table.fit td{padding:5px 4px}
+}
+.note > b:not(:first-of-type),.warn > b:not(:first-of-type),.tip > b:not(:first-of-type){display:inline;margin:0;font-size:inherit;letter-spacing:0}
+.vcard .vs b{color:var(--ink)}
+article h2[id],article h3[id]{scroll-margin-top:70px}
+article .cta#free{scroll-margin-top:70px}
+@media screen{.quote{background:var(--card2,#11161b);border-color:var(--line)}.mono{background:var(--card2,#11161b);border-color:var(--line);color:var(--ink)}}
+@media screen and (max-width:640px){
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -53,7 +169,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "headline": "부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장",
       "description": "2026년 2기(7~12월) 부가세 확정신고 기한과 대상 기간을 국세청 안내로 확인하고, 셀러가 신고 전에 만들어야 할 매출장·매입장·증빙 분류표 3장의 순서와 수식을 정리한다. 정산금과 매출의 차이, 일반·간이과세자 계산식, 카드 매출 세액공제 1.3%의 적용 기간, 매입세액 불공제 8가지를 공식 문서 근거로 담았다.",
       "datePublished": "2026-12-15",
-      "dateModified": "2026-12-15",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -111,7 +227,15 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "카드 매출 1.3% 공제는 이번 1월 신고에도 적용되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "이번 신고 대상인 2026년 7월~12월 공급분까지는 1.3%와 연 1,000만원 한도가 맞습니다. 부가가치세법 제46조는 2026년 12월 31일까지 발급·결제분에 1.3%와 연 1,000만원을 적용하고, 그 이후분은 1%와 연 500만원으로 적고 있습니다. 대상은 소매·음식·숙박처럼 소비자에게 파는 개인사업자와 일부 간이과세자이고, 법인과 직전 연도 공급가액이 기준을 넘는 개인사업자는 빠집니다."
+            "text": "이번 신고 대상인 2026년 7월~12월 공급분까지는 1.3%와 연 1,000만원 한도가 맞습니다. 부가가치세법 제46조는 현행 2026년 12월 31일까지 발급·결제분에 1.3%와 연 1,000만원을 적용하고, 그 이후분은 1%와 연 500만원으로 적고 있습니다. 다만 2026년 12월 2일 국회 본회의에서 이 우대를 2027년 12월 31일까지 1년 연장하는 부가가치세법 일부개정안(의안 2223411)이 의결되고 12월 11일 정부로 이송돼 2026-12-20 기준 공포 전입니다(부칙 시행일 2027-01-01). 공포되면 2027년 공급분도 1.3%·연 1,000만원입니다. 대상은 소매·음식·숙박처럼 소비자에게 파는 개인사업자와 일부 간이과세자이고, 법인과 직전 연도 공급가액이 기준을 넘는 개인사업자는 빠집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "10월에 낸 예정고지는 1월 신고에 어떻게 반영되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "확정신고 때 기납부세액으로 차감되므로 1월에 또 내는 것이 아닙니다. 개인 일반과세자와 소규모 법인은 직전 과세기간 납부세액의 50%를 4월·10월 예정고지로 내고, 고지 금액이 50만원 미만이면 고지서 자체가 나오지 않습니다. 10월에 낸 게 없다면 1월에 그 기간 세금 전액을 계산해 냅니다."
           }
         }
       ]
@@ -168,18 +292,13 @@ pre{white-space:pre-wrap;word-break:break-word}
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 셀러 세무 준비</div>
     <h1>부가세 신고 준비<br>1월 25일까지 만드는 표 3장</h1>
     <p class="lead">
-      1월 25일은 부가세 신고 마지막 날입니다. 그날 홈택스 앞에서 막히는 이유는 대개 신고서가 아니라
-      <b>그 전에 만든 표</b>입니다. 판매액과 입금액이 섞여 있고, 증빙이 세 갈래로 흩어져 있고,
-      매입으로 빼면 안 되는 지출이 섞여 있습니다.
-      이 글은 2026년 2기 신고의 <b>기한과 대상 기간을 국세청 안내로 확인</b>하고,
-      <b>매출장·매입장·증빙 분류표 3장</b>을 만드는 순서와 수식,
+      1월 25일은 부가세 신고 마지막 날입니다. 그날 홈택스 앞에서 막히는 이유는 대개 신고서가 아니라 그 전에 만든 표이고,
+      이 글은 2026년 2기 신고의 기한과 대상 기간을 국세청 안내로 확인하고 매출장·매입장·증빙 분류표 3장을 만드는 순서와 수식,
       무료 체험·엑셀 수동·49,000원 세팅을 가르는 기준을 정리했습니다.
     </p>
     <div class="meta">
-      <span>✓ 국세청·법령 원문 9건 확인</span>
-      <span>✓ 크몽 상위 6곳 관찰(2026-12-15)</span>
-      <span>✓ 오늘 바로 할 일 있음</span>
-      <span>✓ 읽는 데 약 12분</span>
+      <span>✓ 국세청·법령 원문 9건 확인 · 크몽 상위 6곳 관찰(2026-12-15)</span>
+      <span>✓ 오늘 바로 할 일 있음 · 읽는 데 약 5분</span>
     </div>
   </div>
 </header>
@@ -195,115 +314,117 @@ pre{white-space:pre-wrap;word-break:break-word}
     </div>
 
     <p class="lead-in">
-      위 숫자는 <b>2026-12-15에 수집한 관찰값</b>입니다. 검색지수는 절대 검색량이 아니라 네이버 데이터랩의 상대지수이고
-      (이 사이트의 다른 글과 같은 자 — 스마트스토어 정산 최고점 = 100), 크몽 값은 그날 화면의 등록 건수·표본 중간가이며
-      크몽의 공식 통계가 아닙니다. <b>이 주제는 12월에 낮고 1월에 높습니다.</b> 「부가세 신고」의 2026년 1월 월평균은
-      1,202.15로 12월(54.08)의 약 22배였고, 「홈택스」도 12월 26,370.72에서 1월 74,559.82로 올라갑니다.
-      반대로 크몽 「부가세 신고」로 잡히는 표본 40건은 <b>전부 세무·법무·노무 카테고리(신고 대행)</b>였고 중간가가 55,000원이었습니다.
-      제도와 기한은 <b>국세청 안내와 법령 원문</b>으로 확인했고, 링크를 글 끝에 모았습니다. 실행 결과를 지어낸 수치는 없습니다.
+      위 숫자는 2026-12-15에 수집한 관찰값입니다. 검색지수는 절대 검색량이 아니라 네이버 데이터랩의 상대지수(이 사이트의 다른 글과 같은 자 —
+      스마트스토어 정산 최고점 = 100)이고, 크몽 값은 그날 화면의 등록 건수·표본 중간가이며 크몽의 공식 통계가 아닙니다.
+      이 주제는 12월에 낮고 1월에 높습니다 — 「부가세 신고」의 2026년 1월 월평균은 1,202.15로 12월(54.08)의 약 22배였고,
+      「홈택스」도 12월 26,370.72에서 1월 74,559.82로 올라갑니다. 제도와 기한은 국세청 안내와 법령 원문으로 확인했고, 링크를 글 끝에 모았습니다.
+      실행 결과를 지어낸 수치는 없습니다.
     </p>
 
-    <ul class="toc">
-      <li><a href="#when">① 1월 25일, 무엇을 신고하나</a></li>
-      <li><a href="#block">② 셀러가 실제로 막히는 자리 4곳</a></li>
-      <li><a href="#three">③ 표 3장 — 매출장·매입장·증빙 분류표</a></li>
-      <li><a href="#pick">④ 무료 체험 vs 엑셀 수동 vs 49,000원 세팅</a></li>
-      <li><a href="#miss">⑤ 신고 화면 앞에서 막히는 5가지</a></li>
-      <li><a href="#scope">⑥ 저희가 하는 것과 하지 않는 것</a></li>
-      <li><a href="#try">⑦ 오늘 10분 — 12월 거래 10줄부터</a></li>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 부가세 신고 준비, 먼저 확인할 숫자 4개</div>
+      <div class="vgrid v4">
+        <div class="vcard"><span class="badge">① 「부가세 신고」 12월 → 2026년 1월</span><div class="vv">22배</div><div class="vs">데이터랩 12월 54.08 · 2026-01 1,202.15 (90일 54.64)</div></div>
+        <div class="vcard"><span class="badge">② 「홈택스」 월평균</span><div class="vv">2.8배</div><div class="vs">12월 26,370.72 · 2026-01 74,559.82 · 정점 2026-01-20</div></div>
+        <div class="vcard"><span class="badge">③ 크몽 「부가세 신고」</span><div class="vv">779건</div><div class="vs">표본 40건 중간가 55,000원 · 표본 40건 모두 세무·법무·노무</div></div>
+        <div class="vcard"><span class="badge">④ 크몽 「장부 정리」</span><div class="vv">95건</div><div class="vs">표본 40건 중간가 10,000원 · 2만 원 미만 29건</div></div>
+      </div>
+    </div>
+
+    <ul class="toc chips">
+      <li><a href="#when">① 1월 25일</a></li>
+      <li><a href="#block">② 막히는 4곳</a></li>
+      <li><a href="#three">③ 표 3장</a></li>
+      <li><a href="#pick">④ 무료·엑셀·49,000원</a></li>
+      <li><a href="#miss">⑤ 막히는 5가지</a></li>
+      <li><a href="#scope">⑥ 하는 것·안 하는 것</a></li>
+      <li><a href="#try">⑦ 오늘 10분</a></li>
+      <li><a href="#faq">FAQ</a></li>
     </ul>
 
     <div class="tip">
       <b>결론 3줄</b>
-      <strong>1.</strong> 이번 1월 신고는 <strong>2026년 7~12월(일반과세자)</strong> 또는 <strong>2026년 1~12월(간이과세자)</strong> 실적이고, 기한은 <strong>2027년 1월 25일(월)</strong>입니다. 두 유형은 <strong>계산식 자체가 다릅니다.</strong>
-      <strong>2.</strong> 셀러가 틀리는 지점은 세금 계산이 아니라 <strong>표</strong>입니다. 정산 입금액을 매출로 쓰고, 수수료 부가세를 매입으로 못 빼고, 접대·승용차처럼 <strong>빼면 안 되는 매입</strong>을 섞습니다.
-      <strong>3.</strong> 해법은 <strong>표 3장</strong>입니다. 매출장(채널·증빙·차액), 매입장(공제 여부), 증빙 분류표(신고서 칸 매핑). 이 3장이 있으면 신고 화면에서는 옮겨 적기만 하면 됩니다.
+      <ul class="three">
+        <li>① 이번 1월 신고는 <strong>2026년 7~12월(일반과세자)</strong> 또는 <strong>2026년 1~12월(간이과세자)</strong> 실적이고, 기한은 <strong>2027년 1월 25일(월)</strong>입니다. 두 유형은 계산식 자체가 다릅니다.</li>
+        <li>② 셀러가 틀리는 지점은 세금 계산이 아니라 표입니다. 정산 입금액을 매출로 쓰고, 수수료 부가세를 매입으로 못 빼고, 접대·승용차처럼 빼면 안 되는 매입을 섞습니다.</li>
+        <li>③ 해법은 표 3장입니다. 매출장(채널·증빙·차액), 매입장(공제 여부), 증빙 분류표(신고서 칸 매핑). 이 3장이 있으면 신고 화면에서는 옮겨 적기만 하면 됩니다.</li>
+      </ul>
     </div>
 
     <h2 id="when">① 1월 25일, 무엇을 신고하나</h2>
-    <p>
-      부가세는 과세기간이 끝난 뒤 25일 안에 신고·납부합니다. 1월에 신고하는 것은 <b>2026년 제2기 확정신고</b>이고,
-      간이과세자는 1년치를 같은 기한에 냅니다. 국세청 「신고납부기한」 안내와 2027년 1월 월별일정에 적힌 값은 이렇습니다.
-    </p>
+    <p>부가세는 과세기간이 끝난 뒤 25일 안에 신고·납부합니다. 1월에 신고하는 것은 2026년 제2기 확정신고이고, 간이과세자는 1년치를 같은 기한에 냅니다.</p>
 
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>신고 대상 기간</th><th>기한</th></tr></thead>
-        <tbody>
-          <tr><td><b>개인 일반과세자</b></td><td>2026.7.1~12.31</td><td><b>2027.1.25(월)</b></td></tr>
-          <tr><td><b>간이과세자</b></td><td>2026.1.1~12.31 (1년)</td><td><b>2027.1.25(월)</b></td></tr>
-          <tr><td><b>법인</b>(10월에 예정신고를 한 경우)</td><td>2026.10.1~12.31</td><td><b>2027.1.25(월)</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">
-      출처: 국세청 「부가가치세 신고납부기한」, 국세청 「2027년 1월 월별일정」(2026.2기 부가가치세 확정신고 납부 · 2026.7~12월분).
-      2027년 1월 25일은 월요일이라 기한이 밀리지 않습니다(계산). 기한일이 공휴일·토요일·근로자의 날이면 다음 날이 기한입니다(국세기본법 제5조).
-    </p>
-
-    <div class="note">
-      <b>10월에 낸 예정고지는 '절반'입니다</b>
-      개인 일반과세자와 소규모 법인은 직전 과세기간 납부세액의 <strong>50%를 4월·10월 예정고지</strong>로 냅니다.
-      이 돈은 <strong>확정신고 때 기납부세액으로 차감</strong>되므로, 1월에 또 내는 것이 아닙니다.
-      반대로 <strong>고지 금액이 50만원 미만이면 고지서 자체가 나오지 않습니다.</strong> 10월에 낸 게 없다면 1월에 그 기간 세금 전액을 계산해 냅니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 2026년 2기 — 누가·어느 기간·언제까지</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:30%"><col style="width:36%"><col style="width:34%"></colgroup>
+          <thead><tr><th>구분</th><th>신고 대상 기간</th><th>기한</th></tr></thead>
+          <tbody>
+            <tr><td><b>개인 일반과세자</b></td><td>2026.7.1~12.31</td><td><b>2027.1.25(월)</b></td></tr>
+            <tr><td><b>간이과세자</b></td><td>2026.1.1~12.31 (1년)</td><td><b>2027.1.25(월)</b></td></tr>
+            <tr><td><b>법인</b>(10월에 예정신고를 한 경우)</td><td>2026.10.1~12.31</td><td><b>2027.1.25(월)</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">출처: 국세청 「부가가치세 신고납부기한」, 국세청 「2027년 1월 월별일정」(2026.2기 부가가치세 확정신고 납부 · 2026.7~12월분). 2027년 1월 25일은 월요일이라 기한이 밀리지 않습니다(계산). 기한일이 토요일·일요일, 공휴일·대체공휴일, 노동절이면 다음 날이 기한입니다(국세기본법 제5조, 시행 2026-10-02, 법률 제21987호). 간이과세자는 1년치를 같은 기한에 냅니다.</div>
     </div>
 
-    <p>
-      그리고 이 시점의 검색이 몰리는 날이 기한과 겹칩니다. 데이터랩에서 「부가세 신고」 정점은 <b>2026-01-26</b>(2,816.67),
-      「부가세 신고 기간」 정점은 <b>2026-01-19</b>(5,633.33), 「홈택스」 정점은 <b>2026-01-20</b>(205,060)이었습니다.
-      2026년 1월 25일이 일요일이라 기한이 26일로 밀린 해였고, 검색 정점도 그날이었습니다(추정).
-      <b>2027년은 25일이 월요일이라 정점이 24~25일에 옵니다</b>(추정) — 준비는 12월에 끝내 두는 편이 낫습니다.
-    </p>
-    <p>
-      셀러가 실제로 치는 말이 무엇인지도 같이 봤습니다. 아래는 같은 자에서 잰 <b>12월과 2026년 1월의 월평균</b>입니다.
-      기한이 가까워질수록 <b>절차를 묻는 말</b>(부가세 신고 기간·방법)과 <b>도구를 찾는 말</b>(홈택스)이 함께 올라갑니다.
-    </p>
-
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>키워드</th><th>12월</th><th>2026년 1월</th></tr></thead>
-        <tbody>
-          <tr><td>부가세 신고</td><td>54.08</td><td><b>1,202.15</b></td></tr>
-          <tr><td>부가세 신고 기간</td><td>218.57</td><td><b>2,882.58</b></td></tr>
-          <tr><td>부가세</td><td>95.77</td><td>329.83</td></tr>
-          <tr><td>세금계산서</td><td>139.14</td><td>232.38</td></tr>
-          <tr><td>세금계산서 발행</td><td>193.21</td><td>298.27</td></tr>
-          <tr><td>현금영수증</td><td>248.43</td><td>571.22</td></tr>
-          <tr><td>간이과세자</td><td>49.29</td><td>312.63</td></tr>
-          <tr><td>연말정산</td><td>1,927.56</td><td>31,989.36</td></tr>
-          <tr><td>홈택스</td><td>26,370.72</td><td><b>74,559.82</b></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 10월에 낸 예정고지는 '절반'입니다</div>
+      <div class="note">
+        <b>10월에 낸 예정고지는 '절반'입니다</b>
+        개인 일반과세자와 소규모 법인은 직전 과세기간 납부세액의 50%를 4월·10월 예정고지로 냅니다. 이 돈은 확정신고 때 기납부세액으로 차감되므로, 1월에 또 내는 것이 아닙니다. 반대로 고지 금액이 50만원 미만이면 고지서 자체가 나오지 않습니다. 10월에 낸 게 없다면 1월에 그 기간 세금 전액을 계산해 냅니다.
+      </div>
     </div>
-    <p class="small">
-      90일 환산은 「부가세 신고」 54.64(최근 30일 46.19) · 「부가세 신고 기간」 191.53 · 「홈택스」 21,285.23입니다. 모두 2026-12-15 수집값이고,
-      절대 검색량이 아닌 상대지수입니다. 「연말정산」은 1월에 17배로 뛰지만 근로소득·원천징수 쪽이라 셀러 상품과는 무관합니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 검색 정점은 기한 전 — 2027년은 24~25일</div>
+      <div class="tip">
+        <b>검색 정점은 기한 전 — 2027년은 24~25일</b>
+        데이터랩에서 「부가세 신고」 정점은 2026-01-26(2,816.67), 「부가세 신고 기간」 정점은 2026-01-19(5,633.33), 「홈택스」 정점은 2026-01-20(205,060)이었습니다. 2026년 1월 25일이 일요일이라 기한이 26일로 밀린 해였고, 검색 정점도 그날이었습니다(추정). 2027년은 25일이 월요일이라 정점이 24~25일에 옵니다(추정) — 준비는 12월에 끝내 두는 편이 낫습니다.
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 12월과 2026년 1월의 월평균 키워드 검색지수</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:40%"><col style="width:30%"><col style="width:30%"></colgroup>
+          <thead><tr><th>키워드</th><th class="num">12월</th><th class="num">2026년 1월</th></tr></thead>
+          <tbody>
+            <tr><td>부가세 신고</td><td class="num">54.08</td><td class="num"><b>1,202.15</b></td></tr>
+            <tr><td>부가세 신고 기간</td><td class="num">218.57</td><td class="num"><b>2,882.58</b></td></tr>
+            <tr><td>부가세</td><td class="num">95.77</td><td class="num">329.83</td></tr>
+            <tr><td>세금계산서</td><td class="num">139.14</td><td class="num">232.38</td></tr>
+            <tr><td>세금계산서 발행</td><td class="num">193.21</td><td class="num">298.27</td></tr>
+            <tr><td>현금영수증</td><td class="num">248.43</td><td class="num">571.22</td></tr>
+            <tr><td>간이과세자</td><td class="num">49.29</td><td class="num">312.63</td></tr>
+            <tr><td>연말정산</td><td class="num">1,927.56</td><td class="num">31,989.36</td></tr>
+            <tr><td>홈택스</td><td class="num">26,370.72</td><td class="num"><b>74,559.82</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">90일 환산은 「부가세 신고」 54.64(최근 30일 46.19) · 「부가세 신고 기간」 191.53 · 「홈택스」 21,285.23입니다. 모두 2026-12-15 수집값이고, 절대 검색량이 아닌 상대지수입니다. 「연말정산」은 1월에 17배로 뛰지만 근로소득·원천징수 쪽이라 셀러 상품과는 무관합니다. 기한이 가까워질수록 절차를 묻는 말(부가세 신고 기간·방법)과 도구를 찾는 말(홈택스)이 함께 올라갑니다.</div>
+    </div>
 
     <h2 id="block">② 셀러가 실제로 막히는 자리 4곳</h2>
-    <p>
-      크몽 「부가세 신고」 표본 40건이 모두 세무 대행이었다는 사실은, 이 검색어로 들어온 사람이 <b>"대신 해 줄 사람"</b>을
-      찾고 있다는 뜻입니다. 그런데 상위 대행 상품도 조건을 붙입니다 — "수정 0회"(55,000원 상품), "홈택스 미등록 카드 1장당
-      5,500원 추가", "플랫폼 매출·미등록 카드가 많으면 추가비용"(관찰, 2026-12-15). 즉 <b>자료가 지저분할수록 값이 올라갑니다.</b>
-      아래 4곳은 그 '지저분함'이 생기는 자리입니다.
-    </p>
+    <p>크몽 「부가세 신고」 표본 40건은 모두 세무 대행이었고, 상위 상품도 조건을 붙입니다. 자료가 지저분할수록 값이 올라가고, 그 지저분함이 생기는 자리가 아래 4곳입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 크몽 표본 40건은 모두 대행 — 자료가 지저분할수록 값이 올라간다</div>
+      <div class="tip">
+        <b>크몽 표본 40건은 모두 대행 — 자료가 지저분할수록 값이 올라간다</b>
+        크몽 「부가세 신고」 표본 40건이 모두 세무 대행이었다는 사실은, 이 검색어로 들어온 사람이 "대신 해 줄 사람"을 찾고 있다는 뜻입니다. 그런데 상위 대행 상품도 조건을 붙입니다 — "수정 0회"(55,000원 상품), "홈택스 미등록 카드 1장당 5,500원 추가", "플랫폼 매출·미등록 카드가 많으면 추가비용"(관찰, 2026-12-15). 즉 자료가 지저분할수록 값이 올라갑니다.
+      </div>
+    </div>
 
     <h3>1. 정산금이 매출이 아니다 — 수수료가 빠진 뒤에 입금된다</h3>
-    <p>
-      스마트스토어·쿠팡은 판매대금에서 수수료를 떼고 입금합니다. 그래서 통장에 찍힌 금액을 매출로 적으면
-      <b>매출이 작아지고, 수수료에 붙은 부가세를 매입세액으로 못 받습니다.</b> 같은 돈을 두 번 잃는 구조입니다.
-      아래는 전부 <b>가정한 숫자</b>입니다.
-    </p>
-    <p class="small">
-      통장 금액·부가세신고 내역·홈택스 숫자가 셋 다 다른 이유와, 그 차이를 네 갈래(기준일·수수료·쿠폰/적립·배송비·취소)로
-      지우는 순서는 <a href="/guides/smartstore-vat-sales-vs-settlement.html" data-goatcounter-click="guide-vat/rcard-smartstore-vat-inline" data-goatcounter-title="스마트스토어 부가세 매출 vs 정산 입금액 차이 — 홈택스 신고 전 대조할 4가지">부가세 매출 vs 정산 입금액 대조 가이드</a>에 따로 정리했습니다.
-      이 글은 그 표를 만드는 법입니다.
-      쿠팡은 숫자가 하나 더 붙습니다 — 「정산 &gt; 부가세 신고내역」·통장·수수료 세금계산서 셋을 맞추는 순서는
-      <a href="/guides/coupang-vat-sales-vs-settlement.html" data-goatcounter-click="guide-vat/rcard-coupang-vat-inline" data-goatcounter-title="쿠팡 부가세 신고·수수료 세금계산서 대조 — 윙 매출자료와 정산금 차이 4가지">쿠팡 부가세·세금계산서 대조 가이드</a>에 따로 정리했습니다.
-      배달앱(배민·요기요·쿠팡이츠)은 결제수단(바로결제·만나서결제)과 정산 주기(3·4·5영업일)가 달라 표가 하나 더 필요합니다 —
-      <a href="/guides/delivery-app-vat-sales-vs-settlement.html" data-goatcounter-click="guide-vat/rcard-delivery-vat-inline" data-goatcounter-title="배달앱 부가세 신고 — 배민·요기요·쿠팡이츠 총매출과 정산 입금액 차이 4가지">배달앱 부가세 신고 가이드</a>에서 따로 정리했습니다.
-    </p>
-<pre><code>[판매 1건 — 부가세 포함 20,000원]
+    <p>스마트스토어·쿠팡은 판매대금에서 수수료를 떼고 입금합니다. 통장 금액을 매출로 적으면 매출이 작아지고, 수수료에 붙은 부가세를 매입세액으로 못 받습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 판매 1건 — 부가세 포함 20,000원 (가상 값)</div>
+      <pre class="mono"><code>[판매 1건 — 부가세 포함 20,000원]
   공급가액  18,182   (20,000 ÷ 1.1, 반올림)
   부가세     1,818
   수수료     2,000  (부가세 포함) → 공급가액 1,818 · 부가세 182
@@ -313,111 +434,105 @@ pre{white-space:pre-wrap;word-break:break-word}
   매출 공급가액   18,182   ← 18,000이 아니다
   매입세액(수수료)    182   ← 2,000 전체가 아니다
   일반과세자 납부세액 1,818 − 182 = 1,636  (다른 매입이 없을 때)</code></pre>
-    <p>
-      반올림 때문에 1~2원 차이가 날 수 있습니다. 중요한 것은 <b>판매액·수수료·입금액을 각각 부가세 포함 금액으로 두고
-      셋의 차액이 0인지 확인하는 것</b>입니다. 차액이 0이 아니면 그 주문은 어딘가에서 빠졌거나 두 번 들어간 것입니다.
-    </p>
+      <div class="cap"><b>가상 값</b> — 반올림 때문에 1~2원 차이가 날 수 있습니다. 중요한 것은 판매액·수수료·입금액을 각각 부가세 포함 금액으로 두고 셋의 차액이 0인지 확인하는 것입니다. 차액이 0이 아니면 그 주문은 어딘가에서 빠졌거나 두 번 들어간 것입니다. 통장 금액·부가세신고 내역·홈택스 숫자가 셋 다 다른 이유와, 그 차이를 네 갈래(기준일·수수료·쿠폰/적립·배송비·취소)로 지우는 순서는 <a href="/guides/smartstore-vat-sales-vs-settlement.html" data-goatcounter-click="guide-vat/rcard-smartstore-vat-inline" data-goatcounter-title="스마트스토어 부가세 매출 vs 정산 입금액 차이 — 홈택스 신고 전 대조할 4가지">부가세 매출 vs 정산 입금액 대조 가이드</a>에 따로 정리했습니다. 이 글은 그 표를 만드는 법입니다. 쿠팡은 숫자가 하나 더 붙습니다 — 「정산 &gt; 부가세 신고내역」·통장·수수료 세금계산서 셋을 맞추는 순서는 <a href="/guides/coupang-vat-sales-vs-settlement.html" data-goatcounter-click="guide-vat/rcard-coupang-vat-inline" data-goatcounter-title="쿠팡 부가세 신고·수수료 세금계산서 대조 — 윙 매출자료와 정산금 차이 4가지">쿠팡 부가세·세금계산서 대조 가이드</a>에 따로 정리했습니다. 배달앱(배민·요기요·쿠팡이츠)은 결제수단(바로결제·만나서결제)과 정산 주기(3·4·5영업일)가 달라 표가 하나 더 필요합니다 — <a href="/guides/delivery-app-vat-sales-vs-settlement.html" data-goatcounter-click="guide-vat/rcard-delivery-vat-inline" data-goatcounter-title="배달앱 부가세 신고 — 배민·요기요·쿠팡이츠 총매출과 정산 입금액 차이 4가지">배달앱 부가세 신고 가이드</a>에서 따로 정리했습니다.</div>
+    </div>
 
     <h3>2. 증빙이 세 갈래로 섞인다 — 신고서 칸이 다르다</h3>
-    <p>
-      신고서(부가가치세법 시행규칙 별지 제21호서식)는 과세 매출을 네 칸으로 나눠 적습니다.
-      셀러가 파는 방식이 여러 가지면 이 칸이 자동으로 갈리지 않습니다.
-    </p>
+    <p>신고서(부가가치세법 시행규칙 별지 제21호서식)는 과세 매출을 네 칸으로 나눠 적습니다. 파는 방식이 여러 가지면 이 칸이 자동으로 갈리지 않습니다.</p>
 
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>증빙</th><th>신고서에서</th><th>셀러가 헷갈리는 것</th></tr></thead>
-        <tbody>
-          <tr><td><b>세금계산서</b>(전자 포함)</td><td>세금계산서 발급분</td><td>전자발급분은 <b>합계표 개별 명세 제출이 면제</b>됩니다. 종이와 같은 줄로 생각해 표를 한 번 더 만드는 경우가 많습니다</td></tr>
-          <tr><td><b>신용카드·현금영수증</b></td><td>신용카드·현금영수증 발행분</td><td>세금계산서를 끊은 건을 카드로 결제받았으면 <b>세금계산서 발급분</b>에 적고, 카드 집계표에는 그 내역을 구분 표시합니다(중복 신고 방지)</td></tr>
-          <tr><td><b>그 밖의 매출</b></td><td>기타(정규영수증 외 매출분)</td><td>오픈마켓·홈쇼핑 정산분이 여기서 <b>빠지기 쉽습니다</b></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 증빙이 세 갈래로 섞인다 — 신고서 칸</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:28%"><col style="width:50%"></colgroup>
+          <thead><tr><th>증빙</th><th>신고서에서</th><th>셀러가 헷갈리는 것</th></tr></thead>
+          <tbody>
+            <tr><td><b>세금계산서</b>(전자 포함)</td><td>세금계산서 발급분</td><td>전자발급분은 <b>합계표 개별 명세 제출이 면제</b>됩니다. 종이와 같은 줄로 생각해 표를 한 번 더 만드는 경우가 많습니다</td></tr>
+            <tr><td><b>신용카드·현금영수증</b></td><td>신용카드·현금영수증 발행분</td><td>세금계산서를 끊은 건을 카드로 결제받았으면 <b>세금계산서 발급분</b>에 적고, 카드 집계표에는 그 내역을 구분 표시합니다(중복 신고 방지)</td></tr>
+            <tr><td><b>그 밖의 매출</b></td><td>기타(정규영수증 외 매출분)</td><td>오픈마켓·홈쇼핑 정산분이 여기서 <b>빠지기 쉽습니다</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">서식 칸 이름은 부가가치세법 시행규칙 별지 제21호서식(2026. 3. 20. 개정)의 작성방법을 옮긴 것입니다. 화면 구성과 칸 번호는 개정으로 달라질 수 있으니 신고 전에 그 화면의 안내를 먼저 확인하세요. 오픈마켓 매출의 홈택스 자료와 판매자센터 자료를 어떻게 맞추는지는 <a href="/guides/open-market-hometax-sales-reconciliation.html" data-goatcounter-click="guide-vat-filing/openmarket-hometax" data-goatcounter-title="스마트스토어·쿠팡 부가세 매출과 홈택스 카드·현금영수증 자료 중복 막는 대조법">오픈마켓·홈택스 자료 중복 막는 대조 가이드</a>에 있습니다.</div>
     </div>
-    <p class="small">
-      서식 칸 이름은 부가가치세법 시행규칙 별지 제21호서식(2026. 3. 20. 개정)의 작성방법을 옮긴 것입니다.
-      화면 구성과 칸 번호는 개정으로 달라질 수 있으니 신고 전에 그 화면의 안내를 먼저 확인하세요.
-      오픈마켓 매출의 홈택스 자료와 판매자센터 자료를 어떻게 맞추는지는 <a href="/guides/open-market-hometax-sales-reconciliation.html" data-goatcounter-click="guide-vat-filing/openmarket-hometax" data-goatcounter-title="스마트스토어·쿠팡 부가세 매출과 홈택스 카드·현금영수증 자료 중복 막는 대조법">오픈마켓·홈택스 자료 중복 막는 대조 가이드</a>에 있습니다.
-    </p>
 
     <h3>3. 일반과 간이는 식이 다르다 — 매입을 증빙별로 못 뺀다</h3>
-    <p>
-      간이과세자는 <b>매입세금계산서를 모아 세액을 빼는 구조가 아닙니다.</b> 공급대가의 0.5%를 정액으로 빼고,
-      매출세액도 부가가치율을 곱해 계산합니다. 그래서 "매입 증빙을 얼마나 모았나"가 세액을 바꾸지 않습니다.
-    </p>
+    <p>간이과세자는 매입세금계산서를 모아 세액을 빼는 구조가 아닙니다. 공급대가의 0.5%를 정액으로 빼고, 매출세액도 부가가치율을 곱해 계산합니다.</p>
 
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목</th><th>일반과세자</th><th>간이과세자</th></tr></thead>
-        <tbody>
-          <tr><td>과세표준</td><td>공급가액(<b>부가세 제외</b>)</td><td>공급대가(<b>부가세 포함</b>)</td></tr>
-          <tr><td>매출세액</td><td>공급가액 × 10%</td><td>공급대가 × 업종별 부가가치율(15~40%) × 10%</td></tr>
-          <tr><td>매입세액</td><td>공급가액 × 10% (증빙별 전액 공제)</td><td><b>공급대가 × 0.5%</b> (증빙별 공제 아님)</td></tr>
-          <tr><td>환급</td><td>가능</td><td><b>불가</b></td></tr>
-          <tr><td>세금계산서</td><td>발급 의무</td><td>직전연도 공급대가 <b>4,800만원 이상</b>이면 발급 의무</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 일반과세자 vs 간이과세자</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:16%"><col style="width:40%"><col style="width:44%"></colgroup>
+          <thead><tr><th>항목</th><th>일반과세자</th><th>간이과세자</th></tr></thead>
+          <tbody>
+            <tr><td>과세표준</td><td>공급가액(<b>부가세 제외</b>)</td><td>공급대가(<b>부가세 포함</b>)</td></tr>
+            <tr><td>매출세액</td><td>공급가액 × 10%</td><td>공급대가 × 업종별 부가가치율(15~40%) × 10%</td></tr>
+            <tr><td>매입세액</td><td>공급가액 × 10% (증빙별 전액 공제)</td><td><b>공급대가 × 0.5%</b> (증빙별 공제 아님)</td></tr>
+            <tr><td>환급</td><td>가능</td><td><b>불가</b></td></tr>
+            <tr><td>세금계산서</td><td>발급 의무</td><td>직전연도 공급대가 <b>4,800만원 이상</b>이면 발급 의무</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">출처: 국세청 「부가가치세 안내 — 일반과세자·간이과세자 구분 및 세액계산 방법」. 간이과세자 기준은 직전연도 공급대가 1억 400만원 미만(부동산임대업·과세유흥장소는 4,800만원)입니다. 간이과세자의 1.5%·0.5%·1.3% 3단 계산과 납부면제 4,800만원의 두 기준은 <a href="/guides/simplified-taxpayer-seller-vat.html" data-goatcounter-click="guide-vat/simplified" data-goatcounter-title="간이과세자 셀러 부가세 신고 — 소매업 15%·매입 0.5%·납부면제 4,800만원">간이과세자 셀러 부가세 신고</a>에 따로 정리했습니다.</div>
     </div>
-    <p class="small">
-      출처: 국세청 「부가가치세 안내 — 일반과세자·간이과세자 구분 및 세액계산 방법」. 간이과세자 기준은 직전연도 공급대가
-      1억 400만원 미만(부동산임대업·과세유흥장소는 4,800만원)입니다.
-    </p>
-    <p class="small">
-      간이과세자의 1.5%·0.5%·1.3% 3단 계산과 납부면제 4,800만원의 두 기준은
-      <a href="/guides/simplified-taxpayer-seller-vat.html" data-goatcounter-click="guide-vat/simplified" data-goatcounter-title="간이과세자 셀러 부가세 신고 — 소매업 15%·매입 0.5%·납부면제 4,800만원">간이과세자 셀러 부가세 신고</a>에 따로 정리했습니다.
-    </p>
-    <div class="warn">
-      <b>4,800만원 미만이어도 신고는 해야 합니다</b>
-      국세청 답변은 "납부 의무를 면제하고 있으나, <strong>신고 의무는 면제하고 있지 않으므로</strong> 과세기간이 끝난 후
-      25일 이내에 신고하여야 합니다"라고 적고 있습니다. 매출이 적어 낼 세금이 없어도, 대상이면 1월 25일까지 신고하는 쪽이 안전합니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 4,800만원 미만이어도 신고는 해야 합니다</div>
+      <div class="warn">
+        <b>4,800만원 미만이어도 신고는 해야 합니다</b>
+        국세청 답변은 "납부 의무를 면제하고 있으나, 신고 의무는 면제하고 있지 않으므로 과세기간이 끝난 후 25일 이내에 신고하여야 합니다"라고 적고 있습니다. 매출이 적어 낼 세금이 없어도, 대상이면 1월 25일까지 신고하는 쪽이 안전합니다.
+      </div>
     </div>
 
     <h3>4. 매입으로 빼면 안 되는 지출이 정해져 있다</h3>
-    <p>
-      영수증과 세금계산서를 다 모았는데도 매입세액이 안 되는 항목이 법에 8가지로 정해져 있습니다(부가가치세법 제39조).
-      셀러 장부에서 자주 섞이는 것은 접대성 지출과 승용차, 그리고 <b>합계표를 안 낸 매입</b>입니다.
-    </p>
+    <p>영수증과 세금계산서를 다 모았는데도 매입세액이 안 되는 항목이 법에 8가지로 정해져 있습니다(부가가치세법 제39조). 셀러 장부에서 자주 섞이는 것은 접대성 지출과 승용차, 합계표를 안 낸 매입입니다.</p>
 
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>빼지 못하는 매입</th><th>법에 적힌 이유</th><th>셀러 장부에서 자주 보이는 것</th></tr></thead>
-        <tbody>
-          <tr><td><b>기업업무추진비</b>(접대비)</td><td>접대비 및 이와 유사한 비용의 지출</td><td>거래처 식사·선물. 증빙이 있어도 불공제</td></tr>
-          <tr><td><b>승용차</b> 구입·임차·유지</td><td>개별소비세 과세 대상 자동차(운수업 등 예외)</td><td>대표 차량 주유·보험·리스료</td></tr>
-          <tr><td><b>합계표 미제출·부실기재</b></td><td>매입처별 합계표를 안 냈거나 등록번호·공급가액이 틀린 부분</td><td>거래처 사업자번호가 빈 줄, 공급가액이 '원' 붙은 글자</td></tr>
-          <tr><td><b>면세사업·토지 관련</b></td><td>면세사업등 관련 매입, 토지 관련 매입</td><td>과세·면세를 같이 하는 사업자의 공통매입</td></tr>
-          <tr><td><b>사업자등록 전 매입</b></td><td>등록 신청 전 매입(기한 내 신청 예외 있음)</td><td>개업 준비 물품·간판</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">
-      나머지 항목(세금계산서 미수취·필요적 기재사항 누락, 사업과 직접 관련 없는 지출)까지 합쳐 8가지입니다.
-      개별 지출이 공제 대상인지는 사업 내용에 따라 달라지므로, 판단이 서지 않는 줄은 <b>비워 두지 말고 '확인필요'로 남겨</b> 세무대리인·관할 세무서에 물어보세요.
-    </p>
-
-        <div class="note">
-      <b>채널이 둘 이상이면</b>
-      채널이 2개 이상이면 표 3장을 만들기 전에 채널별 정산 원본을 <b>공통 12열 장부</b>로 먼저 합칩니다. 기준일·수수료 포함 여부·할인 주체·유보금이 채널마다 달라, 표를 따로 만들면 같은 주문이 두 번 들어갑니다. <a href="/guides/multi-channel-settlement-ledger.html" data-goatcounter-click="guide-vat/multi-ledger" data-goatcounter-title="채널 2개 이상 — 정산 통합 장부">스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 →</a>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 빼지 못하는 매입 — 법에 적힌 이유와 셀러 장부 사례</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:26%"><col style="width:38%"><col style="width:36%"></colgroup>
+          <thead><tr><th>빼지 못하는 매입</th><th>법에 적힌 이유</th><th>셀러 장부에서 자주 보이는 것</th></tr></thead>
+          <tbody>
+            <tr><td><b>기업업무추진비</b>(접대비)</td><td>접대비 및 이와 유사한 비용의 지출</td><td>거래처 식사·선물. 증빙이 있어도 불공제</td></tr>
+            <tr><td><b>승용차</b> 구입·임차·유지</td><td>개별소비세 과세 대상 자동차(운수업 등 예외)</td><td>대표 차량 주유·보험·리스료</td></tr>
+            <tr><td><b>합계표 미제출·부실기재</b></td><td>매입처별 합계표를 안 냈거나 등록번호·공급가액이 틀린 부분</td><td>거래처 사업자번호가 빈 줄, 공급가액이 '원' 붙은 글자</td></tr>
+            <tr><td><b>면세사업·토지 관련</b></td><td>면세사업등 관련 매입, 토지 관련 매입</td><td>과세·면세를 같이 하는 사업자의 공통매입</td></tr>
+            <tr><td><b>사업자등록 전 매입</b></td><td>등록 신청 전 매입(기한 내 신청 예외 있음)</td><td>개업 준비 물품·간판</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">나머지 항목(세금계산서 미수취·필요적 기재사항 누락, 사업과 직접 관련 없는 지출)까지 합쳐 8가지입니다. 개별 지출이 공제 대상인지는 사업 내용에 따라 달라지므로, 판단이 서지 않는 줄은 <b>비워 두지 말고 '확인필요'로 남겨</b> 세무대리인·관할 세무서에 물어보세요.</div>
     </div>
 
-<h2 id="three">③ 표 3장 — 매출장·매입장·증빙 분류표</h2>
-    <p>
-      준비물은 새 프로그램이 아니라 <b>시트 한 장과 40분</b>입니다. 엑셀이든 구글시트든 순서는 같습니다.
-      핵심은 <b>표를 세 장으로 나누는 것</b>입니다. 한 장에 다 넣으면 검산이 안 됩니다.
-    </p>
-    <ol class="flow">
-      <li><b>매출장 — 채널에서 판매 단위로 한 줄씩</b> 주문·정산 키, 증빙 유형, 결제금액(부가세 포함), 정산 입금액, 수수료를 한 줄에 놓고 <b>차액</b>을 계산합니다.</li>
-      <li><b>매입장 — 지출 성격으로 분류</b> 거래처·증빙종류·공급가액·세액을 적고, 법에 정한 불공제 항목이면 <b>공제 여부를 '불공제'로</b> 표시합니다.</li>
-      <li><b>증빙 분류표 — 신고서 칸으로 매핑</b> 매출장의 증빙 유형을 신고서 네 칸(세금계산서·카드·현금영수증·기타)에 붙이고, 합계가 맞는지 확인합니다.</li>
-      <li><b>검산 — 세 숫자가 맞는지</b> ① 매출장 합계 ② 카드·현금영수증·세금계산서 발행 합계 ③ 정산 입금 합계. 셋이 안 맞으면 그 차액이 곧 신고 전에 고칠 목록입니다.</li>
-    </ol>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 채널이 둘 이상이면</div>
+      <div class="note">
+        <b>채널이 둘 이상이면</b>
+        채널이 2개 이상이면 표 3장을 만들기 전에 채널별 정산 원본을 <b>공통 12열 장부</b>로 먼저 합칩니다. 기준일·수수료 포함 여부·할인 주체·유보금이 채널마다 달라, 표를 따로 만들면 같은 주문이 두 번 들어갑니다. <a href="/guides/multi-channel-settlement-ledger.html" data-goatcounter-click="guide-vat/multi-ledger" data-goatcounter-title="채널 2개 이상 — 정산 통합 장부">스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 →</a>
+      </div>
+    </div>
+
+    <h2 id="three">③ 표 3장 — 매출장·매입장·증빙 분류표</h2>
+    <p>준비물은 새 프로그램이 아니라 시트 한 장과 40분입니다. 엑셀이든 구글시트든 순서는 같습니다. 핵심은 표를 세 장으로 나누는 것입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 표 3장 — 매출장·매입장·증빙 분류표</div>
+      <div class="stepsx">
+        <div class="stepx"><b><span class="no">1</span> 매출장</b>채널에서 판매 단위로 한 줄씩: 주문·정산 키, 증빙 유형, 결제금액(부가세 포함), 정산 입금액, 수수료를 한 줄에 놓고 차액을 계산합니다.</div>
+        <div class="stepx"><b><span class="no">2</span> 매입장</b>지출 성격으로 분류: 거래처·증빙종류·공급가액·세액을 적고, 법에 정한 불공제 항목이면 공제 여부를 '불공제'로 표시합니다.</div>
+        <div class="stepx"><b><span class="no">3</span> 증빙 분류표</b>신고서 칸으로 매핑: 매출장의 증빙 유형을 신고서 네 칸(세금계산서·카드·현금영수증·기타)에 붙이고, 합계가 맞는지 확인합니다.</div>
+        <div class="stepx"><b><span class="no">4</span> 검산</b>세 숫자가 맞는지: ① 매출장 합계 ② 카드·현금영수증·세금계산서 발행 합계 ③ 정산 입금 합계. 셋이 안 맞으면 그 차액이 곧 신고 전에 고칠 목록입니다.</div>
+      </div>
+    </div>
 
     <h3>1단계 — 매출장: 판매 단위 한 줄, 차액 한 칸</h3>
-    <p>
-      채널마다 키가 다르므로, 표에는 <b>채널 / 주문·정산 키 / 증빙유형 / 결제금액(부가세 포함) / 정산입금 / 수수료 / 차액</b>만 있으면 됩니다.
-      결제금액은 <b>부가세가 포함된 금액</b>으로 통일하세요. 부가세를 뺀 금액과 섞으면 1.1로 나누는 계산이 두 번 적용됩니다.
-    </p>
-<pre><code>[매출장]  A=채널  B=주문·정산 키  C=증빙유형  D=결제금액(부가세 포함)
+    <p>표에는 채널 / 주문·정산 키 / 증빙유형 / 결제금액(부가세 포함) / 정산입금 / 수수료 / 차액만 있으면 됩니다. 결제금액은 부가세가 포함된 금액으로 통일하세요.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 매출장 수식 · 차액 칸이 이 표의 목적입니다</div>
+      <pre class="mono"><code>[매출장]  A=채널  B=주문·정산 키  C=증빙유형  D=결제금액(부가세 포함)
           E=공급가액  F=부가세  G=정산입금  H=수수료(부가세 포함)  I=차액
 
 E2 = ROUND(D2/1.1, 0)          ← 공급가액
@@ -426,296 +541,289 @@ I2 = D2 - (G2 + H2)            ← 0이면 판매·수수료·입금이 서로 �
 
 [증빙유형 값 — 신고서 칸 이름과 똑같이]
 세금계산서 / 카드·현금영수증 / 기타 / 영세율</code></pre>
-    <div class="note">
-      <b>차액 칸이 이 표의 목적입니다</b>
-      합계를 맞추려고 표를 만드는 게 아니라, <strong>맞지 않는 줄을 남기려고</strong> 만듭니다.
-      차액이 0이 아닌 줄은 ① 정산이 아직 안 들어왔거나 ② 수수료가 다른 이름으로 빠졌거나 ③ 같은 주문이 두 번 들어간 경우입니다.
-      이 셋으로 나누면 30분이면 정리됩니다.
+      <div class="note">
+        <b>차액 칸이 이 표의 목적입니다</b>
+        합계를 맞추려고 표를 만드는 게 아니라, <strong>맞지 않는 줄을 남기려고</strong> 만듭니다. 차액이 0이 아닌 줄은 ① 정산이 아직 안 들어왔거나 ② 수수료가 다른 이름으로 빠졌거나 ③ 같은 주문이 두 번 들어간 경우입니다. 이 셋으로 나누면 30분이면 정리됩니다.
+      </div>
     </div>
 
     <h3>2단계 — 매입장: 공제 여부를 표에 박아 둔다</h3>
-    <p>
-      매입은 금액보다 <b>성격</b>이 중요합니다. 지출 성격을 한 열로 두고, 불공제 목록과 대조해 '공제/불공제'를 자동으로 붙입니다.
-    </p>
-<pre><code>[매입장]   A=거래처  B=지출 성격  C=공급가액  D=세액  E=공제여부  F=사유
+    <p>매입은 금액보다 성격이 중요합니다. 지출 성격을 한 열로 두고, 불공제 목록과 대조해 '공제/불공제'를 자동으로 붙입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 매입장 수식</div>
+      <pre class="mono"><code>[매입장]   A=거래처  B=지출 성격  C=공급가액  D=세액  E=공제여부  F=사유
 
 [불공제목록 시트]  A열에 성격 이름을 적어 둔다 (접대 / 승용차 / 면세사업 / 토지 …)
 E2 = IF(COUNTIF(불공제목록!$A:$A, B2) &gt; 0, "불공제", "공제")
 
 [성격 예시]  택배비 · 플랫폼 수수료 · 포장재 · 임차료 · 광고비 · 접대 · 승용차 · 통신비</code></pre>
-    <p>
-      이렇게 해 두면 "왜 이 줄이 불공제인가"를 나중에 되짚을 수 있습니다.
-      세무대리인에게 파일을 넘길 때도 <b>사유 열이 있는 표</b>가 그냥 영수증 묶음보다 빠릅니다.
-    </p>
-    <p class="small">
-      매입장을 채울 재료가 어디서 나오는지는
-      <a href="/guides/seller-vat-purchase-records.html" data-goatcounter-click="guide-vat-filing/purchase-records" data-goatcounter-title="셀러 부가세 매입자료 정리 — 세금계산서·사업용카드·현금영수증 누락 막는 5단계">셀러 부가세 매입자료 정리 — 5단계</a>에
-      있습니다(플랫폼 수수료 계산서·사업용 카드·지출증빙 현금영수증).
-    </p>
+      <div class="cap">이렇게 해 두면 "왜 이 줄이 불공제인가"를 나중에 되짚을 수 있습니다. 세무대리인에게 파일을 넘길 때도 사유 열이 있는 표가 그냥 영수증 묶음보다 빠릅니다. 매입장을 채울 재료가 어디서 나오는지는 <a href="/guides/seller-vat-purchase-records.html" data-goatcounter-click="guide-vat-filing/purchase-records" data-goatcounter-title="셀러 부가세 매입자료 정리 — 세금계산서·사업용카드·현금영수증 누락 막는 5단계">셀러 부가세 매입자료 정리 — 5단계</a>에 있습니다(플랫폼 수수료 계산서·사업용 카드·지출증빙 현금영수증).</div>
+    </div>
 
     <h3>3단계 — 증빙 분류표: 신고서 칸과 1:1로</h3>
-<pre><code>[증빙 합계]  매출장의 증빙유형별로 공급가액을 더한다
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 증빙 분류표 수식</div>
+      <pre class="mono"><code>[증빙 합계]  매출장의 증빙유형별로 공급가액을 더한다
 =SUMIFS(매출장!$E:$E, 매출장!$C:$C, "세금계산서")
 =SUMIFS(매출장!$E:$E, 매출장!$C:$C, "카드·현금영수증")
 =SUMIFS(매출장!$E:$E, 매출장!$C:$C, "기타")
 
 [검산]  위 셋의 합계 = 매출장 전체 공급가액 합계   (다르면 유형이 빈 줄이 있다)</code></pre>
-    <p>
-      마지막 검산 줄이 표의 품질을 결정합니다. 유형이 비어 있는 줄이 하나라도 있으면 합계가 어긋나고,
-      그 한 줄이 신고서에서 <b>기타(정규영수증 외 매출분)</b>으로 잘못 들어가거나 빠집니다.
-    </p>
+      <div class="cap">마지막 검산 줄이 표의 품질을 결정합니다. 유형이 비어 있는 줄이 하나라도 있으면 합계가 어긋나고, 그 한 줄이 신고서에서 기타(정규영수증 외 매출분)으로 잘못 들어가거나 빠집니다.</div>
+    </div>
 
     <h3>4단계 — 검산: 매출·증빙·입금 세 숫자</h3>
-    <p>
-      신고 전에 확인할 것은 딱 세 가지입니다. ① 매출장 공급가액 합계 ② 증빙별 발행 합계 ③ 정산 입금 합계.
-      셋이 안 맞으면 <b>그 차액을 목록으로 만들어</b> 채널 화면에서 하나씩 확인합니다.
-      이 목록이 있으면 신고 화면에서 "왜 숫자가 안 맞지"로 멈추는 일이 줄어듭니다.
-    </p>
+    <p>신고 전에 확인할 것은 ① 매출장 공급가액 합계 ② 증빙별 발행 합계 ③ 정산 입금 합계 세 가지입니다. 셋이 안 맞으면 그 차액을 목록으로 만들어 채널 화면에서 하나씩 확인합니다.</p>
 
-        <p class="small">
-      12월 주문·1월 구매확정 이월, 12월 확정·1월 반품 차감, 홈택스와 판매자센터가 12월 말~1월 초에 어긋나는 3가지 이유·확인법은 <a href="/guides/seller-year-end-order-vat-cutoff.html" data-goatcounter-click="guide-vat-filing/year-end-vat" data-goatcounter-title="12월 주문·1월 정산 부가세 귀속시기 총정리 — 스마트스토어·쿠팡·배달앱 1월 25일 신고 기준">12월 주문·1월 정산 부가세 귀속시기 총정리</a>에 정리해 두었습니다.
-    </p>
-
-    <h2 id="pick">④ 무료 체험 vs 엑셀 수동 vs 49,000원 세팅</h2>
-    <div class="cmp">
-      <div class="c">
-        <div class="h">A. 무료 체험 <span class="tag">오늘 5분</span></div>
-        <div class="p"><b>0원</b> · 브라우저에서</div>
-        <dl>
-          <dt>맞는 때</dt><dd>내 주문·정산 파일이 어디서 어긋나는지 먼저 보고 싶을 때</dd>
-          <dt>얻는 것</dt><dd>확인이 필요한 행 목록, 합계 차이</dd>
-          <dt>한계</dt><dd>진단이지 세팅 아님 · 파일이 서버로 가지 않음</dd>
-        </dl>
-      </div>
-      <div class="c">
-        <div class="h">B. 엑셀 수동 <span class="tag">반자동</span></div>
-        <div class="p"><b>0원</b> · 내 시간 40분</div>
-        <dl>
-          <dt>맞는 때</dt><dd>채널 1곳, 하루 수십 건, 증빙 유형이 단순</dd>
-          <dt>얻는 것</dt><dd>매출장·매입장·증빙 합계까지 직접</dd>
-          <dt>막히는 때</dt><dd>채널이 열을 바꾸면 내가 고쳐야 함</dd>
-        </dl>
-      </div>
-      <div class="c">
-        <div class="h">C. 49,000원 세팅 <span class="tag">1회</span></div>
-        <div class="p"><b>49,000원</b> · 작업일 3일</div>
-        <dl>
-          <dt>맞는 때</dt><dd>채널 2곳+정산서, 매달 같은 표가 필요</dd>
-          <dt>얻는 것</dt><dd>한 표로 합친 결과, 확인필요 목록, 운영 안내서</dd>
-          <dt>한계</dt><dd>신고 대행 아님 · 세무 자문 아님</dd>
-        </dl>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 검산 세 숫자 — 차액 목록이 신고 화면의 멈춤을 줄인다</div>
+      <div class="tip">
+        <b>검산 세 숫자 — 차액 목록이 신고 화면의 멈춤을 줄인다</b>
+        이 목록이 있으면 신고 화면에서 "왜 숫자가 안 맞지"로 멈추는 일이 줄어듭니다. 12월 주문·1월 구매확정 이월, 12월 확정·1월 반품 차감, 홈택스와 판매자센터가 12월 말~1월 초에 어긋나는 3가지 이유·확인법은 <a href="/guides/seller-year-end-order-vat-cutoff.html" data-goatcounter-click="guide-vat-filing/year-end-vat" data-goatcounter-title="12월 주문·1월 정산 부가세 귀속시기 총정리 — 스마트스토어·쿠팡·배달앱 1월 25일 신고 기준">12월 주문·1월 정산 부가세 귀속시기 총정리</a>에 정리해 두었습니다.
       </div>
     </div>
-    <p class="small">A로 충분한 사람에게 C를 권하지 않습니다. 반대로 채널이 두 곳인데 B로 버티면 매달 40분이 그대로 남습니다.</p>
 
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>지금 상황</th><th>고를 것</th><th>이유</th></tr></thead>
-        <tbody>
-          <tr><td>채널 1곳, 증빙이 카드·현금영수증뿐</td><td><b>B</b>(또는 A+B)</td><td>합칠 것이 없습니다. 합계 함수 두 줄이면 끝납니다</td></tr>
-          <tr><td>채널 2곳 이상, 정산서와 주문서가 따로</td><td><b>C</b>(또는 B+C)</td><td>키가 다르고 수수료 이름도 달라 표를 붙이는 일이 매달 생깁니다</td></tr>
-          <tr><td>작년에 정산금을 매출로 적은 적 있음</td><td><b>A → C</b></td><td>먼저 차액 목록으로 규모를 확인해야 범위를 정할 수 있습니다</td></tr>
-          <tr><td>신고서 작성·세액 판단을 맡기고 싶음</td><td><b>해당 없음</b></td><td>세무대리인·세무사 영역입니다. 저희가 하지 않습니다</td></tr>
-          <tr><td>매달 자동으로 표가 쌓이길 원함</td><td><b>C + 정기 실행</b></td><td>시각 실행과 실패 알림은 별도 상품입니다</td></tr>
-        </tbody>
-      </table>
+<h2 id="pick">④ 무료 체험 vs 엑셀 수동 vs 49,000원 세팅</h2>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 무료 체험 vs 엑셀 수동 vs 49,000원 세팅</div>
+      <div class="cmp">
+        <div class="c">
+          <div class="h">A. 무료 체험 <span class="tag">오늘 5분</span></div>
+          <div class="p"><b>0원</b> · 브라우저에서</div>
+          <dl>
+            <dt>맞는 때</dt><dd>내 주문·정산 파일이 어디서 어긋나는지 먼저 보고 싶을 때</dd>
+            <dt>얻는 것</dt><dd>확인이 필요한 행 목록, 합계 차이</dd>
+            <dt>한계</dt><dd>진단이지 세팅 아님 · 파일이 서버로 가지 않음</dd>
+          </dl>
+        </div>
+        <div class="c">
+          <div class="h">B. 엑셀 수동 <span class="tag">반자동</span></div>
+          <div class="p"><b>0원</b> · 내 시간 40분</div>
+          <dl>
+            <dt>맞는 때</dt><dd>채널 1곳, 하루 수십 건, 증빙 유형이 단순</dd>
+            <dt>얻는 것</dt><dd>매출장·매입장·증빙 합계까지 직접</dd>
+            <dt>막히는 때</dt><dd>채널이 열을 바꾸면 내가 고쳐야 함</dd>
+          </dl>
+        </div>
+        <div class="c">
+          <div class="h">C. 49,000원 세팅 <span class="tag">1회</span></div>
+          <div class="p"><b>49,000원</b> · 작업일 3일</div>
+          <dl>
+            <dt>맞는 때</dt><dd>채널 2곳+정산서, 매달 같은 표가 필요</dd>
+            <dt>얻는 것</dt><dd>한 표로 합친 결과, 확인필요 목록, 운영 안내서</dd>
+            <dt>한계</dt><dd>신고 대행 아님 · 세무 자문 아님</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="cap">A로 충분한 사람에게 C를 권하지 않습니다. 반대로 채널이 두 곳인데 B로 버티면 매달 40분이 그대로 남습니다.</div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 지금 상황 → 고를 것</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:40%"><col style="width:18%"><col style="width:42%"></colgroup>
+          <thead><tr><th>지금 상황</th><th>고를 것</th><th>이유</th></tr></thead>
+          <tbody>
+            <tr><td>채널 1곳, 증빙이 카드·현금영수증뿐</td><td><b>B</b>(또는 A+B)</td><td>합칠 것이 없습니다. 합계 함수 두 줄이면 끝납니다</td></tr>
+            <tr><td>채널 2곳 이상, 정산서와 주문서가 따로</td><td><b>C</b>(또는 B+C)</td><td>키가 다르고 수수료 이름도 달라 표를 붙이는 일이 매달 생깁니다</td></tr>
+            <tr><td>작년에 정산금을 매출로 적은 적 있음</td><td><b>A → C</b></td><td>먼저 차액 목록으로 규모를 확인해야 범위를 정할 수 있습니다</td></tr>
+            <tr><td>신고서 작성·세액 판단을 맡기고 싶음</td><td><b>해당 없음</b></td><td>세무대리인·세무사 영역입니다. 저희가 하지 않습니다</td></tr>
+            <tr><td>매달 자동으로 표가 쌓이길 원함</td><td><b>C + 정기 실행</b></td><td>시각 실행과 실패 알림은 별도 상품입니다</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <h3>이 시장에서 실제로 받는 값 — 2026-12-15 공개 화면</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>상품(공개 표기)</th><th>가격 · 납기 · 수정</th><th>조건에서 봐야 할 것</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><a href="https://kmong.com/gig/320616" target="_blank" rel="nofollow noopener">부가세 신고ㅣ사업자 맞춤 부가가치세 신고</a><br><span class="small">4.9(693) · 1,362건</span></td>
-            <td><b>55,000 / 88,000 / 110,000</b><br>7일 · 수정 0회</td>
-            <td>공인회계사. STANDARD가 <b>간이과세자 대상</b>이고, 매출 4,800만원 초과·카드수기·구매대행은 추가수수료</td>
-          </tr>
-          <tr>
-            <td><a href="https://kmong.com/gig/354651" target="_blank" rel="nofollow noopener">부가세 신고 대행 ㅣ 부가가치세 신고 대리</a><br><span class="small">4.9(464) · 950건</span></td>
-            <td><b>55,000 / 77,000 / 99,000</b><br>30일 · 수정 1회</td>
-            <td>세무사. <b>홈택스 미등록 카드 1장당 5,500원</b> 추가 조건</td>
-          </tr>
-          <tr>
-            <td><a href="https://kmong.com/gig/514301" target="_blank" rel="nofollow noopener">친절하고 꼼꼼하게 - 부가가치세 신고 도와드립니다</a><br><span class="small">5.0(218) · 439건</span></td>
-            <td><b>77,000 / 110,000 / 132,000</b><br>30일 · 수정 무제한</td>
-            <td>세무사. 플랫폼 매출·미등록 카드가 많으면 <b>추가비용</b> 안내</td>
-          </tr>
-          <tr>
-            <td><a href="https://kmong.com/gig/849380" target="_blank" rel="nofollow noopener">1인 사업자 부가세 신고 준비 증빙정리장+엑셀</a><br><span class="small">신규 · 판매 수 미표시</span></td>
-            <td><b>13,000 / 19,000 / 25,000</b><br>전자책 20p · 다운로드</td>
-            <td>본문에 <b>"신고 대행이나 세무 자문이 아니라"</b>고 먼저 밝힘. DELUXE에 매출장·매입장 엑셀 포함</td>
-          </tr>
-          <tr>
-            <td><a href="https://kmong.com/gig/893324" target="_blank" rel="nofollow noopener">엑셀 장부 정리 자동집계 1일 납품</a><br><span class="small">5.0(1) · 1건</span></td>
-            <td><b>15,000 / 50,000 / 120,000</b><br>1일 · 수정 1회</td>
-            <td>날짜·금액 형식 통일 → 중복 줄 제거 → SUMIFS 집계 → 안내문. <b>매크로 미포함</b>, 1,000행·4시트 넘으면 재견적</td>
-          </tr>
-          <tr>
-            <td><a href="https://kmong.com/gig/772799" target="_blank" rel="nofollow noopener">매입/매출 거래내역관리 엑셀템플릿</a><br><span class="small">4.3(2) · 4건</span></td>
-            <td><b>12,000 단일</b><br>즉시(파일)</td>
-            <td>"매크로·피벗 ZERO, 기본 함수만". 세금계산서·<b>매출처별 세금계산서합계표</b>를 함수로 자동 작성</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">
-      값·조건·리뷰 수는 2026-12-15에 각 상품 공개 페이지를 직접 열어 확인한 관찰값입니다(상품명은 공개 표기 그대로, 링크는 원문).
-      크몽의 공식 통계가 아니고 그날 화면 기준입니다. 같은 날 목록에서 확인한 다른 값 —
-      <a href="https://kmong.com/gig/481807" target="_blank" rel="nofollow noopener">간편 매출장부 엑셀파일</a> 90,000원(4.9·12리뷰·35건·1일·수정 0회),
-      <a href="https://kmong.com/gig/736212" target="_blank" rel="nofollow noopener">엑셀 매입매출 관리장부 DB자동화</a> 13,000원(5.0·1리뷰·10건, VBA라 맥·모바일·구글시트 불가를 FAQ에 명시).
-    </p>
 
-    <p>
-      이 표에서 읽을 것은 가격이 아니라 <b>조건</b>입니다. 대행 세 곳의 시작가가 55,000~77,000원이고,
-      파일·양식만 파는 쪽은 12,000~15,000원입니다. 사이(2만~5만 원)가 비어 있습니다.
-      우리 49,000원은 <b>"파일 + 내 데이터에 맞춘 세팅 + 수정 1회"</b>라는 조건으로만 정당화됩니다.
-      파일만 주는 상품과 무엇이 다른지는 가격이 아니라 <b>내 채널 열에 맞춰 주는지</b>로 확인하세요.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 이 시장에서 실제로 받는 값 — 2026-12-15 공개 화면</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:34%"><col style="width:30%"><col style="width:36%"></colgroup>
+          <thead><tr><th>상품(공개 표기)</th><th>가격 · 납기 · 수정</th><th>조건에서 봐야 할 것</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a href="https://kmong.com/gig/320616" target="_blank" rel="nofollow noopener">부가세 신고ㅣ사업자 맞춤 부가가치세 신고</a><br><span class="small">4.9(693) · 1,362건</span></td>
+              <td><b>55,000 / 88,000 / 110,000</b><br>7일 · 수정 0회</td>
+              <td>공인회계사. STANDARD가 <b>간이과세자 대상</b>이고, 매출 4,800만원 초과·카드수기·구매대행은 추가수수료</td>
+            </tr>
+            <tr>
+              <td><a href="https://kmong.com/gig/354651" target="_blank" rel="nofollow noopener">부가세 신고 대행 ㅣ 부가가치세 신고 대리</a><br><span class="small">4.9(464) · 950건</span></td>
+              <td><b>55,000 / 77,000 / 99,000</b><br>30일 · 수정 1회</td>
+              <td>세무사. <b>홈택스 미등록 카드 1장당 5,500원</b> 추가 조건</td>
+            </tr>
+            <tr>
+              <td><a href="https://kmong.com/gig/514301" target="_blank" rel="nofollow noopener">친절하고 꼼꼼하게 - 부가가치세 신고 도와드립니다</a><br><span class="small">5.0(218) · 439건</span></td>
+              <td><b>77,000 / 110,000 / 132,000</b><br>30일 · 수정 무제한</td>
+              <td>세무사. 플랫폼 매출·미등록 카드가 많으면 <b>추가비용</b> 안내</td>
+            </tr>
+            <tr>
+              <td><a href="https://kmong.com/gig/849380" target="_blank" rel="nofollow noopener">1인 사업자 부가세 신고 준비 증빙정리장+엑셀</a><br><span class="small">신규 · 판매 수 미표시</span></td>
+              <td><b>13,000 / 19,000 / 25,000</b><br>전자책 20p · 다운로드</td>
+              <td>본문에 <b>"신고 대행이나 세무 자문이 아니라"</b>고 먼저 밝힘. DELUXE에 매출장·매입장 엑셀 포함</td>
+            </tr>
+            <tr>
+              <td><a href="https://kmong.com/gig/893324" target="_blank" rel="nofollow noopener">엑셀 장부 정리 자동집계 1일 납품</a><br><span class="small">5.0(1) · 1건</span></td>
+              <td><b>15,000 / 50,000 / 120,000</b><br>1일 · 수정 1회</td>
+              <td>날짜·금액 형식 통일 → 중복 줄 제거 → SUMIFS 집계 → 안내문. <b>매크로 미포함</b>, 1,000행·4시트 넘으면 재견적</td>
+            </tr>
+            <tr>
+              <td><a href="https://kmong.com/gig/772799" target="_blank" rel="nofollow noopener">매입/매출 거래내역관리 엑셀템플릿</a><br><span class="small">4.3(2) · 4건</span></td>
+              <td><b>12,000 단일</b><br>즉시(파일)</td>
+              <td>"매크로·피벗 ZERO, 기본 함수만". 세금계산서·<b>매출처별 세금계산서합계표</b>를 함수로 자동 작성</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">값·조건·리뷰 수는 2026-12-15에 각 상품 공개 페이지를 직접 열어 확인한 관찰값입니다(상품명은 공개 표기 그대로, 링크는 원문). 크몽의 공식 통계가 아니고 그날 화면 기준입니다. 같은 날 목록에서 확인한 다른 값 — <a href="https://kmong.com/gig/481807" target="_blank" rel="nofollow noopener">간편 매출장부 엑셀파일</a> 90,000원(4.9·12리뷰·35건·1일·수정 0회), <a href="https://kmong.com/gig/736212" target="_blank" rel="nofollow noopener">엑셀 매입매출 관리장부 DB자동화</a> 13,000원(5.0·1리뷰·10건, VBA라 맥·모바일·구글시트 불가를 FAQ에 명시). 이 표에서 읽을 것은 가격이 아니라 조건입니다 — 대행 세 곳의 시작가가 55,000~77,000원이고, 파일·양식만 파는 쪽은 12,000~15,000원입니다. 사이(2만~5만 원)가 비어 있습니다. 우리 49,000원은 "파일 + 내 데이터에 맞춘 세팅 + 수정 1회"라는 조건으로만 정당화됩니다. 파일만 주는 상품과 무엇이 다른지는 가격이 아니라 내 채널 열에 맞춰 주는지로 확인하세요.</div>
+    </div>
 
     <h2 id="miss">⑤ 신고 화면 앞에서 막히는 5가지</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>증상</th><th>공식 문서에 적힌 조건</th><th>먼저 볼 것</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>매입세액이 <b>통째로 빠짐</b></td>
-            <td>매입처별 세금계산서합계표를 내지 않았거나 등록번호·공급가액이 틀리면 <b>그 부분은 불공제</b>(법 제39조 제1항 제1호)</td>
-            <td>매입장의 거래처 사업자번호 칸이 비었는지, 공급가액이 글자로 들어갔는지</td>
-          </tr>
-          <tr>
-            <td>전자세금계산서 <b>가산세</b></td>
-            <td>미발급 <b>2%(1%)</b>, 미전송 <b>0.5%(0.3%)</b> 가산세. 의무발급은 직전연도 과·면세 공급가액 <b>8천만원 이상</b> 개인사업자</td>
-            <td>발급일 <b>다음 날까지</b> 전송했는지. 전자발급분은 합계표 개별 명세 제출이 면제</td>
-          </tr>
-          <tr>
-            <td>카드 매출 <b>공제를 못 받음</b></td>
-            <td>발행금액의 <b>1.3%</b>, <b>연 1,000만원</b> 한도 — <b>2026.12.31까지 공급분</b>. 2027.1.1 이후분은 1%·연 500만원(법 제46조)</td>
-            <td>공제란에 <b>13/1,000</b>로 적는지, 발행금액 집계표를 붙였는지</td>
-          </tr>
-          <tr>
-            <td>4,800만원 미만이라 <b>신고를 안 함</b></td>
-            <td>간이과세자는 공급대가 <b>4,800만원 미만이면 납부만 면제</b>. <b>신고 의무는 남는다</b></td>
-            <td>신고 대상 기간(2026.1.1~12.31)과 유형을 확인하고 제출</td>
-          </tr>
-          <tr>
-            <td>예정고지 <b>50%가 안 보임</b></td>
-            <td>10월 예정고지분은 확정신고 때 <b>기납부세액으로 차감</b>. 고지세액 <b>50만원 미만</b>이면 고지서 없음</td>
-            <td>10월 납부 내역, 고지서 금액</td>
-          </tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 신고 화면 앞에서 막히는 5가지</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:50%"><col style="width:28%"></colgroup>
+          <thead><tr><th>증상</th><th>공식 문서에 적힌 조건</th><th>먼저 볼 것</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>매입세액이 <b>통째로 빠짐</b></td>
+              <td>매입처별 세금계산서합계표를 내지 않았거나 등록번호·공급가액이 틀리면 <b>그 부분은 불공제</b>(법 제39조 제1항 제1호)</td>
+              <td>매입장의 거래처 사업자번호 칸이 비었는지, 공급가액이 글자로 들어갔는지</td>
+            </tr>
+            <tr>
+              <td>전자세금계산서 <b>가산세</b></td>
+              <td>미발급 <b>2%(1%)</b>, 미전송 <b>0.5%(0.3%)</b> 가산세. 의무발급은 직전연도 과·면세 공급가액 <b>8천만원 이상</b> 개인사업자</td>
+              <td>발급일 <b>다음 날까지</b> 전송했는지. 전자발급분은 합계표 개별 명세 제출이 면제</td>
+            </tr>
+            <tr>
+              <td>카드 매출 <b>공제를 못 받음</b></td>
+              <td>발행금액의 <b>1.3%</b>, <b>연 1,000만원</b> 한도 — <b>2026.12.31까지 공급분</b>. 현행 법 제46조는 2027.1.1 이후분을 1%·연 500만원으로 적고 있고, 2026-12-02 국회 의결(의안 2223411)로 이 우대를 2027.12.31까지 1년 연장하는 개정안이 정부이송(2026-12-11)돼 <b>2026-12-20 기준 공포 전</b>입니다</td>
+              <td>공제란에 <b>13/1,000</b>로 적는지, 발행금액 집계표를 붙였는지</td>
+            </tr>
+            <tr>
+              <td>4,800만원 미만이라 <b>신고를 안 함</b></td>
+              <td>간이과세자는 공급대가 <b>4,800만원 미만이면 납부만 면제</b>. <b>신고 의무는 남는다</b></td>
+              <td>신고 대상 기간(2026.1.1~12.31)과 유형을 확인하고 제출</td>
+            </tr>
+            <tr>
+              <td>예정고지 <b>50%가 안 보임</b></td>
+              <td>10월 예정고지분은 확정신고 때 <b>기납부세액으로 차감</b>. 고지세액 <b>50만원 미만</b>이면 고지서 없음</td>
+              <td>10월 납부 내역, 고지서 금액</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">표의 조건은 국세청 안내와 부가가치세법·시행규칙 원문에 적힌 문장을 요약한 것입니다(글 끝 '확인한 공개 자료'). 화면의 버튼 이름·위치는 개편으로 달라질 수 있으니, 신고 전에 그 화면의 최신 안내를 먼저 확인하세요. 이 글은 세무 자문이 아니며 개별 사업자의 세액을 판단하지 않습니다.</div>
     </div>
-    <p class="small">
-      표의 조건은 국세청 안내와 부가가치세법·시행규칙 원문에 적힌 문장을 요약한 것입니다(글 끝 '확인한 공개 자료').
-      화면의 버튼 이름·위치는 개편으로 달라질 수 있으니, 신고 전에 그 화면의 최신 안내를 먼저 확인하세요.
-      이 글은 세무 자문이 아니며 개별 사업자의 세액을 판단하지 않습니다.
-    </p>
-    <p>
-      한 가지 더 — 전자세금계산서를 발급·전송하면 <b>건당 200원, 연 100만원 한도</b>로 세액에서 공제받을 수 있습니다(적용기한 2027.12.31).
-      대상은 직전연도 과·면세 공급가액 3억원 미만이거나 그해 신규 개업한 개인사업자입니다. 건수가 많은 셀러는 1년치가 100만원 한도에 닿을 수 있으니,
-      발급 건수를 <b>매입장 옆에 한 칸 더</b> 세어 두면 이 공제를 빠뜨리지 않습니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 한 가지 더 — 전자세금계산서 발급·전송 세액공제</div>
+      <div class="tip">
+        <b>한 가지 더 — 전자세금계산서 발급·전송 세액공제</b>
+        전자세금계산서를 발급·전송하면 건당 200원, 연 100만원 한도로 세액에서 공제받을 수 있습니다(적용기한 2027.12.31). 대상은 직전연도 과·면세 공급가액 3억원 미만이거나 그해 신규 개업한 개인사업자입니다. 건수가 많은 셀러는 1년치가 100만원 한도에 닿을 수 있으니, 발급 건수를 매입장 옆에 한 칸 더 세어 두면 이 공제를 빠뜨리지 않습니다.
+      </div>
+    </div>
 
     <h2 id="scope">⑥ 저희가 하는 것과 하지 않는 것</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>내용</th></tr></thead>
-        <tbody>
-          <tr><td><b>합니다</b></td><td>채널 2곳 주문 파일과 정산서를 한 표로 취합 · 판매·수수료·입금 차액 목록 만들기 · 증빙 유형별 합계와 신고서 칸 매핑 · 매입장의 불공제 표시 · 확인필요 목록 정리 · 정해진 시각 실행과 실패 알림(별도 상품)</td></tr>
-          <tr><td><b>하지 않습니다</b></td><td>홈택스 신고서 작성·전자신고 대행 · <b>세액 판단과 세무 자문</b> · 홈택스 로그인과 납부 · 세무대리인 역할 · 가산세·절세 보장</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 합니다 vs 하지 않습니다</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:18%"><col style="width:82%"></colgroup>
+          <thead><tr><th>구분</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td><b>합니다</b></td><td>채널 2곳 주문 파일과 정산서를 한 표로 취합 · 판매·수수료·입금 차액 목록 만들기 · 증빙 유형별 합계와 신고서 칸 매핑 · 매입장의 불공제 표시 · 확인필요 목록 정리 · 정해진 시각 실행과 실패 알림(별도 상품)</td></tr>
+            <tr><td><b>하지 않습니다</b></td><td>홈택스 신고서 작성·전자신고 대행 · <b>세액 판단과 세무 자문</b> · 홈택스 로그인과 납부 · 세무대리인 역할 · 가산세·절세 보장</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">이 선을 먼저 말씀드리는 이유는, 크몽 「부가세 신고」 표본 40건이 모두 대행 상품이었기 때문입니다. 같은 검색어로 들어온 분이 "표까지 해 주는 곳"을 기대하면 서로 시간을 잃습니다. 저희가 하는 일은 신고 직전의 표이고, 신고와 세액은 사업자 본인이나 세무대리인의 몫입니다. 주문·정산 파일에는 이름·연락처·주소가 들어 있습니다. 그래서 파일은 복사본으로 받고, 처음 확인은 이름·연락처를 가린 표본으로 하며, 결과 수령(인수) 후 7일 이내에 파기합니다. 비밀유지 확인서(NDA)가 필요하면 먼저 주고받습니다.</div>
     </div>
-    <p>
-      이 선을 먼저 말씀드리는 이유는, 크몽 「부가세 신고」 표본 40건이 모두 대행 상품이었기 때문입니다.
-      같은 검색어로 들어온 분이 "표까지 해 주는 곳"을 기대하면 서로 시간을 잃습니다.
-      저희가 하는 일은 <b>신고 직전의 표</b>이고, 신고와 세액은 사업자 본인이나 세무대리인의 몫입니다.
-    </p>
-    <p>
-      주문·정산 파일에는 이름·연락처·주소가 들어 있습니다. 그래서 파일은 <b>복사본</b>으로 받고,
-      처음 확인은 <b>이름·연락처를 가린 표본</b>으로 하며, 결과 수령(인수) 후 <b>7일 이내에 파기</b>합니다.
-      비밀유지 확인서(NDA)가 필요하면 먼저 주고받습니다.
-    </p>
 
     <h2 id="try">⑦ 오늘 10분 — 12월 거래 10줄부터</h2>
     <p>신고는 1월이지만, 표는 12월에 만들수록 싸게 끝납니다. 결제 없이 오늘 확인할 수 있는 것부터.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>시간</th><th>할 일</th><th>어디서</th></tr></thead>
-        <tbody>
-          <tr><td>5분</td><td>12월 주문 <b>10줄</b>만 골라 <b>결제금액 − (정산입금 + 수수료)</b>가 0인지 계산</td><td>내 엑셀·시트</td></tr>
-          <tr><td>5분</td><td>내 주문·정산 파일을 <b>브라우저에서</b> 돌려 차액과 확인이 필요한 행 보기(파일이 서버로 가지 않음)</td><td><a href="/try.html#orders" data-goatcounter-click="guide-vat/try-orders" data-goatcounter-title="본문 — 내 주문 파일로 무료 체험">무료 체험 · 주문·정산 대조</a></td></tr>
-          <tr><td>10분</td><td>어긋나는 행이 있다면 <b>앞 10줄만</b> 보내 결과표 받아 보기(무료·1인 1회·영업일 하루)</td><td><a href="/#free10" data-goatcounter-click="guide-vat/free10-mid" data-goatcounter-title="본문 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a></td></tr>
-          <tr><td>3분</td><td>매입 지출 중 <b>접대·승용차</b>가 있는지 성격 열로 표시해 두기</td><td><a href="/checklist.html" data-goatcounter-click="guide-vat/checklist" data-goatcounter-title="본문 — 무료 6항목 체크리스트">무료 체크리스트</a></td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> 오늘 10분 — 12월 거래 10줄부터</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:10%"><col style="width:62%"><col style="width:28%"></colgroup>
+          <thead><tr><th>시간</th><th>할 일</th><th>어디서</th></tr></thead>
+          <tbody>
+            <tr><td>5분</td><td>12월 주문 <b>10줄</b>만 골라 <b>결제금액 − (정산입금 + 수수료)</b>가 0인지 계산</td><td>내 엑셀·시트</td></tr>
+            <tr><td>5분</td><td>내 주문·정산 파일을 <b>브라우저에서</b> 돌려 차액과 확인이 필요한 행 보기(파일이 서버로 가지 않음)</td><td><a href="/try.html#orders" data-goatcounter-click="guide-vat/try-orders" data-goatcounter-title="본문 — 내 주문 파일로 무료 체험">무료 체험 · 주문·정산 대조</a></td></tr>
+            <tr><td>10분</td><td>어긋나는 행이 있다면 <b>앞 10줄만</b> 보내 결과표 받아 보기(무료·1인 1회·영업일 하루)</td><td><a href="/#free10" data-goatcounter-click="guide-vat/free10-mid" data-goatcounter-title="본문 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a></td></tr>
+            <tr><td>3분</td><td>매입 지출 중 <b>접대·승용차</b>가 있는지 성격 열로 표시해 두기</td><td><a href="/checklist.html" data-goatcounter-click="guide-vat/checklist" data-goatcounter-title="본문 — 무료 6항목 체크리스트">무료 체크리스트</a></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <h3>이미 다른 글에서 더 깊게 다룬 것</h3>
-    <ul>
-      <li>부가세가 마진에서 어디로 빠지는지 — <a href="/guides/coupang-margin-vat.html" data-goatcounter-click="guide-vat/margin-vat" data-goatcounter-title="내부 — 쿠팡 마진·부가세 계산">쿠팡 마진율 계산, 부가세·반품비 빠뜨리지 않는 순서</a></li>
-      <li>주문·정산 파일을 합칠 때 틀리는 3가지 — <a href="/guides/excel-settlement.html" data-goatcounter-click="guide-vat/excel-settlement" data-goatcounter-title="내부 — 주문·정산 엑셀 합치기">주문·정산 엑셀 합치기</a></li>
-      <li>정산 금액이 내 계산과 다를 때 — <a href="/guides/margin-settlement.html" data-goatcounter-click="guide-vat/margin-settlement" data-goatcounter-title="내부 — 정산 금액이 다른 이유">정산 금액이 내 계산과 다른 이유 5가지</a></li>
-      <li>매달 같은 표를 자동으로 쌓기 — <a href="/guides/apps-script-trigger.html" data-goatcounter-click="guide-vat/apps-script" data-goatcounter-title="내부 — 구글시트 자동 실행 세팅">구글시트 자동 실행 세팅</a></li>
-      <li>외주를 맡기기 전에 볼 것 — <a href="/guides/work-automation-cost-guide.html" data-goatcounter-click="guide-vat/cost-guide" data-goatcounter-title="내부 — 업무 자동화 외주 기준">업무 자동화 외주 맡기기 전에 볼 5가지</a></li>
-    </ul>
-
-    <div class="rgrid" style="margin-bottom:18px">
-      <a class="rcard" href="/try.html#orders" data-goatcounter-click="guide-vat/rcard-try" data-goatcounter-title="무료 체험 — 주문·정산 대조"><div class="k">무료 체험</div><div class="t">브라우저에서 내 주문 파일 돌려 보기</div></a>
-      <a class="rcard" href="/#free10" data-goatcounter-click="guide-vat/rcard-free10" data-goatcounter-title="앞 10줄 무료 대조"><div class="k">무료 10줄</div><div class="t">내 주문서 10줄로 결과표 1쪽</div></a>
-      <a class="rcard" href="/guides/" data-goatcounter-click="guide-vat/rcard-guides" data-goatcounter-title="실전 가이드 목록"><div class="k">가이드</div><div class="t">실전 가이드 57편 한 번에 보기</div></a>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 25</span> 이미 다른 글에서 더 깊게 다룬 것</div>
+      <div class="tip">
+        <b>이미 다른 글에서 더 깊게 다룬 것</b>
+        <ul style="margin:6px 0 0;padding-left:18px">
+          <li>부가세가 마진에서 어디로 빠지는지 — <a href="/guides/coupang-margin-vat.html" data-goatcounter-click="guide-vat/margin-vat" data-goatcounter-title="내부 — 쿠팡 마진·부가세 계산">쿠팡 마진율 계산, 부가세·반품비 빠뜨리지 않는 순서</a></li>
+          <li>주문·정산 파일을 합칠 때 틀리는 3가지 — <a href="/guides/excel-settlement.html" data-goatcounter-click="guide-vat/excel-settlement" data-goatcounter-title="내부 — 주문·정산 엑셀 합치기">주문·정산 엑셀 합치기</a></li>
+          <li>정산 금액이 내 계산과 다를 때 — <a href="/guides/margin-settlement.html" data-goatcounter-click="guide-vat/margin-settlement" data-goatcounter-title="내부 — 정산 금액이 다른 이유">정산 금액이 내 계산과 다른 이유 5가지</a></li>
+          <li>매달 같은 표를 자동으로 쌓기 — <a href="/guides/apps-script-trigger.html" data-goatcounter-click="guide-vat/apps-script" data-goatcounter-title="내부 — 구글시트 자동 실행 세팅">구글시트 자동 실행 세팅</a></li>
+          <li>외주를 맡기기 전에 볼 것 — <a href="/guides/work-automation-cost-guide.html" data-goatcounter-click="guide-vat/cost-guide" data-goatcounter-title="내부 — 업무 자동화 외주 기준">업무 자동화 외주 맡기기 전에 볼 5가지</a></li>
+        </ul>
+      </div>
     </div>
 
-    <h2 id="faq">자주 묻는 질문</h2>
-    <details>
-      <summary>부가세 신고를 대신 해 주는 서비스인가요?</summary>
-      <p>아닙니다. 이 글과 저희 세팅 상품은 신고 직전에 쓸 매출장·매입장·증빙 분류표를 만들어 드리는 일까지입니다. 홈택스 신고서 작성, 세액 판단, 세무 자문, 납부는 하지 않습니다. 신고는 사업자 본인이나 세무대리인이 해야 하는 일이고, 저희는 그 앞단의 표를 채널 데이터에 맞춰 세팅합니다.</p>
-    </details>
-    <details>
-      <summary>정산금을 그대로 매출로 넣으면 왜 문제가 되나요?</summary>
-      <p>플랫폼이 수수료를 뺀 뒤 입금하기 때문입니다. 일반과세자의 매출세액은 공급가액에 10%를 곱해 계산하고, 수수료는 별도의 매입세액으로 빼야 합니다. 입금액을 매출로 잡으면 매출이 과소 신고되고, 수수료에 붙은 부가세를 매입세액으로 못 받아 같은 돈을 두 번 잃습니다. 판매액과 수수료를 각각 부가세 포함 금액으로 두고 1.1로 나눠 공급가액을 만든 뒤 차액이 0인지 확인하는 방식이 안전합니다.</p>
-    </details>
-    <details>
-      <summary>간이과세자인데 연 매출이 4,800만원이 안 되면 신고를 안 해도 되나요?</summary>
-      <p>납부만 면제이고 신고 의무는 남습니다. 국세청은 공급대가 합계 4,800만원 미만이면 납부의무를 면제하지만, 같은 답변에서 신고 의무는 면제하지 않으므로 과세기간이 끝난 뒤 25일 이내에 신고해야 한다고 안내합니다. 2026년 귀속분이라면 2027년 1월 25일까지 신고 대상 여부를 확인하고 제출하세요. 매출이 없어도 대상이면 신고하는 쪽이 안전합니다.</p>
-    </details>
-    <details>
-      <summary>크몽 49,000원 상품으로 부가세 신고 준비가 끝나나요?</summary>
-      <p>신고서 작성까지 끝나는 상품은 아닙니다. 905853은 스마트스토어·쿠팡 주문 파일과 정산서를 한 표로 합치고 차액·누락만 뽑는 주문·정산 취합 상품입니다. 금액은 49,000원, 결제 확인 후 3영업일, 범위 안 수정 1회, 채널 2곳과 정산서 1개가 기준입니다. 이 표를 매출장의 원본으로 쓰고, 매입 증빙과 불공제 판정은 상담에서 범위를 확인합니다.</p>
-    </details>
-    <details>
-      <summary>카드 매출 1.3% 공제는 이번 1월 신고에도 적용되나요?</summary>
-      <p>이번 신고 대상인 2026년 7월~12월 공급분까지는 1.3%와 연 1,000만원 한도가 맞습니다. 부가가치세법 제46조는 2026년 12월 31일까지 발급·결제분에 1.3%와 연 1,000만원을 적용하고, 그 이후분은 1%와 연 500만원으로 적고 있습니다. 대상은 소매·음식·숙박처럼 소비자에게 파는 개인사업자와 일부 간이과세자이고, 법인과 직전 연도 공급가액이 기준을 넘는 개인사업자는 빠집니다.</p>
-    </details>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 26</span> 무료 체험 · 무료 10줄 · 가이드</div>
+      <div class="rgrid" style="margin-bottom:0">
+        <a class="rcard" href="/try.html#orders" data-goatcounter-click="guide-vat/rcard-try" data-goatcounter-title="무료 체험 — 주문·정산 대조"><div class="k">무료 체험</div><div class="t">브라우저에서 내 주문 파일 돌려 보기</div></a>
+        <a class="rcard" href="/#free10" data-goatcounter-click="guide-vat/rcard-free10" data-goatcounter-title="앞 10줄 무료 대조"><div class="k">무료 10줄</div><div class="t">내 주문서 10줄로 결과표 1쪽</div></a>
+        <a class="rcard" href="/guides/" data-goatcounter-click="guide-vat/rcard-guides" data-goatcounter-title="실전 가이드 목록"><div class="k">가이드</div><div class="t">실전 가이드 57편 한 번에 보기</div></a>
+      </div>
+    </div>
 
-    <p class="small">
-      과세유형이 바뀌는 해를 앞두고 있다면, 직전 연도 공급대가 1억 400만원과 다음 해 7월 1일 전환, 4,800만원 세금계산서 발급 의무,
-      전환일 재고의 재고매입세액(×10/110×0.945) 신고 절차는 <a href="/guides/seller-tax-type-switch-vat.html" data-goatcounter-click="guide-guide-vat/tax-switch" data-goatcounter-title="간이과세자 vs 일반과세자 전환 기준 — 1억 400만원·세금계산서·재고매입세액">간이과세자 vs 일반과세자 전환 기준</a>에 정리해 두었습니다.
-    </p>
-
-    <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
-      <li>국세청 — 부가가치세 신고납부기한(일반과세자·간이과세자·신규·폐업, 제2기 다음해 1.1~1.25): <a href="https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7694&mi=2273" target="_blank" rel="nofollow noopener">nts.go.kr (신고납부기한)</a></li>
-      <li>국세청 — 2027년 1월 월별일정(1.25 · 2026.2기 부가가치세 확정신고 납부): <a href="https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=&amp;taxMonth=01&amp;taxYear=2027" target="_blank" rel="nofollow noopener">nts.go.kr (2027년 1월 일정)</a></li>
-      <li>국세청 — 부가가치세 안내: 일반과세자·간이과세자 구분, 세액계산 방법, 납부면제 4,800만원: <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7806&amp;mi=2486" target="_blank" rel="nofollow noopener">nts.go.kr (세무 안내)</a></li>
-      <li>국세청 — 간이과세자 4,800만원 미만도 신고 의무 있음: <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=40581&amp;nttSn=1322109" target="_blank" rel="nofollow noopener">nts.go.kr (자주묻는 질문 답변)</a></li>
-      <li>국세청 — 전자세금계산서 의무발급 대상·의무기간(8천만원, 다음 해 7.1부터): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7787" target="_blank" rel="nofollow noopener">nts.go.kr (전자세금계산서)</a></li>
-      <li>국세청 — 전자세금계산서와 종이세금계산서 비교(합계표 명세 면제·가산세율): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7786" target="_blank" rel="nofollow noopener">nts.go.kr (비교표)</a></li>
-      <li>국세청 — 전자(세금)계산서 발급·전송 세액공제(건당 200원·연 100만원·2027.12.31까지): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7792" target="_blank" rel="nofollow noopener">nts.go.kr (세제 개정 안내)</a></li>
-      <li>국가법령정보센터 — 부가가치세법 제46조(신용카드 등 사용에 따른 세액공제, 1.3%·연 1,000만원의 적용 기한): <a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1022598369" target="_blank" rel="nofollow noopener">law.go.kr (제46조)</a></li>
-      <li>국가법령정보센터 — 부가가치세법 제39조(공제하지 아니하는 매입세액 8가지): <a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1026642395" target="_blank" rel="nofollow noopener">law.go.kr (제38조~제40조)</a></li>
-      <li>국가법령정보센터 — 부가가치세법 시행규칙 별지 제21호서식(신고서 매출 칸 구성·작성방법): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99" target="_blank" rel="nofollow noopener">law.go.kr (시행규칙)</a></li>
-    </ul>
-
-    <div class="cta">
-      <div class="eyebrow">무료 · 회원가입 없음</div>
-      <h3>정산금과 판매액이 어디서 어긋나는지부터 — 앞 10줄</h3>
+<div class="cta" id="free">
+      <div class="eyebrow">무료 대조 · 표 3장 세팅 · 오픈 특가</div>
+      <h3>1월 25일 전에, 내 숫자로 표 3장부터 맞춰 두세요</h3>
       <p>
-        주문 내역과 정산서에서 이름·연락처·주소를 가린 <b>앞 10줄</b>만 보내주시면, 실제로 돌린 결과표를 먼저 보여 드립니다(무료·영업일 하루).
-        파일 전체를 맡기실 거라면 아래 상품이 <b>49,000원</b>이고, 작업일 <b>3일</b>·범위 안 수정 <b>1회</b>가 포함됩니다.
+        주문·정산 파일 앞 10줄만 보내주시면 <b>안 맞는 줄과 차액</b>을 1쪽으로 먼저 보여 드립니다(무료·1인 1회·영업일 하루).
+        채널이 둘 이상이면 오픈 특가 5,000원 정산 대조 시트(정가 9,900원)로 스마트스토어·쿠팡 판매금액을 같은 표에 붙일 수 있습니다.
+        파일 전체를 맡기실 거라면 아래 주문·정산 자동 취합이 <b>49,000원</b>이고, 작업일 <b>3일</b>·범위 안 수정 <b>1회</b>가 포함됩니다.
         채널 2곳 주문 파일과 정산서 1개가 기준이고, <b>신고 대행이나 세무 자문 상품이 아닙니다.</b>
       </p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>상품</th><th class="num">가격</th><th>무엇을 받나</th><th>결제</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>정산 대조 시트</b> <span class="tag">단품</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 9,900원 · 선착순 5명</small></td>
+              <td>엑셀 1개(주문 60건·정산 80줄 대조) + 1쪽 사용설명. 매출·매입 대조 시트 포함. 매크로·설치 없음</td>
+              <td><a href="https://ctee.kr/item/store/125387" target="_blank" rel="noopener" data-goatcounter-click="guide-vat/mini-ctee" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/iZoRGdg" target="_blank" rel="noopener" data-goatcounter-click="guide-vat/mini-littly" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>마진·정산 완성본 키트</b> <span class="tag">엑셀 2종 + PDF</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 19,000원 · 선착순 5명</small></td>
+              <td>완성 엑셀 2종(주문·정산 대조 7시트 / 마진·ROAS 7시트) + 세팅 가이드 PDF 5쪽 + 체크리스트 12항목</td>
+              <td><a href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="guide-vat/kit-ctee" data-goatcounter-title="마진·정산 완성본 키트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/jdN8zW6" target="_blank" rel="noopener" data-goatcounter-click="guide-vat/kit-littly" data-goatcounter-title="마진·정산 완성본 키트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>주문·정산 자동 취합</b> <span class="tag g">세팅</span></td>
+              <td class="num">49,000원</td>
+              <td>채널 2곳 주문 파일과 정산서 1개를 한 표로 취합·대조, 차액·누락만 추출. 결과 엑셀 7시트 + 리포트 1장. 결제 확인 후 3영업일 · 범위 안 수정 1회</td>
+              <td><a href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="guide-vat/kmong-905853-row" data-goatcounter-title="크몽 — 주문·정산 자동 취합 49,000원">크몽</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div class="btns">
         <a class="btn p" href="/#free10" data-goatcounter-click="guide-vat/cta-free10" data-goatcounter-title="하단 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a>
         <a class="btn s" href="/try.html#orders" data-goatcounter-click="guide-vat/cta-try" data-goatcounter-title="하단 — 내 주문 파일로 무료 체험">내 파일로 무료 체험</a>
@@ -723,11 +831,60 @@ E2 = IF(COUNTIF(불공제목록!$A:$A, B2) &gt; 0, "불공제", "공제")
         <a class="btn s" href="/checklist.html" data-goatcounter-click="guide-vat/cta-checklist" data-goatcounter-title="하단 — 무료 6항목 체크리스트">무료 체크리스트</a>
       </div>
       <p class="small" style="margin-top:12px">
-        <b>905853 · 주문·정산 자동 취합</b> — 스마트스토어/쿠팡 주문 파일과 정산서를 한 표로 합치고 차액·누락만 뽑습니다.
-        49,000원, 결제 확인 후 3영업일, 범위 안 수정 1회, 결과 엑셀 7시트 또는 구글시트 + 리포트 1장, 통화 30분(인수하면서 같이 실행).
-        원본은 복사본으로만 다루고, 개인정보는 가린 표본으로 먼저 확인하며, 결과 수령(인수) 후 7일 이내에 파기합니다.
+        위 금액은 모두 부가세 포함입니다. 엑셀 상품은 크티·리틀리에서 카드 결제 후 바로 내려받고, 크몽 49,000원 상품은 결제 확인 후 3영업일·범위 안 수정 1회입니다.
+        <b>905853 · 주문·정산 자동 취합</b> — 스마트스토어/쿠팡 주문 파일과 정산서를 한 표로 합치고 차액·누락만 뽑습니다. 결과 엑셀 7시트 또는 구글시트 + 리포트 1장, 통화 30분(인수하면서 같이 실행).
+        플랫폼 로그인 정보는 받지 않고 내려받은 파일만 다룹니다. 원본은 복사본으로만 다루고, 개인정보는 가린 표본으로 먼저 확인하며, 결과 수령(인수) 후 7일 이내에 파기합니다. 세무 신고를 대신하지 않습니다.
       </p>
     </div>
+    <h2 id="faq">자주 묻는 질문</h2>
+    <details>
+      <summary>부가세 신고를 대신 해 주는 서비스인가요?</summary>
+      <p>아닙니다. 이 글과 저희 세팅 상품은 신고 직전에 쓸 매출장·매입장·증빙 분류표를 만들어 드리는 일까지입니다. 홈택스 신고서 작성, 세액 판단, 세무 자문, 납부는 하지 않습니다. 신고는 사업자 본인이나 세무대리인이 해야 하는 일이고, 저희는 그 앞단의 표를 채널 데이터에 맞춰 세팅합니다. <a href="#scope">→ ⑥·시각자료 23</a></p>
+    </details>
+    <details>
+      <summary>정산금을 그대로 매출로 넣으면 왜 문제가 되나요?</summary>
+      <p>플랫폼이 수수료를 뺀 뒤 입금하기 때문입니다. 일반과세자의 매출세액은 공급가액에 10%를 곱해 계산하고, 수수료는 별도의 매입세액으로 빼야 합니다. 입금액을 매출로 잡으면 매출이 과소 신고되고, 수수료에 붙은 부가세를 매입세액으로 못 받아 같은 돈을 두 번 잃습니다. 판매액과 수수료를 각각 부가세 포함 금액으로 두고 1.1로 나눠 공급가액을 만든 뒤 차액이 0인지 확인하는 방식이 안전합니다. <a href="#block">→ ②-1·시각자료 7</a></p>
+    </details>
+    <details>
+      <summary>간이과세자인데 연 매출이 4,800만원이 안 되면 신고를 안 해도 되나요?</summary>
+      <p>납부만 면제이고 신고 의무는 남습니다. 국세청은 공급대가 합계 4,800만원 미만이면 납부의무를 면제하지만, 같은 답변에서 신고 의무는 면제하지 않으므로 과세기간이 끝난 뒤 25일 이내에 신고해야 한다고 안내합니다. 2026년 귀속분이라면 2027년 1월 25일까지 신고 대상 여부를 확인하고 제출하세요. 매출이 없어도 대상이면 신고하는 쪽이 안전합니다. <a href="#block">→ ②-3·시각자료 10</a></p>
+    </details>
+    <details>
+      <summary>크몽 49,000원 상품으로 부가세 신고 준비가 끝나나요?</summary>
+      <p>신고서 작성까지 끝나는 상품은 아닙니다. 905853은 스마트스토어·쿠팡 주문 파일과 정산서를 한 표로 합치고 차액·누락만 뽑는 주문·정산 취합 상품입니다. 금액은 49,000원, 결제 확인 후 3영업일, 범위 안 수정 1회, 채널 2곳과 정산서 1개가 기준입니다. 이 표를 매출장의 원본으로 쓰고, 매입 증빙과 불공제 판정은 상담에서 범위를 확인합니다. <a href="#pick">→ ④·시각자료 18·20</a></p>
+    </details>
+    <details>
+      <summary>카드 매출 1.3% 공제는 이번 1월 신고에도 적용되나요?</summary>
+      <p>이번 신고 대상인 2026년 7월~12월 공급분까지는 1.3%와 연 1,000만원 한도가 맞습니다. 부가가치세법 제46조는 현행 2026년 12월 31일까지 발급·결제분에 1.3%와 연 1,000만원을 적용하고, 그 이후분은 1%와 연 500만원으로 적고 있습니다. 다만 2026년 12월 2일 국회 본회의에서 이 우대를 2027년 12월 31일까지 1년 연장하는 부가가치세법 일부개정안(의안 2223411)이 의결되고 12월 11일 정부로 이송돼 2026-12-20 기준 공포 전입니다(부칙 시행일 2027-01-01). 공포되면 2027년 공급분도 1.3%·연 1,000만원입니다. 대상은 소매·음식·숙박처럼 소비자에게 파는 개인사업자와 일부 간이과세자이고, 법인과 직전 연도 공급가액이 기준을 넘는 개인사업자는 빠집니다. <a href="#miss">→ ⑤·시각자료 21</a></p>
+    </details>
+    <details>
+      <summary>10월에 낸 예정고지는 1월 신고에 어떻게 반영되나요?</summary>
+      <p>확정신고 때 기납부세액으로 차감되므로 1월에 또 내는 것이 아닙니다. 개인 일반과세자와 소규모 법인은 직전 과세기간 납부세액의 50%를 4월·10월 예정고지로 내고, 고지 금액이 50만원 미만이면 고지서 자체가 나오지 않습니다. 10월에 낸 게 없다면 1월에 그 기간 세금 전액을 계산해 냅니다. <a href="#when">→ ①·시각자료 3</a></p>
+    </details>
+    <p class="small" style="margin-top:14px">이 글은 법률·세무 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-15에 확인한 국세청·법령 원문과 2026-12-15 공개 화면 관찰값을 정리한 것이고, 검색지수는 절대 검색량이 아닌 상대지수, 금액 예시는 가상 값입니다. 신고 전 홈택스와 세무대리인에게 내 사업장 숫자로 확인하세요.</p>
+
+    <p class="small">
+      과세유형이 바뀌는 해를 앞두고 있다면, 직전 연도 공급대가 1억 400만원과 다음 해 7월 1일 전환, 4,800만원 세금계산서 발급 의무,
+      전환일 재고의 재고매입세액(×10/110×0.945) 신고 절차는 <a href="/guides/seller-tax-type-switch-vat.html" data-goatcounter-click="guide-guide-vat/tax-switch" data-goatcounter-title="간이과세자 vs 일반과세자 전환 기준 — 1억 400만원·세금계산서·재고매입세액">간이과세자 vs 일반과세자 전환 기준</a>에 정리해 두었습니다.
+    </p>
+
+    <h2 id="source">확인한 공개 자료</h2>
+    <details class="srcbox"><summary>근거 법령·공개 자료 보기 (2026-12-15 확인)</summary>
+<ul class="small">
+      <li>국세청 — 부가가치세 신고납부기한(일반과세자·간이과세자·신규·폐업, 제2기 다음해 1.1~1.25): <a href="https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7694&mi=2273" target="_blank" rel="nofollow noopener">nts.go.kr (신고납부기한)</a></li>
+      <li>국세청 — 2027년 1월 월별일정(1.25 · 2026.2기 부가가치세 확정신고 납부): <a href="https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=&amp;taxMonth=01&amp;taxYear=2027" target="_blank" rel="nofollow noopener">nts.go.kr (2027년 1월 일정)</a></li>
+      <li>국세청 — 부가가치세 안내: 일반과세자·간이과세자 구분, 세액계산 방법, 납부면제 4,800만원: <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7806&amp;mi=2486" target="_blank" rel="nofollow noopener">nts.go.kr (세무 안내)</a></li>
+      <li>국세청 — 간이과세자 4,800만원 미만도 신고 의무 있음: <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=40581&amp;nttSn=1322109" target="_blank" rel="nofollow noopener">nts.go.kr (자주묻는 질문 답변)</a></li>
+      <li>국세청 — 전자세금계산서 의무발급 대상·의무기간(8천만원, 다음 해 7.1부터): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7787" target="_blank" rel="nofollow noopener">nts.go.kr (전자세금계산서)</a></li>
+      <li>국세청 — 전자세금계산서와 종이세금계산서 비교(합계표 명세 면제·가산세율): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7786" target="_blank" rel="nofollow noopener">nts.go.kr (비교표)</a></li>
+      <li>국세청 — 전자(세금)계산서 발급·전송 세액공제(건당 200원·연 100만원·2027.12.31까지): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7792" target="_blank" rel="nofollow noopener">nts.go.kr (세제 개정 안내)</a></li>
+      <li>국가법령정보센터 — 부가가치세법(시행 2026-01-02, 법률 제21065호) 제46조(신용카드 등 사용에 따른 세액공제, 1.3%·연 1,000만원 적용기한 2026-12-31까지·이후 1%·연 500만원) · 2027-12-31까지 1년 연장안: 의안 2223411(2026-12-02 본회의 의결·2026-12-11 정부이송·2026-12-20 기준 공포 전, 부칙 시행일 2027-01-01): <a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1022598369" target="_blank" rel="nofollow noopener">law.go.kr (제46조)</a></li>
+      <li>국가법령정보센터 — 부가가치세법(시행 2026-01-02, 법률 제21065호) 제39조(공제하지 아니하는 매입세액 8가지): <a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1026642395" target="_blank" rel="nofollow noopener">law.go.kr (제38조~제40조)</a></li>
+      <li>국가법령정보센터 — 부가가치세법 시행규칙(시행 2026-03-20, 재정경제부령 제9호) 별지 제21호서식(개정 2026. 3. 20., 신고서 매출 칸 구성·작성방법): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99" target="_blank" rel="nofollow noopener">law.go.kr (시행규칙)</a></li>
+      <li>국가법령정보센터 — 국세기본법(시행 2026-10-02, 법률 제21987호) 제5조(기한의 특례: 토요일·일요일, 공휴일·대체공휴일, 노동절이면 다음 날이 기한): <a href="https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;joNo=000500&amp;lsId=001586&amp;mode=2" target="_blank" rel="nofollow noopener">law.go.kr (제5조)</a></li>
+      <li>국회 — 부가가치세법 일부개정법률안(대안) 의안 2223411(2026-12-02 본회의 의결·2026-12-11 정부이송·2026-12-20 기준 공포 전, 부칙 시행일 2027-01-01): 제46조①3호의 1.3%·연 1,000만원 우대를 2027-12-31까지 1년 연장 · 부가가치세법 시행령(시행 2026-04-01, 대통령령 제36133호) §68(전자세금계산서 의무발급 8천만원)·§89(발급·전송 세액공제 3억원·건당 200원) · 시행규칙(시행 2026-03-20, 재정경제부령 제9호) 별지 제21호서식(개정 2026. 3. 20.)</li>
+    </ul>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -766,7 +923,7 @@ E2 = IF(COUNTIF(불공제목록!$A:$A, B2) &gt; 0, "불공제", "공제")
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
@@ -786,8 +943,6 @@ E2 = IF(COUNTIF(불공제목록!$A:$A, B2) &gt; 0, "불공제", "공제")
       기한·계산식·공제 조건은 국세청 안내와 부가가치세법·시행규칙 원문을 근거로 정리한 일반 정보이고, 사업 형태·과세유형·개별 지출에 따라 달라질 수 있습니다.
       이 글은 특정 상품의 성능이나 절감 시간을 보장하지 않고, 세무·법률 자문도 아닙니다. 신고 전에는 홈택스 안내와 세무대리인 확인을 권합니다.
     </div>
-  
-    <p class="legal" style="margin:12px 0 0;font-size:12px;opacity:.9">이 글의 엑셀 파일을 바로 쓰시려면 — <a href="https://ctee.kr/place/noofficework" target="_blank" rel="noopener" data-goatcounter-click="foot/ctee" data-goatcounter-title="엑셀 상품 — 크티 오픈 특가 5,000원~ 결제">크티 오픈 특가 5,000원~</a> · <a href="https://litt.ly/noofiice" target="_blank" rel="noopener" data-goatcounter-click="foot/littly" data-goatcounter-title="엑셀 상품 — 리틀리 결제">리틀리</a></p>
   
     <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p><p class="legal" style="margin:4px 0 0;font-size:12px;opacity:.9"><a href="/labor.html" data-goatcounter-click="foot/labor" data-goatcounter-title="근로 계산기 — 연차·주휴·퇴직금">근로 계산기(연차·주휴·퇴직금)</a></p>
   
