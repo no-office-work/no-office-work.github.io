@@ -36,22 +36,142 @@ br.m{display:none}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
 table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
-/* 판정 카드 — 조건과 결과를 눈으로 나눠 본다 */
-.fix{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft)}
-.fix .row{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:14px;line-height:1.6;margin:4px 0}
-.fix .row b{color:var(--ink)}
-@media(max-width:640px){.fix .row{grid-template-columns:1fr;gap:2px}.fix .row b{font-size:12px;opacity:.7}}
 /* 결론 상자 안의 줄 */
 .three{margin:0;padding-left:18px}
 .three li{margin:6px 0}
-/* 좁은 화면에서 7열·6열 표가 컨테이너를 넘지 않게 — 이 표만 글자·여백을 줄인다 */
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
 @media screen and (max-width:640px){
   .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
   .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
   .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 50편에서만: 조건 카드(.fix)·표 고정폭·모바일 표 축소 — 원문 CSS 유지 */
+.fix{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft)}
+.fix .row{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:14px;line-height:1.6;margin:4px 0}
+.fix .row b{color:var(--ink)}
+@media(max-width:640px){.fix .row{grid-template-columns:1fr;gap:2px}.fix .row b{font-size:12px;opacity:.7}}
+.tablewrap table.fit{table-layout:fixed}
+.tablewrap table.fit th,.tablewrap table.fit td{padding:7px 6px}
+.tablewrap table.compact th,.tablewrap table.compact td{word-break:keep-all;overflow-wrap:anywhere}
+@media screen and (max-width:640px){
+  .tablewrap table.fit{font-size:11px}
+  .tablewrap table.fit th,.tablewrap table.fit td{padding:5px 4px}
+  .tablewrap table.w7{font-size:10.4px}
+  .tablewrap table.w7 th,.tablewrap table.w7 td{padding:4px 3px}
+  .tablewrap table.w7 td.num,.tablewrap table.w7 th.num{white-space:normal}
+  .tablewrap table.stack{display:block;width:100%}
+  .tablewrap table.stack colgroup,.tablewrap table.stack thead{display:none}
+  .tablewrap table.stack tbody{display:block}
+  .tablewrap table.stack tr{display:block;padding:8px 8px;border-bottom:1px solid var(--line)}
+  .tablewrap table.stack tr:last-child{border-bottom:0}
+  .tablewrap table.stack td{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border:0;padding:2px 0;text-align:left;word-break:keep-all;overflow-wrap:normal}
+  .tablewrap table.stack td::before{content:attr(data-l);flex:0 0 auto;font-size:10.5px;font-weight:700;color:var(--mut)}
+  .tablewrap table.stack td:first-child{display:block;font-size:12px;color:var(--ink);margin-bottom:3px}
+  .tablewrap table.stack td:first-child::before{display:none}
+  .tablewrap table.stack td.num{white-space:normal}
+}
+.note > b:not(:first-of-type),.warn > b:not(:first-of-type),.tip > b:not(:first-of-type){display:inline;margin:0;font-size:inherit;letter-spacing:0}
+.vcard .vs b{color:var(--ink)}
+article .cta#free{scroll-margin-top:70px}
+@media screen{.fix{background:var(--card2,#11161b);border-color:var(--line)}}
+@media screen and (max-width:640px){
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
 }
 </style>
 <script type="application/ld+json">
@@ -65,7 +185,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "keywords": "단순경비율 기준금액, 기준경비율 적용대상, 단순경비율 기준경비율 차이, 전자상거래 소매업 경비율, 종합소득세 경비율, 2026년 귀속 경비율, 단순경비율 6000만원, 기준경비율 3600만원, 주요경비 3종, 배율상한 2.8배, 기준경비율 증빙, 추계신고 가산세, 기장세액공제",
       "articleSection": "정산·주문",
       "datePublished": "2026-12-19",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -91,15 +211,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "단순경비율과 기준경비율은 무엇이 다른가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "둘 다 장부 없이 종합소득세를 신고할 때(추계신고) 쓰는 비율입니다. 단순경비율은 수입금액 × 단순경비율을 통째로 경비로 인정하고(소득금액 = 수입금액 − 수입금액×단순경비율), 기준경비율은 증빙 있는 매입비용·임차료·종업원 급여를 먼저 빼고 나머지에 기준경비율을 적용합니다(소득금액 = 수입금액 − 주요경비 − 수입금액×기준경비율)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "어느 해 매출로 판정하나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "원칙은 직전연도 업종별 수입금액입니다. 2026년 귀속(2027년 5월 신고)이면 2025년 수입금액으로 봅니다. 다만 2026년 수입금액이 복식부기 기준(가 3억·나 1억 5,000만·다 7,500만 원) 이상이면 기준경비율로 넘어갑니다."
+            "text": "둘 다 장부 없이 종합소득세를 신고할 때(추계신고) 쓰는 비율입니다. 단순경비율은 수입금액 − 수입금액×단순경비율, 기준경비율은 수입금액 − 주요경비 − 수입금액×기준경비율로 계산합니다."
           }
         },
         {
@@ -112,18 +224,10 @@ pre{white-space:pre-wrap;word-break:break-word}
         },
         {
           "@type": "Question",
-          "name": "2026년에 새로 시작한 사업자도 단순경비율인가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "신규 사업자는 단순경비율 대상이지만, 2026년 수입금액이 업종별 복식부기 기준 이상이면 기준경비율이고 복식부기 의무자입니다. 또 전문직·현금영수증가맹점 미가입·상습발급거부자는 신규라도 단순경비율에서 배제됩니다."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "기준경비율의 주요경비는 어떤 항목인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "① 증빙 있는 매입비용(상품·원료·소모품 매입, 외주가공비 등) ② 증빙 있는 사업용 유형·무형자산 임차료 ③ 증빙 있는 종업원 급여·임금·퇴직급여입니다. 셀러의 매입비용은 1년 매입액이 아니라 기초재고를 더하고 기말재고를 뺀 매출원가입니다."
+            "text": "① 증빙 있는 매입비용(상품·원료·소모품 매입, 외주가공비 등) ② 증빙 있는 사업용 유형·무형자산 임차료 ③ 증빙 있는 종업원 급여·임금·퇴직급여입니다. 매입비용은 기초재고를 더하고 기말재고를 뺀 매출원가입니다."
           }
         },
         {
@@ -131,7 +235,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "광고비·택배비·플랫폼 수수료도 주요경비인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아닙니다. 국세청 고시는 수수료·광고선전비·창고료·통신비·보험료·서비스 용역비 등을 매입비용에서 제외합니다. 이런 기타경비는 기준경비율(수입금액 × 기준경비율)에 이미 포함돼 있습니다."
+            "text": "아닙니다. 수수료·광고선전비·창고료·통신비·보험료·서비스 용역비 등은 매입비용에서 제외됩니다. 이런 기타경비는 기준경비율(수입금액 × 기준경비율)에 이미 포함돼 있습니다."
           }
         },
         {
@@ -139,23 +243,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "기준경비율인데 증빙이 없으면 세금이 얼마나 늘어나나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "8,000만 원 전자상거래업(2025년 귀속 단순 86.0%·기준 11.4%) 가정에서 주요경비 5,200만 원 증빙 시 소득세·지방소득세 합계 148.2만 원, 증빙이 없으면 기준경비율 계산 7,088만 원이 나오지만 배율 상한(간편장부 2.8배)을 적용하면 3,136만 원(세금 합계 354.1만 원)입니다. 상한은 임의 규정이므로 홈택스·세무서 확인이 필요합니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "장부를 쓰면 무조건 유리한가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "아닙니다. 실제 경비가 경비율이 인정하는 금액보다 크면 장부(간편장부)가 유리하고, 작으면 추계가 유리할 수 있습니다. 기준경비율 대상이면 증빙 있는 매입원가가 클수록 장부·증빙이 유리합니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "경비율은 어디서 확인하나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "홈택스 종합소득세 신고 화면, 국세청 「2025년 귀속 기준경비율·단순경비율」과 「2025년 귀속 경비율 고시」(국세청고시 제2026-14호, 2026-03-30)입니다. 2026년 귀속 경비율은 2027년 3~4월에 고시될 예정입니다."
+            "text": "8,000만 원 전자상거래업(단순 86.0%·기준 11.4%)에서 주요경비 5,200만 원을 증빙하면 세금 합계 148.2만 원, 증빙이 없으면 기준경비율 계산 7,088만 원이지만 배율 상한(간편장부 2.8배)으로 3,136만 원(354.1만 원)입니다. 상한은 임의 규정이라 홈택스·세무서 확인이 필요합니다."
           }
         },
         {
@@ -165,23 +253,29 @@ pre{white-space:pre-wrap;word-break:break-word}
             "@type": "Answer",
             "text": "간편장부대상자는 산출세액 × 무(미달)기장 소득금액/종합소득금액 × 20%의 무기장가산세가 붙을 수 있고, 2026년 신규 개업·직전연도 수입 4,800만 원 미만·연말정산 사업소득만 있는 사람은 적용되지 않습니다. 복식부기 의무자가 추계신고하면 무신고로 보아 가산세가 붙습니다."
           }
-        },
-        {
-          "@type": "Question",
-          "name": "이 글은 세무 자문인가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "아닙니다. 2026-12-19에 확인한 공개 법령·국세청 안내를 정리한 것입니다. 신고 전 홈택스 신고도움 서비스와 세무서(126)·세무대리인에게 내 사업장 숫자로 확인하세요."
-          }
         }
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://no-office-work.github.io/"},
-        {"@type": "ListItem", "position": 2, "name": "실전 가이드", "item": "https://no-office-work.github.io/guides/"},
-        {"@type": "ListItem", "position": 3, "name": "단순경비율·기준경비율(50편)"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://no-office-work.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 가이드",
+          "item": "https://no-office-work.github.io/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "단순경비율·기준경비율(50편)"
+        }
       ]
     }
   ]
@@ -209,16 +303,13 @@ pre{white-space:pre-wrap;word-break:break-word}
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 셀러 종합소득세</div>
     <h1>단순경비율인지 기준경비율인지,<br class="m"> 직전연도 매출 한 줄이 가릅니다</h1>
     <p class="lead">
-      5월 종합소득세 신고를 장부 없이(추계) 하려면 국세청이 정한 <b>경비율</b>을 씁니다. 어느 쪽을 쓰는지는 <b>직전연도(2026년 귀속이면 2025년) 업종별 수입금액</b>이 정합니다.
-      온라인 셀러가 많은 도소매업은 <b>6,000만 원</b>, 제조·숙박·건설 등은 <b>3,600만 원</b>, 부동산임대·서비스·교육 등은 <b>2,400만 원</b> 미만이면 단순경비율, 이상이면 기준경비율입니다.
-      계산식이 다르고, 기준경비율은 <b>증빙 있는 매입원가·임차료·직원 급여</b> 세 가지를 요구합니다.
-      매출 8,000만 원 전자상거래업으로 네 가지 신고 방식을 계산해 보면, 같은 매출인데 소득금액이 1,120만 원에서 3,136만 원까지 벌어집니다.
+      장부 없이(추계) 5월 종합소득세를 신고하면 직전연도(2026년 귀속이면 2025년) 업종별 수입금액이 단순·기준을 가릅니다.
+      도소매업 6,000만 원, 제조·숙박·건설 등 3,600만 원, 부동산임대·서비스·교육 등 2,400만 원 미만이면 단순경비율, 이상이면 기준경비율입니다.
+      기준경비율은 증빙 있는 매입원가·임차료·직원 급여 세 가지를 요구하고, 매출 8,000만 원 전자상거래업이면 소득금액이 1,120만 원에서 3,136만 원까지 벌어집니다.
     </p>
     <div class="meta">
       <span>✓ 소득세법 시행령 §143·§208, 시행규칙 §67, 국세청 「기장의무와 추계신고시 적용할 경비율 판단기준」, 국세청고시 제2026-14호(2025년 귀속) 2026-12-19 확인</span>
-      <span>✓ 경계선(직전연도 수입): 도소매 6,000만 · 제조 3,600만 · 서비스 2,400만 원</span>
-      <span>✓ 전자상거래업(525101) 2025년 귀속 단순경비율 86.0% · 기준경비율 11.4%</span>
-      <span>✓ 신고기한 2027-05-31(월) · 성실신고 2027-06-30(수) · 읽는 데 약 14분</span>
+      <span>✓ 경계선(직전연도 수입): 도소매 6,000만 · 제조 3,600만 · 서비스 2,400만 원 · 525101 2025년 귀속 단순경비율 86.0% · 기준경비율 11.4% · 신고기한 2027-05-31(월) · 성실신고 2027-06-30(수) · 읽는 데 약 5분</span>
     </div>
   </div>
 </header>
@@ -234,346 +325,405 @@ pre{white-space:pre-wrap;word-break:break-word}
     </div>
 
     <p class="lead-in">
-      기준은 2026-12-19에 직접 열어 확인한 <b>소득세법 시행령</b>(제143조 추계결정·경정, 제145조 경비율 고시, 제208조 장부 비치·기록), <b>소득세법 시행규칙</b>(제67조 배율), <b>소득세법</b>(제26조·제33조·제55조·제56조의2·제70조), 국세청 <b>「기장의무와 추계신고시 적용할 경비율 판단기준」</b>, 국세청고시 <b>제2026-14호(2025년 귀속 경비율 고시)</b>·제2024-31호(매입비용·임차료의 범위와 증명서류의 종류), 국세청 자주묻는 Q&amp;A입니다.
-      <b>2026년 귀속 경비율(업종별 %)은 2027년 3~4월에 고시될 예정</b>이라, 이 글의 비율 예시는 2025년 귀속 고시값을 씁니다. 아래 매출·세액은 설명을 위한 <b>가상 값</b>입니다.
-      이 글은 법률·세무 자문이 아니고, 신고서 작성을 대신하지 않습니다.
+      기준은 2026-12-19에 직접 열어 확인한 <b>소득세법 시행령</b>(제143조 추계결정·경정, 제145조 경비율 고시, 제208조 장부 비치·기록),
+      <b>소득세법 시행규칙</b>(제67조 배율), <b>소득세법</b>(제26조·제33조·제55조·제56조의2·제70조),
+      국세청 「기장의무와 추계신고시 적용할 경비율 판단기준」, <b>국세청고시 제2026-14호</b>(2025년 귀속 경비율 고시)·<b>제2024-31호</b>(매입비용·임차료의 범위와 증명서류의 종류),
+      국세청 자주묻는 Q&amp;A입니다. 2026년 귀속 경비율은 2027년 3~4월에 고시될 예정이라 비율 예시는 2025년 귀속 고시값을 씁니다.
+      아래 매출·세액은 가상 값이고, 이 글은 법률·세무 자문이 아니며 신고서 작성을 대신하지 않습니다.
     </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 단순·기준경비율, 먼저 확인할 숫자 4개</div>
+      <div class="vgrid v4">
+        <div class="vcard"><span class="badge">① 2026년 귀속 = 2025년 수입</span><div class="vv" style="font-size:15px">직전연도 기준</div><div class="vs">2027년 5월 신고 분 · 2025년 귀속은 2025년 5월에 이미 신고</div></div>
+        <div class="vcard"><span class="badge">② 단순경비율 경계</span><div class="vv" style="font-size:15px">6,000만 / 3,600만 / 2,400만 원 미만</div><div class="vs">도소매 · 제조·숙박·건설 · 서비스·교육</div></div>
+        <div class="vcard"><span class="badge">③ 기준경비율 주요경비</span><div class="vv">3종</div><div class="vs">매입비용(판매원가) · 사업용 임차료 · 종업원 급여</div></div>
+        <div class="vcard"><span class="badge">④ 배율 상한</span><div class="vv">2.8배 · 3.4배</div><div class="vs">2027-12-31이 속하는 과세기간까지 · 간편장부 2.8 · 복식부기 3.4</div></div>
+      </div>
+    </div>
 
     <div class="tip">
       <b>결론 3줄</b>
       <ul class="three">
-        <li>① <strong>판정은 직전연도(2026년 귀속이면 2025년) 수입금액</strong>으로 합니다. 도소매·부동산매매 등은 <strong>6,000만 원</strong>, 제조·숙박·건설 등은 <strong>3,600만 원</strong>, 부동산임대·서비스·교육 등은 <strong>2,400만 원</strong> 미만이면 단순경비율, 이상이면 기준경비율입니다.
-        2026년에 새로 시작한 사업자도 단순경비율 대상이지만, <strong>2026년 수입금액이 복식부기 기준(3억·1억 5,000만·7,500만 원) 이상이면 기준경비율</strong>로 넘어갑니다.</li>
-        <li>② 계산식이 다릅니다. 단순경비율은 <strong>수입금액 − 수입금액×단순경비율</strong>, 기준경비율은 <strong>수입금액 − 주요경비 − 수입금액×기준경비율</strong>입니다.
-        주요경비는 <strong>증빙이 있는 매입비용(판매원가)·사업용 임차료·종업원 급여</strong> 세 가지뿐이라, 셀러의 광고비·플랫폼 수수료·택배비는 여기 들어가지 않습니다(기타경비로 기준경비율에 이미 포함).</li>
-        <li>③ 경계선을 넘으면 같은 매출이라도 세금이 몇 배로 뜁니다. 전자상거래업(525101) 2025년 귀속 경비율(단순 86.0%·기준 11.4%)로 <strong>매출 8,000만 원</strong>을 비교하면, 주요경비 증빙이 없을 때 기준경비율 계산은 7,088만 원이지만 <strong>배율 상한(간편장부 2.8배)</strong>을 쓰면 3,136만 원, 주요경비 5,200만 원을 증빙하면 1,888만 원, 장부로 실제 경비 6,500만 원을 적으면 1,500만 원입니다.
-        소득세·지방소득세 합계로 <strong>354.1만 원 vs 148.2만 원 vs 89.1만 원</strong>입니다.</li>
+        <li>① 판정은 <b>직전연도(2026년 귀속이면 2025년) 수입금액</b>으로 합니다. 도소매·부동산매매는 6,000만 원, 제조·숙박·건설은 3,600만 원, 부동산임대·서비스·교육은 2,400만 원 미만이면 단순, 이상이면 기준경비율입니다. 2026년 신규 사업자도 2026년 수입이 복식부기 기준(3억·1억 5,000만·7,500만 원) 이상이면 기준경비율입니다.</li>
+        <li>② 계산식이 다릅니다. 단순경비율은 수입금액 − 수입금액×단순경비율, 기준경비율은 수입금액 − 주요경비 − 수입금액×기준경비율입니다. 주요경비는 증빙 있는 매입비용(판매원가)·사업용 임차료·종업원 급여 세 가지뿐이고, 광고비·플랫폼 수수료·택배비는 빠집니다.</li>
+        <li>③ 경계선을 넘으면 세금이 몇 배로 뜁니다. 매출 8,000만 원(525101, 단순 86.0%·기준 11.4%)이면 증빙 0원·배율 상한 2.8배 적용 시 3,136만 원(세금 합계 354.1만 원), 주요경비 5,200만 원 증빙 시 1,888만 원(148.2만 원), 실제 경비 6,500만 원 장부는 1,500만 원(89.1만 원)입니다.</li>
       </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#three">1. 추계신고와 두 경비율 — 계산식이 어디서 갈리나</a></li>
-      <li><a href="#table">2. 내가 단순인지 기준인지 — 직전연도 수입금액 표</a></li>
-      <li><a href="#judge">3. 4단계 판정 — 신규·경계·복식부기·예외</a></li>
-      <li><a href="#simple">4. 단순경비율 계산 — 수입금액 × (1 − 단순경비율)</a></li>
-      <li><a href="#standard">5. 기준경비율 계산 — 주요경비 3종과 증빙</a></li>
-      <li><a href="#cap">6. 기준경비율의 안전장치 — 배율 상한 2.8배·3.4배</a></li>
-      <li><a href="#case">7. 가상 검산 — 매출 8,000만 원, 네 가지 신고 방식</a></li>
-      <li><a href="#rate">8. 업종코드와 2025년 귀속 경비율 — 전자상거래업 86.0%·11.4%</a></li>
-      <li><a href="#book">9. 장부(간편장부·복식부기)와 비교 — 언제 추계가 손해인가</a></li>
-      <li><a href="#check">10. 2026년 귀속 신고에서 확인할 것 — 고시 일정과 주요경비지출명세서</a></li>
-      <li><a href="#penalty">11. 가산세와 기장세액공제 — 추계신고의 대가</a></li>
-      <li><a href="#prep">12. 2027년 5월 전 체크리스트 — 준비물과 순서</a></li>
-      <li><a href="#mistakes">13. 가장 많이 틀리는 7가지</a></li>
-      <li><a href="#calendar">14. 오늘 확인 — 2026년 12월~2027년 5월 할 일</a></li>
-      <li><a href="#free">15. 오늘 10분 — 무료 도구와 유료 세팅</a></li>
-      <li><a href="#faq">16. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#three">1 추계신고와 두 경비율</a></li>
+      <li><a href="#table">2 직전연도 수입금액 표</a></li>
+      <li><a href="#judge">3 4단계 판정</a></li>
+      <li><a href="#simple">4 단순경비율 계산</a></li>
+      <li><a href="#standard">5 기준경비율 계산</a></li>
+      <li><a href="#cap">6 배율 상한 2.8배·3.4배</a></li>
+      <li><a href="#case">7 가상 검산 8,000만 원</a></li>
+      <li><a href="#rate">8 업종코드·경비율</a></li>
+      <li><a href="#book">9 장부 비교</a></li>
+      <li><a href="#penalty">9-1 가산세·기장세액공제</a></li>
+      <li><a href="#check">9-2 고시 일정·주요경비지출명세서</a></li>
+      <li><a href="#prep">10 5월 전 체크리스트</a></li>
+      <li><a href="#mistakes">10-1 많이 틀리는 7가지</a></li>
+      <li><a href="#calendar">10-2 오늘 확인 달력</a></li>
+      <li><a href="#faq">FAQ</a></li>
     </ul>
 
     <h2 id="three">1. 추계신고와 두 경비율 — 계산식이 어디서 갈리나</h2>
-    <p>
-      종합소득세는 <b>총수입금액에서 필요경비를 뺀 소득금액</b>에 세율을 매깁니다. 장부(간편장부·복식부기)를 적었으면 실제 필요경비를 쓰고, 장부가 없거나 장부·증빙이 인정되지 않으면 국세청이 <b>추계(추계결정·경정)</b>로 소득금액을 계산합니다(소득세법 §80③, 시행령 §143). 이때 쓰는 비율이 <b>경비율</b>입니다. 추계에는 두 가지가 있습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>단순경비율</th><th>기준경비율</th></tr></thead>
-        <tbody>
-          <tr><td><b>적용 대상</b></td><td>해당 과세기간에 신규 사업을 시작했거나, 직전 과세기간 수입금액이 업종별 기준 미만이면서 해당 과세기간 수입금액이 복식부기 기준 미만인 사업자</td><td>그 밖의 사업자(직전연도 수입금액이 기준 이상이거나, 해당 과세기간 수입금액이 복식부기 기준 이상)</td></tr>
-          <tr><td><b>계산식</b></td><td>수입금액 − (수입금액 × 단순경비율)</td><td>수입금액 − 주요경비 − (수입금액 × 기준경비율)</td></tr>
-          <tr><td><b>증빙</b></td><td>필요 없음. 업종별 비율로 일괄 인정</td><td><b>주요경비(매입비용·임차료·종업원 급여)만</b> 증빙 있는 금액을 실제로 인정</td></tr>
-          <tr><td><b>복식부기 의무자</b></td><td>대상 아님</td><td>해당. 다만 추계로 신고하면 기준경비율의 <b>2분의 1</b>만 적용하고(시행령 §143③1호 다목 단서) 무신고로 봐 가산세(11절)</td></tr>
-          <tr><td><b>근거</b></td><td>시행령 §143③1호의2, ④</td><td>시행령 §143③1호</td></tr>
-        </tbody>
-      </table>
+    <p>종합소득세는 총수입금액에서 필요경비를 뺀 소득금액에 세율을 매깁니다. 장부가 없거나 인정되지 않으면 국세청이 추계로 계산하고(소득세법 §80③, 시행령 §143), 이때 쓰는 비율이 <b>경비율</b>입니다.</p>
+    <p>추계신고는 편법이 아니라 장부·증빙이 없을 때의 기준입니다. 홈택스 신고도움 서비스가 신고 유형(단순·기준)과 소득금액을 미리 보여 줍니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 단순경비율 vs 기준경비율</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:18%"><col style="width:41%"><col style="width:41%"></colgroup>
+          <thead><tr><th>구분</th><th>단순경비율</th><th>기준경비율</th></tr></thead>
+          <tbody>
+            <tr><td><b>적용 대상</b></td><td>해당 과세기간에 신규 사업을 시작했거나, 직전 과세기간 수입금액이 업종별 기준 미만이면서 해당 과세기간 수입금액이 복식부기 기준 미만인 사업자</td><td>그 밖의 사업자(직전연도 수입금액이 기준 이상이거나, 해당 과세기간 수입금액이 복식부기 기준 이상)</td></tr>
+            <tr><td><b>계산식</b></td><td>수입금액 − (수입금액 × 단순경비율)</td><td>수입금액 − 주요경비 − (수입금액 × 기준경비율)</td></tr>
+            <tr><td><b>증빙</b></td><td>필요 없음. 업종별 비율로 일괄 인정</td><td>주요경비(매입비용·임차료·종업원 급여)만 증빙 있는 금액을 실제로 인정</td></tr>
+            <tr><td><b>복식부기 의무자</b></td><td>대상 아님</td><td>해당. 다만 추계로 신고하면 기준경비율의 2분의 1만 적용하고(시행령 §143③1호 다목 단서) 무신고로 봐 가산세(9-1절)</td></tr>
+            <tr><td><b>근거</b></td><td>시행령 §143③1호의2, ④</td><td>시행령 §143③1호</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">출처: 소득세법 시행령 제143조 제3항·제4항, 국세청 「기장의무와 추계신고시 적용할 경비율 판단기준」.</div>
     </div>
-    <p class="small">출처: 소득세법 시행령 제143조 제3항·제4항, 국세청 「기장의무와 추계신고시 적용할 경비율 판단기준」.</p>
-    <p>
-      <b>추계신고는 "장부를 안 적은 사람의 편법"이 아니라 장부·증빙이 없을 때 소득을 계산하는 기준</b>입니다. 신고할 때 홈택스 신고도움 서비스가 내 사업장의 신고 유형(단순·기준)을 알려 주고, 경비율을 적용해 소득금액을 미리 계산해 줍니다. 아래에서는 그 숫자가 어떻게 나오는지, 경계를 넘기 전에 무엇을 준비해야 하는지를 봅니다.
-    </p>
 
     <h2 id="table">2. 내가 단순인지 기준인지 — 직전연도 수입금액 표</h2>
-    <p>
-      국세청 「기장의무와 추계신고시 적용할 경비율 판단기준」은 <b>원칙: 직전연도 업종별 수입금액 기준</b>으로 판단한다고 적고 있습니다. 2026년 귀속(2027년 5월 신고)이면 <b>직전연도는 2025년</b>입니다. 표는 2026-12-19 확인 시점의 국세청 페이지와 소득세법 시행령 제143조 제4항·제208조 제5항 원문을 대조한 것입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>업종군</th><th>해당 업종(요약)</th><th>복식부기 의무자</th><th>기준경비율 적용</th><th>단순경비율 적용</th></tr></thead>
-        <tbody>
-          <tr><td><b>가</b></td><td>농업·임업·어업, 광업, <b>도매·소매업</b>(상품중개업 제외), 부동산매매업, 그 밖에 나·다에 해당하지 않는 사업</td><td>3억 원 이상</td><td><b>6,000만 원 이상</b></td><td><b>6,000만 원 미만</b></td></tr>
-          <tr><td><b>나</b></td><td>제조업, 숙박·음식점업, 전기·가스·증기·공기조절 공급업, 수도·하수·폐기물 처리업, 건설업(비주거용 건물 건설업 제외), 부동산 개발·공급업(주거용), 운수·창고업, 정보통신업, 금융·보험업, 상품중개업, 수리·기타 개인서비스업(인적용역)</td><td>1억 5,000만 원 이상</td><td><b>3,600만 원 이상</b></td><td><b>3,600만 원 미만</b></td></tr>
-          <tr><td><b>다</b></td><td>부동산임대업, 부동산업(부동산매매업 제외), 전문·과학·기술 서비스업, 사업시설관리·지원·임대서비스업, 교육서비스업, 보건업·사회복지 서비스업, 예술·스포츠·여가 관련 서비스업, 협회·단체, 수리·기타 개인서비스업(인적용역 제외), 가구 내 고용활동</td><td>7,500만 원 이상</td><td><b>2,400만 원 이상</b></td><td><b>2,400만 원 미만</b></td></tr>
-        </tbody>
-      </table>
+    <p>판정 원칙은 직전연도 업종별 수입금액입니다. 2026년 귀속(2027년 5월 신고)이면 2025년 수입입니다(2026-12-19 확인, 시행령 제143조 제4항·제208조 제5항 대조).</p>
+    <p>온라인 셀러는 대부분 '가'군(도소매업)이라 경계가 6,000만 원 하나입니다. '미만'이 단순, '이상'이 기준입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 업종군 가·나·다 — 직전연도 수입금액 기준</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:8%"><col style="width:48%"><col style="width:15%"><col style="width:15%"><col style="width:14%"></colgroup>
+          <thead><tr><th>업종군</th><th>해당 업종(요약)</th><th>복식부기 의무자</th><th>기준경비율 적용</th><th>단순경비율 적용</th></tr></thead>
+          <tbody>
+            <tr><td><b>가</b></td><td>농업·임업·어업, 광업, 도매·소매업(상품중개업 제외), 부동산매매업, 그 밖에 나·다에 해당하지 않는 사업</td><td>3억 원 이상</td><td>6,000만 원 이상</td><td>6,000만 원 미만</td></tr>
+            <tr><td><b>나</b></td><td>제조업, 숙박·음식점업, 전기·가스·증기·공기조절 공급업, 수도·하수·폐기물 처리업, 건설업(비주거용 건물 건설업 제외), 부동산 개발·공급업(주거용), 운수·창고업, 정보통신업, 금융·보험업, 상품중개업, 수리·기타 개인서비스업(인적용역)</td><td>1억 5,000만 원 이상</td><td>3,600만 원 이상</td><td>3,600만 원 미만</td></tr>
+            <tr><td><b>다</b></td><td>부동산임대업, 부동산업(부동산매매업 제외), 전문·과학·기술 서비스업, 사업시설관리·지원·임대서비스업, 교육서비스업, 보건업·사회복지 서비스업, 예술·스포츠·여가 관련 서비스업, 협회·단체, 수리·기타 개인서비스업(인적용역 제외), 가구 내 고용활동</td><td>7,500만 원 이상</td><td>2,400만 원 이상</td><td>2,400만 원 미만</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">출처: 국세청 「기장의무와 추계신고시 적용할 경비율 판단기준」, 소득세법 시행령 제143조 제4항·제208조 제5항. 욕탕업은 기장의무 판정은 나군, 경비율 판정은 다군으로 다릅니다.</div>
     </div>
-    <p class="small">출처: 국세청 「기장의무와 추계신고시 적용할 경비율 판단기준」, 소득세법 시행령 제143조 제4항·제208조 제5항. 욕탕업은 기장의무 판정은 나군, 경비율 판정은 다군으로 다릅니다.</p>
 
-    <h3>봐야 할 것 4가지</h3>
-    <ul>
-      <li><b>온라인 셀러는 대부분 '가'군(도소매업)</b>입니다. 경계는 <b>6,000만 원</b> 하나입니다. 국세청 업종코드로는 <code>525101</code> 소매/전자상거래업, <code>525102</code> 소매/기타통신판매, <code>525103</code> 소매/전자상거래중개, <code>525104</code> 소매/SNS마켓, <code>525105</code> 소매/해외직구대행업이 여기에 속합니다(8절 표).</li>
-      <li><b>"미만"이 단순, "이상"이 기준</b>입니다. 직전연도 수입이 <b>정확히 6,000만 원</b>이면 단순경비율이 아니라 <b>기준경비율</b> 대상입니다.</li>
-      <li><b>예외 업종·사업자</b>: 욕탕업은 기장의무 판정만 '나'군, 경비율 기준은 '다'군(영세사업, 시행규칙 §95의2)입니다. 수리·기타 개인서비스업 중 인적용역(프리랜서)은 경비율 기준 '나'군(3,600만 원)입니다. <b>전문직</b>(의료·수의·약사, 변호사·세무사·회계사·감정평가사·건축사·노무사 등)은 수입금액과 무관하게 복식부기 의무자이고 단순경비율에서 배제됩니다. <b>현금영수증가맹점 미가입자</b>, 신용카드·현금영수증 상습발급거부자(1년에 3회 이상 통보 & 그 합계 100만 원 이상 또는 5회 이상 통보)도 단순경비율 대상이 아닙니다(시행령 §143⑦).</li>
-      <li><b>공동사업장은 사업장 전체를 1거주자로 보아</b> 그 공동사업장의 직전연도 수입금액으로 판정합니다. 단독사업장이 따로 있으면 공동사업장과 단독사업장을 각각 판정합니다.</li>
-    </ul>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 봐야 할 것 4가지 — 업종코드·경계·예외·공동사업장</div>
+      <div class="fix">
+        <div class="row"><b>업종코드</b><span>온라인 셀러는 대부분 '가'군(도소매업). 국세청 업종코드 525101 소매/전자상거래업, 525102 소매/기타통신판매, 525103 소매/전자상거래중개, 525104 소매/SNS마켓, 525105 소매/해외직구대행업이 여기에 속합니다</span></div>
+        <div class="row"><b>"미만"이 단순, "이상"이 기준</b><span>직전연도 수입이 정확히 6,000만 원이면 단순경비율이 아니라 기준경비율 대상입니다</span></div>
+        <div class="row"><b>예외 업종·사업자</b><span>욕탕업은 기장의무 판정만 '나'군, 경비율 기준은 '다'군(영세사업, 시행규칙 §95의2). 수리·기타 개인서비스업 중 인적용역(프리랜서)은 경비율 기준 '나'군(3,600만 원). 전문직(의료·수의·약사, 변호사·세무사·회계사·감정평가사·건축사·노무사 등)은 수입금액과 무관하게 복식부기 의무자이고 단순경비율에서 배제됩니다. 현금영수증가맹점 미가입자, 신용카드·현금영수증 상습발급거부자(1년에 3회 이상 통보 &amp; 그 합계 100만 원 이상 또는 5회 이상 통보)도 단순경비율 대상이 아닙니다(시행령 §143⑦)</span></div>
+        <div class="row"><b>공동사업장</b><span>사업장 전체를 1거주자로 보아 그 공동사업장의 직전연도 수입금액으로 판정합니다. 단독사업장이 따로 있으면 각각 판정합니다</span></div>
+      </div>
+    </div>
 
-    <h3>판정에 쓰는 '수입금액' 한 줄 주의</h3>
-    <p>
-      일반과세자의 사업소득 총수입금액은 <b>부가가치세를 뺀 공급가액</b>입니다(부가가치세의 매출세액은 총수입금액에 산입하지 않음 — 소득세법 §26⑨). 반면 <b>간이과세자는 부가가치세가 포함된 공급대가</b>가 수입금액이고, 실제로 낸 부가가치세를 필요경비로 뺍니다(소득세법 §33①9호 단서).
-      경비율 판단용 수입금액을 어느 숫자로 볼지는 홈택스 종합소득세 신고 화면(신고도움 서비스)에 <b>미리 채워진 사업장별 수입금액</b>과 같은 숫자로 비교하세요. 신고서와 매출자료가 어긋나면 소명을 요구받습니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 판정에 쓰는 '수입금액' 한 줄 주의</div>
+      <div class="tip"><b>판정에 쓰는 '수입금액' 한 줄 주의</b>일반과세자의 사업소득 총수입금액은 부가가치세를 뺀 공급가액입니다(부가가치세 매출세액은 총수입금액에 산입하지 않음 — 소득세법 §26⑨). 반면 간이과세자는 부가가치세가 포함된 공급대가가 수입금액이고, 실제로 낸 부가가치세를 필요경비로 뺍니다(소득세법 §33①9호 단서). 경비율 판단용 수입금액은 홈택스 종합소득세 신고 화면(신고도움 서비스)에 미리 채워진 사업장별 수입금액과 같은 숫자로 비교하세요. 신고서와 매출자료가 어긋나면 소명을 요구받습니다</div>
+    </div>
 
     <h2 id="judge">3. 4단계 판정 — 신규·경계·복식부기·예외</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>단계</th><th>확인할 것</th><th>결과</th></tr></thead>
-        <tbody>
-          <tr><td><b>1단계</b></td><td>2026년에 새로 사업을 시작했나?</td><td>예 → 3단계로. 아니오 → 2단계</td></tr>
-          <tr><td><b>2단계</b></td><td>직전연도(2025년) 업종별 수입금액이 <b>가 6,000만 / 나 3,600만 / 다 2,400만 원 미만</b>인가?</td><td>미만 → 3단계로. <b>이상 → 기준경비율</b></td></tr>
-          <tr><td><b>3단계</b></td><td>2026년 수입금액이 업종별 <b>복식부기 기준(가 3억 / 나 1억 5,000만 / 다 7,500만 원) 미만</b>인가?</td><td>미만 → 단순경비율 후보. <b>이상 → 기준경비율</b>(복식부기의무자)</td></tr>
-          <tr><td><b>4단계</b></td><td>전문직·현금영수증가맹점 미가입·상습발급거부자 등 단순경비율 배제 대상인가?</td><td>해당 → <b>기준경비율</b>(전문직은 복식부기 의무자)</td></tr>
-        </tbody>
-      </table>
+    <p>신규인지, 직전연도 수입금액이 기준 미만인지, 2026년 수입금액이 복식부기 기준 미만인지, 배제 대상인지 순서로 봅니다. 신규 사업자여도 2026년 수입이 복식부기 기준 이상이면 기준경비율입니다(시행령 §143④).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 4단계 판정</div>
+      <ol class="flow">
+        <li><b>1단계 · 2026년에 새로 사업을 시작했나?</b>예: 3단계로 / 아니오: 2단계</li>
+        <li><b>2단계 · 직전연도(2025년) 업종별 수입금액이 가 6,000만 / 나 3,600만 / 다 2,400만 원 미만인가?</b>미만: 3단계로 / 이상: 기준경비율</li>
+        <li><b>3단계 · 2026년 수입금액이 업종별 복식부기 기준(가 3억 / 나 1억 5,000만 / 다 7,500만 원) 미만인가?</b>미만: 단순경비율 후보 / 이상: 기준경비율(복식부기의무자)</li>
+        <li><b>4단계 · 전문직·현금영수증가맹점 미가입·상습발급거부자 등 단순경비율 배제 대상인가?</b>해당: 기준경비율(전문직은 복식부기 의무자)</li>
+      </ol>
     </div>
-    <h3>경계 사례 4개 (가상)</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>사업자</th><th>직전연도(2025년) 수입</th><th>2026년 수입</th><th>결과</th></tr></thead>
-        <tbody>
-          <tr><td>A. 2024년 개업한 전자상거래 셀러</td><td>5,999만 원</td><td>8,000만 원</td><td><b>단순경비율</b> (6,000만 원 미만)</td></tr>
-          <tr><td>B. 같은 셀러, 직전연도가 딱 6,000만 원</td><td>6,000만 원</td><td>8,000만 원</td><td><b>기준경비율</b> (6,000만 원 '미만'이 아님)</td></tr>
-          <tr><td>C. 2026년 신규 개업, 첫해 매출 1억 원</td><td>0원</td><td>1억 원</td><td><b>단순경비율</b> (신규 + 2026년 수입 3억 미만)</td></tr>
-          <tr><td>D. 2026년 신규 개업, 첫해 매출 3억 5,000만 원</td><td>0원</td><td>3억 5,000만 원</td><td><b>기준경비율 + 복식부기 의무자</b> (2026년 수입이 3억 이상)</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 경계 사례 4개 (가상)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:34%"><col style="width:16%"><col style="width:16%"><col style="width:34%"></colgroup>
+          <thead><tr><th>사업자</th><th>직전연도(2025년) 수입</th><th>2026년 수입</th><th>결과</th></tr></thead>
+          <tbody>
+            <tr><td><b>A.</b> 2024년 개업한 전자상거래 셀러</td><td>5,999만 원</td><td>8,000만 원</td><td>단순경비율(6,000만 원 미만)</td></tr>
+            <tr><td><b>B.</b> 같은 셀러, 직전연도가 딱 6,000만 원</td><td>6,000만 원</td><td>8,000만 원</td><td>기준경비율(6,000만 원 '미만'이 아님)</td></tr>
+            <tr><td><b>C.</b> 2026년 신규 개업, 첫해 매출 1억 원</td><td>0원</td><td>1억 원</td><td>단순경비율(신규 + 2026년 수입 3억 미만)</td></tr>
+            <tr><td><b>D.</b> 2026년 신규 개업, 첫해 매출 3억 5,000만 원</td><td>0원</td><td>3억 5,000만 원</td><td>기준경비율 + 복식부기 의무자(2026년 수입이 3억 이상)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">C와 D가 자주 헷갈리는 지점입니다. 국세청 페이지의 '다만, 2026년 업종별 수입금액이 복식부기의무자에 해당하는 경우 기준경비율 적용' 단서 = 시행령 §143④('해당 과세기간의 수입금액이 제208조 제5항 제2호 각 목의 금액에 미달하는 사업자'). 가상 값.</div>
     </div>
-    <p>
-      C와 D가 자주 헷갈리는 지점입니다. <b>신규 사업자여도 해당 과세기간 수입금액이 복식부기 기준 이상이면 기준경비율</b>입니다. 국세청 페이지의 "다만, 2026년 업종별 수입금액이 복식부기의무자에 해당하는 경우 기준경비율 적용"이라는 단서와 시행령 §143④("해당 과세기간의 수입금액이 제208조 제5항 제2호 각 목의 금액에 미달하는 사업자")가 같은 뜻입니다.
-    </p>
 
     <h2 id="simple">4. 단순경비율 계산 — 수입금액 × (1 − 단순경비율)</h2>
-    <pre>소득금액 = 수입금액 − (수입금액 × 단순경비율)      (소득세법 시행령 §143③1호의2)</pre>
-    <p>
-      수입금액 4,000만 원, 업종코드 525101 소매/전자상거래업(2025년 귀속 단순경비율 86.0%), 1인 사업자·기본공제 150만 원 외 다른 소득·공제 없음(가상):
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>단계</th><th>계산</th><th class="num">금액</th></tr></thead>
-        <tbody>
-          <tr><td>수입금액</td><td>—</td><td class="num">40,000,000원</td></tr>
-          <tr><td>단순경비율</td><td>86.0%</td><td class="num">—</td></tr>
-          <tr><td>필요경비</td><td>40,000,000 × 86.0%</td><td class="num">34,400,000원</td></tr>
-          <tr><td><b>사업소득금액</b></td><td>40,000,000 − 34,400,000</td><td class="num"><b>5,600,000원</b></td></tr>
-          <tr><td>종합소득 과세표준</td><td>5,600,000 − 1,500,000</td><td class="num">4,100,000원</td></tr>
-          <tr><td>산출세액</td><td>4,100,000 × 6%</td><td class="num">246,000원</td></tr>
-          <tr><td>지방소득세(10%)</td><td>246,000 × 10%</td><td class="num">24,600원</td></tr>
-          <tr><td><b>합계</b></td><td>—</td><td class="num"><b>270,600원</b></td></tr>
-        </tbody>
-      </table>
+    <p>공식은 소득금액 = 수입금액 − (수입금액 × 단순경비율)입니다(시행령 §143③1호의2). 수입금액 4,000만 원·전자상거래업(86.0%)이면 사업소득금액은 560만 원, 세금 합계는 270,600원입니다.</p>
+    <p>실제 경비가 매출의 86%보다 적게 드는 셀러에게 세금이 가장 적게 나오고, 더 많이 드는 셀러는 장부 신고가 유리합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 단순경비율 계산 — 수입 4,000만 원 (가상)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:26%"><col style="width:42%"><col style="width:32%"></colgroup>
+          <thead><tr><th>단계</th><th>계산</th><th class="num">금액</th></tr></thead>
+          <tbody>
+            <tr><td>수입금액</td><td>—</td><td class="num">40,000,000원</td></tr>
+            <tr><td>단순경비율</td><td>86.0%</td><td class="num">—</td></tr>
+            <tr><td>필요경비</td><td>40,000,000 × 86.0%</td><td class="num">34,400,000원</td></tr>
+            <tr><td>사업소득금액</td><td>40,000,000 − 34,400,000</td><td class="num">5,600,000원</td></tr>
+            <tr><td>종합소득 과세표준</td><td>5,600,000 − 1,500,000</td><td class="num">4,100,000원</td></tr>
+            <tr><td>산출세액</td><td>4,100,000 × 6%</td><td class="num">246,000원</td></tr>
+            <tr><td>지방소득세(10%)</td><td>246,000 × 10%</td><td class="num">24,600원</td></tr>
+            <tr><td><b>합계</b></td><td>—</td><td class="num"><b>270,600원</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">전제: 업종코드 525101 소매/전자상거래업(2025년 귀속 단순경비율 86.0%), 1인 사업자·기본공제 150만 원 외 다른 소득·공제 없음. 가상 값.</div>
     </div>
-    <p>
-      단순경비율은 실제 경비를 묻지 않고 매출의 86%를 통째로 경비로 인정해 줍니다. 사입·광고비·수수료·택배비가 매출의 86%보다 <b>적게</b> 드는 셀러에게는 세금이 가장 적게 나오는 방법이고, 반대로 실제 경비가 86%보다 <b>많으면</b> 장부(간편장부) 신고가 유리합니다.
-    </p>
 
     <h2 id="standard">5. 기준경비율 계산 — 주요경비 3종과 증빙</h2>
-    <pre>소득금액 = 수입금액 − 주요경비 − (수입금액 × 기준경비율)      (소득세법 시행령 §143③1호)</pre>
-    <ul>
-      <li><b>주요경비</b>는 ① 증빙 있는 <b>매입비용</b>(상품·원료·소모품 매입, 외주가공비, 운송업의 운반비) ② 증빙 있는 <b>사업용 유형·무형자산 임차료</b> ③ 증빙 있는 <b>종업원 급여·임금·퇴직급여</b> 세 가지뿐입니다(같은 호 가·나·다목).</li>
-      <li>복식부기 의무자가 추계로 신고하면 마지막 항(수입금액 × 기준경비율)이 <b>기준경비율의 2분의 1</b>로 줄고, 무신고 가산세가 붙습니다.</li>
-    </ul>
-    <h3>주요경비에 들어가는 것 / 안 들어가는 것 (셀러 기준)</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>항목</th></tr></thead>
-        <tbody>
-          <tr><td><b>주요경비 인정</b></td><td>판매용 상품·원료·소모품 매입(매출원가), 외주가공비, 사업용 건물·기계장치 등 임차료, 종업원(근로자) 급여·퇴직급여 — <b>모두 적격 증빙 있는 금액만</b></td></tr>
-          <tr><td><b>주요경비 아님</b> (기타경비로 기준경비율에 포함)</td><td>광고비, 플랫폼 수수료, 배송 관련 비용(운송업 사업자가 아닌 경우), 창고료(보관료), 통신비, 보험료, 수선비(수리용 재화 매입은 매입비용), 음식·숙박료, 사업서비스·교육·개인·보건 등 용역비, <b>3.3%로 지급한 프리랜서 인적용역비</b>(종업원 급여가 아님), 사업용 유형·무형자산의 <b>매입</b>(임차료는 인정, 매입은 아님)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">출처: 국세청고시 제2024-31호 「매입비용·임차료의 범위와 증명서류의 종류 고시」 제2조·제3조·제6조, 국세청 「기준(단순)경비율제도」 안내.</p>
+    <p>공식은 소득금액 = 수입금액 − 주요경비 − (수입금액 × 기준경비율)입니다(시행령 §143③1호). 주요경비는 증빙 있는 매입비용, 사업용 유형·무형자산 임차료, 종업원 급여·임금·퇴직급여 세 가지뿐입니다(같은 호 가·나·다목). 복식부기 의무자가 추계로 신고하면 기준경비율의 2분의 1만 적용되고 무신고 가산세가 붙습니다.</p>
+    <p>매입비용은 1년 매입액이 아니라 판매된 원가입니다. 기초재고자산에 포함된 주요경비를 가산하고 기말재고자산에 포함된 주요경비를 공제합니다(고시 제4조).</p>
 
-    <h3>증빙과 재고 — 여기서 세금이 갈린다</h3>
-    <ul>
-      <li><b>매입비용·임차료</b>: 세금계산서, 계산서, 신용카드매출전표(현금영수증 포함), 국외 거래 등 증빙을 수취하지 않아도 되는 경우에는 지출 사실이 확인되는 영수증 등. 정규 증빙을 받지 못한 금액은 종합소득세 확정신고서에 <b>주요경비지출명세서</b>를 첨부해 제출합니다(시행령 §143⑨, 고시 제5조).</li>
-      <li><b>인건비(종업원 급여·퇴직급여)</b>: 근로소득(퇴직소득) 원천징수영수증 또는 지급명세서를 관할 세무서에 제출한 금액이어야 합니다(고시 제6조).</li>
-      <li><b>재고 차감</b>: 셀러의 매입비용은 "1년 동안 산 금액"이 아니라 <b>판매된 원가</b>입니다. 당해 과세연도에 지출한 주요경비에 <b>기초재고자산에 포함된 주요경비를 가산</b>하고 <b>기말재고자산에 포함된 주요경비를 공제</b>합니다(고시 제4조). 기말 재고가 많은데 1년 매입액을 그대로 뺐다가 경정받는 사례가 많습니다.</li>
-    </ul>
-    <h3>8,000만 원 예시 (주요경비 5,200만 원 증빙)</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>단계</th><th>계산</th><th class="num">금액</th></tr></thead>
-        <tbody>
-          <tr><td>수입금액</td><td>—</td><td class="num">80,000,000원</td></tr>
-          <tr><td>주요경비</td><td>상품 매출원가 (기초재고 + 당기 매입 − 기말재고)</td><td class="num">52,000,000원</td></tr>
-          <tr><td>기준경비율</td><td>80,000,000 × 11.4%</td><td class="num">9,120,000원</td></tr>
-          <tr><td><b>사업소득금액</b></td><td>80,000,000 − 52,000,000 − 9,120,000</td><td class="num"><b>18,880,000원</b></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 주요경비에 들어가는 것 / 안 들어가는 것 (셀러 기준)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+          <thead><tr><th>구분</th><th>항목</th></tr></thead>
+          <tbody>
+            <tr><td><b>주요경비 인정</b></td><td>판매용 상품·원료·소모품 매입(매출원가), 외주가공비, 사업용 건물·기계장치 등 임차료, 종업원(근로자) 급여·퇴직급여 — 모두 적격 증빙 있는 금액만</td></tr>
+            <tr><td><b>주요경비 아님</b><br><span class="small">기타경비로 기준경비율에 포함</span></td><td>광고비, 플랫폼 수수료, 배송 관련 비용(운송업 사업자가 아닌 경우), 창고료(보관료), 통신비, 보험료, 수선비(수리용 재화 매입은 매입비용), 음식·숙박료, 사업서비스·교육·개인·보건 등 용역비, 3.3%로 지급한 프리랜서 인적용역비(종업원 급여가 아님), 사업용 유형·무형자산의 매입(임차료는 인정, 매입은 아님)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">출처: 국세청고시 제2024-31호 「매입비용·임차료의 범위와 증명서류의 종류 고시」 제2조·제3조·제6조, 국세청 「기준(단순)경비율제도」 안내.</div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 증빙과 재고 — 여기서 세금이 갈린다</div>
+      <div class="fix">
+        <div class="row"><b>매입비용·임차료</b><span>세금계산서, 계산서, 신용카드매출전표(현금영수증 포함), 국외 거래 등 증빙을 수취하지 않아도 되는 경우에는 지출 사실이 확인되는 영수증 등. 정규 증빙을 받지 못한 금액은 종합소득세 확정신고서에 <b>주요경비지출명세서</b>를 첨부해 제출합니다(시행령 §143⑨, 고시 제5조)</span></div>
+        <div class="row"><b>인건비(종업원 급여·퇴직급여)</b><span>근로소득(퇴직소득) 원천징수영수증 또는 지급명세서를 관할 세무서에 제출한 금액이어야 합니다(고시 제6조)</span></div>
+        <div class="row"><b>재고 차감</b><span>셀러의 매입비용은 "1년 동안 산 금액"이 아니라 <b>판매된 원가</b>입니다. 당해 과세연도에 지출한 주요경비에 기초재고자산에 포함된 주요경비를 가산하고 기말재고자산에 포함된 주요경비를 공제합니다(고시 제4조). 기말 재고가 많은데 1년 매입액을 그대로 뺐다가 경정받는 사례가 많습니다</span></div>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 8,000만 원 예시 (주요경비 5,200만 원 증빙)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:48%"><col style="width:28%"></colgroup>
+          <thead><tr><th>단계</th><th>계산</th><th class="num">금액</th></tr></thead>
+          <tbody>
+            <tr><td>수입금액</td><td>—</td><td class="num">80,000,000원</td></tr>
+            <tr><td>주요경비</td><td>상품 매출원가(기초재고 + 당기 매입 − 기말재고)</td><td class="num">52,000,000원</td></tr>
+            <tr><td>기준경비율</td><td>80,000,000 × 11.4%</td><td class="num">9,120,000원</td></tr>
+            <tr><td><b>사업소득금액</b></td><td>80,000,000 − 52,000,000 − 9,120,000</td><td class="num"><b>18,880,000원</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">가상 값. 업종코드 525101(2025년 귀속 기준경비율 11.4%).</div>
     </div>
 
     <h2 id="cap">6. 기준경비율의 안전장치 — 배율 상한 2.8배·3.4배</h2>
-    <p>
-      기준경비율로 낸 소득금액이 비현실적으로 커지는 것을 막는 상한이 있습니다. <b>기준소득금액이 단순경비율 소득금액에 배율을 곱한 금액 이상이면, 그 배율 금액을 소득금액으로 결정할 수 있습니다</b>(시행령 §143③1호 단서). 배율은 <b>간편장부대상자 2.8배, 복식부기의무자 3.4배</b>(시행규칙 §67)이고, <b>2027년 12월 31일이 속하는 과세기간의 소득금액을 결정·경정할 때까지</b> 적용됩니다.
-    </p>
-    <p>8,000만 원 예시(525101, 단순경비율 86.0%):</p>
-    <ol class="flow">
-      <li>단순경비율 소득금액 = 80,000,000 × (1 − 86.0%) = <b>11,200,000원</b></li>
-      <li>간편장부대상자 상한 = 11,200,000 × 2.8 = <b>31,360,000원</b></li>
-      <li>주요경비 증빙이 0원이면 기준경비율 계산은 80,000,000 − 0 − 9,120,000 = <b>70,880,000원</b></li>
-      <li>70,880,000원 ≥ 31,360,000원 → 상한을 적용하면 <b>31,360,000원</b></li>
-    </ol>
-    <div class="warn">
-      <b>상한은 "결정할 수 있다"는 임의 규정입니다</b>
-      국세청이 경정할 때 적용하고, 납세자가 경정청구로 시정을 요구할 수도 있습니다. 추계신고 화면에 상한이 자동 적용되는지는 홈택스·세무서에서 확인하세요. 복식부기 의무자(2026년 수입 3억 원 이상)이면 배율이 3.4배로 커지는 대신, 추계신고 자체가 무신고로 취급됩니다.
+    <p>기준경비율로 낸 소득금액이 비현실적으로 커지면 배율 상한을 씁니다. 기준소득금액이 단순경비율 소득금액 × 배율 이상이면 그 금액으로 결정할 수 있습니다(시행령 §143③1호 단서). 간편장부대상자 2.8배, 복식부기의무자 3.4배(시행규칙 §67)이고, 2027년 12월 31일이 속하는 과세기간까지 적용됩니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 배율 상한 계산 — 8,000만 원·525101·단순경비율 86.0%</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:28%"><col style="width:44%"><col style="width:28%"></colgroup>
+          <thead><tr><th>단계</th><th>계산</th><th class="num">금액</th></tr></thead>
+          <tbody>
+            <tr><td>단순경비율 소득금액</td><td>80,000,000 × (1 − 86.0%)</td><td class="num">11,200,000원</td></tr>
+            <tr><td>간편장부대상자 상한</td><td>11,200,000 × 2.8</td><td class="num">31,360,000원</td></tr>
+            <tr><td>주요경비 증빙 0원 기준경비율 계산</td><td>80,000,000 − 0 − 9,120,000</td><td class="num">70,880,000원</td></tr>
+            <tr><td><b>상한 적용</b></td><td>70,880,000원 ≥ 31,360,000원 → 상한</td><td class="num"><b>31,360,000원</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 상한은 '결정할 수 있다'는 임의 규정</div>
+      <div class="tip"><b>상한은 "결정할 수 있다"는 임의 규정</b>상한은 "결정할 수 있다"는 임의 규정입니다. 국세청이 경정할 때 적용하고, 납세자가 경정청구로 시정을 요구할 수도 있습니다. 추계신고 화면에 상한이 자동 적용되는지는 홈택스·세무서에서 확인하세요. 복식부기 의무자(2026년 수입 3억 원 이상)이면 배율이 3.4배로 커지는 대신, 추계신고 자체가 무신고로 취급됩니다</div>
     </div>
 
     <h2 id="case">7. 가상 검산 — 매출 8,000만 원, 네 가지 신고 방식</h2>
-    <p>
-      <b>가정</b>: 업종코드 525101 소매/전자상거래업(2025년 귀속 단순경비율 86.0%, 기준경비율 11.4% — 2027년 3~4월 고시되는 2026년 귀속 비율은 바뀔 수 있음), 2026년 수입금액 80,000,000원, 직전연도(2025년) 수입 7,000만 원으로 기준경비율 대상, 2026년 수입 8,000만 원 &lt; 3억 원이라 간편장부대상자. 1인 사업자, 기본공제 150만 원 외 다른 소득·공제 없음. 지방소득세는 소득세의 10%. <b>전부 가상</b>.
-    </p>
-    <div class="tablewrap">
-      <table class="compact">
-        <thead><tr><th>방식</th><th>소득금액 계산</th><th class="num">소득금액</th><th class="num">과세표준</th><th class="num">산출세액</th><th class="num">지방소득세</th><th class="num">합계</th></tr></thead>
-        <tbody>
-          <tr><td><b>A</b> 단순경비율이었다면(참고)</td><td>8,000만 × 14.0%</td><td class="num">11,200,000원</td><td class="num">9,700,000원</td><td class="num">582,000원</td><td class="num">58,200원</td><td class="num"><b>640,200원</b></td></tr>
-          <tr><td><b>B1</b> 기준경비율 · 주요경비 증빙 0 · 배율 상한 2.8배</td><td>min(7,088만, 3,136만)</td><td class="num">31,360,000원</td><td class="num">29,860,000원</td><td class="num">3,219,000원</td><td class="num">321,900원</td><td class="num"><b>3,540,900원</b></td></tr>
-          <tr><td><b>B2</b> 기준경비율 · 주요경비 5,200만 원 증빙</td><td>8,000 − 5,200 − 912</td><td class="num">18,880,000원</td><td class="num">17,380,000원</td><td class="num">1,347,000원</td><td class="num">134,700원</td><td class="num"><b>1,481,700원</b></td></tr>
-          <tr><td><b>B3</b> 간편장부 · 실제 경비 6,500만 원</td><td>8,000 − 6,500</td><td class="num">15,000,000원</td><td class="num">13,500,000원</td><td class="num">810,000원</td><td class="num">81,000원</td><td class="num"><b>891,000원</b></td></tr>
-        </tbody>
-      </table>
+    <p>2026년 수입 8,000만 원, 직전연도 7,000만 원이면 기준경비율 대상이고 간편장부대상자입니다(525101, 86.0%/11.4%, 1인·기본공제 150만 원, 지방소득세 10%, 가상).</p>
+    <p>주요경비 5,200만 원을 증빙하면 세금 합계가 354.1만 원에서 148.2만 원으로, 실제 경비 6,500만 원 장부는 89.1만 원으로 줄어듭니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 가상 검산 — 매출 8,000만 원, 네 가지 신고 방식</div>
+      <div class="tablewrap">
+        <table class="compact fit w7 stack">
+          <colgroup><col style="width:23%"><col style="width:15%"><col style="width:14%"><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:11%"></colgroup>
+          <thead><tr><th>방식</th><th>소득금액 계산</th><th class="num">소득금액</th><th class="num">과세표준</th><th class="num">산출세액</th><th class="num">지방소득세</th><th class="num">합계</th></tr></thead>
+          <tbody>
+            <tr><td data-l="방식"><b>A</b> 단순경비율이었다면(참고)</td><td data-l="계산">8,000만 × 14.0%</td><td class="num" data-l="소득금액">11,200,000원</td><td class="num" data-l="과세표준">9,700,000원</td><td class="num" data-l="산출세액">582,000원</td><td class="num" data-l="지방소득세">58,200원</td><td class="num" data-l="합계">640,200원</td></tr>
+            <tr><td data-l="방식"><b>B1</b> 기준경비율 · 주요경비 증빙 0 · 배율 상한 2.8배</td><td data-l="계산">min(7,088만, 3,136만)</td><td class="num" data-l="소득금액">31,360,000원</td><td class="num" data-l="과세표준">29,860,000원</td><td class="num" data-l="산출세액">3,219,000원</td><td class="num" data-l="지방소득세">321,900원</td><td class="num" data-l="합계">3,540,900원</td></tr>
+            <tr><td data-l="방식"><b>B2</b> 기준경비율 · 주요경비 5,200만 원 증빙</td><td data-l="계산">8,000 − 5,200 − 912</td><td class="num" data-l="소득금액">18,880,000원</td><td class="num" data-l="과세표준">17,380,000원</td><td class="num" data-l="산출세액">1,347,000원</td><td class="num" data-l="지방소득세">134,700원</td><td class="num" data-l="합계">1,481,700원</td></tr>
+            <tr><td data-l="방식"><b>B3</b> 간편장부 · 실제 경비 6,500만 원</td><td data-l="계산">8,000 − 6,500</td><td class="num" data-l="소득금액">15,000,000원</td><td class="num" data-l="과세표준">13,500,000원</td><td class="num" data-l="산출세액">810,000원</td><td class="num" data-l="지방소득세">81,000원</td><td class="num" data-l="합계">891,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">가상 값. 업종코드 525101(2025년 귀속 단순 86.0%·기준 11.4%), 2026년 수입 80,000,000원, 직전연도 7,000만 원으로 기준경비율 대상, 8,000만 원 &lt; 3억 원이라 간편장부대상자. 1인 사업자·기본공제 150만 원, 지방소득세 10%.</div>
     </div>
-    <h3>검산 줄</h3>
-    <ul>
-      <li>A: 9,700,000 × 6% = 582,000원</li>
-      <li>B1: 29,860,000 × 15% − 1,260,000 = 3,219,000원 (29,860,000원이 1,400만 원 초과~5,000만 원 구간)</li>
-      <li>B2: 17,380,000 × 15% − 1,260,000 = 1,347,000원</li>
-      <li>B3: 13,500,000 × 6% = 810,000원 (1,400만 원 이하)</li>
-    </ul>
-    <h3>이 표가 말하는 것</h3>
-    <ul>
-      <li><b>B1 − B2 = 2,059,200원</b>(소득세만 1,872,000원). 매출·매입이 같아도 <b>주요경비 증빙 5,200만 원</b>을 챙겼는지가 이만큼을 가릅니다.</li>
-      <li><b>B1 − B3 = 2,649,900원</b>(소득세만 2,409,000원). 장부(간편장부)로 실제 경비 6,500만 원을 적으면 상한 적용 기준경비율보다 이만큼 적습니다.</li>
-      <li><b>B1에서 상한을 적용하지 않으면</b> 소득금액 70,880,000원 → 과세표준 69,380,000원 → 산출세액 10,891,200원(69,380,000 × 24% − 5,760,000)까지 올라갑니다. 그래서 상한(2.8배)과 증빙을 함께 봐야 합니다.</li>
-      <li>A(640,200원)는 "직전연도에 6,000만 원 미만이었다면"의 값입니다. 직전연도 매출이 6,000만 원을 넘었기 때문에 실제로는 B로 시작합니다.</li>
-    </ul>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 검산 줄 — 세액 계산과 차액</div>
+      <div class="fix">
+        <div class="row"><b>A</b><span>9,700,000 × 6% = 582,000원. <b>B1</b>: 29,860,000 × 15% − 1,260,000 = 3,219,000원(29,860,000원이 1,400만 원 초과~5,000만 원 구간). <b>B2</b>: 17,380,000 × 15% − 1,260,000 = 1,347,000원. <b>B3</b>: 13,500,000 × 6% = 810,000원(1,400만 원 이하)</span></div>
+        <div class="row"><b>B1 − B2</b><span><b>2,059,200원</b>(소득세만 1,872,000원). 매출·매입이 같아도 주요경비 증빙 5,200만 원을 챙겼는지가 이만큼을 가릅니다</span></div>
+        <div class="row"><b>B1 − B3</b><span><b>2,649,900원</b>(소득세만 2,409,000원). 장부로 실제 경비 6,500만 원을 적으면 상한 적용 기준경비율보다 이만큼 적습니다</span></div>
+        <div class="row"><b>상한 미적용·A</b><span>B1에서 상한을 적용하지 않으면 소득금액 70,880,000원 → 과세표준 69,380,000원 → 산출세액 10,891,200원(69,380,000 × 24% − 5,760,000)까지 올라갑니다. A(640,200원)는 "직전연도에 6,000만 원 미만이었다면"의 값입니다</span></div>
+      </div>
+    </div>
 
     <h2 id="rate">8. 업종코드와 2025년 귀속 경비율 — 전자상거래업 86.0%·11.4%</h2>
-    <p>
-      국세청고시 제2026-14호 「2025년 귀속 경비율 고시」(2026-03-30) 원문에서 확인한 온라인 셀러 관련 업종코드입니다. <b>2026년 귀속(2027년 5월 신고) 경비율은 2027년 3~4월에 고시될 예정</b>이므로, 아래는 2025년 귀속 값입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>업종코드</th><th>업종명(고시 원문)</th><th class="num">단순경비율</th><th class="num">기준경비율</th><th>업종군(경비율 기준)</th></tr></thead>
-        <tbody>
-          <tr><td>525101</td><td>소매 / 전자상거래업</td><td class="num"><b>86.0%</b></td><td class="num"><b>11.4%</b></td><td>가 (6,000만 원)</td></tr>
-          <tr><td>525102</td><td>소매 / 기타통신판매</td><td class="num">87.6%</td><td class="num">13.8%</td><td>가</td></tr>
-          <tr><td>525103</td><td>소매 / 전자상거래중개</td><td class="num">86.0%</td><td class="num">10.0%</td><td>가</td></tr>
-          <tr><td>525104</td><td>소매 / SNS마켓</td><td class="num">86.0%</td><td class="num">10.4%</td><td>가</td></tr>
-          <tr><td>525105</td><td>소매 / 해외직구대행업</td><td class="num">86.0%</td><td class="num">15.6%</td><td>가</td></tr>
-        </tbody>
-      </table>
+    <p>국세청고시 제2026-14호 「2025년 귀속 경비율 고시」(2026-03-30)의 셀러 관련 업종코드입니다. 2026년 귀속 비율은 2027년 3~4월에 고시되며, 실제 적용 비율은 홈택스 신고 화면에서 확인하세요.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 업종코드와 2025년 귀속 경비율 — 전자상거래업 86.0%·11.4%</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:14%"><col style="width:34%"><col style="width:18%"><col style="width:18%"><col style="width:16%"></colgroup>
+          <thead><tr><th>업종코드</th><th>업종명(고시 원문)</th><th class="num">단순경비율</th><th class="num">기준경비율</th><th>업종군(경비율 기준)</th></tr></thead>
+          <tbody>
+            <tr><td><b>525101</b></td><td>소매 / 전자상거래업</td><td class="num"><b>86.0%</b></td><td class="num"><b>11.4%</b></td><td>가(6,000만 원)</td></tr>
+            <tr><td>525102</td><td>소매 / 기타통신판매</td><td class="num">87.6%</td><td class="num">13.8%</td><td>가</td></tr>
+            <tr><td>525103</td><td>소매 / 전자상거래중개</td><td class="num">86.0%</td><td class="num">10.0%</td><td>가</td></tr>
+            <tr><td>525104</td><td>소매 / SNS마켓</td><td class="num">86.0%</td><td class="num">10.4%</td><td>가</td></tr>
+            <tr><td>525105</td><td>소매 / 해외직구대행업</td><td class="num">86.0%</td><td class="num">15.6%</td><td>가</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <ul>
-      <li>내 업종코드는 사업자등록증 또는 홈택스의 업종코드 조회에서 확인합니다. 표에 없는 업종(도매업, 제조업 등)은 국세청 「2025년 귀속 기준경비율·단순경비율」 파일에서 같은 방법으로 찾습니다.</li>
-      <li>고시 원문 엑셀은 업종코드별로 단순경비율과 기준경비율(기본율)을 한 값씩 정합니다. 내 사업장에 실제 적용되는 비율은 <b>홈택스 종합소득세 신고 화면에 뜬 비율</b>로 최종 확인하세요.</li>
-      <li>경비율은 해마다 조금씩 바뀝니다. 2025년 귀속 고시는 2026-03-30에 나왔고, 2026년 귀속 고시는 2027년 3~4월에 나옵니다(국세청장은 과세표준확정신고기간 개시 1개월 전까지 고시 — 시행령 §145③).</li>
-    </ul>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 업종코드·비율 확인과 고시 일정</div>
+      <div class="tip"><b>업종코드·비율 확인과 고시 일정</b>내 업종코드는 사업자등록증 또는 홈택스의 업종코드 조회에서 확인합니다. 표에 없는 업종(도매업, 제조업 등)은 국세청 「2025년 귀속 기준경비율·단순경비율」 파일에서 같은 방법으로 찾습니다. 고시 원문 엑셀은 업종코드별로 단순경비율과 기준경비율(기본율)을 한 값씩 정하고, 내 사업장에 실제 적용되는 비율은 홈택스 종합소득세 신고 화면에 뜬 비율로 최종 확인합니다. 경비율은 해마다 바뀝니다 — 2025년 귀속 고시는 2026-03-30, 2026년 귀속 고시는 2027년 3~4월(국세청장은 과세표준확정신고기간 개시 1개월 전까지 고시 — 시행령 §145③)</div>
+    </div>
 
     <h2 id="book">9. 장부(간편장부·복식부기)와 비교 — 언제 추계가 손해인가</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>신고 방식</th><th>대상</th><th>필요경비 인정</th><th>세금이 유리한 경우</th></tr></thead>
-        <tbody>
-          <tr><td>단순경비율(추계)</td><td>신규 또는 직전연도 기준 미만 등</td><td>수입 × 단순경비율</td><td>실제 경비 &lt; 수입 × 단순경비율 (마진이 높은 셀러)</td></tr>
-          <tr><td>기준경비율(추계)</td><td>기준 이상·복식부기 의무자</td><td>주요경비 3종 + 수입 × 기준경비율</td><td>주요경비 증빙이 충분하고, 광고비·수수료 등 기타경비가 기준경비율보다 적을 때</td></tr>
-          <tr><td>간편장부</td><td>복식부기 의무자 외</td><td>실제 경비(적격증빙)</td><td>실제 경비 &gt; 경비율이 인정하는 금액</td></tr>
-          <tr><td>복식부기</td><td>복식부기 의무자</td><td>실제 경비(적격증빙)</td><td>의무자라 원칙. 복식부기로 기장·신고하면 기장세액공제(최대 100만 원)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul>
-      <li><b>언제 추계가 손해인가</b>: 기준경비율 대상인데 증빙 가능한 매입원가·임차료·급여가 적을수록 손해가 큽니다(7절 B1). 반대로 단순경비율 대상이라면 실제 경비가 매출의 86%보다 적은 한 추계가 유리합니다. 간편장부를 쓸 수 있는데도 추계로만 내는 것이 늘 유리한 것은 아닙니다.</li>
-      <li><b>기장세액공제</b>: 간편장부대상자가 복식부기에 따라 장부를 기장·신고하면 산출세액 × (사업소득금액 ÷ 종합소득금액) × 20%, <b>최대 100만 원</b>을 공제받습니다(소득세법 §56의2).</li>
-      <li><b>복식부기 의무자가 추계로 신고하면</b> 신고를 하지 않은 것으로 보아 다음 금액 중 큰 금액을 가산세로 냅니다: ① 무신고 납부세액 × 20% ② 수입금액 × 7/10,000 ③ 산출세액 × [무(미달)기장 소득금액 / 종합소득금액] × 20%.</li>
-    </ul>
+    <p>실제 경비가 경비율 인정액보다 크면 장부가, 작으면 추계가 유리할 수 있습니다. 기준경비율 대상이면 증빙 있는 매입원가·임차료·급여가 적을수록 추계가 손해입니다.</p>
 
-    <h2 id="check">10. 2026년 귀속 신고에서 확인할 것 — 고시 일정과 주요경비지출명세서</h2>
-    <ul>
-      <li><b>경비율 고시 일정</b>: 2025년 귀속 고시는 2026-03-30(국세청고시 제2026-14호). 2026년 귀속 고시는 2027년 3~4월에 나옵니다(시행령 §145③ — 신고기간 개시 1개월 전까지). 그 전에 세금을 어림해 볼 때는 2025년 귀속 비율을 쓰되, <b>신고할 때는 홈택스에 뜬 2026년 귀속 비율</b>을 써야 합니다.</li>
-      <li><b>주요경비지출명세서 제출 명문화(2025-12-30 개정, 시행령 §143⑨)</b>: 제3항 제1호 가목에 따른 매입비용·임차료 <b>증빙서류를 제출하지 못하는 경우 주요경비지출명세서를 제출</b>해야 한다는 조항이 시행령에 명시됐습니다. 정규 증빙(세금계산서·계산서·카드전표·현금영수증)이 없으면 절차적으로 명세서를 붙이되, 지출 사실이 객관적으로 확인되지 않으면 경비로 인정받지 못한 사례가 있어(조심 2017서0133) 간이영수증·현금 사입에 의존하면 위험합니다.</li>
-      <li><b>2026년 수입금액이 복식부기 기준 이상이면 기준경비율</b>: 직전연도 매출이 낮았더라도 2026년에 3억 원(가군) 이상이면 기준경비율 대상이고 복식부기 의무자입니다.</li>
-      <li><b>신고기한</b>: 2027년 5월 1일~<b>5월 31일(월)</b>. 성실신고확인대상자는 <b>6월 30일(수)</b>. 기한이 토요일·공휴일이면 다음 영업일까지입니다(국세기본법 §5).</li>
-    </ul>
-
-    <h2 id="penalty">11. 가산세와 기장세액공제 — 추계신고의 대가</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>내용</th></tr></thead>
-        <tbody>
-          <tr><td>간편장부대상자 추계신고</td><td>산출세액 × [무(미달)기장 소득금액 / 종합소득금액] × 20% (무기장가산세)</td></tr>
-          <tr><td>무기장가산세가 없는 소규모 사업자</td><td>2026년에 신규로 사업을 개시한 사업자 / 직전연도(2025년) 수입금액 4,800만 원 미만 사업자 / 연말정산한 사업소득만 있는 사람</td></tr>
-          <tr><td>복식부기 의무자 추계신고</td><td>신고하지 않은 것으로 봄. ① 무신고 납부세액×20% ② 수입금액×7/10,000 ③ 산출세액×[무(미달)기장 소득금액/종합소득금액]×20% 중 큰 금액</td></tr>
-          <tr><td>기장세액공제</td><td>간편장부대상자가 복식부기로 기장·신고 → 산출세액 × 사업소득금액/종합소득금액 × 20%, 최대 100만 원(소득세법 §56의2)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">출처: 국세청 「기장의무와 추계신고시 적용할 경비율 판단기준」, 소득세법 제56조의2. 가산세를 피하려고만 추계를 택하면 안 되고, 실제 경비와 비교해 계산해 보세요.</p>
-
-    <h2 id="prep">12. 2027년 5월 전 체크리스트 — 준비물과 순서</h2>
-    <ol class="flow">
-      <li><b>2026년 수입금액 확정</b> — 2027년 1월 부가세 확정신고서의 과세표준(일반) 또는 공급대가(간이)와 판매자센터 자료를 맞춥니다.</li>
-      <li><b>직전연도(2025년) 수입금액으로 단순·기준 판정</b> — 2절 표에서 업종군을 고르고 6,000 / 3,600 / 2,400만 원과 비교합니다.</li>
-      <li><b>업종코드 확인</b> — 사업자등록증·홈택스에서 525101 등 내 코드를 확인합니다.</li>
-      <li><b>2026년 귀속 경비율 확인(2027년 3~4월 고시)</b> — 고시가 나오면 홈택스에 뜬 비율로 어림 계산을 다시 합니다.</li>
-      <li><b>주요경비 후보 추리기</b> — 상품 매입 세금계산서·카드전표·현금영수증, 사업장 임차료, 직원 급여(원천징수·지급명세서 제출분).</li>
-      <li><b>재고 정리</b> — 기초재고 + 당기 매입 − 기말재고 = 매출원가. 1년 매입액을 그대로 빼지 않습니다.</li>
-      <li><b>증빙 없는 매입 정리</b> — 정규 증빙이 없는 금액은 주요경비지출명세서로 정리하고, 지출 사실을 보여 주는 계좌이체·거래명세를 함께 보관합니다.</li>
-      <li><b>배율 상한 검산</b> — 단순경비율 소득금액 × 2.8(간편장부)와 기준경비율 소득금액을 비교합니다.</li>
-      <li><b>간편장부와 세액 비교</b> — 실제 경비가 경비율 인정액보다 큰지 계산해 신고 방식을 정합니다.</li>
-      <li><b>2027년 5월 1~31일 홈택스 신고·납부</b> — 지방소득세도 같은 기한. 5월 31일이 월요일이라 연장 없음. 성실신고확인대상은 6월 30일.</li>
-    </ol>
-
-    <h2 id="mistakes">13. 가장 많이 틀리는 7가지</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>자주 하는 생각</th><th>사실</th></tr></thead>
-        <tbody>
-          <tr><td>"판정은 올해 매출로 한다"</td><td>판정은 <b>직전연도(2026년 귀속이면 2025년) 수입금액</b>이 원칙입니다.</td></tr>
-          <tr><td>"딱 6,000만 원이면 '6,000만 미만'이라 단순경비율이다"</td><td>6,000만 원은 <b>기준경비율</b> 대상입니다. '미만'만 단순경비율입니다.</td></tr>
-          <tr><td>"광고비·수수료·택배비도 주요경비다"</td><td>주요경비는 <b>매입비용·사업용 임차료·종업원 급여</b> 세 가지뿐입니다(국세청고시 제2024-31호 제2조).</td></tr>
-          <tr><td>"1년 매입액을 그대로 주요경비로 뺀다"</td><td>기초재고를 더하고 <b>기말재고에 포함된 주요경비를 빼야</b> 합니다(같은 고시 제4조).</td></tr>
-          <tr><td>"간이영수증·현금 사입도 증빙이다"</td><td>정규 증빙이 없으면 <b>주요경비지출명세서</b> 대상이고, 지출 사실이 확인되지 않으면 인정되지 않습니다(조심 2017서0133).</td></tr>
-          <tr><td>"신규 사업자는 무조건 단순경비율이다"</td><td><b>2026년 수입이 복식부기 기준</b>(3억·1억 5,000만·7,500만 원) 이상이면 기준경비율입니다.</td></tr>
-          <tr><td>"3.3% 프리랜서 인적용역비도 인건비 주요경비다"</td><td>인건비 주요경비는 <b>종업원 급여·퇴직급여</b>(원천징수·지급명세서 제출분)입니다. 인적용역비는 장부를 적어야 실제 경비로 인정됩니다(고시 제6조).</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 신고 방식 4가지 비교 — 언제 추계가 손해인가</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:22%"><col style="width:24%"><col style="width:34%"></colgroup>
+          <thead><tr><th>신고 방식</th><th>대상</th><th>필요경비 인정</th><th>세금이 유리한 경우</th></tr></thead>
+          <tbody>
+            <tr><td><b>단순경비율(추계)</b></td><td>신규 또는 직전연도 기준 미만 등</td><td>수입 × 단순경비율</td><td>실제 경비 &lt; 수입 × 단순경비율(마진이 높은 셀러)</td></tr>
+            <tr><td><b>기준경비율(추계)</b></td><td>기준 이상·복식부기 의무자</td><td>주요경비 3종 + 수입 × 기준경비율</td><td>주요경비 증빙이 충분하고 광고비·수수료 등 기타경비가 기준경비율보다 적을 때</td></tr>
+            <tr><td><b>간편장부</b></td><td>복식부기 의무자 외</td><td>실제 경비(적격증빙)</td><td>실제 경비 &gt; 경비율이 인정하는 금액</td></tr>
+            <tr><td><b>복식부기</b></td><td>복식부기 의무자</td><td>실제 경비(적격증빙)</td><td>의무자라 원칙. 복식부기로 기장·신고하면 기장세액공제(최대 100만 원)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <h2 id="calendar">14. 오늘 확인 — 2026년 12월~2027년 5월 할 일</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>시기</th><th>할 일</th></tr></thead>
-        <tbody>
-          <tr><td>2026년 12월</td><td>2026년 수입·매입 자료를 월별로 정리. 2025년 수입금액으로 단순·기준 판정 미리 해 보기</td></tr>
-          <tr><td>2027년 1월 25일(월)</td><td>2026년 2기 부가세 확정신고 — 매출·매입 숫자 확정</td></tr>
-          <tr><td>2027년 3~4월</td><td>국세청 2026년 귀속 경비율 고시 확인</td></tr>
-          <tr><td>2027년 4월</td><td>주요경비 증빙·재고 정리, 장부와 경비율 세액 비교</td></tr>
-          <tr><td>2027년 5월 1~31일</td><td>종합소득세·지방소득세 확정신고·납부 (마감 5월 31일 월요일)</td></tr>
-          <tr><td>2027년 6월 30일</td><td>성실신고확인대상자 신고</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">
-      관련 가이드: 사업용 계좌·신용카드를 홈택스에 등록하는 방법은
-      <a href="/guides/seller-business-account-card-registration.html" data-goatcounter-click="guide-expense-rate/link-business-account" data-goatcounter-title="온라인 셀러 사업용 계좌·신용카드 홈택스 등록 방법과 미신고 가산세(0.2%)·부가세/종소세 차이 총정리">48편</a>,
-      간이↔일반 과세유형 전환은
-      <a href="/guides/seller-tax-type-switch-vat.html" data-goatcounter-click="guide-expense-rate/link-tax-switch" data-goatcounter-title="간이과세자 vs 일반과세자 전환 기준 — 연매출 1억 400만원·세금계산서·재고매입세액 판단법">39편</a>,
-      부가세 신고 표 준비는
-      <a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-expense-rate/link-vat-prep" data-goatcounter-title="부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장">부가세 신고 준비</a>에서 이어집니다.
-    </p>
+    <h3 id="penalty">9-1. 가산세와 기장세액공제 — 추계신고의 대가</h3>
+    <p>복식부기 의무자가 추계로 신고하면 신고를 하지 않은 것으로 봅니다. 간편장부대상자가 복식부기로 기장·신고하면 기장세액공제를 받습니다(소득세법 §56의2).</p>
 
-    <div class="cta" id="free">
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 가산세와 기장세액공제 — 추계신고의 대가</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+          <thead><tr><th>구분</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td><b>간편장부대상자 추계신고</b></td><td>산출세액 × [무(미달)기장 소득금액 / 종합소득금액] × 20%(무기장가산세)</td></tr>
+            <tr><td><b>무기장가산세가 없는 소규모 사업자</b></td><td>2026년에 신규로 사업을 개시한 사업자 / 직전연도(2025년) 수입금액 4,800만 원 미만 사업자 / 연말정산한 사업소득만 있는 사람</td></tr>
+            <tr><td><b>복식부기 의무자 추계신고</b></td><td>신고하지 않은 것으로 봄. ① 무신고 납부세액×20% ② 수입금액×7/10,000 ③ 산출세액×[무(미달)기장 소득금액/종합소득금액]×20% 중 큰 금액</td></tr>
+            <tr><td><b>기장세액공제</b></td><td>간편장부대상자가 복식부기로 기장·신고 → 산출세액 × 사업소득금액/종합소득금액 × 20%, 최대 100만 원(소득세법 §56의2)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">출처: 국세청 「기장의무와 추계신고시 적용할 경비율 판단기준」, 소득세법 제56조의2. 가산세를 피하려고만 추계를 택하면 안 되고, 실제 경비와 비교해 계산해 보세요.</div>
+    </div>
+
+    <h3 id="check">9-2. 2026년 귀속 신고에서 확인할 것 — 고시 일정과 주요경비지출명세서</h3>
+    <p>확정된 2026년 소득의 경비율은 아직 없습니다. 2025년 귀속 비율로 어림해 보되, 신고할 때는 홈택스에 뜬 2026년 귀속 비율을 씁니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 2026년 귀속 신고에서 확인할 것</div>
+      <div class="fix">
+        <div class="row"><b>경비율 고시 일정</b><span>2025년 귀속 고시는 2026-03-30(국세청고시 제2026-14호). 2026년 귀속 고시는 2027년 3~4월에 나옵니다(시행령 §145③ — 신고기간 개시 1개월 전까지). 그 전에 세금을 어림해 볼 때는 2025년 귀속 비율을 쓰되, 신고할 때는 홈택스에 뜬 2026년 귀속 비율을 써야 합니다</span></div>
+        <div class="row"><b>주요경비지출명세서 제출</b><span>시행령 §143⑨은 2013-02-15 신설 이래 <b>제3항 제1호 가목에 따른 매입비용·임차료 증빙서류를 제출하지 못하는 경우 주요경비지출명세서를 제출</b>하도록 정하고 있습니다. 2025-12-30 개정(대통령령 제35947호, 시행 2026-01-02)은 재정경제부령 명칭을 정비한 것입니다. 정규 증빙(세금계산서·계산서·카드전표·현금영수증)이 없으면 절차적으로 명세서를 붙이되, 지출 사실이 객관적으로 확인되지 않으면 경비로 인정받지 못한 사례가 있어(조심 2017서0133) 간이영수증·현금 사입에 의존하면 위험합니다</span></div>
+        <div class="row"><b>2026년 수입금액이 복식부기 기준 이상이면 기준경비율</b><span>직전연도 매출이 낮았더라도 2026년에 3억 원(가군) 이상이면 기준경비율 대상이고 복식부기 의무자입니다</span></div>
+        <div class="row"><b>신고기한</b><span>2027년 5월 1일~<b>5월 31일(월)</b>. 성실신고확인대상자는 <b>6월 30일(수)</b>. 기한이 토요일·공휴일이면 다음 영업일까지입니다(국세기본법 §5)</span></div>
+      </div>
+    </div>
+
+    <h2 id="prep">10. 2027년 5월 전 체크리스트 — 준비물과 순서</h2>
+    <p>2026년 수입·매입을 확정하고, 직전연도 기준 판정과 업종코드 확인부터 시작합니다. 5월 31일이 월요일이라 연장이 없고, 성실신고확인대상자는 6월 30일입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 2027년 5월 전 체크리스트 — 준비물과 순서</div>
+      <ol class="flow">
+        <li><b>2026년 수입금액 확정</b>2027년 1월 부가세 확정신고서의 과세표준(일반) 또는 공급대가(간이)와 판매자센터 자료를 맞춥니다</li>
+        <li><b>직전연도(2025년) 수입금액으로 단순·기준 판정</b>2절 표에서 업종군을 고르고 6,000 / 3,600 / 2,400만 원과 비교합니다</li>
+        <li><b>업종코드 확인</b>사업자등록증·홈택스에서 525101 등 내 코드를 확인합니다</li>
+        <li><b>2026년 귀속 경비율 확인(2027년 3~4월 고시)</b>고시가 나오면 홈택스에 뜬 비율로 어림 계산을 다시 합니다</li>
+        <li><b>주요경비 후보 추리기</b>상품 매입 세금계산서·카드전표·현금영수증, 사업장 임차료, 직원 급여(원천징수·지급명세서 제출분)</li>
+        <li><b>재고 정리</b>기초재고 + 당기 매입 − 기말재고 = 매출원가. 1년 매입액을 그대로 빼지 않습니다</li>
+        <li><b>증빙 없는 매입 정리</b>정규 증빙이 없는 금액은 주요경비지출명세서로 정리하고, 지출 사실을 보여 주는 계좌이체·거래명세를 함께 보관합니다</li>
+        <li><b>배율 상한 검산</b>단순경비율 소득금액 × 2.8(간편장부)과 기준경비율 소득금액을 비교합니다</li>
+        <li><b>간편장부와 세액 비교</b>실제 경비가 경비율 인정액보다 큰지 계산해 신고 방식을 정합니다</li>
+        <li><b>2027년 5월 1~31일 홈택스 신고·납부</b>지방소득세도 같은 기한. 5월 31일이 월요일이라 연장 없음. 성실신고확인대상은 6월 30일</li>
+      </ol>
+    </div>
+
+    <h3 id="mistakes">10-1. 가장 많이 틀리는 7가지</h3>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 가장 많이 틀리는 7가지</div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>① "판정은 올해 매출로 한다"</div><div class="o"><span class="mk">✓</span>판정은 직전연도(2026년 귀속이면 2025년) 수입금액이 원칙입니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>② "딱 6,000만 원이면 '6,000만 미만'이라 단순경비율이다"</div><div class="o"><span class="mk">✓</span>6,000만 원은 기준경비율 대상입니다. '미만'만 단순경비율입니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>③ "광고비·수수료·택배비도 주요경비다"</div><div class="o"><span class="mk">✓</span>주요경비는 매입비용·사업용 임차료·종업원 급여 세 가지뿐입니다(국세청고시 제2024-31호 제2조)</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>④ "1년 매입액을 그대로 주요경비로 뺀다"</div><div class="o"><span class="mk">✓</span>기초재고를 더하고 기말재고에 포함된 주요경비를 빼야 합니다(같은 고시 제4조)</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑤ "간이영수증·현금 사입도 증빙이다"</div><div class="o"><span class="mk">✓</span>정규 증빙이 없으면 주요경비지출명세서 대상이고, 지출 사실이 확인되지 않으면 인정되지 않습니다(조심 2017서0133)</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑥ "신규 사업자는 무조건 단순경비율이다"</div><div class="o"><span class="mk">✓</span>2026년 수입이 복식부기 기준(3억·1억 5,000만·7,500만 원) 이상이면 기준경비율입니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑦ "3.3% 프리랜서 인적용역비도 인건비 주요경비다"</div><div class="o"><span class="mk">✓</span>인건비 주요경비는 종업원 급여·퇴직급여(원천징수·지급명세서 제출분)입니다. 인적용역비는 장부를 적어야 실제 경비로 인정됩니다(고시 제6조)</div></div>
+    </div>
+
+    <h3 id="calendar">10-2. 오늘 확인 — 2026년 12월~2027년 5월 할 일</h3>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 오늘 확인 — 2026년 12월~2027년 5월 할 일</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:34%"><col style="width:66%"></colgroup>
+          <thead><tr><th>시기</th><th>할 일</th></tr></thead>
+          <tbody>
+            <tr><td><b>2026년 12월</b></td><td>2026년 수입·매입 자료를 월별로 정리. 2025년 수입금액으로 단순·기준 판정 미리 해 보기</td></tr>
+            <tr><td><b>2027년 1월 25일(월)</b></td><td>2026년 2기 부가세 확정신고 — 매출·매입 숫자 확정</td></tr>
+            <tr><td><b>2027년 3~4월</b></td><td>국세청 2026년 귀속 경비율 고시 확인</td></tr>
+            <tr><td><b>2027년 4월</b></td><td>주요경비 증빙·재고 정리, 장부와 경비율 세액 비교</td></tr>
+            <tr><td><b>2027년 5월 1~31일</b></td><td>종합소득세·지방소득세 확정신고·납부(마감 <b>5월 31일 월요일</b>)</td></tr>
+            <tr><td><b>2027년 6월 30일</b></td><td>성실신고확인대상자 신고</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> 관련 가이드 3편 — 다음에 이어 읽기</div>
+      <div class="tip">
+        <b>관련 가이드</b>
+        <p style="margin:0">사업용 계좌·신용카드를 홈택스에 등록하는 방법은
+        <a href="/guides/seller-business-account-card-registration.html" data-goatcounter-click="guide-expense-rate/link-business-account" data-goatcounter-title="온라인 셀러 사업용 계좌·신용카드 홈택스 등록 방법과 미신고 가산세(0.2%)·부가세/종소세 차이 총정리">48편</a>,
+        간이↔일반 과세유형 전환은
+        <a href="/guides/seller-tax-type-switch-vat.html" data-goatcounter-click="guide-expense-rate/link-tax-switch" data-goatcounter-title="간이과세자 vs 일반과세자 전환 기준 — 연매출 1억 400만원·세금계산서·재고매입세액 판단법">39편</a>,
+        부가세 신고 표 준비는
+        <a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-expense-rate/link-vat-prep" data-goatcounter-title="부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장">부가세 신고 준비</a>에서 이어집니다.</p>
+      </div>
+    </div>
+
+
+<div class="cta" id="free">
       <div class="eyebrow">무료 대조 · 누락 찾기 · 세팅</div>
       <h3>5월 종합소득세, 경비율과 증빙부터 확인하세요</h3>
       <p>
@@ -628,63 +778,44 @@ pre{white-space:pre-wrap;word-break:break-word}
         플랫폼 로그인 정보는 받지 않고 내려받은 파일만 다룹니다. 신고서 작성·세액 계산을 대신하지 않습니다. 경비율 적용은 국세청 홈택스 신고도움 서비스와 세무서(126) 안내를 확인하세요.
       </p>
     </div>
-
-    <h2 id="faq">16. 자주 묻는 질문</h2>
+    <h2 id="faq">자주 묻는 질문</h2>
     <details>
       <summary>단순경비율과 기준경비율은 무엇이 다른가요?</summary>
-      <p>둘 다 장부 없이 종합소득세를 신고할 때(추계신고) 쓰는 비율입니다. 단순경비율은 수입금액 × 단순경비율을 통째로 경비로 인정하고(소득금액 = 수입금액 − 수입금액×단순경비율), 기준경비율은 증빙 있는 매입비용·임차료·종업원 급여를 먼저 빼고 나머지에 기준경비율을 적용합니다(소득금액 = 수입금액 − 주요경비 − 수입금액×기준경비율).</p>
-    </details>
-    <details>
-      <summary>어느 해 매출로 판정하나요?</summary>
-      <p>원칙은 직전연도 업종별 수입금액입니다. 2026년 귀속(2027년 5월 신고)이면 2025년 수입금액으로 봅니다. 다만 2026년 수입금액이 복식부기 기준(가 3억·나 1억 5,000만·다 7,500만 원) 이상이면 기준경비율로 넘어갑니다.</p>
+      <p>둘 다 장부 없이 종합소득세를 신고할 때(추계신고) 쓰는 비율입니다. 단순경비율은 수입금액 − 수입금액×단순경비율, 기준경비율은 수입금액 − 주요경비 − 수입금액×기준경비율로 계산합니다. <a href="#three">→ 1절·시각자료 2</a></p>
     </details>
     <details>
       <summary>직전연도 수입이 정확히 6,000만 원이면요?</summary>
-      <p>기준이 '6,000만 원 미만'이므로 단순경비율이 아니라 기준경비율 대상입니다. 5,999만 원은 단순, 6,000만 원은 기준입니다.</p>
-    </details>
-    <details>
-      <summary>2026년에 새로 시작한 사업자도 단순경비율인가요?</summary>
-      <p>신규 사업자는 단순경비율 대상이지만, 2026년 수입금액이 업종별 복식부기 기준 이상이면 기준경비율이고 복식부기 의무자입니다. 또 전문직·현금영수증가맹점 미가입·상습발급거부자는 신규라도 단순경비율에서 배제됩니다.</p>
+      <p>기준이 '6,000만 원 미만'이므로 단순경비율이 아니라 기준경비율 대상입니다. 5,999만 원은 단순, 6,000만 원은 기준입니다. <a href="#table">→ 2절·3절</a></p>
     </details>
     <details>
       <summary>기준경비율의 주요경비는 어떤 항목인가요?</summary>
-      <p>① 증빙 있는 매입비용(상품·원료·소모품 매입, 외주가공비 등) ② 증빙 있는 사업용 유형·무형자산 임차료 ③ 증빙 있는 종업원 급여·임금·퇴직급여입니다. 셀러의 매입비용은 1년 매입액이 아니라 기초재고를 더하고 기말재고를 뺀 매출원가입니다.</p>
+      <p>① 증빙 있는 매입비용(상품·원료·소모품 매입, 외주가공비 등) ② 증빙 있는 사업용 유형·무형자산 임차료 ③ 증빙 있는 종업원 급여·임금·퇴직급여입니다. 매입비용은 기초재고를 더하고 기말재고를 뺀 매출원가입니다. <a href="#standard">→ 5절·시각자료 9·10</a></p>
     </details>
     <details>
       <summary>광고비·택배비·플랫폼 수수료도 주요경비인가요?</summary>
-      <p>아닙니다. 국세청 고시는 수수료·광고선전비·창고료·통신비·보험료·서비스 용역비 등을 매입비용에서 제외합니다. 이런 기타경비는 기준경비율(수입금액 × 기준경비율)에 이미 포함돼 있습니다.</p>
+      <p>아닙니다. 수수료·광고선전비·창고료·통신비·보험료·서비스 용역비 등은 매입비용에서 제외됩니다. 이런 기타경비는 기준경비율(수입금액 × 기준경비율)에 이미 포함돼 있습니다. <a href="#standard">→ 5절·시각자료 9</a></p>
     </details>
     <details>
       <summary>기준경비율인데 증빙이 없으면 세금이 얼마나 늘어나나요?</summary>
-      <p>8,000만 원 전자상거래업(2025년 귀속 단순 86.0%·기준 11.4%) 가정에서 주요경비 5,200만 원 증빙 시 소득세·지방소득세 합계 148.2만 원, 증빙이 없으면 기준경비율 계산 7,088만 원이 나오지만 배율 상한(간편장부 2.8배)을 적용하면 3,136만 원(세금 합계 354.1만 원)입니다. 상한은 임의 규정이므로 홈택스·세무서 확인이 필요합니다.</p>
-    </details>
-    <details>
-      <summary>장부를 쓰면 무조건 유리한가요?</summary>
-      <p>아닙니다. 실제 경비가 경비율이 인정하는 금액보다 크면 장부(간편장부)가 유리하고, 작으면 추계가 유리할 수 있습니다. 기준경비율 대상이면 증빙 있는 매입원가가 클수록 장부·증빙이 유리합니다.</p>
-    </details>
-    <details>
-      <summary>경비율은 어디서 확인하나요?</summary>
-      <p>홈택스 종합소득세 신고 화면, 국세청 「2025년 귀속 기준경비율·단순경비율」과 「2025년 귀속 경비율 고시」(국세청고시 제2026-14호, 2026-03-30)입니다. 2026년 귀속 경비율은 2027년 3~4월에 고시될 예정입니다.</p>
+      <p>8,000만 원 전자상거래업(단순 86.0%·기준 11.4%)에서 주요경비 5,200만 원을 증빙하면 세금 합계 148.2만 원, 증빙이 없으면 기준경비율 계산 7,088만 원이지만 배율 상한(간편장부 2.8배)으로 3,136만 원(354.1만 원)입니다. 상한은 임의 규정이라 홈택스·세무서 확인이 필요합니다. <a href="#cap">→ 6절·시각자료 12·14</a></p>
     </details>
     <details>
       <summary>추계신고하면 가산세가 붙나요?</summary>
-      <p>간편장부대상자는 산출세액 × 무(미달)기장 소득금액/종합소득금액 × 20%의 무기장가산세가 붙을 수 있고, 2026년 신규 개업·직전연도 수입 4,800만 원 미만·연말정산 사업소득만 있는 사람은 적용되지 않습니다. 복식부기 의무자가 추계신고하면 무신고로 보아 가산세가 붙습니다.</p>
+      <p>간편장부대상자는 산출세액 × 무(미달)기장 소득금액/종합소득금액 × 20%의 무기장가산세가 붙을 수 있고, 2026년 신규 개업·직전연도 수입 4,800만 원 미만·연말정산 사업소득만 있는 사람은 적용되지 않습니다. 복식부기 의무자가 추계신고하면 무신고로 보아 가산세가 붙습니다. <a href="#penalty">→ 9-1절·시각자료 19</a></p>
     </details>
-    <details>
-      <summary>이 글은 세무 자문인가요?</summary>
-      <p>아닙니다. 2026-12-19에 확인한 공개 법령·국세청 안내를 정리한 것입니다. 신고 전 홈택스 신고도움 서비스와 세무서(126)·세무대리인에게 내 사업장 숫자로 확인하세요.</p>
-    </details>
+    <p class="small" style="margin-top:14px">이 글은 법률·세무 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-19에 확인한 공개 법령·국세청 안내를 정리한 것이고, 모든 매출·세액은 가상입니다. 신고 전 홈택스 신고도움 서비스와 세무서(126)·세무대리인에게 내 사업장 숫자로 확인하세요.</p>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
+    <details class="srcbox"><summary>근거 법령·공개 자료 보기 (2026-12-19 확인)</summary>
+<ul class="small">
       <li>국세청 「기장의무와 추계신고시 적용할 경비율 판단기준」(직전연도 2025년 기준 표, 공동사업장·겸업자 유의사항, 전문직 예외, 추계신고시 가산세): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7669" rel="nofollow noopener" target="_blank">nts.go.kr</a> (2026-12-19 확인)</li>
-      <li>국세청 「2025년 귀속 경비율 고시」(국세청고시 제2026-14호, 2026-03-30) — 525101 86.0/11.4, 525102 87.6/13.8, 525103 86.0/10.0, 525104 86.0/10.4, 525105 86.0/15.6: <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1350024" rel="nofollow noopener" target="_blank">nts.go.kr</a> (2026-12-19 확인)</li>
+      <li>국세청 「2025년 귀속 경비율 고시」(국세청고시 제2026-14호, 2026-03-30, 시행 2026-03-30) — 525101 86.0/11.4, 525102 87.6/13.8, 525103 86.0/10.0, 525104 86.0/10.4, 525105 86.0/15.6: <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1350024" rel="nofollow noopener" target="_blank">nts.go.kr</a> (2026-12-19 확인)</li>
       <li>국세청 「2025년 귀속 기준경비율·단순경비율」 첨부파일 안내: <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2207&amp;nttSn=1350751" rel="nofollow noopener" target="_blank">nts.go.kr</a> (2026-12-19 확인)</li>
-      <li>소득세법 시행령 제143조(추계결정 및 경정 — 계산식·배율 상한·단순경비율 대상·주요경비지출명세서): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C143%EC%A1%B0" rel="nofollow noopener" target="_blank">제143조</a> (2026-12-19 확인)</li>
-      <li>소득세법 시행령 제208조(장부의 비치·기록 — 복식부기·간편장부 기준), 제145조(경비율 고시): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C208%EC%A1%B0" rel="nofollow noopener" target="_blank">제208조</a> (2026-12-19 확인)</li>
-      <li>소득세법 시행규칙 제67조(소득금액 추계결정·경정 시 적용하는 배율 3.4 / 간편장부대상자 2.8), 제95조의2(욕탕업 영세사업): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99/%EC%A0%9C67%EC%A1%B0" rel="nofollow noopener" target="_blank">제67조</a> (2026-12-19 확인)</li>
-      <li>소득세법 제26조⑨(부가가치세 매출세액 총수입금액 불산입), 제33조①9호(간이과세자 납부세액), 제55조(세율), 제56조의2(기장세액공제), 제70조·제70조의2(신고기한): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">소득세법</a> (2026-12-19 확인)</li>
-      <li>국세청고시 제2024-31호 「매입비용·임차료의 범위와 증명서류의 종류 고시」(매입비용 범위·제외 용역·재고자산 차감·증빙 종류·인건비 증빙): <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=144144567" rel="nofollow noopener" target="_blank">국가법령정보센터</a> (2026-12-19 확인)</li>
+      <li>소득세법 시행령(시행 2026-12-03, 대통령령 제36878호) 제143조(추계결정 및 경정 — 계산식·배율 상한·단순경비율 대상·주요경비지출명세서; 제9항 2025-12-30 개정 대통령령 제35947호): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C143%EC%A1%B0" rel="nofollow noopener" target="_blank">제143조</a> (2026-12-19 확인)</li>
+      <li>소득세법 시행령(시행 2026-12-03, 대통령령 제36878호) 제208조(장부의 비치·기록 — 복식부기·간편장부 기준), 제145조(경비율 고시): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C208%EC%A1%B0" rel="nofollow noopener" target="_blank">제208조</a> (2026-12-19 확인)</li>
+      <li>소득세법 시행규칙(시행 2026-07-01, 재정경제부령 제33호) 제67조(소득금액 추계결정·경정 시 적용하는 배율 3.4 / 간편장부대상자 2.8), 제95조의2(욕탕업 영세사업): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99/%EC%A0%9C67%EC%A1%B0" rel="nofollow noopener" target="_blank">제67조</a> (2026-12-19 확인)</li>
+      <li>소득세법(시행 2026-07-01, 법률 제21221호) 제26조⑨(부가가치세 매출세액 총수입금액 불산입), 제33조①9호(간이과세자 납부세액), 제55조(세율), 제56조의2(기장세액공제), 제70조·제70조의2(신고기한): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">소득세법</a> (2026-12-19 확인)</li>
+      <li>국세청고시 제2024-31호 「매입비용·임차료의 범위와 증명서류의 종류 고시」(시행 2024-09-13; 매입비용 범위·제외 용역·재고자산 차감·증빙 종류·인건비 증빙): <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=144144567" rel="nofollow noopener" target="_blank">국가법령정보센터</a> (2026-12-19 확인)</li>
       <li>국세청 자주묻는Q&amp;A 「기준경비율과 단순경비율」(배율 2.8·3.4, 주요경비 증빙 5년 보관, 결손금 불인정, 복수업종): <a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11777&amp;mi=1441" rel="nofollow noopener" target="_blank">call.nts.go.kr</a> (2026-12-19 확인)</li>
       <li>국세청 「종합소득세 신고·납부」 (5월 1일~5월 31일, 성실신고 6월 30일): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7664" rel="nofollow noopener" target="_blank">nts.go.kr</a> (2026-12-19 확인)</li>
       <li>국세청 「세율」(기본세율표 6~45%, 누진공제): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7675&amp;mi=2227" rel="nofollow noopener" target="_blank">nts.go.kr</a> (2026-12-19 확인)</li>
@@ -693,6 +824,7 @@ pre{white-space:pre-wrap;word-break:break-word}
     <p class="small">
       기준은 2026-12-19에 확인한 소득세법·시행령·시행규칙, 국세청 고시와 안내입니다. 2026년 귀속 경비율은 2027년 3~4월 고시 예정(신고기간 개시 1개월 전까지)이며, 이 글의 비율 예시는 2025년 귀속 고시값입니다. 모든 매출·세액은 가상 예시이고 법률·세무 자문이 아닙니다.
     </p>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -708,7 +840,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">

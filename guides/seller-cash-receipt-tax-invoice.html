@@ -36,23 +36,139 @@ br.m{display:none}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
 table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
-/* 요건·판정 카드 — 조건과 결과를 눈으로 나눠 본다 */
-.fix{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft)}
-.fix .row{display:grid;grid-template-columns:70px 1fr;gap:6px 10px;font-size:14px;line-height:1.6;margin:4px 0}
-.fix .row b{color:#111}
-@media(max-width:640px){.fix .row{grid-template-columns:1fr;gap:2px}.fix .row b{font-size:12px;opacity:.7}}
-/* 발행 주체 이름표 */
-.plat{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:#111;color:#fff;vertical-align:2px}
-.plat.n{background:#03c75a}
-.plat.c{background:#c81d25}
-.plat.k{background:#2563eb}
-.plat.b{background:#4b5563}
 /* 결론 상자 안의 줄 */
 .three{margin:0;padding-left:18px}
 .three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 43편에서만: 조건 카드(.fix)·플랫폼 이름표(.plat)·조문 인용(.quote)·계산 박스(.mono) */
+.fix{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft)}
+.fix .row{display:grid;grid-template-columns:104px 1fr;gap:6px 10px;font-size:14px;line-height:1.6;margin:4px 0}
+.fix .row b{color:var(--ink)}
+@media(max-width:640px){.fix .row{grid-template-columns:1fr;gap:2px}.fix .row b{font-size:12px;opacity:.7}}
+.plat{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:#111;color:#fff;vertical-align:2px;white-space:nowrap}
+.plat.c{background:#b45309}
+.plat.b{background:#2563eb}
+.plat.n{background:#4b5563}
+.quote{border-left:4px solid var(--teal2);border-radius:0 10px 10px 0;background:var(--soft);padding:10px 14px;margin:0 0 10px;font-size:14px;line-height:1.7;color:var(--ink)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0 0;overflow-x:auto}
+.tablewrap table.fit{table-layout:fixed}
+.tablewrap table.fit th,.tablewrap table.fit td{padding:7px 6px}
+.tablewrap table.compact th,.tablewrap table.compact td{word-break:keep-all;overflow-wrap:anywhere}
+@media screen and (max-width:640px){
+  .tablewrap table.fit{font-size:11px}
+  .tablewrap table.fit th,.tablewrap table.fit td{padding:5px 4px}
+  .tablewrap table.w4t{font-size:10.6px}
+  .tablewrap table.w4t th,.tablewrap table.w4t td{padding:5px 3px}
+  .tablewrap table.w4t td.num,.tablewrap table.w4t th.num{white-space:nowrap}
+}
+.note > b:not(:first-of-type),.warn > b:not(:first-of-type),.tip > b:not(:first-of-type){display:inline;margin:0;font-size:inherit;letter-spacing:0}
+.vcard .vs b{color:var(--ink)}
+article .cta#free{scroll-margin-top:70px}
+@media screen{.fix{background:var(--card2,#11161b);border-color:var(--line)}.quote{background:var(--card2,#11161b);border-color:var(--line)}.mono{background:var(--card2,#11161b);border-color:var(--line);color:var(--ink)}}
+@media screen and (max-width:640px){
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -65,7 +181,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "keywords": "스마트스토어 현금영수증, 쿠팡 세금계산서, 셀러 세금계산서 발행, 현금영수증 발급 주체, 네이버페이 현금영수증, 쿠팡페이 현금영수증, 부가가치세법 제33조, 세금계산서 이중발행, 과세표준 중복, 판매대행 매출자료, 신용카드 매출전표, 무통장입금 현금영수증, 사업자 지출증빙, 간이과세자 4800만원, 현금영수증 의무발행 10만원, 1월 25일 부가세 신고",
       "articleSection": "정산·주문",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -128,42 +244,10 @@ pre{white-space:pre-wrap;word-break:break-word}
         },
         {
           "@type": "Question",
-          "name": "무통장입금·계좌이체는 누가 현금영수증을 발급하나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "결제가 플랫폼이나 PG를 거쳤는지로 갈립니다. 스마트스토어처럼 부가통신사업자를 통해 대금을 받으면 그 사업자가 판매자 명의로 대행 발급하고(국세청 고시 제2025-20호 제4조제2항), 자사몰에서 PG 가상계좌로 받아도 PG가 가맹점 명의로 대행합니다. PG를 거치지 않고 내 통장으로 직접 받은 돈만 내가 발급합니다. 국세청은 은행 계좌로 받은 것도 현금을 받은 것으로 봅니다."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "직거래 계좌이체에는 현금영수증을 꼭 발급해야 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "전자상거래 소매업은 현금영수증 의무발행업종입니다. 건당 10만원 이상(부가세 포함) 현금 거래면 소비자가 요구하지 않아도 발급해야 하고, 상대 인적사항을 모르면 현금을 받은 날부터 5일 이내 국세청 지정번호(010-000-1234)로 자진발급합니다. 미발급 시 미발급금액의 20%가 가산세입니다. 440,000원이면 88,000원입니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "직거래에서 사업자가 세금계산서를 요구하면 발급해야 하나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "네. 소매업은 세금계산서 발급이 면제되지만(시행령 제71조제1항제2호), 그 면제는 '공급받는 자가 발급을 요구하지 않는 경우'로 한정됩니다. 사업자가 사업자등록증을 제시하고 요구하면 부가가치세법 제36조제3항과 시행령 제73조제3항에 따라 발급해야 합니다. 다만 이미 카드전표나 현금영수증이 발급된 건이면 제33조제2항이 우선해 세금계산서를 발급할 수 없습니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "4,800만원 미만 간이과세자도 세금계산서를 발급할 수 있나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "발급 대상이 아닙니다. 부가가치세법 제36조제1항제2호가 직전 연도 공급대가 합계 4,800만원 미만인 간이과세자를 영수증 발급 대상으로 두고, 국세청 사업자등록 안내도 '직전연도 공급대가 합계액이 4,800만원 이상은 발급 가능'으로 적습니다. 4,800만원은 월 매출 400만원이 1년 쌓인 금액입니다. 1억 400만원을 넘으면 일반과세자로 전환됩니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "신고할 때 플랫폼 자료와 홈택스 자료를 더하면 되나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "더하면 두 번 신고가 됩니다. 홈택스의 판매(결제)대행 매출자료는 국세청이 플랫폼·PG에서 받은 자료를 가공한 신고 보조자료이고, 현금영수증 매출·신용카드 매출과 같은 거래가 서로 다른 메뉴에 나뉘어 보입니다. 신고서는 세금계산서 발급분, 신용카드·현금영수증 발행분, 기타(정규영수증 외 매출분) 세 줄로 나누어 한 번씩만 적습니다."
           }
         }
       ]
@@ -171,9 +255,23 @@ pre{white-space:pre-wrap;word-break:break-word}
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://no-office-work.github.io/"},
-        {"@type": "ListItem", "position": 2, "name": "실전 가이드", "item": "https://no-office-work.github.io/guides/"},
-        {"@type": "ListItem", "position": 3, "name": "현금영수증·세금계산서 발행 기준(43편)"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://no-office-work.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 가이드",
+          "item": "https://no-office-work.github.io/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "현금영수증·세금계산서 발행 기준(43편)"
+        }
       ]
     }
   ]
@@ -201,16 +299,11 @@ pre{white-space:pre-wrap;word-break:break-word}
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 발행 주체와 증빙</div>
     <h1>현금영수증은 플랫폼이,<br class="m"> 카드전표는 카드사가,<br class="m"> 세금계산서는 누가?</h1>
     <p class="lead">
-      12월 매출 <b>3,520,000원</b>에 붙은 부가세는 <b>320,000원</b>입니다.
-      그런데 이 다섯 건 중 셀러가 <b>직접 발행할 문서는 한 건</b>뿐입니다 — 자사몰 계좌이체 <b>440,000원</b>.
-      나머지는 플랫폼과 카드사가 이미 발행했고, 그 위에 세금계산서를 더 끊으면
-      과세표준이 <b>5,200,000원</b>이 되어 매출세액이 <b>520,000원</b>이 됩니다.
+      12월 매출 3,520,000원에 붙은 부가세는 320,000원입니다. 다섯 건 중 셀러가 직접 발행할 문서는 자사몰 계좌이체 440,000원 한 건뿐입니다. 나머지는 플랫폼과 카드사가 이미 발행했고, 그 위에 세금계산서를 더 끊으면 과세표준이 5,200,000원, 매출세액이 520,000원이 됩니다.
     </p>
     <div class="meta">
-      <span>✓ 부가세법 §32·§33·§36·§46·§60·§75, 국세청고시 제2025-20호 2026-12-18 확인</span>
-      <span>✓ 스마트스토어·쿠팡 공식 안내</span>
-      <span>✓ 가상 5건 검산 0원 오차</span>
-      <span>✓ 읽는 데 약 14분</span>
+      <span>✓ 부가가치세법 §32·§33·§36·§46·§60·§75, 시행령 §71·§73, 국세청고시 제2025-20호 2026-12-18 확인 · 스마트스토어·쿠팡 공식 안내</span>
+      <span>✓ 가상 5건 검산 0원 오차 · 신고기한 2027.1.25(월) · 읽는 데 약 5분</span>
     </div>
   </div>
 </header>
@@ -229,455 +322,409 @@ pre{white-space:pre-wrap;word-break:break-word}
       기준은 2026-12-18에 직접 열어 확인한 <b>부가가치세법</b>(제32조·제33조·제36조·제46조·제60조·제75조와 시행령 제71조·제73조),
       <b>국세청고시 제2025-20호</b>(전자상거래 등 관련 자료제출), <b>네이버 스마트스토어 고객센터 FAQ</b>(부가세신고 내역·세금계산서·현금영수증),
       <b>쿠팡 고객센터 안내</b>(세금계산서·영수증), <b>국세청 현금영수증 발급의무 안내</b>입니다.
-      화면과 메뉴 이름은 시점에 따라 다를 수 있고, 아래 금액은 설명을 위한 <b>가상 값</b>입니다.
-      이 글은 세무·회계 자문이 아니고, 신고서 작성을 대신하지 않습니다.
+      화면과 메뉴 이름은 시점에 따라 다를 수 있고, 아래 금액은 가상 값입니다. 이 글은 세무·회계 자문이 아니고, 신고서 작성을 대신하지 않습니다.
     </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 현금영수증·세금계산서, 먼저 확인할 숫자 4개</div>
+      <div class="vgrid v4">
+        <div class="vcard"><span class="badge">① 셀러가 직접 발행</span><div class="vv">1건</div><div class="vs">자사몰 계좌이체 440,000원</div></div>
+        <div class="vcard"><span class="badge">② 플랫폼·카드사 대행</span><div class="vv" style="font-size:17px">3,080,000원</div><div class="vs">카드전표·현금영수증·포인트</div></div>
+        <div class="vcard bad"><span class="badge">③ 이중발행 시 과다</span><div class="vv" style="font-size:17px">200,000원</div><div class="vs">+ 가산세 40,000원 위험</div></div>
+        <div class="vcard"><span class="badge">④ 2026년 2기 신고기한</span><div class="vv">2027.1.25</div><div class="vs">월요일 · 일반 2기·간이과세자</div></div>
+      </div>
+    </div>
 
     <div class="tip">
       <b>결론 3줄</b>
       <ul class="three">
-        <li>① 셀러가 정하는 것은 <strong>“무엇을 발행하느냐”가 아니라 “어떤 결제로 돈을 받았느냐”</strong>입니다.
-        카드·간편결제는 카드사·PG가, 플랫폼 무통장은 플랫폼이 <strong>판매자 명의로</strong> 이미 발행합니다.</li>
-        <li>② 위험한 쪽은 빠뜨리는 게 아니라 <strong>더 발행하는 것</strong>입니다. 카드전표가 나간 건에 세금계산서를 발급하는 것은
-        부가가치세법 <strong>제33조제2항이 금지</strong>하고 있고, 신고서에서는 과세표준이 두 번 잡힙니다.</li>
-        <li>③ 신고 전 순서는 <strong>① 판매자센터 부가세신고 내역의 결제수단별 금액 → ② 홈택스 판매(결제)대행·현금영수증·카드 자료 → ③ 내가 발급한 세금계산서</strong>가 겹치지 않는지 맞추는 것입니다.</li>
+        <li>① 셀러가 정하는 것은 "무엇을 발행하느냐"가 아니라 "어떤 결제로 돈을 받았느냐"입니다. 카드·간편결제는 카드사·PG가, 플랫폼 무통장은 플랫폼이 판매자 명의로 이미 발행합니다.</li>
+        <li>② 위험한 쪽은 빠뜨리는 게 아니라 더 발행하는 것입니다. 카드전표가 나간 건에 세금계산서를 발급하는 것은 부가가치세법 제33조제2항이 금지하고 있고, 신고서에서는 과세표준이 두 번 잡힙니다.</li>
+        <li>③ 신고 전 순서는 ① 판매자센터 부가세신고 내역의 결제수단별 금액 → ② 홈택스 판매(결제)대행·현금영수증·카드 자료 → ③ 내가 발급한 세금계산서가 겹치지 않는지 맞추는 것입니다.</li>
       </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#five">1. 12월 매출 5건 — 누가 무엇을 발행하나</a></li>
-      <li><a href="#three">2. 발행 주체 3층 — 셀러·플랫폼·국세청</a></li>
-      <li><a href="#card">3. 카드·간편결제 — 전표가 나갔으면 세금계산서는 금지</a></li>
-      <li><a href="#smartstore">4. 스마트스토어 — Npay가 판매자 명의로 대행</a></li>
-      <li><a href="#coupang">5. 쿠팡 — 영수증은 나가고 세금계산서는 안 나온다</a></li>
-      <li><a href="#transfer">6. 계좌이체·무통장 — 대행과 직접이 갈리는 자리</a></li>
-      <li><a href="#direct">7. 자사몰 직거래 — 10만원·5일·20%</a></li>
-      <li><a href="#b2b">8. 사업자 구매자가 세금계산서를 요청하면</a></li>
-      <li><a href="#simple">9. 간이과세자 — 4,800만원이라는 선</a></li>
-      <li><a href="#trace">10. 이중발행이 홈택스에 남기는 흔적</a></li>
-      <li><a href="#example">11. 가상 5건 — 3,520,000원의 320,000원</a></li>
-      <li><a href="#lines">12. 신고서 3줄 맞추기</a></li>
-      <li><a href="#traps">13. 가장 많이 틀리는 7가지</a></li>
-      <li><a href="#jan">14. 1월 25일까지 남은 할 일</a></li>
-      <li><a href="#free">15. 오늘 10분 — 무료 도구와 유료 세팅</a></li>
-      <li><a href="#faq">16. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#five">1 12월 매출 5건</a></li>
+      <li><a href="#three">2 발행 주체 3층</a></li>
+      <li><a href="#card">3 카드·간편결제</a></li>
+      <li><a href="#smartstore">4 스마트스토어</a></li>
+      <li><a href="#coupang">4-1 쿠팡</a></li>
+      <li><a href="#transfer">5 계좌이체·무통장</a></li>
+      <li><a href="#direct">5-1 자사몰 직거래</a></li>
+      <li><a href="#b2b">6 사업자 세금계산서 요청</a></li>
+      <li><a href="#simple">6-1 간이과세자 4,800만원</a></li>
+      <li><a href="#trace">7 이중발행 흔적</a></li>
+      <li><a href="#example">7-1 가상 5건</a></li>
+      <li><a href="#lines">8 신고서 3줄</a></li>
+      <li><a href="#traps">9 많이 틀리는 7가지</a></li>
+      <li><a href="#jan">9-1 1월 25일까지</a></li>
+      <li><a href="#faq">FAQ</a></li>
     </ul>
 
     <h2 id="five">1. 12월 매출 5건 — 누가 무엇을 발행하나</h2>
-    <p>
-      “현금영수증을 내가 끊어야 하나?”라는 질문은 결제수단을 보면 절반은 풀립니다.
-      12월에 판 다섯 건을 결제수단대로 늘어놓으면, 셀러가 직접 발행할 문서는 <b>한 건</b>뿐입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>건</th><th>결제수단</th><th>발행하는 곳 · 셀러가 할 일</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>S-1</b> 1,320,000원</td>
-            <td><span class="plat n">스마트스토어</span> 신용카드(네이버페이 카드)</td>
-            <td>네이버파이낸셜 — <b>신용카드 매출전표</b><br><span class="small">셀러가 할 일 없음(카드분으로 신고)</span></td>
-          </tr>
-          <tr>
-            <td><b>C-1</b> 880,000원</td>
-            <td><span class="plat c">쿠팡</span> 신용카드(쿠팡페이)</td>
-            <td>쿠팡·쿠팡페이 — <b>신용카드 매출전표</b><br><span class="small">셀러가 할 일 없음(카드분으로 신고)</span></td>
-          </tr>
-          <tr>
-            <td><b>S-2</b> 550,000원</td>
-            <td><span class="plat n">스마트스토어</span> 무통장입금·실시간 계좌이체</td>
-            <td>네이버파이낸셜 — <b>현금영수증(판매자 명의)</b><br><span class="small">셀러가 할 일 없음(현금영수증분으로 신고)</span></td>
-          </tr>
-          <tr>
-            <td><b>N-1</b> 330,000원</td>
-            <td><span class="plat n">스마트스토어</span> 네이버페이 포인트</td>
-            <td>발행 없음 — 포인트는 현금영수증 미발급<br><span class="small">셀러가 할 일 없음(‘기타’ 매출로 신고)</span></td>
-          </tr>
-          <tr>
-            <td><b>D-1</b> 440,000원</td>
-            <td><span class="plat b">자사몰</span> 계좌이체 직거래(PG 미경유)</td>
-            <td><b>셀러 본인</b> — 현금영수증(또는 세금계산서)<br><span class="small"><b>발급</b> — 10만원 이상, 5일 이내</span></td>
-          </tr>
-          <tr>
-            <td><b>합계</b> 3,520,000원</td>
-            <td>부가세 포함</td>
-            <td>공급가액 3,200,000 + 세액 320,000<br><span class="small">직접 발행 <b>1건</b></span></td>
-          </tr>
-        </tbody>
-      </table>
+    <p>"현금영수증을 내가 끊어야 하나?"라는 질문은 결제수단을 보면 절반이 풀립니다. 12월에 판 다섯 건을 결제수단대로 늘어놓으면, 셀러가 직접 발행할 문서는 한 건뿐입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 12월 매출 5건 — 누가 무엇을 발행하나</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:21%"><col style="width:27%"><col style="width:52%"></colgroup>
+          <thead><tr><th>건</th><th>결제수단</th><th>발행하는 곳 · 셀러가 할 일</th></tr></thead>
+          <tbody>
+            <tr><td><b>S-1</b> 1,320,000원</td><td>스마트스토어 신용카드(네이버페이 카드)</td><td>네이버파이낸셜 — 신용카드 매출전표 / 셀러가 할 일 없음(카드분으로 신고)</td></tr>
+            <tr><td><b>C-1</b> 880,000원</td><td>쿠팡 신용카드(쿠팡페이)</td><td>쿠팡·쿠팡페이 — 신용카드 매출전표 / 셀러가 할 일 없음(카드분으로 신고)</td></tr>
+            <tr><td><b>S-2</b> 550,000원</td><td>스마트스토어 무통장입금·실시간 계좌이체</td><td>네이버파이낸셜 — 현금영수증(판매자 명의) / 셀러가 할 일 없음(현금영수증분으로 신고)</td></tr>
+            <tr><td><b>N-1</b> 330,000원</td><td>스마트스토어 네이버페이 포인트</td><td>발행 없음 — 포인트는 현금영수증 미발급 / 셀러가 할 일 없음('기타' 매출로 신고)</td></tr>
+            <tr><td><b>D-1</b> 440,000원</td><td>자사몰 계좌이체 직거래(PG 미경유)</td><td>셀러 본인 — 현금영수증(또는 세금계산서) / 발급 — 10만원 이상, 5일 이내</td></tr>
+            <tr><td><b>합계</b> 3,520,000원</td><td>부가세 포함</td><td>공급가액 3,200,000 + 세액 320,000 / <b>직접 발행 1건</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">가상 값. 12월 매출 5건의 결제수단별 발행 주체.</div>
     </div>
-    <p class="small">
-      <b>N-1</b>의 포인트는 “돈을 안 받았으니 매출이 아니다”가 아닙니다. 재화를 공급하고 그 대가로 포인트를 받았으면 과세표준에 들어가고,
-      다만 현금영수증·카드전표라는 증빙이 없어 <b>기타(정규영수증 외 매출분)</b>으로 적습니다. 스마트스토어 부가세신고 내역도 Npay 포인트를 ‘기타’로 분류합니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 포인트는 매출인데 증빙은 '기타'</div>
+      <div class="tip"><b>포인트는 매출인데 증빙은 '기타'</b>N-1의 포인트는 "돈을 안 받았으니 매출이 아니다"가 아닙니다. 재화를 공급하고 그 대가로 포인트를 받았으면 과세표준에 들어가고, 다만 현금영수증·카드전표라는 증빙이 없어 기타(정규영수증 외 매출분)로 적습니다. 스마트스토어 부가세신고 내역도 Npay 포인트를 '기타'로 분류합니다</div>
+    </div>
 
     <h2 id="three">2. 발행 주체 3층 — 셀러·플랫폼·국세청</h2>
-    <p>
-      헷갈리는 이유는 <b>파는 사람, 돈을 받는 사람, 신고하는 사람</b>이 다르기 때문입니다.
-      스마트스토어에서 물건을 판 셀러가 매출 신고는 직접 하면서, 영수증은 Npay가 대신 끊는 구조입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>층</th><th>누구</th><th>하는 일</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>① 공급</b></td>
-            <td>셀러(판매자)</td>
-            <td>재화를 공급하고 <b>매출을 신고</b>. 직거래에서는 증빙도 직접 발행</td>
-            <td>부가세법 §32①, §36③</td>
-          </tr>
-          <tr>
-            <td><b>② 결제</b></td>
-            <td>플랫폼·PG(부가통신사업자·결제대행업체)</td>
-            <td>대금을 받고 <b>카드전표·현금영수증을 판매자 명의로 대행 발행</b>, 판매·결제 명세를 국세청에 제출</td>
-            <td>국세청고시 제2025-20호 §4②, 부가세법 §75</td>
-          </tr>
-          <tr>
-            <td><b>③ 확인</b></td>
-            <td>국세청(홈택스)</td>
-            <td>제출받은 자료를 <b>신고 보조자료</b>로 보여줌 — 이 금액이 곧 확정 매출은 아님</td>
-            <td>부가세법 §75, 시행령 §121</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>헷갈리는 이유는 파는 사람, 돈을 받는 사람, 신고하는 사람이 다르기 때문입니다. 스마트스토어에서 물건을 판 셀러가 매출 신고는 직접 하면서, 영수증은 Npay가 대신 끊는 구조입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 발행 주체 3층 — 셀러·플랫폼·국세청</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:13%"><col style="width:24%"><col style="width:35%"><col style="width:28%"></colgroup>
+          <thead><tr><th>층</th><th>누구</th><th>하는 일</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td><b>① 공급</b></td><td>셀러(판매자)</td><td>재화를 공급하고 <b>매출을 신고</b>. 직거래에서는 증빙도 직접 발행</td><td>부가세법 §32①, §36③</td></tr>
+            <tr><td><b>② 결제</b></td><td>플랫폼·PG(부가통신사업자·결제대행업체)</td><td>대금을 받고 카드전표·현금영수증을 <b>판매자 명의로 대행 발행</b>, 판매·결제 명세를 국세청에 제출</td><td>국세청고시 제2025-20호 §4②, 부가세법 §75</td></tr>
+            <tr><td><b>③ 확인</b></td><td>국세청(홈택스)</td><td>제출받은 자료를 <b>신고 보조자료</b>로 보여 줌 — 이 금액이 곧 확정 매출은 아님</td><td>부가세법 §75, 시행령 §121</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      그래서 셀러 화면에는 같은 매출이 <b>여러 이름</b>으로 보입니다. 판매자센터에서는 “부가세신고 내역”,
-      홈택스에서는 “판매(결제)대행 매출자료”, “현금영수증 매출”, “신용카드 매출”. 이 셋을 보며
-      “자료가 셋이니 매출도 셋”이라고 생각하면 그때부터 숫자가 틀어집니다. <b>같은 거래가 다른 서랍에 들어 있을 뿐</b>입니다.
-    </p>
-    <div class="tip">
-      <b>한 줄 기준</b> — “이 주문의 돈은 <b>내 통장으로 바로</b> 들어왔나, <b>플랫폼·PG를 거쳐</b> 들어왔나?”
-      거쳐 왔다면 증빙은 이미 나갔습니다. 바로 들어왔다면 내가 발행합니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 같은 매출이 여러 이름으로 보인다 — 한 줄 기준</div>
+      <div class="tip"><b>같은 매출이 여러 이름으로 보인다 — 한 줄 기준</b>판매자센터에서는 "부가세신고 내역", 홈택스에서는 "판매(결제)대행 매출자료", "현금영수증 매출", "신용카드 매출". 이 셋을 보며 "자료가 셋이니 매출도 셋"이라고 생각하면 그때부터 숫자가 틀어집니다. 같은 거래가 다른 서랍에 들어 있을 뿐입니다. 한 줄 기준 — "이 주문의 돈은 내 통장으로 바로 들어왔나, 플랫폼·PG를 거쳐 들어왔나?" 거쳐 왔다면 증빙은 이미 나갔고, 바로 들어왔다면 내가 발행합니다</div>
     </div>
 
     <h2 id="card">3. 카드·간편결제 — 전표가 나갔으면 세금계산서는 금지</h2>
-    <p>
-      이 글에서 가장 중요한 조문은 부가가치세법 제33조제2항입니다. 문장이 짧고 단호합니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>조문</b><span>“제32조에도 불구하고 <b>대통령령으로 정하는 사업자가 제46조제1항에 따른 신용카드매출전표등을 발급한 경우에는 세금계산서를 발급하지 아니한다</b>.” (부가가치세법 §33②)</span></div>
-      <div class="row"><b>대상</b><span>시행령 §71② → §88⑤에 따른 사업자. 소매업처럼 주로 소비자에게 파는 개인사업자가 여기에 듭니다.</span></div>
-      <div class="row"><b>뜻</b><span>카드전표·현금영수증이 <b>이미 발급된 금액</b>은 세금계산서를 <b>발급할 수 없다</b>. “안 해도 된다”가 아니라 “하면 안 된다”입니다.</span></div>
-      <div class="row"><b>이유</b><span>카드전표에 부가세가 별도로 찍혀 있어 그 자체가 매입세액 공제 근거가 되기 때문입니다. 두 장이 되면 같은 부가세를 두 번 공제할 길이 열립니다.</span></div>
+    <p>이 글에서 가장 중요한 조문은 부가가치세법 제33조제2항입니다. 문장이 짧고 단호합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 부가가치세법 §33② — 카드전표가 나갔으면 세금계산서 금지</div>
+      <div class="quote">"제32조에도 불구하고 대통령령으로 정하는 사업자가 제46조제1항에 따른 신용카드매출전표등을 발급한 경우에는 세금계산서를 발급하지 아니한다." (부가가치세법 §33②)</div>
+      <div class="fix">
+        <div class="row"><b>대상</b><span>시행령 §71② → §88⑤에 따른 사업자. 소매업처럼 주로 소비자에게 파는 개인사업자가 여기에 듭니다</span></div>
+        <div class="row"><b>뜻</b><span>카드전표·현금영수증이 이미 발급된 금액은 세금계산서를 발급할 수 없습니다. "안 해도 된다"가 아니라 "하면 안 된다"입니다</span></div>
+        <div class="row"><b>이유</b><span>카드전표에 부가세가 별도로 찍혀 있어 그 자체가 매입세액 공제 근거가 되기 때문입니다. 두 장이 되면 같은 부가세를 두 번 공제할 길이 열립니다</span></div>
+      </div>
     </div>
-    <p>
-      그렇다면 “소매업은 세금계산서를 안 끊어도 된다”는 말은 어디서 나올까요. 시행령 제71조제1항제2호입니다.
-      소매업·미용업 등은 세금계산서 발급이 <b>면제</b>되는데, 조문 끝에 조건이 붙습니다 —
-      <b>“소매업의 경우에는 공급받는 자가 세금계산서 발급을 요구하지 아니하는 경우로 한정한다.”</b>
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>상황</th><th>세금계산서</th><th>무엇으로 갈음하나</th></tr></thead>
-        <tbody>
-          <tr><td>소매업 · 구매자가 요구하지 않음</td><td><b>면제</b>(§33①, 시행령 §71①2호)</td><td>영수증(§36①1호)</td></tr>
-          <tr><td>소매업 · 사업자가 사업자등록증 제시하고 요구</td><td><b>발급해야 함</b>(§36③, 시행령 §73③)</td><td>세금계산서</td></tr>
-          <tr><td>이미 카드전표·현금영수증이 발급된 금액</td><td><b>발급 금지</b>(§33②)</td><td>카드 매출전표·현금영수증</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 상황별 세금계산서 발급 — 면제·의무·금지</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:36%"><col style="width:38%"><col style="width:26%"></colgroup>
+          <thead><tr><th>상황</th><th>세금계산서</th><th>무엇으로 갈음하나</th></tr></thead>
+          <tbody>
+            <tr><td>소매업 · 구매자가 요구하지 않음</td><td><b>면제</b>(§33①, 시행령 §71①2호)</td><td>영수증(§36①1호)</td></tr>
+            <tr><td>소매업 · 사업자가 사업자등록증 제시하고 요구</td><td><b>발급해야 함</b>(§36③, 시행령 §73③)</td><td>세금계산서</td></tr>
+            <tr><td>이미 카드전표·현금영수증이 발급된 금액</td><td><b>발급 금지</b>(§33②)</td><td>카드 매출전표·현금영수증</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">각주: 시행령 제71조제1항제2호는 소매업·미용업 등 세금계산서 발급을 면제하되 "소매업의 경우에는 공급받는 자가 세금계산서 발급을 요구하지 아니하는 경우로 한정한다". 사업자 구매자가 세금계산서를 요청해도 카드 결제로 카드전표가 나간 건이면 세금계산서를 끊을 수 없고, 카드 매출전표나 사업자 지출증빙용 현금영수증이 그 역할을 합니다. 국세청 답변(서면-2020-부가-0713, 2021-01-21): "소매업 등 일반과세 사업자가 과세 재화를 공급하고 신용카드매출전표등을 발급한 경우에는 세금계산서를 추가로 발급하지 아니하는 것"</div>
     </div>
-    <p>
-      마지막 줄이 실제로 자주 걸리는 자리입니다. 사업자 구매자가 “세금계산서 주세요”라고 해도,
-      그 주문이 카드로 결제돼 카드전표가 나간 건이라면 세금계산서를 끊을 수 없습니다.
-      대신 <b>카드 매출전표</b>나 <b>사업자 지출증빙용 현금영수증</b>이 그 역할을 합니다.
-      국세청도 같은 질문에 “소매업 등 일반과세 사업자가 과세 재화를 공급하고 신용카드매출전표등을 발급한 경우에는
-      세금계산서를 추가로 발급하지 아니하는 것”이라고 답했습니다(서면-2020-부가-0713, 2021-01-21).
-    </p>
 
     <h2 id="smartstore">4. 스마트스토어 — Npay가 판매자 명의로 대행</h2>
-    <p>
-      스마트스토어 공식 FAQ에는 결제수단별 분류가 그대로 적혀 있습니다. 이 표가 셀러가 할 일을 거의 다 정해 줍니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>부가세신고 내역 구분</th><th>해당 결제</th><th>발행 주체</th></tr></thead>
-        <tbody>
-          <tr><td><b>신용카드 매출전표</b></td><td>신용카드 결제(신용카드 일반, 카드 간편결제)</td><td>네이버파이낸셜</td></tr>
-          <tr><td><b>현금영수증</b></td><td>현금성 결제(무통장입금, 실시간 계좌이체, 계좌 간편결제) + Npay 머니</td><td>네이버파이낸셜(판매자 명의)</td></tr>
-          <tr><td><b>기타</b></td><td>휴대폰 결제, Npay 포인트, 네이버 할인지원금, 부분취소 배송비 변동, 스토어장바구니 쿠폰</td><td>증빙 없음 → 기타 매출</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      주목할 문장은 이 줄입니다. <b>“현금성 결제 건은 현금영수증 신청 여부와 상관없이 국세청으로 전송됩니다.”</b>
-      구매자가 현금영수증을 신청하지 않았어도 이미 국세청에 들어가 있다는 뜻이니, 셀러가 뒤늦게 발급할 것이 없습니다.
-      법령 쪽 근거도 있습니다. 국세청고시 제2025-20호 제4조제2항은
-      <b>“부가통신사업자가 해당 통신판매업자의 명의로 현금영수증을 발급할 수 있다”</b>고 정합니다.
-      즉 현금영수증의 주체는 셀러로 찍히지만, 발급하는 손은 Npay입니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>세금계산서</b><span>“Npay에서는 결제수단에 따른 <b>현금영수증, 카드 영수증만 제공하며 세금계산서는 제공하지 않습니다</b>.” 구매자가 요청하면 <b>‘사업자 지출증빙용’ 현금영수증</b>으로 대체합니다. (스마트스토어 FAQ 3634)</span></div>
-      <div class="row"><b>수수료 계산서</b><span>Npay가 <b>차감한 수수료</b>에 대해 판매자에게 발행합니다. “판매자님께서 <b>네이버에게</b> 세금계산서를 발행해서는 안됩니다.” (FAQ 3687) — 방향이 반대입니다.</span></div>
-      <div class="row"><b>국세청 제출</b><span>네이버파이낸셜이 분기별 판매대행자료를 <b>익월 15일까지</b> 제출. 신고는 “직접적인 상품판매 및 매출의 주체인 <b>판매자께서</b>” 합니다. (FAQ 4904)</span></div>
-    </div>
-    <p>
-      그래서 스마트스토어 셀러에게 세금계산서는 <b>대부분 ‘받는 문서’</b>입니다. Npay 수수료 계산서가 매입세액이고,
-      판매 건에 대해서는 세금계산서를 끊는 일이 없습니다. 끊고 싶어도 §33②가 막습니다.
-    </p>
-    <p class="small">
-      포인트는 따로 봅니다. FAQ 15079는 “Npay 포인트는 현금영수증이 발행되지 않습니다”라고 적습니다.
-      다만 소득공제 처리된 제휴사 포인트가 Npay 포인트로 전환된 경우에는 발행 대상이 될 수 있다고 예외를 둡니다.
-    </p>
+    <p>스마트스토어 공식 FAQ에는 결제수단별 분류가 그대로 적혀 있습니다. 이 표가 셀러가 할 일을 거의 다 정해 줍니다.</p>
 
-    <h2 id="coupang">5. 쿠팡 — 영수증은 나가고 세금계산서는 안 나온다</h2>
-    <p>
-      쿠팡 고객센터의 답은 더 짧습니다. <b>“신용카드 매출전표와 현금영수증이 발행되므로 ‘부가가치세법 제33조(세금계산서 발급의무의 면제 등)’에 의거하여
-      쿠팡에서는 별도로 세금계산서를 발행하지 않습니다.”</b> 2015년 7월 16일 이후 결제분부터 이렇게 안내합니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>쿠팡 결제수단</th><th>남는 서류</th><th>메모</th></tr></thead>
-        <tbody>
-          <tr><td>신용·체크카드</td><td>신용카드 매출전표</td><td>결제 후 24시간 뒤부터 조회·출력</td></tr>
-          <tr><td>계좌이체·쿠페이머니·무통장입금(가상계좌)</td><td>현금영수증</td><td>결제 화면에서만 신청란 노출</td></tr>
-          <tr><td>현금성 쿠팡캐시(기프트카드 전환 등)</td><td>현금영수증</td><td>포인트성 캐시(이벤트·캐시백)는 미발급</td></tr>
-          <tr><td>(사업자) 증빙 서류가 필요할 때</td><td><b>거래명세서</b></td><td>공급받는자 정보를 직접 입력해 출력 — <b>세금계산서가 아님</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      현금영수증을 신청하지 않았으면 쿠팡이 <b>국세청 지정 코드(010-000-1234)</b>로 자진발급하고,
-      구매자가 나중에 홈택스에서 ‘자진발급분 소비자등록’으로 가져갈 수 있습니다. 셀러가 개입할 자리는 없습니다.
-    </p>
-    <p class="small">
-      쿠팡에서 셀러가 받는 세금계산서는 반대 방향입니다. 판매수수료·광고비·로켓그로스 물류비를 쿠팡(또는 쿠팡풀필먼트서비스)이
-      셀러에게 발행하고, 셀러는 그 부가세를 매입세액으로 챙깁니다. 판매 건의 세금계산서와 이름이 같아 헷갈리기 쉬운 자리입니다.
-    </p>
-
-    <h2 id="transfer">6. 계좌이체·무통장 — 대행과 직접이 갈리는 자리</h2>
-    <p>
-      “현금영수증은 셀러가 발급한다”는 말은 절반만 맞습니다. 결제가 어디를 거쳤는지에 따라 갈립니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>돈이 들어온 길</th><th>현금영수증 발급</th><th>셀러가 또 발급하면</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>스마트스토어 무통장·계좌이체<br><span class="small">대금을 부가통신사업자를 통해 받음</span></td>
-            <td><b>Npay가 판매자 명의로 대행</b><br><span class="small">국세청고시 제2025-20호 §4②</span></td>
-            <td>같은 거래에 현금영수증 2장</td>
-          </tr>
-          <tr>
-            <td>자사몰 PG 가상계좌·계좌이체<br><span class="small">PG를 거친 결제</span></td>
-            <td>PG가 가맹점(내 사업자) 명의로 대행</td>
-            <td>홈택스 현금영수증 매출과 중복</td>
-          </tr>
-          <tr>
-            <td>자사몰 무통장·계좌이체 직거래<br><span class="small">PG를 거치지 않고 내 통장으로</span></td>
-            <td><b>내가 발급</b><br><span class="small">의무발행업종·10만원 이상</span></td>
-            <td>—</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      국세청은 은행 계좌로 받은 돈도 현금으로 봅니다. <b>“인터넷뱅킹·폰뱅킹 및 무통장입금 등을 통하여 은행계좌로 대금을 입금받는 것은
-      현금을 수수하는 방법에 불과하므로 은행계좌로 대금을 이체받은 경우 현금영수증을 발급하여야 합니다.”</b>
-      “계좌로 받았으니 해당 없다”가 통하지 않는 이유입니다.
-    </p>
-    <p>
-      그리고 플랫폼이 판매자 명의로 현금영수증을 대행한 경우에는 그 금액이 <b>판매대행자료에서 빠집니다</b>(고시 §4③).
-      국세청이 같은 매출을 두 자료에 겹쳐 쌓지 않도록 설계해 둔 것입니다. 이 구조를 알고 보면
-      “판매대행 자료에 왜 이 주문이 없지?”라는 의문도 풀립니다.
-    </p>
-
-    <h2 id="direct">7. 자사몰 직거래 — 10만원·5일·20%</h2>
-    <p>
-      다섯 건 중 유일하게 셀러가 발행하는 <b>D-1 440,000원</b>입니다. 전자상거래 소매업은 현금영수증 <b>의무발행업종</b>입니다.
-      소득세법 시행령 별표 3의3의 통신판매업(전자상거래 소매업·전자상거래 소매 중개업·기타 통신 판매업)이 여기에 들어갑니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>대상</b><span>건당 <b>10만원 이상</b>(부가세 포함) 현금 거래. 계좌이체·무통장입금도 현금으로 봅니다.</span></div>
-      <div class="row"><b>기한</b><span>현금을 받은 날부터 <b>5일 이내</b>. 상대 인적사항을 모르면 국세청 지정번호 <b>010-000-1234</b>로 자진발급.</span></div>
-      <div class="row"><b>미발급</b><span>미발급금액의 <b>20% 가산세</b>(소득세법 §81의9, 법인세법 §75의6). 440,000원이면 <b>88,000원</b>.</span></div>
-      <div class="row"><b>발급하면</b><span>사업자 지출증빙용으로 받은 구매자는 매입세액 공제, 발급한 개인사업자는 §46①의 세액공제 대상이 됩니다.</span></div>
-    </div>
-    <p>
-      사업자 구매자에게는 현금영수증 대신 <b>세금계산서</b>를 발급할 수도 있습니다. 직거래는 카드전표가 나가지 않았으니
-      §33②에 걸리지 않고, 사업자가 사업자등록증을 제시하고 요구하면 §36③·시행령 §73③에 따라 발급합니다.
-      여기서도 <b>현금영수증과 세금계산서를 둘 다</b> 내면 같은 거래의 증빙이 두 개가 됩니다. 하나만 고릅니다.
-    </p>
-
-    <h2 id="b2b">8. 사업자 구매자가 세금계산서를 요청하면</h2>
-    <p>
-      세일즈 문의에서 가장 자주 오는 요청인데, 답은 채널마다 다릅니다. 결제수단을 먼저 확인하는 것이 순서입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>채널·결제</th><th>세금계산서</th><th>대신 주는 서류</th></tr></thead>
-        <tbody>
-          <tr><td><span class="plat n">스마트스토어</span> 카드</td><td><b>불가</b>(§33②)</td><td>신용카드 매출전표</td></tr>
-          <tr><td><span class="plat n">스마트스토어</span> 무통장·계좌이체</td><td><b>불가</b> — Npay가 세금계산서 미제공</td><td>‘사업자 지출증빙용’ 현금영수증(구매확정 전 신청)</td></tr>
-          <tr><td><span class="plat c">쿠팡</span> 전 결제수단</td><td><b>불가</b> — 쿠팡 미발행</td><td>카드전표·현금영수증 + 거래명세서</td></tr>
-          <tr><td><span class="plat b">자사몰</span> 카드</td><td><b>불가</b>(§33②)</td><td>신용카드 매출전표</td></tr>
-          <tr><td><span class="plat b">자사몰</span> 계좌이체·무통장</td><td><b>가능</b> — 요구 시 발급(§36③)</td><td>세금계산서 또는 지출증빙용 현금영수증 중 하나</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      응대 문장으로 쓰면 이렇게 됩니다. <b>“플랫폼 결제 건은 결제대행사가 카드 매출전표·현금영수증을 발행하고,
-      세금계산서는 부가가치세법 제33조에 따라 별도 발행되지 않습니다. 사업자 지출증빙용 현금영수증으로 처리해 주세요.”</b>
-      이 한 문장이 “세금계산서 안 끊어 준다”는 오해를 줄입니다.
-    </p>
-
-    <h2 id="simple">9. 간이과세자 — 4,800만원이라는 선</h2>
-    <p>
-      간이과세자는 매출이 작은 대신 발행 권한도 작습니다. 부가가치세법 제36조제1항제2호는
-      <b>직전 연도 공급대가 합계 4,800만원 미만</b>인 간이과세자를 영수증 발급 대상으로 둡니다.
-      국세청 사업자등록 안내도 “세금계산서 발급 — 간이는 <b>직전연도 공급대가 합계액이 4,800만원 이상은 발급 가능</b>”으로 적습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>세금계산서</th><th>매출세액</th><th>매입 공제</th></tr></thead>
-        <tbody>
-          <tr><td>간이 · 공급대가 <b>4,800만원 미만</b></td><td><b>발급 불가</b>(영수증·현금영수증)</td><td>공급대가×부가가치율×10%</td><td>공급대가×<b>0.5%</b></td></tr>
-          <tr><td>간이 · <b>4,800만원 이상</b></td><td><b>발급 가능</b>(요구 시 의무)</td><td>같음</td><td>같음</td></tr>
-          <tr><td>일반과세자</td><td>발급(법인·8천만원 이상 개인은 전자)</td><td>공급가액×10%</td><td>세액 전액</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      4,800만원은 한 달로 나누면 <b>400만원</b>입니다. 1억 400만원은 월 <b>866만원</b>꼴이고, 이 선을 넘으면 일반과세자로 전환됩니다.
-      간이과세자도 <b>카드·현금영수증이 발급된 금액</b>에는 §33②가 그대로 적용되니, 4,800만원을 넘겨 발급 권한이 생겼다고 해서
-      카드 결제분에 세금계산서를 끊을 수 있는 것은 아닙니다.
-    </p>
-    <p class="small">
-      4,800만원을 넘지 않는 간이과세자가 세금계산서를 발급하면, 받은 사업자 쪽에서 매입세액 공제 근거로 삼기 어려운 문서가 됩니다.
-      발급 전에 본인 과세유형과 직전 연도 공급대가를 홈택스에서 확인하는 편이 안전합니다.
-      과세유형 전환의 손익은 <a href="/guides/simplified-taxpayer-seller-vat.html">간이과세자 부가세 신고</a>와
-      <a href="/guides/seller-tax-type-switch-vat.html">간이·일반 전환 기준</a>에서 따로 다뤘습니다.
-    </p>
-
-    <h2 id="trace">10. 이중발행이 홈택스에 남기는 흔적</h2>
-    <p>
-      카드 결제 건에 세금계산서를 더 끊으면, 국세청 화면에는 같은 매출이 <b>다른 서랍에 두 번</b> 나타납니다.
-      신고서는 이 서랍들을 한 줄씩 옮겨 적는 문서라, 두 번 적으면 과세표준이 두 번 잡힙니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>홈택스에서 보는 자료</th><th>이번 5건 중</th><th>성격</th></tr></thead>
-        <tbody>
-          <tr><td>신용카드/판매(결제)대행 매출자료</td><td>카드 2,200,000 · 기타 결제</td><td>플랫폼·PG가 제출 → <b>보조자료</b></td></tr>
-          <tr><td>현금영수증 매출(가맹점)</td><td>990,000(S-2 + D-1)</td><td>내 사업자 명의로 발급된 건</td></tr>
-          <tr><td>신용카드 매출(사업자 가맹점)</td><td>직접 가맹한 카드분</td><td>플랫폼 경유분과 구분</td></tr>
-          <tr><td>전자세금계산서 발급분</td><td>정상 <b>0원</b></td><td>내가 발급한 매출 계산서</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      경로는 <b>홈택스 → 계산서·영수증·카드 → 신용카드 → 신용카드/판매(결제)대행 매출자료 조회</b>입니다.
-      여기 금액은 국세청이 제출받은 자료를 가공한 것이라, 결제일과 인도일의 시차, 취소·반품 반영 시점,
-      포인트·휴대폰 결제처럼 빠지는 수단 때문에 판매자센터 금액과 조금씩 다를 수 있습니다.
-      <b>그래서 홈택스 금액을 그대로 신고하지 않고, 판매자센터 자료와 대조해 차이 사유를 적어 두는 것</b>이 순서입니다.
-      이 대조법은 <a href="/guides/open-market-hometax-sales-reconciliation.html">부가세 매출과 홈택스 자료 중복 막는 대조법</a>에서 표로 정리했습니다.
-    </p>
-    <div class="tip">
-      <b>겹침을 찾는 한 줄</b> — “내가 발급한 세금계산서의 주문번호가, 카드·현금영수증 매출에도 들어 있나?”
-      들어 있다면 그 금액만큼 과세표준이 두 번입니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 스마트스토어 부가세신고 내역 — 결제수단별 분류</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:52%"><col style="width:24%"></colgroup>
+          <thead><tr><th>부가세신고 내역 구분</th><th>해당 결제</th><th>발행 주체</th></tr></thead>
+          <tbody>
+            <tr><td><b>신용카드 매출전표</b></td><td>신용카드 결제(신용카드 일반, 카드 간편결제)</td><td>네이버파이낸셜</td></tr>
+            <tr><td><b>현금영수증</b></td><td>현금성 결제(무통장입금, 실시간 계좌이체, 계좌 간편결제) + Npay 머니</td><td>네이버파이낸셜(판매자 명의)</td></tr>
+            <tr><td><b>기타</b></td><td>휴대폰 결제, Npay 포인트, 네이버 할인지원금, 부분취소 배송비 변동, 스토어장바구니 쿠폰</td><td>증빙 없음 → 기타 매출</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <h2 id="example">11. 가상 5건 — 3,520,000원의 320,000원</h2>
-    <p>
-      계산을 눈으로 맞춰 보겠습니다. 다섯 건 모두 부가세 포함 금액이고, 부가세는 <b>÷11</b>로 분해됩니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>건</th><th class="num">공급대가</th><th class="num">공급가액</th><th class="num">세액</th></tr></thead>
-        <tbody>
-          <tr><td>S-1 스마트스토어 카드</td><td class="num">1,320,000</td><td class="num">1,200,000</td><td class="num">120,000</td></tr>
-          <tr><td>C-1 쿠팡 카드</td><td class="num">880,000</td><td class="num">800,000</td><td class="num">80,000</td></tr>
-          <tr><td>S-2 스마트스토어 무통장(현금영수증)</td><td class="num">550,000</td><td class="num">500,000</td><td class="num">50,000</td></tr>
-          <tr><td>N-1 네이버페이 포인트</td><td class="num">330,000</td><td class="num">300,000</td><td class="num">30,000</td></tr>
-          <tr><td>D-1 자사몰 계좌이체(직접 발급)</td><td class="num">440,000</td><td class="num">400,000</td><td class="num">40,000</td></tr>
-          <tr><td><b>합계</b></td><td class="num"><b>3,520,000</b></td><td class="num"><b>3,200,000</b></td><td class="num"><b>320,000</b></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 스마트스토어 — Npay가 대행하는 것과 안 하는 것</div>
+      <div class="fix">
+        <div class="row"><b>현금성 결제</b><span>"현금성 결제 건은 현금영수증 신청 여부와 상관없이 국세청으로 전송됩니다." 구매자가 신청하지 않았어도 이미 국세청에 들어가 있으니 셀러가 뒤늦게 발급할 것이 없습니다(국세청고시 제2025-20호 제4조제2항: "부가통신사업자가 해당 통신판매업자의 명의로 현금영수증을 발급할 수 있다")</span></div>
+        <div class="row"><b>세금계산서</b><span>"Npay에서는 결제수단에 따른 현금영수증, 카드 영수증만 제공하며 세금계산서는 제공하지 않습니다." 구매자가 요청하면 '사업자 지출증빙용' 현금영수증으로 대체합니다(스마트스토어 FAQ 3634)</span></div>
+        <div class="row"><b>수수료 계산서</b><span>Npay가 차감한 수수료에 대해 판매자에게 발행합니다. "판매자님께서 네이버에게 세금계산서를 발행해서는 안됩니다."(FAQ 3687) — 방향이 반대입니다</span></div>
+        <div class="row"><b>국세청 제출</b><span>네이버파이낸셜이 분기별 판매대행자료를 익월 15일까지 제출. 신고는 "직접적인 상품판매 및 매출의 주체인 판매자께서" 합니다(FAQ 4904)</span></div>
+      </div>
     </div>
-    <p>
-      정상 신고는 이 3,200,000원을 <b>한 번</b> 적습니다. 그런데 카드 결제 2,200,000원 건에 세금계산서를 더 발급해
-      신고서에 함께 적으면 어떻게 되는지 비교해 보겠습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>신고서 구분</th><th class="num">정상 (공급가액)</th><th class="num">이중발행 (공급가액)</th></tr></thead>
-        <tbody>
-          <tr><td>세금계산서 발급분</td><td class="num">0</td><td class="num">2,000,000</td></tr>
-          <tr><td>신용카드·현금영수증 발행분</td><td class="num">2,900,000</td><td class="num">2,900,000</td></tr>
-          <tr><td>기타(정규영수증 외 매출분)</td><td class="num">300,000</td><td class="num">300,000</td></tr>
-          <tr><td><b>과세표준</b></td><td class="num"><b>3,200,000</b></td><td class="num"><b>5,200,000</b></td></tr>
-          <tr><td><b>매출세액</b></td><td class="num"><b>320,000</b></td><td class="num"><b>520,000</b></td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> Npay 포인트는 현금영수증이 발행되지 않는다</div>
+      <div class="tip"><b>Npay 포인트는 현금영수증이 발행되지 않는다</b>포인트는 따로 봅니다. FAQ 15079는 "Npay 포인트는 현금영수증이 발행되지 않습니다"라고 적습니다. 다만 소득공제 처리된 제휴사 포인트가 Npay 포인트로 전환된 경우에는 발행 대상이 될 수 있다고 예외를 둡니다. 스마트스토어 셀러에게 세금계산서는 대부분 '받는 문서'(Npay 수수료 계산서가 매입세액)이고, 판매 건 세금계산서는 §33②가 막습니다</div>
     </div>
-    <pre>정상      = 신용카드·현금영수증 3,190,000 ... 공급가액 2,900,000
+
+    <h3 id="coupang">4-1. 쿠팡 — 영수증은 나가고 세금계산서는 안 나온다</h3>
+    <p>쿠팡 고객센터의 답은 더 짧습니다. "신용카드 매출전표와 현금영수증이 발행되므로 '부가가치세법 제33조(세금계산서 발급의무의 면제 등)'에 의거하여 쿠팡에서는 별도로 세금계산서를 발행하지 않습니다." 2015년 7월 16일 이후 결제분부터 이렇게 안내합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 쿠팡 결제수단별 남는 서류</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:36%"><col style="width:22%"><col style="width:42%"></colgroup>
+          <thead><tr><th>쿠팡 결제수단</th><th>남는 서류</th><th>메모</th></tr></thead>
+          <tbody>
+            <tr><td>신용·체크카드</td><td>신용카드 매출전표</td><td>결제 후 24시간 뒤부터 조회·출력</td></tr>
+            <tr><td>계좌이체·쿠페이머니·무통장입금(가상계좌)</td><td>현금영수증</td><td>결제 화면에서만 신청란 노출</td></tr>
+            <tr><td>현금성 쿠팡캐시(기프트카드 전환 등)</td><td>현금영수증</td><td>포인트성 캐시(이벤트·캐시백)는 미발급</td></tr>
+            <tr><td>(사업자) 증빙 서류가 필요할 때</td><td>거래명세서</td><td>공급받는자 정보를 직접 입력해 출력 — 세금계산서가 아님</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 쿠팡 자진발급과 반대 방향 세금계산서</div>
+      <div class="tip"><b>쿠팡 자진발급과 반대 방향 세금계산서</b>현금영수증을 신청하지 않았으면 쿠팡이 국세청 지정 코드(010-000-1234)로 자진발급하고, 구매자가 나중에 홈택스에서 '자진발급분 소비자등록'으로 가져갈 수 있습니다. 셀러가 개입할 자리는 없습니다. 쿠팡에서 셀러가 받는 세금계산서는 반대 방향입니다 — 판매수수료·광고비·로켓그로스 물류비를 쿠팡(또는 쿠팡풀필먼트서비스)이 셀러에게 발행하고, 셀러는 그 부가세를 매입세액으로 챙깁니다</div>
+    </div>
+
+    <h2 id="transfer">5. 계좌이체·무통장 — 대행과 직접이 갈리는 자리</h2>
+    <p>"현금영수증은 셀러가 발급한다"는 말은 절반만 맞습니다. 결제가 어디를 거쳤는지에 따라 갈립니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 계좌이체·무통장 — 현금영수증은 누가 발급하나</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:42%"><col style="width:32%"><col style="width:26%"></colgroup>
+          <thead><tr><th>돈이 들어온 길</th><th>현금영수증 발급</th><th>셀러가 또 발급하면</th></tr></thead>
+          <tbody>
+            <tr><td>스마트스토어 무통장·계좌이체(대금을 부가통신사업자를 통해 받음)</td><td>Npay가 판매자 명의로 대행(국세청고시 제2025-20호 §4②)</td><td>같은 거래에 현금영수증 2장</td></tr>
+            <tr><td>자사몰 PG 가상계좌·계좌이체(PG를 거친 결제)</td><td>PG가 가맹점(내 사업자) 명의로 대행</td><td>홈택스 현금영수증 매출과 중복</td></tr>
+            <tr><td>자사몰 무통장·계좌이체 직거래(PG를 거치지 않고 내 통장으로)</td><td><b>내가 발급</b>(의무발행업종·10만원 이상)</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 은행 계좌로 받은 돈도 현금이다 + 판매대행자료에서 빠지는 금액</div>
+      <div class="tip"><b>은행 계좌로 받은 돈도 현금이다 + 판매대행자료에서 빠지는 금액</b>국세청은 은행 계좌로 받은 돈도 현금으로 봅니다. "인터넷뱅킹·폰뱅킹 및 무통장입금 등을 통하여 은행계좌로 대금을 입금받는 것은 현금을 수수하는 방법에 불과하므로 은행계좌로 대금을 이체받은 경우 현금영수증을 발급하여야 합니다." "계좌로 받았으니 해당 없다"가 통하지 않는 이유입니다. 그리고 플랫폼이 판매자 명의로 현금영수증을 대행한 경우에는 그 금액이 판매대행자료에서 빠집니다(고시 §4③). 국세청이 같은 매출을 두 자료에 겹쳐 쌓지 않도록 설계해 둔 것입니다. "판매대행 자료에 왜 이 주문이 없지?"라는 의문도 풀립니다</div>
+    </div>
+
+    <h3 id="direct">5-1. 자사몰 직거래 — 10만원·5일·20%</h3>
+    <p>다섯 건 중 유일하게 셀러가 발행하는 D-1 440,000원입니다. 전자상거래 소매업은 현금영수증 의무발행업종입니다. 소득세법 시행령 별표 3의3의 통신판매업(전자상거래 소매업·전자상거래 소매 중개업·기타 통신 판매업)이 여기에 들어갑니다. 다만 별표 3의3 제6호 통신판매업은 제1~5호 업종의 재화·용역을 공급하는 경우로 한정됩니다(의류·가전·건강보조식품 등).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 자사몰 직거래 — 10만원·5일·20%</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:15%"><col style="width:47%"><col style="width:38%"></colgroup>
+          <thead><tr><th>구분</th><th>기준</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td><b>대상</b></td><td>건당 10만원 이상(부가세 포함) 현금 거래. 계좌이체·무통장입금도 현금</td><td>소득세법 시행령 별표 3의3(통신판매업: 전자상거래 소매업·전자상거래 소매 중개업·기타 통신 판매업)</td></tr>
+            <tr><td><b>기한</b></td><td>현금을 받은 날부터 5일 이내. 상대 인적사항을 모르면 국세청 지정번호 010-000-1234로 자진발급</td><td>국세청 현금영수증 발급의무</td></tr>
+            <tr><td><b>미발급</b></td><td>미발급금액의 20% 가산세(소득세법 §81의9, 법인세법 §75의6; 착오·누락을 10일 이내 자진발급하면 10%). 440,000원이면 88,000원</td><td>소득세법 제81조의9, 법인세법 제75조의6</td></tr>
+            <tr><td><b>발급 효과</b></td><td>발급하면 사업자 지출증빙용으로 받은 구매자는 매입세액 공제, 발급한 개인사업자는 §46①의 세액공제 대상</td><td>부가가치세법 §46①</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">소득세법 시행령 별표 3의3(2026-02-27 개정, 대통령령 제36129호) 제6호 통신판매업은 제1~5호 업종의 재화·용역을 공급하는 경우로 한정됩니다(의류·가전·건강보조식품 등).</div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 사업자 구매자에겐 세금계산서로 바꿀 수 있다</div>
+      <div class="tip"><b>사업자 구매자에겐 세금계산서로 바꿀 수 있다</b>사업자 구매자에게는 현금영수증 대신 세금계산서를 발급할 수도 있습니다. 직거래는 카드전표가 나가지 않았으니 §33②에 걸리지 않고, 사업자가 사업자등록증을 제시하고 요구하면 §36③·시행령 §73③에 따라 발급합니다. 여기서도 현금영수증과 세금계산서를 둘 다 내면 같은 거래의 증빙이 두 개가 됩니다. 하나만 고릅니다</div>
+    </div>
+
+    <h2 id="b2b">6. 사업자 구매자가 세금계산서를 요청하면</h2>
+    <p>세일즈 문의에서 가장 자주 오는 요청인데, 답은 채널마다 다릅니다. 결제수단을 먼저 확인하는 것이 순서입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 채널·결제수단별 세금계산서 가능 여부</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:31%"><col style="width:30%"><col style="width:39%"></colgroup>
+          <thead><tr><th>채널·결제</th><th>세금계산서</th><th>대신 주는 서류</th></tr></thead>
+          <tbody>
+            <tr><td><span class="plat n">스마트스토어</span> 카드</td><td><b>불가</b>(§33②)</td><td>신용카드 매출전표</td></tr>
+            <tr><td><span class="plat n">스마트스토어</span> 무통장·계좌이체</td><td><b>불가</b> — Npay가 세금계산서 미제공</td><td>'사업자 지출증빙용' 현금영수증(구매확정 전 신청)</td></tr>
+            <tr><td><span class="plat c">쿠팡</span> 전 결제수단</td><td><b>불가</b> — 쿠팡 미발행</td><td>카드전표·현금영수증 + 거래명세서</td></tr>
+            <tr><td><span class="plat b">자사몰</span> 카드</td><td><b>불가</b>(§33②)</td><td>신용카드 매출전표</td></tr>
+            <tr><td><span class="plat b">자사몰</span> 계좌이체·무통장</td><td><b>가능</b> — 요구 시 발급(§36③)</td><td>세금계산서 또는 지출증빙용 현금영수증 중 하나</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 응대 문장 — 그대로 복사해 쓰세요</div>
+      <div class="tip"><b>응대 문장 — 그대로 복사해 쓰세요</b>"플랫폼 결제 건은 결제대행사가 카드 매출전표·현금영수증을 발행하고, 세금계산서는 부가가치세법 제33조에 따라 별도 발행되지 않습니다. 사업자 지출증빙용 현금영수증으로 처리해 주세요." 이 한 문장이 "세금계산서 안 끊어 준다"는 오해를 줄입니다</div>
+    </div>
+
+    <h3 id="simple">6-1. 간이과세자 — 4,800만원이라는 선</h3>
+    <p>간이과세자는 매출이 작은 대신 발행 권한도 작습니다. 부가가치세법 제36조제1항제2호는 직전 연도 공급대가 합계 4,800만원 미만인 간이과세자를 영수증 발급 대상으로 둡니다. 국세청 사업자등록 안내도 "세금계산서 발급 — 간이는 직전연도 공급대가 합계액이 4,800만원 이상은 발급 가능"으로 적습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 과세유형별 세금계산서·매출세액·매입 공제</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:26%"><col style="width:28%"><col style="width:24%"><col style="width:22%"></colgroup>
+          <thead><tr><th>구분</th><th>세금계산서</th><th>매출세액</th><th>매입 공제</th></tr></thead>
+          <tbody>
+            <tr><td><b>간이</b> · 공급대가 4,800만원 미만</td><td><b>발급 불가</b>(영수증·현금영수증)</td><td>공급대가×부가가치율×10%</td><td>공급대가×<b>0.5%</b></td></tr>
+            <tr><td><b>간이</b> · 4,800만원 이상</td><td><b>발급 가능</b>(요구 시 의무)</td><td>같음</td><td>같음</td></tr>
+            <tr><td><b>일반과세자</b></td><td>발급(법인·8천만원 이상 개인은 전자)</td><td>공급가액×10%</td><td>세액 전액</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 4,800만원 = 월 400만원, 1억 400만원 = 월 866만원</div>
+      <div class="tip"><b>4,800만원 = 월 400만원, 1억 400만원 = 월 866만원</b>4,800만원은 한 달로 나누면 400만원입니다. 1억 400만원은 월 866만원 꼴이고, 이 선을 넘으면 일반과세자로 전환됩니다. 간이과세자도 카드·현금영수증이 발급된 금액에는 §33②가 그대로 적용되니, 4,800만원을 넘겨 발급 권한이 생겼다고 해서 카드 결제분에 세금계산서를 끊을 수 있는 것은 아닙니다. 4,800만원을 넘지 않는 간이과세자가 세금계산서를 발급하면 받은 사업자 쪽에서 매입세액 공제 근거로 삼기 어려운 문서가 됩니다. 발급 전에 본인 과세유형과 직전 연도 공급대가를 홈택스에서 확인하세요. 과세유형 전환의 손익은 <a href="/guides/simplified-taxpayer-seller-vat.html">간이과세자 부가세 신고</a>와 <a href="/guides/seller-tax-type-switch-vat.html">간이·일반 전환 기준</a>에서 따로 다뤘습니다</div>
+    </div>
+
+    <h2 id="trace">7. 이중발행이 홈택스에 남기는 흔적</h2>
+    <p>카드 결제 건에 세금계산서를 더 끊으면, 국세청 화면에는 같은 매출이 다른 서랍에 두 번 나타납니다. 신고서는 이 서랍들을 한 줄씩 옮겨 적는 문서라, 두 번 적으면 과세표준이 두 번 잡힙니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 홈택스에서 보는 자료 — 이번 5건 중</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:34%"><col style="width:28%"><col style="width:38%"></colgroup>
+          <thead><tr><th>홈택스에서 보는 자료</th><th>이번 5건 중</th><th>성격</th></tr></thead>
+          <tbody>
+            <tr><td><b>신용카드/판매(결제)대행 매출자료</b></td><td>카드 2,200,000 · 기타 결제</td><td>플랫폼·PG가 제출 → 보조자료</td></tr>
+            <tr><td><b>현금영수증 매출(가맹점)</b></td><td>990,000(S-2 + D-1)</td><td>내 사업자 명의로 발급된 건</td></tr>
+            <tr><td><b>신용카드 매출(사업자 가맹점)</b></td><td>직접 가맹한 카드분</td><td>플랫폼 경유분과 구분</td></tr>
+            <tr><td><b>전자세금계산서 발급분</b></td><td>정상 0원</td><td>내가 발급한 매출 계산서</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 홈택스 조회 경로와 겹침 찾기 한 줄</div>
+      <div class="tip"><b>홈택스 조회 경로와 겹침 찾기 한 줄</b>경로는 홈택스 → 계산서·영수증·카드 → 신용카드 → 신용카드/판매(결제)대행 매출자료 조회입니다. 여기 금액은 국세청이 제출받은 자료를 가공한 것이라, 결제일과 인도일의 시차, 취소·반품 반영 시점, 포인트·휴대폰 결제처럼 빠지는 수단 때문에 판매자센터 금액과 조금씩 다를 수 있습니다. 홈택스 금액을 그대로 신고하지 않고, 판매자센터 자료와 대조해 차이 사유를 적어 두는 것이 순서입니다. 이 대조법은 <a href="/guides/open-market-hometax-sales-reconciliation.html">홈택스 대조 가이드</a>에서 표로 정리했습니다. 겹침을 찾는 한 줄 — "내가 발급한 세금계산서의 주문번호가, 카드·현금영수증 매출에도 들어 있나?" 들어 있다면 그 금액만큼 과세표준이 두 번입니다</div>
+    </div>
+
+    <h3 id="example">7-1. 가상 5건 — 3,520,000원의 320,000원</h3>
+    <p>다섯 건 모두 부가세 포함 금액이고, 부가세는 ÷11로 분해됩니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 가상 5건 — 공급대가·공급가액·세액</div>
+      <div class="tablewrap">
+        <table class="compact fit w4t">
+          <colgroup><col style="width:31%"><col style="width:24%"><col style="width:23%"><col style="width:22%"></colgroup>
+          <thead><tr><th>건</th><th class="num">공급대가</th><th class="num">공급가액</th><th class="num">세액</th></tr></thead>
+          <tbody>
+            <tr><td>S-1 스마트스토어 카드</td><td class="num">1,320,000</td><td class="num">1,200,000</td><td class="num">120,000</td></tr>
+            <tr><td>C-1 쿠팡 카드</td><td class="num">880,000</td><td class="num">800,000</td><td class="num">80,000</td></tr>
+            <tr><td>S-2 스마트스토어 무통장(현금영수증)</td><td class="num">550,000</td><td class="num">500,000</td><td class="num">50,000</td></tr>
+            <tr><td>N-1 네이버페이 포인트</td><td class="num">330,000</td><td class="num">300,000</td><td class="num">30,000</td></tr>
+            <tr><td>D-1 자사몰 계좌이체(직접 발급)</td><td class="num">440,000</td><td class="num">400,000</td><td class="num">40,000</td></tr>
+            <tr><td><b>합계</b></td><td class="num"><b>3,520,000</b></td><td class="num"><b>3,200,000</b></td><td class="num"><b>320,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">가상 값. 모두 부가세 포함 금액이며 ÷11로 공급가액과 세액을 분해합니다.</div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> 신고서 비교 — 정상 vs 이중발행</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:40%"><col style="width:30%"><col style="width:30%"></colgroup>
+          <thead><tr><th>신고서 구분</th><th class="num">정상(공급가액)</th><th class="num">이중발행(공급가액)</th></tr></thead>
+          <tbody>
+            <tr><td>세금계산서 발급분</td><td class="num">0</td><td class="num">2,000,000</td></tr>
+            <tr><td>신용카드·현금영수증 발행분</td><td class="num">2,900,000</td><td class="num">2,900,000</td></tr>
+            <tr><td>기타(정규영수증 외 매출분)</td><td class="num">300,000</td><td class="num">300,000</td></tr>
+            <tr><td><b>과세표준</b></td><td class="num"><b>3,200,000</b></td><td class="num"><b>5,200,000</b></td></tr>
+            <tr><td><b>매출세액</b></td><td class="num"><b>320,000</b></td><td class="num"><b>520,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mono">정상      = 신용카드·현금영수증 3,190,000 ... 공급가액 2,900,000
             + 기타 330,000 ................... 공급가액 300,000
             과세표준 3,200,000 · 매출세액 320,000
 이중발행  = 위 + 카드 2,200,000의 공급가액 2,000,000
             과세표준 5,200,000 · 매출세액 520,000 → 과다 200,000
 가산세    = 과다 기재 2,000,000 × 2% (§60③5호) ...... 40,000
-합계 손실 = 200,000(과다 납부) + 40,000(가산세) ...... 240,000</pre>
-    <p>
-      과다 납부한 200,000원은 나중에 경정청구로 돌려받을 수 있습니다. 하지만 <b>가산세 40,000원은 돌려받지 못하고</b>,
-      그 사이 현금이 묶입니다. 여기에 개인사업자라면 <b>§46①의 신용카드 매출 세액공제</b>도 흔들립니다.
-      2026년 12월 31일까지는 카드·현금영수증 발급금액의 <b>1.3%</b>(연 1,000만원 한도)를 납부세액에서 빼는데,
-      카드 2,200,000원을 세금계산서 발급분으로 옮겨 적으면 이 계산의 바탕이 줄어듭니다. 2,200,000원의 1.3%는 <b>28,600원</b>입니다.
-    </p>
-    <p class="small">
-      §46① 공제는 사업 유형·직전 연도 공급가액·결제 구조(가맹점 명의)에 따라 적용 여부가 달라질 수 있어,
-      신고 프로그램이나 세무대리인과 금액을 맞춰 보는 것이 안전합니다.
-    </p>
-
-    <h2 id="lines">12. 신고서 3줄 맞추기</h2>
-    <p>
-      신고서의 과세 매출은 증빙 종류에 따라 <b>세 줄</b>로 나뉩니다. 판매자센터 자료도 같은 구분으로 나오니,
-      채널별 금액을 그 세 줄에 옮겨 담으면 됩니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>신고서 줄</th><th>여기 들어갈 금액</th><th>어디서 확인하나</th></tr></thead>
-        <tbody>
-          <tr><td><b>세금계산서 발급분</b></td><td>직거래·사업자 거래로 내가 발급한 건</td><td>홈택스 전자세금계산서 발급목록</td></tr>
-          <tr><td><b>신용카드·현금영수증 발행분</b></td><td>플랫폼 카드·현금성 결제, 직거래 현금영수증</td><td>판매자센터 부가세신고 내역 + 홈택스 현금영수증 매출</td></tr>
-          <tr><td><b>기타(정규영수증 외)</b></td><td>포인트·휴대폰 결제·상품권 등</td><td>판매자센터 ‘기타’ 항목</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="fix">
-      <div class="row"><b>① 합계</b><span>세 줄의 합이 <b>장부상 과세 매출</b>과 맞는지. 안 맞으면 대개 한 줄을 두 번 넣었거나 빠뜨린 것입니다.</span></div>
-      <div class="row"><b>② 겹침</b><span>세금계산서 발급분에 적은 주문이 카드·현금영수증 줄에도 있는지. 있으면 하나를 뺍니다.</span></div>
-      <div class="row"><b>③ 차이</b><span>홈택스 금액과 판매자센터 금액의 차이는 <b>사유를 적어 보관</b>. 소명 요청 때 이 메모가 답이 됩니다.</span></div>
+합계 손실 = 200,000(과다 납부) + 40,000(가산세) ...... 240,000</div>
+      <div class="cap">3,190,000 = 카드 2,200,000(S-1 1,320,000 + C-1 880,000) + 현금영수증 990,000(S-2 550,000 + D-1 440,000). 기타 330,000 = N-1 네이버페이 포인트(공급가액 300,000). 가상 값.</div>
     </div>
 
-    <h2 id="traps">13. 가장 많이 틀리는 7가지</h2>
-    <ol>
-      <li><b>카드 결제 건에 세금계산서를 발급.</b> §33②가 금지합니다. 신고서에서는 과세표준이 두 번 잡힙니다.</li>
-      <li><b>스마트스토어 현금영수증을 셀러가 직접 발급.</b> Npay가 판매자 명의로 이미 전송했습니다(신청 여부 무관).</li>
-      <li><b>“Npay 세금계산서 = 내가 발행”.</b> 방향이 반대입니다. Npay 수수료 계산서를 <b>받는</b> 쪽이 셀러입니다.</li>
-      <li><b>쿠팡 거래명세서를 세금계산서로 착각.</b> 공급받는자 정보를 직접 입력해 출력하는 참고 서류입니다.</li>
-      <li><b>직거래 계좌이체에 현금영수증 미발급.</b> 10만원 이상이면 20% 가산세. 440,000원이면 88,000원입니다.</li>
-      <li><b>4,800만원 미만 간이과세자가 세금계산서 발급.</b> 받은 사업자가 공제 근거로 삼기 어려운 문서가 됩니다.</li>
-      <li><b>판매자센터 금액과 홈택스 금액을 더해 신고.</b> 같은 거래가 다른 서랍에 있는 것이라 두 번이 됩니다.</li>
-    </ol>
-
-    <h2 id="jan">14. 1월 25일까지 남은 할 일</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>시기</th><th>할 일</th></tr></thead>
-        <tbody>
-          <tr><td>12월 말</td><td>판매자센터 <b>부가세신고 내역</b>을 결제수단별로 캡처. 직거래 계좌이체 건에 현금영수증을 빠짐없이 발급(5일 이내).</td></tr>
-          <tr><td>1월 초</td><td>Npay 수수료 계산서(다음 달 3영업일 이내)와 쿠팡 수수료·광고비 계산서 수령 확인. 사업자 구매자 요청 건 처리.</td></tr>
-          <tr><td>1월 중순</td><td>홈택스 <b>판매(결제)대행 매출자료·현금영수증 매출·카드 매출</b>을 판매자센터와 대조. 차이 사유 기록.</td></tr>
-          <tr><td>1월 25일</td><td><b>2026년 2기 확정신고·납부</b>(월요일). 간이과세자는 1년분 신고.</td></tr>
-          <tr><td>2월</td><td>이중발급·미발급이 있었는지 되짚고, 다음 분기부터 결제수단별 표를 상시로 남기기.</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 25</span> 가산세는 못 돌려받는다 + §46① 세액공제 28,600원</div>
+      <div class="fix">
+        <div class="row"><b>경정청구·가산세</b><span>과다 납부한 200,000원은 나중에 경정청구로 돌려받을 수 있지만, 가산세 40,000원은 돌려받지 못하고 그 사이 현금이 묶입니다</span></div>
+        <div class="row"><b>§46① 세액공제</b><span>개인사업자라면 §46①의 신용카드 매출 세액공제도 흔들립니다. 2026년 12월 31일까지는 카드·현금영수증 발급금액의 1.3%(연 1,000만원 한도)를 납부세액에서 빼는데, 카드 2,200,000원을 세금계산서 발급분으로 옮겨 적으면 이 계산의 바탕이 줄어듭니다. 2,200,000원의 1.3%는 28,600원입니다. 2026-12-02 국회 본회의에서 이 1.3%·연 1,000만원 한도를 2027년 12월 31일까지 1년 연장하는 부가가치세법 개정안(의안 2223411)이 통과됐고, 2026-12-20 현재 공포 전(시행 예정일 2027-01-01)입니다. 2026년 2기(2027-01-25 신고)는 현행대로 1.3%를 적용합니다</span></div>
+        <div class="row"><b>적용 여부</b><span>§46① 공제는 사업 유형·직전 연도 공급가액·결제 구조(가맹점 명의)에 따라 적용 여부가 달라질 수 있어, 신고 프로그램이나 세무대리인과 금액을 맞춰 보는 것이 안전합니다</span></div>
+      </div>
     </div>
-    <p class="small">
-      2027년 1월 25일은 월요일입니다. 신고기한이 공휴일이면 다음 영업일로 밀리지만, 이번 기한은 평일이므로 그대로 잡으면 됩니다.
-    </p>
 
-    <div class="cta" id="free">
+    <h2 id="lines">8. 신고서 3줄 맞추기</h2>
+    <p>신고서의 과세 매출은 증빙 종류에 따라 세 줄로 나뉩니다. 판매자센터 자료도 같은 구분으로 나오니, 채널별 금액을 그 세 줄에 옮겨 담으면 됩니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 26</span> 신고서 3줄 — 어디에 무엇을 적나 + 체크 3줄</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:26%"><col style="width:36%"><col style="width:38%"></colgroup>
+          <thead><tr><th>신고서 줄</th><th>여기 들어갈 금액</th><th>어디서 확인하나</th></tr></thead>
+          <tbody>
+            <tr><td><b>세금계산서 발급분</b></td><td>직거래·사업자 거래로 내가 발급한 건</td><td>홈택스 전자세금계산서 발급목록</td></tr>
+            <tr><td><b>신용카드·현금영수증 발행분</b></td><td>플랫폼 카드·현금성 결제, 직거래 현금영수증</td><td>판매자센터 부가세신고 내역 + 홈택스 현금영수증 매출</td></tr>
+            <tr><td><b>기타(정규영수증 외)</b></td><td>포인트·휴대폰 결제·상품권 등</td><td>판매자센터 '기타' 항목</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fix">
+        <div class="row"><b>① 합계</b><span>세 줄의 합이 장부상 과세 매출과 맞는지. 안 맞으면 대개 한 줄을 두 번 넣었거나 빠뜨린 것입니다</span></div>
+        <div class="row"><b>② 겹침</b><span>세금계산서 발급분에 적은 주문이 카드·현금영수증 줄에도 있는지. 있으면 하나를 뺍니다</span></div>
+        <div class="row"><b>③ 차이</b><span>홈택스 금액과 판매자센터 금액의 차이는 사유를 적어 보관. 소명 요청 때 이 메모가 답이 됩니다</span></div>
+      </div>
+    </div>
+
+    <h2 id="traps">9. 가장 많이 틀리는 7가지</h2>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 27</span> 가장 많이 틀리는 7가지</div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>① 카드 결제 건에 세금계산서를 발급</div><div class="o"><span class="mk">✓</span>§33②가 금지합니다. 신고서에서는 과세표준이 두 번 잡힙니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>② 스마트스토어 현금영수증을 셀러가 직접 발급</div><div class="o"><span class="mk">✓</span>Npay가 판매자 명의로 이미 전송했습니다(신청 여부 무관)</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>③ "Npay 세금계산서 = 내가 발행"</div><div class="o"><span class="mk">✓</span>방향이 반대입니다. Npay 수수료 계산서를 받는 쪽이 셀러입니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>④ 쿠팡 거래명세서를 세금계산서로 착각</div><div class="o"><span class="mk">✓</span>공급받는자 정보를 직접 입력해 출력하는 참고 서류입니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑤ 직거래 계좌이체에 현금영수증 미발급</div><div class="o"><span class="mk">✓</span>10만원 이상이면 20% 가산세. 440,000원이면 88,000원입니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑥ 4,800만원 미만 간이과세자가 세금계산서 발급</div><div class="o"><span class="mk">✓</span>받은 사업자가 공제 근거로 삼기 어려운 문서가 됩니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑦ 판매자센터 금액과 홈택스 금액을 더해 신고</div><div class="o"><span class="mk">✓</span>같은 거래가 다른 서랍에 있는 것이라 두 번이 됩니다</div></div>
+    </div>
+
+    <h3 id="jan">9-1. 1월 25일까지 남은 할 일</h3>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 28</span> 1월 25일까지 남은 할 일</div>
+      <ul class="tl">
+        <li><span class="d">12월 말</span><span class="task">판매자센터 <b>부가세신고 내역</b>을 결제수단별로 캡처. 직거래 계좌이체 건에 현금영수증을 빠짐없이 발급(5일 이내)</span></li>
+        <li><span class="d">1월 초</span><span class="task">Npay 수수료 계산서(다음 달 3영업일 이내)와 쿠팡 수수료·광고비 계산서 수령 확인. 사업자 구매자 요청 건 처리</span></li>
+        <li><span class="d">1월 중순</span><span class="task">홈택스 <b>판매(결제)대행 매출자료·현금영수증 매출·카드 매출</b>을 판매자센터와 대조. 차이 사유 기록</span></li>
+        <li><span class="d hotd">1월 25일</span><span class="task hot">2026년 2기 확정신고·납부(월요일). 간이과세자는 1년분 신고</span></li>
+        <li><span class="d">2월</span><span class="task">이중발급·미발급이 있었는지 되짚고, 다음 분기부터 결제수단별 표를 상시로 남기기</span></li>
+      </ul>
+      <div class="cap">2027년 1월 25일은 월요일입니다. 신고기한이 공휴일이면 다음 영업일로 밀리지만, 이번 기한은 평일이므로 그대로 잡으면 됩니다.</div>
+    </div>
+
+
+<div class="cta" id="free">
       <div class="eyebrow">무료 대조 · 발행 점검 · 세팅</div>
       <h3>내가 발행한 문서부터 세는 게 빠릅니다</h3>
       <p>
@@ -729,66 +776,51 @@ pre{white-space:pre-wrap;word-break:break-word}
         플랫폼 로그인 정보는 받지 않고 내려받은 파일만 다룹니다. 신고서 작성을 대신하지 않습니다.
       </p>
     </div>
-
-    <h2 id="faq">16. 자주 묻는 질문</h2>
+    <h2 id="faq">자주 묻는 질문</h2>
     <details>
       <summary>스마트스토어에서 판 현금영수증을 제가 직접 발급해야 하나요?</summary>
-      <p>아닙니다. 스마트스토어 공식 FAQ는 부가세신고 내역에서 현금성 결제(무통장입금·실시간 계좌이체·계좌 간편결제)와 Npay 머니를 '현금영수증'으로 분류하면서, 현금성 결제 건은 현금영수증 신청 여부와 상관없이 국세청으로 전송된다고 적습니다. 국세청 고시 제2025-20호 제4조제2항도 부가통신사업자가 통신판매업자의 명의로 현금영수증을 발급할 수 있게 합니다. 셀러가 또 발급하면 같은 거래에 현금영수증이 두 장이 됩니다.</p>
+      <p>아닙니다. 스마트스토어 공식 FAQ는 부가세신고 내역에서 현금성 결제(무통장입금·실시간 계좌이체·계좌 간편결제)와 Npay 머니를 '현금영수증'으로 분류하면서, 현금성 결제 건은 현금영수증 신청 여부와 상관없이 국세청으로 전송된다고 적습니다. 국세청 고시 제2025-20호 제4조제2항도 부가통신사업자가 통신판매업자의 명의로 현금영수증을 발급할 수 있게 합니다. 셀러가 또 발급하면 같은 거래에 현금영수증이 두 장이 됩니다. <a href="#smartstore">→ 4절·시각자료 8·9</a></p>
     </details>
     <details>
       <summary>구매자가 세금계산서를 달라고 하면 스마트스토어에서는 어떻게 하나요?</summary>
-      <p>Npay는 세금계산서를 제공하지 않습니다. 공식 FAQ는 'Npay에서는 결제수단에 따른 현금영수증, 카드 영수증만 제공하며 세금계산서는 제공하지 않습니다'라고 밝히고, 대신 '사업자 지출증빙용' 현금영수증을 신청하면 대체 증빙으로 쓸 수 있다고 안내합니다. 카드 결제 건은 신용카드 매출전표가 자동 발급되므로 그것으로 갈음합니다.</p>
+      <p>Npay는 세금계산서를 제공하지 않습니다. 공식 FAQ는 'Npay에서는 결제수단에 따른 현금영수증, 카드 영수증만 제공하며 세금계산서는 제공하지 않습니다'라고 밝히고, 대신 '사업자 지출증빙용' 현금영수증을 신청하면 대체 증빙으로 쓸 수 있다고 안내합니다. 카드 결제 건은 신용카드 매출전표가 자동 발급되므로 그것으로 갈음합니다. <a href="#smartstore">→ 4절·6절·시각자료 9·17</a></p>
     </details>
     <details>
       <summary>카드로 결제된 주문에 세금계산서를 발급하면 왜 안 되나요?</summary>
-      <p>부가가치세법 제33조제2항이 '대통령령으로 정하는 사업자가 제46조제1항에 따른 신용카드매출전표등을 발급한 경우에는 세금계산서를 발급하지 아니한다'고 정하고 있기 때문입니다. 임의로 못 하는 것이 아니라 법에서 금지한 것입니다. 카드전표에 이미 부가세가 별도로 찍혀 있어 매입세액 공제 근거가 되므로, 세금계산서를 더 발급하면 같은 거래의 증빙이 두 개가 됩니다.</p>
+      <p>부가가치세법 제33조제2항이 '대통령령으로 정하는 사업자가 제46조제1항에 따른 신용카드매출전표등을 발급한 경우에는 세금계산서를 발급하지 아니한다'고 정하고 있기 때문입니다. 임의로 못 하는 것이 아니라 법에서 금지한 것입니다. 카드전표에 이미 부가세가 별도로 찍혀 있어 매입세액 공제 근거가 되므로, 세금계산서를 더 발급하면 같은 거래의 증빙이 두 개가 됩니다. <a href="#card">→ 3절·시각자료 6·7</a></p>
     </details>
     <details>
       <summary>세금계산서를 이중 발급하면 어떤 숫자가 달라지나요?</summary>
-      <p>과세표준이 겹칩니다. 12월 매출 3,520,000원(공급가액 3,200,000원) 중 카드 결제 2,200,000원(공급가액 2,000,000원)에 세금계산서를 더 발급하면 신고서 과세표준이 5,200,000원이 되고 매출세액은 320,000원이 아니라 520,000원이 됩니다. 과다 200,000원을 더 내는 것이고, 과다 기재분에는 부가가치세법 제60조제3항제5호의 2% 가산세(40,000원)가 붙을 수 있습니다.</p>
+      <p>과세표준이 겹칩니다. 12월 매출 3,520,000원(공급가액 3,200,000원) 중 카드 결제 2,200,000원(공급가액 2,000,000원)에 세금계산서를 더 발급하면 신고서 과세표준이 5,200,000원이 되고 매출세액은 320,000원이 아니라 520,000원이 됩니다. 과다 200,000원을 더 내는 것이고, 과다 기재분에는 부가가치세법 제60조제3항제5호의 2% 가산세(40,000원)가 붙을 수 있습니다. <a href="#example">→ 7-1절·시각자료 24·25</a></p>
     </details>
     <details>
       <summary>쿠팡은 세금계산서를 발행해 주나요?</summary>
-      <p>쿠팡 고객센터는 2015년 7월 16일 이후 결제된 주문은 신용카드 매출전표와 현금영수증이 자동 발급되므로 '부가가치세법 제33조(세금계산서 발급의무의 면제 등)'에 따라 쿠팡에서는 별도로 세금계산서를 발행하지 않는다고 안내합니다. 사업자 정보가 들어간 서류가 필요하면 마이쿠팡 주문 상세에서 공급받는자 정보를 직접 입력해 거래명세서를 출력합니다. 거래명세서는 세금계산서가 아닙니다.</p>
-    </details>
-    <details>
-      <summary>무통장입금·계좌이체는 누가 현금영수증을 발급하나요?</summary>
-      <p>결제가 플랫폼이나 PG를 거쳤는지로 갈립니다. 스마트스토어처럼 부가통신사업자를 통해 대금을 받으면 그 사업자가 판매자 명의로 대행 발급하고(국세청 고시 제2025-20호 제4조제2항), 자사몰에서 PG 가상계좌로 받아도 PG가 가맹점 명의로 대행합니다. PG를 거치지 않고 내 통장으로 직접 받은 돈만 내가 발급합니다. 국세청은 은행 계좌로 받은 것도 현금을 받은 것으로 봅니다.</p>
+      <p>쿠팡 고객센터는 2015년 7월 16일 이후 결제된 주문은 신용카드 매출전표와 현금영수증이 자동 발급되므로 '부가가치세법 제33조(세금계산서 발급의무의 면제 등)'에 따라 쿠팡에서는 별도로 세금계산서를 발행하지 않는다고 안내합니다. 사업자 정보가 들어간 서류가 필요하면 마이쿠팡 주문 상세에서 공급받는자 정보를 직접 입력해 거래명세서를 출력합니다. 거래명세서는 세금계산서가 아닙니다. <a href="#coupang">→ 4-1절·시각자료 11</a></p>
     </details>
     <details>
       <summary>직거래 계좌이체에는 현금영수증을 꼭 발급해야 하나요?</summary>
-      <p>전자상거래 소매업은 현금영수증 의무발행업종입니다. 건당 10만원 이상(부가세 포함) 현금 거래면 소비자가 요구하지 않아도 발급해야 하고, 상대 인적사항을 모르면 현금을 받은 날부터 5일 이내 국세청 지정번호(010-000-1234)로 자진발급합니다. 미발급 시 미발급금액의 20%가 가산세입니다. 440,000원이면 88,000원입니다.</p>
+      <p>전자상거래 소매업은 현금영수증 의무발행업종입니다. 건당 10만원 이상(부가세 포함) 현금 거래면 소비자가 요구하지 않아도 발급해야 하고, 상대 인적사항을 모르면 현금을 받은 날부터 5일 이내 국세청 지정번호(010-000-1234)로 자진발급합니다. 미발급 시 미발급금액의 20%가 가산세입니다. 440,000원이면 88,000원입니다. <a href="#direct">→ 5-1절·시각자료 15</a></p>
     </details>
-    <details>
-      <summary>직거래에서 사업자가 세금계산서를 요구하면 발급해야 하나요?</summary>
-      <p>네. 소매업은 세금계산서 발급이 면제되지만(시행령 제71조제1항제2호), 그 면제는 '공급받는 자가 발급을 요구하지 않는 경우'로 한정됩니다. 사업자가 사업자등록증을 제시하고 요구하면 부가가치세법 제36조제3항과 시행령 제73조제3항에 따라 발급해야 합니다. 다만 이미 카드전표나 현금영수증이 발급된 건이면 제33조제2항이 우선해 세금계산서를 발급할 수 없습니다.</p>
-    </details>
-    <details>
-      <summary>4,800만원 미만 간이과세자도 세금계산서를 발급할 수 있나요?</summary>
-      <p>발급 대상이 아닙니다. 부가가치세법 제36조제1항제2호가 직전 연도 공급대가 합계 4,800만원 미만인 간이과세자를 영수증 발급 대상으로 두고, 국세청 사업자등록 안내도 '직전연도 공급대가 합계액이 4,800만원 이상은 발급 가능'으로 적습니다. 4,800만원은 월 매출 400만원이 1년 쌓인 금액입니다. 1억 400만원을 넘으면 일반과세자로 전환됩니다.</p>
-    </details>
-    <details>
-      <summary>신고할 때 플랫폼 자료와 홈택스 자료를 더하면 되나요?</summary>
-      <p>더하면 두 번 신고가 됩니다. 홈택스의 판매(결제)대행 매출자료는 국세청이 플랫폼·PG에서 받은 자료를 가공한 신고 보조자료이고, 현금영수증 매출·신용카드 매출과 같은 거래가 서로 다른 메뉴에 나뉘어 보입니다. 신고서는 세금계산서 발급분, 신용카드·현금영수증 발행분, 기타(정규영수증 외 매출분) 세 줄로 나누어 한 번씩만 적습니다.</p>
-    </details>
+    <p class="small" style="margin-top:14px">이 글은 세무·회계 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-18에 확인한 공개 법령·스마트스토어·쿠팡 안내를 정리한 것이고, 모든 금액은 가상입니다. 신고 전 홈택스 신고도움 서비스와 세무대리인에게 내 사업장 숫자로 확인하세요.</p>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
-      <li>부가가치세법 제32조(세금계산서 등): <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032157231" rel="nofollow noopener" target="_blank">국가법령정보센터 조문</a></li>
-      <li>부가가치세법 제33조(세금계산서 발급의무의 면제 등) — “신용카드매출전표등을 발급한 경우에는 세금계산서를 발급하지 아니한다”: <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032157263" rel="nofollow noopener" target="_blank">국가법령정보센터 조문</a></li>
-      <li>부가가치세법 제36조(영수증 등)·제36조의2(간이과세자의 영수증 발급 적용기간): <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032458829" rel="nofollow noopener" target="_blank">국가법령정보센터 조문</a></li>
-      <li>부가가치세법 제46조(신용카드 등의 사용에 따른 세액공제 등 — 1.3%, 2026-12-31까지 연 1,000만원 한도): <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032157231" rel="nofollow noopener" target="_blank">국가법령정보센터(부가가치세법)</a></li>
-      <li>부가가치세법 제60조(가산세 — 제3항제5호 과다 기재 2%): <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032157231" rel="nofollow noopener" target="_blank">국가법령정보센터(부가가치세법)</a></li>
-      <li>부가가치세법 제75조(자료제출 — 결제대행업체·전자금융업자, 분기 말일 다음 달 15일): <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032458829" rel="nofollow noopener" target="_blank">국가법령정보센터(부가가치세법)</a></li>
-      <li>부가가치세법 시행령 제71조(세금계산서 발급의무의 면제 등 — 소매업은 요구하지 않는 경우로 한정)·제73조(영수증 등 — 사업자 요구 시 발급): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9" rel="nofollow noopener" target="_blank">국가법령정보센터(시행령)</a></li>
-      <li>국세청고시 제2025-20호 「전자상거래 등 관련 자료제출에 관한 고시」(2025.8.25., 2025.7.1. 거래분부터 적용) — 제4조② 판매자 명의 현금영수증 대행, 제4조③ 판매대행자료 제외: <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=155865287" rel="nofollow noopener" target="_blank">원문 PDF</a></li>
+    <details class="srcbox"><summary>근거 법령·공개 자료 보기 (2026-12-18 확인)</summary>
+<ul class="small">
+      <li>부가가치세법(시행 2026-01-02, 법률 제21065호) 제32조(세금계산서 등): <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032157231" rel="nofollow noopener" target="_blank">국가법령정보센터 조문</a></li>
+      <li>부가가치세법(시행 2026-01-02, 법률 제21065호) 제33조(세금계산서 발급의무의 면제 등) — “신용카드매출전표등을 발급한 경우에는 세금계산서를 발급하지 아니한다”: <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032157263" rel="nofollow noopener" target="_blank">국가법령정보센터 조문</a></li>
+      <li>부가가치세법(시행 2026-01-02, 법률 제21065호) 제36조(영수증 등)·제36조의2(간이과세자의 영수증 발급 적용기간): <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032458829" rel="nofollow noopener" target="_blank">국가법령정보센터 조문</a></li>
+      <li>부가가치세법(시행 2026-01-02, 법률 제21065호) 제46조(신용카드 등의 사용에 따른 세액공제 등 — 1.3%, 2026-12-31까지 연 1,000만원 한도; 2027-12-31까지 1년 연장 개정안 의안 2223411, 2026-12-02 국회 의결·2026-12-20 공포 전): <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032157231" rel="nofollow noopener" target="_blank">국가법령정보센터(부가가치세법)</a></li>
+      <li>부가가치세법(시행 2026-01-02, 법률 제21065호) 제60조(가산세 — 제3항제5호 과다 기재 2%): <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032157231" rel="nofollow noopener" target="_blank">국가법령정보센터(부가가치세법)</a></li>
+      <li>부가가치세법(시행 2026-01-02, 법률 제21065호) 제75조(자료제출 — 결제대행업체·전자금융업자, 분기 말일 다음 달 15일): <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032458829" rel="nofollow noopener" target="_blank">국가법령정보센터(부가가치세법)</a></li>
+      <li>부가가치세법 시행령(시행 2026-04-01, 대통령령 제36133호) 제71조(세금계산서 발급의무의 면제 등 — 소매업은 요구하지 않는 경우로 한정)·제73조(영수증 등 — 사업자 요구 시 발급): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9" rel="nofollow noopener" target="_blank">국가법령정보센터(시행령)</a></li>
+      <li>국세청고시 제2025-20호 「전자상거래 등 관련 자료제출에 관한 고시」(시행 2025-08-25, 2025-07-01 거래분부터 적용) — 제4조② 판매자 명의 현금영수증 대행, 제4조③ 판매대행자료 제외: <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=155865287" rel="nofollow noopener" target="_blank">원문 PDF</a></li>
       <li>스마트스토어 고객센터 FAQ 3772 [부가세신고 내역] '기타' 항목 — 결제수단별 구분, “현금성 결제 건은 현금영수증 신청 여부와 상관없이 국세청으로 전송”: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3772" rel="nofollow noopener" target="_blank">help.sell.smartstore.naver.com</a></li>
       <li>스마트스토어 고객센터 FAQ 3634 [판매관리] 구매자가 '현금영수증/세금계산서'를 요청하는 경우 — 세금계산서 미제공, 지출증빙용 현금영수증 대체: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3634" rel="nofollow noopener" target="_blank">help.sell.smartstore.naver.com</a></li>
       <li>스마트스토어 고객센터 FAQ 3687 [세금계산서 조회] 발급기준 — Npay가 수수료에 대해 발행, 판매자가 네이버에 발행 금지: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3687" rel="nofollow noopener" target="_blank">help.sell.smartstore.naver.com</a></li>
       <li>스마트스토어 고객센터 FAQ 4904 부가세신고 — 네이버파이낸셜 분기 판매대행자료 익월 15일 제출, 신고는 판매자 직접: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=4904" rel="nofollow noopener" target="_blank">help.sell.smartstore.naver.com</a></li>
       <li>스마트스토어 고객센터 FAQ 15079 [판매관리] Npay 포인트로 결제 시 현금영수증 발급 여부: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=15079" rel="nofollow noopener" target="_blank">help.sell.smartstore.naver.com</a></li>
       <li>쿠팡 뉴스룸 「자주 묻는 질문: 주문/결제 ep.13」 — [세금계산서] 부가가치세법 제33조에 따라 미발행, [거래명세서] 공급받는자 직접 입력: <a href="https://news.coupang.com/archives/64381/" rel="nofollow noopener" target="_blank">news.coupang.com</a></li>
-      <li>국세청 「현금영수증발급의무」 — 의무발행업종 10만원 이상, 5일 이내 자진발급, 미발급 20% 가산세, 통신판매업(전자상거래 소매업) 포함: <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7796" rel="nofollow noopener" target="_blank">nts.go.kr</a></li>
+      <li>국세청 「현금영수증발급의무」 — 의무발행업종 10만원 이상, 5일 이내 자진발급, 미발급 20% 가산세, 통신판매업(전자상거래 소매업·제1~5호 업종의 재화·용역으로 한정) 포함 — 소득세법(시행 2026-07-01, 법률 제21221호) 제81조의9·제162조의3, 소득세법 시행령(시행 2026-12-03, 대통령령 제36878호) 별표 3의3, 법인세법(시행 2026-07-01, 법률 제21217호) 제75조의6: <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7796" rel="nofollow noopener" target="_blank">nts.go.kr</a></li>
       <li>국세청 보도자료(2024-12-15) — 현금영수증 의무발행업종 확대, 직전 연도 매출 10억원 이하 개인사업자 1.3%·연 1천만원 한도: <a href="https://t.nts.go.kr/comm/nttFileDownload.do?fileKey=a1b628974afb160a2c826748bfdf7cee" rel="nofollow noopener" target="_blank">nts.go.kr</a></li>
       <li>국세청 보도자료(2021-12-15) — 전자상거래 소매업 등이 현금영수증 의무발행업종으로 추가: <a href="https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=3153dfafe2b637ef12bc35869f4e8ec3" rel="nofollow noopener" target="_blank">nts.go.kr</a></li>
       <li>국세청 「사업자등록 안내」 — 일반·간이 비교(간이는 직전연도 공급대가 4,800만원 이상 발급 가능, 매입 0.5%, 소매 부가가치율 15%): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239004" rel="nofollow noopener" target="_blank">nts.go.kr</a></li>
@@ -799,6 +831,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       <li>참고(2차) — 판매대행 자료 제출 구조와 신고서 매출 3구분: <a href="https://www.taxnet.co.kr/contents/taxnetpost/post-detail?gubunCode=TP0020&amp;id=4752" rel="nofollow noopener" target="_blank">택스넷 포스트 2026-08-03</a>, <a href="https://bangcpa.com/industry/open-market-seller-vat-sales/" rel="nofollow noopener" target="_blank">방회계사 2026-12-08</a></li>
       <li>참고(2차) — 카드전표를 먼저 발급한 경우 세금계산서·수정세금계산서 발급 불가(법규부가 2011-0481, 2011-12-29.): <a href="https://cyber.kicpa.or.kr/Contents/20161_302030003/2/02/pg06.html" rel="nofollow noopener" target="_blank">한국공인회계사회 사이버연수원</a></li>
     </ul>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -816,7 +849,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
