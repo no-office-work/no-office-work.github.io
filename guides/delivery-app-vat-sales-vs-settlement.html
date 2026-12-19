@@ -36,9 +36,133 @@ br.m{display:none}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
-#three th,#diff4 th,#where th,#nts th,#flow4 th,#round th,#boundary th,#mistake th,#check th{word-break:keep-all}
+table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 19편에서만: 요건·판정 카드(.fix)와 플랫폼 이름표(.plat) — 원문 CSS 유지 */
+.fix{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft)}
+.fix .row{display:grid;grid-template-columns:94px 1fr;gap:6px 10px;font-size:14px;line-height:1.6;margin:4px 0}
+.fix .row b{color:var(--ink)}
+@media(max-width:640px){.fix .row{grid-template-columns:1fr;gap:2px}.fix .row b{font-size:12px;opacity:.7}}
+.plat{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:#111;color:#fff;vertical-align:2px;white-space:nowrap}
+.plat.f{background:#b45309}
+.plat.l{background:#2563eb}
+.plat.n{background:#4b5563}
+@media screen{.fix{background:var(--card2,#11161b);border-color:var(--line)}}
+.tablewrap table.fit{table-layout:fixed}
+.tablewrap table.fit th,.tablewrap table.fit td{padding:7px 6px}
+.tablewrap table.compact th,.tablewrap table.compact td{word-break:keep-all;overflow-wrap:anywhere}
+@media screen and (max-width:640px){
+  .tablewrap table.fit{font-size:11px}
+  .tablewrap table.fit th,.tablewrap table.fit td{padding:5px 4px}
+}
+/* 상자 본문 안 인라인 강조 — 첫 b(제목)만 블록으로 둔다 */
+.note > b:not(:first-of-type),.warn > b:not(:first-of-type),.tip > b:not(:first-of-type){display:inline;margin:0;font-size:inherit;letter-spacing:0}
+@media screen and (max-width:640px){
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -51,7 +175,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "keywords": "배달앱 부가세 신고, 배민 부가세신고내역, 요기요 부가세신고자료, 쿠팡이츠 부가세 신고자료, 바로결제 만나서결제, 배민만나서결제, 중개이용료 매입세액, 결제정산수수료, 배달비 매출, 배민부담금액, 사장님 부담 할인, 정산 주기 3영업일 4영업일 5영업일, 쿠팡이츠 출금 신청, 홈택스 판매대행자료, 판매 결제대행 매출자료, 기타 정규영수증 외 매출",
       "articleSection": "요식업 세무 준비",
       "datePublished": "2026-12-17",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -77,7 +201,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "배달앱 부가세 신고를 통장 정산금으로 하면 왜 안 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "통장에 들어온 정산금은 중개이용료와 결제수수료와 배달비가 빠진 뒤 금액이고, 만나서결제 주문은 아예 들어오지도 않습니다. 그 금액으로 신고하면 매출이 그만큼 작아지고, 동시에 수수료 세금계산서로 매입세액까지 공제받아 같은 수수료가 두 번 빠집니다. 배민 안내도 정산을 매출에서 차감금액을 빼고 조정을 반영한 금액이라고 설명합니다. 신고는 세 사장님 사이트의 부가세 신고자료 매출로 잡고, 통장은 대조용으로만 씁니다."
+            "text": "통장에 들어온 정산금은 중개이용료·결제수수료·배달비가 빠진 뒤 금액이고, 만나서결제 주문은 아예 들어오지 않습니다. 그 금액으로 신고하면 매출이 그만큼 작아지고, 동시에 수수료 세금계산서로 매입세액까지 공제받아 같은 수수료가 두 번 빠집니다. 배민 안내도 정산을 매출에서 차감금액을 빼고 조정을 반영한 금액으로 설명합니다. 신고는 부가세 신고자료 매출로 잡고, 통장은 대조용으로만 씁니다."
           }
         },
         {
@@ -85,15 +209,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "배민·요기요·쿠팡이츠 부가세 신고자료는 어디서 받나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "배민은 배민셀프서비스의 부가세신고내역에서 기간을 잡고 만나서결제 같이 보기 필터를 켠 뒤 부가세신고 자료 받기로 이메일이나 팩스로 받습니다. 요기요는 사장님사이트 셀프서비스의 정산/세금에서 부가세신고자료를 열어 조회하고 자료 보내기나 다운로드를 씁니다. 쿠팡이츠는 사장님 포털의 부가세 신고자료에서 스토어와 기간을 골라 조회 내역 받기로 파일을 받습니다. 요기요와 쿠팡이츠는 세무대리인에게 직접 보내지 않으므로 사장님이 내려받아 전달합니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "세 앱 금액을 그냥 더하면 왜 안 맞나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "같은 주문이 여러 자료에 걸쳐 보이기 때문입니다. 만나서 카드결제는 가게 단말기 명의에 따라 홈택스 카드매출에 이미 잡혀 있고, 배민 현금매출은 홈택스 현금영수증에 이미 있습니다. 앱 카드매출은 플랫폼 명의라 홈택스에 없고, 기타매출은 어디에도 자동으로 올라가지 않습니다. 그래서 세 앱 자료의 합계를 그대로 더하면 중복이 생기고, 반대로 현금영수증이 발행되지 않은 만나서 현금은 아무 데도 없어 누락됩니다."
+            "text": "배민은 배민셀프서비스의 부가세신고내역에서 기간을 잡고 만나서결제 같이 보기 필터를 켠 뒤 이메일이나 팩스로 받습니다. 요기요는 사장님사이트 셀프서비스의 정산/세금에서 부가세신고자료를 조회해 보내거나 내려받습니다. 쿠팡이츠는 사장님 포털의 부가세 신고자료에서 스토어와 기간을 골라 받습니다. 요기요와 쿠팡이츠는 세무대리인에게 직접 보내지 않으므로 사장님이 내려받아 전달합니다. 요기요는 One ID로 로그인해야 하고 직원 계정으로는 받을 수 없습니다."
           }
         },
         {
@@ -101,23 +217,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "만나서결제 매출은 어떻게 신고하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "배민은 조회 필터에서 만나서결제 같이 보기를 켜야 자료에 나옵니다. 이 중 카드결제는 사장님 명의 단말기로 승인됐다면 홈택스 카드매출에 이미 잡혀 있으니 또 더하지 않고, 배달대행사 명의 단말기라면 홈택스에서 보이지 않아 따로 확인해야 합니다. 현금결제는 사장님 명의로 현금영수증이 발행된 건만 홈택스에 있고, 발행되지 않은 건은 주문내역에서 직접 집계해 신고합니다. 쿠팡이츠는 만나서결제 자체가 없습니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "배달앱 수수료 세금계산서는 언제 어디서 받나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "배민은 부가세신고내역의 매입 상세와 홈택스 전자세금계산서 매입 조회에서 확인합니다. 요기요는 이전 달 세금계산서를 다음 달 10일까지 발행해 11일까지 전송하므로 11일 이후 홈택스에서 조회되고, 사장님사이트 부가세신고자료의 매입 자료에도 보입니다. 쿠팡이츠는 사장님 포털의 매입 세금계산서에서 다음 달 초 2~5영업일에 조회되고 수수료와 광고비가 각각 발행됩니다. 세 곳 모두 사업자번호가 내 가게로 찍혔는지 확인하세요."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "수수료 세금계산서 금액과 정산에서 빠진 수수료가 조금 다릅니다.",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "정산은 주문일과 회차 기준, 계산서는 월 기준이라 지급 후 취소나 반품이 있으면 그 달에 맞지 않습니다. 쿠팡이츠는 수수료 계산서에 전월 상생 요금제 환급액이 차감돼 나오고, 요기요는 매입 자료에 마이너스 줄이 붙을 수 있습니다. 몇백 원 수준이면 단수 차이로 보고, 금액이 크면 취소와 반품 처리일, 환급 반영월, 계산서의 마이너스 줄을 먼저 확인하세요."
+            "text": "배민은 조회 필터에서 만나서결제 같이 보기를 켜야 자료에 나옵니다. 이 중 카드결제는 사장님 명의 단말기로 승인됐다면 홈택스 카드매출에 이미 있으니 또 더하지 않고, 배달대행사 명의 단말기라면 홈택스에서 보이지 않아 따로 확인합니다. 현금결제는 사장님 명의로 현금영수증이 발행된 건만 홈택스에 있고, 발행되지 않은 건은 주문내역에서 직접 집계해 신고합니다. 쿠팡이츠는 만나서결제 자체가 없습니다. 배민 조회에서는 만나서결제 같이 보기 필터를 반드시 켜세요."
           }
         },
         {
@@ -125,7 +225,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "앱이 부담한 할인쿠폰은 매출에 넣나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "자료에 따라 이미 빠져 있습니다. 배민은 배민이 부담한 쿠폰과 포인트 즉시할인을 2024년 4월 1일 주문부터 배민부담금액으로 매출과 매입 자료에서 차감해 제외하고, 2025년 5월 1일부터는 프랜차이즈 브랜드 쿠폰 중 가맹점주 부담분도 매출에서 뺍니다. 쿠팡이츠는 쿠팡이 부담한 할인을 기타 매출에 넣고, 상점 부담 할인은 신고에서 제외합니다. 요기요는 2023년 4월부터 요기요 부담 할인을 매출과 매입 자료에서 제외합니다. 내가 부담한 할인은 매출금액에서 빠진 에누리이고 수수료 부과 대상에서도 빠집니다."
+            "text": "자료에 따라 이미 빠져 있습니다. 배민은 배민이 부담한 쿠폰과 포인트 즉시할인을 2024년 4월 1일 주문부터 배민부담금액으로 매출과 매입 자료에서 차감해 제외하고, 2025년 5월 1일부터는 프랜차이즈 브랜드 쿠폰 중 가맹점주 부담분도 매출에서 뺍니다. 쿠팡이츠는 쿠팡이 부담한 할인을 기타 매출에 넣고, 상점 부담 할인은 신고에서 제외합니다. 요기요는 2023년 4월부터 요기요 부담 할인을 매출과 매입 자료에서 제외합니다. 내가 부담한 할인은 매출금액에서 빠진 에누리이고 수수료 부과 대상에서도 빠집니다. 할인을 대조표에서 한 번 더 빼면 매출이 두 번 줄어듭니다."
           }
         },
         {
@@ -133,23 +233,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "고객이 낸 배달비도 제 매출인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "누가 배달팁을 정하고 배달 책임을 지는지에 따라 갈립니다. 가게배달은 사장님이 고객 부담 배달팁을 직접 설정하므로 그 금액이 사장님 매출에 포함되고, 배달대행사에 낸 배달비는 대행사 세금계산서로 매입 처리합니다. 배민배달과 쿠팡이츠 배달은 고객 부담 배달비가 플랫폼 매출이라 사장님 매출에 들어가지 않고, 사장님이 부담한 배달비는 중개이용료와 함께 플랫폼 수수료에 포함됩니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "쿠팡이츠 정산금이 통장에 안 보입니다.",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "쿠팡이츠는 매출일부터 4영업일 뒤 정산 예정 금액이 출금 가능 금액으로 바뀌고, 사장님이 사장님 포털의 정산 관리에서 출금을 신청해야 입금됩니다. 출금 버튼이 안 보이면 고객확인 절차 승인 여부를 확인하고, 밤 11시부터 새벽 1시까지는 은행 점검으로 인출이 제한될 수 있습니다. 정산서에는 있는데 통장에 없는 돈의 가장 흔한 정체가 출금 신청 전 금액입니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "요기요·쿠팡이츠가 세무대리인에게 자료를 안 준다고 합니다.",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "두 곳 모두 개인정보 보호를 이유로 계약 당사자인 사장님에게만 자료를 제공합니다. 요기요는 One ID로 로그인해야 내려받을 수 있고 직원 계정으로는 안 됩니다. 쿠팡이츠도 사장님이 직접 내려받아 전달해야 합니다. 배민은 부가세신고 자료 받기에서 받는 사람 이메일을 직접 입력할 수 있어 세무대리인 주소로 바로 보낼 수 있습니다. 세 곳 모두 아이디와 비밀번호는 대신 받지 않습니다."
+            "text": "누가 배달팁을 정하고 배달 책임을 지는지에 따라 갈립니다. 가게배달은 사장님이 고객 부담 배달팁을 직접 설정하므로 그 금액이 사장님 매출에 포함되고, 배달대행사에 낸 배달비는 대행사 세금계산서로 매입 처리합니다. 배민배달과 쿠팡이츠 배달은 고객 부담 배달비가 플랫폼 매출이라 사장님 매출에 들어가지 않고, 사장님이 부담한 배달비는 중개이용료와 함께 플랫폼 수수료에 포함됩니다. 배달비 2,000원·음식값 2만 원이면 가게배달 매출은 22,000원, 플랫폼 배달은 20,000원입니다."
           }
         },
         {
@@ -157,7 +241,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "12월에 팔았는데 1월에 입금되면 어느 신고에 들어가나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "매출은 돈이 들어온 날이 아니라 주문하고 배달한 날이 속한 과세기간으로 신고합니다. 12월 29일 주문은 1월에 입금돼도 2026년 2기 신고 대상입니다. 반대로 11월 말 주문이 12월에 입금됐다면 12월 통장에 찍혀도 11월 매출입니다. 그래서 통장과 부가세 신고자료를 같은 달로 놓고 비교하면 반드시 어긋나며, 경계에 걸친 주문은 주문번호 목록으로 남겨 두는 편이 안전합니다."
+            "text": "매출은 돈이 들어온 날이 아니라 주문하고 배달한 날이 속한 과세기간으로 신고합니다. 12월 29일 주문은 1월에 입금돼도 2026년 2기 신고 대상입니다. 반대로 11월 말 주문이 12월에 입금됐다면 12월 통장에 찍혀도 11월 매출입니다. 그래서 통장과 부가세 신고자료를 같은 달로 놓고 비교하면 반드시 어긋나며, 경계에 걸친 주문은 주문번호 목록으로 남겨 두는 편이 안전합니다. 2026년 2기 확정신고기한은 2027년 1월 25일입니다."
           }
         }
       ]
@@ -212,20 +296,15 @@ pre{white-space:pre-wrap;word-break:break-word}
   <div class="wrap">
     <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>배달앱 부가세 매출 vs 정산금</div>
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 요식업 세무 준비</div>
-    <h1>배달앱 부가세,<br class="m"> 통장과 계산서가 <br class="m">왜 셋 다 다른가</h1>
+    <h1>배달앱 부가세,<br class="m"> 통장과 계산서가<br class="m"> 왜 셋 다 다른가</h1>
     <p class="lead">
-      부가세 신고자료에는 23,210,000원, 11월 통장에는 18,410,000원,
-      세 앱 수수료 세금계산서에는 2,420,000원이 찍혀 있습니다. 같은 달, 같은 가게의 숫자입니다.
+      부가세 신고자료에는 23,210,000원, 11월 통장에는 18,410,000원, 세 앱 수수료 세금계산서에는 2,420,000원이 찍혀 있습니다. 같은 달, 같은 가게의 숫자입니다.
       계산이 틀린 것이 아니라 <b>결제가 어디서 끝났는지</b>, <b>무엇이 빠졌는지</b>, <b>며칠 뒤에 들어오는지</b>가 다릅니다.
-      이 글은 <b>세 숫자의 정체 → 세 사장님 사이트 → 결제수단 → 4가지 차이 → 홈택스 칸 → 검산</b> 순서로,
-      1월 25일 신고 전에 <b>설명할 수 있는 차액</b>으로 만드는 방법을 정리했습니다.
-      세 앱의 공개 안내와 법령으로 확인했고, 예시 금액은 전부 가상입니다.
+      세 숫자의 정체부터 홈택스 칸·검산까지, 1월 25일 신고 전에 <b>설명할 수 있는 차액</b>으로 만드는 순서입니다. 예시 금액은 전부 가상입니다.
     </p>
     <div class="meta">
-      <span>✓ 배민·요기요·쿠팡이츠 공개 안내 확인 (2026-12-17)</span>
-      <span>✓ 부가세법 제29조·제75조 확인</span>
-      <span>✓ 네 번의 검산이 0원으로 닫히는 예시</span>
-      <span>✓ 읽는 데 약 12분</span>
+      <span>✓ 배민·요기요·쿠팡이츠 공개 안내·부가세법 §29·§75 2026-12-17 확인 · 수수료는 매출이 아니라 매입 · 예시 금액 전부 가상</span>
+      <span>✓ 가상 검산 23,210,000 − 18,410,000 = 4,800,000 · 수수료 매입세액 220,000 → 납부세액 1,890,000 · 읽는 데 약 5분</span>
     </div>
   </div>
 </header>
@@ -241,440 +320,315 @@ pre{white-space:pre-wrap;word-break:break-word}
     </div>
 
     <p class="lead-in">
-      이 글의 근거는 ① 배민외식업광장·요기요 사장님포털·쿠팡이츠 사장님 포털에 공개된 안내와 요금제·정산 정책 ② 그 안내문을 인용한 2차 정리(어디까지가 인용인지 본문에 표시)
-      ③ 부가가치세법 조문과 국세청 기한입니다. 화면 이름과 메뉴 위치는 개편으로 바뀔 수 있으니, 실제로는 <b>내 사장님 사이트</b>를 기준으로 읽어 주세요.
-      이 글은 <b>세무·회계·법률 자문이 아니고, 신고서를 대신 써 드리는 글도 아닙니다.</b>
-      금액·날짜 예시는 설명을 위한 가상 값입니다.
+      이 글의 근거는 ① 배민외식업광장·요기요 사장님포털·쿠팡이츠 사장님 포털에 공개된 안내와 요금제·정산 정책 ② 그 안내문을 인용한 2차 정리(어디까지가 인용인지 본문에 표시) ③ 부가가치세법 조문과 국세청 기한입니다.
+      화면 이름과 메뉴 위치는 개편으로 바뀔 수 있으니 실제로는 <b>내 사장님 사이트</b>를 기준으로 읽어 주세요. 이 글은 <b>세무·회계·법률 자문이 아니고, 신고서를 대신 써 드리는 글도 아닙니다.</b> 금액·날짜 예시는 설명을 위한 가상 값입니다.
     </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 배달앱 부가세, 먼저 확인할 숫자 4개</div>
+      <div class="vgrid v4">
+        <div class="vcard"><span class="badge">① 신고 기준</span><div class="vv">1개</div><div class="vs">주문·배달일 = 부가세 신고자료의 매출</div></div>
+        <div class="vcard"><span class="badge">② 차이의 갈래</span><div class="vv">4가지</div><div class="vs">결제수단 · 수수료/배달비 · 할인 · 정산 주기</div></div>
+        <div class="vcard"><span class="badge">③ 정산 주기</span><div class="vv">3·4·5영업일</div><div class="vs">배민 3 · 쿠팡이츠 4(출금 신청) · 요기요 5</div></div>
+        <div class="vcard"><span class="badge">④ 내려받을 곳</span><div class="vv">3곳</div><div class="vs">배민셀프서비스 · 요기요 정산/세금 · 쿠팡이츠 포털</div></div>
+      </div>
+    </div>
 
     <div class="tip">
       <b>결론 3줄</b>
-      ① 부가세 신고는 <strong>통장 입금액이 아니라 「부가세 신고자료」의 매출</strong>로 합니다. 배민 안내도 정산을 “매출 + 배민지원금 − 비용 및 차감 ± 조정 − 부가세 = 입금금액”으로 설명합니다.<br>
-      ② 차이는 네 갈래뿐입니다 — <strong>결제수단(바로결제·만나서결제) / 중개이용료·결제수수료·배달비·광고비 / 앱 부담 할인과 내 부담 할인 / 3·4·5영업일 정산 주기와 월말 이월</strong>. 하나씩 지우면 남는 차액은 대개 0원이 됩니다.<br>
-      ③ 수수료는 <strong>매출에서 빼지 않고</strong>, 플랫폼이 발행한 <strong>매입 세금계산서</strong>로 <strong>매입세액 공제</strong>합니다. 정산금으로 매출 잡고 수수료까지 공제하면 같은 돈을 두 번 빼게 됩니다.
+      <ul class="three">
+        <li>① 부가세 신고는 통장 입금액이 아니라 「부가세 신고자료」의 매출로 합니다. 배민 안내도 정산을 “매출 + 배민지원금 − 비용 및 차감 ± 조정 − 부가세 = 입금금액”으로 설명합니다.</li>
+        <li>② 차이는 네 갈래뿐입니다 — 결제수단(바로결제·만나서결제) / 중개이용료·결제수수료·배달비·광고비 / 앱 부담 할인과 내 부담 할인 / 3·4·5영업일 정산 주기와 월말 이월. 하나씩 지우면 남는 차액은 대개 0원이 됩니다.</li>
+        <li>③ 수수료는 매출에서 빼지 않고, 플랫폼이 발행한 매입 세금계산서로 매입세액 공제합니다. 정산금으로 매출 잡고 수수료까지 공제하면 같은 돈을 두 번 빼게 됩니다.</li>
+      </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#three">1. 세 숫자가 다릅니다 — 부가세 신고자료 · 통장 · 수수료 세금계산서</a></li>
-      <li><a href="#where">2. 세 사장님 사이트 — 어디서 무엇을 내려받나</a></li>
-      <li><a href="#pay">3. 결제수단 — 매출엔 있는데 통장엔 없는 돈</a></li>
-      <li><a href="#fee">4. 수수료·배달비·광고비 — 매출은 총액, 수수료는 매입</a></li>
-      <li><a href="#coupon">5. 할인·쿠폰 — 앱이 부담한 할인과 내가 부담한 할인</a></li>
-      <li><a href="#round">6. 정산 주기 — 3·4·5영업일, 그리고 월말에서 익월 초</a></li>
-      <li><a href="#nts">7. 홈택스 칸과 판매대행자료 — 중복 신고 방지</a></li>
-      <li><a href="#sheet">8. 대조표 1장 — 차액을 원인별로 닫는 수식</a></li>
-      <li><a href="#example">9. 가상 예시 — 네 번의 검산이 0원으로 닫히는 한 달</a></li>
-      <li><a href="#boundary">10. 12월 결산 — 연말 경계에서 어긋나는 자리 7곳</a></li>
-      <li><a href="#mistake">11. 자주 하는 실수 6가지</a></li>
-      <li><a href="#free">12. 오늘 10분 — 무료로 확인하는 순서</a></li>
-      <li><a href="#faq">13. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#three">1 세 숫자가 다름</a></li>
+      <li><a href="#where">2 사장님 사이트 3곳</a></li>
+      <li><a href="#pay">3 결제수단</a></li>
+      <li><a href="#fee">4 수수료·배달비·광고비</a></li>
+      <li><a href="#coupon">5 할인·쿠폰</a></li>
+      <li><a href="#round">6 정산 주기</a></li>
+      <li><a href="#nts">7 홈택스·판매대행</a></li>
+      <li><a href="#sheet">8 대조표 1장</a></li>
+      <li><a href="#example">9 가상 예시</a></li>
+      <li><a href="#boundary">10 12월 결산</a></li>
+      <li><a href="#mistake">11 자주 하는 실수 6가지</a></li>
+      <li><a href="#free">12 오늘 10분</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#source">근거 자료</a></li>
     </ul>
 
     <h2 id="three">1. 세 숫자가 다릅니다 — 부가세 신고자료 · 통장 · 수수료 세금계산서</h2>
-    <p>
-      “정산금이 매출이 아니다”까지는 대부분 알고 있습니다. 그런데 신고 직전에 사장님 사이트를 열면 숫자가 <b>셋</b>입니다.
-      부가세 신고자료, 통장, 매입 세금계산서. 셋은 같은 거래를 서로 다른 자리에서 자른 결과이고, <b>비교 대상이 다릅니다</b>.
-      먼저 무엇을 무엇과 비교하는지 정리합니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>자료 · 기준일</th><th>담고 있는 것</th><th>쓰는 용도</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>부가세 신고자료</b><br><span class="small">배민 부가세신고내역 · 요기요 부가세신고자료 · 쿠팡이츠 부가세 신고자료<br>기준일: <b>주문·배달일</b></span></td>
-            <td>손님이 결제한 금액(부가세 포함)을 <b>카드·현금영수증·기타</b>로 나눈 표. 만나서결제는 따로 표시되고, 쿠팡이츠는 판매 열과 환불 열이 분리</td>
-            <td><b>신고 매출의 기준.</b> 1기·2기로 잘라 내려받음</td>
-          </tr>
-          <tr>
-            <td><b>정산내역·통장 입금</b><br><span class="small">배민 정산내역 · 요기요 정산내역 · 쿠팡이츠 정산 관리<br>기준일: <b>입금일</b></span></td>
-            <td>수수료와 차감이 <b>빠진 뒤</b> 실제 들어온 돈. 배민배달·가게배달·픽업이 한 줄에 섞이고, 만나서결제는 들어오지 않음</td>
-            <td>현금 흐름 확인. 매출로 쓰면 안 됨</td>
-          </tr>
-          <tr>
-            <td><b>매입 세금계산서</b><br><span class="small">배민 매입 상세 · 요기요 매입 자료 · 쿠팡이츠 매입 세금계산서<br>시점: <b>월 단위</b> 발행</span></td>
-            <td><b>중개이용료 + 결제(대행)수수료 + 사장님 부담 배달비</b>(VAT 포함). 광고비는 대개 별도 계산서, 가게배달 대행비는 대행사 발행</td>
-            <td><b>매입세액 공제</b> 근거. 매출 자료가 아님</td>
-          </tr>
-          <tr>
-            <td><b>홈택스 판매(결제)대행 자료</b><br><span class="small">신용카드·현금영수증·판매대행 매출자료<br>기준일: 결제 기준 <span class="tag">2차</span><br>제출: 분기 말일 다음 달 15일까지</span></td>
-            <td>플랫폼이 국세청에 제출한 명세(부가세법 제75조). 실제 고객 결제액 기준이라 쿠폰 등이 빠져 있음</td>
-            <td>대조. 그대로 더하면 같은 주문이 두 번 잡힘</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>“정산금이 매출이 아니다”까지는 대부분 압니다. 그런데 사장님 사이트를 열면 숫자가 셋입니다. 부가세 신고자료, 통장, 매입 세금계산서 — 같은 거래를 서로 다른 자리에서 자른 결과이고, 비교 대상이 다릅니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 세 숫자가 다릅니다 — 무엇을 무엇과 비교하나</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:48%"><col style="width:28%"></colgroup>
+          <thead><tr><th>자료 · 기준일</th><th>담고 있는 것</th><th>쓰는 용도</th></tr></thead>
+          <tbody>
+            <tr><td><b>부가세 신고자료</b><br><span class="small">배민 부가세신고내역 · 요기요 부가세신고자료 · 쿠팡이츠 부가세 신고자료 / 기준일: 주문·배달일</span></td><td>손님이 결제한 금액(부가세 포함)을 카드·현금영수증·기타로 나눈 표. 만나서결제는 따로 표시되고, 쿠팡이츠는 판매 열과 환불 열이 분리</td><td>신고 매출의 기준. 1기·2기로 잘라 내려받음</td></tr>
+            <tr><td><b>정산내역·통장 입금</b><br><span class="small">배민 정산내역 · 요기요 정산내역 · 쿠팡이츠 정산 관리 / 기준일: 입금일</span></td><td>수수료와 차감이 빠진 뒤 실제 들어온 돈. 배민배달·가게배달·픽업이 한 줄에 섞이고, 만나서결제는 들어오지 않음</td><td>현금 흐름 확인. 매출로 쓰면 안 됨</td></tr>
+            <tr><td><b>매입 세금계산서</b><br><span class="small">배민 매입 상세 · 요기요 매입 자료 · 쿠팡이츠 매입 세금계산서 / 시점: 월 단위 발행</span></td><td>중개이용료 + 결제(대행)수수료 + 사장님 부담 배달비(VAT 포함). 광고비는 대개 별도 계산서, 가게배달 대행비는 대행사 발행</td><td>매입세액 공제 근거. 매출 자료가 아님</td></tr>
+            <tr><td><b>홈택스 판매(결제)대행 자료</b><br><span class="small">신용카드·현금영수증·판매대행 매출자료 / 기준일: 결제 기준 / 2차 제출: 분기 말일 다음 달 15일까지</span></td><td>플랫폼이 국세청에 제출한 명세(부가세법 제75조). 실제 고객 결제액 기준이라 쿠폰 등이 빠져 있음</td><td>대조. 그대로 더하면 같은 주문이 두 번 잡힘</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">출처: 배민외식업광장 「부가세 신고자료 조회」, 요기요 사장님포털 「부가가치세 신고자료 확인」, 쿠팡이츠 사장님 포털, 부가가치세법 제75조</p>
     </div>
-    <div class="warn">
-      <b>세 자료를 더하지 마세요</b>
-      홈택스 카드 매출과 배달앱 신고자료에 <strong>같은 주문</strong>이 함께 보입니다. 화면별 합계를 그냥 더하면 그 주문이 두 번 들어갑니다.
-      신고 금액은 <strong>부가세 신고자료 한 곳</strong>에서 잡고, 나머지 둘은 “왜 다른지 설명하는 자료”로만 씁니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 세 자료를 더하지 마세요</div>
+      <div class="warn"><b>세 자료를 더하지 마세요</b>홈택스 카드 매출과 배달앱 신고자료에 같은 주문이 함께 보입니다. 화면별 합계를 그냥 더하면 그 주문이 두 번 들어갑니다. 신고 금액은 <b>부가세 신고자료 한 곳</b>에서 잡고, 나머지 둘은 “왜 다른지 설명하는 자료”로만 씁니다.</div>
     </div>
-    <div class="note">
-      <b>“만나서결제 같이 보기”를 켜야 보입니다</b>
-      배민 부가세신고내역은 기본 조회에서 <strong>바로결제</strong>만 나옵니다. 필터에서 <strong>만나서결제 같이 보기</strong>를 켜지 않으면
-      현장 결제 주문이 통째로 빠져 <strong>매출이 작아집니다</strong>(배민 공식 안내). 반대로 이 금액은 통장에 들어오지 않으므로,
-      매출에는 들어가고 정산에는 없는 돈이 됩니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> ‘만나서결제 같이 보기’를 켜야 보입니다</div>
+      <div class="note"><b>‘만나서결제 같이 보기’를 켜야 보입니다</b>배민 부가세신고내역은 기본 조회에서 바로결제만 나옵니다. 필터에서 <b>만나서결제 같이 보기</b>를 켜지 않으면 현장 결제 주문이 통째로 빠져 매출이 작아집니다(배민 공식 안내). 반대로 이 금액은 통장에 들어오지 않으므로, 매출에는 들어가고 정산에는 없는 돈이 됩니다.</div>
     </div>
+    <p>홈택스 카드 매출과 배달앱 신고자료에는 같은 주문이 함께 보입니다. 신고 금액은 부가세 신고자료 한 곳에서 잡고, 통장과 세금계산서는 차이를 설명하는 자료로만 씁니다. 배민 안내도 정산을 “매출 + 배민지원금 − 비용 및 차감 ± 조정 − 부가세 = 입금금액”으로 설명합니다.</p>
 
     <h2 id="where">2. 세 사장님 사이트 — 어디서 무엇을 내려받나</h2>
-    <p>
-      준비물은 새 프로그램이 아니라 <b>세 사이트에서 받은 파일</b>입니다. 같은 과세기간, 같은 기준일로 맞춰 내려받는 것이 핵심입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>앱</th><th>경로</th><th>받는 것 · 시점</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>배민</b><br><span class="small">ceo.baemin.com</span></td>
-            <td><b>배민셀프서비스 → 부가세신고내역</b><br>기간(일·월·분기·직접) → 필터(바로결제 / 만나서결제 같이 보기) → <b>부가세신고 자료 받기</b>(이메일·팩스)</td>
-            <td>매출·매입 <b>요약</b>과 <b>상세</b>를 골라 받음. 이메일 엑셀은 암호화(일반·간이 생년월일 앞 6자리 / 법인 법인등록번호 뒤 7자리)</td>
-          </tr>
-          <tr>
-            <td><b>요기요</b><br><span class="small">partner.yogiyo.co.kr</span></td>
-            <td>사장님사이트 → <b>셀프서비스 → 정산/세금 → 부가세신고자료</b><br>기간·사업자번호 → 조회 → <b>자료 보내기</b>(팩스·메일)·<b>다운로드</b></td>
-            <td><b>매출 자료는 다음 달 1일, 매입 자료는 다음 달 5영업일</b>부터. <b>One ID 로그인 필수</b>(직원 계정 불가)</td>
-          </tr>
-          <tr>
-            <td><b>쿠팡이츠</b><br><span class="small">store.coupangeats.com</span></td>
-            <td>사장님 포털 → <b>부가세 신고자료</b> → 스토어·기간(분기·반기 또는 월) → 조회 → <b>조회 내역 받기</b></td>
-            <td><b>이번 달 자료는 다음 달 5일부터</b>, 조회는 <b>최대 3개월</b>. 화면 이름에 <b>(참고용)</b>이 붙어 있음</td>
-          </tr>
-          <tr>
-            <td><b>매입 세금계산서</b></td>
-            <td>배민: 부가세신고내역 매입 상세·홈택스<br>요기요: 부가세신고자료의 매입 자료<br>쿠팡이츠: <b>매입 세금계산서</b> 메뉴</td>
-            <td>요기요는 <b>다음 달 10일까지 발행·11일 전송</b>, 쿠팡이츠는 <b>다음 달 초 2~5영업일</b>. 배민은 매입 상세에 찍힌 발행일 기준 <span class="tag">2차</span></td>
-          </tr>
-        </tbody>
-      </table>
+    <p>준비물은 새 프로그램이 아니라 세 사이트에서 받은 파일입니다. 같은 과세기간, 같은 기준일로 맞춰 내려받는 것이 핵심입니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 세 사장님 사이트 — 어디서 무엇을 내려받나</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:17%"><col style="width:47%"><col style="width:36%"></colgroup>
+          <thead><tr><th>앱</th><th>경로</th><th>받는 것 · 시점</th></tr></thead>
+          <tbody>
+            <tr><td><span class="plat l">배민</span><br><span class="small">ceo.baemin.com</span></td><td>배민셀프서비스 → 부가세신고내역 기간(일·월·분기·직접) → 필터(바로결제 / 만나서결제 같이 보기) → 부가세신고 자료 받기(이메일·팩스)</td><td>매출·매입 요약과 상세를 골라 받음. 이메일 엑셀은 암호화(일반·간이 생년월일 앞 6자리 / 법인 법인등록번호 뒤 7자리)</td></tr>
+            <tr><td><span class="plat f">요기요</span><br><span class="small">partner.yogiyo.co.kr</span></td><td>사장님사이트 → 셀프서비스 → 정산/세금 → 부가세신고자료 기간·사업자번호 → 조회 → 자료 보내기(팩스·메일)·다운로드</td><td>매출 자료는 다음 달 1일, 매입 자료는 다음 달 5영업일부터. One ID 로그인 필수(직원 계정 불가)</td></tr>
+            <tr><td><span class="plat n">쿠팡이츠</span><br><span class="small">store.coupangeats.com</span></td><td>사장님 포털 → 부가세 신고자료 → 스토어·기간(분기·반기 또는 월) → 조회 → 조회 내역 받기</td><td>이번 달 자료는 다음 달 5일부터, 조회는 최대 3개월. 화면 이름에 (참고용)이 붙어 있음</td></tr>
+            <tr><td><b>매입 세금계산서</b></td><td>배민: 부가세신고내역 매입 상세·홈택스 / 요기요: 부가세신고자료의 매입 자료 / 쿠팡이츠: 매입 세금계산서 메뉴</td><td>요기요는 다음 달 10일까지 발행·11일 전송, 쿠팡이츠는 다음 달 초 2~5영업일. 배민은 매입 상세에 찍힌 발행일 기준 2차</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      과세기간이 6개월이라 한 번에 안 나오는 화면이 있습니다. 쿠팡이츠는 조회가 3개월 단위라 <b>1~3월·4~6월</b>처럼 나눠 받고,
-      배민·요기요도 기간 상한이 걸려 있으면 월·분기로 나눠 받습니다. 파일 이름에
-      <code>부가세신고자료_2026-2기_배민_매출</code>처럼 <strong>앱·기간·자료 종류</strong>를 남겨 두면 다음 신고 때 같은 자리를 다시 찾지 않습니다.
-    </p>
-    <div class="warn">
-      <b>요기요·쿠팡이츠는 세무대리인에게 자료를 보내지 않습니다</b>
-      두 곳 모두 개인정보 보호를 이유로 <strong>계약 당사자인 사장님에게만</strong> 자료를 제공합니다.
-      요기요는 <strong>One ID</strong>, 쿠팡이츠는 <strong>사장님 계정</strong>으로 사장님이 직접 내려받아 전달해야 합니다.
-      배민은 받는 사람 이메일을 직접 입력할 수 있어 세무대리인 주소로 바로 보낼 수 있습니다.
-      세 곳 모두 <strong>아이디·비밀번호·인증번호는 대신 받지 않습니다</strong>.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 요기요·쿠팡이츠는 세무대리인에게 자료를 보내지 않습니다</div>
+      <div class="warn"><b>요기요·쿠팡이츠는 세무대리인에게 자료를 보내지 않습니다</b>두 곳 모두 개인정보 보호를 이유로 계약 당사자인 사장님에게만 자료를 제공합니다. 요기요는 One ID, 쿠팡이츠는 사장님 계정으로 사장님이 직접 내려받아 전달해야 합니다. 배민은 받는 사람 이메일을 직접 입력할 수 있어 세무대리인 주소로 바로 보낼 수 있습니다. 세 곳 모두 아이디·비밀번호·인증번호는 대신 받지 않습니다.</div>
     </div>
-    <div class="note">
-      <b>“참고용”이라는 문구를 오해하지 않기</b>
-      쿠팡이츠 화면 이름에 붙은 <strong>(참고용)</strong>은 자료가 틀렸다는 뜻이 아니라, <strong>신고 주체가 사장님</strong>이라는 뜻입니다.
-      쿠팡이츠는 현금영수증 매출이 이미 국세청에 신고돼 있다며 <strong>신용카드와 기타 매출만 추가로 신고</strong>하라고 안내합니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> ‘참고용’이라는 문구를 오해하지 않기</div>
+      <div class="note"><b>‘참고용’이라는 문구를 오해하지 않기</b>쿠팡이츠 화면 이름에 붙은 (참고용)은 자료가 틀렸다는 뜻이 아니라, 신고 주체가 사장님이라는 뜻입니다. 쿠팡이츠는 현금영수증 매출이 이미 국세청에 신고돼 있다며 신용카드와 기타 매출만 추가로 신고하라고 안내합니다.</div>
     </div>
+    <p>과세기간이 6개월이라 한 번에 안 나오는 화면이 있습니다. 쿠팡이츠는 조회가 3개월 단위라 1~3월·4~6월처럼 나눠 받고, 배민·요기요도 기간 상한이 걸려 있으면 월·분기로 나눠 받습니다. 파일 이름에 <code>부가세신고자료_2026-2기_배민_매출</code>처럼 앱·기간·자료 종류를 남겨 두세요. 요기요·쿠팡이츠는 세무대리인이 대신 받을 수 없으니 사장님이 직접 내려받아 전달합니다.</p>
 
     <h2 id="pay">3. 결제수단 — 매출엔 있는데 통장엔 없는 돈</h2>
-    <p>
-      첫 번째 갈래는 <b>결제가 어디서 끝났는지</b>입니다. 같은 주문이라도 앱에서 결제되면 돈이 플랫폼을 거쳐 들어오고,
-      현장에서 결제되면 <b>통장을 거치지 않습니다</b>. 그런데 부가세 신고자료에는 둘 다 매출로 잡힙니다.
-    </p>
-    <div class="tablewrap" id="diff4">
-      <table>
-        <thead><tr><th>결제수단 · 배민 자료의 칸</th><th>통장</th><th>홈택스</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>바로결제 · 카드</b><br><span class="small">카드·간편결제 중 카드 → <b>카드매출</b></span></td>
-            <td>수수료 차감 후<br><b>들어옴</b></td>
-            <td><b>없음</b> — 우아한형제들 명의라 홈택스 카드매출에 안 보임</td>
-          </tr>
-          <tr>
-            <td><b>바로결제 · 현금영수증</b><br><span class="small">→ <b>현금매출</b></span></td>
-            <td>들어옴</td>
-            <td><b>있음</b>(대표자 명의) → <b>또 넣으면 두 번</b></td>
-          </tr>
-          <tr>
-            <td><b>포인트·쿠폰·휴대폰소액결제·상품권</b><br><span class="small">→ <b>기타매출</b></span></td>
-            <td>들어옴</td>
-            <td><b>없음</b> → <b>기타(정규영수증 외)</b>로 직접 신고</td>
-          </tr>
-          <tr>
-            <td><b>만나서결제 · 카드</b><br><span class="small">→ <b>배민만나서결제 카드</b></span></td>
-            <td><b>안 들어옴</b><br><span class="small">현장 결제</span></td>
-            <td>사장님 단말기면 <b>있음</b><br>대행사 단말기면 <b>없음</b></td>
-          </tr>
-          <tr>
-            <td><b>만나서결제 · 현금</b><br><span class="small">→ <b>배민만나서결제 현금</b></span></td>
-            <td><b>안 들어옴</b></td>
-            <td>현금영수증 발행분만 → <b>미발행분 직접 집계</b></td>
-          </tr>
-          <tr>
-            <td><b>간편결제</b> <span class="small">배민페이·카카오페이·네이버페이 등</span><br><span class="small">→ 카드매출로 묶임 <span class="tag">2차</span></span></td>
-            <td>들어옴</td>
-            <td>없음</td>
-          </tr>
-          <tr>
-            <td><b>지역화폐(지역사랑상품권)</b><br><span class="small">앱 결제가 아니라 <b>현장 단말 승인</b>으로 처리되는 경우가 많음 <span class="tag">확인 필요</span></span></td>
-            <td><b>안 들어옴</b><br><span class="small">현장 승인</span></td>
-            <td>단말 명의에 따라 갈림 <span class="tag">확인 필요</span></td>
-          </tr>
-        </tbody>
-      </table>
+    <p>첫 번째 갈래는 결제가 어디서 끝났는지입니다. 앱에서 결제되면 돈이 플랫폼을 거쳐 들어오고, 현장에서 결제되면 통장을 거치지 않습니다. 그런데 부가세 신고자료에는 둘 다 매출로 잡힙니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 결제수단 — 매출엔 있는데 통장엔 없는 돈 (배민 자료의 칸 기준)</div>
+      <div class="tablewrap" id="diff4">
+        <table class="compact fit">
+          <colgroup><col style="width:38%"><col style="width:24%"><col style="width:38%"></colgroup>
+          <thead><tr><th>결제수단 · 배민 자료의 칸</th><th>통장</th><th>홈택스</th></tr></thead>
+          <tbody>
+            <tr><td><b>바로결제 · 카드</b>(카드·간편결제 중 카드 → 카드매출)</td><td>수수료 차감 후 들어옴</td><td><span class="tag r">없음</span> — 우아한형제들 명의라 홈택스 카드매출에 안 보임</td></tr>
+            <tr><td><b>바로결제 · 현금영수증</b>(→ 현금매출)</td><td>들어옴</td><td><span class="tag">있음</span>(대표자 명의) → 또 넣으면 두 번</td></tr>
+            <tr><td><b>포인트·쿠폰·휴대폰소액결제·상품권</b>(→ 기타매출)</td><td>들어옴</td><td><span class="tag r">없음</span> → 기타(정규영수증 외)로 직접 신고</td></tr>
+            <tr><td><b>만나서결제 · 카드</b>(→ 배민만나서결제 카드)</td><td>안 들어옴(현장 결제)</td><td>사장님 단말기면 있음, 대행사 단말기면 없음</td></tr>
+            <tr><td><b>만나서결제 · 현금</b>(→ 배민만나서결제 현금)</td><td>안 들어옴</td><td>현금영수증 발행분만 → 미발행분 직접 집계</td></tr>
+            <tr><td><b>간편결제</b>(배민페이·카카오페이·네이버페이 등 → 카드매출로 묶임, 2차)</td><td>들어옴</td><td>없음</td></tr>
+            <tr><td><b>지역화폐</b>(지역사랑상품권 — 앱 결제가 아니라 현장 단말 승인으로 처리되는 경우가 많음, 확인 필요)</td><td>안 들어옴(현장 승인)</td><td>단말 명의에 따라 갈림, 확인 필요</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="small">
-      배민 안내 기준입니다. 쿠팡이츠는 <b>만나서결제가 없고</b>, 현금영수증은 자동 발행돼 이미 신고된 것으로 봅니다.
-      요기요는 <b>온라인 카드·현금영수증·기타</b>와 <b>현장 카드·현금</b>으로 나뉘고, 2026년 4월 28일부터 <b>온라인 현금영수증</b> 항목이 정산내역에 추가됐습니다.
-      배민페이머니(충전금)처럼 선불로 충전해 쓰는 결제는 내려받은 상세 파일의 <b>결제수단 열</b>에서 실제 칸을 확인하세요.
-    </p>
-    <div class="warn">
-      <b>만나서결제 카드를 더하면 두 번 냅니다</b>
-      사장님 명의 단말기로 승인된 만나서 카드결제는 <strong>이미 홈택스 카드매출</strong>에 있습니다.
-      배민 자료에 같이 보인다고 또 더하면 그 주문의 부가세를 두 번 내게 됩니다. 반대로 <strong>배달대행사 명의 단말기</strong>로 승인된 건은
-      홈택스에서 보이지 않으니 사장님이 직접 확인해 넣어야 합니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 결제수단 각주 — 앱마다 다른 칸</div>
+      <div class="note"><b>결제수단 각주 — 앱마다 다른 칸</b>배민 안내 기준입니다. 쿠팡이츠는 만나서결제가 없고, 현금영수증은 자동 발행돼 이미 신고된 것으로 봅니다. 요기요는 온라인 카드·현금영수증·기타와 현장 카드·현금으로 나뉘고, 2026년 4월 28일부터 온라인 현금영수증 항목이 정산내역에 추가됐습니다. 배민페이머니(충전금)처럼 선불로 충전해 쓰는 결제는 내려받은 상세 파일의 결제수단 열에서 실제 칸을 확인하세요.</div>
     </div>
-    <div class="note">
-      <b>0원·마이너스 정산 줄도 정상입니다</b>
-      만나서결제 주문은 플랫폼이 돈을 받지 않으므로 정산내역에 <strong>입금 0원</strong>으로 찍히고, 그 주문에 붙은 중개이용료만 차감으로 남을 수 있습니다.
-      이 줄은 매출 누락이 아니라 <strong>통장과 맞출 때 빼야 하는 줄</strong>입니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 만나서결제 카드를 더하면 두 번 냅니다</div>
+      <div class="warn"><b>만나서결제 카드를 더하면 두 번 냅니다</b>사장님 명의 단말기로 승인된 만나서 카드결제는 이미 홈택스 카드매출에 있습니다. 배민 자료에 같이 보인다고 또 더하면 그 주문의 부가세를 두 번 내게 됩니다. 반대로 배달대행사 명의 단말기로 승인된 건은 홈택스에서 보이지 않으니 사장님이 직접 확인해 넣어야 합니다.</div>
     </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 0원·마이너스 정산 줄도 정상입니다</div>
+      <div class="note"><b>0원·마이너스 정산 줄도 정상입니다</b>만나서결제 주문은 플랫폼이 돈을 받지 않으므로 정산내역에 입금 0원으로 찍히고, 그 주문에 붙은 중개이용료만 차감으로 남을 수 있습니다. 이 줄은 매출 누락이 아니라 통장과 맞출 때 빼야 하는 줄입니다.</div>
+    </div>
+    <p>만나서결제 카드는 단말기 명의부터 확인합니다. 사장님 명의 단말기분은 홈택스에 이미 있으니 빼고, 배달대행사 명의 단말기분만 직접 더합니다. 만나서 현금 중 현금영수증 미발행분은 어디에도 자동으로 올라가지 않아 주문내역에서 직접 집계합니다.</p>
 
     <h2 id="fee">4. 수수료·배달비·광고비 — 매출은 총액, 수수료는 매입</h2>
-    <p>
-      정산에서 빠지는 중개이용료는 <b>매출을 줄이는 항목이 아닙니다</b>. 내가 플랫폼에 지급한 <b>용역 대가</b>이고,
-      부가가치세법 제29조③이 “대금, 요금, <b>수수료</b>, 그 밖에 어떤 명목이든 상관없이 … 받는 금전적 가치 있는 모든 것”을
-      공급가액에 넣는다고 정합니다. 제29조⑤가 빼도록 정한 항목(에누리·환불 등)에 수수료는 없습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>하는 일</th><th>맞는 처리</th><th>틀린 처리</th></tr></thead>
-        <tbody>
-          <tr><td>매출 잡기</td><td>부가세 신고자료의 <b>수수료 포함 금액</b></td><td>통장 입금액 → 수수료·현장결제만큼 <b>매출 누락</b></td></tr>
-          <tr><td>수수료 부가세</td><td>플랫폼이 발행한 <b>매입 세금계산서</b>로 <b>매입세액 공제</b></td><td>정산금으로 매출 잡고 수수료도 공제 → <b>이중 차감</b></td></tr>
-          <tr><td>수수료 비용(소득세)</td><td>사업 경비로 별도 기록</td><td>매출에서 상계해 순액만 남김</td></tr>
-        </tbody>
-      </table>
+    <p>정산에서 빠지는 중개이용료는 매출을 줄이는 항목이 아닙니다. 내가 플랫폼에 지급한 용역 대가이고, 부가가치세법 제29조 제3항은 “대금, 요금, 수수료, 그 밖에 어떤 명목이든 상관없이 … 받는 금전적 가치 있는 모든 것”을 공급가액에 넣는다고 정합니다. 제29조 제5항이 빼도록 정한 항목(에누리·환불 등)에 수수료는 없습니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 수수료 — 맞는 처리 vs 틀린 처리</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+          <thead><tr><th>하는 일</th><th>맞는 처리</th><th>틀린 처리</th></tr></thead>
+          <tbody>
+            <tr><td><b>매출 잡기</b></td><td>부가세 신고자료의 수수료 포함 금액</td><td><span class="tag r">틀림</span> 통장 입금액 → 수수료·현장결제만큼 매출 누락</td></tr>
+            <tr><td><b>수수료 부가세</b></td><td>플랫폼이 발행한 매입 세금계산서로 매입세액 공제</td><td><span class="tag r">틀림</span> 정산금으로 매출 잡고 수수료도 공제 → 이중 차감</td></tr>
+            <tr><td><b>수수료 비용(소득세)</b></td><td>사업 경비로 별도 기록</td><td><span class="tag r">틀림</span> 매출에서 상계해 순액만 남김</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <h3>세 앱의 항목 이름은 다르고, 성격은 같습니다</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>성격</th><th>배민 · 요기요 · 쿠팡이츠</th></tr></thead>
-        <tbody>
-          <tr><td><b>주문 중개</b></td><td>배민 <b>중개이용료</b> · 요기요 <b>주문중개 이용료</b> · 쿠팡이츠 <b>중개이용료</b></td></tr>
-          <tr><td><b>결제 처리</b></td><td>배민 <b>결제정산수수료</b> · 요기요 <b>외부결제 이용료</b> · 쿠팡이츠 <b>결제대행사 수수료</b>(주문금액의 3%, VAT 별도)</td></tr>
-          <tr><td><b>플랫폼 배달</b></td><td>배민 <b>배민배달비</b> · 요기요 <b>요기배달 배달대행 이용료</b> · 쿠팡이츠 <b>배달비</b></td></tr>
-          <tr><td><b>내 부담 할인</b></td><td>배민 <b>고객할인비용</b>(할인·마케팅) · 요기요 <b>사장님 부담 할인</b> · 쿠팡이츠 <b>상점부담 쿠폰·즉시할인</b></td></tr>
-          <tr><td><b>광고</b></td><td>배민 <b>우리가게클릭</b> · 요기요 <b>광고 상품 이용 대금</b> · 쿠팡이츠 <b>광고비</b>(Product Ads)</td></tr>
-        </tbody>
-      </table>
+    <h3>4-1. 세 앱의 항목 이름은 다르고, 성격은 같습니다</h3>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 세 앱의 수수료·배달비·할인·광고 항목 이름</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:18%"><col style="width:82%"></colgroup>
+          <thead><tr><th>성격</th><th>배민 · 요기요 · 쿠팡이츠</th></tr></thead>
+          <tbody>
+            <tr><td><b>주문 중개</b></td><td><span class="plat l">배민</span> 중개이용료 · <span class="plat f">요기요</span> 주문중개 이용료 · <span class="plat n">쿠팡이츠</span> 중개이용료</td></tr>
+            <tr><td><b>결제 처리</b></td><td><span class="plat l">배민</span> 결제정산수수료 · <span class="plat f">요기요</span> 외부결제 이용료 · <span class="plat n">쿠팡이츠</span> 결제대행사 수수료(주문금액의 3%, VAT 별도)</td></tr>
+            <tr><td><b>플랫폼 배달</b></td><td><span class="plat l">배민</span> 배민배달비 · <span class="plat f">요기요</span> 요기배달 배달대행 이용료 · <span class="plat n">쿠팡이츠</span> 배달비</td></tr>
+            <tr><td><b>내 부담 할인</b></td><td><span class="plat l">배민</span> 고객할인비용(할인·마케팅) · <span class="plat f">요기요</span> 사장님 부담 할인 · <span class="plat n">쿠팡이츠</span> 상점부담 쿠폰·즉시할인</td></tr>
+            <tr><td><b>광고</b></td><td><span class="plat l">배민</span> 우리가게클릭 · <span class="plat f">요기요</span> 광고 상품 이용 대금 · <span class="plat n">쿠팡이츠</span> 광고비(Product Ads)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="small">
-      정산서에 적히는 이름을 옮긴 것입니다. 요율은 내 계약 화면에서 확인하세요. 공개된 기준만 적으면 —
-      배민 <b>가게배달·픽업 6.8%</b>, <b>배민배달 7.8%(매출 구간에 따라 2.0~7.8%)</b>이고 모두 <b>VAT 별도</b>이며,
-      쿠팡이츠 상생 요금제도 같은 4구간(<b>7.8 / 6.8 / 6.8 / 2.0%</b>)에 <b>사장님 부담 배달비 1,900~3,400원</b>입니다.
-      쿠팡이츠는 정산 때 1구간을 먼저 적용하고 <b>월 마감 후 실제 구간과의 차액을 환급</b>합니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 공개된 요율 기준(2026-12-17 확인)</div>
+      <div class="note"><b>공개된 요율 기준(2026-12-17 확인)</b>정산서에 적히는 이름을 옮긴 것입니다. 요율은 내 계약 화면에서 확인하세요. 공개된 기준만 적으면 — 배민 가게배달·픽업 6.8%, 배민배달 7.8%(매출 구간에 따라 2.0~7.8%)이고 모두 VAT 별도이며, 쿠팡이츠 상생 요금제도 같은 4구간(7.8 / 6.8 / 6.8 / 2.0%)에 사장님 부담 배달비 1,900~3,400원입니다. 쿠팡이츠는 정산 때 1구간을 먼저 적용하고 월 마감 후 실제 구간과의 차액을 환급합니다.</div>
+    </div>
 
-    <h3>배달비는 누구 매출이고, 누구 비용인가</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>배달 방식</th><th>고객이 낸 배달비</th><th>내가 낸 배달 비용 → 신고</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>가게배달</b><br><span class="small">직접 배달 또는 배달대행사</span></td>
-            <td><b>내 매출</b> — 내가 배달팁을 직접 설정</td>
-            <td>배달대행사에 지급 → <b>대행사 세금계산서</b>로 매입</td>
-          </tr>
-          <tr>
-            <td><b>배민배달</b></td>
-            <td><b>배민 매출</b> — 내 매출 아님</td>
-            <td>내 부담 배달비를 배민에 지급 → <b>배민 수수료 계산서</b>에 포함</td>
-          </tr>
-          <tr>
-            <td><b>쿠팡이츠 배달</b></td>
-            <td><b>쿠팡이츠 매출</b> — 내 매출 아님</td>
-            <td>사장님 부담 배달비를 쿠팡이츠에 지급 → <b>coupangeats 수수료</b>에 포함</td>
-          </tr>
-          <tr>
-            <td><b>요기배달</b></td>
-            <td><b>요기요 매출</b> — 내 매출 아님</td>
-            <td>요기배달 배달대행 이용료 → <b>이용료에 포함</b></td>
-          </tr>
-        </tbody>
-      </table>
+    <h3>4-2. 배달비는 누구 매출이고, 누구 비용인가</h3>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 배달비는 누구 매출이고, 누구 비용인가</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:36%"><col style="width:42%"></colgroup>
+          <thead><tr><th>배달 방식</th><th>고객이 낸 배달비</th><th>내가 낸 배달 비용 → 신고</th></tr></thead>
+          <tbody>
+            <tr><td><b>가게배달</b>(직접 배달 또는 배달대행사)</td><td><b>내 매출</b> — 내가 배달팁을 직접 설정</td><td>배달대행사에 지급 → 대행사 세금계산서로 매입</td></tr>
+            <tr><td><b>배민배달</b></td><td><b>배민 매출</b> — 내 매출 아님</td><td>내 부담 배달비를 배민에 지급 → 배민 수수료 계산서에 포함</td></tr>
+            <tr><td><b>쿠팡이츠 배달</b></td><td><b>쿠팡이츠 매출</b> — 내 매출 아님</td><td>사장님 부담 배달비를 쿠팡이츠에 지급 → coupangeats 수수료에 포함</td></tr>
+            <tr><td><b>요기배달</b></td><td><b>요기요 매출</b> — 내 매출 아님</td><td>요기배달 배달대행 이용료 → 이용료에 포함</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="note">
-      <b>같은 2만 원 주문인데 매출이 달라지는 이유</b>
-      손님이 배달비 2,000원을 내고 음식값이 2만 원이면, 가게배달은 <strong>22,000원</strong>이 내 매출이지만
-      배민배달·쿠팡이츠 배달은 <strong>20,000원</strong>만 내 매출입니다. 대신 가게배달은 대행사에 따로 돈을 내고,
-      플랫폼 배달은 그 배달비가 <strong>정산에서 이미 빠져</strong> 통장이 작아집니다. 통장만 보면 반대로 착각합니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 같은 2만 원 주문인데 매출이 달라지는 이유</div>
+      <div class="note"><b>같은 2만 원 주문인데 매출이 달라지는 이유</b>손님이 배달비 2,000원을 내고 음식값이 2만 원이면, 가게배달은 22,000원이 내 매출이지만 배민배달·쿠팡이츠 배달은 20,000원만 내 매출입니다. 대신 가게배달은 대행사에 따로 돈을 내고, 플랫폼 배달은 그 배달비가 정산에서 이미 빠져 통장이 작아집니다. 통장만 보면 반대로 착각합니다.</div>
     </div>
-    <div class="warn">
-      <b>광고비는 정산 차감과 별도 청구가 섞여 있습니다</b>
-      배민 <strong>우리가게클릭</strong>은 클릭 발생일부터 영업일 3일 후 <strong>과금</strong>되어 정산에서 차감되고, 매입 자료의 ‘우리가게클릭 광고이용료’에 잡힙니다.
-      <strong>배민애즈</strong> 광고는 매월 1일~말일 집행분을 <strong>다음 달 3영업일까지 세금계산서로 청구</strong>(증빙일자 = 정산월 말일)합니다.
-      쿠팡이츠 <strong>Product Ads</strong>도 수수료와 별도 계산서입니다. 같은 광고비를 카드 사용내역으로도 올리면 <strong>이중 공제</strong>가 됩니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 광고비는 정산 차감과 별도 청구가 섞여 있습니다</div>
+      <div class="warn"><b>광고비는 정산 차감과 별도 청구가 섞여 있습니다</b>배민 우리가게클릭은 클릭 발생일부터 영업일 3일 후 과금되어 정산에서 차감되고, 매입 자료의 ‘우리가게클릭 광고이용료’에 잡힙니다. 배민애즈 광고는 매월 1일~말일 집행분을 다음 달 3영업일까지 세금계산서로 청구(증빙일자 = 정산월 말일)합니다. 쿠팡이츠 Product Ads도 수수료와 별도 계산서입니다. 같은 광고비를 카드 사용내역으로도 올리면 이중 공제가 됩니다.</div>
     </div>
+    <p>매출은 총액, 수수료는 매입 — 순서를 바꾸면 같은 수수료를 두 번 뺍니다. 수수료를 매출에서 빼고 정산금으로 신고하면 매출이 작아지고, 수수료 세금계산서로 매입세액까지 공제받아 같은 수수료를 두 번 뺍니다. 광고비는 정산 차감과 별도 청구가 섞여 있으니 카드 사용내역으로도 올리지 마세요.</p>
 
     <h2 id="coupon">5. 할인·쿠폰 — 앱이 부담한 할인과 내가 부담한 할인</h2>
-    <p>
-      세 번째 갈래는 “무엇이 매출에서 빠지고, 누가 부담했는가”입니다. 내가 부담한 할인은 <b>에누리</b>라서 매출이 줄지만,
-      앱이 부담한 할인은 <b>내 매출이 아니도록 자료에서 이미 빠져</b> 있습니다. 문제는 이 처리가 앱마다 다르다는 점입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목 · 부담 주체</th><th>자료에서</th><th>신고에서</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>사장님 부담 할인</b> <span class="small">나</span><br><span class="small">주문금액 할인·배달팁 할인·즉시할인</span></td>
-            <td>매출금액이 <b>이미 줄어든 상태</b>. 중개이용료·결제수수료 <b>부과 대상에서도 제외</b></td>
-            <td>줄어든 금액이 매출. <b>한 번만</b> 뺀다</td>
-          </tr>
-          <tr>
-            <td><b>배민부담금액</b> <span class="small">배민</span><br><span class="small">배민이 부담한 쿠폰·포인트 즉시할인</span></td>
-            <td><b>2024-04-01 주문·정산 건부터</b> 매출·매입 자료에서 <b>차감 제외</b></td>
-            <td>최종 신고 금액 <b>변동 없음</b>(배민 안내)</td>
-          </tr>
-          <tr>
-            <td><b>프랜차이즈 브랜드 쿠폰</b> <span class="small">가맹점주</span><br><span class="small">가맹점주 부담분</span></td>
-            <td><b>2025-05-01부터</b> 매출에서 제외</td>
-            <td>제외된 금액이 매출</td>
-          </tr>
-          <tr>
-            <td><b>쿠팡이츠 쿠팡 부담 할인</b> <span class="small">쿠팡</span></td>
-            <td><b>기타 매출</b>에 포함 <span class="tag">공식 안내</span></td>
-            <td>기타 매출로 신고</td>
-          </tr>
-          <tr>
-            <td><b>쿠팡이츠 상점 부담 할인</b> <span class="small">나</span></td>
-            <td>별도 칸으로 표시, <b>매출 신고에서 제외</b></td>
-            <td>빼고 신고</td>
-          </tr>
-          <tr>
-            <td><b>요기요 부담 할인</b> <span class="small">요기요</span><br><span class="small">2023-04-01 주문부터</span></td>
-            <td>매출·매입 자료에서 <b>제외</b>, 서비스 이용료에서 차감된 금액으로 계산서 발행</td>
-            <td>이용료보다 할인이 크면 <b>0원 계산서</b>가 나올 수 있음</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>세 번째 갈래는 무엇이 매출에서 빠지고, 누가 부담했는가입니다. 내가 부담한 할인은 에누리라서 매출이 줄지만, 앱이 부담한 할인은 내 매출이 아니도록 자료에서 이미 빠져 있습니다. 문제는 이 처리가 앱마다 다르다는 점입니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 할인·쿠폰 — 부담 주체별 처리</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:31%"><col style="width:38%"><col style="width:31%"></colgroup>
+          <thead><tr><th>항목 · 부담 주체</th><th>자료에서</th><th>신고에서</th></tr></thead>
+          <tbody>
+            <tr><td><b>사장님 부담 할인</b>(나 — 주문금액 할인·배달팁 할인·즉시할인)</td><td>매출금액이 이미 줄어든 상태. 중개이용료·결제수수료 부과 대상에서도 제외</td><td>줄어든 금액이 매출. 한 번만 뺀다</td></tr>
+            <tr><td><b>배민부담금액</b>(배민 — 배민이 부담한 쿠폰·포인트 즉시할인)</td><td>2024-04-01 주문·정산 건부터 매출·매입 자료에서 차감 제외</td><td>최종 신고 금액 변동 없음(배민 안내)</td></tr>
+            <tr><td><b>프랜차이즈 브랜드 쿠폰</b>(가맹점주 — 가맹점주 부담분)</td><td>2025-05-01부터 매출에서 제외</td><td>제외된 금액이 매출</td></tr>
+            <tr><td><b>쿠팡이츠 쿠팡 부담 할인</b>(쿠팡)</td><td>기타 매출에 포함(공식 안내)</td><td>기타 매출로 신고</td></tr>
+            <tr><td><b>쿠팡이츠 상점 부담 할인</b>(나)</td><td>별도 칸으로 표시, 매출 신고에서 제외</td><td>빼고 신고</td></tr>
+            <tr><td><b>요기요 부담 할인</b>(요기요 — 2023-04-01 주문부터)</td><td>매출·매입 자료에서 제외, 서비스 이용료에서 차감된 금액으로 계산서 발행</td><td>이용료보다 할인이 크면 0원 계산서가 나올 수 있음</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="warn">
-      <b>쿠팡이츠는 수수료를 할인 전 가격에 매깁니다</b>
-      요금제 정책은 “<strong>주문금액은 할인 전 판매가 기준</strong>”이라고 적고 있고, 공정거래위원회도 2025년 10월 이 조항에 시정권고를 했습니다.
-      배민은 <strong>주문금액 − 내가 부담한 할인</strong>에 요율을 곱합니다. 그래서 같은 할인을 해도 두 앱의 수수료가 달라집니다.
-      내 가게의 최신 기준은 <strong>요금제 정책 화면</strong>에서 확인하세요.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 쿠팡이츠는 수수료를 할인 전 가격에 매깁니다</div>
+      <div class="warn"><b>쿠팡이츠는 수수료를 할인 전 가격에 매깁니다</b>요금제 정책은 “주문금액은 할인 전 판매가 기준”이라고 적고 있고, 공정거래위원회도 2025년 10월 이 조항에 시정권고를 했습니다. 배민은 주문금액 − 내가 부담한 할인에 요율을 곱합니다. 그래서 같은 할인을 해도 두 앱의 수수료가 달라집니다. 내 가게의 최신 기준은 요금제 정책 화면에서 확인하세요.</div>
     </div>
-    <div class="note">
-      <b>“할인을 두 번 뺐다”는 실수가 여기서 나옵니다</b>
-      매출금액이 이미 할인을 반영한 값인데, 대조표에서 할인 열을 하나 더 빼면 매출이 두 번 줄어듭니다.
-      할인은 <strong>차감 열 한 곳에서만</strong> 다룹니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> ‘할인을 두 번 뺐다’는 실수가 여기서 나옵니다</div>
+      <div class="note"><b>‘할인을 두 번 뺐다’는 실수가 여기서 나옵니다</b>매출금액이 이미 할인을 반영한 값인데, 대조표에서 할인 열을 하나 더 빼면 매출이 두 번 줄어듭니다. 할인은 차감 열 한 곳에서만 다룹니다.</div>
     </div>
+    <p>같은 할인을 해도 쿠팡이츠는 할인 전 판매가에, 배민은 내가 부담한 할인을 뺀 금액에 요율을 곱합니다. 내가 부담한 할인은 매출금액에서 빠진 에누리이고 수수료 부과 대상에서도 빠집니다. 내 가게의 최신 기준은 요금제 정책 화면에서 확인하세요.</p>
 
     <h2 id="round">6. 정산 주기 — 3·4·5영업일, 그리고 월말에서 익월 초</h2>
-    <p>
-      네 번째 갈래는 시점입니다. 세 앱 모두 하루 단위로 정산하지만, <b>돈이 통장에 닿는 날</b>이 다릅니다.
-      그래서 같은 11월 매출이라도 11월 통장에 다 들어오지 않습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>앱</th><th>정산 단위 · 입금</th><th>예외 · 별도 정산</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>배민</b></td>
-            <td>일 단위, <b>영업일 3일 후</b> 입금<br><span class="small">정산 계좌로 자동 입금</span></td>
-            <td>주말·공휴일은 입금·과금 없음. 조정금액(환불·보상)은 ±로 반영. 우리가게클릭은 클릭 후 3영업일 과금</td>
-          </tr>
-          <tr>
-            <td><b>쿠팡이츠</b></td>
-            <td>일 단위, <b>4영업일 후</b> 지갑 정산<br><span class="small"><b>사장님이 출금 신청</b>해야 입금(KYC 승인 필요)</span></td>
-            <td>일부 프랜차이즈는 <b>월 정산</b>. 손실보상은 주 단위 취합·차주 금요일. 상생 요금제 차액 환급은 <b>월 마감 후 다음 달 5영업일 이내</b></td>
-          </tr>
-          <tr>
-            <td><b>요기요</b></td>
-            <td>일 단위, <b>+5영업일</b><br><span class="small">정산 계좌로 입금</span></td>
-            <td>이전 정산일의 <b>미지급·미수금은 다음 회차에 가감</b>. 일부 프랜차이즈는 본사 정책에 따라 다름</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>네 번째 갈래는 시점입니다. 세 앱 모두 하루 단위로 정산하지만, 돈이 통장에 닿는 날이 다릅니다. 그래서 같은 11월 매출이라도 11월 통장에 다 들어오지 않습니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 정산 주기 — 3·4·5영업일, 그리고 월말에서 익월 초</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:14%"><col style="width:39%"><col style="width:47%"></colgroup>
+          <thead><tr><th>앱</th><th>정산 단위 · 입금</th><th>예외 · 별도 정산</th></tr></thead>
+          <tbody>
+            <tr><td><span class="plat l">배민</span></td><td>일 단위, 영업일 3일 후 입금. 정산 계좌로 자동 입금</td><td>주말·공휴일은 입금·과금 없음. 조정금액(환불·보상)은 ±로 반영. 우리가게클릭은 클릭 후 3영업일 과금</td></tr>
+            <tr><td><span class="plat n">쿠팡이츠</span></td><td>일 단위, 4영업일 후 지갑 정산. 사장님이 출금 신청해야 입금(KYC 승인 필요)</td><td>일부 프랜차이즈는 월 정산. 손실보상은 주 단위 취합·차주 금요일. 상생 요금제 차액 환급은 월 마감 후 다음 달 5영업일 이내</td></tr>
+            <tr><td><span class="plat f">요기요</span></td><td>일 단위, +5영업일. 정산 계좌로 입금</td><td>이전 정산일의 미지급·미수금은 다음 회차에 가감. 일부 프랜차이즈는 본사 정책에 따라 다름</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="small">
-      배민·요기요·쿠팡이츠 모두 공개 안내에서 확인한 값입니다(2026-12-17 확인). “영업일”은 월~금에서 공휴일을 뺀 날이라,
-      금요일 매출과 월요일 매출의 입금 간격이 다릅니다.
-    </p>
-    <div class="warn">
-      <b>쿠팡이츠는 날짜가 돼도 돈이 저절로 들어오지 않습니다</b>
-      정산 예정 금액이 <strong>출금 가능 금액</strong>으로 바뀌면 사장님이 <strong>정산 관리 → 출금하기</strong>를 눌러야 통장에 들어옵니다.
-      “쿠팡이츠 정산이 안 들어온다”는 문의의 상당수가 출금 신청 전 상태입니다. 출금 버튼이 안 보이면 <strong>고객확인(KYC) 승인</strong>을 확인하세요.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 영업일 기준</div>
+      <div class="note"><b>영업일 기준</b>배민·요기요·쿠팡이츠 모두 공개 안내에서 확인한 값입니다(2026-12-17 확인). “영업일”은 월~금에서 공휴일을 뺀 날이라, 금요일 매출과 월요일 매출의 입금 간격이 다릅니다.</div>
     </div>
-    <div class="note">
-      <b>월말에서 익월 초로 넘어가는 돈</b>
-      12월 31일 주문은 배민이면 1월 초, 쿠팡이츠·요기요면 그보다 며칠 뒤에 들어옵니다.
-      반대로 11월 말 주문이 12월에 들어오면 <strong>12월 통장에 찍히고 11월 매출</strong>입니다.
-      통장과 신고자료를 같은 달로 놓고 비교하면 반드시 어긋나므로, <strong>이월분을 한 줄로 빼고 더하는 표</strong>가 필요합니다(8절).
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 쿠팡이츠는 날짜가 돼도 돈이 저절로 들어오지 않습니다</div>
+      <div class="warn"><b>쿠팡이츠는 날짜가 돼도 돈이 저절로 들어오지 않습니다</b>정산 예정 금액이 출금 가능 금액으로 바뀌면 사장님이 정산 관리 → 출금하기를 눌러야 통장에 들어옵니다. “쿠팡이츠 정산이 안 들어온다”는 문의의 상당수가 출금 신청 전 상태입니다. 출금 버튼이 안 보이면 고객확인(KYC) 승인을 확인하세요.</div>
     </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> 월말에서 익월 초로 넘어가는 돈</div>
+      <div class="note"><b>월말에서 익월 초로 넘어가는 돈</b>12월 31일 주문은 배민이면 1월 초, 쿠팡이츠·요기요면 그보다 며칠 뒤에 들어옵니다. 반대로 11월 말 주문이 12월에 들어오면 12월 통장에 찍히고 11월 매출입니다. 통장과 신고자료를 같은 달로 놓고 비교하면 반드시 어긋나므로, 이월분을 한 줄로 빼고 더하는 표가 필요합니다(8절).</div>
+    </div>
+    <p>12월 31일 주문은 배민이면 1월 초, 쿠팡이츠·요기요면 며칠 뒤에 들어옵니다. 통장과 신고자료를 같은 달로 놓고 비교하면 반드시 어긋납니다. 쿠팡이츠는 날짜가 돼도 출금 신청을 눌러야 입금되니, 통장에 없을 때는 출금 가능 금액부터 확인하세요.</p>
 
     <h2 id="nts">7. 홈택스 칸과 판매대행자료 — 중복 신고 방지</h2>
-    <p>
-      부가세 신고자료의 칸은 신고서의 결제수단 칸과 대응합니다. 화면에서 본 분류를 그대로 옮기면 이렇습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>자료의 칸 · 담긴 결제</th><th>신고서에서 · 주의</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>카드매출</b>(배민) · <b>온라인 카드</b>(요기요) · <b>신용카드</b>(쿠팡이츠)<br><span class="small">앱에서 결제된 카드·간편결제 중 카드</span></td>
-            <td>신용카드·현금영수증 발행분. 플랫폼 명의라 <b>홈택스에 없음</b> → 자료로 더함</td>
-          </tr>
-          <tr>
-            <td><b>현금매출</b>(배민) · <b>현금영수증</b>(쿠팡이츠 · 참고용)<br><span class="small">대표자 명의로 발행된 현금영수증</span></td>
-            <td>신용카드·현금영수증 발행분. <b>홈택스와 같은 주문</b> → 중복 확인</td>
-          </tr>
-          <tr>
-            <td><b>기타매출</b><br><span class="small">포인트·쿠폰·휴대폰소액결제·상품권 / 쿠팡이츠는 쿠팡 부담 할인 포함</span></td>
-            <td><b>기타(정규영수증 외)</b>. 홈택스에 없음 → 직접 신고</td>
-          </tr>
-          <tr>
-            <td><b>만나서결제 카드·현금</b><br><span class="small">현장 결제(배민만 해당)</span></td>
-            <td>단말기 명의에 따라. 가게 단말이면 카드매출에 이미 있음, 현금 미발행분은 직접</td>
-          </tr>
-          <tr>
-            <td><b>상점 부담 할인</b> <span class="small">(쿠팡이츠)</span><br><span class="small">내가 부담한 할인</span></td>
-            <td><b>제외</b> — 매출 신고에서 뺌</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>부가세 신고자료의 칸은 신고서의 결제수단 칸과 대응합니다. 화면에서 본 분류를 그대로 옮기면 시각자료 25와 같습니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 25</span> 홈택스 칸과 판매대행자료 — 중복 신고 방지</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:46%"><col style="width:54%"></colgroup>
+          <thead><tr><th>자료의 칸 · 담긴 결제</th><th>신고서에서 · 주의</th></tr></thead>
+          <tbody>
+            <tr><td><b>카드매출</b>(배민) · <b>온라인 카드</b>(요기요) · <b>신용카드</b>(쿠팡이츠): 앱에서 결제된 카드·간편결제 중 카드</td><td>신용카드·현금영수증 발행분. 플랫폼 명의라 홈택스에 없음 → 자료로 더함</td></tr>
+            <tr><td><b>현금매출</b>(배민) · <b>현금영수증</b>(쿠팡이츠 · 참고용): 대표자 명의로 발행된 현금영수증</td><td>신용카드·현금영수증 발행분. 홈택스와 같은 주문 → 중복 확인</td></tr>
+            <tr><td><b>기타매출</b>: 포인트·쿠폰·휴대폰소액결제·상품권 / 쿠팡이츠는 쿠팡 부담 할인 포함</td><td>기타(정규영수증 외). 홈택스에 없음 → 직접 신고</td></tr>
+            <tr><td><b>만나서결제 카드·현금</b>: 현장 결제(배민만 해당)</td><td>단말기 명의에 따라. 가게 단말이면 카드매출에 이미 있음, 현금 미발행분은 직접</td></tr>
+            <tr><td><b>상점 부담 할인</b>(쿠팡이츠): 내가 부담한 할인</td><td>제외 — 매출 신고에서 뺌</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <h3>신고서 앞에서 확인할 체크리스트 8개</h3>
-    <div class="tablewrap" id="check">
-      <table>
-        <thead><tr><th>확인</th><th>왜</th></tr></thead>
-        <tbody>
-          <tr><td>1. 앱 카드매출만 더했나</td><td>가게 단말기로 승인된 만나서 카드는 홈택스 카드매출에 이미 있다</td></tr>
-          <tr><td>2. 현금영수증 칸에 앱 현금매출이 이미 잡혀 있나</td><td>배민 현금매출·요기요 온라인 현금영수증은 대표자 명의로 국세청에 이미 전송됨</td></tr>
-          <tr><td>3. 기타매출을 기타(정규영수증 외)에 넣었나</td><td>포인트·쿠폰·휴대폰·상품권은 홈택스에 자동 제공되지 않는다</td></tr>
-          <tr><td>4. 만나서 현금 중 현금영수증 미발행분을 셌나</td><td>발행분만 홈택스에 있어, 나머지는 아무 자료에도 없다</td></tr>
-          <tr><td>5. 판매대행자료와 신고액 차이를 설명했나</td><td>판매대행자료는 결제 기준·쿠폰 제외라 원래 다르다</td></tr>
-          <tr><td>6. 분기 제출 자료가 아직 안 보이는 것인지 확인했나</td><td>제75조에 따라 분기 말일 다음 달 15일까지 제출이라 신고 초반엔 비어 있다</td></tr>
-          <tr><td>7. 사업자번호가 내 가게로 찍혔나</td><td>계정·번호가 어긋나면 다른 사업자로 잡히고, 세금계산서도 공제 불가</td></tr>
-          <tr><td>8. 같은 비용을 카드내역과 세금계산서로 두 번 공제하지 않았나</td><td>광고비·수수료는 계산서와 카드 매입 중 하나만</td></tr>
-        </tbody>
-      </table>
+    <h3>7-1. 신고서 앞에서 확인할 체크리스트 8개</h3>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 26</span> 신고서 앞에서 확인할 체크리스트 8개</div>
+      <div class="tablewrap" id="check">
+        <table class="compact fit">
+          <colgroup><col style="width:46%"><col style="width:54%"></colgroup>
+          <thead><tr><th>확인</th><th>왜</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag g">1</span> 앱 카드매출만 더했나</td><td>가게 단말기로 승인된 만나서 카드는 홈택스 카드매출에 이미 있다</td></tr>
+            <tr><td><span class="tag g">2</span> 현금영수증 칸에 앱 현금매출이 이미 잡혀 있나</td><td>배민 현금매출·요기요 온라인 현금영수증은 대표자 명의로 국세청에 이미 전송됨</td></tr>
+            <tr><td><span class="tag g">3</span> 기타매출을 기타(정규영수증 외)에 넣었나</td><td>포인트·쿠폰·휴대폰·상품권은 홈택스에 자동 제공되지 않는다</td></tr>
+            <tr><td><span class="tag g">4</span> 만나서 현금 중 현금영수증 미발행분을 셌나</td><td>발행분만 홈택스에 있어, 나머지는 아무 자료에도 없다</td></tr>
+            <tr><td><span class="tag g">5</span> 판매대행자료와 신고액 차이를 설명했나</td><td>판매대행자료는 결제 기준·쿠폰 제외라 원래 다르다</td></tr>
+            <tr><td><span class="tag g">6</span> 분기 제출 자료가 아직 안 보이는 것인지 확인했나</td><td>제75조에 따라 분기 말일 다음 달 15일까지 제출이라 신고 초반엔 비어 있다</td></tr>
+            <tr><td><span class="tag g">7</span> 사업자번호가 내 가게로 찍혔나</td><td>계정·번호가 어긋나면 다른 사업자로 잡히고, 세금계산서도 공제 불가</td></tr>
+            <tr><td><span class="tag g">8</span> 같은 비용을 카드내역과 세금계산서로 두 번 공제하지 않았나</td><td>광고비·수수료는 계산서와 카드 매입 중 하나만</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      판매대행자료는 통신판매 중개자·결제대행업체가 <b>부가가치세법 제75조</b>에 따라
-      <b>매 분기 말일의 다음 달 15일까지</b> 제출합니다. 요기요도 안내에서 “국세청 판매 대행 자료는 실제 고객 결제 금액 기준이라 쿠폰 등이 제외된 금액”이라며
-      <b>참고 목적</b>으로 보라고 적고 있습니다. 화면 이름은 개정으로 바뀔 수 있으니 안내 문구를 먼저 읽습니다.
-    </p>
-    <div class="warn">
-      <b>카드 매출을 두 번 넣지 마세요</b>
-      홈택스에서 카드·현금영수증 매출을 불러온 상태에서 배달앱 신고자료의 같은 금액을 또 더하면 <strong>매출이 두 배</strong>가 됩니다.
-      신고 프로그램이 자동으로 불러오는 자료가 있는지 먼저 확인하고, 자료는 <strong>기타 결제수단과 검산</strong>에 쓰세요.
+    <p>판매대행자료는 통신판매 중개자·결제대행업체가 부가가치세법 제75조에 따라 매 분기 말일의 다음 달 15일까지 제출합니다. 요기요도 안내에서 “국세청 판매 대행 자료는 실제 고객 결제 금액 기준이라 쿠폰 등이 제외된 금액”이라며 참고 목적으로 보라고 적고 있습니다. 화면 이름은 개정으로 바뀔 수 있으니 안내 문구를 먼저 읽습니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 27</span> 카드 매출을 두 번 넣지 마세요</div>
+      <div class="warn"><b>카드 매출을 두 번 넣지 마세요</b>홈택스에서 카드·현금영수증 매출을 불러온 상태에서 배달앱 신고자료의 같은 금액을 또 더하면 매출이 두 배가 됩니다. 신고 프로그램이 자동으로 불러오는 자료가 있는지 먼저 확인하고, 자료는 기타 결제수단과 검산에 쓰세요.</div>
     </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 28</span> 채널이 둘 이상이면</div>
+      <div class="note"><b>채널이 둘 이상이면</b>배달앱과 스마트스토어·쿠팡을 함께 쓰신다면 배달앱의 주문·배달일과 셀러 채널의 구매확정일·매출인식일이 달라 한 표에서 어긋납니다. 채널 간 충돌을 흡수하는 공통 12열 장부를 따로 정리했습니다. <a href="/guides/multi-channel-settlement-ledger.html" data-goatcounter-click="guide-delivery-vat/multi-ledger" data-goatcounter-title="채널 2개 이상 — 통합 정산 장부">스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 →</a></div>
+    </div>
+    <p>홈택스에서 카드·현금영수증 매출을 불러온 상태라면, 신고 프로그램이 자동으로 불러오는 자료가 있는지 먼저 확인하세요. 신고는 한 자료, 나머지는 대조용입니다. 판매대행자료는 실제 고객 결제 금액 기준이라 쿠폰 등이 빠져 있어, 신고액과 차이가 나는 게 정상입니다.</p>
 
-        <div class="note">
-      <b>채널이 둘 이상이면</b>
-      배달앱과 스마트스토어·쿠팡을 함께 쓰신다면 배달앱의 <b>주문·배달일</b>과 셀러 채널의 <b>구매확정일·매출인식일</b>이 달라 한 표에서 어긋납니다. 채널 간 충돌을 흡수하는 <b>공통 12열 장부</b>를 따로 정리했습니다. <a href="/guides/multi-channel-settlement-ledger.html" data-goatcounter-click="guide-delivery-vat/multi-ledger" data-goatcounter-title="채널 2개 이상 — 통합 정산 장부">스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 →</a>
-    </div>
-
-<h2 id="sheet">8. 대조표 1장 — 차액을 원인별로 닫는 수식</h2>
-    <p>
-      표는 여러 장 필요 없습니다. <b>앱 × 칸 한 줄</b>로 두고, 차액 칸 아래에 원인 코드를 붙이면 끝납니다.
-      (매출장·매입장·증빙 분류표 3장은 <a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-delivery-vat/vat-prep" data-goatcounter-title="부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장">부가세 신고 준비 가이드</a>에 있습니다.)
-    </p>
-    <pre><code>[대조표]  A=앱  B=자료의 칸  C=신고 매출(부가세 포함)
+    <h2 id="sheet">8. 대조표 1장 — 차액을 원인별로 닫는 수식</h2>
+    <p>표는 여러 장 필요 없습니다. <b>앱 × 칸 한 줄</b>로 두고, 차액 칸 아래에 원인 코드를 붙이면 끝납니다. 매출장·매입장·증빙 분류표 3장은 <a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-delivery-vat/vat-prep" data-goatcounter-title="부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장">부가세 신고 준비 가이드</a>에 있습니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 29</span> 대조표 1장 — 차액을 원인별로 닫는 공식</div>
+      <pre><code>[대조표]  A=앱  B=자료의 칸  C=신고 매출(부가세 포함)
           D=수수료(중개+결제+배달비+광고, VAT 포함)
           E=만나서결제·현장결제(통장에 안 들어오는 돈)
           F=이월(다음 달 입금)  G=전월 이월 유입
@@ -686,176 +640,163 @@ I2 = C2 - D2 - E2 - F2 + G2          ← 0이면 그 줄은 설명이 끝난 상
 [원인 코드]  ① 결제수단(만나서·현장)   ② 수수료·배달비·광고비
              ③ 할인·쿠폰(앱 부담/내 부담)  ④ 정산 주기·이월
              ⑤ 출금 신청 전(쿠팡이츠)      ⑥ 환급·조정</code></pre>
-    <p>
-      이 표의 목적은 <b>합계를 0으로 맞추는 것</b>이 아니라, <b>설명되지 않는 줄을 남기는 것</b>입니다.
-      차액이 남은 줄은 그 자체가 “국세청에서 물어보면 답할 목록”이고, 다음 달에 반대 부호로 사라지는지 보면
-      ④번(이월)인지 아닌지가 바로 갈립니다.
-    </p>
-    <div class="note">
-      <b>세금계산서는 표에 넣지 않습니다</b>
-      수수료 계산서는 <strong>월 기준</strong>으로 발행되고, 통장은 <strong>일 단위·회차 기준</strong>으로 들어옵니다.
-      계산서 금액을 입금액과 1:1로 맞추려 하면 영원히 안 맞습니다. 계산서는 <strong>D열(수수료 합계)의 검증값</strong>으로만 쓰고,
-      몇백 원 차이는 단수 차이로 봅니다.
     </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 30</span> 세금계산서는 표에 넣지 않습니다</div>
+      <div class="note"><b>세금계산서는 표에 넣지 않습니다</b>수수료 계산서는 월 기준으로 발행되고, 통장은 일 단위·회차 기준으로 들어옵니다. 계산서 금액을 입금액과 1:1로 맞추려 하면 영원히 안 맞습니다. 계산서는 D열(수수료 합계)의 검증값으로만 쓰고, 몇백 원 차이는 단수 차이로 봅니다.</div>
+    </div>
+    <p>이 표의 목적은 합계를 0으로 맞추는 것이 아니라, 설명되지 않는 줄을 남기는 것입니다. 차액이 남은 줄은 그 자체가 “국세청에서 물어보면 답할 목록”이고, 다음 달에 반대 부호로 사라지는지 보면 ④번(이월)인지 아닌지가 바로 갈립니다.</p>
 
     <h2 id="example">9. 가상 예시 — 네 번의 검산이 0원으로 닫히는 한 달</h2>
-    <p>
-      아래는 <b>전부 가상</b>입니다. 일반과세자, 2026년 11월 주문·배달일 기준, 세 앱 사용, 수수료율·금액은 설명을 위한 <b>가정값</b>입니다.
-      실제 요율은 앱·계약·구간에 따라 다릅니다.
-    </p>
-
-    <h3>① 부가세 신고자료(11월) — 23,210,000원</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>앱</th><th>칸</th><th class="num">금액</th></tr></thead>
-        <tbody>
-          <tr><td rowspan="5">배민</td><td>카드매출(바로결제)</td><td class="num">8,800,000</td></tr>
-          <tr><td>현금매출(바로결제 현금영수증)</td><td class="num">2,200,000</td></tr>
-          <tr><td>기타매출</td><td class="num">1,010,000</td></tr>
-          <tr><td>배민만나서결제 카드</td><td class="num">1,650,000</td></tr>
-          <tr><td>배민만나서결제 현금</td><td class="num">550,000</td></tr>
-          <tr><td colspan="2"><b>배민 소계</b></td><td class="num"><b>14,210,000</b></td></tr>
-          <tr><td rowspan="2">요기요</td><td>온라인 카드</td><td class="num">4,400,000</td></tr>
-          <tr><td>온라인 기타</td><td class="num">1,100,000</td></tr>
-          <tr><td colspan="2"><b>요기요 소계</b></td><td class="num"><b>5,500,000</b></td></tr>
-          <tr><td rowspan="2">쿠팡이츠</td><td>신용카드(판매 − 환불)</td><td class="num">3,300,000</td></tr>
-          <tr><td>기타 매출(쿠팡 부담 할인 포함)</td><td class="num">200,000</td></tr>
-          <tr><td colspan="2"><b>쿠팡이츠 소계</b></td><td class="num"><b>3,500,000</b></td></tr>
-          <tr><td colspan="2"><b>3사 합계</b></td><td class="num"><b>23,210,000</b></td></tr>
-        </tbody>
-      </table>
+    <p>아래는 전부 가상입니다. 일반과세자, 2026년 11월 주문·배달일 기준, 세 앱 사용, 수수료율·금액은 설명을 위한 가정값입니다. 실제 요율은 앱·계약·구간에 따라 다릅니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 31</span> ① 부가세 신고자료(11월) — 23,210,000원</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:18%"><col style="width:52%"><col style="width:30%"></colgroup>
+          <thead><tr><th>앱</th><th>칸</th><th class="num">금액</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="5"><b>배민</b></td><td>카드매출(바로결제)</td><td class="num">8,800,000</td></tr>
+            <tr><td>현금매출(바로결제 현금영수증)</td><td class="num">2,200,000</td></tr>
+            <tr><td>기타매출</td><td class="num">1,010,000</td></tr>
+            <tr><td>배민만나서결제 카드</td><td class="num">1,650,000</td></tr>
+            <tr><td>배민만나서결제 현금</td><td class="num">550,000</td></tr>
+            <tr><td colspan="2"><b>배민 소계</b></td><td class="num"><b>14,210,000</b></td></tr>
+            <tr><td rowspan="2"><b>요기요</b></td><td>온라인 카드</td><td class="num">4,400,000</td></tr>
+            <tr><td>온라인 기타</td><td class="num">1,100,000</td></tr>
+            <tr><td colspan="2"><b>요기요 소계</b></td><td class="num"><b>5,500,000</b></td></tr>
+            <tr><td rowspan="2"><b>쿠팡이츠</b></td><td>신용카드(판매 − 환불)</td><td class="num">3,300,000</td></tr>
+            <tr><td>기타 매출(쿠팡 부담 할인 포함)</td><td class="num">200,000</td></tr>
+            <tr><td colspan="2"><b>쿠팡이츠 소계</b></td><td class="num"><b>3,500,000</b></td></tr>
+            <tr><td colspan="2"><b>3사 합계</b></td><td class="num"><b>23,210,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">공급가액 <b>21,100,000</b> · 매출세액 <b>2,110,000</b>(23,210,000 ÷ 11). 쿠팡이츠 상점 부담 할인 300,000원은 위 합계에 들어 있지 않습니다(신고 제외).</p>
+      <p class="cap">모든 숫자는 가상 값</p>
     </div>
-    <p class="small">
-      공급가액 <b>21,100,000</b> · 매출세액 <b>2,110,000</b>(23,210,000 ÷ 11). 쿠팡이츠 <b>상점 부담 할인 300,000원</b>은 위 합계에 들어 있지 않습니다(신고 제외).
-    </p>
-
-    <h3>② 수수료 — 정산서에 적힌 금액을 그대로 옮기면 2,200,000 + VAT 220,000</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>앱</th><th>항목</th><th class="num">공급가액</th><th class="num">VAT</th><th class="num">합계</th></tr></thead>
-        <tbody>
-          <tr><td rowspan="4">배민</td><td>중개이용료</td><td class="num">700,000</td><td class="num">70,000</td><td class="num">770,000</td></tr>
-          <tr><td>결제정산수수료</td><td class="num">300,000</td><td class="num">30,000</td><td class="num">330,000</td></tr>
-          <tr><td>사장님 부담 배달비</td><td class="num">200,000</td><td class="num">20,000</td><td class="num">220,000</td></tr>
-          <tr><td>우리가게클릭 광고비</td><td class="num">100,000</td><td class="num">10,000</td><td class="num">110,000</td></tr>
-          <tr><td>요기요</td><td>주문중개·외부결제 이용료</td><td class="num">550,000</td><td class="num">55,000</td><td class="num">605,000</td></tr>
-          <tr><td>쿠팡이츠</td><td>coupangeats 수수료</td><td class="num">350,000</td><td class="num">35,000</td><td class="num">385,000</td></tr>
-          <tr><td colspan="2"><b>합계</b></td><td class="num"><b>2,200,000</b></td><td class="num"><b>220,000</b></td><td class="num"><b>2,420,000</b></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 32</span> ② 수수료 — 정산서에 적힌 금액 2,200,000 + VAT 220,000 = 2,420,000</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:14%"><col style="width:38%"><col style="width:16%"><col style="width:16%"><col style="width:16%"></colgroup>
+          <thead><tr><th>앱</th><th>항목</th><th class="num">공급가액</th><th class="num">VAT</th><th class="num">합계</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="4"><b>배민</b></td><td>중개이용료</td><td class="num">700,000</td><td class="num">70,000</td><td class="num">770,000</td></tr>
+            <tr><td>결제정산수수료</td><td class="num">300,000</td><td class="num">30,000</td><td class="num">330,000</td></tr>
+            <tr><td>사장님 부담 배달비</td><td class="num">200,000</td><td class="num">20,000</td><td class="num">220,000</td></tr>
+            <tr><td>우리가게클릭 광고비</td><td class="num">100,000</td><td class="num">10,000</td><td class="num">110,000</td></tr>
+            <tr><td><b>요기요</b></td><td>주문중개·외부결제 이용료</td><td class="num">550,000</td><td class="num">55,000</td><td class="num">605,000</td></tr>
+            <tr><td><b>쿠팡이츠</b></td><td>coupangeats 수수료</td><td class="num">350,000</td><td class="num">35,000</td><td class="num">385,000</td></tr>
+            <tr><td colspan="2"><b>합계</b></td><td class="num"><b>2,200,000</b></td><td class="num"><b>220,000</b></td><td class="num"><b>2,420,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">배민 수수료 1,300,000원 중 <b>150,000원(VAT 15,000원)은 만나서결제 주문분</b>입니다. 그 주문은 통장에 들어오지 않으므로 정산에서 0원 입금 + 마이너스 차감으로 상계되는 것으로 봅니다.</p>
+      <p class="cap">모든 숫자는 가상 값</p>
     </div>
-    <p class="small">
-      배민 수수료 1,300,000원 중 <b>150,000원(VAT 15,000원)은 만나서결제 주문분</b>입니다. 그 주문은 통장에 들어오지 않으므로
-      정산에서 <b>0원 입금 + 마이너스 차감</b>으로 상계되는 것으로 봅니다.
-    </p>
-
-    <h3>③ 11월 귀속 정산액 → 11월 통장</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>앱</th><th>계산</th><th class="num">정산액</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>배민</td>
-            <td>12,010,000(바로결제) − 1,150,000 − 115,000 − 150,000 − 15,000</td>
-            <td class="num"><b>10,580,000</b></td>
-          </tr>
-          <tr><td>요기요</td><td>5,500,000 − 550,000 − 55,000</td><td class="num"><b>4,895,000</b></td></tr>
-          <tr><td>쿠팡이츠</td><td>3,500,000 − 350,000 − 35,000 + 30,000(전월 상생 차액 환급)</td><td class="num"><b>3,145,000</b></td></tr>
-          <tr><td colspan="2"><b>11월 귀속 정산 합계</b></td><td class="num"><b>18,620,000</b></td></tr>
-          <tr><td colspan="2">− 11월 말 주문 · 12월 입금(이월)</td><td class="num">−620,000</td></tr>
-          <tr><td colspan="2">+ 10월 말 주문 · 11월 입금(이월)</td><td class="num">+410,000</td></tr>
-          <tr><td colspan="2"><b>11월 통장에 실제 찍힌 금액</b></td><td class="num"><b>18,410,000</b></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 33</span> ③ 11월 귀속 정산액 → 11월 통장</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:16%"><col style="width:56%"><col style="width:28%"></colgroup>
+          <thead><tr><th>앱</th><th>계산</th><th class="num">정산액</th></tr></thead>
+          <tbody>
+            <tr><td><b>배민</b></td><td>12,010,000(바로결제) − 1,150,000 − 115,000 − 150,000 − 15,000</td><td class="num"><b>10,580,000</b></td></tr>
+            <tr><td><b>요기요</b></td><td>5,500,000 − 550,000 − 55,000</td><td class="num"><b>4,895,000</b></td></tr>
+            <tr><td><b>쿠팡이츠</b></td><td>3,500,000 − 350,000 − 35,000 + 30,000(전월 상생 차액 환급)</td><td class="num"><b>3,145,000</b></td></tr>
+            <tr><td colspan="2"><b>11월 귀속 정산 합계</b></td><td class="num"><b>18,620,000</b></td></tr>
+            <tr><td colspan="2">− 11월 말 주문 · 12월 입금(이월)</td><td class="num">−620,000</td></tr>
+            <tr><td colspan="2">+ 10월 말 주문 · 11월 입금(이월)</td><td class="num">+410,000</td></tr>
+            <tr><td colspan="2"><b>11월 통장에 실제 찍힌 금액</b></td><td class="num"><b>18,410,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">모든 숫자는 가상 값</p>
     </div>
-
-    <h3>④ 수수료 세금계산서(11월분) — 2,420,000원</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>공급자</th><th class="num">공급가액</th><th class="num">부가세</th><th class="num">합계</th></tr></thead>
-        <tbody>
-          <tr><td>배민(중개·결제·배달비·광고)</td><td class="num">1,300,000</td><td class="num">130,000</td><td class="num">1,430,000</td></tr>
-          <tr><td>요기요(이용료)</td><td class="num">550,000</td><td class="num">55,000</td><td class="num">605,000</td></tr>
-          <tr><td>쿠팡이츠(수수료)</td><td class="num">350,000</td><td class="num">35,000</td><td class="num">385,000</td></tr>
-          <tr><td><b>합계</b></td><td class="num"><b>2,200,000</b></td><td class="num"><b>220,000</b></td><td class="num"><b>2,420,000</b></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 34</span> ④ 수수료 세금계산서(11월분) — 2,420,000원</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:40%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup>
+          <thead><tr><th>공급자</th><th class="num">공급가액</th><th class="num">부가세</th><th class="num">합계</th></tr></thead>
+          <tbody>
+            <tr><td>배민(중개·결제·배달비·광고)</td><td class="num">1,300,000</td><td class="num">130,000</td><td class="num">1,430,000</td></tr>
+            <tr><td>요기요(이용료)</td><td class="num">550,000</td><td class="num">55,000</td><td class="num">605,000</td></tr>
+            <tr><td>쿠팡이츠(수수료)</td><td class="num">350,000</td><td class="num">35,000</td><td class="num">385,000</td></tr>
+            <tr><td><b>합계</b></td><td class="num"><b>2,200,000</b></td><td class="num"><b>220,000</b></td><td class="num"><b>2,420,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">이 금액은 <b>정산에서 빠진 수수료류(2,200,000)와 정확히 같습니다.</b> 계산서는 “매출 자료”가 아니라 정산에서 빠진 수수료의 검증값입니다. 매입세액 220,000원을 빼면 이 달 납부세액은 <b>2,110,000 − 220,000 = 1,890,000원</b>입니다(다른 매입·공제가 없을 때).</p>
+      <p class="cap">모든 숫자는 가상 값</p>
     </div>
-    <p class="small">
-      이 금액은 <b>정산에서 빠진 수수료류(2,200,000)와 정확히 같습니다.</b> 그래서 계산서는 “매출 자료”가 아니라
-      <b>정산에서 빠진 수수료의 검증값</b>입니다. 매입세액 220,000원을 빼면 이 달 납부세액은
-      <b>2,110,000 − 220,000 = 1,890,000원</b>입니다(다른 매입·공제가 없을 때).
-    </p>
-
-    <h3>⑤ 홈택스 화면과 신고 금액 — 2,560,000원 차이의 정체</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>신고서에 넣는 칸</th><th class="num">금액</th><th>어디서 왔나</th></tr></thead>
-        <tbody>
-          <tr><td>신용카드·현금영수증(앱 카드)</td><td class="num">16,500,000</td><td>배민 8,800,000 + 요기요 4,400,000 + 쿠팡이츠 3,300,000</td></tr>
-          <tr><td>신용카드·현금영수증(가게 단말)</td><td class="num">1,650,000</td><td>만나서결제 카드 = 홈택스 카드매출에 이미 있음</td></tr>
-          <tr><td>현금영수증 발행분</td><td class="num">2,500,000</td><td>배민 현금 2,200,000 + 만나서 현금 중 발행분 300,000</td></tr>
-          <tr><td>기타(정규영수증 외)</td><td class="num">2,310,000</td><td>배민 1,010,000 + 요기요 1,100,000 + 쿠팡이츠 200,000</td></tr>
-          <tr><td>기타(현금영수증 미발행 현장 현금)</td><td class="num">250,000</td><td>만나서 현금 550,000 − 발행분 300,000</td></tr>
-          <tr><td><b>합계</b></td><td class="num"><b>23,210,000</b></td><td>①과 일치</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 35</span> ⑤ 홈택스 화면과 신고 금액 — 2,560,000원 차이의 정체</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:33%"><col style="width:19%"><col style="width:48%"></colgroup>
+          <thead><tr><th>신고서에 넣는 칸</th><th class="num">금액</th><th>어디서 왔나</th></tr></thead>
+          <tbody>
+            <tr><td>신용카드·현금영수증(앱 카드)</td><td class="num">16,500,000</td><td>배민 8,800,000 + 요기요 4,400,000 + 쿠팡이츠 3,300,000</td></tr>
+            <tr><td>신용카드·현금영수증(가게 단말)</td><td class="num">1,650,000</td><td>만나서결제 카드 = 홈택스 카드매출에 이미 있음</td></tr>
+            <tr><td>현금영수증 발행분</td><td class="num">2,500,000</td><td>배민 현금 2,200,000 + 만나서 현금 중 발행분 300,000</td></tr>
+            <tr><td>기타(정규영수증 외)</td><td class="num">2,310,000</td><td>배민 1,010,000 + 요기요 1,100,000 + 쿠팡이츠 200,000</td></tr>
+            <tr><td>기타(현금영수증 미발행 현장 현금)</td><td class="num">250,000</td><td>만나서 현금 550,000 − 발행분 300,000</td></tr>
+            <tr><td><b>합계</b></td><td class="num"><b>23,210,000</b></td><td>①과 일치</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">홈택스 화면 합계(카드 1,650,000 + 현금영수증 2,500,000 + 판매대행 16,500,000) = <b>20,650,000원</b>. 신고 금액 23,210,000원과의 차이 <b>2,560,000원</b> = 기타 2,310,000 + 미발행 현금 250,000. 판매대행자료가 결제 기준이고 기타·현장 현금을 담지 않기 때문에 생기는 차이입니다.</p>
+      <p class="cap">모든 숫자는 가상 값</p>
     </div>
-    <p class="small">
-      홈택스 화면 합계(카드 1,650,000 + 현금영수증 2,500,000 + 판매대행 16,500,000) = <b>20,650,000원</b>.
-      신고 금액 23,210,000원과의 차이 <b>2,560,000원</b> = 기타 2,310,000 + 미발행 현금 250,000. 판매대행자료가 결제 기준이고
-      기타·현장 현금을 담지 않기 때문에 생기는 차이입니다.
-    </p>
-
-    <div class="tip">
-      <b>이 예시에서 배우는 것</b>
-      다섯 번의 검산이 모두 0원으로 닫힙니다 — 23,210,000 − 18,410,000 = <strong>4,800,000</strong>(수수료 2,200,000 + 수수료 VAT 220,000 + 만나서결제 2,200,000 + 이월 210,000 − 환급 30,000),
-      23,210,000 − 2,420,000 = <strong>20,790,000</strong> → −2,200,000 + 30,000 = 18,620,000,
-      18,620,000 − 620,000 + 410,000 = <strong>18,410,000</strong>,
-      계산서 2,420,000 = 정산에서 빠진 수수료 2,200,000 + VAT 220,000,
-      23,210,000 − 20,650,000 = <strong>2,560,000</strong>(기타 2,310,000 + 미발행 현금 250,000).
-      세 숫자는 <strong>하나의 매출을 서로 다르게 자른 결과</strong>이고, 설명이 안 되는 잔액만 다음 달에 반대 부호로 사라지는지 확인하면 됩니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 36</span> 이 예시에서 배우는 것 — 다섯 번의 검산</div>
+      <div class="tip"><b>이 예시에서 배우는 것 — 다섯 번의 검산</b>다섯 번의 검산이 모두 0원으로 닫힙니다 — 23,210,000 − 18,410,000 = <b>4,800,000</b>(수수료 2,200,000 + 수수료 VAT 220,000 + 만나서결제 2,200,000 + 이월 210,000 − 환급 30,000) / 23,210,000 − 2,420,000 = <b>20,790,000</b> → −2,200,000 + 30,000 = 18,620,000 / 18,620,000 − 620,000 + 410,000 = <b>18,410,000</b> / 계산서 2,420,000 = 정산에서 빠진 수수료 2,200,000 + VAT 220,000 / 23,210,000 − 20,650,000 = <b>2,560,000</b>(기타 2,310,000 + 미발행 현금 250,000). 세 숫자는 하나의 매출을 서로 다르게 자른 결과이고, 설명이 안 되는 잔액만 다음 달에 반대 부호로 사라지는지 확인하면 됩니다.</div>
     </div>
+    <p>다섯 번의 검산이 모두 0원으로 닫힙니다. 세 숫자는 하나의 매출을 서로 다르게 자른 결과입니다. 납부세액은 매출세액 2,110,000 − 매입세액 220,000 = 1,890,000원입니다.</p>
 
     <h2 id="boundary">10. 12월 결산 — 연말 경계에서 어긋나는 자리 7곳</h2>
-    <p>
-      12월은 다른 달보다 어긋나는 자리가 많습니다. 신고 직전에 이 일곱 줄만 확인해도 대부분의 질문이 끝납니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>자리</th><th>무엇이 어긋나나</th><th>확인</th></tr></thead>
-        <tbody>
-          <tr><td>12월 29~31일 주문</td><td>입금은 1월, 매출은 12월 → 12월 통장이 작아 보임</td><td>주문번호 목록으로 이월분 남기기</td></tr>
-          <tr><td>성탄절·연말 공휴일</td><td>영업일 계산이 밀려 입금일이 뒤로 감(주말·공휴일 입금 없음)</td><td>정산 캘린더로 입금 예정일 확인</td></tr>
-          <tr><td>12월분 수수료 계산서</td><td>요기요 다음 달 10일 발행·11일 전송, 쿠팡이츠 다음 달 초 2~5영업일 → 신고 직전에 확인</td><td>매입 자료·홈택스 매입 조회</td></tr>
-          <tr><td>쿠팡이츠 상생 요금제 12월 차액</td><td>월 마감 후 다음 달 5영업일 이내 환급 → 1월 입금</td><td>정산 관리의 환급 줄. 매출이 아니라 수수료 조정</td></tr>
-          <tr><td>쿠팡이츠 출금 신청 전 금액</td><td>정산은 끝났는데 통장에 없음</td><td>정산 관리의 출금 가능 금액·KYC 승인</td></tr>
-          <tr><td>연말 쿠폰·프로모션</td><td>내가 부담한 할인만큼 매출금액이 작아 보임</td><td>자료의 할인 칸. 이미 반영돼 있으니 또 빼지 않기</td></tr>
-          <tr><td>4분기 판매대행자료</td><td>다음 해 1월 15일까지 제출 → 홈택스에 늦게 보임</td><td>“자료가 없다”와 “매출이 없다”를 구분</td></tr>
-        </tbody>
-      </table>
+    <p>12월은 다른 달보다 어긋나는 자리가 많습니다. 신고 직전에 이 일곱 줄만 확인해도 대부분의 질문이 끝납니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 37</span> 12월 결산 — 연말 경계에서 어긋나는 자리 7곳</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:45%"><col style="width:35%"></colgroup>
+          <thead><tr><th>자리</th><th>무엇이 어긋나나</th><th>확인</th></tr></thead>
+          <tbody>
+            <tr><td><b>12월 29~31일 주문</b></td><td>입금은 1월, 매출은 12월 → 12월 통장이 작아 보임</td><td>주문번호 목록으로 이월분 남기기</td></tr>
+            <tr><td><b>성탄절·연말 공휴일</b></td><td>영업일 계산이 밀려 입금일이 뒤로 감(주말·공휴일 입금 없음)</td><td>정산 캘린더로 입금 예정일 확인</td></tr>
+            <tr><td><b>12월분 수수료 계산서</b></td><td>요기요 다음 달 10일 발행·11일 전송, 쿠팡이츠 다음 달 초 2~5영업일 → 신고 직전에 확인</td><td>매입 자료·홈택스 매입 조회</td></tr>
+            <tr><td><b>쿠팡이츠 상생 요금제 12월 차액</b></td><td>월 마감 후 다음 달 5영업일 이내 환급 → 1월 입금</td><td>정산 관리의 환급 줄. 매출이 아니라 수수료 조정</td></tr>
+            <tr><td><b>쿠팡이츠 출금 신청 전 금액</b></td><td>정산은 끝났는데 통장에 없음</td><td>정산 관리의 출금 가능 금액·KYC 승인</td></tr>
+            <tr><td><b>연말 쿠폰·프로모션</b></td><td>내가 부담한 할인만큼 매출금액이 작아 보임</td><td>자료의 할인 칸. 이미 반영돼 있으니 또 빼지 않기</td></tr>
+            <tr><td><b>4분기 판매대행자료</b></td><td>다음 해 1월 15일까지 제출 → 홈택스에 늦게 보임</td><td>“자료가 없다”와 “매출이 없다”를 구분</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-
-        <p class="small">
-      12월 31일 주문이 1월에 입금돼도 2026년 2기 매출이 되는 기준과, 홈택스·판매자센터가 12월 말~1월 초에 어긋나는 3가지 이유·확인법은 <a href="/guides/seller-year-end-order-vat-cutoff.html" data-goatcounter-click="guide-delivery-vat/year-end-vat" data-goatcounter-title="12월 주문·1월 정산 부가세 귀속시기 총정리 — 스마트스토어·쿠팡·배달앱 1월 25일 신고 기준">12월 주문·1월 정산 부가세 귀속시기 총정리</a>에 정리해 두었습니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 38</span> 12월 31일 주문이 1월에 입금돼도 2026년 2기 매출</div>
+      <p class="small">12월 31일 주문이 1월에 입금돼도 2026년 2기 매출이 되는 기준과, 홈택스·판매자센터가 12월 말~1월 초에 어긋나는 3가지 이유·확인법은 <a href="/guides/seller-year-end-order-vat-cutoff.html" data-goatcounter-click="guide-delivery-vat/year-end-vat" data-goatcounter-title="12월 주문·1월 정산 부가세 귀속시기 총정리 — 스마트스토어·쿠팡·배달앱 1월 25일 신고 기준">12월 주문·1월 정산 부가세 귀속시기 총정리</a>에 정리해 두었습니다.</p>
+    </div>
+    <p>12월 31일 주문이 1월에 입금돼도 2026년 2기 매출입니다. 반대로 11월 말 주문이 12월에 들어오면 12월 통장에 찍히고 11월 매출입니다. 4분기 판매대행자료는 다음 해 1월 15일까지 제출되니 ‘자료가 없다’와 ‘매출이 없다’를 구분하세요.</p>
 
     <h2 id="mistake">11. 자주 하는 실수 6가지</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>실수</th><th>결과</th><th>바로잡는 법</th></tr></thead>
-        <tbody>
-          <tr><td>통장 입금액을 매출로 신고</td><td>수수료·현장결제만큼 매출 누락</td><td>부가세 신고자료(주문·배달일)로 신고</td></tr>
-          <tr><td>만나서결제 필터를 안 켬</td><td>현장 결제 주문이 통째로 빠짐</td><td>조회 때 <b>만나서결제 같이 보기</b> 켜기</td></tr>
-          <tr><td>만나서 카드를 홈택스 카드매출에 또 더함</td><td>같은 주문 부가세를 두 번</td><td>가게 단말분은 빼고, 대행사 단말분만 확인</td></tr>
-          <tr><td>기타매출을 빼먹음</td><td>포인트·쿠폰·휴대폰 결제 매출 누락</td><td>기타(정규영수증 외)로 직접 신고</td></tr>
-          <tr><td>내 부담 할인을 매출에서 한 번 더 뺌</td><td>매출 과소</td><td>할인은 <b>차감 열 한 곳</b>에서만</td></tr>
-          <tr><td>수수료 계산서를 입금액과 1:1 대조</td><td>몇백 원 차이를 계속 쫓음</td><td>계산서는 월 기준, 통장은 일 단위임을 기억</td></tr>
-        </tbody>
-      </table>
+    <p>여섯 가지는 대부분 ‘통장을 매출로 봤기 때문에’ 생깁니다. 표의 왼쪽부터 확인하세요.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 39</span> 자주 하는 실수 6가지</div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>① 통장 입금액을 매출로 신고 → 결과: 수수료·현장결제만큼 매출 누락</div><div class="o"><span class="mk">✓</span>부가세 신고자료(주문·배달일)로 신고</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>② 만나서결제 필터를 안 켬 → 현장 결제 주문이 통째로 빠짐</div><div class="o"><span class="mk">✓</span>조회 때 만나서결제 같이 보기 켜기</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>③ 만나서 카드를 홈택스 카드매출에 또 더함 → 같은 주문 부가세를 두 번</div><div class="o"><span class="mk">✓</span>가게 단말분은 빼고, 대행사 단말분만 확인</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>④ 기타매출을 빼먹음 → 포인트·쿠폰·휴대폰 결제 매출 누락</div><div class="o"><span class="mk">✓</span>기타(정규영수증 외)로 직접 신고</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑤ 내 부담 할인을 매출에서 한 번 더 뺌 → 매출 과소</div><div class="o"><span class="mk">✓</span>할인은 차감 열 한 곳에서만</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑥ 수수료 계산서를 입금액과 1:1 대조 → 몇백 원 차이를 계속 쫓음</div><div class="o"><span class="mk">✓</span>계산서는 월 기준, 통장은 일 단위임을 기억</div></div>
     </div>
+    <p>통장 입금액을 매출로 신고하지 않기, 만나서결제 필터 켜기, 할인은 한 번만 빼기 — 셋이 가장 중요합니다. 만나서결제 필터를 켜지 않으면 현장 결제 주문이 통째로 빠져 매출이 과소 신고됩니다.</p>
 
-    <h2 id="free">12. 오늘 10분 — 무료로 확인하는 순서</h2>
+
+<h2 id="free">12. 오늘 10분 — 무료로 확인하는 순서</h2>
     <p>
       아래 도구는 <b>파일을 서버로 보내지 않고</b> 브라우저 안에서만 계산하는 무료 체험과,
       파일 앞 10줄로 결과 1쪽을 받아 보는 무료 대조입니다. 신고서 작성·세무 판단은 하지 않습니다.
@@ -922,55 +863,36 @@ I2 = C2 - D2 - E2 - F2 + G2          ← 0이면 그 줄은 설명이 끝난 상
         <b>부가세 신고서 작성·세무 판단을 대신하지 않습니다.</b> 신고서 작성과 공제 판단은 세무대리인·관할 세무서에 확인하세요.
       </p>
     </div>
-
-    <h2 id="faq">13. 자주 묻는 질문</h2>
+    <h2 id="faq">자주 묻는 질문</h2>
     <details>
       <summary>배달앱 부가세 신고를 통장 정산금으로 하면 왜 안 되나요?</summary>
-      <p>통장에 들어온 정산금은 중개이용료와 결제수수료와 배달비가 빠진 뒤 금액이고, 만나서결제 주문은 아예 들어오지도 않습니다. 그 금액으로 신고하면 매출이 그만큼 작아지고, 동시에 수수료 세금계산서로 매입세액까지 공제받아 같은 수수료가 두 번 빠집니다. 배민 안내도 정산을 매출에서 차감금액을 빼고 조정을 반영한 금액이라고 설명합니다. 신고는 세 사장님 사이트의 부가세 신고자료 매출로 잡고, 통장은 대조용으로만 씁니다.</p>
+      <p>통장에 들어온 정산금은 중개이용료·결제수수료·배달비가 빠진 뒤 금액이고, 만나서결제 주문은 아예 들어오지 않습니다. 그 금액으로 신고하면 매출이 그만큼 작아지고, 동시에 수수료 세금계산서로 매입세액까지 공제받아 같은 수수료가 두 번 빠집니다. 배민 안내도 정산을 매출에서 차감금액을 빼고 조정을 반영한 금액으로 설명합니다. 신고는 부가세 신고자료 매출로 잡고, 통장은 대조용으로만 씁니다. <a href="#three">→ 1·4절</a></p>
     </details>
     <details>
       <summary>배민·요기요·쿠팡이츠 부가세 신고자료는 어디서 받나요?</summary>
-      <p>배민은 배민셀프서비스의 부가세신고내역에서 기간을 잡고 만나서결제 같이 보기 필터를 켠 뒤 부가세신고 자료 받기로 이메일이나 팩스로 받습니다. 요기요는 사장님사이트 셀프서비스의 정산/세금에서 부가세신고자료를 열어 조회하고 자료 보내기나 다운로드를 씁니다. 쿠팡이츠는 사장님 포털의 부가세 신고자료에서 스토어와 기간을 골라 조회 내역 받기로 파일을 받습니다. 요기요와 쿠팡이츠는 세무대리인에게 직접 보내지 않으므로 사장님이 내려받아 전달합니다.</p>
-    </details>
-    <details>
-      <summary>세 앱 금액을 그냥 더하면 왜 안 맞나요?</summary>
-      <p>같은 주문이 여러 자료에 걸쳐 보이기 때문입니다. 만나서 카드결제는 가게 단말기 명의에 따라 홈택스 카드매출에 이미 잡혀 있고, 배민 현금매출은 홈택스 현금영수증에 이미 있습니다. 앱 카드매출은 플랫폼 명의라 홈택스에 없고, 기타매출은 어디에도 자동으로 올라가지 않습니다. 그래서 세 앱 자료의 합계를 그대로 더하면 중복이 생기고, 반대로 현금영수증이 발행되지 않은 만나서 현금은 아무 데도 없어 누락됩니다.</p>
+      <p>배민은 배민셀프서비스의 부가세신고내역에서 기간을 잡고 만나서결제 같이 보기 필터를 켠 뒤 이메일이나 팩스로 받습니다. 요기요는 사장님사이트 셀프서비스의 정산/세금에서 부가세신고자료를 조회해 보내거나 내려받습니다. 쿠팡이츠는 사장님 포털의 부가세 신고자료에서 스토어와 기간을 골라 받습니다. 요기요와 쿠팡이츠는 세무대리인에게 직접 보내지 않으므로 사장님이 내려받아 전달합니다. 요기요는 One ID로 로그인해야 하고 직원 계정으로는 받을 수 없습니다. <a href="#where">→ 2절</a></p>
     </details>
     <details>
       <summary>만나서결제 매출은 어떻게 신고하나요?</summary>
-      <p>배민은 조회 필터에서 만나서결제 같이 보기를 켜야 자료에 나옵니다. 이 중 카드결제는 사장님 명의 단말기로 승인됐다면 홈택스 카드매출에 이미 잡혀 있으니 또 더하지 않고, 배달대행사 명의 단말기라면 홈택스에서 보이지 않아 따로 확인해야 합니다. 현금결제는 사장님 명의로 현금영수증이 발행된 건만 홈택스에 있고, 발행되지 않은 건은 주문내역에서 직접 집계해 신고합니다. 쿠팡이츠는 만나서결제 자체가 없습니다.</p>
-    </details>
-    <details>
-      <summary>배달앱 수수료 세금계산서는 언제 어디서 받나요?</summary>
-      <p>배민은 부가세신고내역의 매입 상세와 홈택스 전자세금계산서 매입 조회에서 확인합니다. 요기요는 이전 달 세금계산서를 다음 달 10일까지 발행해 11일까지 전송하므로 11일 이후 홈택스에서 조회되고, 사장님사이트 부가세신고자료의 매입 자료에도 보입니다. 쿠팡이츠는 사장님 포털의 매입 세금계산서에서 다음 달 초 2~5영업일에 조회되고 수수료와 광고비가 각각 발행됩니다. 세 곳 모두 사업자번호가 내 가게로 찍혔는지 확인하세요.</p>
-    </details>
-    <details>
-      <summary>수수료 세금계산서 금액과 정산에서 빠진 수수료가 조금 다릅니다.</summary>
-      <p>정산은 주문일과 회차 기준, 계산서는 월 기준이라 지급 후 취소나 반품이 있으면 그 달에 맞지 않습니다. 쿠팡이츠는 수수료 계산서에 전월 상생 요금제 환급액이 차감돼 나오고, 요기요는 매입 자료에 마이너스 줄이 붙을 수 있습니다. 몇백 원 수준이면 단수 차이로 보고, 금액이 크면 취소와 반품 처리일, 환급 반영월, 계산서의 마이너스 줄을 먼저 확인하세요.</p>
+      <p>배민은 조회 필터에서 만나서결제 같이 보기를 켜야 자료에 나옵니다. 이 중 카드결제는 사장님 명의 단말기로 승인됐다면 홈택스 카드매출에 이미 있으니 또 더하지 않고, 배달대행사 명의 단말기라면 홈택스에서 보이지 않아 따로 확인합니다. 현금결제는 사장님 명의로 현금영수증이 발행된 건만 홈택스에 있고, 발행되지 않은 건은 주문내역에서 직접 집계해 신고합니다. 쿠팡이츠는 만나서결제 자체가 없습니다. 배민 조회에서는 만나서결제 같이 보기 필터를 반드시 켜세요. <a href="#pay">→ 3절</a></p>
     </details>
     <details>
       <summary>앱이 부담한 할인쿠폰은 매출에 넣나요?</summary>
-      <p>자료에 따라 이미 빠져 있습니다. 배민은 배민이 부담한 쿠폰과 포인트 즉시할인을 2024년 4월 1일 주문부터 배민부담금액으로 매출과 매입 자료에서 차감해 제외하고, 2025년 5월 1일부터는 프랜차이즈 브랜드 쿠폰 중 가맹점주 부담분도 매출에서 뺍니다. 쿠팡이츠는 쿠팡이 부담한 할인을 기타 매출에 넣고, 상점 부담 할인은 신고에서 제외합니다. 요기요는 2023년 4월부터 요기요 부담 할인을 매출과 매입 자료에서 제외합니다. 내가 부담한 할인은 매출금액에서 빠진 에누리이고 수수료 부과 대상에서도 빠집니다.</p>
+      <p>자료에 따라 이미 빠져 있습니다. 배민은 배민이 부담한 쿠폰과 포인트 즉시할인을 2024년 4월 1일 주문부터 배민부담금액으로 매출과 매입 자료에서 차감해 제외하고, 2025년 5월 1일부터는 프랜차이즈 브랜드 쿠폰 중 가맹점주 부담분도 매출에서 뺍니다. 쿠팡이츠는 쿠팡이 부담한 할인을 기타 매출에 넣고, 상점 부담 할인은 신고에서 제외합니다. 요기요는 2023년 4월부터 요기요 부담 할인을 매출과 매입 자료에서 제외합니다. 내가 부담한 할인은 매출금액에서 빠진 에누리이고 수수료 부과 대상에서도 빠집니다. 할인을 대조표에서 한 번 더 빼면 매출이 두 번 줄어듭니다. <a href="#coupon">→ 5절</a></p>
     </details>
     <details>
       <summary>고객이 낸 배달비도 제 매출인가요?</summary>
-      <p>누가 배달팁을 정하고 배달 책임을 지는지에 따라 갈립니다. 가게배달은 사장님이 고객 부담 배달팁을 직접 설정하므로 그 금액이 사장님 매출에 포함되고, 배달대행사에 낸 배달비는 대행사 세금계산서로 매입 처리합니다. 배민배달과 쿠팡이츠 배달은 고객 부담 배달비가 플랫폼 매출이라 사장님 매출에 들어가지 않고, 사장님이 부담한 배달비는 중개이용료와 함께 플랫폼 수수료에 포함됩니다.</p>
-    </details>
-    <details>
-      <summary>쿠팡이츠 정산금이 통장에 안 보입니다.</summary>
-      <p>쿠팡이츠는 매출일부터 4영업일 뒤 정산 예정 금액이 출금 가능 금액으로 바뀌고, 사장님이 사장님 포털의 정산 관리에서 출금을 신청해야 입금됩니다. 출금 버튼이 안 보이면 고객확인 절차 승인 여부를 확인하고, 밤 11시부터 새벽 1시까지는 은행 점검으로 인출이 제한될 수 있습니다. 정산서에는 있는데 통장에 없는 돈의 가장 흔한 정체가 출금 신청 전 금액입니다.</p>
-    </details>
-    <details>
-      <summary>요기요·쿠팡이츠가 세무대리인에게 자료를 안 준다고 합니다.</summary>
-      <p>두 곳 모두 개인정보 보호를 이유로 계약 당사자인 사장님에게만 자료를 제공합니다. 요기요는 One ID로 로그인해야 내려받을 수 있고 직원 계정으로는 안 됩니다. 쿠팡이츠도 사장님이 직접 내려받아 전달해야 합니다. 배민은 부가세신고 자료 받기에서 받는 사람 이메일을 직접 입력할 수 있어 세무대리인 주소로 바로 보낼 수 있습니다. 세 곳 모두 아이디와 비밀번호는 대신 받지 않습니다.</p>
+      <p>누가 배달팁을 정하고 배달 책임을 지는지에 따라 갈립니다. 가게배달은 사장님이 고객 부담 배달팁을 직접 설정하므로 그 금액이 사장님 매출에 포함되고, 배달대행사에 낸 배달비는 대행사 세금계산서로 매입 처리합니다. 배민배달과 쿠팡이츠 배달은 고객 부담 배달비가 플랫폼 매출이라 사장님 매출에 들어가지 않고, 사장님이 부담한 배달비는 중개이용료와 함께 플랫폼 수수료에 포함됩니다. 배달비 2,000원·음식값 2만 원이면 가게배달 매출은 22,000원, 플랫폼 배달은 20,000원입니다. <a href="#fee">→ 4-2절</a></p>
     </details>
     <details>
       <summary>12월에 팔았는데 1월에 입금되면 어느 신고에 들어가나요?</summary>
-      <p>매출은 돈이 들어온 날이 아니라 주문하고 배달한 날이 속한 과세기간으로 신고합니다. 12월 29일 주문은 1월에 입금돼도 2026년 2기 신고 대상입니다. 반대로 11월 말 주문이 12월에 입금됐다면 12월 통장에 찍혀도 11월 매출입니다. 그래서 통장과 부가세 신고자료를 같은 달로 놓고 비교하면 반드시 어긋나며, 경계에 걸친 주문은 주문번호 목록으로 남겨 두는 편이 안전합니다.</p>
+      <p>매출은 돈이 들어온 날이 아니라 주문하고 배달한 날이 속한 과세기간으로 신고합니다. 12월 29일 주문은 1월에 입금돼도 2026년 2기 신고 대상입니다. 반대로 11월 말 주문이 12월에 입금됐다면 12월 통장에 찍혀도 11월 매출입니다. 그래서 통장과 부가세 신고자료를 같은 달로 놓고 비교하면 반드시 어긋나며, 경계에 걸친 주문은 주문번호 목록으로 남겨 두는 편이 안전합니다. 2026년 2기 확정신고기한은 2027년 1월 25일입니다. <a href="#boundary">→ 10절</a></p>
     </details>
+    <p class="small" style="margin-top:14px">이 글은 법률·세무·행정 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-17에 확인한 공개 안내·법령을 정리한 것이고, 모든 금액·예시는 가상입니다. 신고 전 세무대리인·관할 세무서에 확인하세요.</p>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
+    <details class="srcbox"><summary>근거 자료·공개 안내 보기 (2026-12-17 확인)</summary>
+<ul class="small">
       <li>배민외식업광장 — 「부가세 신고자료 조회」(부가세신고내역 경로·기간·만나서결제 필터·매출 5구분·매입 항목·이메일 암호): <a href="https://ceo.baemin.com/guide/6285" rel="nofollow noopener" target="_blank">ceo.baemin.com/guide/6285</a></li>
       <li>배민외식업광장 — 「부가세 신고 자주묻는질문」(바로결제 명의·만나서 카드 단말 명의·현금 미발행분·기타매출·배민부담금액 2024-04-01·브랜드쿠폰 2025-05-01): <a href="https://ceo.baemin.com/guide/6249" rel="nofollow noopener" target="_blank">ceo.baemin.com/guide/6249</a></li>
       <li>배민외식업광장 — 「정산의 이해」(일 단위·영업일 3일·정산식): <a href="https://ceo.baemin.com/guide/12702" rel="nofollow noopener" target="_blank">ceo.baemin.com/guide/12702</a></li>
@@ -981,11 +903,12 @@ I2 = C2 - D2 - E2 - F2 + G2          ← 0이면 그 줄은 설명이 끝난 상
       <li>요기요 사장님포털 — 부가세 신고기간 FAQ(현금 매출 신고·요기서결제·배달요금 방향·판매대행자료·세금계산서 10일 발행·11일 전송): <a href="https://partner.yogiyo.co.kr/content/view/%EB%B6%80%EA%B0%80%EC%84%B8_%EC%8B%A0%EA%B3%A0%EA%B8%B0%EA%B0%84_%EC%99%B8%EC%8B%9D%EC%97%85_%EC%A7%88%EB%AC%B8" rel="nofollow noopener" target="_blank">요기요 FAQ</a></li>
       <li>요기요 사장님포털 — 「정산 및 결제」(매일 +5영업일, 미지급·미수금 다음 회차 가감), 「현금영수증 자체 발행 안내」(2026-04-28, 중복 반영 주의), 「세금계산서 발행 방법 변경」(2023-04-01부터 요기요 부담 할인 차감 발행)</li>
       <li>쿠팡이츠 — 「사장님 요금제 정책」(상생 요금제 4구간·결제대행 수수료 3%·고객 부담 배달비는 매출 아님·할인 전 판매가 기준), 「정산 정책」(4영업일·월 정산 예외·손실보상 주차·상생 차액 환급 다음 달 5영업일), 「정산 금액 출금 방법」(출금 신청·KYC): <a href="https://partners.coupangeats.com/start-guide/step-4/5324/" rel="nofollow noopener" target="_blank">쿠팡이츠 정산 교육</a></li>
-      <li>국가법령정보센터 — 부가가치세법(제29조 공급가액·에누리, 제46조 신용카드 등 세액공제, 제75조 판매·결제 대행 명세 제출): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">law.go.kr 부가가치세법</a></li>
+      <li>국가법령정보센터 — 부가가치세법(시행 2026-01-02, 법률 제21065호 — 제29조 공급가액·에누리, 제46조 신용카드 등 세액공제, 제75조 판매·결제 대행 명세 제출): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">law.go.kr 부가가치세법</a></li>
       <li>국세청 — 부가가치세 신고납부기한(2026년 2기 확정신고 2027-01-25): <a href="https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7694&amp;mi=2273" rel="nofollow noopener" target="_blank">nts.go.kr</a></li>
       <li>참고(공식 화면을 인용한 2차 정리) — 쿠팡이츠 부가세 신고자료 화면·매출 구분·판매−환불 열, 쿠팡이츠 세금계산서 조회 시점·품목명: <a href="https://bangcpa.com/documents/coupangeats-vat-report-data-lookup/" rel="nofollow noopener" target="_blank">방회계사 쿠팡이츠</a>, <a href="https://www.tryotter.co.kr/articles/coupangeats-vat-documents" rel="nofollow noopener" target="_blank">오터포스</a></li>
       <li>참고(2차) — 배민 부가세 신고자료 화면 순서: <a href="https://bangcpa.com/documents/baemin-vat-report-data-lookup/" rel="nofollow noopener" target="_blank">방회계사 배민</a> · 홈택스 칸 매핑: <a href="https://rgleetax.co.kr/delivery-app" rel="nofollow noopener" target="_blank">이룡권 세무사</a> · 배달비 방향·이중공제: <a href="https://bangcpa.com/industry/restaurant-delivery-app-sales-delivery-fee-commission-invoice/" rel="nofollow noopener" target="_blank">방회계사 음식점8</a> · 수수료 공제 체크리스트: <a href="https://glasswallet.com/calculate/delivery-app-fee/vat-deduction/" rel="nofollow noopener" target="_blank">유리지갑</a></li>
     </ul>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -1003,7 +926,7 @@ I2 = C2 - D2 - E2 - F2 + G2          ← 0이면 그 줄은 설명이 끝난 상
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">

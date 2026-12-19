@@ -36,22 +36,133 @@ br.m{display:none}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
 table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
-/* 요건·판정 카드 — 조건과 결과를 눈으로 나눠 본다 */
-.fix{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft)}
-.fix .row{display:grid;grid-template-columns:84px 1fr;gap:6px 10px;font-size:14px;line-height:1.6;margin:4px 0}
-.fix .row b{color:var(--ink)}
-@media(max-width:640px){.fix .row{grid-template-columns:1fr;gap:2px}.fix .row b{font-size:12px;opacity:.7}}
-/* 구분 이름표 */
-.plat{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:#111;color:#fff;vertical-align:2px}
-.plat.f{background:#b45309}
-.plat.l{background:#2563eb}
-.plat.n{background:#4b5563}
 /* 결론 상자 안의 줄 */
 .three{margin:0;padding-left:18px}
 .three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 05편에서만: 요건·판정 카드(.fix)와 플랫폼 이름표(.plat) — 원문 CSS 유지 */
+.fix{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft)}
+.fix .row{display:grid;grid-template-columns:94px 1fr;gap:6px 10px;font-size:14px;line-height:1.6;margin:4px 0}
+.fix .row b{color:var(--ink)}
+@media(max-width:640px){.fix .row{grid-template-columns:1fr;gap:2px}.fix .row b{font-size:12px;opacity:.7}}
+.plat{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:#111;color:#fff;vertical-align:2px;white-space:nowrap}
+.plat.f{background:#b45309}
+.plat.l{background:#2563eb}
+.plat.n{background:#4b5563}
+@media screen{.fix{background:var(--card2,#11161b);border-color:var(--line)}}
+.tablewrap table.fit{table-layout:fixed}
+.tablewrap table.fit th,.tablewrap table.fit td{padding:7px 6px}
+.tablewrap table.compact th,.tablewrap table.compact td{word-break:keep-all;overflow-wrap:anywhere}
+@media screen and (max-width:640px){
+  .tablewrap table.fit{font-size:11px}
+  .tablewrap table.fit th,.tablewrap table.fit td{padding:5px 4px}
+}
+/* 상자 본문 안 인라인 강조 — 첫 b(제목)만 블록으로 둔다 */
+.note > b:not(:first-of-type),.warn > b:not(:first-of-type),.tip > b:not(:first-of-type){display:inline;margin:0;font-size:inherit;letter-spacing:0}
+@media screen and (max-width:640px){
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -64,7 +175,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "keywords": "부가세 조기환급, 부가세 환급 언제, 부가가치세 환급, 일반환급 30일, 예정고지 50만원, 예정고지 예정신고 전환, 예정신고 미환급세액, 감가상각자산 취득명세서, 사업설비 조기환급, 간이과세자 환급, 환급가산금 3.1%, 2026년 2기 부가세 환급, 홈택스 조기환급",
       "articleSection": "정산·주문",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -90,7 +201,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "부가세 환급은 신고하고 며칠 안에 받나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "일반환급은 확정신고기한이 지난 후 30일 이내, 조기환급은 15일 이내입니다(부가가치세법 제59조 제1항). 2026년 2기 확정신고기한이 2027년 1월 25일(월)이므로 일반환급은 2027년 2월 24일(수)까지, 조기환급은 2027년 2월 9일(화)까지입니다. 신고한 날이 아니라 신고기한이 기준입니다."
+            "text": "확정신고기한 후 30일(일반환급), 15일(조기환급) 이내입니다(부가가치세법 제59조 제1항). 2026년 2기 확정신고기한 2027년 1월 25일(월) 기준으로 일반환급 2027년 2월 24일(수), 조기환급 2027년 2월 9일(화)입니다. 신고한 날이 아니라 신고기한이 기준입니다."
           }
         },
         {
@@ -98,23 +209,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "재고 상품을 많이 샀는데 조기환급을 받을 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아닙니다. 조기환급 대상은 영세율 적용, 사업설비(감가상각자산)의 신설·취득·확장·증축, 재무구조개선계획 이행 세 가지뿐입니다(부가가치세법 제59조 제2항). 판매할 상품 재고는 감가상각자산이 아니라서 재고 매입세액이 커도 확정신고기한이 지난 후 30일 이내의 일반환급으로 받습니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "어떤 지출이 조기환급 대상 사업설비인가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "시행령 제107조 제2항이 소득세법 시행령 제62조와 법인세법 시행령 제24조에 따른 감가상각자산으로 정합니다. 건물·구축물, 기계·장치, 차량·운반구, 공구·기구·비품 등이 해당하고, 포장재·소모품·광고비·택배비는 아닙니다. 임차 점포 인테리어처럼 조문에 직접 열거되지 않은 항목은 관할 세무서나 국세상담센터(126)에 먼저 확인하세요."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "조기환급을 받으려면 어떤 서류를 붙이나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "사업설비라면 건물 등 감가상각자산 취득명세서를 신고서에 첨부합니다(시행령 제107조 제3항). 명세서에는 설비의 종류·용도·설비예정일자·설비일자, 공급받은 재화·용역과 그 매입세액, 그 밖의 참고 사항을 적습니다. 영세율이면 영세율 첨부서류, 재무구조개선이면 재무구조개선계획서를 붙입니다."
+            "text": "아닙니다. 조기환급 대상은 영세율, 사업설비(감가상각자산)의 신설·취득·확장·증축, 재무구조개선계획 이행 세 가지뿐입니다(부가가치세법 제59조 제2항). 상품 재고는 감가상각자산이 아니라서 확정신고기한 후 30일 이내 일반환급으로 받습니다."
           }
         },
         {
@@ -122,7 +217,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "예정고지는 얼마부터 나오나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "직전 과세기간 납부세액의 50%(1천 원 미만 버림)가 50만 원 이상이면 고지서가 나옵니다. 50만 원 미만이면 징수하지 않습니다(부가가치세법 제48조 제3항 제1호). 직전 납부세액이 999,000원이면 499,000원이 되어 고지서가 없고, 1,000,000원이면 500,000원으로 고지됩니다."
+            "text": "직전 과세기간 납부세액의 50%(1천 원 미만 버림)가 50만 원 이상이면 고지서가 나옵니다. 미만이면 징수하지 않습니다(부가가치세법 제48조 제3항 제1호). 999,000원이면 499,000원이라 고지서가 없고, 1,000,000원이면 500,000원으로 고지됩니다."
           }
         },
         {
@@ -130,15 +225,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "예정고지서를 받았는데 매출이 크게 줄었습니다. 어떻게 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "예정신고기간(1~3월 또는 7~9월)의 공급가액 또는 납부세액이 직전 과세기간의 3분의 1에 미달하면 예정신고를 할 수 있고, 예정신고를 하면 예정고지 결정은 없었던 것으로 봅니다(부가가치세법 제48조 제4항, 시행령 제90조 제6항). 조기환급을 받으려는 경우에도 예정신고를 할 수 있습니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "예정신고에서 환급세액이 나오면 예정신고 때 받을 수 있나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "조기환급 사유(영세율·사업설비·재무구조개선)가 있으면 예정신고기한이 지난 후 15일 이내에 받습니다(시행령 제107조 제1항). 사유가 없으면 예정신고 때 지급하지 않고 확정신고에서 정산하며, 예정신고에서 신고한 환급세액은 확정신고서의 예정신고 미환급세액으로 반영합니다."
+            "text": "예정신고기간(1~3월·7~9월) 공급가액 또는 납부세액이 직전 과세기간의 1/3에 미달하면 예정신고를 할 수 있고, 하면 예정고지 결정은 없었던 것으로 봅니다(부가가치세법 제48조 제4항, 시행령 제90조 제6항). 조기환급을 받으려는 경우도 예정신고합니다."
           }
         },
         {
@@ -146,7 +233,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "간이과세자도 환급받을 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아닙니다. 간이과세자는 공제하는 금액의 합계액이 납부세액을 초과하는 경우에 그 초과하는 부분은 없는 것으로 봅니다(부가가치세법 제63조 제6항). 환급세액이 생기지 않으므로 조기환급과 일반환급 모두 받을 수 없습니다."
+            "text": "아닙니다. 간이과세자는 공제세액이 납부세액을 초과하면 그 초과분은 없는 것으로 봅니다(부가가치세법 제63조 제6항). 환급세액이 생기지 않으므로 조기환급·일반환급 모두 받을 수 없습니다."
           }
         },
         {
@@ -154,15 +241,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "환급이 늦어지면 이자가 붙나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "국세환급가산금이 붙습니다. 환급기한의 다음 날부터 지급결정일까지 연 3.1%(1천분의 31)로 계산합니다(국세기본법 제52조, 같은 법 시행규칙 제19조의3, 시행령 제43조의3 제1항 제4호). 예를 들어 4,500,000원의 일반환급이 환급기한(2027년 2월 24일)을 30일 넘긴 2027년 3월 26일 지급결정되면 11,465원입니다(1년 365일, 원 미만 버림 가정)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "환급금이 보이지 않습니다. 어디서 확인하나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "홈택스의 조회/발급 → 국세환급 → 환급금 상세조회에서 결정 여부와 계좌 신고 여부를 봅니다. 체납 국세가 있으면 환급금이 먼저 충당되고(국세기본법 제51조 제2항), 계좌를 신고하지 않았으면 지급되지 않습니다. 충당 후 남은 20만 원 이하의 환급금은 지급결정일부터 1년 안에 찾지 않으면 납부고지 국세에 충당될 수 있습니다(같은 조 제8항)."
+            "text": "국세환급가산금이 붙습니다. 환급기한 다음 날부터 지급결정일까지 연 3.1%(1천분의 31)입니다(국세기본법 제52조, 시행규칙 §19조의3, 시행령 §43조의3①4호). 예: 4,500,000원 일반환급이 기한(2027-02-24)을 30일 넘긴 2027-03-26 결정되면 11,465원(365일·원 미만 버림)."
           }
         }
       ]
@@ -170,9 +249,23 @@ pre{white-space:pre-wrap;word-break:break-word}
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://no-office-work.github.io/"},
-        {"@type": "ListItem", "position": 2, "name": "실전 가이드", "item": "https://no-office-work.github.io/guides/"},
-        {"@type": "ListItem", "position": 3, "name": "부가세 조기환급·예정고지(45편)"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://no-office-work.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 가이드",
+          "item": "https://no-office-work.github.io/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "부가세 조기환급·예정고지(45편)"
+        }
       ]
     }
   ]
@@ -202,15 +295,12 @@ pre{white-space:pre-wrap;word-break:break-word}
     <p class="lead">
       2026년 2기 부가세에서 매출세액보다 매입세액이 크면 돌려받을 돈이 생깁니다.
       기본은 확정신고 뒤 <b>30일</b>(일반환급)이고, 사업설비를 샀거나 영세율 매출이 있으면 <b>15일</b>(조기환급)로 앞당겨집니다.
-      매월 또는 매 2월로 나눠 신고하면 그 기간이 끝난 날부터 25일 안에 신고해 <b>15일</b> 뒤 받습니다.
-      반대로 낼 세금이 있으면 개인 일반과세자에게는 직전 납부세액의 50%가 예정고지서로 오는데,
-      고지 금액이 <b>50만 원</b> 미만이면 고지서가 나오지 않습니다.
+      매월 또는 매 2월로 나눠 신고하면 기간이 끝난 날부터 25일 안에 신고해 15일 뒤 받습니다.
+      낼 세금이 있으면 개인 일반과세자는 직전 납부세액의 50%가 예정고지서로 오고, 50만 원 미만이면 고지서가 나오지 않습니다.
     </p>
     <div class="meta">
-      <span>✓ 부가가치세법 §37②·§48·§49·§59·§63⑥, 시행령 §90·§106·§107 2026-12-18 확인</span>
-      <span>✓ 국세기본법 §51·§52·§54, 시행령 §43의3, 시행규칙 §19의3</span>
-      <span>✓ 가상 4,500,000원·50만 원 경계 검산 0원 오차</span>
-      <span>✓ 읽는 데 약 14분</span>
+      <span>✓ 부가가치세법 §37②·§48·§49·§59·§63⑥, 시행령 §90·§106·§107 · 국세기본법 §51·§52·§54, 시행령 §43의3, 시행규칙 §19의3 2026-12-18 확인</span>
+      <span>✓ 가상 4,500,000원 환급·50만 원 경계 검산 0원 오차 · 조기환급은 금액이 아니라 날짜 · 읽는 데 약 5분</span>
     </div>
   </div>
 </header>
@@ -230,455 +320,444 @@ pre{white-space:pre-wrap;word-break:break-word}
       <b>부가가치세법 시행령</b>(제90조·제106조·제107조), <b>소득세법 시행령 제62조</b>,
       <b>국세기본법</b>(제51조·제52조·제54조, 시행령 제43조의3, 시행규칙 제19조의3),
       <b>국세청 「신고납부기한」·「조세지원제도」 안내</b>와 <b>국세청 보도자료(2026-10-05)</b>입니다.
-      화면과 메뉴 이름은 시점에 따라 다를 수 있고, 아래 금액은 설명을 위한 <b>가상 값</b>입니다.
-      이 글은 세무·회계 자문이 아니고, 신고서 작성을 대신하지 않습니다.
+      화면·메뉴 이름은 시점에 따라 다를 수 있고, 금액은 가상 값입니다. 이 글은 세무·회계 자문이 아니고, 신고서 작성을 대신하지 않습니다.
     </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 부가세 환급·예정고지, 먼저 확인할 숫자 4개</div>
+      <div class="vgrid v4">
+        <div class="vcard"><span class="badge">① 일반환급</span><div class="vv">30일</div><div class="vs">확정신고기한 지난 후 · 2027-02-24(수)</div></div>
+        <div class="vcard ok"><span class="badge">② 조기환급</span><div class="vv">15일</div><div class="vs">사업설비·영세율·재무구조개선 · 2027-02-09(화)</div></div>
+        <div class="vcard warnc"><span class="badge">③ 예정고지 미징수</span><div class="vv">50만 원</div><div class="vs">직전 납부세액 50%가 50만 원 미만이면 고지 없음</div></div>
+        <div class="vcard"><span class="badge">④ 환급가산금</span><div class="vv">연 3.1%</div><div class="vs">환급기한 다음 날부터 · 늦으면 붙음</div></div>
+      </div>
+    </div>
 
     <div class="tip">
       <b>결론 3줄</b>
       <ul class="three">
-        <li>① 환급세액이 생기면 기본은 <strong>확정신고기한이 지난 후 30일</strong>(일반환급). <strong>사업설비(감가상각자산)</strong>를 샀거나
-        <strong>영세율</strong> 매출이 있거나 <strong>재무구조개선계획</strong>을 이행 중이면 <strong>15일</strong>(조기환급)이고,
-        매월·매 2월로 나눠 신고하면 그 기간이 끝난 날부터 25일 안에 신고해 15일 뒤 받습니다.</li>
-        <li>② 온라인 셀러가 사는 <strong>상품 재고는 조기환급 사유가 아닙니다.</strong> 감가상각자산(포장·검수 장비, 사무 비품, 기계·장치, 차량 등)만 사업설비입니다.
-        <strong>간이과세자</strong>는 공제세액 초과분 환급이 아예 없습니다(법 제63조 제6항).</li>
-        <li>③ 낼 세금이 있으면 개인 일반과세자는 <strong>직전 납부세액의 50%</strong>가 예정고지서로 오고, <strong>고지 금액이 50만 원 미만이면 고지서가 없습니다</strong>.
-        사업부진(직전의 1/3 미달)이나 조기환급 사유가 있으면 <strong>예정신고로 바꿔 고지를 취소</strong>합니다.</li>
+        <li>① 기본은 확정신고기한 후 30일(일반환급)입니다. 사업설비(감가상각자산)·영세율·재무구조개선계획이면 15일(조기환급)이고, 매월·매 2월 신고는 기간 종료 후 25일 안에 신고해 15일 뒤 받습니다.</li>
+        <li>② 온라인 셀러가 사는 상품 재고는 조기환급 사유가 아닙니다. 감가상각자산(포장·검수 장비, 사무 비품, 기계·장치, 차량 등)만 사업설비입니다. 간이과세자는 공제세액 초과분 환급이 아예 없습니다(법 제63조 제6항).</li>
+        <li>③ 낼 세금이 있으면 개인 일반과세자는 직전 납부세액의 50%가 예정고지서로 오고, 50만 원 미만이면 고지서가 없습니다. 사업부진(직전의 1/3 미달)이나 조기환급 사유가 있으면 예정신고로 바꿔 고지를 취소합니다.</li>
       </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#how">1. 환급은 어떻게 생기나 — 매출세액보다 매입세액이 클 때</a></li>
-      <li><a href="#ways">2. 환급 3가지 — 일반환급 30일·조기환급 15일·월별 15일</a></li>
-      <li><a href="#eligible">3. 조기환급 대상 3가지 — 재고는 안 되고 사업설비만</a></li>
-      <li><a href="#calendar">4. 2026년 2기 달력 — 언제 신고하면 언제 받나</a></li>
-      <li><a href="#example">5. 가상 사례 A — 4,500,000원을 언제 받나</a></li>
-      <li><a href="#apply">6. 조기환급 신고와 서류 — 감가상각자산 취득명세서</a></li>
-      <li><a href="#carryover">7. 예정신고 미환급세액 — 예정신고 때 환급은 왜 미뤄지나</a></li>
-      <li><a href="#notice">8. 예정고지 — 직전 납부세액의 50%, 50만 원 미만은 고지 없음</a></li>
-      <li><a href="#threshold">9. 50만 원 경계 — 직전 납부세액 999,000 vs 1,000,000</a></li>
-      <li><a href="#switch">10. 예정신고로 바꾸면 고지가 취소된다 — 1/3 미달·조기환급</a></li>
-      <li><a href="#simple">11. 간이과세자와 신규 개업자 — 환급 0과 고지서 0</a></li>
-      <li><a href="#late">12. 환급이 줄거나 늦어질 때 — 충당·20만 원·환급가산금 3.1%</a></li>
-      <li><a href="#fast">13. 세정지원 — 5일·10일 앞당겨 지급</a></li>
-      <li><a href="#hometax">14. 홈택스 순서 — 신고서·취득명세서·환급계좌</a></li>
-      <li><a href="#traps">15. 가장 많이 틀리는 7가지</a></li>
-      <li><a href="#free">16. 오늘 10분 — 무료 도구와 유료 세팅</a></li>
-      <li><a href="#faq">17. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#how">1 환급의 원리</a></li>
+      <li><a href="#ways">2 환급 3가지</a></li>
+      <li><a href="#eligible">3 조기환급 대상 3가지</a></li>
+      <li><a href="#calendar">4 2026년 2기 달력</a></li>
+      <li><a href="#example">5 가상 사례 A</a></li>
+      <li><a href="#apply">6 신고와 서류</a></li>
+      <li><a href="#carryover">7 예정신고 미환급세액</a></li>
+      <li><a href="#notice">8 예정고지</a></li>
+      <li><a href="#threshold">9 50만 원 경계</a></li>
+      <li><a href="#switch">10 예정신고 전환</a></li>
+      <li><a href="#simple">11 간이과세자·신규 개업</a></li>
+      <li><a href="#late">12 환급 지연·가산금</a></li>
+      <li><a href="#fast">13 세정지원</a></li>
+      <li><a href="#hometax">14 홈택스 순서</a></li>
+      <li><a href="#traps">15 많이 틀리는 7가지</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#source">근거 자료</a></li>
     </ul>
 
     <h2 id="how">1. 환급은 어떻게 생기나 — 매출세액보다 매입세액이 클 때</h2>
-    <p>
-      부가가치세는 과세기간마다 <b>매출세액에서 매입세액을 빼서</b> 냅니다.
-      이 차액이 0보다 작으면, 즉 <b>매출세액을 초과하는 부분의 매입세액</b>이 그대로 <b>환급세액</b>이 됩니다(부가가치세법 제37조 제2항).
-      신청해서 새로 생기는 돈이 아니라, 신고서에 이미 적히는 돈입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>단계</th><th>계산</th><th>가상 A (2026년 2기)</th></tr></thead>
-        <tbody>
-          <tr><td>매출세액</td><td>과세표준 × 10%</td><td>매출 40,000,000 → <b>4,000,000</b></td></tr>
-          <tr><td>매입세액</td><td>공제되는 매입세액</td><td>재고 5,500,000 + 설비 3,000,000 = <b>8,500,000</b></td></tr>
-          <tr><td>차액</td><td>매출세액 − 매입세액</td><td>4,000,000 − 8,500,000 = −4,500,000</td></tr>
-          <tr><td><b>환급세액</b></td><td>초과 부분</td><td><b>4,500,000</b></td></tr>
-        </tbody>
-      </table>
+    <p>부가가치세는 과세기간마다 매출세액에서 매입세액을 빼서 냅니다. 차액이 0보다 작으면, 즉 매출세액을 초과하는 매입세액이 그대로 환급세액이 됩니다(부가가치세법 제37조 제2항). 신청해서 새로 생기는 돈이 아니라, 신고서에 이미 적히는 돈입니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 환급세액 계산 — 가상 A (2026년 2기)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:16%"><col style="width:30%"><col style="width:54%"></colgroup>
+          <thead><tr><th>단계</th><th>계산</th><th>가상 A</th></tr></thead>
+          <tbody>
+            <tr><td><b>매출세액</b></td><td>과세표준 × 10%</td><td>매출 40,000,000 → 4,000,000</td></tr>
+            <tr><td><b>매입세액</b></td><td>공제되는 매입세액</td><td>재고 5,500,000 + 설비 3,000,000 = 8,500,000</td></tr>
+            <tr><td><b>차액</b></td><td>매출세액 − 매입세액</td><td>4,000,000 − 8,500,000 = −4,500,000</td></tr>
+            <tr><td><b>환급세액</b></td><td>초과 부분</td><td><b>4,500,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">모든 숫자는 가상 값</p>
     </div>
-    <div class="tip">
-      <b>한 줄 기준</b> — “<b>얼마를 돌려받는지</b>가 아니라 <b>언제 받는지</b>가 조기환급과 일반환급의 차이”입니다.
-      환급세액 자체는 매출세액과 매입세액으로 정해지고(법 제37조 제2항), 조기환급은 사유가 있을 때 지급 날짜만 앞당깁니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 얼마를 돌려받는지가 아니라 언제 받는지</div>
+      <div class="tip"><b>얼마를 돌려받는지가 아니라 언제 받는지</b><b>“얼마를 돌려받는지가 아니라 언제 받는지가 조기환급과 일반환급의 차이”</b>입니다. 환급세액 자체는 매출세액과 매입세액으로 정해지고(법 제37조 제2항), 조기환급은 사유가 있을 때 지급 날짜만 앞당깁니다.</div>
     </div>
-    <div class="fix">
-      <div class="row"><b>확인된 금액만</b><span>환급할 세액은 신고서·첨부 증명서류와 매입처별 세금계산서합계표, 신용카드매출전표등 수령명세서로 <b>확인되는 금액으로 한정</b>합니다(시행령 제106조 제1항). 세금계산서를 못 받은 매입은 환급세액에도 들어가지 않습니다.</span></div>
-      <div class="row"><b>경정 추가분</b><span>세무서의 결정·경정으로 추가로 생긴 환급세액은 <b>지체 없이</b> 환급합니다(시행령 제106조 제2항).</span></div>
-      <div class="row"><b>미환급세액</b><span>조기환급을 받을 환급세액 중 환급되지 않은 세액은 확정신고 납부세액에서 뺍니다(법 제49조 제2항 제1호).</span></div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 환급세액 — 확인·경정·미환급</div>
+      <div class="fix">
+        <div class="row"><b>확인된 금액만</b><span>환급할 세액은 신고서·첨부 증명서류와 매입처별 세금계산서합계표, 신용카드매출전표등 수령명세서로 확인되는 금액으로 한정합니다(시행령 제106조 제1항). 세금계산서를 못 받은 매입은 환급세액에도 들어가지 않습니다.</span></div>
+        <div class="row"><b>경정 추가분</b><span>세무서의 결정·경정으로 추가로 생긴 환급세액은 지체 없이 환급합니다(시행령 제106조 제2항).</span></div>
+        <div class="row"><b>미환급세액</b><span>조기환급을 받을 환급세액 중 환급되지 않은 세액은 확정신고 납부세액에서 뺍니다(법 제49조 제2항 제1호).</span></div>
+      </div>
     </div>
+    <p>환급세액은 매출·매입세액으로 정해지고, 조기환급은 지급 날짜만 앞당깁니다. 세금계산서 없는 매입은 환급세액에 안 들어갑니다.</p>
 
     <h2 id="ways">2. 환급 3가지 — 일반환급 30일·조기환급 15일·월별 15일</h2>
-    <p>
-      환급의 출발점은 <b>어느 신고에 붙었는지</b>입니다. 법은 확정신고분은 <b>30일</b>, 조기환급 대상은 <b>15일</b>로 정하고(부가가치세법 제59조 제1항),
-      시행령은 조기환급을 예정·확정신고에 붙이는 길과 <b>매월·매 2월</b>로 나눠 신고하는 길을 둡니다(시행령 제107조 제1항·제4항).
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>조건</th><th>신고</th><th>지급기한 (근거)</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><span class="plat n">일반환급</span></td>
-            <td>환급세액이 있으면 누구나</td>
-            <td>확정신고<br>(1/25·7/25)</td>
-            <td>확정신고기한 지난 후 <b>30일</b><br><span class="small">2027-02-24(수) · 법 §59①</span></td>
-          </tr>
-          <tr>
-            <td><span class="plat l">조기환급</span><br><span class="small">예정·확정신고</span></td>
-            <td>영세율·사업설비·재무구조개선 3가지</td>
-            <td>예정신고<br>(4/25·10/25) 또는 확정신고</td>
-            <td>그 신고기한 지난 후 <b>15일</b><br><span class="small">2027-02-09(화) · 법 §59①, 영 §107①③</span></td>
-          </tr>
-          <tr>
-            <td><span class="plat l">조기환급</span><br><span class="small">매월·매 2월</span></td>
-            <td>같은 사유 + 조기환급기간<br>(예정신고기간 중 또는 최종 3개월 중 매월·매 2월)</td>
-            <td>기간 끝난 날부터 25일 이내</td>
-            <td>그 기한 지난 후 <b>15일</b><br><span class="small">10월분 2026-12-10(목) · 영 §107④</span></td>
-          </tr>
-        </tbody>
-      </table>
+    <p>환급의 출발점은 어느 신고에 붙었는지입니다. 법은 확정신고분 30일, 조기환급 대상 15일로 정하고(부가가치세법 제59조 제1항), 시행령은 조기환급을 예정·확정신고에 붙이는 길과 매월·매 2월 신고하는 길을 둡니다(시행령 제107조 제1항·제4항).</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 환급 3가지 — 조건·신고·지급기한</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:26%"><col style="width:22%"><col style="width:32%"></colgroup>
+          <thead><tr><th>구분</th><th>조건</th><th>신고</th><th>지급기한(근거)</th></tr></thead>
+          <tbody>
+            <tr><td><b>일반환급</b></td><td>환급세액이 있으면 누구나</td><td>확정신고(1/25·7/25)</td><td><b>확정신고기한 지난 후 30일</b> · 2027-02-24(수) · 법 §59①</td></tr>
+            <tr><td><b>조기환급 예정·확정신고</b></td><td>영세율·사업설비·재무구조개선 3가지</td><td>예정신고(4/25·10/25) 또는 확정신고</td><td><b>그 신고기한 지난 후 15일</b> · 2027-02-09(화) · 법 §59①, 영 §107①③</td></tr>
+            <tr><td><b>조기환급 매월·매 2월</b></td><td>같은 사유 + 조기환급기간(예정신고기간 중 또는 최종 3개월 중 매월·매 2월)</td><td>기간 끝난 날부터 25일 이내</td><td><b>그 기한 지난 후 15일</b> · 10월분 2026-12-10(목) · 영 §107④</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">출처: 부가가치세법 제59조 제1항, 시행령 제107조. 지급기한은 신고기한 다음 날부터 15일(조기)·30일(일반)째.</p>
     </div>
-    <p>
-      핵심은 <b>‘신고한 날’이 아니라 ‘신고기한’</b>이 기준이라는 점입니다. 1월 10일에 미리 확정신고해도 일반환급 지급기한은 1월 25일이 지난 후 30일째인
-      2027년 2월 24일입니다(법 제59조 제1항). 기한이 토요일·일요일·공휴일이면 다음 날로 밀립니다(국세기본법 제5조 제1항).
-      예를 들어 2026년 1기 확정신고기한은 7월 25일이 토요일이라 <b>7월 27일(월)</b>이었고, 일반환급은 2026-08-26, 조기환급은 2026-08-11이 지급기한이었습니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>조기환급</b><span>법 제59조 제2항은 “조기에 환급할 수 있다”고 정하고, 시행령 제107조 제1항·제4항은 예정신고·조기환급기간 신고분을 “환급하여야 한다”고 정합니다. 대상이면 별도 신청서 없이 <b>신고서에 반영</b>하면 됩니다(영 §107③).</span></div>
-      <div class="row"><b>예정신고</b><span>조기환급 사유가 없는 예정신고의 환급세액은 예정신고 때 지급하지 않고 <b>확정신고에서 정산</b>합니다(7절).</span></div>
-      <div class="row"><b>지급기한</b><span>“이내”는 약속된 입금일이 아니라 <b>법정 상한</b>입니다. 국세청은 세정지원 대상자에게 이 기한보다 앞당겨 지급합니다(13절).</span></div>
+    <p>기준은 ‘신고한 날’이 아니라 ‘신고기한’입니다. 1월 10일에 미리 신고해도 일반환급 지급기한은 2027년 2월 24일입니다(법 제59조 제1항). 기한이 토·일·공휴일이면 다음 날로 밀립니다(국세기본법 제5조 제1항). 예: 2026년 1기 확정신고기한 7월 27일(월) → 일반환급 2026-08-26, 조기환급 2026-08-11.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 조기환급·예정신고·지급기한</div>
+      <div class="fix">
+        <div class="row"><b>조기환급</b><span>법 제59조 제2항은 “조기에 환급할 수 있다”고 정하고, 시행령 제107조 제1항·제4항은 예정신고·조기환급기간 신고분을 “환급하여야 한다”고 정합니다. 대상이면 별도 신청서 없이 신고서에 반영하면 됩니다(영 §107③).</span></div>
+        <div class="row"><b>예정신고</b><span>조기환급 사유가 없는 예정신고의 환급세액은 예정신고 때 지급하지 않고 확정신고에서 정산합니다(7절).</span></div>
+        <div class="row"><b>지급기한</b><span>“이내”는 약속된 입금일이 아니라 법정 상한입니다. 국세청은 세정지원 대상자에게 이 기한보다 앞당겨 지급합니다(13절).</span></div>
+      </div>
     </div>
+    <p>예정신고 환급세액은 사유가 없으면 확정신고에서 정산합니다. 지급기한 “이내”는 입금 약속일이 아니라 법정 상한입니다.</p>
 
     <h2 id="eligible">3. 조기환급 대상 3가지 — 재고는 안 되고 사업설비만</h2>
-    <p>
-      조기환급은 환급세액이 크다고 받는 것이 아닙니다. 법 제59조 제2항의 <b>세 가지 사유 중 하나</b>에 해당해 환급을 신고한 사업자만 받습니다.
-      온라인 셀러에게 갈리는 자리가 바로 여기입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>지출·거래</th><th>조기환급</th><th>이유 · 근거</th></tr></thead>
-        <tbody>
-          <tr><td><b>영세율</b> 수출 등</td><td><span class="plat">대상</span></td><td>법 제21~24조 영세율 적용 · 법 §59②1호</td></tr>
-          <tr><td><b>사업설비</b> 신설·취득·확장·증축</td><td><span class="plat">대상</span></td><td>감가상각자산(건물·구축물, 기계·장치, 차량·운반구, 공구·기구·비품 등) · 영 §107②, 소득세법 시행령 §62②</td></tr>
-          <tr><td><b>재무구조개선계획</b> 이행 중</td><td><span class="plat">대상</span></td><td>승인권자가 승인한 계획 이행 · 법 §59②3호, 영 §107⑦</td></tr>
-          <tr><td>판매할 <b>상품 재고</b>(재고자산)</td><td><span class="plat f">아님</span></td><td>감가상각자산이 아님 · 영 §107②</td></tr>
-          <tr><td>포장재·소모품</td><td><span class="plat f">아님</span></td><td>시간 경과로 가치가 줄지 않는 소모성 자산</td></tr>
-          <tr><td>광고비·택배비·플랫폼 수수료</td><td><span class="plat f">아님</span></td><td>용역 매입은 사업설비가 아님</td></tr>
-          <tr><td>임차 점포 인테리어</td><td><span class="plat n">확인 필요</span></td><td>조문에 직접 열거되지 않음 — 세무서·126 확인</td></tr>
-        </tbody>
-      </table>
+    <p>조기환급은 환급세액이 크다고 받는 것이 아닙니다. 법 제59조 제2항의 세 가지 사유 중 하나에 해당해 신고한 사업자만 받습니다. 온라인 셀러에게 갈리는 자리가 여기입니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 조기환급 대상 3가지 — 재고는 안 되고 사업설비만</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:27%"><col style="width:13%"><col style="width:60%"></colgroup>
+          <thead><tr><th>지출·거래</th><th>조기환급</th><th>이유 · 근거</th></tr></thead>
+          <tbody>
+            <tr><td><b>영세율 수출 등</b></td><td><span class="tag">대상</span></td><td>법 제21~24조 영세율 적용 · 법 §59②1호</td></tr>
+            <tr><td><b>사업설비 신설·취득·확장·증축</b></td><td><span class="tag">대상</span></td><td>감가상각자산(건물·구축물, 기계·장치, 차량·운반구, 공구·기구·비품 등) · 영 §107②, 소득세법 시행령 §62②, 법인세법 시행령 제24조</td></tr>
+            <tr><td><b>재무구조개선계획 이행 중</b></td><td><span class="tag">대상</span></td><td>승인권자가 승인한 계획 이행 · 법 §59②3호, 영 §107⑦</td></tr>
+            <tr><td><b>판매할 상품 재고</b>(재고자산)</td><td><span class="tag r">아님</span></td><td>감가상각자산이 아님 · 영 §107②</td></tr>
+            <tr><td><b>포장재·소모품</b></td><td><span class="tag r">아님</span></td><td>시간 경과로 가치가 줄지 않는 소모성 자산</td></tr>
+            <tr><td><b>광고비·택배비·플랫폼 수수료</b></td><td><span class="tag r">아님</span></td><td>용역 매입은 사업설비가 아님</td></tr>
+            <tr><td><b>임차 점포 인테리어</b></td><td><span class="tag a">확인 필요</span></td><td>조문에 직접 열거되지 않음 — 세무서·126 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      예를 들어 처음 상품 <b>55,000,000원</b>어치를 사 두고 아직 매출이 적더라도, 그 재고의 매입세액 <b>5,500,000원</b>은 조기환급 대상이 아닙니다.
-      상품 재고는 감가상각자산이 아니기 때문입니다. 이때 받는 길은 확정신고 후 30일의 일반환급뿐입니다.
-      반대로 포장·검수 장비, 사무용 비품, 기계·장치, 화물차처럼 <b>감가상각자산</b>을 샀다면 그 과세기간의 환급세액을 15일 안에 받을 수 있습니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>전체가 대상</b><span>사업설비를 샀으면 <b>설비 매입세액만</b>이 아니라 <b>그 기간의 환급세액 전체</b>에 대해 조기환급을 신고할 수 있습니다(법 §59②, 영 §107①④). 10월에 설비를 사고 그 달 재고 매입도 있어 환급세액이 3,200,000원이면 3,200,000원 전부가 조기환급 대상입니다.</span></div>
-      <div class="row"><b>감가상각</b><span>시행령 제107조 제2항이 가리키는 감가상각자산은 소득세법 시행령 제62조 제2항의 사업용 유형자산·무형자산입니다. <b>재고자산·포장재·소모품은 들어가지 않습니다.</b></span></div>
-      <div class="row"><b>확인 필요</b><span>임차 점포 인테리어·간판처럼 조문에 이름이 없는 항목은 관할 세무서나 국세상담센터(126)에 먼저 확인하세요. 글에서는 대상 여부를 단정하지 않습니다.</span></div>
+    <p>예를 들어 상품 55,000,000원 어치를 사 두어도 재고 매입세액 5,500,000원은 감가상각자산이 아니라 조기환급 대상이 아닙니다. 확정신고 후 30일의 일반환급뿐입니다. 반대로 포장·검수 장비, 사무 비품, 기계·장치, 화물차 같은 감가상각자산을 샀다면 그 과세기간 환급세액을 15일 안에 받습니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 전체가 대상·감가상각·확인 필요</div>
+      <div class="fix">
+        <div class="row"><b>전체가 대상</b><span>사업설비를 샀으면 설비 매입세액만이 아니라 그 기간의 환급세액 전체에 대해 조기환급을 신고할 수 있습니다(법 §59②, 영 §107①④). 10월에 설비를 사고 그 달 재고 매입도 있어 환급세액이 3,200,000원이면 3,200,000원 전부가 조기환급 대상입니다.</span></div>
+        <div class="row"><b>감가상각</b><span>시행령 제107조 제2항이 가리키는 감가상각자산은 소득세법 시행령 제62조 제2항의 사업용 유형자산·무형자산입니다. 재고자산·포장재·소모품은 들어가지 않습니다.</span></div>
+        <div class="row"><b>확인 필요</b><span>임차 점포 인테리어·간판처럼 조문에 이름이 없는 항목은 관할 세무서나 국세상담센터(126)에 먼저 확인하세요. 글에서는 대상 여부를 단정하지 않습니다.</span></div>
+      </div>
     </div>
+    <p>설비를 샀으면 설비 매입세액만이 아니라 그 기간 환급세액 전체가 대상입니다. 임차 인테리어는 세무서·126에서 확인하세요.</p>
 
     <h2 id="calendar">4. 2026년 2기 달력 — 언제 신고하면 언제 받나</h2>
-    <p>
-      같은 환급세액이라도 어느 신고에 붙이느냐에 따라 받는 날이 달라집니다. 2026년 2기(7월 1일~12월 31일) 확정신고기한은
-      <b>2027년 1월 25일(월)</b>입니다(법 제49조 제1항). 조기환급기간은 예정신고기간(7~9월) 중 또는 최종 3개월(10~12월) 중
-      <b>매월 또는 매 2월</b>이고, 기간이 끝난 날부터 25일 안에 신고합니다(영 §107④).
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>신고</th><th>신고기한</th><th>조기환급 지급</th><th>일반환급 지급</th></tr></thead>
-        <tbody>
-          <tr><td>2기 예정신고<br><span class="small">7~9월</span></td><td>2026-10-26(월)</td><td><b>2026-11-10(화)</b></td><td>확정신고 때 정산</td></tr>
-          <tr><td>조기환급 10월분</td><td>2026-11-25(수)</td><td><b>2026-12-10(목)</b></td><td>—</td></tr>
-          <tr><td>조기환급 11월분</td><td>2026-12-25(금)</td><td>2027-01-09(토)</td><td>—</td></tr>
-          <tr><td>조기환급 11~12월<br><span class="small">매 2월</span></td><td>2027-01-25(월)</td><td>2027-02-09(화)</td><td>—</td></tr>
-          <tr><td><b>2기 확정신고</b><br><span class="small">7~12월</span></td><td><b>2027-01-25(월)</b></td><td><b>2027-02-09(화)</b></td><td><b>2027-02-24(수)</b></td></tr>
-        </tbody>
-      </table>
+    <p>같은 환급세액도 신고에 따라 받는 날이 달라집니다. 2026년 2기(7월 1일~12월 31일) 확정신고기한은 2027년 1월 25일(월)입니다(법 제49조 제1항). 조기환급기간은 예정신고기간(7~9월) 또는 최종 3개월(10~12월) 중 매월·매 2월이고, 기간 종료 후 25일 안에 신고합니다(영 §107④).</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 2026년 2기 달력 — 언제 신고하면 언제 받나</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:28%"><col style="width:23%"><col style="width:23%"><col style="width:26%"></colgroup>
+          <thead><tr><th>신고</th><th>신고기한</th><th>조기환급 지급</th><th>일반환급 지급</th></tr></thead>
+          <tbody>
+            <tr><td><b>2기 예정신고 7~9월</b></td><td>2026-10-26(월)</td><td>2026-11-10(화)</td><td>확정신고 때 정산</td></tr>
+            <tr><td><b>조기환급 10월분</b></td><td>2026-11-25(수)</td><td>2026-12-10(목)</td><td>—</td></tr>
+            <tr><td><b>조기환급 11월분</b></td><td>2026-12-25(금)</td><td>2027-01-09(토)</td><td>—</td></tr>
+            <tr><td><b>조기환급 11~12월 매 2월</b></td><td>2027-01-25(월)</td><td>2027-02-09(화)</td><td>—</td></tr>
+            <tr><td><b>2기 확정신고 7~12월</b></td><td>2027-01-25(월)</td><td>2027-02-09(화)</td><td>2027-02-24(수)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">신고기한이 공휴일이면 다음 영업일로 밀립니다(국세기본법 제5조 제1항). 예정신고기한은 10월 25일이 일요일이라 10월 26일(월)이 됐고, 조기환급 지급기한은 그 신고기한 다음 날부터 15일째, 일반환급은 30일째 되는 날로 계산했습니다. 11월분 지급기한 2027-01-09은 토요일이지만 조문이 정한 일수를 그대로 센 날짜입니다.</p>
     </div>
-    <p class="small">
-      신고기한이 공휴일이면 다음 영업일로 밀립니다(국세기본법 제5조 제1항). 예정신고기한은 10월 25일이 일요일이라 10월 26일(월)이 됐고,
-      조기환급 지급기한은 그 신고기한 다음 날부터 15일째, 일반환급은 30일째 되는 날로 계산했습니다. 11월분 지급기한 2027-01-09은 토요일이지만
-      조문이 정한 일수를 그대로 센 날짜입니다.
-    </p>
-    <div class="tip">
-      <b>12월 중순이라면</b> — 10월분 조기환급(신고 11월 25일 → 지급 12월 10일)은 이미 지났습니다.
-      12월에 설비를 샀다면 12월분(또는 11~12월 2월분)을 2027년 1월 25일에 신고하거나, 확정신고에 함께 넣어 둘 다 <b>2027년 2월 9일</b>에 받습니다.
-      11월에 이미 설비를 샀다면 11월분 조기환급(12월 25일 신고 → 1월 9일 지급)이 2월 9일보다 <b>31일</b> 빠릅니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 12월 중순이라면</div>
+      <div class="tip"><b>12월 중순이라면</b>10월분 조기환급(신고 11월 25일 → 지급 12월 10일)은 이미 지났습니다. 12월에 설비를 샀다면 12월분(또는 11~12월 2월분)을 2027년 1월 25일에 신고하거나, 확정신고에 함께 넣어 둘 다 2027년 2월 9일에 받습니다. 11월에 이미 설비를 샀다면 11월분 조기환급(12월 25일 신고 → 1월 9일 지급)이 2월 9일보다 31일 빠릅니다.</div>
     </div>
 
     <h2 id="example">5. 가상 사례 A — 4,500,000원을 언제 받나</h2>
-    <p>
-      가상의 셀러 A는 개인 일반과세자(소매업)이고, 2026년 2기 실적은 아래와 같습니다.
-      모든 매입은 세금계산서를 받았고 공제 대상이며, 부정행위·영세율 매출은 없습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>기간</th><th>매출세액</th><th>매입세액<br>(재고 / 설비)</th><th>그 기간 환급세액</th></tr></thead>
-        <tbody>
-          <tr><td>7~9월</td><td>2,000,000</td><td>2,500,000<br><span class="small">(2,500,000 / 0)</span></td><td>500,000</td></tr>
-          <tr><td><b>10월</b></td><td>800,000</td><td>4,000,000<br><span class="small">(1,000,000 / 3,000,000)</span></td><td><b>3,200,000</b></td></tr>
-          <tr><td>11월</td><td>600,000</td><td>1,000,000<br><span class="small">(1,000,000 / 0)</span></td><td>400,000</td></tr>
-          <tr><td>12월</td><td>600,000</td><td>1,000,000<br><span class="small">(1,000,000 / 0)</span></td><td>400,000</td></tr>
-          <tr><td><b>합계</b></td><td><b>4,000,000</b></td><td><b>8,500,000</b><br><span class="small">(5,500,000 / 3,000,000)</span></td><td><b>4,500,000</b></td></tr>
-        </tbody>
-      </table>
+    <p>가상의 셀러 A는 개인 일반과세자(소매업), 2026년 2기 실적은 아래와 같습니다. 모든 매입은 세금계산서 수령·공제 대상이고 부정행위·영세율 매출은 없습니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 가상 사례 A — 2026년 2기 실적</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:16%"><col style="width:22%"><col style="width:40%"><col style="width:22%"></colgroup>
+          <thead><tr><th>기간</th><th class="num">매출세액</th><th class="num">매입세액 (재고 / 설비)</th><th class="num">그 기간 환급세액</th></tr></thead>
+          <tbody>
+            <tr><td><b>7~9월</b></td><td class="num">2,000,000</td><td class="num">2,500,000 (2,500,000 / 0)</td><td class="num"><b>500,000</b></td></tr>
+            <tr><td><b>10월</b></td><td class="num">800,000</td><td class="num">4,000,000 (1,000,000 / 3,000,000)</td><td class="num"><b>3,200,000</b></td></tr>
+            <tr><td><b>11월</b></td><td class="num">600,000</td><td class="num">1,000,000 (1,000,000 / 0)</td><td class="num"><b>400,000</b></td></tr>
+            <tr><td><b>12월</b></td><td class="num">600,000</td><td class="num">1,000,000 (1,000,000 / 0)</td><td class="num"><b>400,000</b></td></tr>
+            <tr><td><b>합계</b></td><td class="num"><b>4,000,000</b></td><td class="num"><b>8,500,000 (5,500,000 / 3,000,000)</b></td><td class="num"><b>4,500,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">모든 숫자는 가상 값</p>
     </div>
-    <div class="fix">
-      <div class="row"><b>공급가액</b><span>매출 공급가액 합 <b>40,000,000</b> · 재고 매입 공급가액 <b>55,000,000</b> · 설비 매입 공급가액 <b>30,000,000</b>(10월 취득, 감가상각자산). 매출세액 4,000,000 − 매입세액 8,500,000 → 환급세액 <b>4,500,000</b>.</span></div>
-      <div class="row"><b>설비 없음</b><span>설비를 사지 않았다면 매입세액은 5,500,000뿐이라 환급세액은 <b>1,500,000</b>입니다(5,500,000 − 4,000,000). 조기환급 사유도 없어 일반환급으로만 받습니다.</span></div>
-      <div class="row"><b>설비 효과</b><span>설비 매입세액 3,000,000이 더해져 환급세액이 1,500,000 → 4,500,000이 됩니다. 조기환급의 효과는 금액이 아니라 <b>날짜</b>(2/24 → 2/9 → 12/10)에 있습니다.</span></div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 공급가액·설비 없음·설비 효과</div>
+      <div class="fix">
+        <div class="row"><b>공급가액</b><span>매출 공급가액 합 40,000,000 · 재고 매입 공급가액 55,000,000 · 설비 매입 공급가액 30,000,000(10월 취득, 감가상각자산). 매출세액 4,000,000 − 매입세액 8,500,000 → 환급세액 4,500,000.</span></div>
+        <div class="row"><b>설비 없음</b><span>설비를 사지 않았다면 매입세액은 5,500,000뿐이라 환급세액은 1,500,000입니다(5,500,000 − 4,000,000). 조기환급 사유도 없어 일반환급으로만 받습니다.</span></div>
+        <div class="row"><b>설비 효과</b><span>설비 매입세액 3,000,000이 더해져 환급세액이 1,500,000 → 4,500,000이 됩니다. 조기환급의 효과는 금액이 아니라 날짜(2/24 → 2/9 → 12/10)에 있습니다.</span></div>
+      </div>
     </div>
-    <p>
-      같은 4,500,000원을 조기환급 신고를 어디에 붙이느냐에 따라 받는 날이 이렇게 갈립니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>방법</th><th>2026-12-10</th><th>2027-02-09</th><th>2027-02-24</th></tr></thead>
-        <tbody>
-          <tr><td>재고만 샀다면<br><span class="small">설비 없음 · 일반환급</span></td><td>—</td><td>—</td><td><b>1,500,000</b></td></tr>
-          <tr><td>설비 있음<br><span class="small">확정신고에 조기환급 반영</span></td><td>—</td><td><b>4,500,000</b></td><td>—</td></tr>
-          <tr><td>설비 있음<br><span class="small">10월분 먼저 조기환급</span></td><td><b>3,200,000</b></td><td><b>1,300,000</b></td><td>—</td></tr>
-        </tbody>
-      </table>
+    <p>같은 4,500,000원도 신고를 어디에 붙이느냐에 따라 받는 날이 갈립니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 같은 4,500,000원, 받는 날이 갈린다</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:40%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup>
+          <thead><tr><th>방법</th><th class="num">2026-12-10</th><th class="num">2027-02-09</th><th class="num">2027-02-24</th></tr></thead>
+          <tbody>
+            <tr><td>재고만 샀다면(설비 없음 · 일반환급)</td><td class="num">—</td><td class="num">—</td><td class="num">1,500,000</td></tr>
+            <tr><td>설비 있음(확정신고에 조기환급 반영)</td><td class="num">—</td><td class="num">4,500,000</td><td class="num">—</td></tr>
+            <tr><td><b>설비 있음(10월분 먼저 조기환급)</b></td><td class="num"><b>3,200,000</b></td><td class="num"><b>1,300,000</b></td><td class="num">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">모든 숫자는 가상 값</p>
     </div>
-    <p>
-      세 번째 방법이 가장 빠릅니다. 10월분 조기환급기간(10월 1~31일)이 끝난 날부터 25일 안인 <b>11월 25일(수)</b>에 신고해
-      그 신고기한이 지난 후 15일 안인 <b>12월 10일(목)</b>에 3,200,000원을 받습니다. 확정신고(1월 25일)에 붙였다면 2월 9일이었으니
-      <b>61일</b> 먼저 받고, 일반환급(2월 24일)과 비교하면 <b>76일</b> 먼저 받습니다. 남은 환급세액 1,300,000원(7~9월 500,000 + 11월 400,000 + 12월 400,000)은 확정신고에 반영해 2월 9일에 받습니다.
-      이미 받은 10월분 3,200,000원은 확정신고에 다시 적지 않습니다(법 제49조 제1항 단서).
-    </p>
-    <div class="tip">
-      <b>11월분까지 나눠 받으면</b> — 11월분 400,000원을 12월 25일에 조기환급 신고하면 1월 9일에 받습니다(2월 9일보다 31일 먼저).
-      다만 11~12월을 매 2월로 묶으면 800,000원을 1월 25일 신고 → 2월 9일 지급이라 확정신고와 같은 날이 됩니다.
+    <p>가장 빠른 것은 세 번째입니다. 10월분 조기환급기간(10월 1~31일) 종료 후 25일 안인 11월 25일(수) 신고 → 12월 10일(목) 3,200,000원 수령으로, 확정신고(2월 9일)보다 61일, 일반환급(2월 24일)보다 76일 빠릅니다. 남은 1,300,000원(7~9월 500,000+11월 400,000+12월 400,000)은 확정신고로 2월 9일에 받고, 이미 받은 10월분 3,200,000원은 다시 적지 않습니다(법 제49조 제1항 단서).</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 11월분까지 나눠 받으면</div>
+      <div class="tip"><b>11월분까지 나눠 받으면</b>11월분 400,000원을 12월 25일에 조기환급 신고하면 1월 9일에 받습니다(2월 9일보다 31일 먼저). 다만 11~12월을 매 2월로 묶으면 800,000원을 1월 25일 신고 → 2월 9일 지급이라 확정신고와 같은 날이 됩니다.</div>
     </div>
 
     <h2 id="apply">6. 조기환급 신고와 서류 — 감가상각자산 취득명세서</h2>
-    <p>
-      조기환급은 따로 신청서를 내는 제도가 아닙니다. 예정신고서나 확정신고서를 낼 때 조기환급을 <b>신고한 것으로 보기</b> 때문입니다(시행령 제107조 제3항).
-      다만 사업설비 사유라면 <b>건물 등 감가상각자산 취득명세서</b>를 신고서에 붙여야 합니다. 매월·매 2월로 나눠 받을 때는
-      <b>영세율 등 조기환급신고서</b>에 해당 기간의 과세표준·환급세액 계산근거를 적습니다(영 §107조 제4항·제5항).
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>사유</th><th>신고서</th><th>신고서에 붙이는 것</th></tr></thead>
-        <tbody>
-          <tr><td><b>사업설비</b></td><td>예정·확정신고서 또는<br>영세율 등 조기환급신고서</td><td>건물 등 감가상각자산 취득명세서<br><span class="small">영 §107③·⑤</span></td></tr>
-          <tr><td><b>영세율</b></td><td>같음</td><td>영세율 첨부서류<br><span class="small">영 §101① · 국세청 고시 제2025-21호</span></td></tr>
-          <tr><td><b>재무구조개선</b></td><td>같음</td><td>재무구조개선계획서<br><span class="small">영 §107③·⑦</span></td></tr>
-        </tbody>
-      </table>
+    <p>조기환급은 별도 신청서가 아니라 예정·확정신고서를 낼 때 신고한 것으로 봅니다(시행령 제107조 제3항). 사업설비 사유라면 건물 등 감가상각자산 취득명세서를 신고서에 붙이고, 매월·매 2월은 영세율 등 조기환급신고서에 과세표준·환급세액 계산근거를 적습니다(영 §107조 제4항·제5항).</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 조기환급 신고와 서류</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:18%"><col style="width:42%"><col style="width:40%"></colgroup>
+          <thead><tr><th>사유</th><th>신고서</th><th>신고서에 붙이는 것</th></tr></thead>
+          <tbody>
+            <tr><td><b>사업설비</b></td><td>예정·확정신고서 또는 영세율 등 조기환급신고서</td><td><b>건물 등 감가상각자산 취득명세서</b> 영 §107③·⑤</td></tr>
+            <tr><td><b>영세율</b></td><td>같음</td><td>영세율 첨부서류 영 §101① · 국세청 고시 제2025-21호</td></tr>
+            <tr><td><b>재무구조개선</b></td><td>같음</td><td>재무구조개선계획서 영 §107③·⑦</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="fix">
-      <div class="row"><b>명세서 기재</b><span>① 사업 설비의 종류, 용도, 설비예정일자 및 설비일자 ② 공급받은 재화 또는 용역과 그 매입세액 ③ 그 밖의 참고 사항(영 §107③1~3호).</span></div>
-      <div class="row"><b>전자신고</b><span>영세율 첨부서류는 전자신고여도 부가가치세법에서 정한 신고기한 안에 관할 세무서에 내야 합니다(국세청 고시 제2025-21호 제2조, 2025-08-27 시행).</span></div>
-      <div class="row"><b>합계표 간주</b><span>조기환급신고 때 매출·매입처별 세금계산서합계표를 내면 그 기간의 합계표를 낸 것으로 봅니다(영 §107⑥).</span></div>
-      <div class="row"><b>확인 한정</b><span>환급세액은 신고서·첨부 증명서류와 매입처별 세금계산서합계표, 신용카드매출전표등 수령명세서로 확인되는 금액까지만 인정합니다(영 §106①).</span></div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 명세서 기재·전자신고·합계표 간주·확인 한정</div>
+      <div class="fix">
+        <div class="row"><b>명세서 기재</b><span>① 사업 설비의 종류, 용도, 설비예정일자 및 설비일자 ② 공급받은 재화 또는 용역과 그 매입세액 ③ 그 밖의 참고 사항(영 §107③1~3호).</span></div>
+        <div class="row"><b>전자신고</b><span>영세율 첨부서류는 전자신고여도 부가가치세법에서 정한 신고기한 안에 관할 세무서에 내야 합니다(국세청 고시 제2025-21호 제2조, 2025-08-27 시행).</span></div>
+        <div class="row"><b>합계표 간주</b><span>조기환급신고 때 매출·매입처별 세금계산서합계표를 내면 그 기간의 합계표를 낸 것으로 봅니다(영 §107⑥).</span></div>
+        <div class="row"><b>확인 한정</b><span>환급세액은 신고서·첨부 증명서류와 매입처별 세금계산서합계표, 신용카드매출전표등 수령명세서로 확인되는 금액까지만 인정합니다(영 §106①).</span></div>
+      </div>
     </div>
 
     <h2 id="carryover">7. 예정신고 미환급세액 — 예정신고 때 환급은 왜 미뤄지나</h2>
-    <p>
-      예정신고(4월 25일·10월 25일)에서 환급세액이 나와도 조기환급 사유가 없으면 그때는 돌려받지 못합니다.
-      법 제59조 제1항의 일반환급은 <b>확정신고한 사업자</b>에게 확정신고기한이 지난 후 30일 이내에 지급하는 구조이고,
-      시행령 제107조 제1항의 15일은 <b>법 제59조 제2항에 따른 환급세액</b>(조기환급 대상)에만 적용됩니다.
-      예정신고에서 생긴 일반환급은 확정신고에서 정산합니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>7~9월 예정신고 환급 500,000원</th><th>예정신고 때</th><th>확정신고에서</th></tr></thead>
-        <tbody>
-          <tr><td><b>조기환급 사유 있음</b><br><span class="small">7~9월에 설비 취득·영세율</span></td><td><b>2026-11-10</b> 지급<br><span class="small">예정신고기한 후 15일</span></td><td>이미 신고한 기간은 빼고 신고<br><span class="small">법 §49① 단서</span></td></tr>
-          <tr><td><b>조기환급 사유 없음</b></td><td>지급하지 않음</td><td><b>예정신고 미환급세액</b>으로 정산<br><span class="small">2027-02-24 일반환급</span></td></tr>
-        </tbody>
-      </table>
+    <p>예정신고(4월 25일·10월 25일) 환급세액도 조기환급 사유가 없으면 그때는 받지 못합니다. 일반환급(법 제59조 제1항)은 확정신고한 사업자에게 기한 후 30일 이내 지급하는 구조이고, 시행령 제107조 제1항의 15일은 조기환급 대상에만 적용됩니다. 예정신고의 일반환급은 확정신고에서 정산합니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 7~9월 예정신고 환급 500,000원 — 예정신고 때 vs 확정신고에서</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:36%"><col style="width:30%"><col style="width:34%"></colgroup>
+          <thead><tr><th>구분</th><th>예정신고 때</th><th>확정신고에서</th></tr></thead>
+          <tbody>
+            <tr><td>조기환급 사유 있음(7~9월에 설비 취득·영세율)</td><td><b>2026-11-10 지급</b>(예정신고기한 후 15일)</td><td>이미 신고한 기간은 빼고 신고 법 §49① 단서</td></tr>
+            <tr><td>조기환급 사유 없음</td><td>지급하지 않음</td><td>예정신고 미환급세액으로 정산 — 2027-02-24 일반환급</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">모든 숫자는 가상 값</p>
     </div>
-    <p>
-      확정신고서에는 예정신고 때 신고한 환급세액을 <b>예정신고 미환급세액</b>으로 반영해 납부세액에서 빼거나 환급세액에 더합니다.
-      예정신고에서 낸 환급세액을 잊고 빠뜨리면 그만큼 환급이 줄어듭니다.
-      같은 과세기간에 조기환급 사유(사업설비 취득·영세율 등)가 있다면 확정신고에 함께 넣어 <b>2027년 2월 9일</b>에 받을 수 있습니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>예정신고</b><span>예정신고·납부에는 법 제60조 및 국세기본법 제47조의2~제47조의4의 가산세 규정을 적용하지 않습니다(영 §90①). 공제세액에 관한 법 §46①·②, §47①은 그대로 적용합니다.</span></div>
-      <div class="row"><b>기간 제외</b><span>예정신고를 한 사업자는 이미 신고한 과세표준과 납부한 납부세액·환급받은 환급세액은 확정신고에서 다시 신고하지 않습니다(법 §49① 단서).</span></div>
-      <div class="row"><b>미환급세액</b><span>조기환급을 받을 환급세액 중 환급되지 않은 세액은 확정신고 납부세액에서 뺍니다(법 §49②1호).</span></div>
+    <p>확정신고서에는 예정신고 환급세액을 예정신고 미환급세액으로 반영해 납부세액에서 빼거나 환급세액에 더합니다. 빠뜨리면 환급이 그만큼 줄어듭니다. 같은 과세기간에 조기환급 사유가 있으면 확정신고에 넣어 2027년 2월 9일에 받을 수 있습니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 예정신고·기간 제외·미환급세액</div>
+      <div class="fix">
+        <div class="row"><b>예정신고</b><span>예정신고·납부에는 법 제60조 및 국세기본법 제47조의2~제47조의4의 가산세 규정을 적용하지 않습니다(영 §90①). 공제세액에 관한 법 §46①·②, §47①은 그대로 적용합니다.</span></div>
+        <div class="row"><b>기간 제외</b><span>예정신고를 한 사업자는 이미 신고한 과세표준과 납부한 납부세액·환급받은 환급세액은 확정신고에서 다시 신고하지 않습니다(법 §49① 단서).</span></div>
+        <div class="row"><b>미환급세액</b><span>조기환급을 받을 환급세액 중 환급되지 않은 세액은 확정신고 납부세액에서 뺍니다(법 §49②1호).</span></div>
+      </div>
     </div>
 
     <h2 id="notice">8. 예정고지 — 직전 납부세액의 50%, 50만 원 미만은 고지 없음</h2>
-    <p>
-      낼 세금이 있는 개인 일반과세자(와 직전 과세기간 공급가액 1억 5천만 원 미만 법인)는 예정신고를 하지 않고,
-      세무서가 <b>직전 과세기간 납부세액의 50%</b>를 예정고지서로 징수합니다(부가가치세법 제48조 제3항, 시행령 제90조 제4항).
-      4월과 10월에 고지서가 나오고, 1천 원 미만 단수는 버립니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목</th><th>내용</th></tr></thead>
-        <tbody>
-          <tr><td><b>대상</b></td><td>개인사업자 · 직전 과세기간 공급가액 <b>1억 5천만 원 미만</b> 법인<br><span class="small">법 §48③, 영 §90④</span></td></tr>
-          <tr><td><b>금액</b></td><td>직전 과세기간 납부세액 × <b>50%</b>, 1천 원 미만 버림<br><span class="small">공제·경감세액과 수시부과세액 반영 · 법 §48③</span></td></tr>
-          <tr><td><b>고지서 발부</b></td><td>1기분 4월 1~10일 · 2기분 10월 1~10일<br><span class="small">영 §90⑤</span></td></tr>
-          <tr><td><b>납부기한</b></td><td>예정신고기간이 끝난 후 25일<br><span class="small">2026년 2기 11월 2일(월) · 법 §48③, 국세기본법 §5①</span></td></tr>
-          <tr><td><b>미징수</b></td><td>징수할 금액 <b>50만 원 미만</b> / 간이→일반 전환 / 국세징수법 §13① 사유<br><span class="small">법 §48③ 단서 1~3호</span></td></tr>
-          <tr><td><b>정산</b></td><td>낸 예정고지세액은 확정신고에서 기납부세액으로 차감<br><span class="small">법 §49②2호, 국세청 「신고납부기한」</span></td></tr>
-        </tbody>
-      </table>
+    <p>낼 세금이 있는 개인 일반과세자(직전 과세기간 공급가액 1억 5천만 원 미만 법인 포함)는 예정신고 없이 세무서가 직전 납부세액의 50%를 예정고지서로 징수합니다(부가가치세법 제48조 제3항, 시행령 제90조 제4항). 4월·10월 고지, 1천 원 미만 단수 버림.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 예정고지 — 직전 납부세액의 50%, 50만 원 미만은 고지 없음</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:18%"><col style="width:82%"></colgroup>
+          <thead><tr><th>항목</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td><b>대상</b></td><td>개인사업자 · 직전 과세기간 공급가액 1억 5천만 원 미만 법인 법 §48③, 영 §90④</td></tr>
+            <tr><td><b>금액</b></td><td>직전 과세기간 납부세액 × 50%, 1천 원 미만 버림. 공제·경감세액과 수시부과세액 반영 · 법 §48③</td></tr>
+            <tr><td><b>고지서 발부</b></td><td>1기분 4월 1~10일 · 2기분 10월 1~10일 영 §90⑤</td></tr>
+            <tr><td><b>납부기한</b></td><td>예정신고기간이 끝난 후 25일. <b>2026년 2기 11월 2일(월)</b> · 법 §48③, 국세기본법 §5①</td></tr>
+            <tr><td><b>미징수</b></td><td><b>징수할 금액 50만 원 미만</b> / 간이→일반 전환 / 국세징수법 §13① 사유 — 법 §48③ 단서 1~3호</td></tr>
+            <tr><td><b>정산</b></td><td>낸 예정고지세액은 확정신고에서 기납부세액으로 차감 — 법 §49②2호, 국세청 「신고납부기한」</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="small">
-      법정 납부기한은 예정신고기간이 끝난 후 25일(10월 25일, 공휴일이면 다음 영업일)입니다. 2026년 2기분은 국세청이 고지서 송달 지연 우려로
-      납부기한을 10월 말일까지 일괄 연장해 실제 기한이 <b>11월 2일(월)</b>이었습니다(국세청 보도자료 2026-10-05). 1기분은 4월 25일이 토요일이라 4월 27일(월)이었습니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>직전 세액</b><span>직전 과세기간 납부세액에서 법 §46①·§47①, 조세특례제한법 §104의8②·§106조의7①에 따른 공제·경감세액과 수시부과세액을 빼고, 결정·경정·수정신고·경정청구 결정을 반영한 금액입니다(법 §48③).</span></div>
-      <div class="row"><b>50만원 미만</b><span>고지할 금액이 50만 원 미만이면 고지서가 나오지 않습니다. 세금이 없어지는 것은 아니어서 확정신고에서 한꺼번에 정산합니다.</span></div>
-      <div class="row"><b>기납부 차감</b><span>예정고지로 낸 세액은 다음 확정신고에서 납부세액에서 빠집니다(법 §49②2호). 국세청 안내도 “예정고지된 세액은 다음 확정신고 시 기납부세액으로 차감”됩니다.</span></div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 2026년 2기 납부기한이 11월 2일(월)이었던 이유</div>
+      <div class="note"><b>2026년 2기 납부기한이 11월 2일(월)이었던 이유</b>법정 납부기한은 예정신고기간이 끝난 후 25일(10월 25일, 공휴일이면 다음 영업일)입니다. 2026년 2기분은 국세청이 고지서 송달 지연 우려로 납부기한을 10월 말일까지 일괄 연장해 실제 기한이 11월 2일(월)이었습니다(국세청 보도자료 2026-10-05). 1기분은 4월 25일이 토요일이라 4월 27일(월)이었습니다.</div>
     </div>
-
-    <h2 id="threshold">9. 50만 원 경계 — 직전 납부세액 999,000 vs 1,000,000</h2>
-    <p>
-      “50만 원 미만이면 고지서가 없다”는 기준은 직전 납부세액이 아니라 <b>50%를 계산해 1천 원 미만을 버린 뒤의 징수할 금액</b>을 봅니다.
-      계산해 보면 경계는 <b>직전 과세기간 납부세액 100만 원</b>입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>직전 납부세액</th><th>× 50%</th><th>1천 원 미만 버림</th><th>예정고지</th></tr></thead>
-        <tbody>
-          <tr><td>800,000</td><td>400,000</td><td>400,000</td><td>없음 (미징수)</td></tr>
-          <tr><td>999,000</td><td>499,500</td><td><b>499,000</b></td><td><b>없음 (미징수)</b></td></tr>
-          <tr><td><b>1,000,000</b></td><td><b>500,000</b></td><td><b>500,000</b></td><td><b>있음 (경계)</b></td></tr>
-          <tr><td>1,200,000</td><td>600,000</td><td>600,000</td><td>있음</td></tr>
-          <tr><td>1,234,567</td><td>617,283.5</td><td>617,000</td><td>있음</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      직전 납부세액이 999,000원이면 50%가 499,500원이라 1천 원 미만을 버려 <b>499,000원</b>이 되고, 50만 원 미만이므로 고지서가 나오지 않습니다.
-      1,000,000원이면 정확히 <b>500,000원</b>이라 고지서가 나옵니다. “50만 원” 기준은 <b>이번에 내는 세금</b>이 아니라
-      <b>세무서가 고지서로 징수할 금액</b>을 봅니다(법 §48③1호). 예정신고에서 계산된 납부세액이 50만 원 미만이어도 낼 세금이 있으면 냅니다.
-    </p>
-
-    <h2 id="switch">10. 예정신고로 바꾸면 고지가 취소된다 — 1/3 미달·조기환급</h2>
-    <p>
-      예정고지서를 받았더라도 아래 두 사유 중 하나에 해당하면 예정신고를 할 수 있고, 그러면 예정고지 결정은 <b>없었던 것으로 봅니다</b>
-      (부가가치세법 제48조 제4항, 시행령 제90조 제6항). 실적이 줄었는데 지난해 기준 고지서를 그대로 내는 일을 막는 장치입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>사유</th><th>기준</th><th>가상 예</th></tr></thead>
-        <tbody>
-          <tr><td><b>사업 부진·휴업</b></td><td>예정신고기간(7~9월)의 공급가액 또는 납부세액이 직전 과세기간의 <b>1/3에 미달</b></td><td>직전 1기 공급가액 60,000,000 → 1/3 20,000,000. 7~9월 15,000,000이면 미달</td></tr>
-          <tr><td><b>조기환급</b></td><td>그 예정신고기간분에 조기환급을 받으려는 자</td><td>7~9월에 사업설비를 취득했거나 영세율 매출이 있음</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      예정신고기한은 예정신고기간이 끝난 후 25일 — 2026년 2기는 <b>10월 26일(월)</b>이었습니다(10월 25일이 일요일이라 밀림, 국세기본법 제5조 제1항).
-      예정고지 대상자였다면 직전 납부세액 1,200,000원의 50%인 600,000원이 고지됐겠지만, 예정신고를 하면 그 결정이 사라지고
-      실제 7~9월 실적의 납부세액(또는 환급세액)만 신고·납부합니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>고지 취소</b><span>예정신고를 하면 예정고지 결정은 없었던 것으로 봅니다(법 §48④). 국세청 안내도 “예정신고를 하면 예정고지가 취소된다”고 안내합니다.</span></div>
-      <div class="row"><b>가산세</b><span>예정신고·납부에는 법 §60 및 국세기본법 §47조의2~제47조의4의 가산세 규정을 적용하지 않습니다(영 §90①).</span></div>
-      <div class="row"><b>조기환급</b><span>예정고지 대상자가 예정신고기간분 조기환급을 받으려면 예정신고를 해야 합니다(영 §90⑥2호). “조기환급을 받고자 하는 경우 예정신고를 할 수 있으며 예정고지는 취소”(국세청 「신고납부기한」).</span></div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 직전 세액·50만 원 미만·기납부 차감</div>
+      <div class="fix">
+        <div class="row"><b>직전 세액</b><span>직전 과세기간 납부세액에서 법 §46①·§47①, 조세특례제한법 §104의8②·§106조의7①에 따른 공제·경감세액과 수시부과세액을 빼고, 결정·경정·수정신고·경정청구 결정을 반영한 금액입니다(법 §48③).</span></div>
+        <div class="row"><b>50만 원 미만</b><span>고지할 금액이 50만 원 미만이면 고지서가 나오지 않습니다. 세금이 없어지는 것은 아니어서 확정신고에서 한꺼번에 정산합니다.</span></div>
+        <div class="row"><b>기납부 차감</b><span>예정고지로 낸 세액은 다음 확정신고에서 납부세액에서 빠집니다(법 §49②2호). 국세청 안내도 “예정고지된 세액은 다음 확정신고 시 기납부세액으로 차감”됩니다.</span></div>
+      </div>
     </div>
 
-    <h2 id="simple">11. 간이과세자와 신규 개업자 — 환급 0과 고지서 0</h2>
-    <p>
-      간이과세자는 매입 공제를 세금계산서등 공급대가의 <b>0.5%</b>로 계산하고, 공제세액 합계가 납부세액을 넘으면 그 초과분은
-      <b>없는 것으로 봅니다</b>(부가가치세법 제63조 제3항·제6항). 그래서 간이과세자에게는 환급세액이 생기지 않습니다.
-      신규 개업한 개인사업자는 직전 과세기간이 없어 고지할 예정고지세액 자체가 없습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>환급</th><th>예정고지·예정부과</th></tr></thead>
-        <tbody>
-          <tr><td><b>개인 일반과세자</b></td><td>일반 30일 · 조기 15일</td><td>예정고지 — 직전 납부세액 50%, 50만 원 미만 미징수<br><span class="small">4월·10월</span></td></tr>
-          <tr><td><b>간이과세자</b></td><td><b>없음</b> (법 §63⑥)</td><td>예정부과 — 직전 납부세액 50%, 50만 원 미만 미징수<br><span class="small">예정부과기간(1~6월) 후 25일 · 법 §66①</span></td></tr>
-          <tr><td><b>신규 개업 개인</b><br><span class="small">일반과세자</span></td><td>있음</td><td><b>고지서 없음</b> — 직전 과세기간이 없음<br><span class="small">첫 확정신고만 하면 됨</span></td></tr>
-        </tbody>
-      </table>
+    <h3 id="threshold">8-1. 50만 원 경계 — 직전 납부세액 999,000 vs 1,000,000</h3>
+    <p>“50만 원 미만이면 고지서가 없다”는 기준은 직전 납부세액이 아니라 50%에서 1천 원 미만을 버린 징수할 금액입니다. 경계는 직전 과세기간 납부세액 100만 원입니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 50만 원 경계 — 직전 납부세액 999,000 vs 1,000,000</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:25%"><col style="width:25%"><col style="width:25%"><col style="width:25%"></colgroup>
+          <thead><tr><th class="num">직전 납부세액</th><th class="num">× 50%</th><th class="num">1천 원 미만 버림</th><th>예정고지</th></tr></thead>
+          <tbody>
+            <tr><td class="num">800,000</td><td class="num">400,000</td><td class="num">400,000</td><td>없음(미징수)</td></tr>
+            <tr><td class="num"><b>999,000</b></td><td class="num"><b>499,500</b></td><td class="num"><b>499,000</b></td><td><b>없음(미징수)</b></td></tr>
+            <tr><td class="num"><b>1,000,000</b></td><td class="num"><b>500,000</b></td><td class="num"><b>500,000</b></td><td><b>있음(경계)</b></td></tr>
+            <tr><td class="num">1,200,000</td><td class="num">600,000</td><td class="num">600,000</td><td>있음</td></tr>
+            <tr><td class="num">1,234,567</td><td class="num">617,283.5</td><td class="num">617,000</td><td>있음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">모든 숫자는 가상 값</p>
     </div>
-    <div class="fix">
-      <div class="row"><b>간이 예정부과</b><span>간이과세자도 7월에 예정부과가 있습니다. 직전 과세기간 납부세액의 50%를 1월 1일~6월 30일 예정부과기간의 납부세액으로 결정해 기간 종료 후 25일 이내 징수하고, 50만 원 미만이면 징수하지 않습니다(법 §66①1호).</span></div>
-      <div class="row"><b>신규 개업</b><span>국세청 Q&amp;A: “신규 개업한 개인사업자는 예정신고 의무가 없습니다. 직전 과세기간이 없어 예정고지서도 발부되지 않으므로 확정신고 하시면 됩니다.” 첫 과세기간은 사업 개시일부터 그 날이 속하는 과세기간 종료일까지입니다(법 제5조).</span></div>
-      <div class="row"><b>조기환급</b><span>신규 개업 개인사업자도 조기환급 사유(사업설비 취득·영세율 등)가 있으면 예정신고를 해 그 기간 환급세액을 먼저 받을 수 있습니다(법 §48④, 영 §90⑥2호).</span></div>
+    <p>999,000원은 50% 499,500원 → 1천 원 미만 버림 499,000원이라 고지서가 없고, 1,000,000원이면 정확히 500,000원이라 나옵니다. 이 기준은 이번에 낼 세금이 아니라 고지서로 징수할 금액을 봅니다(법 §48③1호). 예정신고 납부세액이 50만 원 미만이어도 낼 세금이 있으면 냅니다.</p>
+
+    <h2 id="switch">9. 예정신고로 바꾸면 고지가 취소된다 — 1/3 미달·조기환급</h2>
+    <p>예정고지서를 받았더라도 두 사유 중 하나면 예정신고를 할 수 있고, 그럼 예정고지 결정은 없었던 것으로 봅니다(부가가치세법 제48조 제4항, 시행령 제90조 제6항). 실적이 줄었는데 지난해 기준 고지서를 내는 일을 막는 장치입니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 예정신고로 바꾸는 두 사유</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:42%"><col style="width:38%"></colgroup>
+          <thead><tr><th>사유</th><th>기준</th><th>가상 예</th></tr></thead>
+          <tbody>
+            <tr><td><b>사업 부진·휴업</b></td><td>예정신고기간(7~9월)의 공급가액 또는 납부세액이 직전 과세기간의 1/3에 미달</td><td>직전 1기 공급가액 60,000,000 → 1/3 20,000,000. 7~9월 15,000,000이면 미달</td></tr>
+            <tr><td><b>조기환급</b></td><td>그 예정신고기간분에 조기환급을 받으려는 자</td><td>7~9월에 사업설비를 취득했거나 영세율 매출이 있음</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>예정신고기한은 기간 종료 후 25일 — 2026년 2기는 10월 26일(월)(10월 25일 일요일 → 밀림, 국세기본법 제5조 제1항). 직전 납부세액 1,200,000원의 50%인 600,000원이 고지됐어도 예정신고를 하면 결정이 사라지고 7~9월 실적만 신고·납부합니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> 고지 취소·가산세·조기환급</div>
+      <div class="fix">
+        <div class="row"><b>고지 취소</b><span>예정신고를 하면 예정고지 결정은 없었던 것으로 봅니다(법 §48④). 국세청 안내도 “예정신고를 하면 예정고지가 취소된다”고 안내합니다.</span></div>
+        <div class="row"><b>가산세</b><span>예정신고·납부에는 법 §60 및 국세기본법 §47조의2~제47조의4의 가산세 규정을 적용하지 않습니다(영 §90①).</span></div>
+        <div class="row"><b>조기환급</b><span>예정고지 대상자가 예정신고기간분 조기환급을 받으려면 예정신고를 해야 합니다(영 §90⑥2호). “조기환급을 받고자 하는 경우 예정신고를 할 수 있으며 예정고지는 취소”(국세청 「신고납부기한」).</span></div>
+      </div>
     </div>
 
-    <h2 id="late">12. 환급이 줄거나 늦어질 때 — 충당·20만 원·환급가산금 3.1%</h2>
-    <p>
-      환급세액이 결정돼도 그대로 통장에 들어오지 않는 경우가 있습니다. 체납 세금이 있으면 먼저 빠지고, 계좌를 신고하지 않았으면 지급되지 않습니다.
-      결정이 늦어지면 <b>국세환급가산금</b>이 붙습니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>체납 충당</b><span>국세환급금은 체납된 국세·강제징수비에 <b>동의 없이</b> 먼저 충당합니다. 납부고지에 따라 납부하는 국세와 자진납부하는 국세에 충당하려면 원칙적으로 납세자의 동의가 필요합니다(국세기본법 §51②).</span></div>
-      <div class="row"><b>30일 지급</b><span>충당하고 남은 금액은 국세환급금 결정일부터 30일 안에 지급합니다(§51⑥). 부가가치세법의 환급기한(15일·30일)과는 별개인 지급 절차의 기한입니다.</span></div>
-      <div class="row"><b>20만원 이하</b><span>충당 후 남은 금액이 <b>20만 원 이하</b>이고 지급결정일부터 1년 안에 환급되지 않으면 납부고지 국세에 충당할 수 있습니다(§51⑧). 계좌 신고를 잊은 소액 환급금이 다음 세금으로 넘어가는 구조입니다.</span></div>
-      <div class="row"><b>가산금</b><span>국세환급금을 충당하거나 지급 결정할 때 기산일부터 그날까지 <b>연 3.1%</b>(1천분의 31)로 계산한 국세환급가산금을 더합니다(§52①, 시행규칙 §19의3).</span></div>
-      <div class="row"><b>기산일</b><span>부가가치세 환급세액은 <b>환급기한의 다음 날</b>부터입니다(시행령 §43의3①4호). 2026년 2기 일반환급이면 환급기한 2027-02-24 → 기산일 2027-02-25. 신고를 일찍 해도 기산일은 당겨지지 않습니다.</span></div>
-      <div class="row"><b>1.5배</b><span>이의신청·심사청구·심판청구·행정소송의 결정·판결에 따라 그 확정일부터 <b>40일 뒤</b>에 지급하면 기본이율의 1.5배(4.65%)를 적용합니다(시행령 §43의3② 단서).</span></div>
-      <div class="row"><b>고충민원</b><span>경정청구·불복 결정 없이 고충민원 처리로 지급하면 국세환급가산금을 가산하지 않습니다(§52③).</span></div>
-      <div class="row"><b>소멸시효</b><span>국세환급금·국세환급가산금을 받을 권리는 <b>5년</b>간 행사하지 않으면 소멸시효가 완성됩니다(§54①). 세무서의 안내·통지로는 중단되지 않습니다(§54③).</span></div>
+    <h2 id="simple">10. 간이과세자와 신규 개업자 — 환급 0과 고지서 0</h2>
+    <p>간이과세자는 매입 공제를 공급대가의 0.5%로 계산하고, 공제세액이 납부세액을 넘으면 초과분은 없는 것으로 봅니다(부가가치세법 제63조 제3항·제6항). 그래서 환급세액이 생기지 않습니다. 신규 개업 개인사업자는 직전 과세기간이 없어 예정고지세액이 없습니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 25</span> 간이과세자와 신규 개업자 — 환급 0과 고지서 0</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:24%"><col style="width:52%"></colgroup>
+          <thead><tr><th>구분</th><th>환급</th><th>예정고지·예정부과</th></tr></thead>
+          <tbody>
+            <tr><td><b>개인 일반과세자</b></td><td>일반 30일 · 조기 15일</td><td>예정고지 — 직전 납부세액 50%, 50만 원 미만 미징수. 4월·10월</td></tr>
+            <tr><td><b>간이과세자</b></td><td><b>없음</b> (법 §63⑥)</td><td>예정부과 — 직전 납부세액 50%, 50만 원 미만 미징수. 예정부과기간(1~6월) 후 25일 · 법 §66①</td></tr>
+            <tr><td><b>신규 개업 개인 일반과세자</b></td><td>있음</td><td>고지서 없음 — 직전 과세기간이 없음. 첫 확정신고만 하면 됨</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      예를 들어 4,500,000원을 일반환급으로 받는 경우(환급기한 2027-02-24) 지급결정이 30일 늦어 <b>2027-03-26</b>에 났다면,
-      2027-02-25부터 3월 26일까지 30일 × 3.1% → 4,500,000 × 3.1% × 30 ÷ 365 = <b>11,465원</b>의 국세환급가산금이 붙습니다
-      (1년 365일·원 미만 버림 가정. 일수와 끝수 계산은 조문에 따로 적혀 있지 않아 계산 예시로만 둡니다).
-    </p>
-
-    <h2 id="fast">13. 세정지원 — 5일·10일 앞당겨 지급</h2>
-    <p>
-      국세청은 세정지원 대상 사업자가 신고기한 안에 환급을 신청하고 첨부서류를 내면 법정기한보다 앞당겨 지급한다고 안내합니다 —
-      <b>조기환급 5일, 일반환급 10일 이상</b>(국세청 「조세지원제도」). 2026년 10월 신고에서는 법정기한 11월 10일보다 6일 앞당긴
-      <b>11월 4일</b>까지 지급한다고 밝혔습니다(국세청 보도자료 2026-10-05).
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>세정지원 대상 사업자 (국세청 안내 기준)</th></tr></thead>
-        <tbody>
-          <tr><td>직전 연도 매출액 1,500억 원 이하 &amp; 3년 이상 계속 사업한 중소기업</td></tr>
-          <tr><td><b>직전 연도 매출액 10억 원 이하 영세사업자</b></td></tr>
-          <tr><td>납세자의 날 정부포상·표창 수상자</td></tr>
-          <tr><td>혁신·벤처기업, 신산업 분야 중소기업</td></tr>
-          <tr><td>수출기업 세정지원 대상 — 개인은 수출액이 매출액의 50% 이상이면서 매출액 5억 원 이상</td></tr>
-          <tr><td>특별재난지역 사업자, 피해사업자 등</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      온라인 셀러 대부분은 <b>직전 연도 매출액 10억 원 이하 영세사업자</b> 기준에 들어갑니다. 다만 국세청이 스스로 고른 대상에게 적용하는 안내 기준이라,
-      내 신고가 대상인지는 실제 지급 통지와 홈택스 환급금 조회로 확인하는 것이 정확합니다.
-    </p>
-
-    <h2 id="hometax">14. 홈택스 순서 — 신고서·취득명세서·환급계좌</h2>
-    <p>
-      아래는 일반적인 경로이고, 메뉴 이름은 시점에 따라 다를 수 있습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>순서</th><th>할 일</th></tr></thead>
-        <tbody>
-          <tr><td><b>1</b></td><td>홈택스 → 세금신고 → <b>부가가치세 신고</b> → 정기신고(예정·확정) 또는 <b>조기환급신고</b> → 사업자기본사항·과세기간 확인</td></tr>
-          <tr><td><b>2</b></td><td>매출·매입 불러오기(미리채움) 확인 · 공제세액과 공제받지 못할 매입세액 명세 점검</td></tr>
-          <tr><td><b>3</b></td><td>사업설비 조기환급이면 <b>건물 등 감가상각자산 취득명세서</b> 첨부 (영 §107③)</td></tr>
-          <tr><td><b>4</b></td><td>신고서의 <b>국세환급금 계좌신고</b> 칸에 본인 명의 환급계좌 입력 → 신고서 제출. 낼 세액이 있으면 납부는 별도</td></tr>
-          <tr><td><b>5</b></td><td>매월·매 2월 조기환급은 <b>영세율 등 조기환급신고서</b>로 기간(10월분 등)을 골라 신고 (영 §107④⑤)</td></tr>
-          <tr><td><b>6</b></td><td>조회/발급 → <b>국세환급</b> → 환급금 상세조회. 계좌를 바꾸려면 증명·등록·신청 → 환급계좌 개설(변경)신고</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="fix">
-      <div class="row"><b>계좌 신고</b><span>신고서에 납세자 명의의 환급계좌를 적으면 계좌개설을 신고한 것으로 봅니다(국세기본법 시행규칙 §16의3). 별도로 등록해 둔 계좌가 있더라도 신고서 칸에 다른 계좌가 적혀 있으면 입금 전에 확인하세요.</span></div>
-      <div class="row"><b>다시 쓰지 않기</b><span>이미 조기환급을 받은 기간은 확정신고에서 빠집니다(법 §49① 단서). 10월분 3,200,000원을 확정신고에 다시 적으면 3,200,000원이 초과환급이 되고, 과소신고가산세 10%면 <b>320,000원</b>입니다(국세기본법 §47조의3①).</span></div>
-      <div class="row"><b>미리 신고</b><span>1월 10일에 신고해도 일반환급 지급기한은 2027-02-24입니다(법 §59①). 신고일은 기산일을 당기지 않습니다.</span></div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 26</span> 간이 예정부과·신규 개업·조기환급</div>
+      <div class="fix">
+        <div class="row"><b>간이 예정부과</b><span>간이과세자도 7월에 예정부과가 있습니다. 직전 과세기간 납부세액의 50%를 1월 1일~6월 30일 예정부과기간의 납부세액으로 결정해 기간 종료 후 25일 이내 징수하고, 50만 원 미만이면 징수하지 않습니다(법 §66①1호).</span></div>
+        <div class="row"><b>신규 개업</b><span>국세청 Q&amp;A “신규 개업한 개인사업자는 예정신고 의무가 없습니다. 직전 과세기간이 없어 예정고지서도 발부되지 않으므로 확정신고 하시면 됩니다.” 첫 과세기간은 사업 개시일부터 그 날이 속하는 과세기간 종료일까지입니다(법 제5조).</span></div>
+        <div class="row"><b>조기환급</b><span>신규 개업 개인사업자도 조기환급 사유(사업설비 취득·영세율 등)가 있으면 예정신고를 해 그 기간 환급세액을 먼저 받을 수 있습니다(법 §48④, 영 §90⑥2호).</span></div>
+      </div>
     </div>
 
-    <h2 id="traps">15. 가장 많이 틀리는 7가지</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>#</th><th>틀리는 방식</th><th>바르게</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>재고 매입도 조기환급된다고 본다</td><td>조기환급 사유는 영세율·사업설비(감가상각자산)·재무구조개선 3가지. <b>상품 재고는 해당 없음</b></td></tr>
-          <tr><td>2</td><td>매입이 매출보다 많으면 언제든 15일</td><td>사유가 없으면 확정신고기한 지난 후 30일 — 2027-02-24</td></tr>
-          <tr><td>3</td><td>예정신고 때 환급세액이 나오면 그때 받는다</td><td>사유가 없으면 확정신고에서 정산 — 예정신고 미환급세액</td></tr>
-          <tr><td>4</td><td>예정고지 50만 원 기준을 이번 낼 세금으로 본다</td><td>직전 납부세액 50%가 50만 원 미만일 때 미징수. 경계는 직전 납부세액 <b>100만 원</b></td></tr>
-          <tr><td>5</td><td>예정고지서가 오면 무조건 내야 한다</td><td>사업부진(1/3 미달)·조기환급 사유가 있으면 예정신고로 바꿔 고지 취소</td></tr>
-          <tr><td>6</td><td>조기환급 받은 기간을 확정신고에 다시 적는다</td><td>이미 신고한 과세표준·환급받은 환급세액은 제외. 다시 적으면 초과환급 10% 가산세</td></tr>
-          <tr><td>7</td><td>간이과세자도 환급된다</td><td>공제세액 초과분은 없는 것으로 본다(법 §63⑥) — 환급 없음</td></tr>
-        </tbody>
-      </table>
+    <h2 id="late">11. 환급이 줄거나 늦어질 때 — 충당·20만 원·환급가산금 3.1%</h2>
+    <p>환급세액이 결정돼도 체납 세금이 먼저 빠지고, 계좌 미신고면 지급되지 않습니다. 결정이 늦어지면 국세환급가산금이 붙습니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 27</span> 환급이 줄거나 늦어질 때 — 충당·30일·20만 원·가산금 3.1%</div>
+      <div class="fix">
+        <div class="row"><b>체납 충당</b><span>국세환급금은 체납된 국세·강제징수비에 동의 없이 먼저 충당합니다. 납부고지에 따라 납부하는 국세와 자진납부하는 국세에 충당하려면 원칙적으로 납세자의 동의가 필요합니다(국세기본법 §51②).</span></div>
+        <div class="row"><b>30일 지급</b><span>충당하고 남은 금액은 국세환급금 결정일부터 30일 안에 지급합니다(§51⑥). 부가가치세법의 환급기한(15일·30일)과는 별개인 지급 절차의 기한입니다.</span></div>
+        <div class="row"><b>20만 원 이하</b><span>충당 후 남은 금액이 20만 원 이하이고 지급결정일부터 1년 안에 환급되지 않으면 납부고지 국세에 충당할 수 있습니다(§51⑧). 계좌 신고를 잊은 소액 환급금이 다음 세금으로 넘어가는 구조입니다.</span></div>
+        <div class="row"><b>가산금</b><span>국세환급금을 충당하거나 지급 결정할 때 기산일부터 그날까지 연 3.1%(1천분의 31)로 계산한 국세환급가산금을 더합니다(§52①, 시행규칙 §19의3).</span></div>
+        <div class="row"><b>기산일</b><span>부가가치세 환급세액은 환급기한의 다음 날부터입니다(시행령 §43의3①4호). 2026년 2기 일반환급이면 환급기한 2027-02-24 → 기산일 2027-02-25. 신고를 일찍 해도 기산일은 당겨지지 않습니다.</span></div>
+        <div class="row"><b>1.5배</b><span>이의신청·심사청구·심판청구·행정소송의 결정·판결에 따라 그 확정일부터 40일 뒤에 지급하면 기본이율의 1.5배(4.65%)를 적용합니다(시행령 §43의3② 단서).</span></div>
+        <div class="row"><b>고충민원</b><span>경정청구·불복 결정 없이 고충민원 처리로 지급하면 국세환급가산금을 가산하지 않습니다(§52③).</span></div>
+        <div class="row"><b>소멸시효</b><span>국세환급금·국세환급가산금을 받을 권리는 5년간 행사하지 않으면 소멸시효가 완성됩니다(§54①). 세무서의 안내·통지로는 중단되지 않습니다(§54③).</span></div>
+      </div>
     </div>
-    <p class="small">
-      한 가지 더 — 환급금은 계좌를 신고해야 받을 수 있고, 받을 권리는 5년간 찾지 않으면 소멸합니다(국세기본법 §54①).
-    </p>
+    <p>예: 4,500,000원 일반환급(환급기한 2027-02-24)의 지급결정이 30일 늦어 2027-03-26에 나면 2027-02-25부터 30일 × 3.1% → 4,500,000 × 3.1% × 30 ÷ 365 = 11,465원이 붙습니다(365일·원 미만 버림 가정, 일수·끝수 계산은 조문에 없어 예시로만).</p>
 
-    <div class="cta" id="free">
+    <h3 id="fast">11-1. 세정지원 — 5일·10일 앞당겨 지급</h3>
+    <p>국세청은 세정지원 대상 사업자가 기한 안에 환급을 신청하고 첨부서류를 내면 법정기한보다 앞당겨 지급합니다 — 조기환급 5일, 일반환급 10일 이상(국세청 「조세지원제도」). 2026년 10월 신고는 법정기한 11월 10일보다 6일 앞당긴 11월 4일까지 지급했습니다(보도자료 2026-10-05).</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 28</span> 세정지원 대상 사업자 (국세청 안내 기준)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+          <thead><tr><th>구분</th><th>세정지원 대상</th></tr></thead>
+          <tbody>
+            <tr><td><b>중소기업</b></td><td>직전 연도 매출액 1,500억 원 이하 &amp; 3년 이상 계속 사업한 중소기업</td></tr>
+            <tr><td><b>영세사업자</b></td><td>직전 연도 매출액 10억 원 이하 영세사업자</td></tr>
+            <tr><td><b>표창</b></td><td>납세자의 날 정부포상·표창 수상자</td></tr>
+            <tr><td><b>혁신·벤처</b></td><td>혁신·벤처기업, 신산업 분야 중소기업</td></tr>
+            <tr><td><b>수출기업</b></td><td>수출기업 세정지원 대상 — 개인은 수출액이 매출액의 50% 이상이면서 매출액 5억 원 이상</td></tr>
+            <tr><td><b>재난·피해</b></td><td>특별재난지역 사업자, 피해사업자 등</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>온라인 셀러 대부분은 10억 원 이하 영세사업자 기준에 들지만, 국세청이 고른 대상에게 적용하는 기준이라 실제 지급 통지와 홈택스 환급금 조회로 확인하는 것이 정확합니다.</p>
+
+    <h2 id="hometax">12. 홈택스 순서 — 신고서·취득명세서·환급계좌</h2>
+    <p>아래는 일반적인 경로이고, 메뉴 이름은 시점에 따라 다를 수 있습니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 29</span> 홈택스 조기환급 신고 순서</div>
+      <ol class="flow">
+        <li><b>홈택스 → 세금신고 → 부가가치세 신고</b> 정기신고(예정·확정) 또는 조기환급신고 → 사업자기본사항·과세기간 확인</li>
+        <li><b>매출·매입 불러오기(미리채움) 확인</b> 공제세액과 공제받지 못할 매입세액 명세 점검</li>
+        <li><b>사업설비 조기환급이면 취득명세서 첨부</b> 건물 등 감가상각자산 취득명세서 (영 §107③)</li>
+        <li><b>환급계좌 입력 → 신고서 제출</b> 신고서의 국세환급금 계좌신고 칸에 본인 명의 환급계좌 입력. 낼 세액이 있으면 납부는 별도</li>
+        <li><b>매월·매 2월 조기환급은 조기환급신고서로 기간 선택</b> 영세율 등 조기환급신고서로 기간(10월분 등)을 골라 신고 (영 §107④⑤)</li>
+        <li><b>조회/발급 → 국세환급 → 환급금 상세조회</b> 계좌를 바꾸려면 증명·등록·신청 → 환급계좌 개설(변경)신고</li>
+      </ol>
+    </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 30</span> 계좌 신고·다시 쓰지 않기·미리 신고</div>
+      <div class="fix">
+        <div class="row"><b>계좌 신고</b><span>신고서에 납세자 명의의 환급계좌를 적으면 계좌개설을 신고한 것으로 봅니다(국세기본법 시행규칙 §16의3). 별도로 등록해 둔 계좌가 있더라도 신고서 칸에 다른 계좌가 적혀 있으면 입금 전에 확인하세요.</span></div>
+        <div class="row"><b>다시 쓰지 않기</b><span>이미 조기환급을 받은 기간은 확정신고에서 빠집니다(법 §49① 단서). 10월분 3,200,000원을 확정신고에 다시 적으면 3,200,000원이 초과환급이 되고, 과소신고가산세 10%면 320,000원입니다(국세기본법 §47조의3①).</span></div>
+        <div class="row"><b>미리 신고</b><span>1월 10일에 신고해도 일반환급 지급기한은 2027-02-24입니다(법 §59①). 신고일은 기산일을 당기지 않습니다.</span></div>
+      </div>
+    </div>
+
+    <h2 id="traps">13. 가장 많이 틀리는 7가지</h2>
+    <p>재고는 안 되고 사업설비만 됩니다. 사유가 없으면 30일이고, 예정고지서도 사업부진이면 예정신고로 취소할 수 있습니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 31</span> 가장 많이 틀리는 7가지</div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>① 재고 매입도 조기환급된다고 본다</div><div class="o"><span class="mk">✓</span>조기환급 사유는 영세율·사업설비(감가상각자산)·재무구조개선 3가지. 상품 재고는 해당 없음</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>② 매입이 매출보다 많으면 언제든 15일</div><div class="o"><span class="mk">✓</span>사유가 없으면 확정신고기한 지난 후 30일 — 2027-02-24</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>③ 예정신고 때 환급세액이 나오면 그때 받는다</div><div class="o"><span class="mk">✓</span>사유가 없으면 확정신고에서 정산 — 예정신고 미환급세액</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>④ 예정고지 50만 원 기준을 이번 낼 세금으로 본다</div><div class="o"><span class="mk">✓</span>직전 납부세액 50%가 50만 원 미만일 때 미징수. 경계는 직전 납부세액 100만 원</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑤ 예정고지서가 오면 무조건 내야 한다</div><div class="o"><span class="mk">✓</span>사업부진(1/3 미달)·조기환급 사유가 있으면 예정신고로 바꿔 고지 취소</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑥ 조기환급 받은 기간을 확정신고에 다시 적는다</div><div class="o"><span class="mk">✓</span>이미 신고한 과세표준·환급받은 환급세액은 제외. 다시 적으면 초과환급 10% 가산세</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑦ 간이과세자도 환급된다</div><div class="o"><span class="mk">✓</span>공제세액 초과분은 없는 것으로 봄(법 §63⑥) — 환급 없음</div></div>
+      <p class="small">한 가지 더 — 환급금은 계좌를 신고해야 받을 수 있고, 받을 권리는 5년간 찾지 않으면 소멸합니다(국세기본법 §54①).</p>
+    </div>
+
+
+<div class="cta" id="free">
       <div class="eyebrow">무료 대조 · 누락 찾기 · 세팅</div>
       <h3>환급이 나오는지, 고지가 맞는지부터 확인하세요</h3>
       <p>
@@ -731,72 +810,58 @@ pre{white-space:pre-wrap;word-break:break-word}
         플랫폼 로그인 정보는 받지 않고 내려받은 파일만 다룹니다. 신고서 작성을 대신하지 않습니다.
       </p>
     </div>
-
-    <h2 id="faq">17. 자주 묻는 질문</h2>
+    <h2 id="faq">자주 묻는 질문</h2>
     <details>
       <summary>부가세 환급은 신고하고 며칠 안에 받나요?</summary>
-      <p>일반환급은 확정신고기한이 지난 후 30일 이내, 조기환급은 15일 이내입니다(부가가치세법 제59조 제1항). 2026년 2기 확정신고기한이 2027년 1월 25일(월)이므로 일반환급은 2027년 2월 24일(수)까지, 조기환급은 2027년 2월 9일(화)까지입니다. 신고한 날이 아니라 신고기한이 기준입니다.</p>
+      <p>확정신고기한 후 30일(일반환급), 15일(조기환급) 이내입니다(부가가치세법 제59조 제1항). 2026년 2기 확정신고기한 2027년 1월 25일(월) 기준으로 일반환급 2027년 2월 24일(수), 조기환급 2027년 2월 9일(화)입니다. 신고한 날이 아니라 신고기한이 기준입니다. <a href="#ways">→ 2·4절</a></p>
     </details>
     <details>
       <summary>재고 상품을 많이 샀는데 조기환급을 받을 수 있나요?</summary>
-      <p>아닙니다. 조기환급 대상은 영세율 적용, 사업설비(감가상각자산)의 신설·취득·확장·증축, 재무구조개선계획 이행 세 가지뿐입니다(부가가치세법 제59조 제2항). 판매할 상품 재고는 감가상각자산이 아니라서 재고 매입세액이 커도 확정신고기한이 지난 후 30일 이내의 일반환급으로 받습니다.</p>
-    </details>
-    <details>
-      <summary>어떤 지출이 조기환급 대상 사업설비인가요?</summary>
-      <p>시행령 제107조 제2항이 소득세법 시행령 제62조와 법인세법 시행령 제24조에 따른 감가상각자산으로 정합니다. 건물·구축물, 기계·장치, 차량·운반구, 공구·기구·비품 등이 해당하고, 포장재·소모품·광고비·택배비는 아닙니다. 임차 점포 인테리어처럼 조문에 직접 열거되지 않은 항목은 관할 세무서나 국세상담센터(126)에 먼저 확인하세요.</p>
-    </details>
-    <details>
-      <summary>조기환급을 받으려면 어떤 서류를 붙이나요?</summary>
-      <p>사업설비라면 건물 등 감가상각자산 취득명세서를 신고서에 첨부합니다(시행령 제107조 제3항). 명세서에는 설비의 종류·용도·설비예정일자·설비일자, 공급받은 재화·용역과 그 매입세액, 그 밖의 참고 사항을 적습니다. 영세율이면 영세율 첨부서류, 재무구조개선이면 재무구조개선계획서를 붙입니다.</p>
+      <p>아닙니다. 조기환급 대상은 영세율, 사업설비(감가상각자산)의 신설·취득·확장·증축, 재무구조개선계획 이행 세 가지뿐입니다(부가가치세법 제59조 제2항). 상품 재고는 감가상각자산이 아니라서 확정신고기한 후 30일 이내 일반환급으로 받습니다. <a href="#eligible">→ 3절</a></p>
     </details>
     <details>
       <summary>예정고지는 얼마부터 나오나요?</summary>
-      <p>직전 과세기간 납부세액의 50%(1천 원 미만 버림)가 50만 원 이상이면 고지서가 나옵니다. 50만 원 미만이면 징수하지 않습니다(부가가치세법 제48조 제3항 제1호). 직전 납부세액이 999,000원이면 499,000원이 되어 고지서가 없고, 1,000,000원이면 500,000원으로 고지됩니다.</p>
+      <p>직전 과세기간 납부세액의 50%(1천 원 미만 버림)가 50만 원 이상이면 고지서가 나옵니다. 미만이면 징수하지 않습니다(부가가치세법 제48조 제3항 제1호). 999,000원이면 499,000원이라 고지서가 없고, 1,000,000원이면 500,000원으로 고지됩니다. <a href="#threshold">→ 8-1절</a></p>
     </details>
     <details>
       <summary>예정고지서를 받았는데 매출이 크게 줄었습니다. 어떻게 하나요?</summary>
-      <p>예정신고기간(1~3월 또는 7~9월)의 공급가액 또는 납부세액이 직전 과세기간의 3분의 1에 미달하면 예정신고를 할 수 있고, 예정신고를 하면 예정고지 결정은 없었던 것으로 봅니다(부가가치세법 제48조 제4항, 시행령 제90조 제6항). 조기환급을 받으려는 경우에도 예정신고를 할 수 있습니다.</p>
-    </details>
-    <details>
-      <summary>예정신고에서 환급세액이 나오면 예정신고 때 받을 수 있나요?</summary>
-      <p>조기환급 사유(영세율·사업설비·재무구조개선)가 있으면 예정신고기한이 지난 후 15일 이내에 받습니다(시행령 제107조 제1항). 사유가 없으면 예정신고 때 지급하지 않고 확정신고에서 정산하며, 예정신고에서 신고한 환급세액은 확정신고서의 예정신고 미환급세액으로 반영합니다.</p>
+      <p>예정신고기간(1~3월·7~9월) 공급가액 또는 납부세액이 직전 과세기간의 1/3에 미달하면 예정신고를 할 수 있고, 하면 예정고지 결정은 없었던 것으로 봅니다(부가가치세법 제48조 제4항, 시행령 제90조 제6항). 조기환급을 받으려는 경우도 예정신고합니다. <a href="#switch">→ 9절</a></p>
     </details>
     <details>
       <summary>간이과세자도 환급받을 수 있나요?</summary>
-      <p>아닙니다. 간이과세자는 공제하는 금액의 합계액이 납부세액을 초과하는 경우에 그 초과하는 부분은 없는 것으로 봅니다(부가가치세법 제63조 제6항). 환급세액이 생기지 않으므로 조기환급과 일반환급 모두 받을 수 없습니다.</p>
+      <p>아닙니다. 간이과세자는 공제세액이 납부세액을 초과하면 그 초과분은 없는 것으로 봅니다(부가가치세법 제63조 제6항). 환급세액이 생기지 않으므로 조기환급·일반환급 모두 받을 수 없습니다. <a href="#simple">→ 10절</a></p>
     </details>
     <details>
       <summary>환급이 늦어지면 이자가 붙나요?</summary>
-      <p>국세환급가산금이 붙습니다. 환급기한의 다음 날부터 지급결정일까지 연 3.1%(1천분의 31)로 계산합니다(국세기본법 제52조, 같은 법 시행규칙 제19조의3, 시행령 제43조의3 제1항 제4호). 예를 들어 4,500,000원의 일반환급이 환급기한(2027년 2월 24일)을 30일 넘긴 2027년 3월 26일 지급결정되면 11,465원입니다(1년 365일, 원 미만 버림 가정).</p>
+      <p>국세환급가산금이 붙습니다. 환급기한 다음 날부터 지급결정일까지 연 3.1%(1천분의 31)입니다(국세기본법 제52조, 시행규칙 §19조의3, 시행령 §43조의3①4호). 예: 4,500,000원 일반환급이 기한(2027-02-24)을 30일 넘긴 2027-03-26 결정되면 11,465원(365일·원 미만 버림). <a href="#late">→ 11절</a></p>
     </details>
-    <details>
-      <summary>환급금이 보이지 않습니다. 어디서 확인하나요?</summary>
-      <p>홈택스의 조회/발급 → 국세환급 → 환급금 상세조회에서 결정 여부와 계좌 신고 여부를 봅니다. 체납 국세가 있으면 환급금이 먼저 충당되고(국세기본법 제51조 제2항), 계좌를 신고하지 않았으면 지급되지 않습니다. 충당 후 남은 20만 원 이하의 환급금은 지급결정일부터 1년 안에 찾지 않으면 납부고지 국세에 충당될 수 있습니다(같은 조 제8항).</p>
-    </details>
+    <p class="small" style="margin-top:14px">이 글은 세무·회계·법률 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-18 확인 공개 법령·국세청 안내이고, 예시는 가상입니다. 신고 전 세무서나 국세상담센터(126)에 확인하세요.</p>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
-      <li>부가가치세법 제37조(납부세액 등의 계산 — 매출세액을 초과하는 매입세액은 환급세액): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95/%EC%A0%9C37%EC%A1%B0" rel="nofollow noopener" target="_blank">국가법령정보센터 조문</a></li>
+    <details class="srcbox"><summary>근거 법령·공개 자료 보기 (2026-12-18 확인)</summary>
+<ul class="small">
+      <li>부가가치세법(시행 2026-01-02, 법률 제21065호) 제37조(납부세액 등의 계산 — 매출세액을 초과하는 매입세액은 환급세액): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95/%EC%A0%9C37%EC%A1%B0" rel="nofollow noopener" target="_blank">국가법령정보센터 조문</a></li>
       <li>부가가치세법 제48조(예정신고와 납부 — 예정고지 50%·1천 원 미만 버림·50만 원 미만 미징수·예정신고 전환): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95/%EC%A0%9C48%EC%A1%B0" rel="nofollow noopener" target="_blank">국가법령정보센터 조문</a></li>
       <li>부가가치세법 제49조(확정신고와 납부 — 단서: 이미 신고한 과세표준·환급받은 환급세액 제외, 예정고지·미환급세액 차감): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95/%EC%A0%9C49%EC%A1%B0" rel="nofollow noopener" target="_blank">국가법령정보센터 조문</a></li>
       <li>부가가치세법 제59조(환급 — 확정신고기한 후 30일 이내, 조기환급 15일, 대상 3가지): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95/%EC%A0%9C59%EC%A1%B0" rel="nofollow noopener" target="_blank">국가법령정보센터 조문</a></li>
       <li>부가가치세법 제63조(간이과세자 — 공제 0.5%, 초과분은 없는 것으로 봄)·제66조(간이과세자 예정부과 — 50%, 50만 원 미만 미징수): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95/%EC%A0%9C63%EC%A1%B0" rel="nofollow noopener" target="_blank">제63조</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95/%EC%A0%9C66%EC%A1%B0" rel="nofollow noopener" target="_blank">제66조</a></li>
-      <li>부가가치세법 시행령 제90조(예정신고와 납부 — 1.5억 원 미만 법인, 예정신고 전환 사유, 고지서 발부기간, 가산세 미적용): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C90%EC%A1%B0" rel="nofollow noopener" target="_blank">국가법령정보센터(시행령)</a></li>
+      <li>부가가치세법 시행령(시행 2026-04-01, 대통령령 제36133호) 제90조(예정신고와 납부 — 1.5억 원 미만 법인, 예정신고 전환 사유, 고지서 발부기간, 가산세 미적용): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C90%EC%A1%B0" rel="nofollow noopener" target="_blank">국가법령정보센터(시행령)</a></li>
       <li>부가가치세법 시행령 제106조(환급 — 신고서·증명서류·합계표로 확인되는 금액 한정, 경정 추가분): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C106%EC%A1%B0" rel="nofollow noopener" target="_blank">국가법령정보센터(시행령)</a></li>
       <li>부가가치세법 시행령 제107조(조기환급 — 예정신고기한 후 15일, 감가상각자산, 취득명세서, 조기환급기간 매월·매 2월): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C107%EC%A1%B0" rel="nofollow noopener" target="_blank">국가법령정보센터(시행령)</a></li>
-      <li>소득세법 시행령 제62조 제2항(감가상각자산의 범위 — 건물·구축물, 차량·운반구·공구·기구·비품, 기계·장치 등): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C62%EC%A1%B0" rel="nofollow noopener" target="_blank">국가법령정보센터(시행령)</a></li>
-      <li>국세기본법 제51조(국세환급금의 충당과 환급 — 결정·충당·30일 지급·20만 원 이하)·제52조(국세환급가산금)·제54조(소멸시효 5년): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95/%EC%A0%9C51%EC%A1%B0" rel="nofollow noopener" target="_blank">제51조</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95/%EC%A0%9C52%EC%A1%B0" rel="nofollow noopener" target="_blank">제52조</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95/%EC%A0%9C54%EC%A1%B0" rel="nofollow noopener" target="_blank">제54조</a></li>
-      <li>국세기본법 시행령 제43조의3(국세환급가산금 기산일·40일 후 1.5배)·시행규칙 제19조의3(이율 연 1천분의 31): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C43%EC%A1%B0%EC%9D%983" rel="nofollow noopener" target="_blank">시행령 제43조의3</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99/%EC%A0%9C19%EC%A1%B0%EC%9D%983" rel="nofollow noopener" target="_blank">시행규칙 제19조의3</a></li>
-      <li>국세기본법 시행규칙 제16조의3(계좌개설신고 — 신고서에 환급계좌를 적으면 신고한 것으로 봄): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99/%EC%A0%9C16%EC%A1%B0%EC%9D%983" rel="nofollow noopener" target="_blank">국가법령정보센터(시행규칙)</a></li>
+      <li>소득세법 시행령(시행 2026-12-03, 대통령령 제36878호) 제62조 제2항(감가상각자산의 범위 — 건물·구축물, 차량·운반구·공구·기구·비품, 기계·장치 등): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C62%EC%A1%B0" rel="nofollow noopener" target="_blank">국가법령정보센터(시행령)</a></li>
+      <li>국세기본법(시행 2026-10-02, 법률 제21987호) 제51조(국세환급금의 충당과 환급 — 결정·충당·30일 지급·20만 원 이하)·제52조(국세환급가산금)·제54조(소멸시효 5년): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95/%EC%A0%9C51%EC%A1%B0" rel="nofollow noopener" target="_blank">제51조</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95/%EC%A0%9C52%EC%A1%B0" rel="nofollow noopener" target="_blank">제52조</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95/%EC%A0%9C54%EC%A1%B0" rel="nofollow noopener" target="_blank">제54조</a></li>
+      <li>국세기본법 시행령(시행 2026-07-01, 대통령령 제36125호) 제43조의3(국세환급가산금 기산일·40일 후 1.5배)·시행규칙(시행 2026-03-20, 재정경제부령 제18호) 제19조의3(이율 연 1천분의 31): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C43%EC%A1%B0%EC%9D%983" rel="nofollow noopener" target="_blank">시행령 제43조의3</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99/%EC%A0%9C19%EC%A1%B0%EC%9D%983" rel="nofollow noopener" target="_blank">시행규칙 제19조의3</a></li>
+      <li>국세기본법 시행규칙(시행 2026-03-20, 재정경제부령 제18호) 제16조의3(계좌개설신고 — 신고서에 환급계좌를 적으면 신고한 것으로 봄): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99/%EC%A0%9C16%EC%A1%B0%EC%9D%983" rel="nofollow noopener" target="_blank">국가법령정보센터(시행규칙)</a></li>
       <li>국세청 「신고납부기한」 — 개인 일반사업자·1.5억 원 미만 법인 예정고지, 50만 원 미만 제외, 예정고지 취소, 월별 조기환급 기간 제외: <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2273&amp;cntntsId=7694" rel="nofollow noopener" target="_blank">nts.go.kr</a></li>
       <li>국세청 「조세지원제도」 — 세정지원 대상자 조기환급 5일·일반환급 10일 이상 앞당겨 지급: <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=41129&amp;cntntsId=239084" rel="nofollow noopener" target="_blank">nts.go.kr</a></li>
       <li>국세청 보도자료 2026-10-05 「10월 부가세, 호우·홈플러스 피해기업 2개월 납부 연장」 — 예정신고 10월 26일, 예정고지 11월 2일, 환급 6일 먼저(11월 4일): <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?bbsId=1028&amp;mi=2201&amp;nttSn=1355405" rel="nofollow noopener" target="_blank">nts.go.kr</a></li>
       <li>국세청 자주묻는 Q&amp;A(예정신고·예정고지) — 개인사업자 예정신고 의무 없음, 50만 원 이상 고지, 신규 개업자 고지서 없음: <a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?mi=1329" rel="nofollow noopener" target="_blank">call.nts.go.kr</a></li>
-      <li>국세청 고시 제2025-21호(부가가치세를 전자신고하는 사업자가 조기환급에 필요한 첨부서류의 제출기한 — 영세율 첨부서류는 신고기한 내 제출): <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2205&amp;nttSn=1345156" rel="nofollow noopener" target="_blank">nts.go.kr</a></li>
+      <li>국세청 고시 제2025-21호(시행 2025-08-27 — 부가가치세를 전자신고하는 사업자가 조기환급에 필요한 첨부서류의 제출기한 — 영세율 첨부서류는 신고기한 내 제출): <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2205&amp;nttSn=1345156" rel="nofollow noopener" target="_blank">nts.go.kr</a></li>
       <li>참고(2차) — 국세환급가산금 계산(기산일·양 끝 포함 일수·365일·원 미만 버림 가정): <a href="https://info-life.net/tax-refund-interest-calculator" rel="nofollow noopener" target="_blank">일상연구소 2026-08-20</a></li>
       <li>참고(2차) — 예정고지 50만 원 경계(직전 납부세액 100만 원 미만이면 고지 없음): <a href="https://howontax.co.kr/insight-naver-224430117340" rel="nofollow noopener" target="_blank">호원 세무회계사무소 2026-10-03</a></li>
       <li>참고(2차) — 회차별 환급 지급기한·예정신고 미환급세액 정산·신규 개업자 첫 신고: <a href="https://www.damyeontax.com/blog/vat-refund-payment-deadline-2026" rel="nofollow noopener" target="_blank">담연 세무회계 2026-09-27</a> · <a href="https://www.damyeontax.com/blog/new-business-first-vat-return" rel="nofollow noopener" target="_blank">2026-12-12</a></li>
     </ul>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -814,7 +879,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">

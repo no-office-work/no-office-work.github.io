@@ -36,9 +36,133 @@ br.m{display:none}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
-#three th,#diff4 th,#where th,#nts th,#flow4 th,#round th,#boundary th,#mistake th,#faqtable th{word-break:keep-all}
+table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 20편에서만: 요건·판정 카드(.fix)와 플랫폼 이름표(.plat) — 원문 CSS 유지 */
+.fix{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft)}
+.fix .row{display:grid;grid-template-columns:94px 1fr;gap:6px 10px;font-size:14px;line-height:1.6;margin:4px 0}
+.fix .row b{color:var(--ink)}
+@media(max-width:640px){.fix .row{grid-template-columns:1fr;gap:2px}.fix .row b{font-size:12px;opacity:.7}}
+.plat{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:#111;color:#fff;vertical-align:2px;white-space:nowrap}
+.plat.f{background:#b45309}
+.plat.l{background:#2563eb}
+.plat.n{background:#4b5563}
+@media screen{.fix{background:var(--card2,#11161b);border-color:var(--line)}}
+.tablewrap table.fit{table-layout:fixed}
+.tablewrap table.fit th,.tablewrap table.fit td{padding:7px 6px}
+.tablewrap table.compact th,.tablewrap table.compact td{word-break:keep-all;overflow-wrap:anywhere}
+@media screen and (max-width:640px){
+  .tablewrap table.fit{font-size:11px}
+  .tablewrap table.fit th,.tablewrap table.fit td{padding:5px 4px}
+}
+/* 상자 본문 안 인라인 강조 — 첫 b(제목)만 블록으로 둔다 */
+.note > b:not(:first-of-type),.warn > b:not(:first-of-type),.tip > b:not(:first-of-type){display:inline;margin:0;font-size:inherit;letter-spacing:0}
+@media screen and (max-width:640px){
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -51,7 +175,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "keywords": "쿠팡 부가세 신고, 부가세 신고내역, 매출인식일, 구매확정 기준, 윙 정산금 차이, 판매수수료 세금계산서, 판매자서비스이용료, 매입세액 공제, 주정산 70% 30% 유보, 판매자 할인쿠폰, 배송비 수수료 3%, 로켓그로스 물류비 세금계산서, 쿠팡풀필먼트서비스, 판매대행자료, 홈택스 카드매출",
       "articleSection": "셀러 세무 준비",
       "datePublished": "2026-12-17",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -90,34 +214,10 @@ pre{white-space:pre-wrap;word-break:break-word}
         },
         {
           "@type": "Question",
-          "name": "부가세 신고내역 금액과 통장 입금액이 다른 이유는 무엇인가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "네 갈래입니다. 기준일이 매출인식일과 지급예정일로 다르고, 판매수수료에 붙은 부가세가 정산에서 빠지고, 주정산이면 30%가 유보로 남고, 판매자 부담 할인과 배송비 수수료와 반품 차감이 섞입니다. 이 글의 4가지 표 순서로 하나씩 지우면 남는 차이는 대개 0원이 됩니다. 차액이 남는 줄은 주문번호와 함께 남겨 두면 다음 달에 반대 부호로 사라지는지 확인할 수 있습니다."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "쿠팡 수수료 세금계산서는 어디서 받나요?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "윙의 정산 > 매입 세금계산서에서 월별로 조회합니다. 금액은 판매수수료와 판매자서비스이용료이고, 해당 월 매출 기준으로 익월 5영업일 이내에 쿠팡 주식회사가 발행하며 홈택스 전자세금계산서로도 넘어옵니다. 광고비는 별도 계산서로 발행되고, 로켓그로스는 판매수수료는 쿠팡 주식회사, 입출고와 보관과 배송비는 쿠팡풀필먼트서비스(유)가 각각 발행합니다. 윙에서 받은 내역과 홈택스 매입 내역을 같은 달로 맞춰 확인하세요."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "수수료 세금계산서 금액과 정산에서 빠진 수수료가 조금 다릅니다.",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "쿠팡 안내에 따르면 정산현황의 요금은 건별로 부가세를 설정한 금액이고, 매입 세금계산서는 전체 발생금액을 합산한 뒤 부가세를 설정하므로 단수 차이가 날 수 있습니다. 정산은 회차 기준, 계산서는 월 기준으로 묶이므로 지급 후 취소나 반품이 있으면 그 달에 맞지 않습니다. 몇백 원 수준이면 단수 차이로 보고, 금액이 크면 취소와 반품 처리일, 계산서의 마이너스 줄을 먼저 확인하세요."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "매출자료와 홈택스 금액이 다릅니다. 어느 쪽으로 신고하나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "윙 자료는 매출인식(구매확정 또는 배송완료+7일) 기준, 국세청 전송자료는 결제 기준이라 원래 같지 않습니다. 윙 화면에도 현금영수증 발행내역이 매출인식 기준이라 국세청 전송자료와는 다르다는 안내가 붙어 있습니다. 한쪽 기준을 정해 매 신고 같은 기준으로 쓰는 것이 핵심이고, 판단이 어려우면 세무대리인과 관할 세무서에 확인하세요. 두 자료를 더하면 같은 주문이 두 번 잡힙니다."
           }
         },
         {
@@ -142,14 +242,6 @@ pre{white-space:pre-wrap;word-break:break-word}
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "윙 자료는 매출인식일(구매확정 또는 배송완료+7일)로 잘리므로 12월 말 결제하고 1월에 확정된 주문은 1월 자료로 넘어가 2026년 2기 신고(2027년 1월 25일)에는 잡히지 않습니다. 반대로 11월 결제하고 12월에 확정된 주문은 12월 신고에 더 잡힙니다. 실제 귀속은 공급시기와 자료 일관성을 함께 보고 정하며, 경계에 걸친 주문은 주문번호 목록으로 남겨 두는 편이 안전합니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "광고비 세금계산서도 매입세액 공제 대상인가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "쿠팡 광고비는 후불제로 정산 금액에서 자동 차감되고, 익월 영업일 기준 7일 이내에 세금계산서가 발행되며 발행 3일 후부터 지급 예정액에서 차감됩니다. 계산서를 받았다면 매입세액 공제 대상이므로 매입 세금계산서 메뉴나 홈택스에서 월별로 확인해 챙기세요. 같은 광고비를 사업용 카드 사용내역으로도 올리면 이중 공제가 되니 한쪽만 반영합니다."
           }
         }
       ]
@@ -204,20 +296,15 @@ pre{white-space:pre-wrap;word-break:break-word}
   <div class="wrap">
     <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>쿠팡 부가세 매출 vs 정산금</div>
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 셀러 세무 준비</div>
-    <h1>쿠팡 부가세,<br class="m"> 통장과 계산서가 <br class="m">왜 셋 다 다른가</h1>
+    <h1>쿠팡 부가세,<br class="m"> 통장과 계산서가<br class="m"> 왜 셋 다 다른가</h1>
     <p class="lead">
-      윙 부가세 신고내역에는 11,000,000원, 통장에는 이번 주 6,785,000원과 다음 달 2,615,000원,
-      수수료 세금계산서에는 1,155,000원이 찍혀 있습니다. 같은 달, 같은 가게의 숫자입니다.
+      윙 부가세 신고내역에는 11,000,000원, 통장에는 이번 주 6,785,000원과 다음 달 2,615,000원, 수수료 세금계산서에는 1,155,000원이 찍혀 있습니다. 같은 달, 같은 가게의 숫자입니다.
       계산이 틀린 것이 아니라 <b>자르는 날짜</b>와 <b>빠지는 금액</b>, <b>들어오는 회차</b>가 다릅니다.
-      이 글은 <b>세 숫자의 정체 → 기준일 → 4가지 차이 → 윙에서 무엇을 내려받나 → 홈택스 칸 → 검산</b> 순서로,
-      1월 25일 신고 전에 <b>설명할 수 있는 차액</b>으로 만드는 방법을 정리했습니다.
-      쿠팡이 공개한 문서와 법령으로 확인했고, 예시 금액은 전부 가상입니다.
+      세 숫자의 정체부터 기준일·윙 4개 화면·홈택스 칸·검산까지, 1월 25일 신고 전에 <b>설명할 수 있는 차액</b>으로 만드는 순서입니다. 예시 금액은 전부 가상입니다.
     </p>
     <div class="meta">
-      <span>✓ 쿠팡 공개 문서·API 정의 확인</span>
-      <span>✓ 부가세법 제29조·제75조 확인</span>
-      <span>✓ 세 숫자가 닫히는 가상 예시</span>
-      <span>✓ 읽는 데 약 11분</span>
+      <span>✓ 쿠팡 공개 문서·API 정의·부가세법 §29·§75 2026-12-17 확인 · 수수료는 매출이 아니라 매입 · 예시 금액 전부 가상</span>
+      <span>✓ 가상 검산 11,000,000 − 9,400,000 = 1,600,000 · 매입세액 105,000 → 납부세액 895,000 · 읽는 데 약 5분</span>
     </div>
   </div>
 </header>
@@ -233,429 +320,315 @@ pre{white-space:pre-wrap;word-break:break-word}
     </div>
 
     <p class="lead-in">
-      이 글의 근거는 ① 쿠팡 마켓플레이스 정보센터·Open API 문서(2026-12-17 열람) ② 쿠팡 윙 도움말을 인쇄본으로
-      확인해 인용한 2차 정리 ③ 부가가치세법 조문과 국세청 기한입니다. 윙 화면 이름·메뉴 위치는 개편으로 바뀔 수 있으니,
-      실제로는 <b>내 윙 화면</b>을 기준으로 읽어 주세요.
-      이 글은 <b>세무·회계·법률 자문이 아니고, 신고서를 대신 써 드리는 글도 아닙니다.</b>
-      금액·날짜 예시는 설명을 위한 가상 값입니다.
+      이 글의 근거는 ① 쿠팡 마켓플레이스 정보센터·Open API 문서(2026-12-17 열람) ② 쿠팡 윙 도움말을 인쇄본으로 확인해 인용한 2차 정리 ③ 부가가치세법 조문과 국세청 기한입니다.
+      윙 화면 이름·메뉴 위치는 개편으로 바뀔 수 있으니 실제로는 <b>내 윙 화면</b>을 기준으로 읽어 주세요. 이 글은 <b>세무·회계·법률 자문이 아니고, 신고서를 대신 써 드리는 글도 아닙니다.</b> 금액·날짜 예시는 설명을 위한 가상 값입니다.
     </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 쿠팡 부가세, 먼저 확인할 숫자 4개</div>
+      <div class="vgrid v4">
+        <div class="vcard"><span class="badge">① 신고 기준</span><div class="vv">1개</div><div class="vs">매출인식일 = 구매확정 또는 배송완료+7일</div></div>
+        <div class="vcard"><span class="badge">② 차이의 갈래</span><div class="vv">4가지</div><div class="vs">기준일 · 수수료 · 회차/유보 · 할인·배송비·반품</div></div>
+        <div class="vcard"><span class="badge">③ 수수료 세금계산서</span><div class="vv">D+5영업일</div><div class="vs">해당 월 매출 기준, 익월 5영업일 이내</div></div>
+        <div class="vcard"><span class="badge">④ 내려받을 화면</span><div class="vv">4곳</div><div class="vs">부가세 신고내역 · 매출내역 · 매입 세금계산서 · 로켓그로스</div></div>
+      </div>
+    </div>
 
     <div class="tip">
       <b>결론 3줄</b>
-      ① 부가세 신고는 <strong>통장 입금액이 아니라 「정산 &gt; 부가세 신고내역」의 매출(매출인식일 기준)</strong>로 합니다. 윙 도움말도 매출내역의 판매금액 총계가 <strong>신고 시 매출 총액(부가세 포함)</strong>이 된다고 안내합니다.<br>
-      ② 차이는 네 갈래뿐입니다 — <strong>기준일 / 수수료와 그 부가세 / 회차·30% 유보·공제 / 판매자 할인·배송비 수수료·반품·물류비</strong>. 네 갈래를 하나씩 지우면 남는 차액은 대개 0원이 됩니다.<br>
-      ③ 수수료는 <strong>매출에서 빼지 않고</strong>, 쿠팡이 발행한 <strong>매입 세금계산서(판매수수료+판매자서비스이용료, 익월 5영업일 이내)</strong>로 <strong>매입세액 공제</strong>합니다. 정산금으로 매출 잡고 수수료까지 공제하면 같은 돈을 두 번 빼게 됩니다.
+      <ul class="three">
+        <li>① 부가세 신고는 통장 입금액이 아니라 「정산 &gt; 부가세 신고내역」의 매출(매출인식일 기준)로 합니다. 윙 도움말도 매출내역의 판매금액 총계가 신고 시 매출 총액(부가세 포함)이 된다고 안내합니다.</li>
+        <li>② 차이는 네 갈래뿐입니다 — 기준일 / 수수료와 그 부가세 / 회차·30% 유보·공제 / 판매자 할인·배송비 수수료·반품·물류비. 네 갈래를 하나씩 지우면 남는 차액은 대개 0원이 됩니다.</li>
+        <li>③ 수수료는 매출에서 빼지 않고, 쿠팡이 발행한 매입 세금계산서(판매수수료+판매자서비스이용료, 익월 5영업일 이내)로 매입세액 공제합니다. 정산금으로 매출 잡고 수수료까지 공제하면 같은 돈을 두 번 빼게 됩니다.</li>
+      </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#three">1. 세 숫자가 다릅니다 — 매출자료 · 통장 · 수수료 세금계산서</a></li>
-      <li><a href="#day">2. 기준일 — 결제일 · 매출인식일 · 지급예정일</a></li>
-      <li><a href="#four">3. 차이는 4가지 — 한 표로 먼저 가릅니다</a></li>
-      <li><a href="#fee">4. 수수료와 그 부가세 — 매출은 총액, 수수료는 매입</a></li>
-      <li><a href="#round">5. 회차 · 30% 유보 · 공제 — 통장이 작아 보이는 구조</a></li>
-      <li><a href="#coupon">6. 판매자 할인 · 배송비 수수료 · 반품 · 로켓그로스 물류비</a></li>
-      <li><a href="#where">7. 윙 4개 화면 — 무엇을 어떤 기준일로 내려받나</a></li>
-      <li><a href="#nts">8. 홈택스 칸과 판매대행자료 — 어디에 대조하나</a></li>
-      <li><a href="#sheet">9. 대조표 1장 — 차액을 원인별로 닫는 수식</a></li>
-      <li><a href="#example">10. 가상 예시 — 세 숫자가 0원으로 닫히는 한 달</a></li>
-      <li><a href="#boundary">11. 12월 결산 — 연말 경계에서 어긋나는 자리 7곳</a></li>
-      <li><a href="#mistake">12. 자주 하는 실수 6가지</a></li>
-      <li><a href="#free">13. 오늘 10분 — 무료로 확인하는 순서</a></li>
-      <li><a href="#faq">14. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#three">1 세 숫자가 다름</a></li>
+      <li><a href="#day">2 기준일</a></li>
+      <li><a href="#four">3 차이 4가지</a></li>
+      <li><a href="#fee">4 수수료·부가세</a></li>
+      <li><a href="#round">5 회차·30% 유보·공제</a></li>
+      <li><a href="#coupon">6 할인·배송비·반품·로켓그로스</a></li>
+      <li><a href="#where">7 윙 4개 화면</a></li>
+      <li><a href="#nts">8 홈택스·판매대행</a></li>
+      <li><a href="#sheet">9 대조표 1장</a></li>
+      <li><a href="#example">10 가상 예시</a></li>
+      <li><a href="#boundary">11 12월 결산</a></li>
+      <li><a href="#mistake">12 자주 하는 실수 6가지</a></li>
+      <li><a href="#free">13 오늘 10분</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#source">근거 자료</a></li>
     </ul>
 
     <h2 id="three">1. 세 숫자가 다릅니다 — 매출자료 · 통장 · 수수료 세금계산서</h2>
-    <p>
-      “정산금이 매출이 아니다”까지는 대부분 알고 있습니다. 그런데 신고 직전에 윙을 열면 숫자가 <b>셋</b>입니다.
-      부가세 신고내역, 통장, 매입 세금계산서. 셋은 같은 거래를 서로 다른 자리에서 자른 결과이고, <b>비교 대상이 다릅니다</b>.
-      먼저 무엇을 무엇과 비교하는지 정리합니다.
-    </p>
-    <div class="tablewrap" id="diff4">
-      <table>
-        <thead><tr><th>자료 · 기준일</th><th>담고 있는 것</th><th>쓰는 용도</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>부가세 신고내역</b><br><span class="small">정산 &gt; 부가세 신고내역<br>기준일: <b>매출인식일</b>(구매확정·배송완료+7일)</span></td>
-            <td>고객이 결제한 금액(부가세 포함)을 <b>신용카드 매출전표·현금영수증·기타</b>로 나눈 표. 판매<span class="small">−</span>환불이 함께 있음</td>
-            <td><b>신고 매출의 기준.</b> 매출인식월별로 내려받음</td>
-          </tr>
-          <tr>
-            <td><b>정산 내역·통장 입금</b><br><span class="small">정산 &gt; 매출내역 / 정산현황<br>기준일: <b>지급예정일</b>(주 단위·월 단위)</span></td>
-            <td>판매수수료와 공제가 <b>빠진 뒤</b> 실제 들어온 돈. 주정산이면 70%와 30%로 나뉨</td>
-            <td>현금 흐름 확인. 매출로 쓰면 안 됨</td>
-          </tr>
-          <tr>
-            <td><b>매입 세금계산서</b><br><span class="small">정산 &gt; 매입 세금계산서<br>시점: 해당 월 매출 기준 <b>익월 5영업일 이내</b></span></td>
-            <td><b>판매수수료 + 판매자서비스이용료</b>(VAT 포함). 광고비·풀필먼트는 각각 다른 공급자가 발행</td>
-            <td><b>매입세액 공제</b> 근거. 매출 자료가 아님</td>
-          </tr>
-          <tr>
-            <td><b>홈택스 판매(결제)대행 자료</b><br><span class="small">신용카드·현금영수증·판매대행 매출자료<br>기준일: 결제 기준 <span class="tag">2차 정리</span><br>제출: 분기 말일 다음 달 15일까지</span></td>
-            <td>쿠팡 등 중개·결제대행 사업자가 국세청에 제출한 명세(부가세법 제75조)</td>
-            <td>대조. 그대로 더하면 같은 주문이 두 번 잡힘</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>“정산금이 매출이 아니다”까지는 대부분 압니다. 그런데 신고 직전에 윙을 열면 숫자가 셋입니다. 부가세 신고내역, 통장, 매입 세금계산서 — 같은 거래를 서로 다른 자리에서 자른 결과이고, 비교 대상이 다릅니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 세 숫자가 다릅니다 — 무엇을 무엇과 비교하나</div>
+      <div class="tablewrap" id="diff4">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:48%"><col style="width:28%"></colgroup>
+          <thead><tr><th>자료 · 기준일</th><th>담고 있는 것</th><th>쓰는 용도</th></tr></thead>
+          <tbody>
+            <tr><td><b>부가세 신고내역</b><br><span class="small">정산 &gt; 부가세 신고내역 / 기준일: 매출인식일(구매확정·배송완료+7일)</span></td><td>고객이 결제한 금액(부가세 포함)을 신용카드 매출전표·현금영수증·기타로 나눈 표. 판매 − 환불이 함께 있음</td><td>신고 매출의 기준. 매출인식월별로 내려받음</td></tr>
+            <tr><td><b>정산 내역·통장 입금</b><br><span class="small">정산 &gt; 매출내역 / 정산현황 / 기준일: 지급예정일(주 단위·월 단위)</span></td><td>판매수수료와 공제가 빠진 뒤 실제 들어온 돈. 주정산이면 70%와 30%로 나뉨</td><td>현금 흐름 확인. 매출로 쓰면 안 됨</td></tr>
+            <tr><td><b>매입 세금계산서</b><br><span class="small">정산 &gt; 매입 세금계산서 / 시점: 해당 월 매출 기준 익월 5영업일 이내</span></td><td>판매수수료 + 판매자서비스이용료(VAT 포함). 광고비·풀필먼트는 각각 다른 공급자가 발행</td><td>매입세액 공제 근거. 매출 자료가 아님</td></tr>
+            <tr><td><b>홈택스 판매(결제)대행 자료</b><br><span class="small">신용카드·현금영수증·판매대행 매출자료 / 기준일: 결제 기준 2차 정리 / 제출: 분기 말일 다음 달 15일까지</span></td><td>쿠팡 등 중개·결제대행 사업자가 국세청에 제출한 명세(부가세법 제75조)</td><td>대조. 그대로 더하면 같은 주문이 두 번 잡힘</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">출처: 쿠팡 마켓플레이스 정보센터·Open API(매출내역 조회·지급내역조회), 쿠팡 윙 도움말 인쇄본 2차 정리, 부가가치세법 제75조</p>
     </div>
-    <div class="warn">
-      <b>세 자료를 더하지 마세요</b>
-      홈택스 카드 매출과 부가세 신고내역에 <strong>같은 주문</strong>이 함께 보입니다. 화면별 합계를 그냥 더하면 그 주문이 두 번 들어갑니다.
-      신고 금액은 <strong>부가세 신고내역 한 곳</strong>에서 잡고, 나머지 둘은 “왜 다른지 설명하는 자료”로만 씁니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 세 자료를 더하지 마세요</div>
+      <div class="warn"><b>세 자료를 더하지 마세요</b>홈택스 카드 매출과 부가세 신고내역에 같은 주문이 함께 보입니다. 화면별 합계를 그냥 더하면 그 주문이 두 번 들어갑니다. 신고 금액은 <b>부가세 신고내역 한 곳</b>에서 잡고, 나머지 둘은 “왜 다른지 설명하는 자료”로만 씁니다.</div>
     </div>
-    <div class="note">
-      <b>“매출인식”이라는 말이 화면마다 다릅니다</b>
-      윙 부가세 신고내역 화면에는 <strong>“현금영수증 발행내역은 매출인식 기준으로 국세청 전송자료(결제기준)과는 다릅니다”</strong>라는 안내가 붙어 있습니다(2025년 화면을 인용한 2차 정리).
-      판매 통계(결제 기준)와 부가세 신고내역(매출인식 기준)을 같은 달로 놓고 비교하면 <strong>맞을 수가 없습니다</strong>.
-      세무사에게 보낼 숫자는 부가세 신고내역, 이번 주 장사는 판매 통계, 통장은 정산입니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> ‘매출인식’이라는 말이 화면마다 다릅니다</div>
+      <div class="note"><b>‘매출인식’이라는 말이 화면마다 다릅니다</b>윙 부가세 신고내역 화면에는 “현금영수증 발행내역은 매출인식 기준으로 국세청 전송자료(결제기준)과는 다릅니다”라는 안내가 붙어 있습니다(2025년 화면을 인용한 2차 정리). 판매 통계(결제 기준)와 부가세 신고내역(매출인식 기준)을 같은 달로 놓고 비교하면 맞을 수가 없습니다. 세무사에게 보낼 숫자는 부가세 신고내역, 이번 주 장사는 판매 통계, 통장은 정산입니다.</div>
     </div>
+    <p>신고 금액은 부가세 신고내역 한 곳에서 잡고, 통장과 세금계산서는 차이를 설명하는 자료로만 씁니다. “매출인식”이라는 말이 화면마다 다른 뜻으로 쓰입니다. 세 숫자는 하나의 매출을 다르게 자른 결과이니, 먼저 무엇을 비교할지부터 맞춥니다.</p>
 
     <h2 id="day">2. 기준일 — 결제일 · 매출인식일 · 지급예정일</h2>
-    <p>
-      주문 하나에도 날짜가 다섯 개 붙습니다. 이 중 <b>부가세 신고를 자르는 날</b>은 <b>매출인식일</b> 하나입니다.
-      쿠팡 매출내역 조회 API도 “<b>매출인식일(구매확정일 or 배송완료 + 7일)</b>을 기준으로” 조회한다고 정의합니다.
-    </p>
-    <pre><code>결제일          구매자가 결제한 날                    ← 판매 통계·국세청 전송자료가 자르는 날
+    <p>주문 하나에도 날짜가 다섯 개 붙습니다. 이 중 부가세 신고를 자르는 날은 매출인식일 하나입니다. 쿠팡 매출내역 조회 API도 “매출인식일(구매확정일 or 배송완료 + 7일)을 기준으로” 조회한다고 정의합니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 주문 하나에 붙는 날짜 — 부가세 신고를 자르는 건 매출인식일 하나</div>
+      <pre><code>결제일          구매자가 결제한 날                    ← 판매 통계·국세청 전송자료가 자르는 날
    ↓ 배송완료 + 7일(자동 구매확정) 또는 고객이 구매확정
 매출인식일       구매확정일 또는 배송완료 + 7일        ← 부가세 신고내역·매출내역이 자르는 날
    ↓ 주 단위 70% / 월 단위 30%로 지급액 산정
 지급예정일       판매자 정산이 완료되는 날            ← 통장이 찍히는 날
    ↓ 회차별 공제(이용료·정산차감·전주채권)
 통장 입금
-   (+ 주 단위 정산의 유보 30%는 따로 '유보액 지급 예정일'에 들어옵니다)</code></pre>
-    <p>
-      자동 구매확정은 <b>배송완료일 기준 7일</b>(주말·공휴일 포함)이고, 고객이 직접 누르면 그날 확정됩니다.
-      그래서 같은 12월 주문이라도 <b>배송이 늦으면 매출인식일이 1월로 넘어갑니다</b>.
-    </p>
-    <div class="note">
-      <b>같은 기간으로 조회해야 비교가 됩니다</b>
-      부가세 신고내역은 <strong>매출인식월</strong>로 잘립니다. 결제일이나 정산일로 내려받은 파일과 비교하면
-      <strong>기간 귀속이 달라</strong> 아무리 맞춰도 맞지 않습니다. 파일 이름에
-      <code>부가세신고내역_2026-11_매출인식</code>처럼 <strong>기간·기준일</strong>을 남겨 두세요.
+   (+ 주 단위 정산의 유보 30%는 따로 ‘유보액 지급 예정일’에 들어옵니다)</code></pre>
+    </div>
+    <p>자동 구매확정은 배송완료일 기준 7일(주말·공휴일 포함)이고, 고객이 직접 누르면 그날 확정됩니다. 그래서 같은 12월 주문이라도 배송이 늦으면 매출인식일이 1월로 넘어갑니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 같은 기간으로 조회해야 비교가 됩니다</div>
+      <div class="note"><b>같은 기간으로 조회해야 비교가 됩니다</b>부가세 신고내역은 매출인식월로 잘립니다. 결제일이나 정산일로 내려받은 파일과 비교하면 기간 귀속이 달라 아무리 맞춰도 맞지 않습니다. 파일 이름에 <code>부가세신고내역_2026-11_매출인식</code>처럼 기간·기준일을 남겨 두세요.</div>
     </div>
 
-    <h3 id="boundary-year">12월 말 주문 하나가 어디로 가는가</h3>
-    <p>
-      2026년 2기 확정신고는 <b>2026.7.1~12.31</b> 실적을 <b>2027-01-25(월)</b>까지 냅니다.
-      그런데 12월 29일에 결제된 주문이 1월 5일에 구매확정되면, 윙 자료에서는 <b>1월 자료</b>로 넘어갑니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>가상 주문</th><th>결제일</th><th>매출인식일</th><th>부가세 신고내역</th><th>통장</th></tr></thead>
-        <tbody>
-          <tr><td>A</td><td>2026-12-29</td><td>2027-01-05 (배송완료+7일)</td><td><b>2027년 1월 자료</b>(2기 신고에 없음)</td><td>2027-01</td></tr>
-          <tr><td>B</td><td>2026-12-30</td><td>2026-12-31 (고객 확정)</td><td>2026년 12월 자료(2기 신고)</td><td>2027-01</td></tr>
-          <tr><td>C</td><td>2026-12-15</td><td>2026-12-16 → 2027-01-05 취소</td><td>취소 처리 시점에 따라 다음 기간에서 빠지거나 마이너스</td><td>취소분 차감</td></tr>
-        </tbody>
-      </table>
+    <h3 id="boundary-year">2-1. 12월 말 주문 하나가 어디로 가는가</h3>
+    <p>2026년 2기 확정신고는 2026.7.1~12.31 실적을 2027-01-25(월)까지 냅니다. 그런데 12월 29일에 결제된 주문이 1월 5일에 구매확정되면, 윙 자료에서는 1월 자료로 넘어갑니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 12월 말 주문 하나가 어디로 가는가 — 가상 주문 A·B·C</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:10%"><col style="width:15%"><col style="width:24%"><col style="width:29%"><col style="width:22%"></colgroup>
+          <thead><tr><th>가상 주문</th><th>결제일</th><th>매출인식일</th><th>부가세 신고내역</th><th>통장</th></tr></thead>
+          <tbody>
+            <tr><td><b>A</b></td><td>2026-12-29</td><td>2027-01-05(배송완료+7일)</td><td><b>2027년 1월 자료</b>(2기 신고에 없음)</td><td>2027-01</td></tr>
+            <tr><td><b>B</b></td><td>2026-12-30</td><td>2026-12-31(고객 확정)</td><td>2026년 12월 자료(2기 신고)</td><td>2027-01</td></tr>
+            <tr><td><b>C</b></td><td>2026-12-15</td><td>2026-12-16 → 2027-01-05 취소</td><td>취소 처리 시점에 따라 다음 기간에서 빠지거나 마이너스</td><td>취소분 차감</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">모든 숫자는 가상 값</p>
     </div>
-    <div class="warn">
-      <b>“12월에 팔았는데 신고 매출이 적다”는 대개 이 표 때문입니다</b>
-      결제일로 보면 12월인데, 매출인식일로 보면 1월입니다. 반대로 11월 결제·12월 확정 주문은 12월 신고에 들어갑니다.
-      이 경계 주문은 <strong>주문번호 목록으로 남겨</strong> 두면, 나중에 국세청에서 자료를 물어볼 때 설명이 됩니다.
-      실제 신고 귀속(어느 과세기간에 넣을지)은 공급시기와 자료 일관성을 함께 보고 판단할 일이라,
-      <strong>세무대리인·관할 세무서 확인</strong>이 필요한 영역입니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> “12월에 팔았는데 신고 매출이 적다”는 대개 이 표 때문입니다</div>
+      <div class="warn"><b>“12월에 팔았는데 신고 매출이 적다”는 대개 이 표 때문입니다</b>결제일로 보면 12월인데, 매출인식일로 보면 1월입니다. 반대로 11월 결제·12월 확정 주문은 12월 신고에 들어갑니다. 이 경계 주문은 주문번호 목록으로 남겨 두면, 나중에 국세청에서 자료를 물어볼 때 설명이 됩니다. 실제 신고 귀속(어느 과세기간에 넣을지)은 공급시기와 자료 일관성을 함께 보고 판단할 일이라, 세무대리인·관할 세무서 확인이 필요한 영역입니다.</div>
     </div>
 
     <h2 id="four">3. 차이는 4가지 — 한 표로 먼저 가릅니다</h2>
-    <p>
-      부가세 신고내역 금액과 통장 금액, 계산서 금액의 차이는 계산 실수가 아니라 <b>구조</b>입니다.
-      아래 네 갈래를 위에서부터 지웁니다.
-    </p>
-    <div class="tablewrap" id="flow4">
-      <table>
-        <thead><tr><th>갈래</th><th>화면에서 보이는 모습</th><th>확인 위치 · 금액이 어디로 가나</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>① 기준일</b></td>
-            <td>같은 달로 잘랐는데 주문 수가 다름. 월말·연말에 몰림</td>
-            <td>부가세 신고내역을 <b>매출인식월</b>로 조회.<br>금액은 차이가 아니라 <b>이월</b> — 다음 기간에 반대 방향으로 나타남</td>
-          </tr>
-          <tr>
-            <td><b>② 수수료</b></td>
-            <td>신고자료에는 있는데 통장에는 없음. 카테고리 요율 + 부가세 10%</td>
-            <td>매입 세금계산서(판매수수료+판매자서비스이용료).<br>매출은 <b>그대로</b>, 수수료에 붙은 부가세만 <b>매입세액 공제</b></td>
-          </tr>
-          <tr>
-            <td><b>③ 회차·유보·공제</b></td>
-            <td>같은 달 정산이 두 번 들어옴. 이번 주 입금이 유난히 작음</td>
-            <td>정산현황의 정산유형(주정산 70%·최종액 30%·월정산 100%).<br>30%는 <b>유보</b>(나중에 지급), 판매자서비스이용료·정산차감·전주채권은 <b>공제</b></td>
-          </tr>
-          <tr>
-            <td><b>④ 할인·배송비·반품</b></td>
-            <td>매출금액이 내 계산보다 작거나, 배송비 수수료가 따로, 반품이 다음 회차에</td>
-            <td>매출내역의 <b>판매자 할인쿠폰</b> 칸, 배송비 수수료(3%, VAT 별도 <span class="tag">2차</span>), 정산차감 상세.<br>로켓그로스 물류비는 매출과 무관한 <b>별도 비용</b></td>
-          </tr>
-        </tbody>
-      </table>
+    <p>부가세 신고내역 금액과 통장 금액, 계산서 금액의 차이는 계산 실수가 아니라 구조입니다. 아래 네 갈래를 위에서부터 지웁니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 차이는 4가지 — 한 표로 먼저 가릅니다</div>
+      <div class="tablewrap" id="flow4">
+        <table class="compact fit">
+          <colgroup><col style="width:17%"><col style="width:36%"><col style="width:47%"></colgroup>
+          <thead><tr><th>갈래</th><th>화면에서 보이는 모습</th><th>확인 위치 · 금액이 어디로 가나</th></tr></thead>
+          <tbody>
+            <tr><td><b>① 기준일</b></td><td>같은 달로 잘랐는데 주문 수가 다름. 월말·연말에 몰림</td><td>부가세 신고내역을 매출인식월로 조회. 금액은 차이가 아니라 이월 — 다음 기간에 반대 방향으로 나타남</td></tr>
+            <tr><td><b>② 수수료</b></td><td>신고자료에는 있는데 통장에는 없음. 카테고리 요율 + 부가세 10%</td><td>매입 세금계산서(판매수수료+판매자서비스이용료). 매출은 그대로, 수수료에 붙은 부가세만 매입세액 공제</td></tr>
+            <tr><td><b>③ 회차·유보·공제</b></td><td>같은 달 정산이 두 번 들어옴. 이번 주 입금이 유난히 작음</td><td>정산현황의 정산유형(주정산 70%·최종액 30%·월정산 100%). 30%는 유보(나중에 지급), 판매자서비스이용료·정산차감·전주채권은 공제</td></tr>
+            <tr><td><b>④ 할인·배송비·반품</b></td><td>매출금액이 내 계산보다 작거나, 배송비 수수료가 따로, 반품이 다음 회차에</td><td>매출내역의 판매자 할인쿠폰 칸, 배송비 수수료(3%, VAT 별도 2차), 정산차감 상세. 로켓그로스 물류비는 매출과 무관한 별도 비용</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="small">
-      아래 4~6절이 이 표의 각 줄을 하나씩 풉니다. 급하면 <a href="#example">10절 가상 예시</a>로 바로 가서 숫자가 닫히는 것부터 보셔도 됩니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 아래 4~6절이 이 표의 각 줄을 풉니다</div>
+      <div class="note"><b>아래 4~6절이 이 표의 각 줄을 풉니다</b>아래 4~6절이 이 표의 각 줄을 하나씩 풉니다. 급하면 10절 가상 예시로 바로 가서 숫자가 닫히는 것부터 보셔도 됩니다.</div>
+    </div>
+    <p>네 갈래를 위에서부터 하나씩 지우면 남는 차액은 대개 0원입니다. 지워지지 않는 차액만 주문번호와 함께 남겨 두면 다음 달에 설명할 수 있습니다.</p>
 
     <h2 id="fee">4. 수수료와 그 부가세 — 매출은 총액, 수수료는 매입</h2>
-    <p>
-      정산에서 빠지는 판매수수료는 <b>매출을 줄이는 항목이 아닙니다</b>. 내가 쿠팡에 지급한 <b>용역 대가</b>이고,
-      부가가치세법 제29조③이 “대금, 요금, 수수료, 그 밖에 어떤 명목이든 상관없이 … 받는 금전적 가치 있는 모든 것”을
-      공급가액에 넣는다고 정합니다. 제29조⑤가 빼도록 정한 항목(에누리·환불 등)에 수수료는 없습니다.
-      그래서 처리 순서가 이렇게 갈립니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>하는 일</th><th>맞는 처리</th><th>틀린 처리</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>매출 잡기</td>
-            <td>부가세 신고내역의 <b>수수료 포함 금액</b></td>
-            <td>통장 입금액 → 수수료만큼 <b>매출 누락</b></td>
-          </tr>
-          <tr>
-            <td>수수료 부가세</td>
-            <td>쿠팡이 발행한 <b>매입 세금계산서</b>로 <b>매입세액 공제</b></td>
-            <td>정산금으로 매출 잡고 수수료도 공제 → <b>이중 차감</b></td>
-          </tr>
-          <tr>
-            <td>수수료 비용(소득세)</td>
-            <td>사업 경비로 별도 기록</td>
-            <td>매출에서 상계해 순액만 남김</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>정산에서 빠지는 판매수수료는 매출을 줄이는 항목이 아닙니다. 내가 쿠팡에 지급한 용역 대가이고, 부가가치세법 제29조 제3항이 “대금, 요금, 수수료, 그 밖에 어떤 명목이든 상관없이 … 받는 금전적 가치 있는 모든 것”을 공급가액에 넣는다고 정합니다. 제29조 제5항이 빼도록 정한 항목(에누리·환불 등)에 수수료는 없습니다. 그래서 처리 순서가 이렇게 갈립니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 수수료 — 맞는 처리 vs 틀린 처리</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+          <thead><tr><th>하는 일</th><th>맞는 처리</th><th>틀린 처리</th></tr></thead>
+          <tbody>
+            <tr><td><b>매출 잡기</b></td><td>부가세 신고내역의 수수료 포함 금액</td><td><span class="tag r">틀림</span> 통장 입금액 → 수수료만큼 매출 누락</td></tr>
+            <tr><td><b>수수료 부가세</b></td><td>쿠팡이 발행한 매입 세금계산서로 매입세액 공제</td><td><span class="tag r">틀림</span> 정산금으로 매출 잡고 수수료도 공제 → 이중 차감</td></tr>
+            <tr><td><b>수수료 비용(소득세)</b></td><td>사업 경비로 별도 기록</td><td><span class="tag r">틀림</span> 매출에서 상계해 순액만 남김</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <h3>세금계산서는 쿠팡이 발행합니다</h3>
-    <ul>
-      <li><b>어디서</b> — 윙 <b>정산 &gt; 매입 세금계산서</b>에서 월별 조회. 홈택스 전자세금계산서로도 넘어옵니다.</li>
-      <li><b>무엇이</b> — <b>판매수수료 + 판매자서비스이용료</b>(VAT 포함). 윙 도움말 기준입니다. <b>배송비 수수료가 포함되는지는 도움말에 없어 확인이 필요</b>합니다.</li>
-      <li><b>언제</b> — <b>해당 월 매출 기준 익월 5영업일 이내</b>. 12월분은 2027년 1월 초에 나옵니다.</li>
-      <li><b>누가</b> — 공급자는 <b>쿠팡 주식회사</b>. 화면 실측에서도 발행내용이 「판매수수료 판매자서비스이용료」로 찍혀 있었습니다.</li>
-      <li><b>함께 오는 것</b> — 광고비, 비즈니스 인사이트, 쿠팡페이 영중소 우대수수료는 <b>별도 계산서</b>로 같은 메뉴에 보입니다.</li>
-    </ul>
-    <div class="note">
-      <b>12월 것을 1월에 확인한다는 뜻</b>
-      12월 매출 기준 수수료 계산서는 <strong>2027년 1월 초(5영업일 이내)</strong>에 나옵니다.
-      1월 25일 신고 전에 매입세액을 챙기려면 그때 이미 들어와 있어야 하므로,
-      신고서를 만드는 순서에서 <strong>세금계산서 조회를 매출 확정 다음에</strong> 두는 편이 안전합니다.
-      로켓그로스 기존 상품은 <strong>역발행 계산서 승인</strong>이 남아 있지 않은지도 같이 봅니다.
+
+    <h3>4-1. 세금계산서는 쿠팡이 발행합니다</h3>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 세금계산서는 쿠팡이 발행합니다 — 어디서·무엇이·언제·누가</div>
+      <div class="fix">
+        <div class="row"><b>어디서</b><span>윙 정산 &gt; 매입 세금계산서에서 월별 조회. 홈택스 전자세금계산서로도 넘어옵니다.</span></div>
+        <div class="row"><b>무엇이</b><span>판매수수료 + 판매자서비스이용료(VAT 포함). 윙 도움말 기준입니다. 배송비 수수료가 포함되는지는 도움말에 없어 확인이 필요합니다.</span></div>
+        <div class="row"><b>언제</b><span>해당 월 매출 기준 익월 5영업일 이내. 12월분은 2027년 1월 초에 나옵니다.</span></div>
+        <div class="row"><b>누가</b><span>공급자는 쿠팡 주식회사. 화면 실측에서도 발행내용이 「판매수수료 판매자서비스이용료」로 찍혀 있었습니다.</span></div>
+        <div class="row"><b>함께 오는 것</b><span>광고비, 비즈니스 인사이트, 쿠팡페이 영중소 우대수수료는 별도 계산서로 같은 메뉴에 보입니다.</span></div>
+      </div>
     </div>
-    <div class="warn">
-      <b>금액이 몇백 원 다를 수 있습니다 — 공식 안내가 있습니다</b>
-      쿠팡 안내에 따르면 <strong>정산현황의 요금은 건별로 부가세를 설정한 금액</strong>이고,
-      <strong>매입 세금계산서는 전체 발생금액을 합산한 뒤 부가세를 설정</strong>하므로 <strong>단수 차이</strong>가 납니다.
-      거기에 정산은 <strong>회차 기준</strong>, 계산서는 <strong>월 기준</strong>이라 지급 후 취소가 있으면 그 달은 맞지 않습니다.
-      또한 쿠팡 안내는 <strong>할인쿠폰에 대해서는 세금계산서를 발행하지 않는다</strong>고 적고 있습니다.
-      “영수”와 “청구” 표기는 필수 기재사항이 아니라 단어 차이일 뿐입니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 12월 것을 1월에 확인한다는 뜻</div>
+      <div class="note"><b>12월 것을 1월에 확인한다는 뜻</b>12월 매출 기준 수수료 계산서는 2027년 1월 초(5영업일 이내)에 나옵니다. 1월 25일 신고 전에 매입세액을 챙기려면 그때 이미 들어와 있어야 하므로, 신고서를 만드는 순서에서 세금계산서 조회를 매출 확정 다음에 두는 편이 안전합니다. 로켓그로스 기존 상품은 역발행 계산서 승인이 남아 있지 않은지도 같이 봅니다.</div>
     </div>
-    <p class="small">
-      쿠팡 윙에서 계산서를 내려받는 순서와 매입 공제 계산, 광고비 계산서까지 챙기는 방법은
-      <a href="/guides/seller-vat-purchase-records.html" data-goatcounter-click="guide-coupang-vat/purchase-records" data-goatcounter-title="셀러 부가세 매입자료 정리 — 세금계산서·사업용카드·현금영수증 누락 막는 5단계">셀러 부가세 매입자료 정리 — 5단계</a>에
-      있습니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 금액이 몇백 원 다를 수 있습니다 — 공식 안내가 있습니다</div>
+      <div class="warn"><b>금액이 몇백 원 다를 수 있습니다 — 공식 안내가 있습니다</b>쿠팡 안내에 따르면 정산현황의 요금은 건별로 부가세를 설정한 금액이고, 매입 세금계산서는 전체 발생금액을 합산한 뒤 부가세를 설정하므로 단수 차이가 납니다. 거기에 정산은 회차 기준, 계산서는 월 기준이라 지급 후 취소가 있으면 그 달은 맞지 않습니다. 또한 쿠팡 안내는 할인쿠폰에 대해서는 세금계산서를 발행하지 않는다고 적고 있습니다. “영수”와 “청구” 표기는 필수 기재사항이 아니라 단어 차이일 뿐입니다.</div>
+    </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 매입자료 정리 5단계</div>
+      <p class="small">쿠팡 윙에서 계산서를 내려받는 순서와 매입 공제 계산, 광고비 계산서까지 챙기는 방법은 <a href="/guides/seller-vat-purchase-records.html" data-goatcounter-click="guide-coupang-vat/purchase-records" data-goatcounter-title="셀러 부가세 매입자료 정리 — 세금계산서·사업용카드·현금영수증 누락 막는 5단계">셀러 부가세 매입자료 정리 — 5단계</a>에 있습니다.</p>
+    </div>
+    <p>매출은 총액, 수수료는 매입 — 정산금으로 매출을 잡으면 수수료를 두 번 뺍니다. 수수료 세금계산서는 매출 자료가 아니라 매입세액 공제의 근거입니다.</p>
 
     <h2 id="round">5. 회차 · 30% 유보 · 공제 — 통장이 작아 보이는 구조</h2>
-    <p>
-      쿠팡 마켓플레이스 정보센터는 주 정산을 이렇게 설명합니다.
-      “주 단위로 지급 … <b>정산 금액의 70%를 지급하며, 나머지 30%는 환불 등에 대비해 보관되었다가 월 단위로 합산하여 지급</b>됩니다.”
-      월 정산은 “구매 확정된 주문의 정산 금액을 매달 마지막 날로부터 영업일 기준 15일 후 <b>100%</b> 지급”입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>회차</th><th>이번 회차 지급액</th><th>이 회차에 붙는 공제</th><th>통장</th></tr></thead>
-        <tbody>
-          <tr><td><b>주정산 70%</b></td><td>정산대상액 × 70%</td><td><b>전주채권</b>(전주 환불이 매출보다 컸던 금액)</td><td>지급액 − 전주채권</td></tr>
-          <tr><td><b>최종액 30%</b></td><td>정산대상액 × 30%</td><td><b>판매자서비스이용료</b> + <b>정산차감</b>(고객 보상·매출 취소 등)</td><td>지급액 − 공제</td></tr>
-          <tr><td><b>월정산 100%</b><br><span class="small">정산유형을 월정산으로 둔 경우</span></td><td>정산대상액 × 100%</td><td>판매자서비스이용료 + 정산차감<br><span class="small">전주채권·최종액 회차 없음</span></td><td>지급액 − 공제</td></tr>
-        </tbody>
-      </table>
+    <p>쿠팡 마켓플레이스 정보센터는 주 정산을 이렇게 설명합니다. “주 단위로 지급 … 정산 금액의 70%를 지급하며, 나머지 30%는 환불 등에 대비해 보관되었다가 월 단위로 합산하여 지급됩니다.” 월 정산은 “구매 확정된 주문의 정산 금액을 매달 마지막 날로부터 영업일 기준 15일 후 100% 지급”입니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 회차 · 30% 유보 · 공제 — 통장이 작아 보이는 구조</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:20%"><col style="width:34%"><col style="width:24%"></colgroup>
+          <thead><tr><th>회차</th><th>이번 회차 지급액</th><th>이 회차에 붙는 공제</th><th>통장</th></tr></thead>
+          <tbody>
+            <tr><td><b>주정산 70%</b></td><td>정산대상액 × 70%</td><td>전주채권(전주 환불이 매출보다 컸던 금액)</td><td>지급액 − 전주채권</td></tr>
+            <tr><td><b>최종액 30%</b></td><td>정산대상액 × 30%</td><td>판매자서비스이용료 + 정산차감(고객 보상·매출 취소 등)</td><td>지급액 − 공제</td></tr>
+            <tr><td><b>월정산 100%</b>(정산유형을 월정산으로 둔 경우)</td><td>정산대상액 × 100%</td><td>판매자서비스이용료 + 정산차감. 전주채권·최종액 회차 없음</td><td>지급액 − 공제</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="small">
-      회차별 공제 항목이 다르다는 것은 윙 도움말을 인쇄본으로 확인한 2차 정리 기준입니다(2026-05 갱신).
-      공제 항목은 <b>판매자서비스이용료 + 정산차감 + 전주채권</b>이고, 보류가 풀리면 <b>보류(해제)금액</b>이 이번 지급에 <b>더해집니다</b>.
-      보류·0원·마이너스 회차는 <a href="/guides/coupang-settlement-hold-minus.html" data-goatcounter-click="guide-coupang-vat/hold" data-goatcounter-title="쿠팡 정산 지급보류·마이너스 정산 — 0원이 뜬 회차에 먼저 볼 곳">지급보류 가이드</a>에서 따로 정리했습니다.
-    </p>
-    <div class="note">
-      <b>30%는 “덜 준 돈”이 아닙니다</b>
-      주정산을 쓰는 달은 통장에 <strong>70%만</strong> 먼저 들어옵니다. 나머지 30%는 <strong>환불에 대비한 보관분</strong>이고
-      월 단위로 합산해 들어옵니다. 이 구조를 모르면 “이번 달은 매출의 70%만 들어왔다”고 오해하게 됩니다.
-      <strong>월 단위로 보면 100%</strong>이고, 줄어든 것은 수수료와 공제뿐입니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 회차별 공제 항목(2026-05 갱신 2차 정리)</div>
+      <div class="note"><b>회차별 공제 항목(2026-05 갱신 2차 정리)</b>회차별 공제 항목이 다르다는 것은 윙 도움말을 인쇄본으로 확인한 2차 정리 기준입니다(2026-05 갱신). 공제 항목은 판매자서비스이용료 + 정산차감 + 전주채권이고, 보류가 풀리면 보류(해제)금액이 이번 지급에 더해집니다. 보류·0원·마이너스 회차는 <a href="/guides/coupang-settlement-hold-minus.html" data-goatcounter-click="guide-coupang-vat/hold" data-goatcounter-title="쿠팡 정산 지급보류·마이너스 정산 — 0원이 뜬 회차에 먼저 볼 곳">지급보류 가이드</a>에서 따로 정리했습니다.</div>
     </div>
-    <div class="warn">
-      <b>판매자서비스이용료는 조건이 붙습니다</b>
-      월 5만원(VAT 별도)이 <strong>매달 무조건</strong> 나가는 것이 아닙니다.
-      2차 정리·화면 실측 기준으로 “배송비 제외 월 매출이 일반 카테고리 100만 원 이상, 가전·컴퓨터·디지털 500만 원 이상”인 달에만 붙습니다.
-      내 계정의 조건 충족 여부와 실제 청구액은 <strong>정산서에 찍힌 값</strong>으로 확인하세요.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 30%는 ‘덜 준 돈’이 아닙니다</div>
+      <div class="note"><b>30%는 ‘덜 준 돈’이 아닙니다</b>주정산을 쓰는 달은 통장에 70%만 먼저 들어옵니다. 나머지 30%는 환불에 대비한 보관분이고 월 단위로 합산해 들어옵니다. 이 구조를 모르면 “이번 달은 매출의 70%만 들어왔다”고 오해하게 됩니다. 월 단위로 보면 100%이고, 줄어든 것은 수수료와 공제뿐입니다.</div>
     </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 판매자서비스이용료는 조건이 붙습니다</div>
+      <div class="warn"><b>판매자서비스이용료는 조건이 붙습니다</b>월 5만원(VAT 별도)이 매달 무조건 나가는 것이 아닙니다. 2차 정리·화면 실측 기준으로 “배송비 제외 월 매출이 일반 카테고리 100만 원 이상, 가전·컴퓨터·디지털 500만 원 이상”인 달에만 붙습니다. 내 계정의 조건 충족 여부와 실제 청구액은 정산서에 찍힌 값으로 확인하세요.</div>
+    </div>
+    <p>통장에 70%만 들어왔다고 매출이 준 것이 아닙니다. 월 단위로 보면 100%이고, 줄어든 것은 수수료와 공제뿐입니다. 회차마다 공제 항목이 다르므로 지급액이 작아 보이면 회차별 공제부터 확인하세요.</p>
 
     <h2 id="coupon">6. 판매자 할인 · 배송비 수수료 · 반품 · 로켓그로스 물류비</h2>
-    <p>
-      네 번째 갈래는 “무엇이 매출에서 빠지고, 무엇이 비용으로 남는가”입니다.
-      성격이 다른 네 가지를 한 표에 놓고 봅니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목 · 무엇인가</th><th>신고에서</th><th>확인 위치</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>판매자 할인쿠폰</b><br><span class="small">즉시할인·다운로드 쿠폰 = 내가 부담한 할인(에누리)</span></td>
-            <td>공급가액에서 <b>차감</b>(매출금액이 줄어든 상태로 보임)</td>
-            <td>매출내역의 <b>판매자 할인쿠폰</b> 칸</td>
-          </tr>
-          <tr>
-            <td><b>쿠팡 지원 할인</b><br><span class="small">쿠팡이 자기 예산으로 보전</span></td>
-            <td>2차 정리는 “원칙적으로 <b>과세표준 포함</b>”이라고 봄. 다만 조회 API의 <b>매출금액은 이미 “판매액 − 쿠팡지원할인”</b>으로 정의 <span class="tag">확인 필요</span></td>
-            <td>매출내역·정산 상세의 쿠팡지원할인 줄</td>
-          </tr>
-          <tr>
-            <td><b>배송비</b><br><span class="small">고객이 낸 배송비도 공급가액</span></td>
-            <td>매출에 <b>포함</b>. 배송비에는 서비스 이용 수수료 3%(VAT 별도) <span class="tag">2차</span></td>
-            <td>매출내역의 배송비 상세</td>
-          </tr>
-          <tr>
-            <td><b>반품·취소</b><br><span class="small">확정 전 반품 / 지급 후 취소</span></td>
-            <td>확정 전 반품은 <b>매출에 안 잡힘</b>. 지급 후 취소는 <b>정산차감·전주채권</b>으로 빠짐</td>
-            <td>매출내역의 정산차감액 상세</td>
-          </tr>
-          <tr>
-            <td><b>로켓그로스 물류비</b><br><span class="small">입출고·보관·배송·반품</span></td>
-            <td>매출과 <b>무관</b>. 계산서로 <b>매입세액 공제</b></td>
-            <td>매입 세금계산서(공급자 쿠팡풀필먼트서비스(유))</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>네 번째 갈래는 무엇이 매출에서 빠지고, 무엇이 비용으로 남는가입니다. 성격이 다른 네 가지를 한 표에 놓고 봅니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 판매자 할인 · 배송비 수수료 · 반품 · 로켓그로스 물류비</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:32%"><col style="width:38%"><col style="width:30%"></colgroup>
+          <thead><tr><th>항목 · 무엇인가</th><th>신고에서</th><th>확인 위치</th></tr></thead>
+          <tbody>
+            <tr><td><b>판매자 할인쿠폰</b>(즉시할인·다운로드 쿠폰 = 내가 부담한 할인(에누리))</td><td>공급가액에서 차감(매출금액이 줄어든 상태로 보임)</td><td>매출내역의 판매자 할인쿠폰 칸</td></tr>
+            <tr><td><b>쿠팡 지원 할인</b>(쿠팡이 자기 예산으로 보전)</td><td>2차 정리는 “원칙적으로 과세표준 포함”이라고 봄. 다만 조회 API의 매출금액은 이미 “판매액 − 쿠팡지원할인”으로 정의 — 확인 필요</td><td>매출내역·정산 상세의 쿠팡지원할인 줄</td></tr>
+            <tr><td><b>배송비</b>(고객이 낸 배송비도 공급가액)</td><td>매출에 포함. 배송비에는 서비스 이용 수수료 3%(VAT 별도) 2차</td><td>매출내역의 배송비 상세</td></tr>
+            <tr><td><b>반품·취소</b>(확정 전 반품 / 지급 후 취소)</td><td>확정 전 반품은 매출에 안 잡힘. 지급 후 취소는 정산차감·전주채권으로 빠짐</td><td>매출내역의 정산차감액 상세</td></tr>
+            <tr><td><b>로켓그로스 물류비</b>(입출고·보관·배송·반품)</td><td>매출과 무관. 계산서로 매입세액 공제</td><td>매입 세금계산서(공급자 쿠팡풀필먼트서비스(유))</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="note">
-      <b>판매<span class="small">−</span>환불 = 순액으로 봅니다</b>
-      쿠팡 부가세 신고용 자료는 <strong>결제수단별 판매금액과 환불금액이 따로</strong> 내려옵니다(2026-01 표본 확인).
-      <strong>판매 열만 합계하면 매출이 과다</strong>해지므로, 결제수단별로 <strong>판매 − 환불</strong>을 계산한 뒤 홈택스와 비교합니다.
-      매출내역 엑셀의 합계 칸이 이미 순액인지도 첫 행에서 확인하세요.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 판매 − 환불 = 순액으로 봅니다</div>
+      <div class="note"><b>판매 − 환불 = 순액으로 봅니다</b>쿠팡 부가세 신고용 자료는 결제수단별 판매금액과 환불금액이 따로 내려옵니다(2026-01 표본 확인). 판매 열만 합계하면 매출이 과다해지므로, 결제수단별로 판매 − 환불을 계산한 뒤 홈택스와 비교합니다. 매출내역 엑셀의 합계 칸이 이미 순액인지도 첫 행에서 확인하세요.</div>
     </div>
-    <div class="warn">
-      <b>쿠팡 지원 할인은 단정하지 않습니다</b>
-      화면값(매출금액 = 판매액 − 쿠팡지원할인)과 세무 원칙(쿠팡 부담 쿠폰은 과세표준 포함)이 그대로 겹치지 않습니다.
-      쿠팡 지원 할인을 받은 달에 신고 금액과 화면 금액이 어긋나 보이면, 그 건을 따로 표시해 두고
-      <strong>세무대리인에게 확인</strong>하는 것이 안전합니다. 이 글은 어느 쪽이 맞다고 판단하지 않습니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 쿠팡 지원 할인은 단정하지 않습니다</div>
+      <div class="warn"><b>쿠팡 지원 할인은 단정하지 않습니다</b>화면값(매출금액 = 판매액 − 쿠팡지원할인)과 세무 원칙(쿠팡 부담 쿠폰은 과세표준 포함)이 그대로 겹치지 않습니다. 쿠팡 지원 할인을 받은 달에 신고 금액과 화면 금액이 어긋나 보이면, 그 건을 따로 표시해 두고 세무대리인에게 확인하는 것이 안전합니다. 이 글은 어느 쪽이 맞다고 판단하지 않습니다.</div>
     </div>
-    <p class="small">
-      배달앱(배민·요기요·쿠팡이츠)은 숫자가 하나 더 다릅니다 — 현장에서 결제되는 <b>만나서결제</b>가 매출에는 잡히고 통장에는 들어오지 않으며,
-      정산 주기도 3·4·5영업일로 갈립니다. 세 사장님 사이트에서 내려받아 홈택스 칸에 넣는 순서는
-      <a href="/guides/delivery-app-vat-sales-vs-settlement.html" data-goatcounter-click="guide-coupang-vat/delivery-vat" data-goatcounter-title="배달앱 부가세 신고 — 배민·요기요·쿠팡이츠 총매출과 정산 입금액 차이 4가지">배달앱 부가세 신고 가이드</a>에 따로 정리했습니다.
-      반품 건(REFUND)의 부호와 지급 뒤 반품의 차감 회차는
-      <a href="/guides/seller-return-refund-settlement-vat.html" data-goatcounter-click="guide-coupang-vat/return-vat" data-goatcounter-title="반품·취소 정산 차감과 부가세 — 구매확정 전후 4가지">반품·취소 정산 차감과 부가세</a>에서 따로 다뤘습니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 배달앱·반품 가이드 연결</div>
+      <p class="small">배달앱(배민·요기요·쿠팡이츠)은 숫자가 하나 더 다릅니다 — 현장에서 결제되는 만나서결제가 매출에는 잡히고 통장에는 들어오지 않으며, 정산 주기도 3·4·5영업일로 갈립니다. 세 사장님 사이트에서 내려받아 홈택스 칸에 넣는 순서는 <a href="/guides/delivery-app-vat-sales-vs-settlement.html" data-goatcounter-click="guide-coupang-vat/delivery-vat" data-goatcounter-title="배달앱 부가세 신고 — 배민·요기요·쿠팡이츠 총매출과 정산 입금액 차이 4가지">배달앱 부가세 신고 가이드</a>에 따로 정리했습니다. 반품 건(REFUND)의 부호와 지급 뒤 반품의 차감 회차는 <a href="/guides/seller-return-refund-settlement-vat.html" data-goatcounter-click="guide-coupang-vat/return-vat" data-goatcounter-title="반품·취소 정산 차감과 부가세 — 구매확정 전후 4가지">반품·취소 정산 차감과 부가세</a>에서 따로 다뤘습니다.</p>
+    </div>
+    <p>판매자 할인은 내가 부담한 에누리라 매출이 줄고, 쿠팡 지원 할인은 화면값과 세무 원칙이 어긋날 수 있어 단정하지 않습니다.</p>
 
     <h2 id="where">7. 윙 4개 화면 — 무엇을 어떤 기준일로 내려받나</h2>
-    <p>
-      준비물은 새 프로그램이 아니라 <b>네 개의 파일</b>입니다. 같은 기간, 같은 기준일로 맞춰 내려받는 것이 핵심입니다.
-    </p>
-    <div class="tablewrap" id="where4">
-      <table>
-        <thead><tr><th>화면</th><th>내려받는 것 · 기준</th><th>어디에 쓰나</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>부가세 신고내역</b><br><span class="small">정산 &gt; 부가세 신고내역</span></td>
-            <td>기간 검색 → <b>매출인식월별 다운로드</b> → <b>정산관리 엑셀 다운로드</b><br>기준: 매출인식월</td>
-            <td>신고 매출의 기준표. 카드·현금영수증·기타 합계가 서로 맞는지 확인</td>
-          </tr>
-          <tr>
-            <td><b>매출내역(구매확정)</b><br><span class="small">정산 &gt; 매출내역</span></td>
-            <td>[중개] 매출(구매확정)내역 → <b>주문별 상세 다운로드</b><br>금액: 매출금액 − 할인쿠폰 − 판매수수료 = 정산대상액</td>
-            <td>부가세 신고내역과 주문 단위로 대조. 정산차감액 상세 확인</td>
-          </tr>
-          <tr>
-            <td><b>매입 세금계산서</b><br><span class="small">정산 &gt; 매입 세금계산서</span></td>
-            <td>월별 조회 후 PDF·엑셀<br>기준: 해당 월 매출, <b>익월 5영업일 이내</b> 발행</td>
-            <td>매입세액 공제 금액. 광고비·우대수수료 계산서가 함께 보임</td>
-          </tr>
-          <tr>
-            <td><b>로켓그로스 부가세 신고내역</b><br><span class="small">정산 &gt; 부가세 신고내역 &gt; 로켓그로스</span></td>
-            <td>마켓플레이스와 <b>별도</b>로 내려받음<br>기준: 매출인식월</td>
-            <td>로켓그로스 매출 분리. 물류비 계산서와 함께 대조</td>
-          </tr>
-          <tr>
-            <td><b>국세청 홈택스</b></td>
-            <td>신용카드·현금영수증·판매(결제)대행 매출자료, 매입 전자세금계산서<br>기준: 결제 기준 <span class="tag">2차</span> / 분기 제출</td>
-            <td>대조용. 그대로 더하지 않음</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>준비물은 새 프로그램이 아니라 네 개의 파일입니다. 같은 기간, 같은 기준일로 맞춰 내려받는 것이 핵심입니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> 윙 4개 화면 — 무엇을 어떤 기준일로 내려받나</div>
+      <div class="tablewrap" id="where4">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:42%"><col style="width:36%"></colgroup>
+          <thead><tr><th>화면</th><th>내려받는 것 · 기준</th><th>어디에 쓰나</th></tr></thead>
+          <tbody>
+            <tr><td><b>부가세 신고내역</b><br><span class="small">정산 &gt; 부가세 신고내역</span></td><td>기간 검색 → 매출인식월별 다운로드 → 정산관리 엑셀 다운로드. 기준: 매출인식월</td><td>신고 매출의 기준표. 카드·현금영수증·기타 합계가 서로 맞는지 확인</td></tr>
+            <tr><td><b>매출내역(구매확정)</b><br><span class="small">정산 &gt; 매출내역</span></td><td>[중개] 매출(구매확정)내역 → 주문별 상세 다운로드. 금액: 매출금액 − 할인쿠폰 − 판매수수료 = 정산대상액</td><td>부가세 신고내역과 주문 단위로 대조. 정산차감액 상세 확인</td></tr>
+            <tr><td><b>매입 세금계산서</b><br><span class="small">정산 &gt; 매입 세금계산서</span></td><td>월별 조회 후 PDF·엑셀. 기준: 해당 월 매출, 익월 5영업일 이내 발행</td><td>매입세액 공제 금액. 광고비·우대수수료 계산서가 함께 보임</td></tr>
+            <tr><td><b>로켓그로스 부가세 신고내역</b><br><span class="small">정산 &gt; 부가세 신고내역 &gt; 로켓그로스</span></td><td>마켓플레이스와 별도로 내려받음. 기준: 매출인식월</td><td>로켓그로스 매출 분리. 물류비 계산서와 함께 대조</td></tr>
+            <tr><td><b>국세청 홈택스</b></td><td>신용카드·현금영수증·판매(결제)대행 매출자료, 매입 전자세금계산서. 기준: 결제 기준 2차 / 분기 제출</td><td>대조용. 그대로 더하지 않음</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      지난달 자료는 <b>매월 5영업일 이후</b>에 올라오고, 과세기간 조회는 일반과세자 1기(1~6월)·2기(7~12월),
-      간이과세자 1~12월로 잡습니다(2차 정리·세무사 안내가 같은 경로). 메뉴가 안 보이면 윙 검색창에 <b>“부가세”</b>를 넣어 찾으세요.
-    </p>
-    <div class="warn">
-      <b>윙 화면을 자동으로 긁는 프로그램은 약관상 금지입니다</b>
-      쿠팡 서비스 이용 약관(사업자용)은 사전 승인 없이 로봇·스크레이퍼 등 자동화된 수단으로 접속하는 행위를 금지합니다.
-      이 글의 대조는 <strong>내가 내려받은 파일</strong>만 씁니다. 자동 수집 도구를 쓰기 전에 해당 조항을 먼저 확인하세요.
+    <p>지난달 자료는 매월 5영업일 이후에 올라오고, 과세기간 조회는 일반과세자 1기(1~6월)·2기(7~12월), 간이과세자 1~12월로 잡습니다(2차 정리·세무사 안내가 같은 경로). 메뉴가 안 보이면 윙 검색창에 “부가세”를 넣어 찾으세요. 네 파일 모두 같은 과세기간·같은 기준일로 받아야 주문 단위 대조가 맞습니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 25</span> 윙 화면을 자동으로 긁는 프로그램은 약관상 금지입니다</div>
+      <div class="warn"><b>윙 화면을 자동으로 긁는 프로그램은 약관상 금지입니다</b>쿠팡 서비스 이용 약관(사업자용)은 사전 승인 없이 로봇·스크레이퍼 등 자동화된 수단으로 접속하는 행위를 금지합니다. 이 글의 대조는 내가 내려받은 파일만 씁니다. 자동 수집 도구를 쓰기 전에 해당 조항을 먼저 확인하세요.</div>
     </div>
 
     <h2 id="nts">8. 홈택스 칸과 판매대행자료 — 어디에 대조하나</h2>
-    <p>
-      부가세 신고내역의 세 칸은 신고서의 결제수단 칸과 대응합니다. 화면에서 본 분류를 그대로 옮기면 이렇습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>부가세 신고내역</th><th>담긴 결제</th><th>신고서에서</th><th>주의</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>신용카드 매출전표</b></td>
-            <td>신용·체크카드, 카드 간편결제</td>
-            <td>신용카드·현금영수증 발행분</td>
-            <td>홈택스 카드 매출과 <b>같은 주문</b>이므로 더하지 않음</td>
-          </tr>
-          <tr>
-            <td><b>현금영수증</b></td>
-            <td>계좌이체·무통장 등 현금성 결제 중 현금영수증 발행분</td>
-            <td>신용카드·현금영수증 발행분</td>
-            <td>홈택스 현금영수증 합계와 크게 다를 수 있음 → 기준을 하나로 고정</td>
-          </tr>
-          <tr>
-            <td><b>기타</b></td>
-            <td>휴대폰 결제, 캐시·포인트, 그 밖의 결제수단</td>
-            <td>기타(정규영수증 외) 매출</td>
-            <td>카드·현금영수증 자료에는 없음</td>
-          </tr>
-          <tr>
-            <td><b>과세·면세</b></td>
-            <td>상품 등록의 과세 여부 설정. 매출내역 API에도 상품별 <code>taxType</code>(과세여부)이 있음</td>
-            <td>면세 수입금액</td>
-            <td>과세로 팔았는데 면세로 보이면 <b>상품 설정</b>을 확인</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>부가세 신고내역의 세 칸은 신고서의 결제수단 칸과 대응합니다. 화면에서 본 분류를 그대로 옮기면 시각자료 26과 같습니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 26</span> 홈택스 칸과 판매대행자료 — 어디에 대조하나</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:18%"><col style="width:32%"><col style="width:22%"><col style="width:28%"></colgroup>
+          <thead><tr><th>부가세 신고내역</th><th>담긴 결제</th><th>신고서에서</th><th>주의</th></tr></thead>
+          <tbody>
+            <tr><td><b>신용카드 매출전표</b></td><td>신용·체크카드, 카드 간편결제</td><td>신용카드·현금영수증 발행분</td><td>홈택스 카드 매출과 같은 주문이므로 더하지 않음</td></tr>
+            <tr><td><b>현금영수증</b></td><td>계좌이체·무통장 등 현금성 결제 중 현금영수증 발행분</td><td>신용카드·현금영수증 발행분</td><td>홈택스 현금영수증 합계와 크게 다를 수 있음 → 기준을 하나로 고정</td></tr>
+            <tr><td><b>기타</b></td><td>휴대폰 결제, 캐시·포인트, 그 밖의 결제수단</td><td>기타(정규영수증 외) 매출</td><td>카드·현금영수증 자료에는 없음</td></tr>
+            <tr><td><b>과세·면세</b></td><td>상품 등록의 과세 여부 설정. 매출내역 API에도 상품별 taxType(과세여부)이 있음</td><td>면세 수입금액</td><td>과세로 팔았는데 면세로 보이면 상품 설정을 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <h3>판매대행자료와 맞추는 3단계</h3>
-    <ol class="flow">
-      <li><b>홈택스에서 조회</b> — 조회/발급 → 세금신고납부 → <b>신용카드/판매(결제)대행 매출자료 조회</b>에서 쿠팡분을 봅니다. 화면 이름은 개정으로 바뀔 수 있으니 안내 문구를 먼저 읽습니다.</li>
-      <li><b>같은 달·같은 결제수단으로 비교</b> — 부가세 신고내역의 카드+현금 합계와 홈택스 숫자를 나란히 놓습니다. 기타 결제는 홈택스 쪽에 없습니다.</li>
-      <li><b>차이는 사유를 적는다</b> — 결제일과 매출인식일 경계, 기타 결제수단, 아직 제출 전인 분기 자료까지 세 가지가 대부분입니다.</li>
-    </ol>
-    <p>
-      판매대행자료는 통신판매 중개자·결제대행업체가 <b>부가가치세법 제75조</b>에 따라
-      <b>매 분기 말일의 다음 달 15일까지</b> 제출합니다. 그래서 <b>신고 초반에는 조회되지 않을 수 있고</b>,
-      그건 “매출이 없다”는 뜻이 아닙니다. 사업자번호와 판매 계정이 어긋나 있으면 다른 번호로 잡힐 수도 있습니다.
-    </p>
-    <div class="warn">
-      <b>카드 매출을 두 번 넣지 마세요</b>
-      홈택스에서 카드·현금영수증 매출을 불러온 상태에서 부가세 신고내역의 같은 금액을 또 더하면 <strong>매출이 두 배</strong>가 됩니다.
-      신고 프로그램이 자동으로 불러오는 자료가 있는지 먼저 확인하고, 부가세 신고내역은 <strong>기타 결제수단과 검산</strong>에 쓰세요.
+    <h3>8-1. 판매대행자료와 맞추는 3단계</h3>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 27</span> 판매대행자료와 맞추는 3단계</div>
+      <ol class="flow">
+        <li><b>홈택스에서 조회</b> 조회/발급 → 세금신고납부 → 신용카드/판매(결제)대행 매출자료 조회에서 쿠팡분을 봅니다. 화면 이름은 개정으로 바뀔 수 있으니 안내 문구를 먼저 읽습니다.</li>
+        <li><b>같은 달·같은 결제수단으로 비교</b> 부가세 신고내역의 카드+현금 합계와 홈택스 숫자를 나란히 놓습니다. 기타 결제는 홈택스 쪽에 없습니다.</li>
+        <li><b>차이는 사유를 적는다</b> 결제일과 매출인식일 경계, 기타 결제수단, 아직 제출 전인 분기 자료까지 세 가지가 대부분입니다.</li>
+      </ol>
     </div>
-    <p class="small">
-      홈택스의 신용카드·판매(결제)대행·현금영수증 자료를 각각 어떻게 나눠 읽고 무엇을 더하지 말아야 하는지는 <a href="/guides/open-market-hometax-sales-reconciliation.html" data-goatcounter-click="guide-coupang-vat/openmarket-hometax" data-goatcounter-title="스마트스토어·쿠팡 부가세 매출과 홈택스 카드·현금영수증 자료 중복 막는 대조법">오픈마켓·홈택스 자료 중복 막는 대조 가이드</a>에 중복 5곳으로 정리했습니다.
-    </p>
-
-        <div class="note">
-      <b>채널이 둘 이상이면</b>
-      스마트스토어·배달앱과 함께 쓰신다면 쿠팡의 <b>매출인식일·주정산 70/30</b>을 다른 채널 열에 그대로 넣을 수 없습니다. 채널 간 충돌을 흡수하는 <b>공통 12열 장부</b>를 따로 정리했습니다. <a href="/guides/multi-channel-settlement-ledger.html" data-goatcounter-click="guide-coupang-vat/multi-ledger" data-goatcounter-title="채널 2개 이상 — 통합 정산 장부">스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 →</a>
+    <p>판매대행자료는 통신판매 중개자·결제대행업체가 부가가치세법 제75조에 따라 매 분기 말일의 다음 달 15일까지 제출합니다. 그래서 신고 초반에는 조회되지 않을 수 있고, 그건 “매출이 없다”는 뜻이 아닙니다. 사업자번호와 판매 계정이 어긋나 있으면 다른 번호로 잡힐 수도 있습니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 28</span> 카드 매출을 두 번 넣지 마세요</div>
+      <div class="warn"><b>카드 매출을 두 번 넣지 마세요</b>홈택스에서 카드·현금영수증 매출을 불러온 상태에서 부가세 신고내역의 같은 금액을 또 더하면 매출이 두 배가 됩니다. 신고 프로그램이 자동으로 불러오는 자료가 있는지 먼저 확인하고, 부가세 신고내역은 기타 결제수단과 검산에 쓰세요.</div>
     </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 29</span> 오픈마켓·홈택스 자료 중복 막는 대조 가이드</div>
+      <p class="small">홈택스의 신용카드·판매(결제)대행·현금영수증 자료를 각각 어떻게 나눠 읽고 무엇을 더하지 말아야 하는지는 <a href="/guides/open-market-hometax-sales-reconciliation.html" data-goatcounter-click="guide-coupang-vat/openmarket-hometax" data-goatcounter-title="스마트스토어·쿠팡 부가세 매출과 홈택스 카드·현금영수증 자료 중복 막는 대조법">오픈마켓·홈택스 자료 중복 막는 대조 가이드</a>에 중복 5곳으로 정리했습니다.</p>
+    </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 30</span> 채널이 둘 이상이면</div>
+      <div class="note"><b>채널이 둘 이상이면</b>스마트스토어·배달앱과 함께 쓰신다면 쿠팡의 매출인식일·주정산 70/30을 다른 채널 열에 그대로 넣을 수 없습니다. 채널 간 충돌을 흡수하는 <b>공통 12열 장부</b>를 따로 정리했습니다. <a href="/guides/multi-channel-settlement-ledger.html" data-goatcounter-click="guide-coupang-vat/multi-ledger" data-goatcounter-title="채널 2개 이상 — 통합 정산 장부">스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 →</a></div>
+    </div>
+    <p>신고는 한 자료로 하고, 판매대행자료는 차이의 이유를 적는 대조용입니다.</p>
 
-<h2 id="sheet">9. 대조표 1장 — 차액을 원인별로 닫는 수식</h2>
-    <p>
-      표는 세 장까지 필요 없습니다. <b>귀속월 × 채널 한 줄</b>로 두고, 차액 칸 아래에 원인 코드를 붙이면 끝납니다.
-      (매출장·매입장·증빙 분류표 3장은 <a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-coupang-vat/vat-prep" data-goatcounter-title="부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장">부가세 신고 준비 가이드</a>에 있습니다.)
-    </p>
-    <pre><code>[대조표]  A=귀속월  B=채널(마켓플레이스·로켓그로스)
+    <h2 id="sheet">9. 대조표 1장 — 차액을 원인별로 닫는 수식</h2>
+    <p>표는 세 장까지 필요 없습니다. 귀속월 × 채널 한 줄로 두고, 차액 칸 아래에 원인 코드를 붙이면 끝납니다. 매출장·매입장·증빙 분류표 3장은 <a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-coupang-vat/vat-prep" data-goatcounter-title="부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장">부가세 신고 준비 가이드</a>에 있습니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 31</span> 대조표 1장 — 차액을 원인별로 닫는 공식</div>
+      <pre><code>[대조표]  A=귀속월  B=채널(마켓플레이스·로켓그로스)
           C=신고 매출(부가세 신고내역, 판매−환불 순액)
           D=수수료(판매수수료+판매자서비스이용료, VAT 포함)
           E=회차 공제(정산차감+전주채권)
@@ -670,144 +643,141 @@ I2 = IF(ABS(H2)&lt;=10, "", "확인")   ← 반올림 10원 이하는 통과
 
 [월 합계 검산]
 =SUMPRODUCT((대조표!$A:$A=귀속월)*(대조표!$I:$I=""))   ← 설명 안 된 줄 수</code></pre>
-    <p>
-      이 표의 목적은 <b>합계를 0으로 맞추는 것</b>이 아니라, <b>설명되지 않는 줄을 남기는 것</b>입니다.
-      차액이 남은 줄은 그 자체가 “국세청에서 물어보면 답할 목록”이고, 다음 달에 반대 부호로 사라지는지 보면
-      ①번(이월)인지 아닌지가 바로 갈립니다.
-    </p>
-    <div class="note">
-      <b>세금계산서는 표에 넣지 않습니다</b>
-      수수료 세금계산서는 <strong>월 기준</strong>으로 발행되고, 통장은 <strong>회차 기준</strong>으로 들어옵니다.
-      계산서 금액을 입금액과 1:1로 맞추려 하면 영원히 안 맞습니다. 계산서는 <strong>D열(수수료 합계)의 검증값</strong>으로만 쓰고,
-      몇백 원 차이는 단수 차이로 봅니다.
     </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 32</span> 세금계산서는 표에 넣지 않습니다</div>
+      <div class="note"><b>세금계산서는 표에 넣지 않습니다</b>수수료 세금계산서는 월 기준으로 발행되고, 통장은 회차 기준으로 들어옵니다. 계산서 금액을 입금액과 1:1로 맞추려 하면 영원히 안 맞습니다. 계산서는 D열(수수료 합계)의 검증값으로만 쓰고, 몇백 원 차이는 단수 차이로 봅니다.</div>
+    </div>
+    <p>이 표의 목적은 합계를 0으로 맞추는 것이 아니라, 설명되지 않는 줄을 남기는 것입니다. 차액이 남은 줄은 그 자체가 “국세청에서 물어보면 답할 목록”이고, 다음 달에 반대 부호로 사라지는지 보면 ①번(이월)인지 아닌지가 바로 갈립니다.</p>
 
     <h2 id="example">10. 가상 예시 — 세 숫자가 0원으로 닫히는 한 달</h2>
-    <p>
-      아래는 <b>전부 가상</b>입니다. 일반과세자, 2026년 11월 매출인식일 기준, 판매자배송, 주정산(70/30),
-      판매수수료율 <b>10%(VAT 별도)로 가정</b>했습니다. 실제 요율은 카테고리·계약에 따라 다릅니다.
-    </p>
-
-    <h3>① 부가세 신고내역(11월) — 11,000,000원</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>칸</th><th class="num">금액</th><th>구성</th></tr></thead>
-        <tbody>
-          <tr><td>신용카드 매출전표</td><td class="num">8,250,000</td><td>카드·카드 간편결제</td></tr>
-          <tr><td>현금영수증</td><td class="num">1,650,000</td><td>계좌이체 등 현금성 결제</td></tr>
-          <tr><td>기타</td><td class="num">1,100,000</td><td>휴대폰·캐시·포인트 등</td></tr>
-          <tr><td><b>합계</b></td><td class="num"><b>11,000,000</b></td><td>공급가액 10,000,000 + 부가세 1,000,000</td></tr>
-        </tbody>
-      </table>
+    <p>아래는 전부 가상입니다. 일반과세자, 2026년 11월 매출인식일 기준, 판매자배송, 주정산(70/30), 판매수수료율 10%(VAT 별도)로 가정했습니다. 실제 요율은 카테고리·계약에 따라 다릅니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 33</span> ① 부가세 신고내역(11월) — 11,000,000원</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:28%"><col style="width:24%"><col style="width:48%"></colgroup>
+          <thead><tr><th>칸</th><th class="num">금액</th><th>구성</th></tr></thead>
+          <tbody>
+            <tr><td>신용카드 매출전표</td><td class="num">8,250,000</td><td>카드·카드 간편결제</td></tr>
+            <tr><td>현금영수증</td><td class="num">1,650,000</td><td>계좌이체 등 현금성 결제</td></tr>
+            <tr><td>기타</td><td class="num">1,100,000</td><td>휴대폰·캐시·포인트 등</td></tr>
+            <tr><td><b>합계</b></td><td class="num"><b>11,000,000</b></td><td>공급가액 10,000,000 + 부가세 1,000,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">모든 숫자는 가상 값</p>
     </div>
-
-    <h3>② 매출내역 — 판매수수료를 빼면 정산대상액 9,900,000원</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>단계</th><th class="num">금액</th><th>설명</th></tr></thead>
-        <tbody>
-          <tr><td>매출금액(A)</td><td class="num">11,000,000</td><td>판매자 할인쿠폰 0원 가정</td></tr>
-          <tr><td>− 판매수수료(B)</td><td class="num">1,100,000</td><td>공급가액 1,000,000 + 부가세 100,000 (10% 가정)</td></tr>
-          <tr><td><b>정산대상액(C)</b></td><td class="num"><b>9,900,000</b></td><td>매출은 그대로, 수수료만 정산에서 빠짐</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 34</span> ② 매출내역 — 판매수수료를 빼면 정산대상액 9,900,000원</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:28%"><col style="width:22%"><col style="width:50%"></colgroup>
+          <thead><tr><th>단계</th><th class="num">금액</th><th>설명</th></tr></thead>
+          <tbody>
+            <tr><td><b>매출금액(A)</b></td><td class="num">11,000,000</td><td>판매자 할인쿠폰 0원 가정</td></tr>
+            <tr><td><b>− 판매수수료(B)</b></td><td class="num">1,100,000</td><td>공급가액 1,000,000 + 부가세 100,000(10% 가정)</td></tr>
+            <tr><td><b>정산대상액(C)</b></td><td class="num"><b>9,900,000</b></td><td>매출은 그대로, 수수료만 정산에서 빠짐</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">모든 숫자는 가상 값</p>
     </div>
-
-    <h3>③ 회차 — 70%와 30%, 들어온 금액은 6,785,000 + 2,615,000</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>회차</th><th class="num">지급액 → 공제</th><th class="num">통장</th></tr></thead>
-        <tbody>
-          <tr><td>주정산 70%</td><td class="num">6,930,000<br><span class="small">− 전주채권 145,000</span></td><td class="num"><b>6,785,000</b></td></tr>
-          <tr><td>최종액 30%</td><td class="num">2,970,000<br><span class="small">− 이용료 55,000 − 정산차감 300,000</span></td><td class="num"><b>2,615,000</b></td></tr>
-          <tr><td><b>합계</b></td><td class="num"><b>9,900,000 − 500,000</b></td><td class="num"><b>9,400,000</b></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 35</span> ③ 회차 — 70%와 30%, 들어온 금액은 6,785,000 + 2,615,000</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:18%"><col style="width:54%"><col style="width:28%"></colgroup>
+          <thead><tr><th>회차</th><th>지급액 → 공제</th><th class="num">통장</th></tr></thead>
+          <tbody>
+            <tr><td><b>주정산 70%</b></td><td>6,930,000 − 전주채권 145,000</td><td class="num"><b>6,785,000</b></td></tr>
+            <tr><td><b>최종액 30%</b></td><td>2,970,000 − 이용료 55,000 − 정산차감 300,000</td><td class="num"><b>2,615,000</b></td></tr>
+            <tr><td><b>합계</b></td><td>9,900,000 − 500,000</td><td class="num"><b>9,400,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">신고 매출 − 통장 합계 = <b>1,600,000원</b> = 판매수수료 1,100,000 + 공제 500,000. 이 1,600,000원은 사라진 돈이 아니라 수수료(비용·매입)와 공제(보상·회수)입니다. 이번 주 통장만 보면 11,000,000 − 6,785,000 = <b>4,215,000원</b>이 비는데, 그 안에 유보 2,970,000원(나중에 들어옴)이 들어 있습니다.</p>
+      <p class="cap">모든 숫자는 가상 값</p>
     </div>
-    <p class="small">
-      신고 매출 − 통장 합계 = <b>1,600,000원</b> = 판매수수료 1,100,000 + 공제 500,000. 이 1,600,000원은 <b>사라진 돈이 아니라</b>
-      수수료(비용·매입)와 공제(보상·회수)입니다. 이번 주 통장만 보면 <b>11,000,000 − 6,785,000 = 4,215,000원</b>이 비는데,
-      그 안에 <b>유보 2,970,000원</b>(나중에 들어옴)이 들어 있습니다.
-    </p>
-
-    <h3>④ 수수료 세금계산서(11월분) — 1,155,000원</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>발행 내용</th><th class="num">공급가액</th><th class="num">부가세</th><th class="num">합계</th></tr></thead>
-        <tbody>
-          <tr><td>판매수수료</td><td class="num">1,000,000</td><td class="num">100,000</td><td class="num">1,100,000</td></tr>
-          <tr><td>판매자서비스이용료</td><td class="num">50,000</td><td class="num">5,000</td><td class="num">55,000</td></tr>
-          <tr><td><b>합계(쿠팡 주식회사 발행)</b></td><td class="num"><b>1,050,000</b></td><td class="num"><b>105,000</b></td><td class="num"><b>1,155,000</b></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 36</span> ④ 수수료 세금계산서(11월분) — 1,155,000원</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:40%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup>
+          <thead><tr><th>발행 내용</th><th class="num">공급가액</th><th class="num">부가세</th><th class="num">합계</th></tr></thead>
+          <tbody>
+            <tr><td>판매수수료</td><td class="num">1,000,000</td><td class="num">100,000</td><td class="num">1,100,000</td></tr>
+            <tr><td>판매자서비스이용료</td><td class="num">50,000</td><td class="num">5,000</td><td class="num">55,000</td></tr>
+            <tr><td><b>합계(쿠팡 주식회사 발행)</b></td><td class="num"><b>1,050,000</b></td><td class="num"><b>105,000</b></td><td class="num"><b>1,155,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">이 금액은 <b>정산에서 빠진 수수료류(1,100,000 + 55,000)와 정확히 같습니다.</b> 계산서는 “매출 자료”가 아니라 정산에서 빠진 수수료의 검증값입니다. 매입세액 105,000원을 빼면 이 달 납부세액은 <b>1,000,000 − 105,000 = 895,000원</b>입니다(다른 매입·공제가 없을 때).</p>
+      <p class="cap">모든 숫자는 가상 값</p>
     </div>
-    <p class="small">
-      이 금액은 <b>정산에서 빠진 수수료류(1,100,000 + 55,000)와 정확히 같습니다.</b> 그래서 계산서는 “매출 자료”가 아니라
-      <b>정산에서 빠진 수수료의 검증값</b>입니다. 매입세액 105,000원을 빼면 이 달 납부세액은
-      <b>1,000,000 − 105,000 = 895,000원</b>입니다(다른 매입·공제가 없을 때).
-    </p>
-
-    <h3>⑤ 홈택스 카드·현금영수증(11월) — 9,830,000원</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>단계</th><th class="num">금액</th><th>설명</th></tr></thead>
-        <tbody>
-          <tr><td>신고 매출 중 카드+현금</td><td class="num">9,900,000</td><td>8,250,000 + 1,650,000</td></tr>
-          <tr><td>− 10월 결제·11월 확정</td><td class="num">250,000</td><td>결제일 기준이면 10월 자료에 잡힘</td></tr>
-          <tr><td>+ 11월 결제·12월 확정</td><td class="num">180,000</td><td>결제일 기준이면 11월 자료에 잡힘</td></tr>
-          <tr><td><b>홈택스 카드·현금영수증</b></td><td class="num"><b>9,830,000</b></td><td>기타 1,100,000은 이 자료에 없음</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 37</span> ⑤ 홈택스 카드·현금영수증(11월) — 9,830,000원</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:34%"><col style="width:22%"><col style="width:44%"></colgroup>
+          <thead><tr><th>단계</th><th class="num">금액</th><th>설명</th></tr></thead>
+          <tbody>
+            <tr><td>신고 매출 중 카드+현금</td><td class="num">9,900,000</td><td>8,250,000 + 1,650,000</td></tr>
+            <tr><td>− 10월 결제·11월 확정</td><td class="num">250,000</td><td>결제일 기준이면 10월 자료에 잡힘</td></tr>
+            <tr><td>+ 11월 결제·12월 확정</td><td class="num">180,000</td><td>결제일 기준이면 11월 자료에 잡힘</td></tr>
+            <tr><td><b>홈택스 카드·현금영수증</b></td><td class="num"><b>9,830,000</b></td><td>기타 1,100,000은 이 자료에 없음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">모든 숫자는 가상 값</p>
     </div>
-
-    <div class="tip">
-      <b>이 예시에서 배우는 것</b>
-      네 번의 검산이 모두 0원으로 닫힙니다 — 11,000,000 − 6,785,000 = <strong>4,215,000</strong>(수수료 1,100,000 + 전주채권 145,000 + 유보 2,970,000),
-      9,900,000 − 500,000 = <strong>9,400,000</strong>,
-      11,000,000 − 9,400,000 = <strong>1,600,000</strong>(수수료 1,100,000 + 공제 500,000),
-      11,000,000 − 9,830,000 = <strong>1,170,000</strong>(기타 1,100,000 + 경계 70,000).
-      세 숫자는 <strong>하나의 매출을 서로 다르게 자른 결과</strong>이고, 설명이 안 되는 잔액만 다음 달에 반대 부호로 사라지는지 확인하면 됩니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 38</span> 이 예시에서 배우는 것 — 네 번의 검산</div>
+      <div class="tip"><b>이 예시에서 배우는 것 — 네 번의 검산</b>네 번의 검산이 모두 0원으로 닫힙니다 — 11,000,000 − 6,785,000 = <b>4,215,000</b>(수수료 1,100,000 + 전주채권 145,000 + 유보 2,970,000) / 9,900,000 − 500,000 = <b>9,400,000</b> / 11,000,000 − 9,400,000 = <b>1,600,000</b>(수수료 1,100,000 + 공제 500,000) / 11,000,000 − 9,830,000 = <b>1,170,000</b>(기타 1,100,000 + 경계 70,000). 세 숫자는 하나의 매출을 서로 다르게 자른 결과이고, 설명이 안 되는 잔액만 다음 달에 반대 부호로 사라지는지 확인하면 됩니다.</div>
     </div>
+    <p>네 번의 검산이 모두 0원으로 닫힙니다. 납부세액은 매출세액 1,000,000 − 매입세액 105,000 = 895,000원입니다. 수수료율 10%는 가정값이므로 실제 계산서 금액은 카테고리 요율에 따라 달라집니다.</p>
 
     <h2 id="boundary">11. 12월 결산 — 연말 경계에서 어긋나는 자리 7곳</h2>
-    <p>
-      12월은 다른 달보다 어긋나는 자리가 많습니다. 신고 직전에 이 일곱 줄만 확인해도 대부분의 질문이 끝납니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>자리</th><th>무엇이 어긋나나</th><th>확인</th></tr></thead>
-        <tbody>
-          <tr><td>12월 말 결제 → 1월 구매확정</td><td>2기 신고에서 빠지고 다음 기간 자료로 넘어감</td><td>주문번호 목록으로 남겨 두기</td></tr>
-          <tr><td>11월 결제 → 12월 확정</td><td>12월 신고에 <b>더</b> 잡힘</td><td>경계 주문이 양방향으로 있는지 함께 보기</td></tr>
-          <tr><td>12월분 수수료 계산서</td><td>2027년 1월 초(익월 5영업일)에 발행 → 신고 직전에 확인</td><td>매입 세금계산서에서 12월분 유무</td></tr>
-          <tr><td>구매확정 후 취소</td><td>취소일이 1월이면 다음 기간·다음 회차에서 차감</td><td>정산차감·전주채권 상세</td></tr>
-          <tr><td>로켓그로스 역발행 계산서</td><td>승인하지 않으면 신고에 반영되지 않을 수 있음</td><td>윙 승인 요청 알림·매입 세금계산서</td></tr>
-          <tr><td>연말 쿠폰·프로모션 몰림</td><td>판매자 할인쿠폰이 매출금액을 깎아 신고 금액이 작아 보임</td><td>매출내역의 판매자 할인쿠폰 칸</td></tr>
-          <tr><td>판매대행자료 제출 시점</td><td>4분기 자료가 다음 해 1월 15일까지 제출 → 홈택스에 늦게 보임</td><td>“자료가 없다”와 “매출이 없다”를 구분</td></tr>
-        </tbody>
-      </table>
+    <p>12월은 다른 달보다 어긋나는 자리가 많습니다. 신고 직전에 이 일곱 줄만 확인해도 대부분의 질문이 끝납니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 39</span> 12월 결산 — 연말 경계에서 어긋나는 자리 7곳</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:44%"><col style="width:34%"></colgroup>
+          <thead><tr><th>자리</th><th>무엇이 어긋나나</th><th>확인</th></tr></thead>
+          <tbody>
+            <tr><td><b>12월 말 결제 → 1월 구매확정</b></td><td>2기 신고에서 빠지고 다음 기간 자료로 넘어감</td><td>주문번호 목록으로 남겨 두기</td></tr>
+            <tr><td><b>11월 결제 → 12월 확정</b></td><td>12월 신고에 더 잡힘</td><td>경계 주문이 양방향으로 있는지 함께 보기</td></tr>
+            <tr><td><b>12월분 수수료 계산서</b></td><td>2027년 1월 초(익월 5영업일)에 발행 → 신고 직전에 확인</td><td>매입 세금계산서에서 12월분 유무</td></tr>
+            <tr><td><b>구매확정 후 취소</b></td><td>취소일이 1월이면 다음 기간·다음 회차에서 차감</td><td>정산차감·전주채권 상세</td></tr>
+            <tr><td><b>로켓그로스 역발행 계산서</b></td><td>승인하지 않으면 신고에 반영되지 않을 수 있음</td><td>윙 승인 요청 알림·매입 세금계산서</td></tr>
+            <tr><td><b>연말 쿠폰·프로모션 몰림</b></td><td>판매자 할인쿠폰이 매출금액을 깎아 신고 금액이 작아 보임</td><td>매출내역의 판매자 할인쿠폰 칸</td></tr>
+            <tr><td><b>판매대행자료 제출 시점</b></td><td>4분기 자료가 다음 해 1월 15일까지 제출 → 홈택스에 늦게 보임</td><td>“자료가 없다”와 “매출이 없다”를 구분</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-
-        <p class="small">
-      12월 말 결제·1월 구매확정 주문의 귀속과 쿠팡 주정산 70%·30% 유보가 과세기간을 바꾸지 않는다는 점, 홈택스와 판매자센터가 연말에 어긋나는 3가지 이유·확인법은 <a href="/guides/seller-year-end-order-vat-cutoff.html" data-goatcounter-click="guide-coupang-vat/year-end-vat" data-goatcounter-title="12월 주문·1월 정산 부가세 귀속시기 총정리 — 스마트스토어·쿠팡·배달앱 1월 25일 신고 기준">12월 주문·1월 정산 부가세 귀속시기 총정리</a>에 정리해 두었습니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 40</span> 12월 말 결제·1월 구매확정 주문의 귀속</div>
+      <p class="small">12월 말 결제·1월 구매확정 주문의 귀속과 쿠팡 주정산 70%·30% 유보가 과세기간을 바꾸지 않는다는 점, 홈택스와 판매자센터가 연말에 어긋나는 3가지 이유·확인법은 <a href="/guides/seller-year-end-order-vat-cutoff.html" data-goatcounter-click="guide-coupang-vat/year-end-vat" data-goatcounter-title="12월 주문·1월 정산 부가세 귀속시기 총정리 — 스마트스토어·쿠팡·배달앱 1월 25일 신고 기준">12월 주문·1월 정산 부가세 귀속시기 총정리</a>에 정리해 두었습니다.</p>
+    </div>
+    <p>12월 말 결제·1월 구매확정 주문은 2기 신고에서 빠집니다. 반대로 11월 결제·12월 확정 주문은 12월 신고에 더 잡힙니다. 로켓그로스 역발행 계산서는 승인하지 않으면 신고에 반영되지 않을 수 있으니 승인 요청 알림을 확인하세요.</p>
 
     <h2 id="mistake">12. 자주 하는 실수 6가지</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>실수</th><th>결과</th><th>바로잡는 법</th></tr></thead>
-        <tbody>
-          <tr><td>통장 입금액을 매출로 신고</td><td>수수료만큼 매출 누락 + 30% 유보까지 빠짐</td><td>부가세 신고내역(매출인식 기준)으로 신고</td></tr>
-          <tr><td>정산금으로 매출 잡고 수수료도 공제</td><td>같은 수수료를 두 번 뺌</td><td>매출은 총액, 수수료는 매입으로 한 번만</td></tr>
-          <tr><td>결제일로 기간 조회해 대조</td><td>영원히 안 맞음</td><td>부가세 신고내역을 <b>매출인식월</b>로 조회</td></tr>
-          <tr><td>판매 열만 합계(환불 빼지 않음)</td><td>매출 과다 → 부가세 더 냄</td><td>결제수단별 <b>판매 − 환불</b> 순액으로</td></tr>
-          <tr><td>카드 조회 + 부가세 신고내역 합산</td><td>같은 주문이 두 번</td><td>신고는 한 자료, 나머지는 대조용</td></tr>
-          <tr><td>수수료 계산서를 입금액과 1:1 대조</td><td>몇백 원 차이를 계속 쫓음</td><td>계산서는 월 기준, 통장은 회차 기준임을 기억</td></tr>
-        </tbody>
-      </table>
+    <p>여섯 가지는 대부분 ‘정산금을 매출로 봤기 때문에’ 생깁니다. 표의 왼쪽부터 확인하세요.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 41</span> 자주 하는 실수 6가지</div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>① 통장 입금액을 매출로 신고 → 결과: 수수료만큼 매출 누락 + 30% 유보까지 빠짐</div><div class="o"><span class="mk">✓</span>부가세 신고내역(매출인식 기준)으로 신고</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>② 정산금으로 매출 잡고 수수료도 공제 → 같은 수수료를 두 번 뺌</div><div class="o"><span class="mk">✓</span>매출은 총액, 수수료는 매입으로 한 번만</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>③ 결제일로 기간 조회해 대조 → 영원히 안 맞음</div><div class="o"><span class="mk">✓</span>부가세 신고내역을 매출인식월로 조회</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>④ 판매 열만 합계(환불 빼지 않음) → 매출 과다 → 부가세 더 냄</div><div class="o"><span class="mk">✓</span>결제수단별 판매 − 환불 순액으로</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑤ 카드 조회 + 부가세 신고내역 합산 → 같은 주문이 두 번</div><div class="o"><span class="mk">✓</span>신고는 한 자료, 나머지는 대조용</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑥ 수수료 계산서를 입금액과 1:1 대조 → 몇백 원 차이를 계속 쫓음</div><div class="o"><span class="mk">✓</span>계산서는 월 기준, 통장은 회차 기준임을 기억</div></div>
     </div>
+    <p>매출은 총액(판매 − 환불), 수수료는 매입으로 한 번만 — 이 두 문장이면 대부분 피할 수 있습니다.</p>
 
-    <h2 id="free">13. 오늘 10분 — 무료로 확인하는 순서</h2>
+
+<h2 id="free">13. 오늘 10분 — 무료로 확인하는 순서</h2>
     <p>
       아래 도구는 <b>파일을 서버로 보내지 않고</b> 브라우저 안에서만 계산하는 무료 체험과,
       파일 앞 10줄로 결과 1쪽을 받아 보는 무료 대조입니다. 신고서 작성·세무 판단은 하지 않습니다.
@@ -874,56 +844,41 @@ I2 = IF(ABS(H2)&lt;=10, "", "확인")   ← 반올림 10원 이하는 통과
         <b>부가세 신고서 작성·세무 판단을 대신하지 않습니다.</b> 신고서 작성과 공제 판단은 세무대리인·관할 세무서에 확인하세요.
       </p>
     </div>
-
-    <h2 id="faq">14. 자주 묻는 질문</h2>
+    <h2 id="faq">자주 묻는 질문</h2>
     <details>
       <summary>쿠팡 부가세 신고를 정산 입금액으로 하면 왜 안 되나요?</summary>
-      <p>정산 입금액은 판매수수료와 공제가 빠진 뒤 금액이고, 주정산이면 30%가 아직 들어오지도 않았습니다. 그 금액으로 신고하면 수수료만큼 매출이 작아지고, 동시에 수수료 세금계산서로 매입세액까지 공제받아 같은 수수료가 두 번 빠집니다. 쿠팡 윙 도움말도 매출내역의 판매금액 총계가 부가세 신고 시 매출 총액(부가세 포함)이 된다고 안내합니다. 신고는 부가세 신고내역의 매출로 잡고, 통장은 대조용으로만 씁니다.</p>
+      <p>정산 입금액은 판매수수료와 공제가 빠진 뒤 금액이고, 주정산이면 30%가 아직 들어오지도 않았습니다. 그 금액으로 신고하면 수수료만큼 매출이 작아지고, 동시에 수수료 세금계산서로 매입세액까지 공제받아 같은 수수료가 두 번 빠집니다. 쿠팡 윙 도움말도 매출내역의 판매금액 총계가 부가세 신고 시 매출 총액(부가세 포함)이 된다고 안내합니다. 신고는 부가세 신고내역의 매출로 잡고, 통장은 대조용으로만 씁니다. <a href="#three">→ 1·4절</a></p>
     </details>
     <details>
       <summary>쿠팡 부가세 신고내역은 윙 어디서 보나요?</summary>
-      <p>쿠팡 윙의 정산 &gt; 부가세 신고내역입니다. 조회 기간을 과세기간으로 잡고 검색한 뒤 매출인식월별로 내려받고, 같은 화면의 정산관리 엑셀 다운로드에서 파일을 받습니다. 지난달 자료는 매월 5영업일 이후에 올라오고, 일반과세자는 1기 1~6월과 2기 7~12월, 간이과세자는 1~12월로 조회합니다. 메뉴 이름은 개편으로 바뀔 수 있으니 윙 검색창에 부가세를 넣어 찾으세요.</p>
-    </details>
-    <details>
-      <summary>부가세 신고내역 금액과 통장 입금액이 다른 이유는 무엇인가요?</summary>
-      <p>네 갈래입니다. 기준일이 매출인식일과 지급예정일로 다르고, 판매수수료에 붙은 부가세가 정산에서 빠지고, 주정산이면 30%가 유보로 남고, 판매자 부담 할인과 배송비 수수료와 반품 차감이 섞입니다. 이 글의 4가지 표 순서로 하나씩 지우면 남는 차이는 대개 0원이 됩니다. 차액이 남는 줄은 주문번호와 함께 남겨 두면 다음 달에 반대 부호로 사라지는지 확인할 수 있습니다.</p>
+      <p>쿠팡 윙의 정산 > 부가세 신고내역입니다. 조회 기간을 과세기간으로 잡고 검색한 뒤 매출인식월별로 내려받고, 같은 화면의 정산관리 엑셀 다운로드에서 파일을 받습니다. 지난달 자료는 매월 5영업일 이후에 올라오고, 일반과세자는 1기 1~6월과 2기 7~12월, 간이과세자는 1~12월로 조회합니다. 메뉴 이름은 개편으로 바뀔 수 있으니 윙 검색창에 부가세를 넣어 찾으세요. <a href="#where">→ 7절</a></p>
     </details>
     <details>
       <summary>쿠팡 수수료 세금계산서는 어디서 받나요?</summary>
-      <p>윙의 정산 &gt; 매입 세금계산서에서 월별로 조회합니다. 금액은 판매수수료와 판매자서비스이용료이고, 해당 월 매출 기준으로 익월 5영업일 이내에 쿠팡 주식회사가 발행하며 홈택스 전자세금계산서로도 넘어옵니다. 광고비는 별도 계산서로 발행되고, 로켓그로스는 판매수수료는 쿠팡 주식회사, 입출고와 보관과 배송비는 쿠팡풀필먼트서비스(유)가 각각 발행합니다. 윙에서 받은 내역과 홈택스 매입 내역을 같은 달로 맞춰 확인하세요.</p>
-    </details>
-    <details>
-      <summary>수수료 세금계산서 금액과 정산에서 빠진 수수료가 조금 다릅니다.</summary>
-      <p>쿠팡 안내에 따르면 정산현황의 요금은 건별로 부가세를 설정한 금액이고, 매입 세금계산서는 전체 발생금액을 합산한 뒤 부가세를 설정하므로 단수 차이가 날 수 있습니다. 정산은 회차 기준, 계산서는 월 기준으로 묶이므로 지급 후 취소나 반품이 있으면 그 달에 맞지 않습니다. 몇백 원 수준이면 단수 차이로 보고, 금액이 크면 취소와 반품 처리일, 계산서의 마이너스 줄을 먼저 확인하세요.</p>
-    </details>
-    <details>
-      <summary>매출자료와 홈택스 금액이 다릅니다. 어느 쪽으로 신고하나요?</summary>
-      <p>윙 자료는 매출인식(구매확정 또는 배송완료+7일) 기준, 국세청 전송자료는 결제 기준이라 원래 같지 않습니다. 윙 화면에도 현금영수증 발행내역이 매출인식 기준이라 국세청 전송자료와는 다르다는 안내가 붙어 있습니다. 한쪽 기준을 정해 매 신고 같은 기준으로 쓰는 것이 핵심이고, 판단이 어려우면 세무대리인과 관할 세무서에 확인하세요. 두 자료를 더하면 같은 주문이 두 번 잡힙니다.</p>
+      <p>윙의 정산 > 매입 세금계산서에서 월별로 조회합니다. 금액은 판매수수료와 판매자서비스이용료이고, 해당 월 매출 기준으로 익월 5영업일 이내에 쿠팡 주식회사가 발행하며 홈택스 전자세금계산서로도 넘어옵니다. 광고비는 별도 계산서로 발행되고, 로켓그로스는 판매수수료는 쿠팡 주식회사, 입출고와 보관과 배송비는 쿠팡풀필먼트서비스(유)가 각각 발행합니다. 윙에서 받은 내역과 홈택스 매입 내역을 같은 달로 맞춰 확인하세요. <a href="#fee">→ 4·7절</a></p>
     </details>
     <details>
       <summary>판매자 할인쿠폰과 쿠팡 지원 할인은 어떻게 다른가요?</summary>
-      <p>판매자 부담 할인은 공급가액에서 빼는 에누리에 해당해 매출금액에서 차감되고, 윙 매출내역에도 판매자 할인쿠폰 칸이 따로 있습니다. 쿠팡이 자기 예산으로 지원하는 할인은 2차 정리에서 원칙적으로 과세표준에 포함된다고 보지만, 조회 API의 매출금액은 이미 판매액에서 쿠팡지원할인을 뺀 값으로 정의돼 있어 화면값과 세무 원칙이 그대로 겹치지 않습니다. 쿠팡 지원 할인 건이 있는 달은 차이를 단정하지 말고 세무대리인에게 확인하세요.</p>
+      <p>판매자 부담 할인은 공급가액에서 빼는 에누리에 해당해 매출금액에서 차감되고, 윙 매출내역에도 판매자 할인쿠폰 칸이 따로 있습니다. 쿠팡이 자기 예산으로 지원하는 할인은 2차 정리에서 원칙적으로 과세표준에 포함된다고 보지만, 조회 API의 매출금액은 이미 판매액에서 쿠팡지원할인을 뺀 값으로 정의돼 있어 화면값과 세무 원칙이 그대로 겹치지 않습니다. 쿠팡 지원 할인 건이 있는 달은 차이를 단정하지 말고 세무대리인에게 확인하세요. <a href="#coupon">→ 6절</a></p>
     </details>
     <details>
       <summary>로켓그로스 물류비와 보관비도 매입세액 공제가 되나요?</summary>
-      <p>네, 사업 관련 비용이고 적격 증빙을 받았다면 공제 대상입니다. 로켓그로스는 정산 &gt; 부가세 신고내역에서 로켓그로스 부가세 신고내역을 따로 받고, 계산서는 판매수수료(쿠팡 주식회사)와 입출고·보관·배송비(쿠팡풀필먼트서비스(유))로 나뉘어 익월 5영업일 이내에 발행됩니다. 기존 로켓그로스 상품은 역발행 계산서를 판매자가 승인해야 하므로, 승인하지 않은 건이 남아 있으면 신고 전에 처리하세요. 간이과세자는 공제 방식이 다릅니다.</p>
+      <p>네, 사업 관련 비용이고 적격 증빙을 받았다면 공제 대상입니다. 로켓그로스는 정산 > 부가세 신고내역에서 로켓그로스 부가세 신고내역을 따로 받고, 계산서는 판매수수료(쿠팡 주식회사)와 입출고·보관·배송비(쿠팡풀필먼트서비스(유))로 나뉘어 익월 5영업일 이내에 발행됩니다. 기존 로켓그로스 상품은 역발행 계산서를 판매자가 승인해야 하므로, 승인하지 않은 건이 남아 있으면 신고 전에 처리하세요. 간이과세자는 공제 방식이 다릅니다. <a href="#coupon">→ 6·4절</a></p>
     </details>
     <details>
       <summary>12월에 팔았는데 1월 구매확정이면 어느 신고에 들어가나요?</summary>
-      <p>윙 자료는 매출인식일(구매확정 또는 배송완료+7일)로 잘리므로 12월 말 결제하고 1월에 확정된 주문은 1월 자료로 넘어가 2026년 2기 신고(2027년 1월 25일)에는 잡히지 않습니다. 반대로 11월 결제하고 12월에 확정된 주문은 12월 신고에 더 잡힙니다. 실제 귀속은 공급시기와 자료 일관성을 함께 보고 정하며, 경계에 걸친 주문은 주문번호 목록으로 남겨 두는 편이 안전합니다.</p>
+      <p>윙 자료는 매출인식일(구매확정 또는 배송완료+7일)로 잘리므로 12월 말 결제하고 1월에 확정된 주문은 1월 자료로 넘어가 2026년 2기 신고(2027년 1월 25일)에는 잡히지 않습니다. 반대로 11월 결제하고 12월에 확정된 주문은 12월 신고에 더 잡힙니다. 실제 귀속은 공급시기와 자료 일관성을 함께 보고 정하며, 경계에 걸친 주문은 주문번호 목록으로 남겨 두는 편이 안전합니다. <a href="#boundary-year">→ 2-1·11절</a></p>
     </details>
-    <details>
-      <summary>광고비 세금계산서도 매입세액 공제 대상인가요?</summary>
-      <p>쿠팡 광고비는 후불제로 정산 금액에서 자동 차감되고, 익월 영업일 기준 7일 이내에 세금계산서가 발행되며 발행 3일 후부터 지급 예정액에서 차감됩니다. 계산서를 받았다면 매입세액 공제 대상이므로 매입 세금계산서 메뉴나 홈택스에서 월별로 확인해 챙기세요. 같은 광고비를 사업용 카드 사용내역으로도 올리면 이중 공제가 되니 한쪽만 반영합니다.</p>
-    </details>
+    <p class="small" style="margin-top:14px">이 글은 법률·세무·행정 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-17에 확인한 공개 문서·법령을 정리한 것이고, 모든 금액·예시는 가상입니다. 신고 전 세무대리인·관할 세무서에 확인하세요.</p>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
+    <details class="srcbox"><summary>근거 자료·공개 문서 보기 (2026-12-17 확인)</summary>
+<ul class="small">
       <li>쿠팡 마켓플레이스 정보센터 — 「쿠팡 정산 완전 정복」(주 정산 70% 지급·30% 보관 후 월 합산 지급, 월 정산 100%·말일부터 15영업일 후): <a href="https://marketplace.coupang.com/information-center/salesnews4-20250729" rel="nofollow noopener" target="_blank">정보센터</a></li>
       <li>쿠팡 Open API — 「매출내역 조회」(매출인식일 = 구매확정 또는 배송완료+7일, saleAmount = 판매액 − 쿠팡지원할인, serviceFee·serviceFeeVat, settlementAmount = 매출금액 − (이용료+부가세), 배송비 수수료·부가세, 지급예정일·유보액 지급 예정일): <a href="https://developers.coupang.com/ko/api/settlement/sales-detail-query" rel="nofollow noopener" target="_blank">developers.coupang.com</a> · <a href="https://developers-v1.coupangcorp.com/hc/ko/articles/360033922413-%EB%A7%A4%EC%B6%9C%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C" rel="nofollow noopener" target="_blank">개발자 문서</a></li>
       <li>쿠팡 Open API — 「지급내역조회」(최종지급액 = 지급액 + 보류(해제)금액 − (판매자서비스이용료·정산차감·전주채권 등), 주정산 30% 유보금액): <a href="https://developers-v1.coupangcorp.com/hc/ko/articles/360034152213-%EC%A7%80%EA%B8%89%EB%82%B4%EC%97%AD%EC%A1%B0%ED%9A%8C" rel="nofollow noopener" target="_blank">지급내역조회</a></li>
       <li>Coupang Ads — 광고비 정산 보고서(정산 금액 자동 차감 후불제, 익월 영업일 7일 이내 세금계산서, 발행 3일 후 차감): <a href="https://ads.coupang.com/analysis/02" rel="nofollow noopener" target="_blank">광고비 정산</a></li>
-      <li>국가법령정보센터 — 부가가치세법(제29조 공급가액·에누리, 제75조 판매·결제 대행 명세 제출): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">law.go.kr 부가가치세법</a></li>
+      <li>국가법령정보센터 — 부가가치세법(시행 2026-01-02, 법률 제21065호 — 제29조 공급가액·에누리, 제75조 판매·결제 대행 명세 제출): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">law.go.kr 부가가치세법</a></li>
       <li>국세청 — 부가가치세 신고납부기한(2026년 2기 확정신고 2027-01-25): <a href="https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7694&amp;mi=2273" rel="nofollow noopener" target="_blank">nts.go.kr</a></li>
       <li>참고(2차 정리·화면 실측) — 윙 도움말 인쇄본 기준 정산 공식·회차별 공제·매입 세금계산서 구성·국세청과의 차이: <a href="https://silmupack.com/%EC%BF%A0%ED%8C%A1-%EC%A0%95%EC%82%B0-%EB%8C%80%EC%A1%B0/" rel="nofollow noopener" target="_blank">실무팩 쿠팡 정산 대조</a></li>
       <li>참고(2차) — 윙 부가세 신고내역·매출내역 조회 경로: <a href="https://bigmindtax.com/bigmindtax-customer-guide/salesdetails-vat-reporting-2/" rel="nofollow noopener" target="_blank">큰마음세무회계</a>, <a href="https://silverbin2024.mycafe24.com/smartstore-coupang-fee-settlement-vat-2026/" rel="nofollow noopener" target="_blank">실버빈</a></li>
@@ -932,6 +887,7 @@ I2 = IF(ABS(H2)&lt;=10, "", "확인")   ← 반올림 10원 이하는 통과
       <li>참고(2차·화면 문구) — 윙 부가세 신고내역의 현금영수증 칸 안내(“매출인식 기준으로 국세청 전송자료(결제기준)과는 다릅니다”): <a href="https://www.findsemusa.com/service/consult/consultView.do?qidx=25237" rel="nofollow noopener" target="_blank">찾아줘세무사 질문</a></li>
       <li>참고(2차) — 판매대행자료 제출 의무·홈택스에 안 보이는 이유·판매−환불 순액: <a href="https://www.taxnet.co.kr/contents/taxnetpost/post-detail?gubunCode=TP0020&amp;id=4752" rel="nofollow noopener" target="_blank">택스넷</a>, 쿠팡 지원 할인 과세표준: <a href="https://tax103.com/target/ecommerce/coupang" rel="nofollow noopener" target="_blank">일공삼택스</a></li>
     </ul>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -953,7 +909,7 @@ I2 = IF(ABS(H2)&lt;=10, "", "확인")   ← 반올림 10원 이하는 통과
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
