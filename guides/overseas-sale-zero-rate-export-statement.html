@@ -36,6 +36,11 @@ br.m{display:none}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
 table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
@@ -47,6 +52,91 @@ pre{white-space:pre-wrap;word-break:break-word}
   .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
   .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
   .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
 }
 </style>
 <script type="application/ld+json">
@@ -123,74 +213,10 @@ pre{white-space:pre-wrap;word-break:break-word}
         },
         {
           "@type": "Question",
-          "name": "EMS로 보냈는데 소포수령증이 없으면 어떻게 하나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "법정 서류를 낼 수 없는 부득이한 사유에 해당하면 외화획득명세서에 외화획득 내역을 입증하는 증빙을 붙여 냅니다(시행령 제101조 제1항 단서, 「부가가치세 영세율 적용에 관한 규정」). 거래처에 소포수령증을 요청하는 것이 우선이고, 없으면 세무서·세무사와 먼저 상의하세요."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "첨부서류를 빠뜨리면 어떻게 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "첨부하지 않은 부분은 예정·확정신고로 보지 않습니다(부가가치세법 제56조 제2항). 그 부분은 영세율 과세표준의 0.5% 가산세가 붙습니다(무신고 시 국세기본법 제47조의2 제2항 제2호, 과소신고 시 제47조의3 제2항 제2호). 영세율 과세표준 1억 원이면 500,000원입니다. 매출이 영세율 대상임이 확인되면 영세율 자체는 적용됩니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "아마존·쇼피 수수료와 FBA 비용은 부가세 공제를 받을 수 있나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "아닙니다. 국외 사업자는 국내 세금계산서를 발급하지 않아 매입세액 공제 대상이 아닙니다. 종합소득세(법인세) 필요경비로만 인정됩니다. 해외 플랫폼 수수료에 대한 부가세 대리납부 의무도 과세사업에 쓰는 용역이면 원칙적으로 없습니다(부가가치세법 제52조 제1항)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "구매대행을 하는데 물품대금을 영세율로 신고해도 되나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "단순 구매대행(고객을 대신해 사 주고 수수료만 받음)은 물품 수출 영세율이 아니라 수수료가 과세표준이고 일반세율(10%)입니다(국세청 사전-2020-법령해석부가-0923, 심사-부가-2014-0174). 다만 고객을 대신한 것이 아니라 자기 책임과 계산으로 상품을 매입해 국외로 반출했다면 판매대금에 영세율을 적용할 수 있습니다(서면-2022-부가-2839). 어느 쪽인지는 실질로 판단합니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "수출신고를 안 하고 국제특송(DHL·FedEx·UPS)으로만 보냈어요.",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "수출신고·목록통관·소포우편이 아닌 특송은 외화획득명세서에 외화획득을 입증하는 서류를 붙이는 방법이 있습니다(집행기준 56-101-1, 서면-2019-부가-4820). 다만 다음 수출부터는 수출신고나 목록통관 간편적용으로 증빙을 갖추는 것이 안전합니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "간이수출신고와 목록통관의 금액 기준은요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "관세청 「수출 및 반송통관에 관한 고시」(관세청 고시 제2025-73호, 2026-06-26 시행분) 기준으로 간이수출신고는 FOB 500만 원 이하, 목록통관은 FOB 200만 원 이하(환급대상 아닌 물품 등)입니다. 금액 기준은 개정되어 왔으니 배포 시점 관세청 공지를 확인하세요."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "간이과세자도 영세율 신고를 하나요? 환급은 받나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "영세율 매출이 있으면 간이과세자도 영세율 매출명세서와 첨부서류를 붙여 신고합니다. 다만 간이과세자는 공제액이 납부세액을 넘는 부분을 없는 것으로 보므로(부가가치세법 제63조 제6항) 일반과세자 같은 매입세액 환급은 없습니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "수출실적명세서는 어디서 받나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "국세청 홈택스 부가가치세 신고의 부속서류 작성 화면에서 작성·제출하고, 서식은 부가가치세법 시행규칙 별지 제40호서식(1)·(2)(수출실적명세서 갑·을)입니다. 기초 자료는 UNI-PASS 수출신고필증(수출신고번호·선적일·결제금액·통화)과 선적일 기준환율입니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "이 글은 세무·관세 자문인가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "아닙니다. 2026-12-19에 확인한 공개 법령·관세청·국세청 안내를 정리한 것이고, 달러·환율·금액은 전부 가상입니다. 실제 신고는 세무대리인·관세사와 세무서(126)·관세청(125)에 확인하세요."
           }
         }
       ]
@@ -198,9 +224,23 @@ pre{white-space:pre-wrap;word-break:break-word}
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://no-office-work.github.io/"},
-        {"@type": "ListItem", "position": 2, "name": "실전 가이드", "item": "https://no-office-work.github.io/guides/"},
-        {"@type": "ListItem", "position": 3, "name": "해외 판매 영세율·수출실적명세서(54편)"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://no-office-work.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 가이드",
+          "item": "https://no-office-work.github.io/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "해외 판매 영세율·수출실적명세서(54편)"
+        }
       ]
     }
   ]
@@ -222,20 +262,18 @@ pre{white-space:pre-wrap;word-break:break-word}
   </div>
 </nav>
 
+
 <header class="hero">
   <div class="wrap">
     <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>해외 판매 영세율·수출실적명세서</div>
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 셀러 부가세 영세율</div>
     <h1>해외로 팔았으면 부가세 0%가 아니라<br class="m"> '영세율 신고'입니다 — 증빙은 보낸 방법이 정합니다</h1>
     <p class="lead">
-      국내에서 물건을 사서 해외 소비자에게 보내 팔면 <b>재화의 수출</b>이라 부가세를 <b>0%</b>로 매기는 <b>영세율</b>이 적용됩니다. 그런데 "세율이 0%니까 신고도 안 해도 된다"는 아닙니다. 부가가치세법은 영세율을 적용받는 사업자가 <b>예정·확정신고서에 수출실적명세서 등 첨부서류를 붙여 신고</b>하도록 정하고, <b>첨부하지 않은 부분은 신고하지 않은 것으로 봅니다</b>. 보낸 방법에 따라 서류가 다릅니다 — <b>수출신고나 특송 목록통관은 수출실적명세서</b>, <b>우체국 소포우편·EMS는 소포수령증</b>입니다.
-      과세표준은 플랫폼이 수수료를 떼고 입금한 <b>정산금이 아니라 소비자가 결제한 판매대금 전액</b>이고, 외화는 <b>선적일의 기준환율</b>로 원화로 바꿉니다. 그리고 2024년 12월부터는 <b>목록통관으로 수출한 내역을 홈택스의 '부가세 영세율 적용 신청'으로 증빙 없이 간편하게</b> 적용받을 수 있습니다.
+      해외 소비자에게 팔면 부가세를 0%로 매기는 영세율이 적용됩니다. 하지만 0%는 자동이 아닙니다. 신고서에 영세율 과세표준을 적고 첨부서류를 붙여야 합니다. 증빙은 보낸 방법이 정하고, 과세표준은 정산금이 아니라 소비자 결제금액 전액입니다.
     </p>
     <div class="meta">
-      <span>✓ 부가가치세법 §21·§22·§24·§29·§52·§56·§63⑥, 시행령 §28⑥·§31·§59·§101, 시행규칙 §62⑩·§69, 국세기본법 §47조의2·§47조의3, 관세청 공지 202501082591 2026-12-19 확인</span>
-      <span>✓ 공급시기: 수출신고·목록통관 = 선적일 / 우체국 소포·EMS = 소포수령증 발급일</span>
-      <span>✓ 첨부서류 빠뜨리면 영세율 과세표준의 0.5% 가산세 · 신고는 1월 25일까지</span>
-      <span>✓ 목록통관 간편적용 2024년 12월~ · 간이수출신고 FOB 500만 원 이하 · 읽는 데 약 15분</span>
+      <span>✓ 부가가치세법 §21·§22·§24·§29·§52·§56·§59·§63⑥·§70 · 시행령 §28⑥·§31·§59·§101 · 시행규칙 §62⑩·§69 · 국세기본법 §47조의2·§47조의3 · 관세청 고시 제2025-73호 — 2026-12-19 확인</span>
+      <span>✓ 공급시기: 수출신고·목록통관=선적일 · 우체국 소포·EMS=소포수령증 발급일 · 첨부 누락 시 영세율 과세표준 0.5% 가산세 · 목록통관 간편적용 2024년 12월~ · 읽는 데 약 4분</span>
     </div>
   </div>
 </header>
@@ -251,325 +289,324 @@ pre{white-space:pre-wrap;word-break:break-word}
     </div>
 
     <p class="lead-in">
-      기준은 2026-12-19에 직접 열어 확인한 <b>부가가치세법</b>(제21조·제22조·제24조·제29조·제52조·제56조·제59조·제63조), <b>부가가치세법 시행령</b>(제28조·제31조·제59조·제101조), <b>시행규칙</b>(제62조·제69조, 별지 제29호·제40호서식), <b>국세기본법</b>(제47조의2·제47조의3), <b>관세청 「수출 및 반송통관에 관한 고시」</b>(관세청 고시 제2025-73호, 2026-06-26 시행분), <b>관세청 공지 202501082591</b>(2025-01-08)·보도자료(2024-07-03·2024-08-22), 국세청 답변·유권해석(서면-2019-부가-4820·서면-2022-부가-2839·서면-2016-부가-5226·사전-2020-법령해석부가-0923 등)입니다. 아래 달러·환율·금액은 설명을 위한 <b>가상 값</b>입니다. 이 글은 법률·세무·관세 자문이 아니고, 신고서 작성을 대신하지 않습니다.
+      기준은 2026-12-19에 확인한 부가가치세법·시행령·시행규칙, 국세기본법, 관세청 고시·공지·보도자료, 국세청 답변·유권해석입니다. 달러·환율·금액은 가상 값이고 법률·세무·관세 자문이 아닙니다. 자세한 근거는 아래 '확인한 공개 자료'에 있습니다.
     </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 해외 판매 영세율, 4개 숫자</div>
+      <div class="vgrid v4">
+        <div class="vcard ok"><div class="vl">영세율</div><div class="vv">0% 신고</div><div class="vs">매출세액 0 · 매입세액 공제 → 환급</div></div>
+        <div class="vcard bad"><div class="vl">첨부서류 누락</div><div class="vv">0.5%</div><div class="vs">영세율 과세표준 기준 가산세</div></div>
+        <div class="vcard"><div class="vl">과세표준</div><div class="vv">100%</div><div class="vs">정산금 아님 · 소비자 결제금액 전액(현지 부가세 제외)</div></div>
+        <div class="vcard"><div class="vl">목록통관 간편적용</div><div class="vv">2024년 12월~</div><div class="vs">국세청 확인 + 홈택스 신청</div></div>
+      </div>
+      <p class="cap">가상: 아마존 미국 판매 $10,000 × 선적일 환율 1,350원 = 영세율 과세표준 13,500,000원</p>
+    </div>
 
     <div class="tip">
       <b>결론 3줄</b>
       <ul class="three">
-        <li>① <strong>영세율은 "자동 0%"가 아니라 "0%를 신고"입니다.</strong> 재화의 공급이 수출에 해당하면 영세율이 적용되고(부가가치세법 §21①), 매출세액은 0이지만 사입·포장재·광고비에 붙은 매입세액은 공제되어 환급으로 이어집니다. 다만 영세율이 적용되는 사업자는 예정·확정신고 때 <strong>영세율 매출명세서(시행규칙 별지 제29호서식)</strong>와 <strong>수출실적명세서 등 첨부서류</strong>를 붙여야 하고, 첨부하지 않은 부분은 <strong>신고로 보지 않습니다</strong>(§56②). 그 부분은 영세율 과세표준의 <strong>0.5% 가산세</strong> 대상이 됩니다(국세기본법 §47조의2②2호·§47조의3②2호).</li>
-        <li>② <strong>증빙과 공급시기는 "보낸 방법"이 정합니다.</strong> 수출신고를 했거나 특송 목록통관으로 보냈으면 <strong>수출실적명세서</strong>(시행규칙 별지 제40호서식), 우체국 소포우편·EMS로 보냈으면 우체국장이 발행한 <strong>소포수령증</strong>입니다(시행령 §101①표 제1호). 공급시기는 수출신고·목록통관이 <strong>선적일(기적일)</strong>, 소포우편은 <strong>소포수령증 발급일</strong>로 보며, 외화는 그 공급시기의 <strong>기준환율·재정환율</strong>로 환산합니다(시행령 §28⑥·§59). 2024년 12월부터는 <strong>사업자등록번호를 기재해 목록통관으로 수출한 내역이 국세청에서 확인되고 사업자가 홈택스에서 신청하면 증빙 첨부 없이 간편 적용</strong>됩니다(관세청 공지 202501082591).</li>
-        <li>③ <strong>과세표준은 정산금이 아니라 판매대금 전액, 구매대행은 다릅니다.</strong> 공급가액에는 "대금, 요금, 수수료, 그 밖에 어떤 명목이든" 공급받는 자로부터 받는 금전적 가치가 모두 들어갑니다(§29③). 아마존·쇼피 수수료와 FBA 비용을 뗀 정산금이 아니라 <strong>소비자가 결제한 금액 전액</strong>이 영세율 과세표준이고, 그 수수료는 국내 세금계산서가 없어 <strong>매입세액 공제 대상이 아니라 종합소득세 경비</strong>입니다. 반대로 고객을 대신해 사 주고 수수료만 받는 <strong>단순 구매대행은 물품 수출 영세율이 아니라 수수료가 과세표준(일반세율 10%)</strong>입니다.</li>
+        <li>① 영세율은 '자동 0%'가 아니라 '0%를 신고'입니다. 영세율 매출명세서(별지 제29호서식)와 첨부서류를 붙여야 하고, 빠뜨린 부분은 신고로 보지 않아 영세율 과세표준의 0.5% 가산세가 붙습니다(§56②).</li>
+        <li>② 증빙과 공급시기는 보낸 방법이 정합니다. 수출신고·목록통관은 수출실적명세서(별지 제40호서식)에 선적일, 우체국 소포우편·EMS는 소포수령증에 발급일입니다(시행령 §101①표 제1호·§28⑥). 2024년 12월부터는 목록통관도 홈택스 신청으로 간편적용됩니다.</li>
+        <li>③ 과세표준은 정산금이 아니라 판매대금 전액입니다(§29③). 해외 플랫폼 수수료·FBA는 부가세 공제 대상이 아니고 종합소득세 경비입니다. 단순 구매대행은 물품대금이 아니라 수수료가 과세표준(일반세율 10%)입니다.</li>
       </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#three">1. 영세율·면세·0% — 무엇이 다른가</a></li>
-      <li><a href="#boundary">2. 내 판매가 수출인가 — 직수출·구매대행·수출대행</a></li>
-      <li><a href="#timing">3. 공급시기와 환율 — 선적일, 소포는 소포수령증 발급일</a></li>
-      <li><a href="#base">4. 과세표준 — 정산금이 아니라 구매자 결제금액 전액</a></li>
-      <li><a href="#fees">5. 해외 플랫폼 수수료·FBA 비용 — 부가세 공제 안 되고 경비만</a></li>
-      <li><a href="#proof">6. 보낸 방법이 증빙을 정한다 — 수출신고·목록통관·EMS</a></li>
-      <li><a href="#simple">7. 목록통관 영세율 간편적용 — 사업자등록번호를 적었을 때</a></li>
-      <li><a href="#customs">8. 수출신고 실무 — 간이수출신고 500만 원·목록통관 200만 원</a></li>
-      <li><a href="#filing">9. 신고서에 어디에 적나 — 영세율 매출명세서와 수출실적명세서</a></li>
-      <li><a href="#penalty">10. 첨부서류를 빠뜨리면 — 신고로 안 봐, 가산세 0.5%</a></li>
-      <li><a href="#refund">11. 환급 — 매입세액 공제, 간이과세자는 환급 없음</a></li>
-      <li><a href="#case">12. 가상 검산 — 아마존 미국 판매 달러 10,000 한 건</a></li>
-      <li><a href="#mistakes">13. 가장 많이 틀리는 7가지</a></li>
-      <li><a href="#calendar">14. 오늘 확인 — 2026년 12월~2027년 1월 할 일</a></li>
-      <li><a href="#free">15. 오늘 10분 — 무료 도구와 유료 세팅</a></li>
-      <li><a href="#faq">16. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#three">1 영세율·면세·과세</a></li>
+      <li><a href="#boundary">2 직수출·구매대행</a></li>
+      <li><a href="#timing">3 공급시기·환율</a></li>
+      <li><a href="#base">4 과세표준·수수료</a></li>
+      <li><a href="#proof">5 증빙·목록통관 간편적용</a></li>
+      <li><a href="#filing">6 신고서·두 명세서</a></li>
+      <li><a href="#penalty">7 첨부 누락 0.5%·환급</a></li>
+      <li><a href="#case">8 $10,000 검산</a></li>
+      <li><a href="#mistakes">9 많이 틀리는 7가지</a></li>
+      <li><a href="#calendar">10 오늘 확인 달력</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#source">근거 자료</a></li>
     </ul>
 
-    <h2 id="three">1. 영세율·면세·0% — 무엇이 다른가</h2>
-    <p>부가가치세에는 <b>과세(10%)</b>, <b>영세율(0%)</b>, <b>면세</b>가 있습니다. 영세율과 면세는 둘 다 매출에 붙는 세금이 0이지만, 매입세액을 살려 주는지가 반대입니다.</p>
-    <div class="tablewrap">
-      <table class="compact">
-        <thead><tr><th>구분</th><th>매출세액</th><th>매입세액 공제</th><th>결과</th><th>예</th></tr></thead>
-        <tbody>
-          <tr><td>과세(10%)</td><td>공급가액 × 10%</td><td>공제</td><td>납부</td><td>국내 판매</td></tr>
-          <tr><td><b>영세율(0%)</b></td><td><b>0</b></td><td><b>공제</b></td><td>환급 또는 납부세액 감소</td><td><b>재화의 수출</b>, 용역의 국외공급, 내국신용장·구매확인서 공급 등</td></tr>
-          <tr><td>면세</td><td>0</td><td><b>불공제</b></td><td>환급 없음</td><td>미가공 식료품, 의료·교육 등</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul>
-      <li>영세율의 근거는 <b>부가가치세법 제21조(재화의 수출)</b>입니다. "재화의 공급이 수출에 해당하면 제30조에도 불구하고 영(零) 퍼센트의 세율을 적용한다." 제2항은 수출을 ① 내국물품을 외국으로 반출하는 것 ② 중계무역 방식 등 대통령령으로 정하는 것 ③ 내국신용장·구매확인서에 의하여 공급하는 것 등으로 정의합니다.</li>
-      <li>같은 법 제22조는 <b>국외에서 공급하는 용역</b>, 제24조는 그 밖에 <b>외화를 획득하기 위한 재화·용역</b>의 공급에 영세율을 적용합니다.</li>
-      <li>영세율은 사업자가 발급하는 세금계산서에 <b>0%</b>로 적는 것이 아니라, <b>신고서에 영세율 과세표준을 적고 첨부서류를 붙여야</b> 받는 제도입니다. 영세율 적용 사실은 <b>납세자가 입증</b>해야 합니다(조심 2024인3059 — 영세율 해당 사유의 입증책임은 납세자).</li>
-    </ul>
+    <h2 id="three">1. 영세율·면세·과세 — 매입세액이 갈림길입니다</h2>
+    <p>부가가치세에는 과세(10%)·영세율(0%)·면세가 있습니다. 영세율과 면세는 매출세액이 0이지만, 매입세액을 살려 주는지가 반대입니다. 영세율은 매입세액을 공제해 환급으로 이어지고, 면세는 공제하지 않아 환급이 없습니다.</p>
+    <p>근거는 부가가치세법 §21(재화의 수출)·§22(국외 용역)·§24(외화 획득 재화·용역)입니다. 조문 정의는 아래 표 각주에 있습니다.</p>
+    <p>영세율은 세금계산서에 0%를 적는 것이 아니라, 신고서에 영세율 과세표준을 적고 첨부서류를 붙여야 받는 제도입니다. 영세율 적용 사실은 납세자가 입증해야 합니다(조심 2024인3059).</p>
 
-    <h2 id="boundary">2. 내 판매가 수출인가 — 직수출·구매대행·수출대행</h2>
-    <p>해외로 물건이 나갔다고 다 영세율이 아닙니다. <b>누구의 책임과 계산으로 팔았는지</b>가 갈림길입니다.</p>
-    <div class="tablewrap">
-      <table class="compact">
-        <thead><tr><th>구조</th><th>누가 파나</th><th>부가세 과세표준</th><th>근거·예</th></tr></thead>
-        <tbody>
-          <tr><td><b>직수출(자기 판매)</b></td><td>셀러가 자기 책임·계산으로 사서 해외 구매자에게 반출</td><td><b>판매대금 전액, 영세율(0%)</b></td><td>부가가치세법 §21. 국세청 서면-2022-부가-2839: 자기 책임과 계산으로 매입해 국외로 반출하면 영세율</td></tr>
-          <tr><td><b>단순 구매대행</b></td><td>고객을 대신해 해외에서 사 주고 수수료만 받음</td><td><b>수수료, 일반세율(10%)</b></td><td>사전-2020-법령해석부가-0923, 서면-2022-법규부가-3073, 심사-부가-2014-0174</td></tr>
-          <tr><td><b>수출대행</b></td><td>수출업자를 대신해 수출</td><td>대행수수료는 과세. 실무상 첨부서류는 수출대행계약서 사본 + 수출실적명세서</td><td>2026년 1기 확정 부가가치세 신고안내 매뉴얼, 기본통칙 11-24-2</td></tr>
-          <tr><td><b>위탁판매수출(FBA 사전반출 등)</b></td><td>물품을 무환으로 수출한 뒤 팔린 범위에서 대금 결제</td><td>영세율 대상이지만 <b>공급시기·공급가액 확정 시점</b>이 사안별</td><td>시행령 §31①2호(위탁판매수출), §28⑥2호</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 과세 10% · 영세율 0% · 면세</div>
+      <div class="tablewrap">
+        <table class="compact">
+          <thead><tr><th>구분</th><th>매출세액</th><th>매입세액 공제</th><th>결과</th><th>예</th></tr></thead>
+          <tbody>
+            <tr><td>과세(10%)</td><td>공급가액 × 10%</td><td>공제</td><td>납부</td><td>국내 판매</td></tr>
+            <tr><td><b>영세율(0%)</b></td><td><b>0</b></td><td><b>공제</b></td><td>환급 또는 납부세액 감소</td><td><b>재화의 수출</b>, 용역의 국외공급, 내국신용장·구매확인서 공급 등</td></tr>
+            <tr><td>면세</td><td>0</td><td><b>불공제</b></td><td>환급 없음</td><td>미가공 식료품, 의료·교육 등</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">법 §21① “재화의 공급이 수출에 해당하면 제30조에도 불구하고 영(零) 퍼센트의 세율을 적용한다” · §21② 수출: ① 내국물품을 외국으로 반출 ② 중계무역 방식 등 대통령령으로 정하는 것 ③ 내국신용장·구매확인서에 의하여 공급하는 것 등 · §22 국외에서 공급하는 용역 · §24 그 밖에 외화를 획득하기 위한 재화·용역의 공급 · 영세율 적용 사실은 납세자가 입증(조심 2024인3059)</p>
     </div>
-    <h3>구매대행으로 보는가, 직수출로 보는가</h3>
-    <ul>
-      <li><b>구매대행의 특징</b>: 재고를 갖지 않고, 상품 하자·거래 책임이 고객에게 있고, 가격이 상품대금·배송비·관세·수수료로 구분돼 있고, <b>통관이 고객 명의(개인통관고유부호)</b>로 되며, 수수료만 사업자에게 남습니다(심사-부가-2014-0174, 사전-2020-법령해석부가-0923).</li>
-      <li><b>직수출의 특징</b>: 셀러가 자기 책임과 계산으로 물건을 사서 자기 이름으로 반출하고, 하자·반품 책임도 셉니다(서면-2022-부가-2839).</li>
-      <li><b>위험한 경계</b>: 고객 돈을 하나의 가격으로 뭉쳐 받거나, 재고를 보유하거나, 사업자 명의로 통관하면 국세청이 <b>소매업(판매대금 전액 과세)</b>으로 볼 수 있습니다. 이름이 아니라 <b>실질</b>로 판단합니다.</li>
-      <li><b>해외 사업자에게 제공하는 구매대행·중개 용역</b>은 국내 소비자 대상 구매대행과 다릅니다. 한국표준산업분류상 상품중개업·사업지원서비스업에 해당하고 대가를 외국환은행에서 원화로 받거나 시행규칙이 정한 방법으로 받으면 제24조에 따라 영세율이 검토될 수 있습니다(기준-2020-법령해석부가-0055). 구조마다 결론이 다르므로 세무사·세무서 확인이 먼저입니다.</li>
-      <li>국내 고객을 상대로 한 구매대행의 <b>매출 인식과 증빙 4가지</b>는 36편(<a href="/guides/consignment-purchasing-vat.html">consignment-purchasing-vat</a>)에서 다룹니다. 이 편은 <b>해외로 직접 파는 판매의 영세율</b>과 그 경계만 다룹니다.</li>
-    </ul>
+
+    <h2 id="boundary">2. 내 판매는 수출인가 — 직수출·구매대행·수출대행</h2>
+    <p>해외로 물건이 나갔다고 다 영세율이 아닙니다. '수출 맞나'를 먼저 따져야 합니다. 누구의 책임과 계산으로 팔았는지가 갈림길입니다.</p>
+    <p>직수출(자기 책임·계산으로 사서 해외 구매자에게 반출)은 판매대금 전액이 영세율(0%)입니다(§21, 서면-2022-부가-2839). 단순 구매대행(고객을 대신해 사 주고 수수료만 받음)은 수수료가 과세표준이고 일반세율 10%입니다(사전-2020-법령해석부가-0923 등).</p>
+    <p>수출대행은 대행수수료가 과세이고, 첨부서류는 수출대행계약서 사본과 수출실적명세서입니다. 위탁판매수출(FBA 사전반출 등)은 영세율 대상이지만 공급시기·공급가액 확정 시점은 사안별입니다(시행령 §31①2호·§28⑥2호).</p>
+    <p>위험한 경계가 있습니다. 고객 돈을 하나의 가격으로 뭉쳐 받거나, 재고를 보유하거나, 사업자 명의로 통관하면 국세청이 소매업(판매대금 전액 과세)으로 볼 수 있습니다. 이름이 아니라 실질로 판단합니다.</p>
+    <p>해외 사업자에게 제공하는 구매대행·중개 용역은 다릅니다. 대가를 외국환은행에서 원화로 받으면 §24에 따라 영세율이 검토될 수 있습니다(기준-2020-법령해석부가-0055). 구조마다 다르니 세무사·세무서 확인이 먼저이고, 국내 고객 상대 구매대행은 <a href="/guides/consignment-purchasing-vat.html">36편</a>입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 직수출 vs 단순 구매대행</div>
+      <div class="vgrid v2">
+        <div class="vcard ok"><span class="badge">직수출 · 판매대금 전액 영세율 0%</span><div class="vs" style="margin-top:0"><b>셀러가 자기 책임·계산으로 사서 해외 구매자에게 반출</b> → 판매대금 전액, 영세율(0%) — 부가가치세법 §21, 서면-2022-부가-2839<br><br>· 자기 책임·계산으로 매입<br>· 자기 이름으로 반출<br>· 하자·반품 책임도 셈</div></div>
+        <div class="vcard warnc"><span class="badge">단순 구매대행 · 수수료 10%</span><div class="vs" style="margin-top:0"><b>고객을 대신해 해외에서 사 주고 수수료만 받음</b> → 수수료, 일반세율(10%) — 사전-2020-법령해석부가-0923, 서면-2022-법규부가-3073, 심사-부가-2014-0174<br><br>· 재고 없음<br>· 하자·거래 책임이 고객<br>· 가격이 상품대금·배송비·관세·수수료로 구분<br>· 통관이 고객 명의(개인통관고유부호)<br>· 수수료만 사업자에게 남음</div></div>
+      </div>
+      <ul class="chips">
+        <li><b>수출대행</b>: 대행수수료는 과세. 실무상 첨부서류는 수출대행계약서 사본 + 수출실적명세서(2026년 1기 확정 부가가치세 신고안내 매뉴얼, 기본통칙 11-24-2)</li>
+        <li><b>위탁판매수출(FBA 사전반출 등)</b>: 물품을 무환으로 수출한 뒤 팔린 범위에서 대금 결제. 영세율 대상이지만 공급시기·공급가액 확정 시점은 사안별(시행령 §31①2호·§28⑥2호)</li>
+      </ul>
+      <div class="warn" style="margin:12px 0 0"><b>위험한 경계</b>고객 돈을 하나의 가격으로 뭉쳐 받거나, 재고를 보유하거나, 사업자 명의로 통관하면 국세청이 소매업(판매대금 전액 과세)으로 볼 수 있음 — 이름이 아니라 실질로 판단</div>
+      <p class="cap">해외 사업자 대상 구매대행·중개 용역 — 한국표준산업분류상 상품중개업·사업지원서비스업에 해당하고, 대가를 외국환은행에서 원화로 받거나 시행규칙이 정한 방법으로 받으면 §24에 따라 영세율 검토(기준-2020-법령해석부가-0055). 구조마다 결론이 다르므로 세무사·세무서 확인이 먼저. 국내 고객 상대 구매대행은 36편.</p>
+    </div>
 
     <h2 id="timing">3. 공급시기와 환율 — 선적일, 소포는 소포수령증 발급일</h2>
-    <h3>3-1. 공급시기</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>보낸 방법</th><th>공급시기</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr><td>수출신고(일반·간이) / 목록통관(직수출)</td><td><b>선(기)적일</b></td><td>시행령 §28⑥1호</td></tr>
-          <tr><td>우체국 소포우편(EMS 포함)</td><td><b>소포수령증 발급일</b>로 봄(실무·국세청 해석)</td><td>시행령 §28⑥1호 운영, 부가46015-471, 서면-2015-부가-0700</td></tr>
-          <tr><td>중계무역·위탁판매(무환 수출)·외국인도 등</td><td>수출재화의 <b>공급가액이 확정되는 때</b></td><td>시행령 §28⑥2호, §31①</td></tr>
-          <tr><td>외국인도·위탁가공 등 외국에서 인도</td><td>외국에서 해당 재화가 인도되는 때</td><td>시행령 §28⑥3호, §31①3~5호</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul>
-      <li>수출신고필증에 적힌 <b>출항일</b>이 아니라 <b>물건을 배·비행기에 실제로 실은 선적일</b>이 기준입니다. 선적이 늦어져 출항일이 뒤로 밀려도 공급시기는 선적일입니다.</li>
-      <li>중간지급조건부 수출도 공급시기는 <b>선적일</b>입니다(부가-434, 2009-03-30).</li>
-    </ul>
-    <h3>3-2. 외화 환산</h3>
-    <p>부가가치세법 시행령 제59조는 두 갈래로 정합니다.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>경우</th><th>환산 금액</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr><td>공급시기가 되기 <b>전에 원화로 환가</b>한 경우</td><td><b>환가한 금액</b></td><td>시행령 §59 1호</td></tr>
-          <tr><td>공급시기 <b>이후에 외국통화·외국환 상태로 보유하거나 지급받는 경우</b></td><td><b>공급시기의 「외국환거래법」 기준환율 또는 재정환율</b>로 계산한 금액</td><td>시행령 §59 2호</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul>
-      <li>정산일 환율이 아니라 <b>선적일 환율</b>입니다. 정산은 몇 달 뒤에 되는데 그날 환율을 쓰면 안 됩니다.</li>
-      <li>선적일이 <b>토요일·일요일·공휴일</b>이면 서울외국환중개 매매기준율이 없으므로 <b>그 전날의 기준환율</b>을 씁니다(서삼 46015-11986, 2002-11-19).</li>
-      <li><b>수출신고필증 위쪽에 찍힌 세관 환율은 신고 당시 세관 적용 환율</b>이라 선적일 기준환율과 다를 수 있습니다. 수출실적명세서의 ⑯환율은 <b>선적일 기준환율</b>입니다(시행규칙 별지 제40호서식 작성방법).</li>
-      <li>수출실적명세서의 원화금액(⑱)은 ⑰외화금액 × ⑯환율, 또는 선적일 전에 원화로 환가했다면 그 금액을 적고 <b>원 단위 미만은 버립니다</b>.</li>
-    </ul>
+    <p>공급시기는 보낸 방법이 정합니다. 수출신고(일반·간이)와 목록통관(직수출)은 선(기)적일, 우체국 소포우편(EMS 포함)은 소포수령증 발급일입니다(시행령 §28⑥1호 운영, 서면-2015-부가-0700). 중계무역·위탁판매·외국인도 등은 수출재화 공급가액 확정 때, 외국에서 인도하는 경우는 외국에서 인도되는 때입니다(§28⑥2·3호).</p>
+    <p>출항일이 아니라 선적일입니다. 중간지급조건부 수출도 선적일입니다(부가-434, 2009-03-30).</p>
+    <p>외화는 공급시기 전 원화로 환가했으면 환가액, 공급시기 이후 보유·지급받으면 공급시기의 기준환율·재정환율입니다(시행령 §59). 정산일 환율이 아닙니다. 선적일이 주말·공휴일이면 그 전날 기준환율을 쓰고(서삼 46015-11986, 2002-11-19), 수출신고필증의 세관 환율과 다를 수 있습니다.</p>
+    <p>수출실적명세서 ⑯환율은 선적일 기준환율, ⑱원화금액은 ⑰외화금액 × ⑯환율(선적 전 원화 환가 시 그 금액)이고 원 단위 미만은 버립니다.</p>
 
-    <h2 id="base">4. 과세표준 — 정산금이 아니라 구매자 결제금액 전액</h2>
-    <p>부가가치세법 제29조 제3항은 공급가액을 "대금, 요금, 수수료, 그 밖에 어떤 명목이든" 공급받는 자로부터 받는 <b>금전적 가치 있는 모든 것</b>으로 정합니다. 그래서 <b>플랫폼 수수료는 과세표준에서 빼는 것이 아니라, 받은 대가 전액을 신고하고 비용으로 따로 처리</b>합니다.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목</th><th>아마존·쇼피 판매 한 건(가상)</th><th>국내 부가세 신고에 반영</th></tr></thead>
-        <tbody>
-          <tr><td>소비자 결제금액</td><td>$10,000</td><td><b>영세율 과세표준 전액</b> (× 선적일 환율)</td></tr>
-          <tr><td>판매수수료 15%</td><td>−$1,500</td><td>과세표준에서 차감하지 않음. 매입세액 공제 0(국내 세금계산서 없음), <b>종소세 경비</b></td></tr>
-          <tr><td>FBA·물류비</td><td>−$1,000</td><td>같음</td></tr>
-          <tr><td>정산금</td><td>$7,500</td><td><b>과세표준이 아님</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul>
-      <li>국세청은 "공급에 대한 과세표준은 거래상대방으로부터 받은 대금·요금·수수료 기타 명목 여하에 불구하고 대가관계에 있는 모든 금전적 가치 있는 것"이라고 답했습니다(서면-2016-부가-5226, 서면인터넷방문상담3팀-1477).</li>
-      <li><b>현지 부가세는 빠집니다.</b> 해외 오픈마켓이 현지에서 부가세(VAT·판매세)를 징수해 납부하는 구조라면, 그 현지 부가세 상당액은 국내 과세표준에서 제외한다는 해석이 있습니다(서면-2016-부가-5226·서면인터넷방문상담3팀-1477 해석 요약). 정산서에서 세금 항목을 따로 확인해야 합니다.</li>
-      <li><b>현지 부가세를 뺀 소비자 결제금액</b> = 플랫폼이 떼기 전 금액입니다. "정산서에 찍힌 금액"이 기준이 아닙니다.</li>
-      <li>판매대금을 정산금으로만 신고하면 <b>영세율 과세표준 과소신고</b>가 되고, 같은 숫자가 <b>종합소득세 수입금액</b>에서도 빠집니다.</li>
-    </ul>
-
-    <h2 id="fees">5. 해외 플랫폼 수수료·FBA 비용 — 부가세 공제 안 되고 경비만</h2>
-    <ul>
-      <li>아마존·쇼피·큐텐 등은 <b>국외 사업자</b>라 국내 세금계산서를 발급하지 않습니다. 국내 부가세 매입세액 공제는 <b>국내 세금계산서·수입세금계산서 등 적법한 증빙</b>을 받은 것만 되므로, 판매수수료·광고비·FBA 물류비는 <b>매입세액 공제 대상이 아닙니다</b>.</li>
-      <li>다만 <b>종합소득세(또는 법인세)에서는 필요경비</b>로 인정됩니다. 외화로 낸 수수료는 결제일·공급시기 등 합리적인 환율 기준으로 원화 환산해 경비로 적습니다.</li>
-      <li><b>대리납부(부가가치세법 §52)</b>: 국외 사업자에게 용역을 공급받고 대가를 지급하면 원칙적으로 대리납부 의무가 있지만, <b>공급받은 용역을 과세사업에 제공하는 경우</b>는 대리납부 대상에서 빠집니다(§52①). 수출 판매는 영세율이 적용되는 과세사업이라 해외 플랫폼 수수료에 대한 대리납부 의무는 원칙적으로 없습니다. 국세청은 해외 오픈마켓의 상품 중개 용역이 간편사업자등록 대상인 '전자적 용역'에도 해당하지 않는다고 봤습니다(사전-2015-법령해석부가-0256). 구조에 따라 달라질 수 있으니 세무사와 확인합니다.</li>
-      <li>국내 사입·포장재·국내 광고비·국내 택배비에 받은 <b>세금계산서 매입세액</b>은 영세율 매출과 상계되어 환급으로 돌아옵니다. 수입 재화의 부가세는 <b>수입세금계산서</b>로만 공제합니다(52편 <a href="/guides/import-tax-invoice-vat-proof.html">수입세금계산서와 해외 인보이스</a>).</li>
-    </ul>
-
-    <h2 id="proof">6. 보낸 방법이 증빙을 정한다 — 수출신고·목록통관·EMS</h2>
-    <div class="tablewrap">
-      <table class="compact">
-        <thead><tr><th>보낸 방법</th><th>통관</th><th>영세율 첨부서류</th><th>비고</th></tr></thead>
-        <tbody>
-          <tr><td>일반수출신고·간이수출신고</td><td>수출신고 수리</td><td><b>수출실적명세서</b>(시행규칙 별지 제40호서식(1), 많은 건은 (2))</td><td>수출신고번호·선적일·환율·외화·원화 기재</td></tr>
-          <tr><td>특송 목록통관(사업자번호 기재)</td><td>목록통관</td><td><b>수출실적명세서</b> 또는 홈택스 <b>목록통관 간편적용 신청</b></td><td>7절 참고</td></tr>
-          <tr><td>우체국 소포우편·EMS</td><td>우편물목록</td><td><b>소포수령증</b>(우체국장 발행)</td><td>EMS도 소포우편으로 봅니다(서면-2015-부가-0700)</td></tr>
-          <tr><td>수출신고 없는 국제특송(DHL·FedEx·UPS)</td><td>특송</td><td><b>외화획득명세서 + 외화획득을 입증하는 서류</b>(부득이한 사유)</td><td>집행기준 56-101-1, 서면-2019-부가-4820</td></tr>
-          <tr><td>중계무역·위탁판매·외국인도·위탁가공</td><td>—</td><td>수출계약서 사본 또는 외화입금증명서</td><td>시행령 §101①표 제2호</td></tr>
-          <tr><td>국외에서 제공하는 용역</td><td>—</td><td>외화입금증명서 또는 용역공급계약서</td><td>시행령 §101①표(용역)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul>
-      <li>법령 근거: <b>부가가치세법 제56조 제1항</b>(예정·확정신고서에 수출실적명세서 등 첨부), <b>시행령 제101조 제1항 표 제1호</b>(법 §21②1호 → 수출실적명세서, 소포우편은 소포수령증), <b>제2항</b>(확정신고서에도 첨부, 예정신고 때 이미 낸 서류는 제외), <b>시행규칙 제69조 제1항</b>(수출실적명세서 = 별지 제40호서식(1)·(2)).</li>
-      <li><b>부득이한 사유</b>로 법정 서류를 낼 수 없으면 국세청장이 정한 서류로 대신합니다(시행령 §101① 단서, 「부가가치세 영세율 적용에 관한 규정」). 서류를 낼 수 없거나 오픈마켓이 일괄 발송해 EMS 소포수령증이 셀러에게 없을 때는 <b>외화획득명세서에 증빙을 붙이는 방법</b>이 있습니다(서면-2015-부가-0700, 서면-2019-부가-4820).</li>
-      <li><b>수출실적명세서에 수출신고필증을 붙이지는 않습니다.</b> 명세서에 수출신고번호를 적고, 필증·선하증권(B/L)·운송장·외화입금 내역은 사후 소명용으로 보관합니다(직수출은 영세율 매출명세서 + 수출실적명세서로 충분).</li>
-      <li>직수출 외에 <b>구매확인서·내국신용장</b>으로 공급한 영세율 매출은 첨부서류가 다릅니다(내국신용장·구매확인서 전자발급명세서 + 매출처별 세금계산서합계표). 이 편은 직수출·해외 판매에 집중합니다.</li>
-    </ul>
-
-    <h2 id="simple">7. 목록통관 영세율 간편적용 — 사업자등록번호를 적었을 때</h2>
-    <p>소액 전자상거래 수출은 수출신고 없이 <b>목록통관</b>(특송업체·우체국이 송장·통관목록으로 처리)으로 나가는 경우가 많습니다. 2024년 12월부터 관세청과 국세청의 과세자료 연계가 되어, <b>목록통관 수출도 증빙 없이 영세율을 간편 적용</b>받을 수 있게 됐습니다(관세청 공지 <b>202501082591</b>, 2025-01-08).</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목</th><th>내용</th></tr></thead>
-        <tbody>
-          <tr><td><b>대상</b></td><td><b>사업자등록번호를 기재</b>해 목록통관으로 수출된 내역이 <b>국세청에서 확인</b>되고, 사업자가 <b>부가세 영세율 적용을 신청</b>한 물품</td></tr>
-          <tr><td><b>연계 자료</b></td><td>「관세법」 제254조의2 제1항에 따른 탁송품 운송업자가 세관장에게 제출하는 수출 통관목록 자료 — 국세청에 <b>매월 10일</b>(출항일자 기준) 제공</td></tr>
-          <tr><td><b>신청 경로</b></td><td>국세청 홈택스 &gt; <b>세금신고 &gt; 부가가치세 신고 &gt; 부가가치세 과세신고(일반·간이·대리납부) → 부가세 영세율 적용 신청</b></td></tr>
-          <tr><td><b>증빙</b></td><td>국세청에서 확인되는 목록통관 수출 건은 <b>증빙자료 첨부 불요</b> (2025년 1월 부가세 신고분부터 적용)</td></tr>
-          <tr><td><b>시행</b></td><td>2024년 12월부터 과세자료 시스템 연계 완료</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul>
-      <li>관세청 보도자료(2024-08-22)는 "수출기업의 <b>사업자등록번호와 품목번호</b>가 기재된 수출 목록통관자료를 국세청에 제공해 수출실적 인정은 물론 <b>복잡한 증빙자료 없이 간편하게 부가세 영세율</b>을 적용받을 수 있도록 지원"한다고 밝혔습니다. <b>품목번호(HS 10단위)</b>까지 적어야 국세청 통보 자료에 잡히는 것으로 안내됩니다.</li>
-      <li><b>자동이 아닙니다.</b> 목록통관 신고 단계에서 사업자등록번호가 빠지거나(배대지를 거치는 경우 등), 국세청 확인이 되지 않으면 <b>홈택스 신청만으로는 안 됩니다</b>. 이때는 수출실적명세서와 통관·배송 증빙으로 소명해야 합니다.</li>
-      <li>간편적용 대상이어도 <b>영세율 매출명세서와 영세율 과세표준 신고</b>는 그대로 필요합니다. 간편적용은 "수출실적명세서를 대신한다"는 뜻이지 "신고를 안 한다"는 뜻이 아닙니다.</li>
-    </ul>
-
-    <h2 id="customs">8. 수출신고 실무 — 간이수출신고 500만 원·목록통관 200만 원</h2>
-    <p>관세청 <b>「수출 및 반송통관에 관한 고시」</b>(관세청 고시 제2025-73호, 2025-12-24 개정, 부칙 시행 <b>2026-06-26</b>)가 전자상거래 수출 통관의 기준을 정합니다.</p>
-    <div class="tablewrap">
-      <table class="compact">
-        <thead><tr><th>제도</th><th>금액 기준</th><th>무엇이 다른가</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr><td><b>일반수출신고</b></td><td>금액 제한 없음</td><td>정식 신고 절차</td><td>관세법 §241</td></tr>
-          <tr><td><b>간이수출신고</b></td><td><b>FOB 500만 원 이하</b>(전자상거래 물품 등)</td><td>신고 항목을 간소화(2024년 보도자료 기준 57→27개). 수출실적 인정·관세환급은 일반수출신고와 동일</td><td>고시 §43①, 관세청 보도자료(2024-07-03)</td></tr>
-          <tr><td><b>목록통관</b></td><td><b>FOB 200만 원 이하</b>(환급대상 아닌 물품 등)</td><td>수출신고를 생략하고 특송업체 통관목록·우체국 우편물목록 제출로 처리</td><td>고시 §55①8호</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul>
-      <li><b>금액 기준은 바뀌어 왔습니다.</b> 간이수출신고는 2024-08-01에 200만 원 → 400만 원으로 올랐고(관세청 공지 202408142506), 2025-12-24 개정 고시 §43①은 "수출하려는 물품 가격이 <b>500만 원(FOB 기준) 이하</b>"로 적고 부칙에서 <b>2026-06-26 시행</b>을 정합니다. 목록통관 기준은 고시 §55①8호 "FOB 200만 원 이하"로 남아 있습니다. <b>2027년 1월 신고 전에 고시가 다시 바뀌었는지 관세청 공지를 확인</b>하세요.</li>
-      <li><b>수출실적명세서를 만들려면 수출신고 수리 내역이 있어야 합니다.</b> 간이수출신고도 수출실적으로 인정되므로, 목록통관 기준을 넘거나 영세율 증빙이 필요하면 간이수출신고를 선택합니다.</li>
-      <li><b>수출신고 후 적재(선적) 이행</b>이 확인되어야 합니다. 우체국 EMS로 보내면서 수출신고를 했다면 접수할 때 수출신고필증을 제시해 적재이행 처리를 받아야 합니다. 신고 후 30일 안에 선적하지 않으면(1년까지 연장 가능) 과태료(10~50만 원) 대상이 될 수 있습니다(관세청 보도자료 2024-07-03·2024-08-22).</li>
-      <li>수출신고필증은 <b>수출자가 관세사를 거치지 않고 직접 발급</b>받을 수 있게 됐습니다(관세청 2024-08-22 보도자료). UNI-PASS에서 수출신고번호·선적일·결제금액·통화를 확인해 수출실적명세서에 옮깁니다.</li>
-      <li><b>전자상거래 수출물품의 잠정가격신고</b>: 실제 판매금액이 나중에 확정되는 전자상거래·위탁판매 수출물품은 수출신고 때 적재예정금액으로 신고하고, 판매금액 확정일 또는 판매대금 입금일부터 90일이 지나기 전에 실제 공급금액으로 정정 신청할 수 있습니다(고시 §42②). 정정된 금액이 수출실적명세서·영세율 과세표준의 기준이 됩니다.</li>
-    </ul>
-
-    <h2 id="filing">9. 신고서에 어디에 적나 — 영세율 매출명세서와 수출실적명세서</h2>
-    <h3>9-1. 홈택스 경로</h3>
-    <ul>
-      <li>신고: 홈택스 로그인 → <b>세금신고 → 부가가치세 신고 → 부가가치세 과세신고(일반·간이·대리납부)</b> → 신고서 작성. 매출세액 작성 화면의 기타항목(정규영수증 외, <b>영세율</b>)과 과세표준명세에서 영세율 과세표준을 적습니다.</li>
-      <li>첨부: <b>신고 부속·증빙서류 제출</b> 메뉴에서 <code>영세율 매출명세서</code>, <code>수출실적명세서</code>, <code>목록통관 간편적용(부가세 영세율 적용 신청)</code>을 선택합니다.</li>
-      <li>예정고지 대상자인 개인 셀러는 예정신고를 하지 않고 <b>확정신고(1월 25일) 때</b> 첨부합니다. 환급을 빨리 받으려고 예정신고를 하면 그때 붙입니다(시행령 §101②, 부가가치세법 §56①).</li>
-    </ul>
-    <h3>9-2. 두 명세서의 역할</h3>
-    <div class="tablewrap">
-      <table class="compact">
-        <thead><tr><th>서식</th><th>무엇을 적나</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr><td><b>영세율 매출명세서</b>(시행규칙 별지 제29호서식)</td><td>부가가치세법상 영세율(제21조 직접수출, 제22조 국외 용역 등)과 조세특례제한법상 영세율 공급실적을 구분해 금액 기재</td><td>시행규칙 §62⑩</td></tr>
-          <tr><td><b>수출실적명세서(갑)</b>(시행규칙 별지 제40호서식(1))</td><td>건별로 <b>수출신고번호, 선(기)적일자, 통화코드, 환율(선적일 기준환율·재정환율), 외화금액, 원화금액</b>(원 단위 미만 절사). 수출재화 외의 영세율(국외 제공 용역 등)은 '기타 영세율적용'란에</td><td>시행규칙 §69①</td></tr>
-          <tr><td>수출실적명세서(을)(별지 제40호서식(2))</td><td>(갑) 서식에 다 적을 수 없는 수출실적분을 연속 기재</td><td>시행규칙 §69①</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul>
-      <li>수출실적명세서 작성방법(서식): ⑬ 수출신고서의 신고번호, ⑭ <b>물품을 실질적으로 선(기)적한 일자</b>, ⑮ 결제받기로 한 외국통화 코드(USD 등), ⑯ <b>선적일의 기준환율 또는 재정환율</b>, ⑰ 수출신고서의 결제금액(인도조건에 따라 받기로 한 전체 수출금액), ⑱ ⑰×⑯ 또는 선적일 전 원화 환가액(원 단위 미만 절사).</li>
-      <li><b>신고 순서(권장)</b>: ① 7~12월(또는 1년) 선적 건을 수출신고번호·선적일·통화·금액으로 표에 정리 → ② 선적일 환율로 원화 환산 → ③ 수출실적명세서 작성 → ④ 부가세 신고서 영세율 과세표준 기재 → ⑤ 영세율 매출명세서 작성 → ⑥ 첨부·제출.</li>
-      <li><b>영세율 매출명세서의 합계금액</b>은 신고서 영세율 과세표준과, <b>수출실적명세서의 (갑) 합계</b>는 각 건 합계와 일치해야 합니다.</li>
-    </ul>
-
-    <h2 id="penalty">10. 첨부서류를 빠뜨리면 — 신고로 안 봐, 가산세 0.5%</h2>
-    <ul>
-      <li>부가가치세법 제56조 제2항: 첨부서류를 <b>첨부하지 않은 부분은 예정신고·확정신고로 보지 않습니다</b>.</li>
-      <li>그 결과가 <b>영세율 과세표준 신고불성실 가산세 0.5%</b>입니다.
-        <ul>
-          <li><b>무신고</b>: 무신고가산세(일반 20%, 부정 40%)에 <b>영세율 과세표준의 0.5%</b>를 더합니다(국세기본법 §47조의2②2호).</li>
-          <li><b>과소신고·누락</b>: 과소신고가산세(일반 10%, 부정 40% 등)에 <b>과소신고·무신고된 영세율 과세표준의 0.5%</b>를 더합니다(§47조의3②2호).</li>
-        </ul>
-      </li>
-      <li>다만 그 매출이 <b>영세율 적용 대상임이 확인</b>되면 영세율 자체는 적용됩니다. 첨부서류를 빠뜨린 데 대한 가산세가 붙는 것입니다(부가가치세 집행기준 60-0-16).</li>
-    </ul>
-    <div class="tablewrap">
-      <table class="compact">
-        <thead><tr><th>사례(가상)</th><th>계산</th><th class="num">가산세</th></tr></thead>
-        <tbody>
-          <tr><td>영세율 과세표준 1억 원 전체를 신고하지 않고 첨부서류도 없음</td><td>1억 × 0.5%</td><td class="num"><b>500,000원</b> (+ 무신고가산세는 납부세액 기준)</td></tr>
-          <tr><td>영세율 매출 8,000만 원 중 2,000만 원을 누락해 신고</td><td>2,000만 × 0.5%</td><td class="num"><b>100,000원</b> (+ 과소신고가산세 10%)</td></tr>
-          <tr><td>영세율 매출 1억 원은 신고했는데 수출실적명세서를 안 냄</td><td>1억 × 0.5%</td><td class="num"><b>500,000원</b></td></tr>
-          <tr><td>정산금 10,125,000원만 신고(실제 과세표준 13,500,000원)</td><td>3,375,000 × 0.5%</td><td class="num"><b>16,875원</b> (+ 종소세 수입금액 누락)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul>
-      <li>수정신고·기한 후 신고로 가산세를 줄일 수 있는 규정은 따로 있습니다(국세기본법 §48 — 수정신고는 1개월 이내 90%부터 10%까지, 기한 후 신고는 1개월 이내 50%, 3개월 이내 30%, 6개월 이내 20%가 원칙이고 2026-12-02 국회 통과 개정안(2027-01-01 시행 예정, 공포 전)은 기한 후 신고 1주일 이내 구간을 75%로 신설). 자세한 감면율과 날짜 계산은 44편(<a href="/guides/seller-vat-amended-late-penalty.html">수정신고·기한후신고·가산세</a>)에서 다룹니다. 다만 <b>처음부터 첨부서류를 붙여 신고하는 것</b>이 가장 쌉니다.</li>
-      <li>매출이 영세율이 아닌데 0%로 신고하거나 요건을 못 갖추면 <b>10% 과세로 바뀌고</b> 부가세 본세·가산세가 함께 나옵니다. "수출 맞나"의 판단을 먼저 하는 이유입니다.</li>
-    </ul>
-
-    <h2 id="refund">11. 환급 — 매입세액 공제, 간이과세자는 환급 없음</h2>
-    <ul>
-      <li>일반과세자는 매출세액(0)보다 매입세액이 크면 차액을 <b>환급</b>받습니다. 국내 사입·포장재·국내 광고비·택배비의 세금계산서 매입세액, 수입세금계산서의 수입 부가세가 대상입니다.</li>
-      <li>환급은 확정신고 뒤 일반환급, 사업설비·영세율 등 요건에 해당하면 <b>조기환급</b>으로 받습니다(부가가치세법 §59②). 영세율 적용 자체가 조기환급 사유 중 하나지만, 조기환급은 예정신고 때 첨부서류를 붙여야 하는 등 절차가 다릅니다. <b>조기환급·일반환급의 일정과 요건은 45편(<a href="/guides/seller-vat-early-refund.html">seller-vat-early-refund</a>)에서 다룹니다.</b></li>
-      <li><b>간이과세자는 환급이 없습니다.</b> 간이과세자의 납부세액은 매출세액에서 공제액을 뺀 금액이고, 공제액 합계가 납부세액을 넘는 부분은 없는 것으로 봅니다(부가가치세법 §63⑥). 영세율 매출이면 매출세액이 0이라 공제할 곳이 없어, 사입 부가세를 환급받지 못합니다. 간이과세 포기(§70)로 일반과세자로 전환하면 환급 대상이 되지만, 전환 뒤의 문제입니다. 과세유형 전환은 39편(<a href="/guides/seller-tax-type-switch-vat.html">seller-tax-type-switch-vat</a>)·<a href="/vat-type.html">과세유형 전환 계산기</a>에서 다룹니다.</li>
-      <li><b>면세사업용 매입세액</b>은 영세율 매출과도 상계되지 않습니다(§39 불공제). 사입한 물건 중 면세로 파는 비중이 있다면 안분 계산이 필요합니다.</li>
-    </ul>
-
-    <h2 id="case">12. 가상 검산 — 아마존 미국 판매 달러 10,000 한 건</h2>
-    <p>아마존 미국에서 한국 사입 상품을 팔아 <b>선적일 2026-12-03, 소비자 결제금액 $10,000</b>(현지 판매세 별도), 판매수수료 15%($1,500), FBA 비용 $1,000, 정산금 $7,500이 입금됐다고 가정합니다. 선적일 기준환율을 <b>1,350원/USD</b>로 둡니다.</p>
-    <div class="tablewrap">
-      <table class="compact">
-        <thead><tr><th>항목</th><th>계산</th><th class="num">금액</th></tr></thead>
-        <tbody>
-          <tr><td>영세율 과세표준</td><td>$10,000 × 1,350원</td><td class="num"><b>13,500,000원</b></td></tr>
-          <tr><td>매출세액</td><td>13,500,000 × 0%</td><td class="num">0원</td></tr>
-          <tr><td>국내 사입(세금계산서 공급가액 11,000,000원)</td><td>11,000,000 × 10%</td><td class="num">매입세액 <b>1,100,000원</b></td></tr>
-          <tr><td>아마존 판매수수료 $1,500</td><td>매입세액 공제 0. 종소세 경비 (× 1,350)</td><td class="num">2,025,000원 (경비)</td></tr>
-          <tr><td>FBA 비용 $1,000</td><td>매입세액 공제 0. 종소세 경비 (× 1,350)</td><td class="num">1,350,000원 (경비)</td></tr>
-          <tr><td><b>환급 세액</b>(다른 매출·매입 없음 가정)</td><td>0 − 1,100,000</td><td class="num"><b>1,100,000원 환급</b></td></tr>
-          <tr><td>정산금으로 신고했다면</td><td>$7,500 × 1,350 = 10,125,000원</td><td class="num">과소신고액 <b>3,375,000원</b></td></tr>
-          <tr><td>과소신고 가산세(영세율 0.5%)</td><td>3,375,000 × 0.5%</td><td class="num"><b>16,875원</b></td></tr>
-          <tr><td>수수료·FBA 경비 합계</td><td>2,025,000 + 1,350,000</td><td class="num"><b>3,375,000원</b> (정산금과 판매대금의 차이와 같음)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h3>검산 줄</h3>
-    <ul>
-      <li>과세표준 차이: $10,000 − $7,500 = $2,500. $2,500 × 1,350원 = <b>3,375,000원</b></li>
-      <li>선적일 환율(1,350원)과 세관 신고 환율(1,330원 가정)이 다르면: $10,000 × 20원 = <b>200,000원</b> 차이. 수출실적명세서에는 <b>선적일 환율</b>을 적습니다.</li>
-      <li>여러 건이면 건별로 계산합니다: $3,000 × 1,350 = 4,050,000원, $2,500 × 1,340 = 3,350,000원 → 합계 <b>7,400,000원</b> (수출실적명세서 ⑱ 원화금액의 합계와 일치해야).</li>
-    </ul>
-    <h3>이 표가 말하는 것</h3>
-    <ol>
-      <li><b>환급액(1,100,000원)은 매입세액에서</b> 나옵니다. 판매대금을 정산금으로 적게 신고해도 매출세액은 0이라 환급액은 그대로지만, <b>영세율 과세표준 과소신고 가산세(0.5%)</b>와 <b>종합소득세 수입금액 누락</b>이 따로 붙습니다.</li>
-      <li><b>플랫폼 수수료 3,375,000원은 부가세 매입세액이 아닙니다.</b> 부가세 환급액에 섞어 넣으면 나중에 불공제로 정정됩니다. 종소세 경비로만 적습니다.</li>
-      <li><b>증빙을 빠뜨리면 13,500,000원의 0.5% = 67,500원</b>이 가산세로 붙습니다(10절 표의 1억 원 사례를 한 건 금액으로 환산한 값).</li>
-    </ol>
-
-    <h2 id="mistakes">13. 가장 많이 틀리는 7가지</h2>
-    <div class="tablewrap">
-      <table class="compact">
-        <thead><tr><th>자주 하는 생각</th><th>사실</th></tr></thead>
-        <tbody>
-          <tr><td>"영세율이면 부가세 신고를 안 해도 된다"</td><td>영세율은 <b>0%를 적용해 신고</b>하는 것입니다. 영세율 매출명세서와 첨부서류를 붙여야 하고, 빠뜨리면 0.5% 가산세가 붙습니다(부가가치세법 §56②, 국세기본법 §47조의2②2호·§47조의3②2호).</td></tr>
-          <tr><td>"플랫폼 정산금을 매출로 신고한다"</td><td>과세표준은 <b>플랫폼 수수료 차감 전 구매자 결제금액 전액</b>입니다(§29③, 서면-2016-부가-5226). 현지에서 징수한 현지 부가세만 빠집니다.</td></tr>
-          <tr><td>"아마존 수수료·FBA 비용도 부가세 공제된다"</td><td>국외 사업자는 국내 세금계산서를 발급하지 않아 <b>매입세액 공제 대상이 아닙니다</b>. 종소세 경비로만 인정됩니다.</td></tr>
-          <tr><td>"수출신고필증에 찍힌 환율로 환산한다"</td><td><b>선적일의 기준환율·재정환율</b>(선적 전 원화 환가 시 환가액)입니다(시행령 §59). 세관 신고 환율·정산일 환율이 아닙니다.</td></tr>
-          <tr><td>"EMS도 수출실적명세서를 내야 한다"</td><td>우체국 소포우편·EMS는 <b>소포수령증</b>이 첨부서류입니다(시행령 §101①표 제1호, 서면-2015-부가-0700). 다만 소포수령증이 없으면 외화획득명세서에 증빙을 붙이는 방법이 있습니다.</td></tr>
-          <tr><td>"목록통관이면 사업자번호만 적으면 자동 적용된다"</td><td>국세청 확인 + 홈택스 <b>부가세 영세율 적용 신청</b>이 필요합니다. 사업자번호·품목번호 기재가 빠지면 국세청 통보 자료에 잡히지 않습니다.</td></tr>
-          <tr><td>"구매대행도 물품대금이 영세율이다"</td><td>단순 구매대행은 물품 수출 영세율이 아니라 <b>수수료가 과세표준(10%)</b>입니다(사전-2020-법령해석부가-0923). 자기 책임·계산으로 사서 반출해야 직수출 영세율입니다.</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 공급시기·환율 매트릭스 + 환율 함정 3</div>
+      <div class="tablewrap">
+        <table class="compact">
+          <thead><tr><th>보낸 방법</th><th>공급시기</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td>수출신고(일반·간이) / 목록통관(직수출)</td><td><b>선(기)적일</b></td><td>시행령 §28⑥1호</td></tr>
+            <tr><td>우체국 소포우편(EMS 포함)</td><td><b>소포수령증 발급일</b></td><td>시행령 §28⑥1호 운영, 부가46015-471, 서면-2015-부가-0700</td></tr>
+            <tr><td>중계무역·위탁판매(무환 수출)·외국인도 등</td><td>수출재화의 <b>공급가액이 확정되는 때</b></td><td>시행령 §28⑥2호, §31①</td></tr>
+            <tr><td>외국인도·위탁가공 등 외국에서 인도</td><td>외국에서 해당 재화가 인도되는 때</td><td>시행령 §28⑥3호, §31①3~5호</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">중간지급조건부 수출도 선적일(부가-434, 2009-03-30) — 수출신고필증의 출항일이 아님.</p>
+      <div class="vgrid v3" style="margin-top:10px">
+        <div class="vcard bad"><span class="badge">✗ 정산일 환율</span><div class="vs" style="margin-top:0">공급시기(선적일)의 「외국환거래법」 기준환율 또는 재정환율(시행령 §59 2호). 공급시기 전 원화로 환가했으면 환가액(§59 1호)</div></div>
+        <div class="vcard bad"><span class="badge">✗ 출항일·세관 신고 환율</span><div class="vs" style="margin-top:0">선적일 기준환율. 수출신고필증 세관 환율은 신고 당시 세관 적용 환율이라 다를 수 있음</div></div>
+        <div class="vcard warnc"><span class="badge">주말·공휴일</span><div class="vs" style="margin-top:0">그 전날 기준환율(서삼 46015-11986, 2002-11-19)</div></div>
+      </div>
+      <p class="cap">수출실적명세서 ⑯환율 = 선적일 기준환율, ⑱원화금액 = ⑰외화금액 × ⑯환율, 원 단위 미만 버림(시행규칙 별지 제40호서식 작성방법).</p>
     </div>
 
-    <h2 id="calendar">14. 오늘 확인 — 2026년 12월~2027년 1월 할 일</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>시기</th><th>할 일</th></tr></thead>
-        <tbody>
-          <tr><td>2026년 12월</td><td>2026년 7~12월(간이는 1년) <b>선적 건별</b> 수출신고번호·선적일·통화·금액 정리. 목록통관은 사업자등록번호·품목번호 기재 내역 확인</td></tr>
-          <tr><td>2026년 12월</td><td>선적일 기준환율로 건별 원화 환산(주말·공휴일은 전날 환율). 수출신고필증·AWB·운송장·소포수령증 사후 소명 자료 보관</td></tr>
-          <tr><td>2027년 1월</td><td>홈택스에서 <b>부가세 영세율 적용 신청</b>(목록통관 간편적용 대상). 국세청 확인 건이 안 보이면 수출실적명세서로 준비</td></tr>
-          <tr><td><b>2027-01-25(월)</b></td><td>2026년 2기 확정신고(간이는 1년분) — 영세율 과세표준·영세율 매출명세서·수출실적명세서(또는 소포수령증) 제출, 매입세액 대조</td></tr>
-          <tr><td>2027-01-25(월)</td><td>낼 세금이 있으면 카드 수수료(0.7%·간이 0.4%)와 기한 연장을 따져 봄(<a href="/guides/seller-vat-payment-extension-card-fee.html">53편</a>)</td></tr>
-          <tr><td>2027년 5월</td><td>종합소득세 신고 — 해외 플랫폼 수수료·FBA 비용을 경비로, 영세율 판매대금 전액을 수입금액으로</td></tr>
-        </tbody>
-      </table>
+    <h2 id="base">4. 과세표준은 판매대금 전액 — 수수료·FBA는 경비</h2>
+    <p>공급가액은 "대금, 요금, 수수료, 그 밖에 어떤 명목이든" 공급받는 자로부터 받는 모든 금전적 가치입니다(부가가치세법 §29③, 국세청 답변 서면-2016-부가-5226·서면인터넷방문상담3팀-1477).</p>
+    <p>그래서 플랫폼 수수료는 과세표준에서 빼는 것이 아니라, 받은 대가 전액을 신고하고 비용으로 따로 처리합니다. 소비자 결제금액 $10,000이면 $10,000 전액이 영세율 과세표준이고, 정산금 $7,500은 과세표준이 아닙니다.</p>
+    <p>현지 부가세는 빠집니다. 오픈마켓이 현지에서 VAT·판매세를 징수해 납부하면 그 상당액은 국내 과세표준에서 제외한다는 해석이 있습니다(서면-2016-부가-5226 등). "정산서에 찍힌 금액"이 기준이 아닙니다. 정산금으로만 신고하면 영세율 과세표준 과소신고와 종합소득세 수입금액 누락이 함께 생깁니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> $10,000 영수증 분해 — 무엇이 과세표준인가</div>
+      <div class="decomp">
+        <div class="row total"><div><b>소비자 결제금액</b> — 현지 판매세 별도</div><div class="big">$10,000</div></div>
+        <div class="row total"><div>→ <b>영세율 과세표준 전액</b>(× 선적일 환율)</div><div class="big">$10,000</div></div>
+        <div class="row minus"><div>판매수수료 15% −$1,500 → 과세표준에서 차감하지 않음. 매입세액 공제 0(국내 세금계산서 없음), 종소세 경비</div><div class="big">−$1,500</div></div>
+        <div class="row minus"><div>FBA·물류비 −$1,000 → 같음</div><div class="big">−$1,000</div></div>
+        <div class="row cut"><div><b>정산금</b> → 과세표준이 아님</div><div class="big">$7,500</div></div>
+      </div>
+      <div class="note" style="margin:12px 0 0"><b class="inl">현지 부가세 제외</b> 해외 오픈마켓이 현지에서 VAT·판매세를 징수해 납부하는 구조라면 그 상당액은 국내 과세표준에서 제외(서면-2016-부가-5226·서면인터넷방문상담3팀-1477 해석 요약) — 정산서에서 세금 항목 따로 확인. 현지 부가세를 뺀 소비자 결제금액 = 플랫폼이 떼기 전 금액</div>
+      <div class="warn" style="margin:10px 0 0"><b>정산금으로만 신고하면</b>영세율 과세표준 과소신고 + 종합소득세 수입금액 누락</div>
+      <p class="cap">국세청 답변: “공급에 대한 과세표준은 거래상대방으로부터 받은 대금·요금·수수료 기타 명목 여하에 불구하고 대가관계에 있는 모든 금전적 가치 있는 것”(서면-2016-부가-5226, 서면인터넷방문상담3팀-1477)</p>
     </div>
 
-    <div class="cta" id="free">
+    <h3 id="fees">해외 플랫폼 수수료·FBA — 부가세 공제 0, 종소세 경비</h3>
+    <p>해외 플랫폼 수수료·FBA는 부가세 매입세액 공제 대상이 아닙니다. 국외 사업자라 국내 세금계산서를 발급하지 않기 때문입니다. 종합소득세 필요경비로만 인정되고, 외화 수수료는 합리적인 환율로 원화 환산합니다. 대리납부 의무도 원칙적으로 없습니다(아래 카드).</p>
+    <p>국내 사입·포장재·국내 광고비·국내 택배비의 세금계산서 매입세액은 영세율 매출과 상계되어 환급됩니다. 수입 재화 부가세는 수입세금계산서로만 공제합니다(<a href="/guides/import-tax-invoice-vat-proof.html">52편</a>).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 해외 플랫폼 비용 3분할 + 환급</div>
+      <div class="vgrid v3">
+        <div class="vcard bad"><span class="badge">부가세 매입세액 공제 · 불가</span><div class="vs" style="margin-top:0">국외 사업자(아마존·쇼피·큐텐 등)는 국내 세금계산서를 발급하지 않음. 국내 부가세 매입세액 공제는 국내 세금계산서·수입세금계산서 등 적법한 증빙을 받은 것만</div></div>
+        <div class="vcard ok"><span class="badge">종합소득세(법인세) · 경비 인정</span><div class="vs" style="margin-top:0">필요경비로 인정. 외화로 낸 수수료는 결제일·공급시기 등 합리적인 환율 기준으로 원화 환산해 경비로 적음</div></div>
+        <div class="vcard warnc"><span class="badge">대리납부 §52 · 원칙적으로 없음</span><div class="vs" style="margin-top:0">부가가치세법 제52조 제1항 원칙적으로 대리납부 의무가 있지만, 공급받은 용역을 과세사업에 제공하는 경우는 제외(§52①). 수출 판매는 영세율이 적용되는 과세사업이라 해외 플랫폼 수수료의 대리납부 의무는 원칙적으로 없음. 국세청은 해외 오픈마켓의 상품 중개 용역이 간편사업자등록 대상 '전자적 용역'에도 해당하지 않는다고 봄(사전-2015-법령해석부가-0256). 구조에 따라 달라질 수 있으니 세무사와 확인</div></div>
+      </div>
+      <p class="cap">국내 사입·포장재·국내 광고비·국내 택배비에 받은 세금계산서 매입세액 → 영세율 매출과 상계 → 환급. 수입 재화의 부가세는 수입세금계산서로만 공제(<a href="/guides/import-tax-invoice-vat-proof.html">52편</a>).</p>
+    </div>
+
+    <h2 id="proof">5. 보낸 방법이 증빙을 정한다 — 수출실적명세서·소포수령증·목록통관 간편적용</h2>
+    <p>보낸 방법이 첨부서류를 정합니다(아래 표). 수출신고(일반·간이)는 수출실적명세서, 우체국 소포우편·EMS는 소포수령증, 수출신고 없는 국제특송(DHL·FedEx·UPS)은 외화획득명세서 + 입증 서류(부득이한 사유)입니다.</p>
+    <p>수출실적명세서에 수출신고필증은 붙이지 않습니다. 신고번호만 적고, 필증·선하증권(B/L)·운송장·외화입금 내역은 사후 소명용으로 보관합니다. 구매확인서·내국신용장 공급은 첨부서류가 다릅니다. 부득이한 사유로 법정 서류를 못 내면 국세청장이 정한 서류로 대신합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 보낸 방법별 영세율 첨부서류</div>
+      <div class="tablewrap">
+        <table class="compact">
+          <thead><tr><th>보낸 방법</th><th>통관</th><th>영세율 첨부서류</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>일반수출신고·간이수출신고</td><td>수출신고 수리</td><td><b>수출실적명세서</b>(시행규칙 별지 제40호서식(1), 많은 건은 (2))</td><td>수출신고번호·선적일·환율·외화·원화 기재</td></tr>
+            <tr><td>특송 목록통관(사업자번호 기재)</td><td>목록통관</td><td><b>수출실적명세서</b> 또는 홈택스 <b>목록통관 간편적용 신청</b></td><td>아래 간편적용 참고</td></tr>
+            <tr><td>우체국 소포우편·EMS</td><td>우편물목록</td><td><b>소포수령증</b>(우체국장 발행)</td><td>EMS도 소포우편(서면-2015-부가-0700)</td></tr>
+            <tr><td>수출신고 없는 국제특송(DHL·FedEx·UPS)</td><td>특송</td><td><b>외화획득명세서 + 외화획득을 입증하는 서류</b>(부득이한 사유)</td><td>집행기준 56-101-1, 서면-2019-부가-4820</td></tr>
+            <tr><td>중계무역·위탁판매·외국인도·위탁가공</td><td>—</td><td>수출계약서 사본 또는 외화입금증명서</td><td>시행령 §101①표 제2호</td></tr>
+            <tr><td>국외에서 제공하는 용역</td><td>—</td><td>외화입금증명서 또는 용역공급계약서</td><td>시행령 §101①표(용역)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap"><b>법령</b> 부가가치세법 §56①, 시행령 §101①표 제1호, §101②(확정신고서에도 첨부, 예정신고 때 이미 낸 서류는 제외), 시행규칙 §69①(수출실적명세서 = 별지 제40호서식(1)·(2)) · <b>부득이</b> 시행령 §101① 단서, 「부가가치세 영세율 적용에 관한 규정」. 오픈마켓이 일괄 발송해 EMS 소포수령증이 없을 때도 외화획득명세서에 증빙을 붙이는 방법(서면-2015-부가-0700, 서면-2019-부가-4820) · <b>필증</b> 수출실적명세서에 수출신고필증을 붙이지 않음 — 명세서에 수출신고번호를 적고, 필증·선하증권(B/L)·운송장·외화입금 내역은 사후 소명용 보관(직수출은 영세율 매출명세서 + 수출실적명세서로 충분). 구매확인서·내국신용장 공급은 첨부서류가 다름(내국신용장·구매확인서 전자발급명세서 + 매출처별 세금계산서합계표)</p>
+    </div>
+
+    <h3 id="simple">목록통관 영세율 간편적용 — 사업자등록번호를 적었을 때</h3>
+    <p>목록통관 간편적용(2024년 12월~, 관세청 공지 202501082591): 사업자등록번호를 기재해 목록통관으로 수출한 내역이 국세청에서 확인되면, 홈택스 '부가세 영세율 적용 신청'으로 증빙 없이 간편적용됩니다(2025년 1월 신고분부터).</p>
+    <p>자동이 아닙니다. 사업자등록번호가 빠지거나(배대지 경유 등) 국세청 확인이 안 되면 수출실적명세서와 통관·배송 증빙으로 소명해야 합니다. 간편적용이어도 영세율 매출명세서와 과세표준 신고는 그대로 필요합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 목록통관 영세율 간편적용 4단계</div>
+      <div class="stepsx">
+        <div class="stepx"><span class="no">1</span><b>목록통관 신고</b>사업자등록번호 + 품목번호(HS 10단위) 기재</div>
+        <div class="stepx"><span class="no">2</span><b>관세청 → 국세청 자료</b>관세법 §254조의2① 탁송품 운송업자가 세관장에게 제출하는 수출 통관목록 자료 → 국세청에 매월 10일(출항일자 기준) 제공</div>
+        <div class="stepx"><span class="no">3</span><b>홈택스 신청</b>세금신고 &gt; 부가가치세 신고 &gt; 부가가치세 과세신고(일반·간이·대리납부) → 부가세 영세율 적용 신청</div>
+        <div class="stepx"><span class="no">4</span><b>증빙 불요</b>국세청에서 확인되는 목록통관 수출 건은 증빙자료 첨부 불요(2025년 1월 부가세 신고분부터)</div>
+      </div>
+      <p class="cap">대상: 사업자등록번호를 기재해 목록통관으로 수출된 내역이 국세청에서 확인되고, 사업자가 부가세 영세율 적용을 신청한 물품 · 시행: 2024년 12월 과세자료 시스템 연계 완료(관세청 공지 202501082591, 2025-01-08) · 관세청 보도자료(2024-08-22): 사업자등록번호와 품목번호(HS 10단위)까지 기재해야 국세청 통보 자료에 잡힘</p>
+      <div class="warn" style="margin:12px 0 0"><b>자동이 아님</b>사업자등록번호가 빠지거나(배대지 경유 등) 국세청 확인이 안 되면 홈택스 신청만으로는 안 되고 수출실적명세서·통관·배송 증빙으로 소명. 간편적용이어도 영세율 매출명세서와 영세율 과세표준 신고는 필요. 간편적용은 “수출실적명세서를 대신한다”는 뜻이지 “신고를 안 한다”는 뜻이 아님</div>
+    </div>
+
+    <h3 id="customs">수출신고 실무 — 간이수출신고 500만 원·목록통관 200만 원</h3>
+    <p>수출신고는 일반(제한 없음)·간이수출신고(FOB 500만 원 이하)·목록통관(FOB 200만 원 이하) 세 가지입니다(관세청 고시 제2025-73호, 부칙 시행 2026-06-26). 기준은 바뀌어 왔으니 2027년 1월 신고 전에 관세청 공지를 확인하세요. 신고 후 30일 안에 선적하지 않으면(1년까지 연장 가능) 과태료 10~50만 원이고, 잠정가격신고는 90일 안에 정정합니다(고시 §42②).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 수출신고 3제도 — 금액 기준</div>
+      <div class="vgrid v3">
+        <div class="vcard"><span class="badge">관세법 §241</span><div class="vv" style="font-size:17px">일반수출신고</div><div class="vs">금액 제한 없음 · 정식 신고 절차</div></div>
+        <div class="vcard ok"><span class="badge">고시 §43①</span><div class="vv" style="font-size:17px">간이수출신고</div><div class="vs"><b>FOB 500만 원 이하</b>(전자상거래 물품 등)<br>신고 항목 간소화(2024년 보도자료 기준 57→27개), 수출실적 인정·관세환급은 일반수출신고와 동일 · 관세청 보도자료 2024-07-03</div></div>
+        <div class="vcard"><span class="badge">고시 §55①8호</span><div class="vv" style="font-size:17px">목록통관</div><div class="vs"><b>FOB 200만 원 이하</b>(환급대상 아닌 물품 등)<br>수출신고를 생략하고 특송업체 통관목록·우체국 우편물목록 제출로 처리</div></div>
+      </div>
+      <p class="cap">변천: 간이수출신고 2024-08-01 200만→400만 원(관세청 공지 202408142506) → 2025-12-24 개정 고시 §43① FOB 500만 원, 부칙 시행 2026-06-26. 목록통관 기준은 §55①8호 FOB 200만 원 이하 유지. 2027년 1월 신고 전 관세청 공지 재확인.</p>
+      <ul class="chips">
+        <li>① 적재이행 — 우체국 EMS로 보내면서 수출신고 했다면 접수 때 수출신고필증 제시해 적재이행 처리</li>
+        <li>② 신고 후 30일 안 선적(1년까지 연장 가능) → 과태료 10~50만 원(관세청 보도자료 2024-07-03·2024-08-22)</li>
+        <li>③ 수출신고필증 직접 발급 가능(관세청 2024-08-22), UNI-PASS에서 수출신고번호·선적일·결제금액·통화 확인</li>
+        <li>④ 잠정가격신고 — 적재예정금액으로 신고, 판매금액 확정일·입금일부터 90일이 지나기 전에 실제 공급금액으로 정정(고시 §42②), 정정 금액이 수출실적명세서·영세율 과세표준 기준</li>
+      </ul>
+    </div>
+
+    <h2 id="filing">6. 신고서에 어디에 적나 — 영세율 매출명세서와 수출실적명세서</h2>
+    <p>홈택스 경로: 로그인 → 세금신고 → 부가가치세 신고 → 부가가치세 과세신고(일반·간이·대리납부) → 신고서 작성. 매출세액 화면의 기타항목(정규영수증 외, 영세율)과 과세표준명세에서 영세율 과세표준을 적고, 신고 부속·증빙서류 제출에서 영세율 매출명세서·수출실적명세서·목록통관 간편적용을 선택합니다. 예정고지 대상 개인 셀러는 확정신고(1월 25일) 때 붙이고, 예정신고를 하면 그때 붙입니다(시행령 §101②, §56①).</p>
+    <p>영세율 매출명세서(별지 제29호서식)는 부가가치세법상 영세율과 조세특례제한법상 영세율 공급실적을 구분해 적습니다(시행규칙 §62⑩). 수출실적명세서(갑)(별지 제40호서식(1))는 건별로 수출신고번호·선(기)적일자·통화코드·환율·외화금액·원화금액을 적고, (을)(별지 제40호서식(2))은 (갑)에 다 적을 수 없는 건을 연속 기재합니다(시행규칙 §69①).</p>
+    <p>작성 칸 ⑬~⑱과 신고 순서 6단계는 아래 카드에 있습니다. 영세율 매출명세서 합계는 신고서 영세율 과세표준과, 수출실적명세서 (갑) 합계는 각 건 합계와 일치해야 합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 신고 순서 6단계 · 두 명세서 · 작성 칸 ⑬~⑱</div>
+      <div class="stepsx s3">
+        <div class="stepx"><span class="no">1</span><b>선적 건 정리</b>7~12월(또는 1년) 선적 건을 수출신고번호·선적일·통화·금액으로 표에 정리</div>
+        <div class="stepx"><span class="no">2</span><b>환산</b>선적일 환율로 원화 환산</div>
+        <div class="stepx"><span class="no">3</span><b>수출실적명세서 작성</b>건별 수출실적명세서 작성</div>
+        <div class="stepx"><span class="no">4</span><b>신고서</b>부가세 신고서 영세율 과세표준 기재</div>
+        <div class="stepx"><span class="no">5</span><b>영세율 매출명세서 작성</b>부가가치세법·조특법 영세율 구분</div>
+        <div class="stepx"><span class="no">6</span><b>첨부·제출</b>신고 부속·증빙서류 제출</div>
+      </div>
+      <div class="vgrid v2" style="margin-top:10px">
+        <div class="vcard"><span class="badge">영세율 매출명세서 · 별지 제29호서식</span><div class="vs" style="margin-top:0">부가가치세법상 영세율(§21 직접수출, §22 국외 용역 등)과 조세특례제한법상 영세율 공급실적을 구분해 금액 기재(시행규칙 §62⑩)</div></div>
+        <div class="vcard"><span class="badge">수출실적명세서(갑) · 별지 제40호서식(1)</span><div class="vs" style="margin-top:0">건별 수출신고번호, 선(기)적일자, 통화코드, 환율(선적일 기준환율·재정환율), 외화금액, 원화금액(원 단위 미만 절사). 수출재화 외의 영세율(국외 제공 용역 등)은 '기타 영세율적용'란. (을)(별지 제40호서식(2)): (갑)에 다 적을 수 없는 수출실적분을 연속 기재(시행규칙 §69①)</div></div>
+      </div>
+      <div class="tablewrap" style="margin-top:12px">
+        <table class="compact">
+          <thead><tr><th>칸</th><th>적는 내용</th></tr></thead>
+          <tbody>
+            <tr><td>⑬</td><td>수출신고서의 신고번호</td></tr>
+            <tr><td>⑭</td><td>물품을 실질적으로 선(기)적한 일자</td></tr>
+            <tr><td>⑮</td><td>결제받기로 한 외국통화 코드(USD 등)</td></tr>
+            <tr><td>⑯</td><td>선적일의 기준환율 또는 재정환율</td></tr>
+            <tr><td>⑰</td><td>수출신고서의 결제금액(인도조건에 따라 받기로 한 전체 수출금액)</td></tr>
+            <tr><td>⑱</td><td>⑰×⑯ 또는 선적일 전 원화 환가액(원 단위 미만 절사)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap"><b>홈택스 경로</b> 로그인 → 세금신고 → 부가가치세 신고 → 부가가치세 과세신고(일반·간이·대리납부) → 신고서 작성. 매출세액 작성 화면의 기타항목(정규영수증 외, 영세율)과 과세표준명세에서 영세율 과세표준 기재. 첨부: 신고 부속·증빙서류 제출 메뉴에서 영세율 매출명세서 · 수출실적명세서 · 목록통관 간편적용(부가세 영세율 적용 신청). 예정고지 대상 개인 셀러는 확정신고(1월 25일) 때 첨부, 환급 빨리 받으려고 예정신고 하면 그때 첨부(시행령 §101②, 부가가치세법 §56①) · <b>합계 대조</b> 영세율 매출명세서 합계금액 = 신고서 영세율 과세표준 / 수출실적명세서 (갑) 합계 = 각 건 합계</p>
+    </div>
+
+    <h2 id="penalty">7. 첨부서류를 빠뜨리면 신고로 안 봐 — 0.5% 가산세, 환급은?</h2>
+    <p>부가가치세법 §56②: 첨부서류를 첨부하지 않은 부분은 예정·확정신고로 보지 않습니다. 그 결과가 영세율 과세표준 신고불성실 가산세 0.5%입니다.</p>
+    <p>무신고면 무신고가산세(일반 20%, 부정 40%)에 영세율 과세표준의 0.5%를 더하고(국세기본법 §47조의2②2호), 과소신고·누락이면 과소신고가산세(일반 10%, 부정 40% 등)에 0.5%를 더합니다(§47조의3②2호). 매출이 영세율 대상임이 확인되면 영세율 자체는 적용됩니다(집행기준 60-0-16).</p>
+    <p>수정신고·기한 후 신고 감면(국세기본법 §48): 수정신고 1개월 이내 90%부터 10%까지, 기한 후 신고 1개월 50%·3개월 30%·6개월 20%가 원칙입니다. 2026-12-02 국회 통과 개정안(2027-01-01 시행 예정, 공포 전)은 기한 후 신고 1주일 이내 구간 75%를 신설했습니다. 처음부터 붙여 신고하는 것이 가장 쌉니다(<a href="/guides/seller-vat-amended-late-penalty.html">44편</a>).</p>
+    <p>매출이 영세율이 아닌데 0%로 신고하거나 요건을 못 갖추면 10% 과세로 바뀌고 본세·가산세가 함께 나옵니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 첨부 누락 0.5% 가산세 — 사례 4</div>
+      <p class="cap" style="margin:0 0 10px">§56② 첨부서류를 첨부하지 않은 부분은 예정·확정신고로 보지 않음 → 영세율 과세표준 신고불성실 가산세 0.5%. 무신고: 무신고가산세(일반 20%, 부정 40%) + 영세율 과세표준 0.5%(§47조의2②2호). 과소신고·누락: 과소신고가산세(일반 10%, 부정 40% 등) + 0.5%(§47조의3②2호). 영세율 대상 확인 시 영세율 자체는 적용(부가가치세 집행기준 60-0-16).</p>
+      <div class="vgrid v2">
+        <div class="vcard bad"><span class="badge">① 1억 원 전체 무신고·첨부 없음</span><div class="vv" style="font-size:17px">500,000원</div><div class="vs">1억 × 0.5% (+ 무신고가산세는 납부세액 기준)</div></div>
+        <div class="vcard bad"><span class="badge">② 8,000만 원 중 2,000만 원 누락</span><div class="vv" style="font-size:17px">100,000원</div><div class="vs">2,000만 × 0.5% (+ 과소신고가산세 10%)</div></div>
+        <div class="vcard bad"><span class="badge">③ 1억 원 신고, 수출실적명세서 누락</span><div class="vv" style="font-size:17px">500,000원</div><div class="vs">1억 × 0.5%</div></div>
+        <div class="vcard bad"><span class="badge">④ 정산금 10,125,000원만 신고</span><div class="vv" style="font-size:17px">16,875원</div><div class="vs">3,375,000 × 0.5% (+ 종소세 수입금액 누락)</div></div>
+      </div>
+      <div class="note" style="margin:12px 0 0"><b>감면 스트립 · 국세기본법 §48</b>수정신고는 1개월 이내 90%부터 10%까지, 기한 후 신고는 1개월 이내 50%·3개월 이내 30%·6개월 이내 20%가 원칙. 2026-12-02 국회 통과 개정안(2027-01-01 시행 예정, 공포 전)은 기한 후 신고 1주일 이내 구간 75% 신설. 처음부터 붙여 신고하는 것이 가장 쌈(<a href="/guides/seller-vat-amended-late-penalty.html">44편</a>)</div>
+      <div class="warn" style="margin:10px 0 0"><b>매출이 영세율이 아닌데 0%로 신고하거나 요건을 못 갖추면</b>10% 과세로 전환, 부가세 본세·가산세가 함께 나옴</div>
+    </div>
+
+    <h3 id="refund">환급 — 매입세액 공제, 간이과세자는 환급 없음</h3>
+    <p>일반과세자는 매출세액(0)보다 매입세액이 크면 차액을 환급받고, 사업설비·영세율 등 요건에 해당하면 조기환급입니다(§59②). 영세율 자체가 조기환급 사유 하나지만 예정신고 때 첨부서류를 붙이는 등 절차가 다릅니다(<a href="/guides/seller-vat-early-refund.html">45편</a>).</p>
+    <p>간이과세자는 환급이 없습니다(부가가치세법 제63조 제6항). 간이과세 포기(§70)로 일반과세자로 전환하면 환급 대상입니다(<a href="/guides/seller-tax-type-switch-vat.html">39편</a>·<a href="/vat-type.html">과세유형 전환 계산기</a>). 면세사업용 매입세액은 영세율 매출과도 상계되지 않습니다(§39 불공제).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 환급 — 누가 받나</div>
+      <div class="vgrid v3">
+        <div class="vcard ok"><span class="badge">① 일반과세자 — 환급 O</span><div class="vs" style="margin-top:0">매출세액(0)보다 매입세액이 크면 차액 환급. 대상: 국내 사입·포장재·국내 광고비·택배비의 세금계산서 매입세액, 수입세금계산서의 수입 부가세. 확정신고 뒤 일반환급, 사업설비·영세율 등 요건에 해당하면 조기환급(부가가치세법 §59②). 영세율 적용 자체가 조기환급 사유 중 하나지만 예정신고 때 첨부서류를 붙이는 등 절차가 다름(45편)</div></div>
+        <div class="vcard bad"><span class="badge">② 간이과세자 — 환급 X</span><div class="vs" style="margin-top:0">납부세액은 매출세액에서 공제액을 뺀 금액이고, 공제액 합계가 납부세액을 넘는 부분은 없는 것으로 봄(부가가치세법 §63⑥). 영세율 매출이면 매출세액이 0이라 공제할 곳이 없어 사입 부가세를 환급받지 못함. 간이과세 포기(§70)로 일반과세자로 전환하면 환급 대상(39편·과세유형 전환 계산기)</div></div>
+        <div class="vcard warnc"><span class="badge">③ 면세사업용 매입세액 — 상계 X</span><div class="vs" style="margin-top:0">영세율 매출과도 상계되지 않음(§39 불공제). 면세로 파는 비중이 있으면 안분 계산이 필요</div></div>
+      </div>
+    </div>
+
+    <h2 id="case">8. 가상 검산 — 아마존 미국 판매 달러 10,000 한 건</h2>
+    <p>선적일 2026-12-03, 소비자 결제금액 $10,000(현지 판매세 별도), 판매수수료 15%($1,500), FBA $1,000, 정산금 $7,500, 선적일 기준환율 1,350원/USD로 가정합니다.</p>
+    <p>영세율 과세표준 $10,000 × 1,350원 = 13,500,000원, 매출세액 0원. 국내 사입(세금계산서 공급가액 11,000,000원)의 매입세액 1,100,000원이 환급됩니다. 아마존 수수료 $1,500(경비 2,025,000원)과 FBA $1,000(경비 1,350,000원)은 매입세액 공제 0입니다.</p>
+    <p>정산금 $7,500으로만 신고하면 10,125,000원이 되고, 과소신고액 3,375,000원의 0.5% = 16,875원 가산세와 종소세 수입금액 누락이 붙습니다.</p>
+    <p>선적일 환율 1,350원과 세관 신고 환율 1,330원(가정)이 다르면 $10,000 × 20원 = 200,000원 차이입니다. 증빙을 빠뜨리면 13,500,000원 × 0.5% = 67,500원 가산세가 붙습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 아마존 미국 판매 $10,000 가상 검산</div>
+      <div class="stepsx">
+        <div class="stepx"><span class="no">1</span><b>소비자 결제 → 과세표준</b>$10,000(현지 판매세 별도) × 1,350원 = <b>13,500,000원</b></div>
+        <div class="stepx"><span class="no">2</span><b>매출세액</b>13,500,000 × 0% = <b>0원</b></div>
+        <div class="stepx"><span class="no">3</span><b>국내 사입 매입세액</b>공급가액 11,000,000 × 10% = <b>1,100,000원</b> → 환급 0 − 1,100,000 = <b>1,100,000원 환급</b>(다른 매출·매입 없음 가정)</div>
+        <div class="stepx"><span class="no">4</span><b>플랫폼 수수료·FBA</b>수수료 $1,500 → 매입세액 공제 0, 종소세 경비 2,025,000원 · FBA $1,000 → 공제 0, 경비 1,350,000원 · 경비 합계 3,375,000원(정산금과 판매대금의 차이와 같음)</div>
+      </div>
+      <div class="vgrid v3" style="margin-top:10px">
+        <div class="vcard"><span class="badge">검산 ①</span><div class="vs" style="margin-top:0">과세표준 차이 $10,000 − $7,500 = $2,500 → $2,500 × 1,350원 = <b>3,375,000원</b> · 정산금으로 신고했다면 $7,500 × 1,350 = 10,125,000원 → 과소신고 가산세(영세율 0.5%) <b>16,875원</b></div></div>
+        <div class="vcard"><span class="badge">검산 ②</span><div class="vs" style="margin-top:0">선적일 환율 1,350원 vs 세관 신고 환율 1,330원(가정) → $10,000 × 20원 = <b>200,000원</b> 차이. 수출실적명세서에는 선적일 환율</div></div>
+        <div class="vcard"><span class="badge">검산 ③</span><div class="vs" style="margin-top:0">여러 건은 건별 계산: $3,000 × 1,350 = 4,050,000원, $2,500 × 1,340 = 3,350,000원 → 합계 <b>7,400,000원</b>(수출실적명세서 ⑱ 원화금액 합계와 일치해야)</div></div>
+      </div>
+      <div class="note" style="margin:12px 0 0"><b>이 표가 말하는 것</b>환급액(1,100,000원)은 매입세액에서 나옴. 판매대금을 정산금으로 적게 신고해도 매출세액은 0이라 환급액은 그대로지만, 영세율 과세표준 과소신고 가산세(0.5%)와 종합소득세 수입금액 누락이 따로 붙음. 플랫폼 수수료 3,375,000원은 부가세 매입세액이 아님 — 부가세 환급액에 섞어 넣으면 나중에 불공제로 정정, 종소세 경비로만. 증빙을 빠뜨리면 13,500,000원 × 0.5% = 67,500원 가산세</div>
+      <p class="cap">가상: 선적일 2026-12-03 · 기준환율 1,350원/USD · 다른 매출·매입 없음</p>
+    </div>
+
+    <h2 id="mistakes">9. 가장 많이 틀리는 7가지</h2>
+    <p>이 7개만 바로잡으면 됩니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 자주 하는 생각 ✗ → 사실 ✓</div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"영세율이면 부가세 신고를 안 해도 된다"</div><div class="o"><span class="mk">✓</span>영세율은 <b>0%를 적용해 신고</b>하는 것입니다. 영세율 매출명세서와 첨부서류를 붙여야 하고, 빠뜨리면 0.5% 가산세가 붙습니다(부가가치세법 §56②, 국세기본법 §47조의2②2호·§47조의3②2호).</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"플랫폼 정산금을 매출로 신고한다"</div><div class="o"><span class="mk">✓</span>과세표준은 <b>플랫폼 수수료 차감 전 구매자 결제금액 전액</b>입니다(§29③, 서면-2016-부가-5226). 현지에서 징수한 현지 부가세만 빠집니다.</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"아마존 수수료·FBA 비용도 부가세 공제된다"</div><div class="o"><span class="mk">✓</span>국외 사업자는 국내 세금계산서를 발급하지 않아 <b>매입세액 공제 대상이 아닙니다</b>. 종소세 경비로만 인정됩니다.</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"수출신고필증에 찍힌 환율로 환산한다"</div><div class="o"><span class="mk">✓</span><b>선적일의 기준환율·재정환율</b>(선적 전 원화 환가 시 환가액)입니다(시행령 §59). 세관 신고 환율·정산일 환율이 아닙니다.</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"EMS도 수출실적명세서를 내야 한다"</div><div class="o"><span class="mk">✓</span>우체국 소포우편·EMS는 <b>소포수령증</b>이 첨부서류입니다(시행령 §101①표 제1호, 서면-2015-부가-0700). 다만 소포수령증이 없으면 외화획득명세서에 증빙을 붙이는 방법이 있습니다.</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"목록통관이면 사업자번호만 적으면 자동 적용된다"</div><div class="o"><span class="mk">✓</span>국세청 확인 + 홈택스 <b>부가세 영세율 적용 신청</b>이 필요합니다. 사업자번호·품목번호 기재가 빠지면 국세청 통보 자료에 잡히지 않습니다.</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"구매대행도 물품대금이 영세율이다"</div><div class="o"><span class="mk">✓</span>단순 구매대행은 물품 수출 영세율이 아니라 <b>수수료가 과세표준(10%)</b>입니다(사전-2020-법령해석부가-0923). 자기 책임·계산으로 사서 반출해야 직수출 영세율입니다.</div></div>
+    </div>
+
+    <h2 id="calendar">10. 오늘 확인 — 2026년 12월~2027년 5월 할 일</h2>
+    <p>이 순서로 준비하세요.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 체크리스트 타임라인</div>
+      <ul class="tl">
+        <li><div class="d">2026년 12월</div><div class="task">2026년 7~12월(간이는 1년) 선적 건별 수출신고번호·선적일·통화·금액 정리. 목록통관은 사업자등록번호·품목번호 기재 내역 확인</div></li>
+        <li><div class="d">2026년 12월</div><div class="task">선적일 기준환율로 건별 원화 환산(주말·공휴일은 전날 환율). 수출신고필증·AWB·운송장·소포수령증 사후 소명 자료 보관</div></li>
+        <li><div class="d">2027년 1월</div><div class="task">홈택스에서 부가세 영세율 적용 신청(목록통관 간편적용 대상). 국세청 확인 건이 안 보이면 수출실적명세서로 준비</div></li>
+        <li><div class="d"><span class="hot">2027-01-25(월)</span></div><div class="task">2026년 2기 확정신고(간이는 1년분) — 영세율 과세표준·영세율 매출명세서·수출실적명세서(또는 소포수령증) 제출, 매입세액 대조</div></li>
+        <li><div class="d"><span class="hot">2027-01-25(월)</span></div><div class="task">낼 세금이 있으면 카드 수수료(0.7%·간이 0.4%)와 기한 연장을 따져 봄(<a href="/guides/seller-vat-payment-extension-card-fee.html">53편</a>)</div></li>
+        <li><div class="d">2027년 5월</div><div class="task">종합소득세 신고 — 해외 플랫폼 수수료·FBA 비용을 경비로, 영세율 판매대금 전액을 수입금액으로</div></li>
+      </ul>
+      <p class="cap">근거: 부가가치세법 §48·§49·§67, 시행령 §101②. 상세 일정은 국세청 공고로 다시 확인하세요.</p>
+    </div>
+
+
+<div class="cta" id="free">
       <div class="eyebrow">무료 대조 · 누락 찾기 · 세팅</div>
       <h3>해외 정산서와 수출 내역, 건별로 맞춰 보세요</h3>
       <p>
@@ -626,66 +663,35 @@ pre{white-space:pre-wrap;word-break:break-word}
       </p>
     </div>
 
-    <h2 id="faq">16. 자주 묻는 질문</h2>
+    <h2 id="faq">자주 묻는 질문</h2>
     <details>
       <summary>해외로 팔면 부가세를 안 내도 되나요?</summary>
-      <p>부가세를 내지 않는 것이 아니라 영세율(0%)로 신고하는 것입니다. 재화의 공급이 수출에 해당하면 영세율이 적용되고(부가가치세법 제21조 제1항), 매출세액은 0이지만 매입세액은 공제되어 환급으로 이어집니다. 다만 영세율 매출명세서와 첨부서류를 신고서에 붙여야 합니다(제56조 제1항).</p>
+      <p>부가세를 내지 않는 것이 아니라 영세율(0%)로 신고하는 것입니다. 재화의 공급이 수출에 해당하면 영세율이 적용되고(부가가치세법 제21조 제1항), 매출세액은 0이지만 매입세액은 공제되어 환급으로 이어집니다. 다만 영세율 매출명세서와 첨부서류를 신고서에 붙여야 합니다(제56조 제1항). <a href="#three">→ 1절</a></p>
     </details>
     <details>
       <summary>영세율 첨부서류는 무엇인가요?</summary>
-      <p>보낸 방법에 따라 다릅니다. 수출신고를 했거나 특송 목록통관으로 보냈으면 수출실적명세서(시행규칙 별지 제40호서식), 우체국 소포우편·EMS로 보냈으면 우체국장이 발행한 소포수령증입니다(부가가치세법 시행령 제101조 제1항 표 제1호, 시행규칙 제69조 제1항). 중계무역·위탁판매 등은 수출계약서 사본 또는 외화입금증명서입니다.</p>
+      <p>보낸 방법에 따라 다릅니다. 수출신고를 했거나 특송 목록통관으로 보냈으면 수출실적명세서(시행규칙 별지 제40호서식), 우체국 소포우편·EMS로 보냈으면 우체국장이 발행한 소포수령증입니다(부가가치세법 시행령 제101조 제1항 표 제1호, 시행규칙 제69조 제1항). 중계무역·위탁판매 등은 수출계약서 사본 또는 외화입금증명서입니다. <a href="#proof">→ 5절</a></p>
     </details>
     <details>
       <summary>영세율 과세표준은 정산금인가요, 판매대금인가요?</summary>
-      <p>플랫폼 수수료를 떼기 전 소비자 결제금액 전액입니다. 공급가액에는 대금·요금·수수료 등 명목과 관계없이 받은 모든 금전적 가치가 포함됩니다(부가가치세법 제29조 제3항). 플랫폼이 현지에서 징수해 납부하는 현지 부가세 상당액은 국내 과세표준에서 제외한다는 해석이 있습니다(서면-2016-부가-5226 등).</p>
+      <p>플랫폼 수수료를 떼기 전 소비자 결제금액 전액입니다. 공급가액에는 대금·요금·수수료 등 명목과 관계없이 받은 모든 금전적 가치가 포함됩니다(부가가치세법 제29조 제3항). 플랫폼이 현지에서 징수해 납부하는 현지 부가세 상당액은 국내 과세표준에서 제외한다는 해석이 있습니다(서면-2016-부가-5226 등). <a href="#base">→ 4절</a></p>
     </details>
     <details>
       <summary>환율은 어느 날 것을 쓰나요?</summary>
-      <p>원칙적으로 공급시기(수출신고·목록통관은 선적일, 소포우편은 소포수령증 발급일)의 기준환율 또는 재정환율입니다(시행령 제59조). 선적일 전에 원화로 환가했다면 환가한 금액을 씁니다. 선적일이 주말·공휴일이면 그 전날 기준환율을 씁니다. 수출신고필증에 찍힌 세관 환율이나 정산일 환율이 아닙니다.</p>
+      <p>원칙적으로 공급시기(수출신고·목록통관은 선적일, 소포우편은 소포수령증 발급일)의 기준환율 또는 재정환율입니다(시행령 제59조). 선적일 전에 원화로 환가했다면 환가한 금액을 씁니다. 선적일이 주말·공휴일이면 그 전날 기준환율을 씁니다. 수출신고필증에 찍힌 세관 환율이나 정산일 환율이 아닙니다. <a href="#timing">→ 3절</a></p>
     </details>
     <details>
       <summary>목록통관으로 보냈는데 영세율을 받을 수 있나요?</summary>
-      <p>2024년 12월부터 사업자등록번호를 기재해 목록통관으로 수출한 내역이 국세청에서 확인되고, 사업자가 홈택스에서 부가세 영세율 적용을 신청하면 증빙자료 없이 간편하게 적용됩니다(관세청 공지 202501082591). 경로는 세금신고 &gt; 부가가치세 신고 &gt; 부가가치세 과세신고(일반·간이·대리납부) → 부가세 영세율 적용 신청입니다. 자동이 아니므로 홈택스에서 신청해야 합니다.</p>
-    </details>
-    <details>
-      <summary>EMS로 보냈는데 소포수령증이 없으면 어떻게 하나요?</summary>
-      <p>법정 서류를 낼 수 없는 부득이한 사유에 해당하면 외화획득명세서에 외화획득 내역을 입증하는 증빙을 붙여 냅니다(시행령 제101조 제1항 단서, 「부가가치세 영세율 적용에 관한 규정」). 거래처에 소포수령증을 요청하는 것이 우선이고, 없으면 세무서·세무사와 먼저 상의하세요.</p>
+      <p>2024년 12월부터 사업자등록번호를 기재해 목록통관으로 수출한 내역이 국세청에서 확인되고, 사업자가 홈택스에서 부가세 영세율 적용을 신청하면 증빙자료 없이 간편하게 적용됩니다(관세청 공지 202501082591). 경로는 세금신고 > 부가가치세 신고 > 부가가치세 과세신고(일반·간이·대리납부) → 부가세 영세율 적용 신청입니다. 자동이 아니므로 홈택스에서 신청해야 합니다. <a href="#simple">→ 5절</a></p>
     </details>
     <details>
       <summary>첨부서류를 빠뜨리면 어떻게 되나요?</summary>
-      <p>첨부하지 않은 부분은 예정·확정신고로 보지 않습니다(부가가치세법 제56조 제2항). 그 부분은 영세율 과세표준의 0.5% 가산세가 붙습니다(무신고 시 국세기본법 제47조의2 제2항 제2호, 과소신고 시 제47조의3 제2항 제2호). 영세율 과세표준 1억 원이면 500,000원입니다. 매출이 영세율 대상임이 확인되면 영세율 자체는 적용됩니다.</p>
-    </details>
-    <details>
-      <summary>아마존·쇼피 수수료와 FBA 비용은 부가세 공제를 받을 수 있나요?</summary>
-      <p>아닙니다. 국외 사업자는 국내 세금계산서를 발급하지 않아 매입세액 공제 대상이 아닙니다. 종합소득세(법인세) 필요경비로만 인정됩니다. 해외 플랫폼 수수료에 대한 부가세 대리납부 의무도 과세사업에 쓰는 용역이면 원칙적으로 없습니다(부가가치세법 제52조 제1항).</p>
-    </details>
-    <details>
-      <summary>구매대행을 하는데 물품대금을 영세율로 신고해도 되나요?</summary>
-      <p>단순 구매대행(고객을 대신해 사 주고 수수료만 받음)은 물품 수출 영세율이 아니라 수수료가 과세표준이고 일반세율(10%)입니다(국세청 사전-2020-법령해석부가-0923, 심사-부가-2014-0174). 다만 고객을 대신한 것이 아니라 자기 책임과 계산으로 상품을 매입해 국외로 반출했다면 판매대금에 영세율을 적용할 수 있습니다(서면-2022-부가-2839). 어느 쪽인지는 실질로 판단합니다.</p>
-    </details>
-    <details>
-      <summary>수출신고를 안 하고 국제특송(DHL·FedEx·UPS)으로만 보냈어요.</summary>
-      <p>수출신고·목록통관·소포우편이 아닌 특송은 외화획득명세서에 외화획득을 입증하는 서류를 붙이는 방법이 있습니다(집행기준 56-101-1, 서면-2019-부가-4820). 다만 다음 수출부터는 수출신고나 목록통관 간편적용으로 증빙을 갖추는 것이 안전합니다.</p>
-    </details>
-    <details>
-      <summary>간이수출신고와 목록통관의 금액 기준은요?</summary>
-      <p>관세청 「수출 및 반송통관에 관한 고시」(관세청 고시 제2025-73호, 2026-06-26 시행분) 기준으로 간이수출신고는 FOB 500만 원 이하, 목록통관은 FOB 200만 원 이하(환급대상 아닌 물품 등)입니다. 금액 기준은 개정되어 왔으니 배포 시점 관세청 공지를 확인하세요.</p>
-    </details>
-    <details>
-      <summary>간이과세자도 영세율 신고를 하나요? 환급은 받나요?</summary>
-      <p>영세율 매출이 있으면 간이과세자도 영세율 매출명세서와 첨부서류를 붙여 신고합니다. 다만 간이과세자는 공제액이 납부세액을 넘는 부분을 없는 것으로 보므로(부가가치세법 제63조 제6항) 일반과세자 같은 매입세액 환급은 없습니다.</p>
-    </details>
-    <details>
-      <summary>수출실적명세서는 어디서 받나요?</summary>
-      <p>국세청 홈택스 부가가치세 신고의 부속서류 작성 화면에서 작성·제출하고, 서식은 부가가치세법 시행규칙 별지 제40호서식(1)·(2)(수출실적명세서 갑·을)입니다. 기초 자료는 UNI-PASS 수출신고필증(수출신고번호·선적일·결제금액·통화)과 선적일 기준환율입니다.</p>
-    </details>
-    <details>
-      <summary>이 글은 세무·관세 자문인가요?</summary>
-      <p>아닙니다. 2026-12-19에 확인한 공개 법령·관세청·국세청 안내를 정리한 것이고, 달러·환율·금액은 전부 가상입니다. 실제 신고는 세무대리인·관세사와 세무서(126)·관세청(125)에 확인하세요.</p>
+      <p>첨부하지 않은 부분은 예정·확정신고로 보지 않습니다(부가가치세법 제56조 제2항). 그 부분은 영세율 과세표준의 0.5% 가산세가 붙습니다(무신고 시 국세기본법 제47조의2 제2항 제2호, 과소신고 시 제47조의3 제2항 제2호). 영세율 과세표준 1억 원이면 500,000원입니다. 매출이 영세율 대상임이 확인되면 영세율 자체는 적용됩니다. <a href="#penalty">→ 7절</a></p>
     </details>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
+    <details class="srcbox"><summary>근거 법령·공개 자료 보기 (2026-12-19 확인)</summary>
+<ul class="small">
       <li>부가가치세법 제21조(재화의 수출), 제22조(용역의 국외공급), 제24조(외화 획득 재화·용역), 제29조(과세표준), 제52조(대리납부), 제56조(영세율 첨부서류의 제출), 제59조(조기환급), 제63조(간이과세자 과세표준·세액), 제70조(간이과세의 포기): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">부가가치세법</a> (시행 2026-01-02, 2026-12-19 확인)</li>
       <li>부가가치세법 시행령 제28조(구체적인 거래 형태에 따른 재화의 공급시기 — ⑥ 수출재화), 제31조(수출의 범위), 제59조(외화의 환산), 제101조(영세율 첨부서류의 제출): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9" rel="nofollow noopener" target="_blank">부가가치세법 시행령</a> (시행 2026-04-01, 2026-12-19 확인)</li>
       <li>부가가치세법 시행규칙 제62조 제10항(영세율 매출명세서 별지 제29호서식), 제69조(영세율 첨부서류 — 수출실적명세서 별지 제40호서식(1)·(2), 별지 제42호서식 영세율 첨부서류 제출명세서): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99" rel="nofollow noopener" target="_blank">부가가치세법 시행규칙</a> (시행 2026-04-01, 2026-12-19 확인)</li>
@@ -710,6 +716,7 @@ pre{white-space:pre-wrap;word-break:break-word}
     <p class="small">
       기준은 2026-12-19에 확인한 부가가치세법·시행령·시행규칙, 국세기본법, 관세청 고시·공지·보도자료, 국세청 답변·유권해석·신고안내 매뉴얼입니다. 달러·환율·금액은 가상 예시이고, 영세율 적용·환급은 실제 거래 사실관계에 따라 달라집니다. 이 글은 법률·세무·관세 자문이 아닙니다.
     </p>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -725,7 +732,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">

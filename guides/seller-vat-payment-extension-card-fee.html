@@ -36,6 +36,11 @@ br.m{display:none}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
 table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
@@ -47,6 +52,91 @@ pre{white-space:pre-wrap;word-break:break-word}
   .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
   .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
   .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
 }
 </style>
 <script type="application/ld+json">
@@ -91,50 +181,10 @@ pre{white-space:pre-wrap;word-break:break-word}
         },
         {
           "@type": "Question",
-          "name": "납부기한 연장은 어떤 사유로 받나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "① 재난·도난으로 재산에 심한 손실 ② 사업에 현저한 손실이 발생했거나 부도·도산 우려 ③ 납세자나 동거가족이 질병·중상해로 6개월 이상 치료가 필요하거나 사망해 상중 ④ 장부·서류 압수, 한국은행·체신관서 전산 장애, 금융회사 휴무, 세무사·회계사의 재해·장부 도난 등 대통령령이 정한 경우입니다(법 제13조 제1항, 시행령 제11조). 단순히 '자금이 부족하다'는 사정만으로는 승인이 정해지지 않습니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "얼마나 늦춰 주나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "연장·유예한 날의 다음 날부터 9개월 이내입니다. 기간이 6개월을 초과하면 가능한 한 6개월이 지난 날부터 3개월 이내에 균등액을 분납하도록 정해야 합니다. 고용재난지역·고용위기지역·산업위기대응특별지역·특별재난지역 사업장 등은 2년 이내로 정할 수 있습니다(시행령 제12조)."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "언제까지 신청해야 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "원칙적으로 납부기한 만료일 3일 전까지입니다. 2027-01-25이 기한이면 2027-01-22(금)까지입니다. 세무서장이 그 전에 낼 수 없다고 인정하면 만료일까지 제출할 수 있습니다(시행령 제14조)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "신청만 하면 기한이 지나기 전에 승인이 나나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "세무서장은 납부기한 만료일까지 승인 여부를 통지해야 합니다. 만료일 10일 전까지 신청했는데 신청일부터 10일 안에 통지가 없으면 10일이 되는 날 승인한 것으로 봅니다(법 제13조 제5항). 2027-01-25 기준 1월 15일(금)까지 신청하면 이 경로를 노릴 수 있습니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "홈택스 어디에서 신청하나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "직접 신고해 내는 1월 부가세는 증명·등록·신청 → 세금관련 신청·신고 공통분야 → 신고·납부 기한연장 신청/내역조회 → 신고분 납부기한 연장신청입니다. 4월·10월 예정고지처럼 고지서를 받은 세금은 신청/제출 → 일반세무서류 신청 → 민원명 찾기에서 '기한연장'·'징수유예'를 조회해 인터넷 신청(고지분 납부기한등 연장 신청)으로 들어갑니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "납부기한 연장을 받으면 신고기한도 늦춰지나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "아닙니다. 연장은 납부기한만 늦춥니다. 1월 25일까지 신고는 따로 해야 합니다. 신고기한 연장은 천재지변 등 국세기본법 제6조에 따른 별도 절차입니다."
+            "text": "원칙적으로 납부기한 만료일 3일 전까지입니다. 2027-01-25이 기한이면 2027-01-22(금)까지이고, 세무서장이 그 전에 낼 수 없다고 인정하면 만료일까지 제출할 수 있습니다(시행령 제14조). 만료일 10일 전까지 신청했는데 신청일부터 10일 안에 통지가 없으면 10일이 되는 날 승인한 것으로 봅니다(법 제13조 제5항). 2027-01-25 기준 1월 15일(금)까지 신청하면 이 경로를 노릴 수 있습니다."
           }
         },
         {
@@ -155,26 +205,10 @@ pre{white-space:pre-wrap;word-break:break-word}
         },
         {
           "@type": "Question",
-          "name": "카드로택스는 어디로 갔나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "카드로택스(cardrotax.kr)는 2026-05-22 종료되었습니다. 같은 주소로 들어가면 금융결제원 인터넷지로(giro.or.kr)로 이동하고, 별도 회원가입 없이 이용할 수 있습니다. 카드로택스로 낸 이력은 5년간 보관되어 인터넷지로에서 확인합니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "국세 카드 납부 수수료는 얼마인가요?",
+          "name": "국세 카드 납부 수수료는 얼마이고 어디서 확인하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "2025-12-02부터 그 외 납세자의 모든 세목은 신용카드 0.7%·체크카드 0.4%입니다. 간이과세자의 부가가치세와 추계·간편장부 신고자의 종합소득세는 신용카드 0.4%·체크카드 0.15%, 연간 총수입금액 1천억 원 이상은 0.8%·0.5%입니다(국세청 고시 제2026-1호). 내 요율은 홈택스 납부·고지·환급 → 기타 → 국세 납부대행수수료율 조회에서 확인합니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "카드로 내면 언제까지 결제해야 하나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "납부일은 카드사 승인일입니다(국세징수법 제12조 제2항). 홈택스·손택스 전자납부는 07:00~23:30, 인터넷지로는 매일 00:30~23:30(국세 자진납부는 07:00~23:30)이고 매월 둘째 토요일 23:30~다음 날 07:00은 점검으로 멈춥니다. 마감일에는 23:30 전에 승인을 마쳐야 합니다."
           }
         },
         {
@@ -184,23 +218,29 @@ pre{white-space:pre-wrap;word-break:break-word}
             "@type": "Answer",
             "text": "국세청이 대상자를 정해 신청 없이 납부기한을 늦춰 주는 것입니다. 2026년 1월에는 경영애로 사업자를 대상으로 2025년 2기 확정 부가세를 2개월(2026-03-26까지) 늦춰 줬습니다(국세청 공고 제2026-2호). 2027년 1월 분은 2026-12-19 기준 발표가 확인되지 않았으니 1월 초 국세청 공고와 홈택스를 확인하세요."
           }
-        },
-        {
-          "@type": "Question",
-          "name": "이 글은 세무 자문인가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "아닙니다. 2026-12-19에 확인한 공개 법령·국세청·금융결제원 안내를 정리한 것이고, 모든 금액·날짜 예시는 가상입니다. 연장 승인 여부와 기간은 관할 세무서가 정합니다. 신청 전 국세상담센터(126)·관할 세무서·세무대리인에게 내 사업장 기준으로 확인하세요."
-          }
         }
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://no-office-work.github.io/"},
-        {"@type": "ListItem", "position": 2, "name": "실전 가이드", "item": "https://no-office-work.github.io/guides/"},
-        {"@type": "ListItem", "position": 3, "name": "부가세 납부기한 연장·카드 수수료(53편)"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://no-office-work.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 가이드",
+          "item": "https://no-office-work.github.io/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "부가세 납부기한 연장·카드 수수료(53편)"
+        }
       ]
     }
   ]
@@ -222,21 +262,18 @@ pre{white-space:pre-wrap;word-break:break-word}
   </div>
 </nav>
 
+
 <header class="hero">
   <div class="wrap">
     <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>부가세 납부기한 연장·카드 수수료</div>
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 셀러 부가세 납부</div>
     <h1>부가세는 '분납 제도'가 따로 없습니다 —<br class="m"> 기한 연장 승인과 카드 납부, 두 길을 숫자로 비교</h1>
     <p class="lead">
-      부가세를 한 번에 내기 어려울 때 가장 먼저 찾는 말이 <b>「부가세 분납」</b>입니다. 그런데 소득세·법인세에 있는 분납 규정은 <b>부가가치세법에는 없습니다</b>. 나눠 내는 길은 하나뿐입니다 — 국세징수법에 따라 <b>납부기한 연장(고지분은 납부고지 유예)을 신청해 승인</b>을 받고, 그 연장 기간 안에서 분납 일정을 세무서장이 정하도록 하는 것입니다. 사유가 인정되면 연장은 <b>연장한 날의 다음 날부터 최대 9개월</b>(특별재난지역 등은 2년)이고, 승인된 기간에는 <b>납부지연가산세가 붙지 않습니다</b>.
-      다른 길은 <b>카드 납부</b>입니다. 다만 옛 카드로택스는 <b>2026-05-22 끝났고</b> 지금은 홈택스·손택스·인터넷지로에서 냅니다. 2025-12-02부터 수수료가 내려 <b>일반 납세자 신용카드 0.7%·체크카드 0.4%</b>, <b>간이과세자가 내는 부가세는 신용카드 0.4%·체크카드 0.15%</b>입니다.
-      부가세 300만 원으로 세 가지 길을 계산해 보면, 카드(간이 신용 12,000원·일반 신용 21,000원)는 2월 25일에 자진납부하는 31일(20,460원)과 견줘 볼 수 있고, <b>연장 승인이 나면 0원</b>입니다.
+      부가세에도 분납이 있다고 생각하기 쉽습니다. 아닙니다. 부가세법에는 분납 규정이 없습니다. 나눠 내는 길은 국세징수법 제13조 기한 연장 승인 하나뿐입니다. 다른 길은 카드 납부입니다.
     </p>
     <div class="meta">
-      <span>✓ 국세징수법 §13~§16, 시행령 §11~§16, 국세기본법 §47조의4, 부가가치세법 §48·§49·§66·§67, 국세청 고시 제2026-1호 2026-12-19 확인</span>
-      <span>✓ 기한 연장: 기한 만료 3일 전까지(2027-01-25 → 1월 22일(금)) · 최대 9개월 · 특별재난지역 등 2년</span>
-      <span>✓ 카드 수수료(2025-12-02~): 일반 0.7%·0.4% / 간이과세자 부가세 0.4%·0.15% / 연 1천억 원 이상 0.8%·0.5%</span>
-      <span>✓ 카드로택스 2026-05-22 종료 → 인터넷지로 · 2027-01-25(월) 확정신고·납부 · 읽는 데 약 14분</span>
+      <span>✓ 국세징수법 §13~§16 · 시행령 §11~§16 · 국세기본법 §47조의4 · 부가가치세법 §48·§49·§66·§67 · 국세청 고시 제2026-1호 — 2026-12-19 확인</span>
+      <span>✓ 2027-01-25(월) 확정신고·납부 · 카드로택스 2026-05-22 종료 → 인터넷지로 · 읽는 데 약 4분</span>
     </div>
   </div>
 </header>
@@ -245,341 +282,342 @@ pre{white-space:pre-wrap;word-break:break-word}
   <div class="wrap">
 
     <div class="kpis">
-      <div class="kpi"><div class="l">분납 제도</div><div class="v">부가세엔 없음</div><div class="n">기한 연장·납부고지 유예 승인 안에서 분납</div></div>
+      <div class="kpi"><div class="l">분납 제도</div><div class="v">부가세엔 없음</div><div class="n">기한 연장·납부고지 유예 안에서 분납</div></div>
       <div class="kpi"><div class="l">연장 기간</div><div class="v">최대 9개월</div><div class="n">특례 2년 · 6개월 초과 땐 균등분납</div></div>
-      <div class="kpi"><div class="l">신청 마감</div><div class="v">기한 만료 3일 전</div><div class="n">2027-01-25 → 1월 22일(금) · 10일 전 신청 땐 승인 간주</div></div>
+      <div class="kpi"><div class="l">신청 마감</div><div class="v">1월 22일(금)</div><div class="n">기한 만료 3일 전 · 1월 15일이면 승인 간주</div></div>
       <div class="kpi"><div class="l">카드 수수료</div><div class="v">0.4%~0.8%</div><div class="n">간이 부가세 0.4% · 일반 0.7% · 체크 0.15%~0.4%</div></div>
     </div>
 
     <p class="lead-in">
-      기준은 2026-12-19에 직접 열어 확인한 <b>국세징수법</b>(제13조~제16조, 제18조), <b>국세징수법 시행령</b>(제9조·제11조~제18조), <b>국세징수법 시행규칙</b>(제15조·별지 제14·15호서식), <b>국세기본법</b>(제47조의4)·<b>시행령</b>(제27조의4), <b>부가가치세법</b>(제48조·제49조·제66조·제67조), 국세청 <b>「부가가치세」 안내</b>·<b>「조세지원제도」</b>·<b>공고 제2026-2호</b>·<b>보도참고자료(2025-11-25)</b>, 국세청 고시 <b>제2026-1호 「납부대행수수료에 대한 고시」</b>, 금융결제원 인터넷지로 공지(카드로택스 종료·수수료 인하·요금 안내)입니다. 아래 납세액·지연일수는 설명을 위한 <b>가상 값</b>입니다. 이 글은 법률·세무 자문이 아니고, 신청서 작성을 대신하지 않습니다.
+      기준은 2026-12-19에 확인한 국세징수법·국세기본법·부가가치세법, 국세청 고시 제2026-1호, 국세청·금융결제원 안내입니다. 금액은 가상 값이고 법률·세무 자문이 아닙니다. 자세한 근거는 아래 '확인한 공개 자료'에 있습니다.
     </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 부가세 300만 원, 길별 비용</div>
+      <div class="vgrid v4">
+        <div class="vcard ok"><div class="vl">기한 연장 승인</div><div class="vv">0원</div><div class="vs">3개월·3회 균등분납 · 승인 기간 가산세 0</div></div>
+        <div class="vcard"><div class="vl">1/25 카드 — 간이 부가세 체크 0.15%</div><div class="vv">4,500원</div><div class="vs">3,000,000 × 0.15%</div></div>
+        <div class="vcard"><div class="vl">1/25 카드 — 일반 신용 0.7%</div><div class="vv">21,000원</div><div class="vs">3,000,000 × 0.7%</div></div>
+        <div class="vcard bad"><div class="vl">연장 없이 2/25 자진납부(31일 지연)</div><div class="vv">20,460원</div><div class="vs">3,000,000 × 0.022% × 31일</div></div>
+      </div>
+      <p class="cap">가상: 부가세 3,000,000원 · 다른 가산세 없음 · 2027-01-25 기한(2027-01-01 시행 예정 개정 반영)</p>
+    </div>
 
     <div class="tip">
       <b>결론 3줄</b>
       <ul class="three">
-        <li>① <strong>부가세에는 분납 제도가 없습니다.</strong> 소득세·법인세처럼 "세액이 얼마 이상이면 몇 개월 안에 나눠 낸다"는 조항이 부가가치세법에는 없습니다. 나눠 내는 유일한 길은 <strong>국세징수법 제13조에 따른 납부기한 연장</strong>(예정고지 같은 고지분은 제14조 <strong>납부고지 유예</strong>)을 신청해 승인받는 것입니다. 법은 처음부터 "연장(세액을 분할하여 납부하도록 하는 것을 포함한다)"라고 정하고, 시행령은 연장 기간 안의 <strong>분납기한·분납금액을 세무서장이 정할 수 있다</strong>고 합니다. 신청은 <strong>기한 만료일 3일 전까지</strong>(2027-01-25이면 <strong>1월 22일(금)</strong>), 사유는 재난·도난, 사업의 현저한 손실·부도 우려, 6개월 이상 질병 치료·상중, 그 밖에 대통령령이 정한 경우입니다. <strong>기간은 연장한 날 다음 날부터 9개월 이내</strong>(특별재난지역 등은 2년), 승인된 연장 기간에는 <strong>납부지연가산세가 붙지 않습니다</strong>.</li>
-        <li>② <strong>신청은 홈택스에서, 신고분과 고지분을 나눠서 합니다.</strong> 직접 신고해 내는 1월 확정 부가세는 <code>증명·등록·신청 → 세금관련 신청·신고 공통분야 → 신고·납부 기한연장 신청/내역조회 → 신고분 납부기한 연장신청</code>, 4월·10월 예정고지처럼 고지서를 받은 세금은 <code>신청/제출 → 일반세무서류 신청 → 민원명 찾기 '기한연장'·'징수유예' → 인터넷 신청</code>(고지분 납부기한등 연장 신청)입니다. 납부기한 연장은 <strong>신고기한을 늦춰 주지 않습니다</strong> — 신고는 1월 25일까지 따로 해야 합니다.</li>
-        <li>③ <strong>카드는 카드로택스가 아니라 인터넷지로·홈택스·손택스에서 냅니다.</strong> 카드로택스(cardrotax.kr)는 <strong>2026-05-22 종료</strong>되어 같은 주소가 인터넷지로로 넘어갑니다. 수수료는 2025-12-02부터 내려 <strong>그 외 납세자 모든 세목 신용 0.7%·체크 0.4%</strong>, <strong>간이과세자의 부가세와 추계·간편장부 신고자의 종합소득세 신용 0.4%·체크 0.15%</strong>, <strong>연간 총수입금액 1천억 원 이상은 0.8%·0.5%</strong>입니다. 0.8%·0.5%는 이제 대규모 납세자에게만 붙는 요율입니다. 수수료율은 <strong>홈택스 납부·고지·환급 → 기타 → 국세 납부대행수수료율 조회</strong>에서 미리 볼 수 있습니다.</li>
+        <li>① 부가세에 분납 제도는 없습니다. 국세징수법 §13 납부기한 연장(고지분은 §14 납부고지 유예) 승인을 받고, 그 기간 안에서 분납합니다. 최대 9개월(특례 2년), 승인 기간 납부지연가산세 0원.</li>
+        <li>② 신청은 1월 22일(금)까지. 1월 15일(금)까지 신청하면 승인 간주 대상입니다. 신고는 그대로 1월 25일(월)까지.</li>
+        <li>③ 카드는 인터넷지로·홈택스·손택스에서. 카드로택스는 2026-05-22 종료. 수수료는 일반 신용 0.7%·체크 0.4%, 간이과세자 부가세는 신용 0.4%·체크 0.15%.</li>
       </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#noninstallment">1. 부가세엔 분납이 없다 — 나눠 내는 유일한 길</a></li>
-      <li><a href="#reasons">2. 납부기한 연장 — 사유는 정해져 있다</a></li>
-      <li><a href="#period">3. 기간과 분납 — 최대 9개월, 6개월 넘으면 균등분납</a></li>
-      <li><a href="#deadline">4. 신청 기한과 절차 — 3일 전, 10일 전 신청하면 승인 간주</a></li>
-      <li><a href="#hometax">5. 홈택스 경로 — 신고분과 고지분은 메뉴가 다르다</a></li>
-      <li><a href="#preliminary">6. 예정고지 — 50%·50만 원, 고지분은 '납부고지 유예'로</a></li>
-      <li><a href="#exofficio">7. 직권연장 — 2026년 1월엔 2개월 늦춰 줬다</a></li>
-      <li><a href="#penalty">8. 승인되면 가산세 0, 안 받고 늦으면 얼마 붙나</a></li>
-      <li><a href="#where">9. 카드 납부 — 카드로택스 종료와 납부처·이용시간</a></li>
-      <li><a href="#fee">10. 카드 수수료율 — 0.7%·0.4%, 간이 0.4%·0.15%, 대규모만 0.8%</a></li>
-      <li><a href="#lookup">11. 내 수수료율 조회와 영세 요율 기준</a></li>
-      <li><a href="#case">12. 가상 검산 — 부가세 300만 원, 네 가지 길</a></li>
-      <li><a href="#compare">13. 카드가 이득인 날, 손해인 날 — 0.7% ≈ 지연 32일</a></li>
-      <li><a href="#mistakes">14. 가장 많이 틀리는 7가지</a></li>
-      <li><a href="#calendar">15. 오늘 확인 — 2026년 12월~2027년 10월 달력</a></li>
-      <li><a href="#free">16. 오늘 10분 — 무료 도구와 유료 세팅</a></li>
-      <li><a href="#faq">17. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#noninstallment">1 분납 제도 없음</a></li>
+      <li><a href="#reasons">2 사유 4가지</a></li>
+      <li><a href="#period">3 기간·담보</a></li>
+      <li><a href="#deadline">4 신청 기한·홈택스 경로</a></li>
+      <li><a href="#preliminary">5 예정고지·2027년 달력</a></li>
+      <li><a href="#exofficio">6 직권연장</a></li>
+      <li><a href="#penalty">7 가산세</a></li>
+      <li><a href="#where">8 카드 납부·수수료</a></li>
+      <li><a href="#case">9 300만 원 검산</a></li>
+      <li><a href="#mistakes">10 많이 틀리는 7가지</a></li>
+      <li><a href="#calendar">11 오늘 확인 달력</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#source">근거 자료</a></li>
     </ul>
 
-    <h2 id="noninstallment">1. 부가세엔 분납이 없다 — 나눠 내는 유일한 길</h2>
-    <p>
-      종합소득세·양도소득세·법인세에는 세법이 정한 <b>분납 규정</b>이 있습니다. 그런데 부가가치세법에는 그런 조항이 없습니다. 신고서에 "분납" 칸이 없고, "부가세 분납 신청"이라는 메뉴도 따로 없습니다.
-    </p>
-    <p>대신 <b>국세징수법</b>이 길을 열어 둡니다.</p>
-    <ul>
-      <li><b>제13조(재난 등으로 인한 납부기한등의 연장) ①</b>: 관할 세무서장은 납세자가 다음 각 호의 사유로 국세를 납부기한까지 납부할 수 없다고 인정되는 경우 대통령령으로 정하는 바에 따라 <b>납부기한등을 연장(세액을 분할하여 납부하도록 하는 것을 포함한다)</b>할 수 있다.</li>
-      <li><b>시행령 제12조 ①</b>: 관할 세무서장은 연장 또는 유예를 하는 경우 그 기간을 <b>연장 또는 유예한 날의 다음 날부터 9개월 이내</b>로 정하며, <b>연장 또는 유예 기간 중의 분납기한 및 분납금액을 정할 수 있다</b>.</li>
-    </ul>
-    <p>즉, <b>"분납 신청"이라는 제도는 따로 없고, "기한 연장 신청"을 승인받을 때 그 안에 분납 일정을 담는 것</b>이 부가세를 나눠 내는 방법입니다. 두 제도는 이렇게 갈립니다.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>신고분 — 납부기한 연장</th><th>고지분 — 납부고지의 유예</th></tr></thead>
-        <tbody>
-          <tr><td><b>근거</b></td><td>국세징수법 제13조</td><td>국세징수법 제14조</td></tr>
-          <tr><td><b>무엇에 쓰나</b></td><td>직접 신고해 내는 세금(1월 확정 부가세, 7월 확정 부가세)</td><td>고지서·독촉장을 받은 세금(4월·10월 예정고지, 간이과세자 7월 예정부과)</td></tr>
-          <tr><td><b>홈택스 메뉴</b></td><td>신고분 납부기한 연장신청</td><td>고지분 납부기한등 연장신청(구 징수유예)</td></tr>
-          <tr><td><b>서식</b></td><td>납부기한등 연장 신청서(시행규칙 별지 제14호서식)</td><td>납부고지 유예 신청서(시행규칙 별지 제15호서식)</td></tr>
-          <tr><td><b>사유·기간·분납</b></td><td>제13조 사유, 최대 9개월, 분납 일정</td><td>같음(제13조 제1항의 사유를 그대로 씀)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      신고분이든 고지분이든 <b>사유가 있어야 하고, 세무서장이 검토해 승인</b>해야 합니다. "통장에 돈이 없다"는 사정만으로는 승인이 정해지지 않습니다. 매출이 줄었거나 거래처 대금이 안 들어와 낼 수 없다면, 그 사실을 보여 줄 자료(매출 급감 내역, 미수금 현황, 사업용 계좌 거래내역, 임대료·인건비 자료 등)를 준비해 관할 세무서(국세상담센터 126)와 먼저 상의하는 편이 안전합니다.
-    </p>
+    <h2 id="noninstallment">1. 부가세엔 분납이 없습니다 — 나눠 내는 유일한 길</h2>
+    <p>부가세법에는 소득세·법인세 같은 분납 규정이 없습니다. 신고서에 '분납' 칸도, '부가세 분납 신청' 메뉴도 없습니다.</p>
+    <p>대신 국세징수법이 길을 엽니다. §13 납부기한 연장(고지분은 §14 납부고지 유예)을 승인받으면 세무서장이 그 기간의 분납 일정을 정합니다(법 §13①·시행령 §12①, 조문 원문은 아래 각주).</p>
+    <p>승인은 사유가 있어야 하고 세무서장이 검토합니다. "통장에 돈이 없다"만으로는 안 됩니다. 매출 급감 내역·미수금 현황·사업용 계좌 거래내역·임대료·인건비 자료를 준비해 관할 세무서(국세상담센터 126)와 먼저 상의하세요.</p>
 
-    <h2 id="reasons">2. 납부기한 연장 — 사유는 정해져 있다</h2>
-    <p>국세징수법 제13조 제1항은 사유를 네 가지로 정하고, 제4호 "그 밖에 대통령령으로 정하는 경우"를 시행령 제11조가 채웁니다.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>사유</th><th>셀러에게 해당할 수 있는 예(가상)</th></tr></thead>
-        <tbody>
-          <tr><td>법 §13①1호</td><td>재난 또는 도난으로 재산에 심한 손실을 입은 경우</td><td>화재·수해로 창고 재고가 소실된 경우</td></tr>
-          <tr><td>법 §13①2호</td><td>경영하는 사업에 <b>현저한 손실</b>이 발생하거나 <b>부도 또는 도산의 우려</b>가 있는 경우</td><td>매출이 급감하고 거래처 부도로 미수금이 쌓여 낼 수 없는 경우</td></tr>
-          <tr><td>법 §13①3호</td><td>납세자 또는 동거가족이 <b>질병·중상해로 6개월 이상 치료</b>가 필요한 경우, 또는 사망하여 <b>상중</b>인 경우</td><td>본인·배우자·동거가족의 장기 입원</td></tr>
-          <tr><td>법 §13①4호 → 영 §11</td><td>① 권한 있는 기관에 장부·서류 등이 압수·영치된 경우 ② 정전·프로그램 오류 등으로 한국은행·체신관서 정보처리장치를 정상 가동할 수 없는 경우 ③ 금융회사·체신관서 휴무 등으로 정상 납부가 곤란하다고 국세청장이 인정하는 경우 ④ 세무사·공인회계사 등이 재해를 입거나 납세자의 장부를 도난당한 경우 ⑤ 1~3호에 준하는 사유</td><td>① 수사기관의 장부 압수 ③ 은행 점검·휴무</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 신고분 vs 고지분 — 근거·메뉴·서식이 다릅니다</div>
+      <div class="vgrid v2">
+        <div class="vcard">
+          <span class="badge">신고분 · 국세징수법 §13</span>
+          <div class="vv" style="font-size:16px">납부기한 연장</div>
+          <ul>
+            <li><b>무엇에</b>: 직접 신고해 내는 세금(1월 확정 부가세, 7월 확정 부가세)</li>
+            <li><b>홈택스 메뉴</b>: 신고분 납부기한 연장신청</li>
+            <li><b>서식</b>: 납부기한등 연장 신청서(시행규칙 별지 제14호서식)</li>
+            <li><b>사유·기간</b>: 제13조 사유, 최대 9개월, 분납 일정</li>
+          </ul>
+        </div>
+        <div class="vcard">
+          <span class="badge">고지분 · 국세징수법 §14</span>
+          <div class="vv" style="font-size:16px">납부고지의 유예</div>
+          <ul>
+            <li><b>무엇에</b>: 고지서·독촉장을 받은 세금(4월·10월 예정고지, 간이과세자 7월 예정부과)</li>
+            <li><b>홈택스 메뉴</b>: 고지분 납부기한등 연장신청(구 징수유예)</li>
+            <li><b>서식</b>: 납부고지 유예 신청서(시행규칙 별지 제15호서식)</li>
+            <li><b>사유·기간</b>: 같음(제13조 제1항 사유 그대로)</li>
+          </ul>
+        </div>
+      </div>
+      <p class="cap">법 §13① “관할 세무서장은 … 납부기한등을 연장(세액을 분할하여 납부하도록 하는 것을 포함한다)할 수 있다” · 시행령 §12① “연장 또는 유예한 날의 다음 날부터 9개월 이내로 정하며, 연장 또는 유예 기간 중의 분납기한 및 분납금액을 정할 수 있다”</p>
     </div>
-    <p>
-      사유를 적는 것만으로 끝나지 않습니다. 신청서에는 <b>주소·성명, 납부할 국세의 과세기간·세목·세액·기한, 연장(유예) 받으려는 이유와 기간, 분납으로 받으려면 그 분납액 및 분납 횟수</b>를 적어야 합니다(시행령 제14조). 홈택스 화면에도 연장 사유를 고르는 목록(천재지변, 화재·전화·기타재해·도난, 질병 또는 사망, 사업상 중대위기, 장부 등 압수·영치, 송달지연 등)과 상세 사유 입력란이 있고, 사유를 증명하는 자료를 PDF·이미지로 첨부하게 되어 있습니다(2026년 12월 화면 기준, 서버 실제 제출 없이 확인한 2차 안내 기준).
-    </p>
+
+    <h2 id="reasons">2. 사유는 4가지, 법이 정합니다</h2>
+    <p>사유는 법이 정합니다. 국세징수법 §13① 1~3호와, 4호를 채우는 시행령 §11입니다(아래 카드).</p>
+    <p>신청서에는 주소·성명, 과세기간·세목·세액·기한, 이유와 기간, 분납액·분납 횟수를 적습니다(시행령 §14). 홈택스에서는 사유 선택·상세 입력·증빙(PDF·이미지) 첨부로 받습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 연장 사유 4가지 + 시행령 §11</div>
+      <div class="vgrid v2">
+        <div class="vcard"><span class="badge">법 §13①1호</span><div class="vv" style="font-size:15px">재난 또는 도난으로 재산에 심한 손실</div><div class="vs">예: 화재·수해로 창고 재고 소실</div></div>
+        <div class="vcard"><span class="badge">법 §13①2호</span><div class="vv" style="font-size:15px">사업에 현저한 손실 · 부도·도산 우려</div><div class="vs">예: 매출 급감 + 거래처 부도로 미수금 적체</div></div>
+        <div class="vcard"><span class="badge">법 §13①3호</span><div class="vv" style="font-size:15px">질병·중상해로 6개월 이상 치료 · 상중</div><div class="vs">예: 본인·배우자·동거가족 장기 입원</div></div>
+        <div class="vcard"><span class="badge">법 §13①4호 → 시행령 §11</span>
+          <div class="vs" style="margin-top:0">① 권한 있는 기관에 장부·서류 등이 압수·영치된 경우(이에 준하는 경우 포함)<br>② 정전·프로그램 오류 등으로 한국은행·체신관서 정보처리장치를 정상 가동할 수 없는 경우<br>③ 금융회사·체신관서 휴무 등으로 정상 납부가 곤란하다고 국세청장이 인정하는 경우<br>④ 세무사·공인회계사 등이 <b>화재, 전화(戰禍), 그 밖의 재해</b>를 입거나 납세자의 장부를 도난당한 경우<br>⑤ 1~3호에 준하는 사유</div>
+        </div>
+      </div>
+      <div class="note" style="margin:12px 0 0"><b>홈택스 사유 목록 (2026년 12월 화면 기준)</b>천재지변 · 화재·전화(戰禍)·기타재해·도난 · 질병 또는 사망 · 사업상 중대위기 · 장부 등 압수·영치 · 송달지연 등 → 선택 + 상세 사유 입력 + 증빙 PDF·이미지 첨부. <b class="inl">'전화(戰禍)'는 오타가 아니라 전쟁·전란으로 인한 재해</b>라는 뜻입니다(시행령 §11 제4호에도 “화재, 전화(戰禍)”로 적혀 있습니다).</div>
+      <p class="cap">시행령 §11 제4호: “세무사 … 또는 공인회계사 …가 화재, 전화(戰禍), 그 밖의 재해를 입거나 해당 납세자의 장부(장부 작성에 필요한 자료를 포함한다)를 도난당한 경우”</p>
+    </div>
+
     <div class="warn">
       <b>주의 — 이 절의 사유는 납부기한을 늦추는 사유입니다.</b>
-      <b>신고기한</b> 연장은 국세기본법 제6조(천재 등으로 인한 기한의 연장)에 따른 별도 절차입니다. 납부기한 연장을 받아도 <b>신고는 1월 25일까지</b> 해야 합니다.
+      <b>신고기한</b> 연장은 국세기본법 §6의 별도 절차입니다. 연장을 받아도 <b>신고는 1월 25일까지</b> 해야 합니다.
     </div>
 
-    <h2 id="period">3. 기간과 분납 — 최대 9개월, 6개월 넘으면 균등분납</h2>
-    <p>시행령 제12조가 기간과 분납 한도를 정합니다.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>내용</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr><td>원칙 기간</td><td>연장(유예)한 날의 <b>다음 날부터 9개월 이내</b></td><td>시행령 §12①</td></tr>
-          <tr><td>분납</td><td>세무서장이 연장 기간 중 <b>분납기한과 분납금액을 정할 수 있다</b></td><td>시행령 §12①</td></tr>
-          <tr><td>6개월 초과 시</td><td>기간이 6개월을 넘으면 <b>가능한 한 6개월이 지난 날부터 3개월 이내에 균등액을 분납</b>하도록 정해야 한다</td><td>시행령 §12① 후단</td></tr>
-          <tr><td>특례 2년</td><td>고용재난지역·고용위기지역·산업위기대응특별지역·특별재난지역(선포 후 2년 이내) 사업장, 특별재난지역 재난으로 신체 피해를 입은 사업자, 재난으로 사망한 사업자의 상속인</td><td>시행령 §12②</td></tr>
-          <tr><td>담보</td><td>세무서장이 납세담보를 요구할 수 있다. 담보 가액은 세금의 <b>120%</b>(금전·납세보증보험증권·은행 납세보증서는 <b>110%</b>) 이상 — 3,000,000원이면 3,600,000원(금전 등 3,300,000원)</td><td>법 §15, §18②</td></tr>
-          <tr><td>담보 제외</td><td>사업의 심각한 손해·중대한 위기 등으로 <b>연장 기간 안에 낼 수 있다고 세무서장이 인정</b>하는 경우, 재난·도난·한국은행·체신관서 장애 등</td><td>시행령 §16</td></tr>
-          <tr><td>취소</td><td><b>분납 일정을 어기면 연장이 취소</b>되고 한꺼번에 징수될 수 있다. 다만 다시 연장하지 못하는 것은 고지 후 <b>지정납부기한등의 연장</b>이 취소된 경우로 한정된다(법정납부기한 연장·납부고지 유예가 취소된 경우에는 같은 제한이 없다)</td><td>법 §16①1, §16③</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      <b>9개월은 "무조건 9개월"이 아닙니다.</b> 조문은 "9개월 <b>이내</b>로 정한다"이고, 실제 기간과 분납 일정은 사유와 금액, 자금 사정을 보고 <b>세무서장이 정합니다</b>. 이 글은 제도상 상한을 알려 주는 것이고 승인 여부를 예측하지 않습니다.
-    </p>
+    <h2 id="period">3. 최대 9개월, 6개월을 넘으면 균등분납</h2>
+    <p>기간은 연장한 날 다음 날부터 9개월 이내입니다(시행령 §12①). 6개월을 넘으면 6개월이 지난 날부터 3개월 안에 균등분납하도록 정합니다.</p>
+    <p>특례 2년(지역·신체 피해·상속인), 담보(120%·110%), 담보 제외, 취소·재연장 제한은 아래 카드에 정리했습니다(시행령 §12②·§16, 법 §15·§16·§18②).</p>
+    <p>9개월은 무조건이 아닙니다. 실제 기간과 분납 일정은 사유·금액·자금 사정을 보고 세무서장이 정합니다.</p>
 
-    <h2 id="deadline">4. 신청 기한과 절차 — 3일 전, 10일 전 신청하면 승인 간주</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>단계</th><th>내용</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr><td>언제까지 신청</td><td>원칙적으로 <b>납부기한 만료일 3일 전</b>까지 신청서 제출. 다만 세무서장이 기한 만료일 3일 전까지 제출할 수 없다고 인정하면 <b>만료일까지</b> 제출할 수 있다</td><td>시행령 §14</td></tr>
-          <tr><td>2027년 1월 기준</td><td>납부기한 2027-01-25(월) → 원칙 신청 마감 <b>2027-01-22(금)</b></td><td>날짜 계산</td></tr>
-          <tr><td>승인 통지</td><td>세무서장은 신청을 받으면 <b>납부기한 만료일까지</b> 승인 여부를 통지해야 한다</td><td>법 §13④, §14④</td></tr>
-          <tr><td>승인 간주</td><td>납부기한 만료일 <b>10일 전까지</b> 신청했는데 세무서장이 <b>신청일부터 10일 이내</b>에 통지하지 않으면, <b>신청일부터 10일이 되는 날</b> 승인한 것으로 본다(2027-01-25 기준 <b>1월 15일(금)</b>까지 신청하면 대상)</td><td>법 §13⑤, §14⑤</td></tr>
-          <tr><td>방법</td><td>홈택스·손택스 온라인 신청, 또는 관할 세무서 우편·방문</td><td>국세청 「부가가치세」 안내</td></tr>
-          <tr><td>신청서</td><td>납부기한 연장은 별지 제14호서식, 납부고지 유예는 별지 제15호서식</td><td>시행규칙 §15</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      정리하면, <b>여유가 있으면 1월 15일 전(승인 간주 경로)</b>, 늦어도 <b>1월 22일(원칙 마감)</b>입니다. 승인 여부가 통지되기 전에 기한이 지나 버리면 연장 효과를 다투게 되므로, 기한을 지켜 신청하는 것이 가장 안전합니다. 홈택스 같은 메뉴의 <code>연장신청/직권연장 내역 조회</code> 탭에서 결과를 확인할 수 있습니다.
-    </p>
-
-    <h2 id="hometax">5. 홈택스 경로 — 신고분과 고지분은 메뉴가 다르다</h2>
-    <p>국세청은 같은 일을 두 경로로 안내합니다. 화면 구조가 개편될 수 있으니 <b>메뉴명을 보고 고르는 방법</b>을 기억해 두면 됩니다.</p>
-    <div class="tablewrap">
-      <table class="compact">
-        <thead><tr><th>구분</th><th>홈택스(PC)</th><th>손택스</th></tr></thead>
-        <tbody>
-          <tr><td><b>신고분</b>(1월 확정 부가세 등)</td><td>① 증명·등록·신청 → ② 세금관련 신청·신고 공통분야 → ③ 신고·납부 기한연장 신청/내역조회 → ④ <b>신고분 납부기한 연장신청</b></td><td>전체메뉴 → 국세증명·사업자등록·세금관련 신청/신고 → 세금관련 신청·신고 공통분야 → <b>신고분 납부기한 연장신청</b></td></tr>
-          <tr><td><b>고지분</b>(예정고지·예정부과 등)</td><td>로그인 → 신청/제출 → 일반세무서류 신청 → 민원명 찾기에서 <b>'기한연장' 또는 '징수유예'</b> 조회 → 인터넷 신청 (<b>고지분 납부기한등 연장 신청</b>)</td><td>고지분 납부기한 연장 신청</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul>
-      <li>출처: 국세청 「조세지원제도」(신고분 경로), 국세청 「부가가치세」(고지분 경로), 국세청 보도참고자료(2026-01-08). 고지분 메뉴는 예전 이름이 '징수유예'여서 지금도 검색어로 '징수유예'를 안내합니다.</li>
-      <li>신고분 화면에는 "고지서를 받은 경우 고지분 납부기한등 연장(구 징수유예) 신청을 이용하세요"라는 안내가 먼저 뜹니다.</li>
-      <li>온라인이 어려우면 신청서를 관할 세무서에 우편(등기 권장) 또는 방문 제출합니다.</li>
-      <li>수정신고·기한후신고로 내는 세금은 납부기한 연장 신청 대상인지 홈택스 화면에서 먼저 확인하세요(신고분 납부기한 연장신청은 신고 전·신고 시점 신청 화면 기준).</li>
-    </ul>
-
-    <h2 id="preliminary">6. 예정고지 — 50%·50만 원, 고지분은 '납부고지 유예'로</h2>
-    <p>개인 일반과세자와 소규모 법인사업자(직전 과세기간 공급가액 1억 5천만 원 미만)는 예정신고 대신 세무서장이 고지하는 <b>예정고지</b> 방식을 씁니다.</p>
-    <ul>
-      <li>금액: 직전 과세기간 납부세액의 <b>50%</b>(1,000원 미만 버림)를 결정해 예정신고기간이 끝난 후 25일까지 징수합니다(부가가치세법 §48③).</li>
-      <li>미고지: 징수할 금액이 <b>50만 원 미만</b>이면 고지하지 않습니다(§48③ 단서 1호). 직전 납부세액이 1,000,000원이면 고지액 500,000원이라 고지서가 나오고, 999,000원이면 499,500원(1,000원 미만 버림 499,000원)으로 50만 원 미만이라 나오지 않습니다.</li>
-      <li>예정신고로 바꾸기: 휴업·사업 부진 등으로 실적이 악화되면 §48④에 따라 직접 <b>예정신고</b>를 해 실제 실적대로 낼 수 있고, 이 경우 예정고지 결정은 없었던 것으로 봅니다.</li>
-      <li>간이과세자: 과세기간이 1년이고, 7월에 1~6월분의 <b>예정부과</b>(직전 과세기간 납부세액의 50%)를 고지받습니다(§66①). 예정부과기간에 세금계산서를 발급한 간이과세자는 7월에 예정신고를 해야 합니다(§66③).</li>
-    </ul>
-    <p><b>예정고지에도 분납 버튼은 없습니다.</b> 예정고지서를 나눠 내려면 5절의 <b>고지분 납부기한등 연장(구 징수유예) 신청</b>에 사유와 회차별 납부계획을 적어 내고 세무서 승인을 받아야 합니다.</p>
-    <p>2027년 부가세 일정은 이렇습니다(부가가치세법 §48·§49·§66·§67, 국세기본법 §5① 주말·공휴일 순연).</p>
-    <div class="tablewrap">
-      <table class="compact">
-        <thead><tr><th>기한</th><th>누가</th><th>무엇</th><th>비고</th></tr></thead>
-        <tbody>
-          <tr><td><b>2027-01-25(월)</b></td><td>개인 일반과세자</td><td>2026년 2기(7~12월) 확정신고·납부</td><td>가장 가까운 마감</td></tr>
-          <tr><td>2027-01-25(월)</td><td>간이과세자</td><td>2026년 1년분 확정신고·납부</td><td></td></tr>
-          <tr><td>2027-04-26(월)</td><td>개인 일반과세자</td><td>1기 예정고지 납부</td><td>4/25가 일요일이라 순연</td></tr>
-          <tr><td>2027-07-26(월)</td><td>개인 일반과세자 / 간이과세자</td><td>1기 확정신고·납부 / 2027년 예정부과 납부</td><td>7/25가 일요일이라 순연</td></tr>
-          <tr><td>2027-10-25(월)</td><td>개인 일반과세자</td><td>2기 예정고지 납부</td><td></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 기간 타임라인 · 담보 · 취소</div>
+      <div class="gauge"><div class="seg a" style="flex:6">0개월 → 6개월</div><div class="seg b" style="flex:3">6개월 → 9개월(상한)</div><div class="seg c" style="flex:2">특례 2년</div></div>
+      <p class="cap" style="margin-top:8px">0개월 = 연장한 날 다음 날 · 9개월 = 원칙 상한(시행령 §12①) · 특례 2년(시행령 §12②). 6개월이 지난 날부터 3개월 이내 균등분납(§12① 후단).</p>
+      <div class="vgrid v3" style="margin-top:12px">
+        <div class="vcard"><span class="badge">특례 2년 · 시행령 §12②</span><div class="vs" style="margin-top:0">① 고용재난지역·고용위기지역·산업위기대응특별지역·특별재난지역(선포 후 2년 이내) 사업장<br>② 특별재난지역 재난으로 신체 피해를 입은 사업자<br>③ 재난으로 사망한 사업자의 상속인</div></div>
+        <div class="vcard"><span class="badge">담보 · 법 §15·§18②</span><div class="vv" style="font-size:17px">120% · 110%</div><div class="vs">세금의 120%(금전·납세보증보험증권·은행 납세보증서는 110%) 이상 — 3,000,000원이면 3,600,000원(금전 등 3,300,000원)</div></div>
+        <div class="vcard"><span class="badge">담보 제외 · 시행령 §16</span><div class="vs" style="margin-top:0">사업의 심각한 손해·중대한 위기 등으로 연장 기간 안에 낼 수 있다고 세무서장이 인정, 재난·도난·한국은행·체신관서 장애 등</div></div>
+      </div>
+      <div class="vgrid v2" style="margin-top:10px">
+        <div class="vcard bad"><span class="badge">취소 · 법 §16①1</span><div class="vs" style="margin-top:0">분납 일정을 어기면 연장 취소·한꺼번에 징수 가능</div></div>
+        <div class="vcard"><span class="badge">재연장 제한 · 법 §16③</span><div class="vs" style="margin-top:0">다시 연장 제한은 고지 후 지정납부기한등의 연장이 취소된 경우로 한정. 법정납부기한 연장·납부고지 유예의 취소에는 같은 제한이 없습니다.</div></div>
+      </div>
     </div>
 
-    <h2 id="exofficio">7. 직권연장 — 2026년 1월엔 2개월 늦춰 줬다</h2>
-    <p>세무서에 신청하지 않아도 국세청이 대상자를 정해 <b>직권으로</b> 납부기한을 늦춰 주는 때가 있습니다. 국세청 「조세지원제도」는 "(’26.1월) 경영애로 사업자 대상 ’25.2기 확정 부가세 납부기한 2개월 직권연장"을 사례로 적고 있습니다.</p>
-    <p>2026년 1월 실제 공고(국세청 <b>공고 제2026-2호</b>, 2026-01-07)의 내용은 이랬습니다.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>2025년 2기 확정 부가세 직권연장(2026-01-07 공고)</th></tr></thead>
-        <tbody>
-          <tr><td>일반과세자</td><td>① 연간 매출액 <b>10억 원 이하</b> ② 제조·건설·도매·소매·음식·숙박·운수·서비스 8개 업종 ③ 2025년 1기 매출액이 전년 동기 대비 <b>30% 이상 감소</b> — 셋 다 충족</td></tr>
-          <tr><td>간이과세자</td><td>부동산임대업을 제외한 간이과세자 전체</td></tr>
-          <tr><td>제외</td><td>부동산임대업, 전문직사업자</td></tr>
-          <tr><td>기간</td><td><b>2개월</b> — 연장된 납부기한은 <b>2026-03-26</b>까지</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p><b>2027년 1월 확정분(2026년 2기)의 직권연장은 2026-12-19 기준 발표가 확인되지 않았습니다.</b> 매년 대상과 기간이 달라지므로, 2027년 1월 초 국세청 공고·홈택스 '나의 홈택스'·신고자료 통합조회에서 먼저 확인하고, 대상이 아니면 4절의 직접 신청을 준비해야 합니다.</p>
+    <h2 id="deadline">4. 신청은 1월 22일(금)까지 — 1월 15일(금)이면 승인 간주</h2>
+    <p>원칙은 납부기한 만료일 3일 전까지입니다(시행령 §14). 2027-01-25(월) 기한이면 1월 22일(금)입니다. 세무서장이 부득이하다고 인정하면 만료일까지 제출할 수 있습니다.</p>
 
-    <h2 id="penalty">8. 승인되면 가산세 0, 안 받고 늦으면 얼마 붙나</h2>
-    <h3>8-1. 승인된 연장 기간에는 가산세가 붙지 않는다</h3>
-    <p>시행령 제13조는 법 제13조·제14조에 따라 납부기한등을 연장하거나 납부고지를 유예한 경우 <b>그 연장·유예 기간 동안 국세기본법 제47조의4 납부지연가산세(및 제47조의5 원천징수 등 납부지연가산세)를 부과하지 않는다</b>고 정합니다. 국세기본법 제47조의4 제7항도 연장된 기간을 5년 한도 계산에서 빼도록 합니다. 다만 <b>세금 자체가 줄지는 않고</b>, 승인된 분납 일정을 어기면 연장이 취소됩니다.</p>
-    <h3>8-2. 승인 없이 늦게 내면 — 2026-07-01 이후 구조</h3>
-    <p>납부지연가산세는 2026-07-01 이후 지정납부기한이 도래하는 분부터 구조가 바뀌었습니다(국세기본법 §47조의4, 시행령 §27조의4, 2025-12-23·2026-02-27 개정).</p>
-    <div class="tablewrap">
-      <table class="compact">
-        <thead><tr><th>구간</th><th>계산</th><th>비율</th></tr></thead>
-        <tbody>
-          <tr><td>법정납부기한 다음 날 ~ 납부고지일 전날 (그 전에 자진납부하면 <b>납부일까지</b> — 2027-01-01 시행 예정 개정)</td><td>미납세액 × 일수 × <b>일 0.022%</b></td><td>연 약 8.0%</td></tr>
-          <tr><td>지정납부기한(고지서에 적힌 기한)까지 안 냈을 때</td><td>미납세액 × <b>3%</b></td><td>1회</td></tr>
-          <tr><td>지정납부기한 다음 날 ~ <b>납부일</b></td><td>미납세액 × 경과 개월 수 × <b>월 0.67%</b></td><td>연 약 8.0%</td></tr>
-          <tr><td>독촉장 송달비용</td><td>등기우편요금 등</td><td><b>고지서별·세목별 150만 원 이상</b> 건(전자송달은 비용 없음)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul>
-      <li>법정납부기한은 1월 25일입니다. 1월 25일까지 신고만 하고 내지 않으면, <b>고지가 나기 전까지는 일 0.022%</b>가 붙습니다. 고지서를 받은 뒤 지정납부기한까지 내지 않으면 <b>3% + 월 0.67% + 송달비용</b>이 더해집니다.</li>
-      <li>150만 원 미만이면 월 0.67%와 송달비용은 붙지 않지만 <b>3%는 붙습니다</b>(§47조의4⑧).</li>
-      <li><b>2027년 1월 기한 분부터 하루를 더 셉니다.</b> 2026-12-02 국회 본회의를 통과한 국세기본법 개정안(대안, 의안 2223413, 2026-12-11 정부 이송·2026-12-19 기준 공포 전, 2027-01-01 시행 예정)은 기간의 끝을 '납부일의 전날'에서 <b>'납부일'</b>로 바꿉니다. 적용례는 <b>시행 이후 법정납부기한·지정납부기한이 도래하는 경우</b>라, <b>2027-01-25이 기한인 2026년 2기(이 글의 1월 부가세)부터</b> 납부한 날까지를 셉니다. 44편(수정신고·기한후신고)도 같은 개정을 반영해 적고 있습니다. 아래 12절 검산은 개정 반영 기준입니다.</li>
-      <li>신고 자체를 안 하면 무신고가산세(일반 20%, 부정 40%)가 따로 붙습니다(국세기본법 §47조의2). 그 이야기는 44편(수정신고·기한후신고)에서 다룹니다.</li>
-    </ul>
-
-    <h2 id="where">9. 카드 납부 — 카드로택스 종료와 납부처·이용시간</h2>
-    <p><b>카드로택스(cardrotax.kr)는 2026-05-22(금) 종료</b>되었습니다. 금융결제원 공지(2026-04-07)는 "2026년 5월 22일부터 카드로택스 사이트를 종료, 5월 22일부터 카드로택스 URL로 접속하면 인터넷지로 사이트로 이동, 별도 회원가입 없이 인터넷지로 이용 가능, 카드로택스로 납부한 이력은 5년간 보관"이라고 안내합니다. 이제 국세를 카드로 내는 곳은 넷입니다.</p>
-    <div class="tablewrap">
-      <table class="compact">
-        <thead><tr><th>납부처</th><th>이용시간</th><th>특징</th></tr></thead>
-        <tbody>
-          <tr><td>홈택스(PC)·손택스(앱)</td><td>전자납부 <b>07:00~23:30</b></td><td>로그인 → 납부·고지·환급 → 세금납부 → 납부할 세액 조회/납부</td></tr>
-          <tr><td>인터넷지로(giro.or.kr)</td><td>국세 <b>매일 00:30~23:30</b>(국세 자진납부는 07:00~23:30) · 매월 둘째 토요일 23:30~다음 날 07:00 정기점검</td><td>금융결제원 운영. 전 신용카드사, <b>납부 한도 없음</b></td></tr>
-          <tr><td>은행 CD/ATM·인터넷뱅킹</td><td>기관별</td><td>계좌이체는 수수료 없음</td></tr>
-          <tr><td>세무서 민원실 카드 단말기, 은행·우체국 창구</td><td>영업시간</td><td>고지서·납부서 지참</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul>
-      <li><b>납부일은 카드사 승인일</b>입니다(국세징수법 §12②). 마감일에는 <b>23:30 전에 승인을 마쳐야</b> 기한을 넘기지 않습니다. 승인 후 취소·할부 개월 변경은 어렵습니다.</li>
-      <li>카드로 낼 수 있는 카드사는 국세청 안내 기준 14곳(우리, 비씨, 신한, 삼성, 현대, 롯데, 국민(KB), 씨티, 전북은행, 광주은행, 제주은행, 수협은행, 하나카드, 농협(NH))입니다.</li>
-      <li>무이자 할부·포인트·캐시백 조건은 카드사 약관·행사마다 다릅니다. <b>무이자 할부로 결제해도 납부대행수수료는 따로 붙습니다.</b></li>
-      <li>카드로 낸 국세는 연말정산 <b>신용카드 등 사용금액 소득공제에서 빠집니다</b>(조세특례제한법 시행령 §121조의2⑥3호 — 국세·지방세 제외). 직장인 겸업 셀러는 이 점을 함께 봐야 합니다.</li>
-      <li>인터넷지로의 관세 수수료는 지금도 신용 0.8%·체크 0.5%, 사회보험료도 0.8%·0.5%입니다. <b>국세만 0.4~0.8%</b>로 내려갔으니 다른 국고금과 섞어 기억하지 말아야 합니다.</li>
-    </ul>
-
-    <h2 id="fee">10. 카드 수수료율 — 0.7%·0.4%, 간이 0.4%·0.15%, 대규모만 0.8%</h2>
-    <p>수수료율은 국세청 고시 <b>제2026-1호 「납부대행수수료에 대한 고시」</b>(적용례 2025-12-02부터, 일부개정)가 정합니다. 국세징수법 시행령 제9조 제5항의 상한은 <b>납부세액의 1천분의 10(1%)</b>입니다(3,000,000원이면 상한 30,000원, 실제 일반 신용 요율 0.7%면 21,000원).</p>
-    <div class="tablewrap">
-      <table class="compact">
-        <thead><tr><th>납세자·세목</th><th>신용카드</th><th>체크카드</th><th>누가 해당하나</th></tr></thead>
-        <tbody>
-          <tr><td>영세 — <b>부가가치세</b></td><td><b>0.4%</b></td><td><b>0.15%</b></td><td>간이과세자(신규 간이 또는 직전 연도 매출 1억 400만 원 미만)</td></tr>
-          <tr><td>영세 — <b>종합소득세</b></td><td><b>0.4%</b></td><td><b>0.15%</b></td><td>직전 연도 귀속분을 <b>추계(단순·기준경비율)</b> 또는 <b>간편장부</b>로 신고한 사업자</td></tr>
-          <tr><td>그 외 — 모든 세목</td><td><b>0.7%</b></td><td><b>0.4%</b></td><td>위 두 줄과 아래 한 줄에 해당하지 않는 납세자</td></tr>
-          <tr><td>연간 총수입금액 <b>1천억 원 이상</b> — 모든 세목</td><td><b>0.8%</b></td><td><b>0.5%</b></td><td>개인은 사업소득 총수입금액, 법인은 법인세 신고서 수입금액, 부가세는 과세표준명세와 면세사업수입금액의 합계로 판정</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul>
-      <li><b>0.8%·0.5%는 2025-12-02 이전의 전 납세자 요율</b>입니다. 지금은 연 1천억 원 이상 대규모 납세자에게만 남아 있습니다. 국세청 보도참고자료(2025-11-25)는 "신용카드 납부금액 0.8% → 0.7%(영세사업자 부가가치세·소득세는 0.4%)"로 알렸습니다.</li>
-      <li><b>영세 요율은 세목에만 붙습니다.</b> 간이과세자도 <b>부가가치세만</b> 0.4%·0.15%이고, 같은 사람이 내는 종합소득세·양도소득세는 0.7%·0.4%입니다. 추계·간편장부 신고자도 <b>종합소득세만</b> 낮은 요율입니다.</li>
-      <li><b>간이과세자의 부가세</b>가 낮은 요율 대상입니다. 1월 25일에 내는 2026년 1년분 부가세가 여기에 해당합니다.</li>
-      <li>반영 시점: 간이과세자 요율은 연 2회(3월·9월), 종합소득세 대상자·제외자 요율은 연 1회(11월) 갱신됩니다. 1월에 일반→간이로 바뀐 간이과세자는 3월부터, 7월에 바뀐 사람은 9월부터 적용됩니다. 과세유형이 바뀐 직후에는 시차가 있을 수 있습니다.</li>
-      <li>종합소득세 영세 요율은 <b>전년도 귀속분 종합소득세 신고서를 제출한 경우에만</b> 적용됩니다. 신고하지 않았으면 늦어도 9월 말까지 기한 후 신고를 해야 11월 이후 낮은 요율이 붙습니다.</li>
-    </ul>
-
-    <h2 id="lookup">11. 내 수수료율 조회와 영세 요율 기준</h2>
-    <p>내가 어떤 요율인지 헷갈리면 결제 전에 홈택스에서 확인합니다.</p>
-    <ul>
-      <li>경로: 홈택스 로그인 → <b>납부·고지·환급 → 기타 → 국세 납부대행수수료율 조회</b>. 로그인한 본인에게 적용되는 요율만 보입니다(2025-12-02 개통, 국세청 보도참고자료).</li>
-      <li>카드사별로 요율이 다르게 적용되는 것은 아니고, <b>납세자 유형·세목</b>으로 정해집니다. 화면에 뜬 요율과 결제 화면의 수수료 금액을 대조해 보세요.</li>
-      <li>"간이과세자라서 0.4%"라고 단정하지 마세요. 종합소득세·양도소득세는 0.7%이고, 과세유형 전환 직후에는 전산 반영 전이라 0.7%로 보일 수 있습니다.</li>
-    </ul>
-
-    <h2 id="case">12. 가상 검산 — 부가세 300만 원, 네 가지 길</h2>
-    <p>2027-01-25까지 낼 부가세가 <b>3,000,000원</b>(일반과세자 또는 간이과세자, 다른 가산세 없음)이라고 가정합니다.</p>
-    <div class="tablewrap">
-      <table class="compact">
-        <thead><tr><th>길</th><th>계산</th><th class="num">비용</th></tr></thead>
-        <tbody>
-          <tr><td>A. 1/25 카드 납부 — 일반 신용 0.7%</td><td>3,000,000 × 0.7%</td><td class="num"><b>21,000원</b></td></tr>
-          <tr><td>A. 1/25 카드 납부 — 일반 체크 0.4%</td><td>3,000,000 × 0.4%</td><td class="num"><b>12,000원</b></td></tr>
-          <tr><td>A. 1/25 카드 납부 — 간이 부가세 신용 0.4%</td><td>3,000,000 × 0.4%</td><td class="num"><b>12,000원</b></td></tr>
-          <tr><td>A. 1/25 카드 납부 — 간이 부가세 체크 0.15%</td><td>3,000,000 × 0.15%</td><td class="num"><b>4,500원</b></td></tr>
-          <tr><td>B. 연장 없이 2/25에 자진납부(31일 지연)</td><td>3,000,000 × 0.022% × 31일(1/26~2/25)</td><td class="num"><b>20,460원</b></td></tr>
-          <tr><td>B. 연장 없이 3/25에 자진납부(59일 지연)</td><td>3,000,000 × 0.022% × 59일(1/26~3/25)</td><td class="num"><b>38,940원</b></td></tr>
-          <tr><td>C. 기한 연장 승인 — 3개월·3회 균등분납</td><td>회당 1,000,000원 × 3회, 승인 기간 가산세 0</td><td class="num"><b>0원</b></td></tr>
-          <tr><td>D. 고지 받은 뒤 지정납부기한도 지나 1개월 뒤 납부</td><td>3,000,000 × 3%(90,000) + 3,000,000 × 0.67% × 1개월(20,100)</td><td class="num"><b>110,100원</b> + 독촉장 송달비용</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h3>검산 줄</h3>
-    <ul>
-      <li>하루 지연가산세 = 3,000,000 × 0.022% = <b>660원</b>. 2027-01-25 기한 분부터는 개정에 따라 납부한 날까지 셉니다(2/25 납부 = 31일, 3/25 납부 = 59일).</li>
-      <li>카드 수수료를 지연일수로 환산: 일반 신용 21,000 ÷ 660 = <b>31.8일</b>, 일반 체크·간이 신용 12,000 ÷ 660 = <b>18.2일</b>, 간이 체크 4,500 ÷ 660 = <b>6.8일</b></li>
-      <li>옛 요율(0.8%·0.5%)로 냈다면 일반 신용 24,000원·일반 체크 15,000원 — 지금은 간이과세자 부가세에서 <b>12,000원 차이</b>입니다.</li>
-    </ul>
-    <h3>이 표가 말하는 것</h3>
-    <ol>
-      <li><b>카드는 "며칠 늦게 내는 것"과 바꿔 볼 수 있는 값</b>입니다. 일반 신용 0.7%는 약 <b>32일</b> 치 지연가산세, 간이 체크 0.15%는 약 <b>7일</b> 치입니다. 카드 결제일이 다음 달이라면 일시 자금 부담을 줄이는 대가로 이 수수료를 내는 셈입니다.</li>
-      <li><b>31일 안에 낼 수 있으면 자진납부가 카드보다 쌀 수 있지만</b>, 고지가 나온 뒤에는 3% + 월 0.67% + 송달비용이 붙어 순식간에 카드보다 비싸집니다. 고지 전에 자진납부하는 것과 고지 후 체납은 다른 이야기입니다.</li>
-      <li><b>가장 확실한 길은 기한 연장 승인</b>입니다. 승인되면 연장 기간 가산세가 0이고, 안 되면 그때 카드·자진납부를 고르면 됩니다. 단, 연장은 사유가 있어야 하고 <b>1월 22일 전에 신청</b>해야 합니다.</li>
-    </ol>
-
-    <h2 id="compare">13. 카드가 이득인 날, 손해인 날 — 0.7% ≈ 지연 32일</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>따져 볼 것</th><th>기준</th></tr></thead>
-        <tbody>
-          <tr><td>며칠 뒤에 현금이 들어오나</td><td><b>31일 안(일반 신용)</b>이면 자진납부가 더 쌉니다(3,000,000원 기준 자진납부 20,460원 &lt; 카드 21,000원). 간이 체크(4,500원)는 <b>6일 안</b>이면 자진납부가 더 쌉니다(6일 = 3,960원)</td></tr>
-          <tr><td>카드 결제일이 한 달 뒤인가</td><td>결제일까지 자금 여유가 생긴다면 수수료와 현금 흐름을 바꿔 볼 수 있습니다</td></tr>
-          <tr><td>무이자 할부·포인트·캐시백</td><td>카드사 조건을 확인합니다. <b>무이자 할부여도 수수료는 붙습니다</b></td></tr>
-          <tr><td>연말정산 카드 소득공제</td><td>국세 납부액은 소득공제 대상에서 빠집니다</td></tr>
-          <tr><td>고지 후 체납</td><td>3% + 월 0.67% + 송달비용. 신용상 불이익도 따로 따져야 합니다</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">이 글은 특정 카드·할부를 권하지 않습니다. 수수료율과 혜택은 사람마다, 때마다 다릅니다.</p>
-
-    <h2 id="mistakes">14. 가장 많이 틀리는 7가지</h2>
-    <div class="tablewrap">
-      <table class="compact">
-        <thead><tr><th>자주 하는 생각</th><th>사실</th></tr></thead>
-        <tbody>
-          <tr><td>"부가세도 소득세처럼 세액이 크면 분납된다"</td><td>부가가치세법에는 <b>분납 규정이 없습니다</b>. 국세징수법 제13조 <b>기한 연장 승인</b>을 받고 그 기간 안에서 분납 일정을 정하는 것입니다.</td></tr>
-          <tr><td>"기한 연장 신청하면 신고도 같이 늦춰진다"</td><td>연장은 <b>납부기한</b>만 늦춥니다. 신고는 <b>1월 25일까지</b> 해야 합니다(신고기한 연장은 국세기본법 §6 별도 절차).</td></tr>
-          <tr><td>"1월 25일에 신청해도 된다"</td><td>원칙은 <b>기한 만료일 3일 전(1월 22일(금))</b>까지입니다. 세무서장이 부득이하다고 인정할 때만 만료일까지 받습니다.</td></tr>
-          <tr><td>"9개월은 무조건 받는다"</td><td>조문은 9개월 <b>이내</b>이고, 사유·금액·자금 사정을 보고 세무서장이 정합니다. 6개월을 넘으면 6개월이 지난 뒤 3개월 안에 균등분납하도록 정합니다.</td></tr>
-          <tr><td>"카드로택스에서 카드로 낸다"</td><td>카드로택스는 <b>2026-05-22 종료</b>입니다. <b>인터넷지로·홈택스·손택스</b>에서 냅니다.</td></tr>
-          <tr><td>"국세 카드 수수료는 0.8%·0.5%"</td><td>2025-12-02부터 <b>0.7%·0.4%</b>, 간이과세자 부가세·추계·간편장부 종소세는 <b>0.4%·0.15%</b>입니다. 0.8%·0.5%는 <b>연 1천억 원 이상</b>만 남았습니다.</td></tr>
-          <tr><td>"간이과세자면 모든 세금이 0.4%"</td><td>0.4%는 <b>부가가치세만</b>입니다. 같은 사람이 내는 종합소득세·양도소득세는 0.7%·0.4%입니다.</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 2027년 1월 캘린더 — 세 날짜</div>
+      <div class="vgrid v3">
+        <div class="vcard"><span class="badge">2027-01-15(금)</span><div class="vv" style="font-size:17px">승인 간주 기준선</div><div class="vs">만료일 10일 전까지 신청 + 10일 내 통지 없으면 승인 간주(법 §13⑤·§14⑤)</div></div>
+        <div class="vcard warnc"><span class="badge">2027-01-22(금) · 원칙 마감</span><div class="vv" style="font-size:17px">신청 마감</div><div class="vs">납부기한 만료일 3일 전(시행령 §14). 부득이 인정 시 만료일까지</div></div>
+        <div class="vcard"><span class="badge">2027-01-25(월)</span><div class="vv" style="font-size:17px">확정신고·납부 기한</div><div class="vs">신고는 이날까지</div></div>
+      </div>
     </div>
 
-    <h2 id="calendar">15. 오늘 확인 — 2026년 12월~2027년 10월 달력</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>시기</th><th>할 일</th></tr></thead>
-        <tbody>
-          <tr><td>2026년 12월</td><td>2026년 2기(간이는 1년) 낼 세액 가늠, 홈택스에서 <b>내 수수료율 조회</b>, 연장 사유·증빙 자료(매출 급감 내역, 미수금, 진단서 등) 준비</td></tr>
-          <tr><td>2027년 1월 초</td><td>국세청 <b>1월 직권연장 공고</b> 확인(2026년에는 1월 7일 공고). 대상이면 홈택스에서 개별 안내 확인</td></tr>
-          <tr><td>2027-01-15(금)</td><td>승인 간주(10일 전 신청)를 노린다면 이날까지 <b>신고분 납부기한 연장신청</b></td></tr>
-          <tr><td>2027-01-22(금)</td><td>기한 연장 신청 원칙 마감(만료 3일 전)</td></tr>
-          <tr><td><b>2027-01-25(월)</b></td><td>부가세 확정신고·납부 기한 — 신고는 이날까지, 납부는 연장 승인·카드·자진납부 중 선택</td></tr>
-          <tr><td>2027-04-26(월)</td><td>일반과세자 1기 예정고지 납부 — 나눠 내려면 <b>고지분</b> 납부기한등 연장 신청을 3일 전까지</td></tr>
-          <tr><td>2027-07-26(월)</td><td>일반 1기 확정신고·납부, 간이과세자 예정부과 납부</td></tr>
-          <tr><td>2027-10-25(월)</td><td>일반과세자 2기 예정고지 납부</td></tr>
-        </tbody>
-      </table>
+    <p>세무서장은 납부기한 만료일까지 승인 여부를 통지합니다(법 §13④·§14④). 만료일 10일 전까지 신청했는데 신청일부터 10일 안에 통지가 없으면 10일이 되는 날 승인한 것으로 봅니다(법 §13⑤·§14⑤). 2027-01-25 기준 1월 15일(금)까지 신청하면 대상입니다.</p>
+    <p>신청은 홈택스·손택스, 또는 관할 세무서 우편(등기 권장)·방문입니다. 서식은 별지 제14호(연장)·제15호(고지분 유예)입니다(시행규칙 §15). 결과는 홈택스 '기한연장 신청/내역조회'에서 봅니다.</p>
+
+    <h3 id="hometax">홈택스 경로 — 신고분과 고지분은 메뉴가 다릅니다</h3>
+    <p>홈택스 경로는 신고분과 고지분이 다릅니다(아래 플로우차트). 고지분 메뉴의 예전 이름은 '징수유예'입니다. 화면 구조는 바뀔 수 있으니 메뉴명으로 찾으세요. 수정신고·기한후신고로 내는 세금은 홈택스 화면에서 대상인지 먼저 확인하세요.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 홈택스 · 손택스 신청 경로</div>
+      <div class="vgrid v2">
+        <div class="vcard ok">
+          <span class="badge">신고분 — 1월 확정 부가세 등</span>
+          <div class="vs" style="margin-top:0"><b>홈택스(PC)</b><br>① 증명·등록·신청 → ② 세금관련 신청·신고 공통분야 → ③ 신고·납부 기한연장 신청/내역조회 → ④ 신고분 납부기한 연장신청<br><b>손택스</b><br>전체메뉴 → 국세증명·사업자등록·세금관련 신청/신고 → 세금관련 신청·신고 공통분야 → 신고분 납부기한 연장신청<br><b>서식</b> 별지 제14호서식</div>
+        </div>
+        <div class="vcard warnc">
+          <span class="badge">고지분 — 예정고지·예정부과 등</span>
+          <div class="vs" style="margin-top:0"><b>홈택스(PC)</b><br>로그인 → 신청/제출 → 일반세무서류 신청 → 민원명 찾기 '기한연장' 또는 '징수유예' 조회 → 인터넷 신청(고지분 납부기한등 연장 신청)<br><b>손택스</b><br>고지분 납부기한 연장 신청<br><b>서식</b> 별지 제15호서식</div>
+        </div>
+      </div>
+      <div class="note" style="margin:12px 0 0"><b class="inl">신고분 화면 안내문</b> “고지서를 받은 경우 고지분 납부기한등 연장(구 징수유예) 신청을 이용하세요”</div>
+      <p class="cap">출처: 국세청 「조세지원제도」(신고분), 국세청 「부가가치세」(고지분), 국세청 보도참고자료(2026-01-08). 고지분 메뉴는 예전 이름이 '징수유예'여서 지금도 검색어로 '징수유예'를 안내합니다. 온라인이 어려우면 우편(등기 권장)·방문.</p>
     </div>
 
-    <div class="cta" id="free">
+    <h2 id="preliminary">5. 예정고지 50%·50만 원, 그리고 2027년 달력</h2>
+    <p>개인 일반과세자와 소규모 법인(직전 과세기간 공급가액 1억 5천만 원 미만)은 예정고지 대상입니다. 직전 과세기간 납부세액의 50%(1,000원 미만 버림)를 예정신고기간이 끝난 뒤 25일까지 고지합니다(부가가치세법 §48③). 징수할 금액이 50만 원 미만이면 고지하지 않습니다(§48③ 단서 1호).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 예정고지 계산 — 50%와 50만 원 경계</div>
+      <ul class="chips"><li>직전 과세기간 납부세액의 50%</li><li>1,000원 미만 버림</li><li>50만 원 미만이면 미고지(§48③ 단서 1호)</li></ul>
+      <div class="vgrid v2" style="margin-top:12px">
+        <div class="vcard ok"><span class="badge">직전 납부세액 1,000,000원</span><div class="vv" style="font-size:17px">50% = 500,000원</div><div class="vs">→ 고지서 발송</div></div>
+        <div class="vcard"><span class="badge">직전 납부세액 999,000원</span><div class="vv" style="font-size:17px">50% = 499,500원</div><div class="vs">→ 1,000원 미만 버림 499,000원 → 50만 원 미만, 고지 없음</div></div>
+      </div>
+      <p class="cap">대상: 개인 일반과세자 · 소규모 법인(직전 과세기간 공급가액 1억 5천만 원 미만). 납부기한: 예정신고기간 끝난 후 25일까지(부가가치세법 §48③).</p>
+      <div class="note" style="margin:12px 0 0"><b class="inl">바꾸기·간이과세자</b> 휴업·사업 부진 → §48④ 예정신고 전환 / 간이과세자 7월 예정부과 50% · 세금계산서 발급 시 7월 예정신고(§66①·③)</div>
+    </div>
+
+    <p>휴업·사업 부진 등으로 실적이 악화되면 §48④에 따라 직접 예정신고를 할 수 있고, 예정고지 결정은 없었던 것으로 봅니다. 간이과세자는 7월에 1~6월분 예정부과 50%를 고지받고(§66①), 예정부과기간에 세금계산서를 발급한 간이과세자는 7월에 예정신고를 해야 합니다(§66③).</p>
+    <p>예정고지에도 분납 버튼은 없습니다. 나눠 내려면 고지분 납부기한등 연장(구 징수유예) 신청에 사유와 회차별 납부계획을 적어 세무서 승인을 받으세요.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 2027년 부가세 일정</div>
+      <ul class="tl">
+        <li><div class="d hotd">2027-01-25(월)</div><div class="task"><b>개인 일반과세자</b> 2026년 2기(7~12월) 확정신고·납부 · <b>간이과세자</b> 2026년 1년분 확정신고·납부 — 가장 가까운 마감</div></li>
+        <li><div class="d">2027-04-26(월)</div><div class="task">개인 일반과세자 1기 예정고지 납부 — 4/25가 일요일이라 순연</div></li>
+        <li><div class="d">2027-07-26(월)</div><div class="task">일반 1기 확정신고·납부 · 간이과세자 2027년 예정부과 납부 — 7/25가 일요일이라 순연</div></li>
+        <li><div class="d">2027-10-25(월)</div><div class="task">개인 일반과세자 2기 예정고지 납부</div></li>
+      </ul>
+      <p class="cap">근거: 부가가치세법 §48·§49·§66·§67, 국세기본법 §5①(주말·공휴일 순연)</p>
+    </div>
+
+    <h2 id="exofficio">6. 직권연장 — 2026년 1월엔 2개월 늦춰 줬다</h2>
+    <p>세무서에 신청하지 않아도 국세청이 대상자를 정해 납부기한을 늦춰 주는 직권연장이 있습니다. 국세청 「조세지원제도」의 사례처럼, 2026년 1월에는 경영애로 사업자를 대상으로 2025년 2기 확정 부가세를 2개월(2026-03-26까지) 직권연장했습니다(국세청 공고 제2026-2호, 2026-01-07). 대상 조건은 아래 카드에 정리했습니다.</p>
+    <p><b>2027년 1월 확정분(2026년 2기)의 직권연장은 2026-12-19 기준 발표가 확인되지 않았습니다.</b> 2027년 1월 초 국세청 공고, 홈택스 '나의 홈택스'·신고자료 통합조회에서 확인하세요. 대상이 아니면 4절의 직접 신청을 준비해야 합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 2026년 1월 직권연장 조건 (공고 제2026-2호)</div>
+      <div class="vgrid v2">
+        <div class="vcard"><span class="badge">일반과세자 — 3개 모두 충족</span><div class="vs" style="margin-top:0">□ 연간 매출액 10억 원 이하<br>□ 제조·건설·도매·소매·음식·숙박·운수·서비스 8개 업종<br>□ 2025년 1기 매출액이 전년 동기 대비 30% 이상 감소</div></div>
+        <div class="vcard"><span class="badge">간이과세자 · 제외 · 기간</span><div class="vs" style="margin-top:0">간이과세자: 부동산임대업을 제외한 전체<br>제외: 부동산임대업, 전문직사업자<br>기간: 2개월 연장 → <b>2026-03-26</b>까지</div></div>
+      </div>
+      <p class="cap">국세청 「조세지원제도」 예시: “(’26.1월) 경영애로 사업자 대상 ’25.2기 확정 부가세 납부기한 2개월 직권연장”</p>
+      <div class="warn" style="margin:12px 0 0"><b>2027년 1월 확정분(2026년 2기) 직권연장은 2026-12-19 기준 발표가 확인되지 않았습니다.</b>2027년 1월 초 국세청 공고·홈택스 '나의 홈택스'·신고자료 통합조회에서 확인하세요.</div>
+    </div>
+
+    <h2 id="penalty">7. 승인이면 가산세 0 — 안 받고 늦으면?</h2>
+    <p>승인된 연장·유예 기간에는 납부지연가산세가 붙지 않습니다(시행령 §13). 국세기본법 §47조의4⑦도 연장 기간을 5년 한도 계산에서 뺍니다. 세금 자체가 줄지는 않고, 분납 일정을 어기면 취소됩니다.</p>
+    <p>승인 없이 늦게 내면 2026-07-01 이후 지정납부기한 도래분부터 구조가 바뀝니다(국세기본법 §47조의4·시행령 §27조의4). 법정납부기한 다음 날부터 일 0.022%, 지정납부기한까지 안 내면 3%, 그다음 날부터 월 0.67%, 150만 원 이상은 독촉장 송달비용이 붙습니다. 150만 원 미만이면 3%만 붙습니다(§47조의4⑧). 자세한 계산은 아래 도식에 있습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 납부지연가산세 3단 구조 · 개정 전후</div>
+      <div class="stepsx s3">
+        <div class="stepx"><span class="no">1</span><b>법정납부기한 다음 날 ~ 납부고지일 전날</b>미납세액 × 일수 × <b>일 0.022%</b>(연 약 8.0%)<br><span class="cap" style="display:block;margin-top:4px">그 전에 자진납부하면 납부일까지</span></div>
+        <div class="stepx"><span class="no">2</span><b>지정납부기한까지 안 냄</b>미납세액 × <b>3%</b>(1회)</div>
+        <div class="stepx"><span class="no">3</span><b>지정납부기한 다음 날 ~ 납부일</b>미납세액 × 경과 개월 수 × <b>월 0.67%</b>(연 약 8.0%) + 독촉장 송달비용(등기우편요금 등, 고지서별·세목별 150만 원 이상 건, 전자송달은 비용 없음)</div>
+      </div>
+      <p class="cap">150만 원 미만이면 3%만 붙는다(국세기본법 §47조의4⑧).</p>
+      <div class="vgrid v2" style="margin-top:10px">
+        <div class="vcard warnc"><span class="badge">2027-01-25 기한 분부터 — 납부한 날까지</span><div class="vv" style="font-size:17px">2/25 = 20,460원</div><div class="vs">31일 × 660원 = 20,460원 · 개정 전 기준 30일 = 19,800원 (2027-01-01 시행 예정 · 2026-12-19 기준 공포 전)</div></div>
+        <div class="vcard ok"><span class="badge">승인 시</span><div class="vv" style="font-size:17px">0원</div><div class="vs">승인된 연장·유예 기간 납부지연가산세 0원(시행령 §13) · 5년 한도 제외(§47조의4⑦) · 세금 자체는 줄지 않음</div></div>
+      </div>
+    </div>
+
+    <p><b>2027년 1월 기한 분부터는 하루를 더 셉니다.</b> 2026-12-02 국회를 통과한 개정안(의안 2223413, 2026-12-11 정부 이송, 2026-12-19 기준 공포 전, 2027-01-01 시행 예정)이 기간 끝을 '납부일의 전날'에서 '납부일'로 바꿔, 2027-01-25 기한인 2026년 2기부터 적용됩니다(계산은 위 도식).</p>
+    <p>신고 자체를 안 하면 무신고가산세(일반 20%, 부정 40%)가 따로 붙습니다(국세기본법 §47조의2, <a href="/guides/seller-vat-amended-late-penalty.html">44편</a>).</p>
+
+    <h2 id="where">8. 카드 납부와 수수료 — 카드로택스는 끝났습니다</h2>
+    <p>카드로택스(cardrotax.kr)는 2026-05-22(금) 종료됐습니다. 같은 주소로 들어가면 금융결제원 인터넷지로(giro.or.kr)로 이동합니다. 회원가입 없이 쓰고, 카드로택스 납부 이력은 5년간 보관됩니다(금융결제원 공지, 2026-04-07).</p>
+    <p>국세 카드 납부처는 홈택스·손택스, 인터넷지로, 은행 CD/ATM·인터넷뱅킹, 세무서 민원실·은행·우체국 창구 네 곳입니다(이용시간은 아래 카드). 납부일은 카드사 승인일이고(국세징수법 §12②), 마감일에는 23:30 전에 승인을 마쳐야 합니다. 승인 후 취소·할부 개월 변경은 어렵습니다. 카드사는 국세청 안내 기준 14곳입니다(명단은 카드).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 국세 카드 납부처 4곳 + 주의</div>
+      <div class="vgrid v2">
+        <div class="vcard"><span class="badge">PC · 앱</span><div class="vv" style="font-size:16px">홈택스 · 손택스</div><div class="vs">전자납부 <b>07:00~23:30</b><br>로그인 → 납부·고지·환급 → 세금납부 → 납부할 세액 조회·납부</div></div>
+        <div class="vcard"><span class="badge">지로</span><div class="vv" style="font-size:16px">인터넷지로 giro.or.kr</div><div class="vs">국세 <b>매일 00:30~23:30</b>(국세 자진납부 07:00~23:30) · 매월 둘째 토요일 23:30~다음 날 07:00 정기점검<br>금융결제원 운영, 전 신용카드사, <b>납부 한도 없음</b></div></div>
+        <div class="vcard"><span class="badge">ATM · 뱅킹</span><div class="vv" style="font-size:16px">은행 CD/ATM·인터넷뱅킹</div><div class="vs">기관별 영업시간 · 계좌이체 수수료 없음</div></div>
+        <div class="vcard"><span class="badge">창구</span><div class="vv" style="font-size:16px">세무서·은행·우체국 창구</div><div class="vs">영업시간 · 고지서·납부서 지참</div></div>
+      </div>
+      <p class="cap"><b>카드사 14곳</b>(국세청 안내 기준): 우리·비씨·신한·삼성·현대·롯데·국민(KB)·씨티·전북은행·광주은행·제주은행·수협은행·하나카드·농협(NH). 카드로택스 종료(2026-05-22) 후 같은 주소는 인터넷지로로 이동, 별도 회원가입 없이 이용, 카드로택스 납부 이력은 5년간 보관(금융결제원 공지 2026-04-07).</p>
+      <div class="note" style="margin:12px 0 0"><b>주의 3가지</b>① 납부일 = 카드사 승인일(국세징수법 §12②), 마감일은 23:30 전 승인 ② 승인 후 취소·할부 개월 변경 어려움 ③ 무이자 할부·포인트·캐시백 조건은 카드사마다 다르고, 무이자 할부여도 수수료 붙음 · 카드 소득공제 제외(조특법 시행령 §121조의2⑥3호) · 관세·사회보험료 수수료는 0.8%·0.5% 그대로(국세만 0.4~0.8%)</div>
+    </div>
+
+    <p>무이자 할부·포인트·캐시백은 카드사 조건마다 다르고, 무이자 할부여도 수수료는 붙습니다. 카드로 낸 국세는 연말정산 신용카드 소득공제에서 빠지고(조특법 시행령 §121조의2⑥3호), 관세·사회보험료 수수료는 0.8%·0.5% 그대로입니다.</p>
+
+    <h3 id="fee">카드 수수료율 — 0.4%~0.8%, 대규모만 0.8%</h3>
+    <p>수수료율은 국세청 고시 제2026-1호(2025-12-02 적용)가 정하고, 상한은 납부세액의 1%(시행령 §9⑤)입니다. 영세 요율은 세목에만 붙습니다 — 간이과세자도 부가세만이고, 종합소득세·양도소득세는 0.7%·0.4%입니다. 0.8%·0.5%는 지금은 연간 총수입금액 1천억 원 이상만입니다(아래 표).</p>
+    <p>반영 시점은 간이과세자 3월·9월, 종합소득세 11월입니다. 전환 직후 시차가 있고, 종합소득세 영세 요율은 전년도 귀속분 신고서를 낸 경우만 — 안 냈으면 늦어도 9월 말까지 기한 후 신고를 해야 11월 이후 낮은 요율이 붙습니다(아래 표 각주).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 국세 카드 납부대행수수료율 (고시 제2026-1호)</div>
+      <div class="tablewrap">
+        <table class="compact">
+          <thead><tr><th>납세자·세목</th><th>신용카드</th><th>체크카드</th><th>누가 해당하나</th></tr></thead>
+          <tbody>
+            <tr><td>영세 — <b>부가가치세</b></td><td><b>0.4%</b></td><td><b>0.15%</b></td><td>간이과세자(신규 간이 또는 직전 연도 매출 1억 400만 원 미만)</td></tr>
+            <tr><td>영세 — <b>종합소득세</b></td><td><b>0.4%</b></td><td><b>0.15%</b></td><td>직전 연도 귀속분을 <b>추계(단순·기준경비율)</b> 또는 <b>간편장부</b>로 신고한 사업자</td></tr>
+            <tr><td>그 외 — 모든 세목</td><td><b>0.7%</b></td><td><b>0.4%</b></td><td>위 두 줄과 아래 한 줄에 해당하지 않는 납세자</td></tr>
+            <tr><td>연간 총수입금액 <b>1천억 원 이상</b> — 모든 세목</td><td><b>0.8%</b></td><td><b>0.5%</b></td><td>개인은 사업소득 총수입금액, 법인은 법인세 신고서 수입금액, 부가세는 과세표준명세와 면세사업수입금액의 합계로 판정</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">① 0.8%·0.5%는 2025-12-02 이전 전 납세자 요율. 지금은 연 1천억 원 이상 대규모 납세자만. 국세청 보도참고자료(2025-11-25): 신용카드 납부금액 0.8% → 0.7%(영세사업자 부가가치세·소득세는 0.4%). ② 상한은 납부세액의 1%(국세징수법 시행령 §9⑤) — 3,000,000원이면 상한 30,000원, 일반 신용 0.7%면 21,000원. ③ 영세 요율은 세목 한정 — 간이과세자도 부가세만 0.4%·0.15%, 종합소득세·양도소득세는 0.7%·0.4%. 추계·간편장부 신고자도 종합소득세만 낮은 요율. 반영 시점: 간이과세자 3월·9월, 종합소득세 11월 — 1월에 일반→간이로 바뀌면 3월부터, 7월에 바뀌면 9월부터 적용되고 직후 시차가 있을 수 있음. 종합소득세 영세 요율은 전년도 귀속분 종합소득세 신고서를 제출한 경우에만 적용(신고하지 않았으면 늦어도 9월 말까지 기한 후 신고해야 11월 이후 낮은 요율).</p>
+    </div>
+
+    <h3 id="lookup">내 수수료율 조회</h3>
+    <p>조회 경로는 홈택스 '납부·고지·환급 → 기타 → 국세 납부대행수수료율 조회'입니다(2025-12-02 개통). 본인 요율만 보이고 카드사별 차이는 없습니다. 화면 요율과 결제 화면 수수료를 대조하고, "간이과세자라서 0.4%"라고 단정하지 마세요(과세유형 전환 직후 전산 반영 전 0.7%로 보일 수 있음).</p>
+
+    <h2 id="case">9. 300만 원이면 얼마? 네 가지 길</h2>
+    <p>2027-01-25까지 낼 부가세가 3,000,000원이고 다른 가산세가 없다고 가정합니다. 하루 지연가산세는 660원입니다(3,000,000 × 0.022%).</p>
+    <p>카드 수수료를 지연일수로 환산하면 일반 신용 31.8일, 일반 체크·간이 신용 18.2일, 간이 체크 6.8일입니다. 옛 요율(0.8%·0.5%)보다 간이과세자 부가세는 12,000원 쌉니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 부가세 300만 원 가상 검산</div>
+      <div class="tablewrap">
+        <table class="compact">
+          <thead><tr><th>길</th><th>계산</th><th class="num">비용</th></tr></thead>
+          <tbody>
+            <tr><td>A. 1/25 카드 — 일반 신용 0.7%</td><td>3,000,000 × 0.7%</td><td class="num"><b>21,000원</b></td></tr>
+            <tr><td>A. 1/25 카드 — 일반 체크 0.4%</td><td>3,000,000 × 0.4%</td><td class="num"><b>12,000원</b></td></tr>
+            <tr><td>A. 1/25 카드 — 간이 부가세 신용 0.4%</td><td>3,000,000 × 0.4%</td><td class="num"><b>12,000원</b></td></tr>
+            <tr><td>A. 1/25 카드 — 간이 부가세 체크 0.15%</td><td>3,000,000 × 0.15%</td><td class="num"><b>4,500원</b></td></tr>
+            <tr><td>B. 연장 없이 2/25 자진납부(31일 지연)</td><td>3,000,000 × 0.022% × 31일(1/26~2/25)</td><td class="num"><b>20,460원</b></td></tr>
+            <tr><td>B. 연장 없이 3/25 자진납부(59일 지연)</td><td>3,000,000 × 0.022% × 59일(1/26~3/25)</td><td class="num"><b>38,940원</b></td></tr>
+            <tr><td>C. 기한 연장 승인 — 3개월·3회 균등분납</td><td>회당 1,000,000원 × 3회, 승인 기간 가산세 0</td><td class="num"><b>0원</b></td></tr>
+            <tr><td>D. 고지 받은 뒤 지정납부기한도 지나 1개월 뒤 납부</td><td>3,000,000 × 3%(90,000) + 3,000,000 × 0.67% × 1개월(20,100)</td><td class="num"><b>110,100원</b> + 독촉장 송달비용</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap"><b>검산 줄</b> 하루 지연가산세 = 3,000,000 × 0.022% = 660원 · 2027-01-25 기한 분부터 납부한 날까지 계산(2/25 납부 = 31일, 3/25 납부 = 59일) · 카드 수수료 지연일수 환산: 일반 신용 21,000 ÷ 660 = 31.8일, 일반 체크·간이 신용 12,000 ÷ 660 = 18.2일, 간이 체크 4,500 ÷ 660 = 6.8일 · 옛 요율(0.8%·0.5%): 일반 신용 24,000원·일반 체크 15,000원 — 간이과세자 부가세에서 12,000원 차이 · 캡션: 가상(부가세 3,000,000원 · 다른 가산세 없음)</p>
+    </div>
+
+    <p>카드는 '며칠 늦게 내는 것'과 바꿔 볼 수 있는 값입니다. 31일 안에 낼 수 있으면 자진납부(20,460원)가 일반 신용 카드(21,000원)보다 쌀 수 있습니다. 간이 체크(4,500원)는 6일 안이면 자진납부(3,960원)가 더 쌉니다.</p>
+    <p>단, 고지가 나온 뒤에는 3% + 월 0.67% + 송달비용이 붙어 카드보다 비싸집니다. 가장 확실한 길은 기한 연장 승인(가산세 0원)입니다. 안 되면 그때 카드·자진납부를 고르면 됩니다. 연장은 사유가 있어야 하고 1월 22일 전에 신청해야 합니다.</p>
+
+    <h3 id="compare">카드가 이득인 날, 손해인 날 — 0.7% ≈ 지연 32일</h3>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 의사결정 3단계 + 판단 기준 5</div>
+      <div class="vgrid v2">
+        <div class="stepsx" style="grid-template-columns:1fr">
+          <div class="stepx"><b>Q1. 기한 연장 사유가 되나?</b>예 → 1/22(금) 전 홈택스 신청 → 승인 시 가산세 0원 / 아니오 → Q2</div>
+          <div class="stepx"><b>Q2. 31일 안에 낼 수 있나?</b>예 → 1/25 자진납부(일반 신용 카드 21,000원 vs 31일 지연 20,460원) / 아니오 → Q3</div>
+          <div class="stepx"><b>Q3. 카드 결제일이 다음 달인가?</b>예 → 카드 납부(일반 신용 0.7%·체크 0.4%·간이 부가세 신용 0.4%·체크 0.15%) / 아니오 → 고지 전 자진납부. 고지 후 체납은 3% + 월 0.67% + 송달비용</div>
+        </div>
+        <div class="vcard">
+          <span class="badge">판단 기준 5</span>
+          <div class="vs" style="margin-top:0">① 며칠 뒤에 현금이 들어오나 — 31일 안(일반 신용, 0.7% ≈ 지연 32일)이면 자진납부가 더 쌈(20,460원 &lt; 21,000원), 간이 체크(4,500원)는 6일 안이면 자진납부(3,960원)가 더 쌈<br>② 카드 결제일이 한 달 뒤인가 — 결제일까지 자금 여유가 생기면 수수료와 현금 흐름을 바꿔 볼 수 있음<br>③ 무이자 할부·포인트·캐시백 — 카드사 조건 확인, 무이자 할부여도 수수료는 붙음<br>④ 연말정산 카드 소득공제 — 국세 납부액은 소득공제 대상에서 빠짐<br>⑤ 고지 후 체납 — 3% + 월 0.67% + 송달비용, 신용상 불이익도 따로 따져야 함</div>
+        </div>
+      </div>
+      <p class="cap">이 글은 특정 카드·할부를 권하지 않습니다. 수수료율과 혜택은 사람마다, 때마다 다릅니다.</p>
+    </div>
+
+    <h2 id="mistakes">10. 가장 많이 틀리는 7가지</h2>
+    <p>아래 7개만 바로잡으면 됩니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 자주 하는 생각 ✗ → 사실 ✓</div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"부가세도 소득세처럼 세액이 크면 분납된다"</div><div class="o"><span class="mk">✓</span>부가가치세법에는 <b>분납 규정이 없습니다</b>. 국세징수법 제13조 <b>기한 연장 승인</b>을 받고 그 기간 안에서 분납 일정을 정합니다.</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"기한 연장 신청하면 신고도 같이 늦춰진다"</div><div class="o"><span class="mk">✓</span>연장은 <b>납부기한</b>만 늦춥니다. 신고는 <b>1월 25일까지</b> 해야 합니다(신고기한 연장은 국세기본법 §6 별도 절차).</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"1월 25일에 신청해도 된다"</div><div class="o"><span class="mk">✓</span>원칙은 <b>기한 만료일 3일 전(1월 22일(금))</b>까지입니다. 세무서장이 부득이하다고 인정할 때만 만료일까지 받습니다.</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"9개월은 무조건 받는다"</div><div class="o"><span class="mk">✓</span>조문은 9개월 <b>이내</b>이고, 사유·금액·자금 사정을 보고 세무서장이 정합니다. 6개월을 넘으면 6개월이 지난 뒤 3개월 안에 균등분납하도록 정합니다.</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"카드로택스에서 카드로 낸다"</div><div class="o"><span class="mk">✓</span>카드로택스는 <b>2026-05-22 종료</b>입니다. <b>인터넷지로·홈택스·손택스</b>에서 냅니다.</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"국세 카드 수수료는 0.8%·0.5%"</div><div class="o"><span class="mk">✓</span>2025-12-02부터 <b>0.7%·0.4%</b>, 간이과세자 부가세·추계·간편장부 종소세는 <b>0.4%·0.15%</b>입니다. 0.8%·0.5%는 <b>연 1천억 원 이상</b>만 남았습니다.</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"간이과세자면 모든 세금이 0.4%"</div><div class="o"><span class="mk">✓</span>0.4%는 <b>부가가치세만</b>입니다. 같은 사람이 내는 종합소득세·양도소득세는 0.7%·0.4%입니다.</div></div>
+    </div>
+
+    <h2 id="calendar">11. 오늘 확인 — 2026년 12월~2027년 10월 달력</h2>
+    <p>2026년 12월부터 2027년 10월까지, 이 순서로 확인하세요.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 체크리스트 타임라인</div>
+      <ul class="tl">
+        <li><div class="d">2026년 12월</div><div class="task">2026년 2기(간이는 1년) 낼 세액 가늠 · 홈택스에서 내 수수료율 조회 · 연장 사유·증빙 자료(매출 급감 내역, 미수금, 진단서 등) 준비</div></li>
+        <li><div class="d">2027년 1월 초</div><div class="task">국세청 1월 직권연장 공고 확인(2026년에는 1월 7일 공고). 대상이면 홈택스에서 개별 안내 확인</div></li>
+        <li><div class="d"><span class="hot">2027-01-15(금)</span></div><div class="task">승인 간주(10일 전 신청)를 노린다면 이날까지 신고분 납부기한 연장신청</div></li>
+        <li><div class="d"><span class="hot">2027-01-22(금)</span></div><div class="task">기한 연장 신청 원칙 마감(만료 3일 전)</div></li>
+        <li><div class="d"><span class="hot">2027-01-25(월)</span></div><div class="task">부가세 확정신고·납부 기한 — 신고는 이날까지, 납부는 연장 승인·카드·자진납부 중 선택</div></li>
+        <li><div class="d">2027-04-26(월)</div><div class="task">일반과세자 1기 예정고지 납부 — 나눠 내려면 고지분 납부기한등 연장 신청을 3일 전까지</div></li>
+        <li><div class="d">2027-07-26(월)</div><div class="task">일반 1기 확정신고·납부, 간이과세자 예정부과 납부</div></li>
+        <li><div class="d">2027-10-25(월)</div><div class="task">일반과세자 2기 예정고지 납부</div></li>
+      </ul>
+      <p class="cap">근거: 부가가치세법 §48·§49·§66·§67, 국세기본법 §5①. 상세 일정은 국세청 공고로 다시 확인하세요.</p>
+    </div>
+
+
+<div class="cta" id="free">
       <div class="eyebrow">무료 대조 · 누락 찾기 · 세팅</div>
       <h3>1월 25일 전에 낼 세금부터 정확히 — 매출·매입 대조부터</h3>
       <p>
@@ -635,66 +673,35 @@ pre{white-space:pre-wrap;word-break:break-word}
       </p>
     </div>
 
-    <h2 id="faq">17. 자주 묻는 질문</h2>
+    <h2 id="faq">자주 묻는 질문</h2>
     <details>
       <summary>부가세도 분납할 수 있나요?</summary>
-      <p>부가가치세법에는 소득세·법인세 같은 '분납' 규정이 없습니다. 나눠 내려면 국세징수법 제13조에 따라 납부기한 연장을 신청해 승인받고, 그 연장 기간 안의 분납기한·분납금액을 세무서장이 정하도록 해야 합니다(국세징수법 제13조 제1항, 같은 법 시행령 제12조 제1항). 예정고지 같은 고지분은 제14조 납부고지 유예로 신청합니다.</p>
-    </details>
-    <details>
-      <summary>납부기한 연장은 어떤 사유로 받나요?</summary>
-      <p>① 재난·도난으로 재산에 심한 손실 ② 사업에 현저한 손실이 발생했거나 부도·도산 우려 ③ 납세자나 동거가족이 질병·중상해로 6개월 이상 치료가 필요하거나 사망해 상중 ④ 장부·서류 압수, 한국은행·체신관서 전산 장애, 금융회사 휴무, 세무사·회계사의 재해·장부 도난 등 대통령령이 정한 경우입니다(법 제13조 제1항, 시행령 제11조). 단순히 '자금이 부족하다'는 사정만으로는 승인이 정해지지 않습니다.</p>
-    </details>
-    <details>
-      <summary>얼마나 늦춰 주나요?</summary>
-      <p>연장·유예한 날의 다음 날부터 9개월 이내입니다. 기간이 6개월을 초과하면 가능한 한 6개월이 지난 날부터 3개월 이내에 균등액을 분납하도록 정해야 합니다. 고용재난지역·고용위기지역·산업위기대응특별지역·특별재난지역 사업장 등은 2년 이내로 정할 수 있습니다(시행령 제12조).</p>
+      <p>부가가치세법에는 소득세·법인세 같은 '분납' 규정이 없습니다. 나눠 내려면 국세징수법 제13조에 따라 납부기한 연장을 신청해 승인받고, 그 연장 기간 안의 분납기한·분납금액을 세무서장이 정하도록 해야 합니다(국세징수법 제13조 제1항, 같은 법 시행령 제12조 제1항). 예정고지 같은 고지분은 제14조 납부고지 유예로 신청합니다. <a href="#noninstallment">→ 1절</a></p>
     </details>
     <details>
       <summary>언제까지 신청해야 하나요?</summary>
-      <p>원칙적으로 납부기한 만료일 3일 전까지입니다. 2027-01-25이 기한이면 2027-01-22(금)까지입니다. 세무서장이 그 전에 낼 수 없다고 인정하면 만료일까지 제출할 수 있습니다(시행령 제14조).</p>
-    </details>
-    <details>
-      <summary>신청만 하면 기한이 지나기 전에 승인이 나나요?</summary>
-      <p>세무서장은 납부기한 만료일까지 승인 여부를 통지해야 합니다. 만료일 10일 전까지 신청했는데 신청일부터 10일 안에 통지가 없으면 10일이 되는 날 승인한 것으로 봅니다(법 제13조 제5항). 2027-01-25 기준 1월 15일(금)까지 신청하면 이 경로를 노릴 수 있습니다.</p>
-    </details>
-    <details>
-      <summary>홈택스 어디에서 신청하나요?</summary>
-      <p>직접 신고해 내는 1월 부가세는 증명·등록·신청 → 세금관련 신청·신고 공통분야 → 신고·납부 기한연장 신청/내역조회 → 신고분 납부기한 연장신청입니다. 4월·10월 예정고지처럼 고지서를 받은 세금은 신청/제출 → 일반세무서류 신청 → 민원명 찾기에서 '기한연장'·'징수유예'를 조회해 인터넷 신청(고지분 납부기한등 연장 신청)으로 들어갑니다.</p>
-    </details>
-    <details>
-      <summary>납부기한 연장을 받으면 신고기한도 늦춰지나요?</summary>
-      <p>아닙니다. 연장은 납부기한만 늦춥니다. 1월 25일까지 신고는 따로 해야 합니다. 신고기한 연장은 천재지변 등 국세기본법 제6조에 따른 별도 절차입니다.</p>
+      <p>원칙적으로 납부기한 만료일 3일 전까지입니다. 2027-01-25이 기한이면 2027-01-22(금)까지이고, 세무서장이 그 전에 낼 수 없다고 인정하면 만료일까지 제출할 수 있습니다(시행령 제14조). 만료일 10일 전까지 신청했는데 신청일부터 10일 안에 통지가 없으면 10일이 되는 날 승인한 것으로 봅니다(법 제13조 제5항). 2027-01-25 기준 1월 15일(금)까지 신청하면 이 경로를 노릴 수 있습니다. <a href="#deadline">→ 4절</a></p>
     </details>
     <details>
       <summary>연장이 승인되면 가산세가 0인가요?</summary>
-      <p>승인된 연장·유예 기간에는 납부지연가산세가 부과되지 않습니다(시행령 제13조). 세금 자체가 줄지는 않고, 승인된 분납 일정을 어기면 연장이 취소되어 한꺼번에 징수될 수 있습니다(법 제16조 제1항 제1호). 다만 같은 사유로 다시 연장하지 못하는 것은 고지 후 지정납부기한의 연장이 취소된 경우로 한정됩니다(법 제16조 제3항).</p>
+      <p>승인된 연장·유예 기간에는 납부지연가산세가 부과되지 않습니다(시행령 제13조). 세금 자체가 줄지는 않고, 승인된 분납 일정을 어기면 연장이 취소되어 한꺼번에 징수될 수 있습니다(법 제16조 제1항 제1호). 다만 같은 사유로 다시 연장하지 못하는 것은 고지 후 지정납부기한의 연장이 취소된 경우로 한정됩니다(법 제16조 제3항). <a href="#period">→ 3절</a></p>
     </details>
     <details>
       <summary>연장을 못 받고 늦게 내면 얼마나 붙나요?</summary>
-      <p>법정납부기한 다음 날부터 납부고지일 전날까지(그 전에 자진납부하면 납부일까지) 일 0.022%입니다. 고지서를 받은 뒤 지정납부기한까지 내지 않으면 3%, 그 다음 날부터는 월 0.67%가 붙고, 고지서별·세목별 세액이 150만 원 이상이면 독촉장 송달비용이 더해집니다(국세기본법 제47조의4, 2026-07-01 이후 지정납부기한 도래분). 2026-12-02 국회를 통과한 개정안(의안 2223413, 2026-12-19 기준 공포 전, 2027-01-01 시행 예정)이 적용되는 2027-01-25 기한 분부터는 납부한 날까지 세므로, 300만 원을 2월 25일에 내면 31일 × 660원 = 20,460원입니다. 개정 전 기준이면 30일 = 19,800원입니다.</p>
+      <p>법정납부기한 다음 날부터 납부고지일 전날까지(그 전에 자진납부하면 납부일까지) 일 0.022%입니다. 고지서를 받은 뒤 지정납부기한까지 내지 않으면 3%, 그 다음 날부터는 월 0.67%가 붙고, 고지서별·세목별 세액이 150만 원 이상이면 독촉장 송달비용이 더해집니다(국세기본법 제47조의4, 2026-07-01 이후 지정납부기한 도래분). 2026-12-02 국회를 통과한 개정안(의안 2223413, 2026-12-19 기준 공포 전, 2027-01-01 시행 예정)이 적용되는 2027-01-25 기한 분부터는 납부한 날까지 세므로, 300만 원을 2월 25일에 내면 31일 × 660원 = 20,460원입니다. 개정 전 기준이면 30일 = 19,800원입니다. <a href="#penalty">→ 7절</a></p>
     </details>
     <details>
-      <summary>카드로택스는 어디로 갔나요?</summary>
-      <p>카드로택스(cardrotax.kr)는 2026-05-22 종료되었습니다. 같은 주소로 들어가면 금융결제원 인터넷지로(giro.or.kr)로 이동하고, 별도 회원가입 없이 이용할 수 있습니다. 카드로택스로 낸 이력은 5년간 보관되어 인터넷지로에서 확인합니다.</p>
-    </details>
-    <details>
-      <summary>국세 카드 납부 수수료는 얼마인가요?</summary>
-      <p>2025-12-02부터 그 외 납세자의 모든 세목은 신용카드 0.7%·체크카드 0.4%입니다. 간이과세자의 부가가치세와 추계·간편장부 신고자의 종합소득세는 신용카드 0.4%·체크카드 0.15%, 연간 총수입금액 1천억 원 이상은 0.8%·0.5%입니다(국세청 고시 제2026-1호). 내 요율은 홈택스 납부·고지·환급 → 기타 → 국세 납부대행수수료율 조회에서 확인합니다.</p>
-    </details>
-    <details>
-      <summary>카드로 내면 언제까지 결제해야 하나요?</summary>
-      <p>납부일은 카드사 승인일입니다(국세징수법 제12조 제2항). 홈택스·손택스 전자납부는 07:00~23:30, 인터넷지로는 매일 00:30~23:30(국세 자진납부는 07:00~23:30)이고 매월 둘째 토요일 23:30~다음 날 07:00은 점검으로 멈춥니다. 마감일에는 23:30 전에 승인을 마쳐야 합니다.</p>
+      <summary>국세 카드 납부 수수료는 얼마이고 어디서 확인하나요?</summary>
+      <p>2025-12-02부터 그 외 납세자의 모든 세목은 신용카드 0.7%·체크카드 0.4%입니다. 간이과세자의 부가가치세와 추계·간편장부 신고자의 종합소득세는 신용카드 0.4%·체크카드 0.15%, 연간 총수입금액 1천억 원 이상은 0.8%·0.5%입니다(국세청 고시 제2026-1호). 내 요율은 홈택스 납부·고지·환급 → 기타 → 국세 납부대행수수료율 조회에서 확인합니다. <a href="#where">→ 8절</a></p>
     </details>
     <details>
       <summary>직권연장은 뭔가요? 2027년 1월에도 있나요?</summary>
-      <p>국세청이 대상자를 정해 신청 없이 납부기한을 늦춰 주는 것입니다. 2026년 1월에는 경영애로 사업자를 대상으로 2025년 2기 확정 부가세를 2개월(2026-03-26까지) 늦춰 줬습니다(국세청 공고 제2026-2호). 2027년 1월 분은 2026-12-19 기준 발표가 확인되지 않았으니 1월 초 국세청 공고와 홈택스를 확인하세요.</p>
-    </details>
-    <details>
-      <summary>이 글은 세무 자문인가요?</summary>
-      <p>아닙니다. 2026-12-19에 확인한 공개 법령·국세청·금융결제원 안내를 정리한 것이고, 모든 금액·날짜 예시는 가상입니다. 연장 승인 여부와 기간은 관할 세무서가 정합니다. 신청 전 국세상담센터(126)·관할 세무서·세무대리인에게 내 사업장 기준으로 확인하세요.</p>
+      <p>국세청이 대상자를 정해 신청 없이 납부기한을 늦춰 주는 것입니다. 2026년 1월에는 경영애로 사업자를 대상으로 2025년 2기 확정 부가세를 2개월(2026-03-26까지) 늦춰 줬습니다(국세청 공고 제2026-2호). 2027년 1월 분은 2026-12-19 기준 발표가 확인되지 않았으니 1월 초 국세청 공고와 홈택스를 확인하세요. <a href="#exofficio">→ 6절</a></p>
     </details>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
+    <details class="srcbox"><summary>근거 법령·공개 자료 보기 (2026-12-19 확인)</summary>
+<ul class="small">
       <li>국세징수법 제13조(재난 등으로 인한 납부기한등의 연장), 제14조(납부고지의 유예), 제15조(담보), 제16조(취소), 제18조(담보의 종류·가액): <a href="https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20261002&amp;lsiSeq=290683&amp;urlMode=lsInfoP" rel="nofollow noopener" target="_blank">국가법령정보센터</a> (시행 2026-10-02, 2026-12-19 확인)</li>
       <li>국세징수법 시행령 제9조(납부의 방법 — 납부대행수수료 상한 1천분의 10), 제11조(연장사유), 제12조(기간과 분납 한도), 제13조(가산세 미부과), 제14조(신청), 제16조(담보제공 예외), 제17조(취소 사유): <a href="https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20261001&amp;lsiSeq=283487&amp;urlMode=lsInfoP" rel="nofollow noopener" target="_blank">국가법령정보센터</a> (시행 2026-10-01, 2026-12-19 확인)</li>
       <li>국세징수법 시행규칙 제15조(별지 제14호서식 납부기한등 연장 신청서, 별지 제15호서식 납부고지 유예 신청서): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EC%A7%95%EC%88%98%EB%B2%95%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99" rel="nofollow noopener" target="_blank">국세징수법 시행규칙</a> (시행 2026-10-01, 2026-12-19 확인)</li>
@@ -721,6 +728,7 @@ pre{white-space:pre-wrap;word-break:break-word}
     <p class="small">
       기준은 2026-12-19에 확인한 국세징수법·시행령·시행규칙, 국세기본법·시행령, 부가가치세법, 국세청 고시 제2026-1호와 국세청·금융결제원 안내입니다. 세액·날짜 예시는 가상이고, 기한 연장 승인 여부·기간은 관할 세무서가 정합니다. 이 글은 법률·세무 자문이 아닙니다.
     </p>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -734,7 +742,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
