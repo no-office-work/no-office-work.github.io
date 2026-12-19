@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>공개 웹페이지 → 구글시트 자동 수집 — 가격·품절·공고 정기 수집 | 노오피스워크</title>
+<meta name="description" content="공개된 쇼핑몰 목록·게시판·공공 공고를 정해진 시각에 구글시트로 쌓고, 바뀐 값만 알려 드립니다. 로그인·캡차·약관 금지 사이트는 제외. 결제 전 실제 10~20행 무료 샘플 먼저. 직접 만드는 파이썬 스타터 키트 49,000원, 맞춤 구축 49,000원부터.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://no-office-work.github.io/webdata.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="공개 웹페이지 → 구글시트 자동 수집 — 가격·품절·공고 정기 수집 | 노오피스워크">
+<meta property="og:description" content="공개된 페이지의 목록을 정해진 시각에 구글시트로 쌓고 바뀐 값만 알립니다. 결제 전 실제 10~20행 무료 샘플 먼저. 스타터 키트 49,000원 · 맞춤 구축 49,000원부터.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:url" content="https://no-office-work.github.io/webdata.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="공개 웹페이지 → 구글시트 자동 수집 — 가격·품절·공고 정기 수집">
+<meta name="twitter:description" content="공개된 페이지의 목록을 정해진 시각에 구글시트로 쌓고 바뀐 값만 알립니다. 결제 전 실제 10~20행 무료 샘플 먼저. 스타터 키트 49,000원 · 맞춤 구축 49,000원부터.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<meta name="theme-color" content="#0b0d10">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://no-office-work.github.io/webdata.html#webpage",
+      "url": "https://no-office-work.github.io/webdata.html",
+      "name": "공개 웹페이지 → 구글시트 자동 수집 — 가격·품절·공고 정기 수집 | 노오피스워크",
+      "description": "공개된 쇼핑몰 목록·게시판·공공 공고를 정해진 시각에 구글시트로 쌓고, 바뀐 값만 알려 드립니다. 로그인·캡차·약관 금지 사이트는 제외. 결제 전 실제 10~20행 무료 샘플 먼저. 직접 만드는 파이썬 스타터 키트 49,000원, 맞춤 구축 49,000원부터.",
+      "inLanguage": "ko-KR",
+      "isPartOf": {
+        "@id": "https://no-office-work.github.io/#website"
+      },
+      "publisher": {
+        "@id": "https://no-office-work.github.io/#org"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "공개 웹페이지 → 구글시트 자동 수집",
+      "serviceType": "웹 데이터 수집·정기 수집 구축",
+      "url": "https://no-office-work.github.io/webdata.html",
+      "description": "공개된 목록 페이지를 정해진 시각에 수집해 구글시트에 누적하고 바뀐 값만 알려 주는 수집을 만들어 드립니다. 결제 전 실제 10~20행 무료 샘플을 먼저 보여 드립니다.",
+      "provider": {
+        "@type": "Organization",
+        "name": "우아",
+        "url": "https://no-office-work.github.io/"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "South Korea"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "스타터 키트 (직접 만들기)",
+          "price": "49000",
+          "priceCurrency": "KRW",
+          "url": "https://litt.ly/noofiice/sale/gToLlMN",
+          "description": "공개 웹페이지 → 구글시트 자동 수집 파이썬 스타터 키트"
+        },
+        {
+          "@type": "Offer",
+          "name": "맞춤 구축 STANDARD",
+          "price": "49000",
+          "priceCurrency": "KRW",
+          "url": "https://no-office-work.github.io/webdata.html#custom",
+          "description": "공개 페이지 1곳 1회 수집, 엑셀·CSV·구글시트, 최대 3,000행"
+        },
+        {
+          "@type": "Offer",
+          "name": "맞춤 구축 DELUXE",
+          "price": "129000",
+          "priceCurrency": "KRW",
+          "url": "https://no-office-work.github.io/webdata.html#custom",
+          "description": "클라우드 정기 수집(일 1회/주 1회) + 구글시트 누적 + 변동 알림 1종"
+        },
+        {
+          "@type": "Offer",
+          "name": "맞춤 구축 PREMIUM",
+          "price": "229000",
+          "priceCurrency": "KRW",
+          "url": "https://no-office-work.github.io/webdata.html#custom",
+          "description": "다중·동적(JS) 페이지 + 무인 감시 + 시트·알림 통합"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "쿠팡·네이버쇼핑 가격도 모아 주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 두 곳은 약관과 robots.txt가 자동 접속을 막고 있어 수집하지 않습니다. 공개가 허용된 페이지를 다룹니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "로그인해야 보이는 판매자센터 데이터는요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "로그인·유료 회원 전용 페이지(셀러센터·쿠팡윙·스마트스토어센터·홈택스 등)는 수집하지 않습니다. 대신 내려받은 주문·정산 파일을 합치는 세팅은 사이트의 다른 안내를 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "매일 아침 9시 정각에 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "매일 1회 정해진 시각에 실행하지만 클라우드 사정으로 몇 분~수십 분 늦을 수 있습니다. 분 단위 실시간 감시는 하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자바스크립트로 목록을 그리는 사이트도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "맞춤 구축(PREMIUM)에서 사이트별로 먼저 확인합니다. 스타터 키트로는 안 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "스타터 키트와 맞춤 구축은 뭐가 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "키트는 내가 직접 설치·설정하는 파이썬 템플릿이고, 맞춤 구축은 대신 만들어 납품·유지하는 서비스입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "환불은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "키트는 리틀리 기준 파일 발송 전 100% 환불이고, 크티는 다운로드·열람 후 단순 변심 환불이 불가합니다(파일 오류·손상은 교체). 맞춤 구축은 계약 조건에 따릅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "세금계산서 발행되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 우아는 간이과세자라 세금계산서 발급 대상이 아니고, 현금영수증(지출증빙)으로 발행합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "사이트가 개편되면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "수집 결과가 0건이면 실패로 기록하고 알립니다. DELUXE·PREMIUM은 납품 후 3개월 무상 유지 기간에 경미한 구조 변경을 대응하고, 이후에는 월 유지보수 전환 또는 고객 계정 이관 중에서 고르시면 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "얼마나 많은 행까지 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "STANDARD는 최대 3,000행(초과분은 협의)이고, DELUXE는 매일 누적해 월 단위 시트 분리를 기본으로 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수집한 데이터를 마음대로 써도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "데이터 사용 권한과 약관 확인은 의뢰인 책임입니다. 약관·법률 판단이 필요하면 전문가 상담을 권합니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://no-office-work.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "웹 데이터 수집",
+          "item": "https://no-office-work.github.io/webdata.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  /* 올블랙 테마 — vat-type.html·labor.html과 같은 색 토큰
+     바탕 #0b0d10 · 카드 #141a20 · 선 #232b34
+     제목 #e9edf1 · 본문 #b7bfc9 · 보조 #98a1ac · 액센트 1색 #4ade80
+     액센트 위 글자는 #08120c */
+  :root{
+    --ink:#e9edf1; --ink2:#b7bfc9; --mut:#98a1ac;
+    --line:#232b34; --line2:#2f3843; --soft:#10151a;
+    --card:#141a20; --card2:#11161b; --paper:#0b0d10;
+    --brand:#4ade80; --brand-hover:#57e88c; --brand-soft:rgba(74,222,128,.12);
+    --brand-line:rgba(74,222,128,.28); --ink-on-brand:#08120c;
+    --amber:#e6bf72; --amber-bg:#1c1a12; --amber-line:#3a3320; --amber-ink:#ecd9a8;
+    --red:#f19a9a; --red-bg:#1b1315; --red-line:#3a2427; --red-ink:#f2c3c3;
+    --num:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--paper);scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);line-height:1.65;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;font-size:15px;word-break:keep-all;overflow-wrap:break-word}
+  a{color:inherit}
+  ::selection{background:rgba(74,222,128,.28);color:#fff}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--brand);text-transform:uppercase}
+  h1{font-size:34px;line-height:1.28;letter-spacing:-.03em;margin:14px 0 14px;font-weight:700;color:#f3f6f9}
+  h1 span{color:var(--brand)}
+  h2{font-size:25px;line-height:1.35;letter-spacing:-.02em;margin:10px 0 12px;font-weight:700;color:var(--ink)}
+  h3{font-size:16px;margin:0 0 6px;letter-spacing:-.3px}
+  p{margin:0 0 12px}
+  .lead{font-size:16px;color:var(--ink2)}
+  .muted{color:var(--mut);font-size:13.5px}
+  b,strong{color:#f1f5f9;font-weight:700}
+  code{font-family:var(--num);font-size:12px;background:#1a2129;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:#d5dbe2;white-space:nowrap}
+
+  /* ── 상단 내비 ─────────────────────────────────────────── */
+  nav{position:sticky;top:0;z-index:30;background:rgba(11,13,16,.88);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #1b2229}
+  .navin{max-width:1000px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:16px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.4px;text-decoration:none;white-space:nowrap;color:var(--ink)}
+  .logo .sq{width:26px;height:26px;border-radius:7px;background:var(--brand);color:var(--ink-on-brand);display:grid;place-items:center;font-size:13px}
+  .navlinks{margin-left:auto;display:flex;gap:16px;font-size:13.5px;white-space:nowrap}
+  .navlinks a{text-decoration:none;color:#a7b0bb}
+  .navlinks a:hover,.navlinks a.on{color:var(--brand)}
+  .navcta{background:var(--brand);color:var(--ink-on-brand);padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .navcta:hover{background:var(--brand-hover);color:var(--ink-on-brand)}
+  @media(max-width:880px){.navlinks{display:none} .navcta{margin-left:auto}}
+
+  /* ── 첫 화면 ──────────────────────────────────────────── */
+  .hero{padding:46px 0 34px;border-bottom:1px solid #1b2229;
+    background:radial-gradient(1100px 520px at 50% -8%,#151b22 0%,#0d1115 52%,#0b0d10 100%)}
+  .hero .lead{max-width:760px}
+  .hero .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .trust{display:flex;gap:10px 18px;flex-wrap:wrap;margin-top:20px;font-size:13px;color:var(--ink2)}
+  .trust div{display:flex;gap:6px;align-items:center}
+  .tick{color:var(--brand);font-weight:900}
+  .xmark{color:var(--red);font-weight:900}
+  .hero .fine{margin:14px 0 0;font-size:12.5px;color:var(--mut);line-height:1.7}
+  .jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .jump a{font-size:12.5px;font-weight:700;text-decoration:none;color:#c8d0d9;border:1px solid var(--line2);
+    border-radius:999px;padding:6px 12px;background:var(--card2)}
+  .jump a:hover{border-color:var(--brand-line);color:var(--brand)}
+  @media(max-width:640px){.hero h1{font-size:26px} .hero{padding:34px 0 26px}}
+
+  /* ── 버튼 ─────────────────────────────────────────────── */
+  .btn{appearance:none;cursor:pointer;font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;
+    border-radius:11px;padding:12px 16px;min-height:44px;border:1px solid transparent;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+  .btn.p,.btn.primary{background:var(--brand);color:var(--ink-on-brand)}
+  .btn.p:hover,.btn.primary:hover{background:var(--brand-hover)}
+  .btn.s,.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line2)}
+  .btn.s:hover,.btn.ghost:hover{background:#1a2129}
+  .btn.sm{padding:8px 12px;min-height:38px;font-size:12.5px}
+
+  /* ── 섹션·카드 ────────────────────────────────────────── */
+  section.band{padding:46px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  section.band.soft{background:var(--soft)}
+  section.plain{padding:46px 0;border-top:1px solid var(--line)}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:860px){.g2,.g3{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+  .card h3{color:var(--ink);font-weight:800;line-height:1.45;margin:6px 0 8px}
+  .card p{font-size:13.5px;color:var(--ink2);line-height:1.7}
+  .card .k{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--brand)}
+  .ok-card{border-color:var(--brand-line);background:linear-gradient(180deg,rgba(74,222,128,.07) 0%,var(--card) 55%)}
+  .no-card{border-color:var(--red-line);background:linear-gradient(180deg,rgba(241,154,154,.06) 0%,var(--card) 55%)}
+  ul.checks{margin:10px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--ink2);line-height:1.65}
+  ul.checks li{display:flex;gap:9px;padding:7px 0;border-top:1px solid var(--line);min-width:0}
+  ul.checks li:first-child{border-top:0}
+  ul.checks li .m{flex:0 0 auto;font-weight:900;width:16px;text-align:center}
+  ul.checks.ok li .m{color:var(--brand)}
+  ul.checks.no li .m{color:var(--red)}
+  ul.checks li b{color:var(--ink)}
+  .cols{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+  .cond{margin-top:14px;background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:12px;
+    padding:13px 15px;font-size:13px;color:var(--amber-ink);line-height:1.7}
+  .cond b{color:#f5e3b6}
+  .tiny{font-size:12px;color:var(--mut);line-height:1.65}
+  .list{margin:10px 0 0;padding:0 0 0 18px;font-size:13px;color:var(--ink2);line-height:1.7}
+  .list li{margin:4px 0}
+  .list b{color:var(--ink)}
+  .shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#0d1216;margin-top:10px}
+  .feature{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:14px;align-items:start}
+  @media(max-width:860px){.feature{grid-template-columns:1fr}}
+
+  /* ── 세 가지 방법 ─────────────────────────────────────── */
+  .method{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px;min-width:0}
+  .method.hl{border-color:var(--brand-line);box-shadow:inset 0 0 0 1px var(--brand-line)}
+  .method h3{font-size:20px;letter-spacing:-.02em;line-height:1.4;margin:6px 0 8px}
+  .method p{font-size:13.5px;color:var(--ink2);line-height:1.7}
+  .method .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .method .warn{background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:12px;padding:12px 14px;
+    font-size:12.5px;color:var(--amber-ink);line-height:1.7;margin-top:10px}
+  .method .warn b{color:#f5e3b6}
+  .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  @media(max-width:860px){.pkgs{grid-template-columns:1fr}}
+  .pkg{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:5px}
+  .pkg .nm{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--brand)}
+  .pkg .amt{font-size:22px;font-weight:800;letter-spacing:-.03em;color:#f5f8fb;font-variant-numeric:tabular-nums}
+  .pkg .amt small{font-size:11.5px;color:var(--mut);font-weight:600;margin-left:3px}
+  .pkg p{font-size:12.5px;margin:0}
+  .pkg .meta{font-size:11.5px;color:var(--mut);margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+
+  /* ── 진행 순서 ────────────────────────────────────────── */
+  ol.steps{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;counter-reset:st}
+  @media(max-width:860px){ol.steps{grid-template-columns:1fr}}
+  ol.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--ink2);line-height:1.65;min-width:0}
+  ol.steps li b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+  ol.steps li b::before{counter-increment:st;content:counter(st) ". ";color:var(--brand);font-weight:900}
+
+  /* ── FAQ·영문 ─────────────────────────────────────────── */
+  details.faq{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 16px;margin-top:10px}
+  details.faq > summary{cursor:pointer;font-size:14px;font-weight:800;color:var(--ink);list-style:none;
+    display:flex;align-items:center;gap:9px;min-height:50px;letter-spacing:-.02em}
+  details.faq > summary::-webkit-details-marker{display:none}
+  details.faq > summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;
+    border-radius:5px;background:#1a2129;color:var(--ink2);font-size:13px;font-weight:700;flex:0 0 auto}
+  details.faq[open] > summary::before{content:"–";background:var(--brand-soft);color:var(--brand)}
+  details.faq .body{padding:0 0 15px 28px;font-size:13.5px;color:var(--ink2);line-height:1.8}
+  details.faq .body p{margin:0 0 8px}
+  .enbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+  .enbox h2{margin-top:6px}
+  .enbox p{font-size:14px;color:var(--ink2);line-height:1.7}
+  .enbox ul{margin:8px 0 12px;padding-left:18px;font-size:13.5px;color:var(--ink2);line-height:1.7}
+  .enbox .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .note{background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:12px;padding:14px 16px;
+    font-size:13px;color:var(--amber-ink);margin-top:14px;line-height:1.7}
+  .note b{color:#f5e3b6}
+  .info{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.25);border-radius:12px;
+    padding:14px 16px;font-size:13px;color:#c8e7d3;line-height:1.7}
+  .info b{color:var(--brand)}
+
+  /* ── 푸터 ─────────────────────────────────────────────── */
+  footer{border-top:1px solid var(--line);padding:28px 0 46px;font-size:12.5px;color:var(--mut)}
+  footer .biz{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px;color:var(--ink2)}
+  footer a{color:#c2cad3;text-decoration:none}
+  footer a:hover{color:var(--brand)}
+  .demo-note{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:12px;line-height:1.65}
+  footer .links{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:12.5px;font-weight:700}
+</style>
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="index.html" data-goatcounter-click="webdata/nav-home" data-goatcounter-title="상단 내비 — 서비스 소개"><span class="sq">자</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a href="#price" data-goatcounter-click="webdata/nav-price" data-goatcounter-title="상단 내비 — 가격·품절 수집">가격·품절</a>
+      <a href="#grant" data-goatcounter-click="webdata/nav-grant" data-goatcounter-title="상단 내비 — 공고 수집">공고 수집</a>
+      <a href="#di" data-goatcounter-click="webdata/nav-di" data-goatcounter-title="상단 내비 — 스타터 키트">스타터 키트</a>
+      <a href="#custom" data-goatcounter-click="webdata/nav-custom" data-goatcounter-title="상단 내비 — 맞춤 구축">맞춤 구축</a>
+      <a href="#faq" data-goatcounter-click="webdata/nav-faq" data-goatcounter-title="상단 내비 — 자주 묻는 질문">자주 묻는 질문</a>
+    </div>
+    <a class="navcta" href="#sample" data-goatcounter-click="webdata/nav-sample" data-goatcounter-title="상단 버튼 — 무료 샘플 신청">무료 샘플 신청</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">웹 데이터 수집 · 공개 페이지 → 구글시트</div>
+    <h1>매일 같은 페이지 열어 복사하는 일,<br><span>구글시트로</span> 대신 쌓아 드립니다</h1>
+    <p class="lead">
+      공개된 페이지의 목록을 정해진 시각에 수집해 구글시트에 누적하고, 값이 바뀌면 알려 드립니다.
+      결제 전에 실제 <b>10~20행</b>을 먼저 보여드립니다. 되는지부터 보세요.
+    </p>
+    <div class="btns">
+      <a class="btn p" href="mailto:212000@naver.com?subject=%5B%EC%9B%B9%EC%88%98%EC%A7%91%20%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%5D%20" data-goatcounter-click="webdata/sample-mail-hero" data-goatcounter-title="공개 페이지 무료 샘플 신청 — 메일">무료 10~20행 샘플 신청</a>
+      <a class="btn s" href="#di" data-goatcounter-click="webdata/kit-hero" data-goatcounter-title="스타터 키트 49,000원 — 직접 만들기">직접 만들기 — 스타터 키트 49,000원</a>
+      <a class="btn s" href="#custom" data-goatcounter-click="webdata/custom-hero" data-goatcounter-title="맞춤 구축 49,000원부터 — 맡기기">맡기기 — 맞춤 구축 49,000원부터</a>
+    </div>
+    <div class="trust">
+      <div><span class="tick">✓</span> 공개 페이지만</div>
+      <div><span class="tick">✓</span> 로그인·캡차·앱 전용 불가</div>
+      <div><span class="tick">✓</span> 약관·robots.txt가 막은 사이트(쿠팡·네이버쇼핑 등)는 수집하지 않음</div>
+      <div><span class="tick">✓</span> 매일 1회 정기 수집(실행 시각은 몇 분~수십 분 늦을 수 있음)</div>
+    </div>
+    <p class="fine">가격·품절 변동 감시 · 공고 게시판 · 공개 업체 목록 · 키워드 새 글 · 공공입찰·지원사업 공고</p>
+    <div class="jump">
+      <a href="#price" data-goatcounter-click="webdata/jump-price" data-goatcounter-title="바로가기 — 가격·품절">가격·품절 수집</a>
+      <a href="#grant" data-goatcounter-click="webdata/jump-grant" data-goatcounter-title="바로가기 — 공고 수집">공고 수집</a>
+      <a href="#sample" data-goatcounter-click="webdata/jump-sample" data-goatcounter-title="바로가기 — 무료 샘플">무료 샘플</a>
+      <a href="#di" data-goatcounter-click="webdata/jump-di" data-goatcounter-title="바로가기 — 스타터 키트">스타터 키트 49,000원</a>
+      <a href="#custom" data-goatcounter-click="webdata/jump-custom" data-goatcounter-title="바로가기 — 맞춤 구축">맞춤 구축</a>
+      <a href="#en" data-goatcounter-click="webdata/jump-en" data-goatcounter-title="바로가기 — English">English</a>
+    </div>
+  </div>
+</header>
+
+<section class="band soft" id="scope">
+  <div class="wrap">
+    <div class="eyebrow">먼저 말합니다</div>
+    <h2>되는 것과 안 되는 것을 먼저 적었습니다</h2>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card ok-card">
+        <span class="k">되는 것</span>
+        <h3>공개된 페이지</h3>
+        <ul class="checks ok">
+          <li><span class="m">✓</span><span>공개 목록 페이지 — 쇼핑몰 카테고리·검색 목록(자사몰, 규모 있는 쇼핑몰 포함)</span></li>
+          <li><span class="m">✓</span><span>공개 게시판·공고 목록(기업마당 목록 등)</span></li>
+          <li><span class="m">✓</span><span>공개 RSS·Atom 피드, 나라장터 공식 OpenAPI(물품·용역 등)</span></li>
+          <li><span class="m">✓</span><span>바뀐 값만 알림 — 가격 변동·품절·신규·판매 종료·마감일 변경</span></li>
+        </ul>
+      </div>
+      <div class="card no-card">
+        <span class="k">안 되는 것</span>
+        <h3>먼저 말합니다</h3>
+        <ul class="checks no">
+          <li><span class="m">✗</span><span>로그인·유료 회원 전용 — 셀러센터·쿠팡윙·스마트스토어센터·홈택스 등</span></li>
+          <li><span class="m">✗</span><span>캡차·차단 우회, 약관·robots.txt가 막은 사이트(쿠팡·네이버쇼핑 등)</span></li>
+          <li><span class="m">✗</span><span>개인정보(이름·연락처·주민번호·주소), 결제 정보</span></li>
+          <li><span class="m">✗</span><span>앱에서만 보이는 데이터, 분 단위 실시간 감시</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="cond">
+      <b>조건부</b> — 자바스크립트로 그리는 페이지는 맞춤 구축(PREMIUM)에서 사이트별로 먼저 확인합니다 ·
+      예산 없는 공고는 예산 필터를 통과합니다 · 여러 페이지는 행 수·시간을 협의합니다.
+    </div>
+  </div>
+</section>
+
+<section class="band" id="what">
+  <div class="wrap">
+    <div class="eyebrow">이런 걸 모읍니다</div>
+    <h2>주로 맡기시는 수집 네 가지</h2>
+
+    <div class="grid g2" style="margin-top:16px">
+
+      <article class="card" id="price">
+        <span class="k">1 · 가격·품절 변동 감시</span>
+        <h3>경쟁사 가격·품절을 매일 같은 시각에 구글시트로</h3>
+        <p>공개된 쇼핑몰 목록 페이지에서 상품명·정상가·할인가·품절여부를 하루 한 번 같은 시각에 구글시트로 쌓고, <b>바뀐 상품만</b> 알려 드립니다.</p>
+        <div class="cols">
+          <code>상품명</code><code>정상가(원)</code><code>할인가(원)</code><code>품절여부</code><code>수집시각</code>
+        </div>
+        <ul class="list">
+          <li>매일 같은 시각 1회 수집(예: 09:00) · 요청 사이 기본 2초 간격 · robots.txt 확인</li>
+          <li>두 번째 실행부터 <b>바뀐 것만</b> 알림 — 가격 변동, 품절 전환, 신규 등록, 판매 종료</li>
+          <li>수집 결과가 0건이면 조용히 넘기지 않고 <b>실패로 기록</b>합니다. 사이트 개편으로 읽을 위치가 깨진 것을 알아채기 위해서입니다.</li>
+          <li>사이트마다 HTML 구조가 달라 읽을 위치(선택자)를 한 번은 맞춥니다. 개편하면 다시 봅니다.</li>
+        </ul>
+        <p class="tiny" style="margin-top:10px">공개 쇼핑몰 목록 페이지만 · 쿠팡·네이버쇼핑은 약관·robots.txt로 수집하지 않습니다 · 자바스크립트로 목록을 그리는 사이트는 맞춤 구축(PREMIUM)에서 사이트별로 먼저 확인합니다 · 매일 1회 정기 수집(실행 시각은 몇 분~수십 분 늦을 수 있음).</p>
+      </article>
+
+      <article class="card" id="grant">
+        <span class="k">2 · 공공입찰·지원사업 공고</span>
+        <h3>기업마당·나라장터 공고를 매일 아침 한 표로</h3>
+        <p>기업마당 지원사업 공고와 나라장터 입찰 공고를 내 키워드·지역·예산·마감일 조건으로 거르고, 매일 아침 구글시트와 메일 한 통으로 받아보는 수집입니다.</p>
+        <div class="cols">
+          <code>공고명</code><code>구분</code><code>기관</code><code>지역</code><code>예산(원)</code><code>게시일</code><code>마감일</code><code>D-day</code><code>원문링크</code>
+        </div>
+        <ul class="list">
+          <li>포함·제외 키워드, 기관, 지역, 최소·최대 예산, 마감 N일 이내 조건으로 거릅니다</li>
+          <li><b>이미 본 공고는 다시 알리지 않습니다</b>(공고ID로 중복 제거)</li>
+          <li>마감 3일 이내·이번 주(7일) 안·새 공고를 나눠 표시하고, <b>마감일이 연장된 공고</b>는 따로 표시합니다</li>
+          <li>새 공고가 0건인 날은 알림을 보내지 않습니다. 수집 0건은 실패로 기록·알림합니다</li>
+        </ul>
+        <p class="tiny" style="margin-top:10px">기업마당 목록 + 나라장터 공식 OpenAPI(공공데이터포털 활용신청 필요) · 공고문 첨부(PDF·HWP)는 자동 판독하지 않음 · 예산 없는 공고는 예산 필터를 통과 · 최종 자격·마감·제출서류는 공고문 원문 기준 · 매일 1회 정기 수집(실행 시각은 몇 분~수십 분 늦을 수 있음).</p>
+      </article>
+
+      <article class="card">
+        <span class="k">3 · 공개 업체 목록 DB (1회)</span>
+        <h3>협회·프랜차이즈·등록업체 목록을 한 표로</h3>
+        <p>공개된 업체 목록을 1회 추출해 지역·업종 표기를 통일하고 중복을 제거한 표로 정리합니다. 정기 수집이 아니라 1회성 데이터 추출입니다.</p>
+        <div class="cols"><code>업체명</code><code>지역</code><code>업종</code><code>주소</code><code>원문링크</code></div>
+        <p class="tiny" style="margin-top:10px">공개된 목록 페이지만 · 개인 연락처·이메일 등 개인정보는 수집하지 않습니다.</p>
+      </article>
+
+      <article class="card">
+        <span class="k">4 · 키워드 새 글 · 공고 게시판</span>
+        <h3>기관·지원사업 게시판의 새 글만 골라 알림</h3>
+        <p>공개 RSS·Atom 피드와 공고 게시판에서 내 키워드에 맞는 새 글·마감 임박 공고만 골라 시트에 쌓고 알려 드립니다. 이미 본 글은 다시 알리지 않습니다.</p>
+        <div class="cols"><code>제목</code><code>출처</code><code>게시일</code><code>링크</code><code>키워드</code></div>
+        <p class="tiny" style="margin-top:10px">공개 피드·공개 게시판만 · robots.txt가 수집을 막은 곳은 넣지 않습니다.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="ways">
+  <div class="wrap">
+    <div class="eyebrow">고르는 방법</div>
+    <h2>되는지부터 무료로 보고, 세 가지 중에 고르세요</h2>
+    <p class="lead" style="max-width:800px">① 주소 하나로 무료 샘플을 먼저 받아 보시고, ② 직접 만들 거면 스타터 키트, ③ 맡기실 거면 맞춤 구축입니다. 결제는 어떤 경우에도 샘플 다음입니다.</p>
+
+    <article class="method hl" id="sample">
+      <span class="eyebrow">① 무료로 먼저 · 공개 페이지 10~20행 샘플</span>
+      <h3>공개 페이지 주소 하나로 10~20행을 먼저 보여드립니다</h3>
+      <div class="grid g2">
+        <div>
+          <p><b>보내실 것</b> — 공개 페이지 주소 1개, 보고 싶은 항목 2~3개(예: 상품명·가격·품절)</p>
+          <p><b>받으실 것</b> — 영업일 하루 안에 ① 가능/불가 판정 ② 실제 10~20행 표(가능한 경우). 무료·1인 1회.</p>
+        </div>
+        <div>
+          <p class="tiny">로그인·캡차·약관 금지 사이트는 샘플 단계에서 안 된다고 말씀드립니다. 파일 전체를 먼저 보내지 않으셔도 됩니다.</p>
+          <p class="tiny">메일 제목에 <code>[웹수집 무료 샘플]</code>이 자동으로 들어갑니다.</p>
+        </div>
+      </div>
+      <div class="btns">
+        <a class="btn p" href="mailto:212000@naver.com?subject=%5B%EC%9B%B9%EC%88%98%EC%A7%91%20%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%5D%20" data-goatcounter-click="webdata/sample-mail" data-goatcounter-title="무료 샘플 신청 — 공개 페이지 10~20행">무료 샘플 신청 — 메일 보내기</a>
+        <a class="btn s" href="#di" data-goatcounter-click="webdata/sample-to-di" data-goatcounter-title="무료 샘플 다음 — 스타터 키트">직접 만들기 — 스타터 키트 49,000원</a>
+        <a class="btn s" href="#custom" data-goatcounter-click="webdata/sample-to-custom" data-goatcounter-title="무료 샘플 다음 — 맞춤 구축">맡기기 — 맞춤 구축 49,000원부터</a>
+      </div>
+    </article>
+
+    <article class="method" id="di">
+      <span class="eyebrow">② 직접 만들기 · 49,000원</span>
+      <h3>「공개 웹페이지 → 구글시트 자동 수집」 스타터 키트</h3>
+      <p>공개 페이지의 목록을 수집 → 정리 → 구글시트 적재 → 변동 알림까지 하는 구조를 직접 만드는 파이썬 템플릿입니다. 파일 1개(zip)·62파일.</p>
+      <ul class="list">
+        <li><b>들어 있는 것</b> — 파이썬 데모 5종(가격·품절 감시, 업체 목록, 공고 게시판, 키워드 새 글, 공공입찰·지원사업) + 공통 모듈 + 구글시트 웹훅(Apps Script) + 시작하기 PDF(9쪽) + 항목 정의서·실행 기록 양식 + GitHub Actions 예시 6종</li>
+        <li><b>가격</b> — 49,000원(부가세 포함) · 리틀리·크티 모두 표시가가 결제가입니다(구매자 추가 수수료 없음)</li>
+        <li><b>환불</b> — 리틀리: 파일 발송 전 100% 환불, 발송 후 파일 오류·손상 시 교체 · 크티: 다운로드·열람 후 단순 변심 환불 불가, 파일 오류·손상 시 교체</li>
+      </ul>
+      <div class="btns">
+        <a class="btn p" href="https://litt.ly/noofiice/sale/gToLlMN" target="_blank" rel="noopener" data-goatcounter-click="webdata/kit-littly" data-goatcounter-title="스타터 키트 49,000원 — 리틀리">리틀리에서 받기 — 49,000원</a>
+        <a class="btn s" href="https://ctee.kr/item/store/129897" target="_blank" rel="noopener" data-goatcounter-click="webdata/kit-ctee" data-goatcounter-title="스타터 키트 49,000원 — 크티">크티에서 보기</a>
+      </div>
+      <div class="warn">
+        <b>먼저 말합니다</b> — 파이썬 3.10 이상 설치와 설정 파일(글자 몇 줄) 편집이 필요합니다 ·
+        엑셀처럼 열자마자 결과가 나오는 파일이 아닙니다 · 맞춤 제작·대행·유지보수 서비스가 아닙니다 ·
+        사이트마다 선택자(읽을 위치)를 한 번은 손봐야 합니다 · 로그인·캡차·자바스크립트 목록·앱 전용 불가는 다루지 않습니다 ·
+        실시간이 아닙니다(요청 간 기본 2초 지연, 하루 1회 등) · 사이트 개편 후 선택자 자동 복구는 없습니다.
+      </div>
+    </article>
+
+    <article class="method" id="custom">
+      <span class="eyebrow">③ 맡기기 · 맞춤 구축 (결제 전 샘플 먼저)</span>
+      <h3>맞춤 구축 — 49,000원부터</h3>
+      <div class="pkgs">
+        <div class="pkg" data-price-scope="webdata">
+          <span class="nm">STANDARD</span>
+          <div class="amt">49,000<small>원 · 부가세 포함</small></div>
+          <p>공개 페이지 1곳 1회 수집 · 엑셀·CSV·구글시트 · 최대 3,000행</p>
+          <div class="meta">납기 1일 · 수정 1회</div>
+        </div>
+        <div class="pkg" data-price-scope="webdata">
+          <span class="nm">DELUXE</span>
+          <div class="amt">129,000<small>원 · 부가세 포함</small></div>
+          <p>클라우드 정기 수집(일 1회/주 1회) + 구글시트 누적 + 변동 알림 1종 · 납품 후 3개월 무상 유지</p>
+          <div class="meta">납기 2일 · 수정 2회</div>
+        </div>
+        <div class="pkg" data-price-scope="webdata">
+          <span class="nm">PREMIUM</span>
+          <div class="amt">229,000<small>원 · 부가세 포함</small></div>
+          <p>다중·동적(JS) 페이지 + 무인 감시 + 시트·알림 통합 · 납품 후 3개월 무상 유지</p>
+          <div class="meta">납기 3일 · 수정 3회</div>
+        </div>
+      </div>
+      <ul class="list">
+        <li><b>납품물</b> — 구글시트(<code>raw</code>/<code>정제</code>, 정기 상품은 <code>변경이력</code> 추가) · <code>.xlsx</code>·<code>.csv</code> · 항목 정의서 · 실행·알림 안내 · 사용 안내 1장</li>
+        <li><b>3개월 이후</b> — 월 유지보수 전환 또는 고객 계정 이관 중 선택(월 단가는 견적 때 안내)</li>
+        <li><b>증빙</b> — 우아(간이과세자) · 세금계산서 발급 대상 아님 · 현금영수증(지출증빙) 발행</li>
+      </ul>
+      <p style="margin-top:10px"><b>결제</b> — 크몽 상품을 준비 중입니다. 지금은 <b>무료 샘플 신청 메일</b>로 먼저 접수하고, 가능 여부·샘플·견적을 메일로 안내드립니다. 숨고 프로필에서도 문의할 수 있습니다.</p>
+      <!-- 크몽 #940762 승인 후 아래 버튼과 문구를 켠다 (2026-12-19 기준 404·심사 대기):
+      <a class="btn p" href="https://kmong.com/gig/940762" target="_blank" rel="noopener" data-goatcounter-click="webdata/custom-kmong" data-goatcounter-title="맞춤 구축 49,000원 — 크몽 결제">크몽에서 결제 — 49,000원</a>
+      <p class="tiny">크몽 결제 시 구매 수수료 4.5%(VAT 포함)로 49,000원 상품은 51,205원이 결제됩니다.</p>
+      -->
+      <div class="btns">
+        <a class="btn p" href="mailto:212000@naver.com?subject=%5B%EC%9B%B9%EC%88%98%EC%A7%91%20%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%5D%20" data-goatcounter-click="webdata/sample-mail" data-goatcounter-title="무료 샘플 신청 — 맞춤 구축">무료 샘플 신청 — 메일로 접수</a>
+        <a class="btn s" href="https://soomgo.com/profile/users/19588590" target="_blank" rel="noopener" data-goatcounter-click="webdata/custom-soomgo" data-goatcounter-title="맞춤 구축 문의 — 숨고 프로필">숨고 프로필에서 견적 문의 →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="plain" id="how">
+  <div class="wrap">
+    <div class="eyebrow">진행 순서</div>
+    <h2>문의부터 납품까지 여섯 단계</h2>
+    <ol class="steps">
+      <li><b>문의</b>공개 페이지 주소·항목·주기·사용 목적을 보내주세요.</li>
+      <li><b>가능 여부 판정 + 샘플</b>영업일 하루 안에 가능/불가 판정과 실제 10~20행 샘플을 보내드립니다.</li>
+      <li><b>견적·결제</b>범위와 금액을 확정한 뒤 결제합니다. 범위가 늘면 미리 다시 견적을 드립니다.</li>
+      <li><b>구축</b>STANDARD 1일 · DELUXE 2일 · PREMIUM 3일(영업일 기준).</li>
+      <li><b>QA 후 납품</b>시트 링크 + 파일 + 항목 정의서 + 실행·알림 안내 + 사용 안내 1장.</li>
+      <li><b>3개월 무상 유지</b>DELUXE·PREMIUM은 납품 후 3개월 경미한 구조 변경을 포함해 무상 유지합니다.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band soft" id="faq">
+  <div class="wrap">
+    <div class="eyebrow">자주 묻는 질문</div>
+    <h2>먼저 물어보시는 것 열 가지</h2>
+    <details class="faq">
+      <summary>쿠팡·네이버쇼핑 가격도 모아 주나요?</summary>
+      <div class="body"><p>아니요. 두 곳은 약관과 robots.txt가 자동 접속을 막고 있어 수집하지 않습니다. 공개가 허용된 페이지를 다룹니다.</p></div>
+    </details>
+    <details class="faq">
+      <summary>로그인해야 보이는 판매자센터 데이터는요?</summary>
+      <div class="body"><p>로그인·유료 회원 전용 페이지(셀러센터·쿠팡윙·스마트스토어센터·홈택스 등)는 수집하지 않습니다. 대신 내려받은 주문·정산 파일을 합치는 세팅은 사이트의 다른 안내를 보세요.</p></div>
+    </details>
+    <details class="faq">
+      <summary>매일 아침 9시 정각에 받을 수 있나요?</summary>
+      <div class="body"><p>매일 1회 정해진 시각에 실행하지만 클라우드 사정으로 몇 분~수십 분 늦을 수 있습니다. 분 단위 실시간 감시는 하지 않습니다.</p></div>
+    </details>
+    <details class="faq">
+      <summary>자바스크립트로 목록을 그리는 사이트도 되나요?</summary>
+      <div class="body"><p>맞춤 구축(PREMIUM)에서 사이트별로 먼저 확인합니다. 스타터 키트로는 안 됩니다.</p></div>
+    </details>
+    <details class="faq">
+      <summary>스타터 키트와 맞춤 구축은 뭐가 다른가요?</summary>
+      <div class="body"><p>키트는 내가 직접 설치·설정하는 파이썬 템플릿이고, 맞춤 구축은 대신 만들어 납품·유지하는 서비스입니다.</p></div>
+    </details>
+    <details class="faq">
+      <summary>환불은 어떻게 되나요?</summary>
+      <div class="body"><p>키트는 리틀리 기준 파일 발송 전 100% 환불이고, 크티는 다운로드·열람 후 단순 변심 환불이 불가합니다(파일 오류·손상은 교체). 맞춤 구축은 계약 조건에 따릅니다.</p></div>
+    </details>
+    <details class="faq">
+      <summary>세금계산서 발행되나요?</summary>
+      <div class="body"><p>아니요. 우아는 간이과세자라 세금계산서 발급 대상이 아니고, 현금영수증(지출증빙)으로 발행합니다.</p></div>
+    </details>
+    <details class="faq">
+      <summary>사이트가 개편되면 어떻게 되나요?</summary>
+      <div class="body"><p>수집 결과가 0건이면 실패로 기록하고 알립니다. DELUXE·PREMIUM은 납품 후 3개월 무상 유지 기간에 경미한 구조 변경을 대응하고, 이후에는 월 유지보수 전환 또는 고객 계정 이관 중에서 고르시면 됩니다.</p></div>
+    </details>
+    <details class="faq">
+      <summary>얼마나 많은 행까지 되나요?</summary>
+      <div class="body"><p>STANDARD는 최대 3,000행(초과분은 협의)이고, DELUXE는 매일 누적해 월 단위 시트 분리를 기본으로 합니다.</p></div>
+    </details>
+    <details class="faq">
+      <summary>수집한 데이터를 마음대로 써도 되나요?</summary>
+      <div class="body"><p>데이터 사용 권한과 약관 확인은 의뢰인 책임입니다. 약관·법률 판단이 필요하면 전문가 상담을 권합니다.</p></div>
+    </details>
+  </div>
+</section>
+
+<section class="band" id="en">
+  <div class="wrap">
+    <div class="enbox" lang="en">
+      <span class="eyebrow">English</span>
+      <h2>Web data collection — public pages to Google Sheets</h2>
+      <p>We collect public list pages on a schedule (once a day or once a week), add each run to a Google Sheet, and alert you only when a value changes. A real 10–20-row sample comes before you pay.</p>
+      <ul>
+        <li><b>Works:</b> public product/category lists, public notice boards, public RSS/Atom feeds, the official G2B (Narajangte) OpenAPI.</li>
+        <li><b>Does not work:</b> login-only pages, CAPTCHA, app-only data, sites whose terms or robots.txt prohibit automated access (Coupang and Naver Shopping among them), real-time (minute-by-minute) monitoring.</li>
+      </ul>
+      <div class="btns">
+        <a class="btn p" href="mailto:212000@naver.com?subject=%5BWeb%20data%5D%20Public-page%20price%20watch%20%E2%80%94%20free%20sample" data-goatcounter-click="webdata/sample-en" data-goatcounter-title="Web data — free sample (English)">Request a free 10–20-row sample</a>
+      </div>
+      <p class="tiny" style="margin-top:12px">DIY Python kit (Python 3.10+ and a short config edit) or a custom build — ask for a quote with your sample.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>상호 <b>우아</b></span>
+      <span>대표 <b>함가영</b></span>
+      <span>사업자등록번호 <b>738-05-03771</b></span>
+      <span>문의 <b>212000@naver.com</b></span>
+      <span>통신판매업 신고 면제(간이과세자)</span>
+      <span>소재지 <b>서울특별시 영등포구 도신로29길 28 103동 2201호 (영등포동, 영등포푸르지오)</b></span>
+      <span>전화 <a href="tel:01079328656">010-7932-8656</a></span>
+    </div>
+    <div class="demo-note">
+      <b>면책</b> — 이 페이지는 2026년 12월 19일 확인 기준입니다. 공개된 페이지만 다루며,
+      로그인·캡차·약관·robots.txt가 막은 사이트는 수집하지 않습니다.
+      수집한 데이터의 사용 권한과 약관 확인은 의뢰인 책임이며, 약관·법률 판단이 필요하면 전문가 상담을 권합니다.
+      가격·품절·공고 내용은 사이트 사정으로 바뀔 수 있고, 실행 시각은 클라우드 사정으로 몇 분~수십 분 늦을 수 있습니다.
+    </div>
+    <div class="links">
+      <a href="index.html" data-goatcounter-click="webdata/foot-home" data-goatcounter-title="하단 — 서비스 소개">서비스 소개</a>
+      <a href="margin.html" data-goatcounter-click="webdata/foot-margin" data-goatcounter-title="하단 — 마진 계산기">마진 계산기</a>
+      <a href="vat-type.html" data-goatcounter-click="webdata/foot-vattype" data-goatcounter-title="하단 — 부가세 전환 계산기">부가세 전환 계산기</a>
+      <a href="customs.html" data-goatcounter-click="webdata/foot-customs" data-goatcounter-title="하단 — 관부가세 계산기">관부가세 계산기</a>
+      <a href="try.html" data-goatcounter-click="webdata/foot-try" data-goatcounter-title="하단 — 무료 체험">무료 체험</a>
+      <a href="guides/index.html" data-goatcounter-click="webdata/foot-guides" data-goatcounter-title="하단 — 실전 가이드 57편">실전 가이드 57편</a>
+    </div>
+  
+    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p><p class="legal" style="margin:4px 0 0;font-size:12px;opacity:.9"><a href="/labor.html" data-goatcounter-click="foot/labor" data-goatcounter-title="근로 계산기 — 연차·주휴·퇴직금">근로 계산기(연차·주휴·퇴직금)</a></p>
+  
+    <p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
+  </div>
+</footer>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
