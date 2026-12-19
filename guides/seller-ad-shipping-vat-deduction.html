@@ -36,23 +36,138 @@ br.m{display:none}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
 table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
-/* 요건·판정 카드 — 조건과 결과를 눈으로 나눠 본다 */
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 42편에서만: 조건 카드(.fix)·플랫폼 이름표(.plat)·조문 인용(.quote)·계산 박스(.mono) — 원문 CSS 유지 */
 .fix{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft)}
-.fix .row{display:grid;grid-template-columns:70px 1fr;gap:6px 10px;font-size:14px;line-height:1.6;margin:4px 0}
-.fix .row b{color:#111}
+.fix .row{display:grid;grid-template-columns:92px 1fr;gap:6px 10px;font-size:14px;line-height:1.6;margin:4px 0}
+.fix .row b{color:var(--ink)}
 @media(max-width:640px){.fix .row{grid-template-columns:1fr;gap:2px}.fix .row b{font-size:12px;opacity:.7}}
-/* 플랫폼 이름표 */
-.plat{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:#111;color:#fff;vertical-align:2px}
+.plat{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:#111;color:#fff;vertical-align:2px;white-space:nowrap}
 .plat.n{background:#03c75a}
 .plat.c{background:#c81d25}
 .plat.m{background:#0866ff}
 .plat.d{background:#4b5563}
-/* 결론 상자 안의 줄 */
-.three{margin:0;padding-left:18px}
-.three li{margin:6px 0}
+.quote{border-left:4px solid var(--teal2);border-radius:0 10px 10px 0;background:var(--soft);padding:10px 14px;margin:0 0 10px;font-size:14px;line-height:1.7;color:var(--ink)}
+.quote b:first-child{color:var(--teal2)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0 0;overflow-x:auto}
+.tablewrap table.fit{table-layout:fixed}
+.tablewrap table.fit th,.tablewrap table.fit td{padding:7px 6px}
+.tablewrap table.compact th,.tablewrap table.compact td{word-break:keep-all;overflow-wrap:anywhere}
+@media screen and (max-width:640px){
+  .tablewrap table.fit{font-size:11px}
+  .tablewrap table.fit th,.tablewrap table.fit td{padding:5px 4px}
+}
+.note > b:not(:first-of-type),.warn > b:not(:first-of-type),.tip > b:not(:first-of-type){display:inline;margin:0;font-size:inherit;letter-spacing:0}
+.vcard .vs b{color:var(--ink)}
+article .cta#free{scroll-margin-top:70px}
+@media screen{.fix{background:var(--card2,#11161b);border-color:var(--line)}.quote{background:var(--card2,#11161b);border-color:var(--line)}.mono{background:var(--card2,#11161b);border-color:var(--line);color:var(--ink)}}
+@media screen and (max-width:640px){
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -65,7 +180,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "keywords": "광고비 부가세 공제, 네이버 검색광고 세금계산서, 비즈머니 충전 부가세 신고, 쿠팡 광고비 세금계산서, 로켓그로스 입출고 보관료, 메타 광고 부가세, 페이스북 광고 세금계산서, 인스타 광고 매입세액, 간편사업자등록 외국법인, VAT ID 사업자등록번호, 택배비 세금계산서, 편의점 택배 부가세, 포장재 매입세액, 사업용 신용카드 등록, 신용카드매출전표 수령명세서, 간이과세자 0.5%, 4800만원, 1월 25일 부가세 신고",
       "articleSection": "정산·주문",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -91,7 +206,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "네이버 검색광고 세금계산서는 충전한 금액으로 나오나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아닙니다. 네이버애즈 도움말은 발행 기준을 '당월 총 비즈머니 유상 소진 금액'으로 정하고, 충전 금액이 아니라고 못 박습니다. 5월에 100만원을 충전하고 검색광고 50만원·디스플레이 20만원을 썼다면 6월 초에 70만원짜리 세금계산서 1장이 발행됩니다. 무상 비즈머니는 발행 대상이 아니고, 광고 계정당 1장으로 통합 발행됩니다."
+            "text": "아닙니다. 네이버애즈 도움말은 발행 기준을 '당월 총 비즈머니 유상 소진 금액'으로 정하고 충전 금액이 아니라고 못 박습니다. 5월에 100만원을 충전하고 검색광고 50만원·디스플레이 20만원을 썼다면 6월 초에 70만원짜리 세금계산서 1장이 발행됩니다. 무상 비즈머니는 발행 대상이 아니고, 광고 계정당 1장으로 통합 발행됩니다."
           }
         },
         {
@@ -104,34 +219,10 @@ pre{white-space:pre-wrap;word-break:break-word}
         },
         {
           "@type": "Question",
-          "name": "쿠팡 광고비는 정산금에서 빠지는데 세금계산서가 있나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "있습니다. 쿠팡광고 공식 안내는 광고비를 판매자 정산 금액에서 자동 차감하되 월별로 정산하고, 익월 영업일 기준 7일 이내에 세금계산서를 발행한다고 밝힙니다. 차감은 세금계산서 발행 3일 후부터 시작됩니다. 그래서 12월 광고비가 1월 정산금에서 빠져도 증빙이 없는 것이 아니고, 12월분 계산서를 매입세액으로 챙기면 됩니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "로켓그로스 입출고·보관료도 매입세액 공제가 되나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "됩니다. 쿠팡 마켓플레이스 공식 안내는 판매 수수료는 쿠팡이, 로켓그로스 물류 처리 비용은 쿠팡풀필먼트서비스가 청구하며 두 비용 모두 부가세가 별도라고 적습니다. 즉 발행 주체가 둘로 나뉘므로, 매입 세금계산서를 볼 때 쿠팡 주식회사 발행분과 쿠팡풀필먼트서비스 발행분을 모두 확인해야 입출고·보관·배송비의 부가세를 빠뜨리지 않습니다."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "인스타그램·페이스북 광고비는 왜 공제가 안 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "광고를 파는 곳이 국내 사업자가 아니라 간편사업자등록을 한 외국법인(Meta Platforms Ireland)이어서 세금계산서가 발행되지 않기 때문입니다. 국세청은 사전-2019-법령해석부가-0404에서 부가세가 포함된 영수증(신용카드매출전표등)을 받았더라도 세금계산서를 발급받지 않은 거래라 부가가치세법 제39조제1항제2호에 따라 공제할 수 없다고 답했습니다. 사업 경비로는 처리할 수 있지만 부가세 공제는 0원입니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "메타 광고 계정에 사업자등록번호를 넣으면 무엇이 달라지나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "메타가 광고비에 부가세를 붙이지 않습니다. 메타 도움말(대한민국 부가가치세 정보)은 판매 대상 국가가 대한민국이고 Meta Platforms Ireland에서 광고를 산 경우, 계정에 유효한 대한민국 VAT ID(사업자등록번호)가 없으면 현지 세율로 부가세가 부과되고, 번호를 넣으면 부과하지 않는다고 안내합니다. 세금계산서가 나오는 것이 아니라 애초에 붙는 세금이 없어지는 것이므로, 번호를 넣지 않아 낸 10%는 공제 없이 그대로 부담하게 됩니다."
           }
         },
         {
@@ -144,18 +235,10 @@ pre{white-space:pre-wrap;word-break:break-word}
         },
         {
           "@type": "Question",
-          "name": "편의점 택배나 무인택배 카드결제도 공제되나요?",
+          "name": "쿠팡 광고비는 정산금에서 빠지는데 세금계산서가 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "결제한 가맹점의 과세유형에 따라 갈립니다. 부가가치세법 제46조제3항은 일반과세자로부터 받은, 부가세가 별도로 구분된 신용카드매출전표를 공제 대상으로 봅니다. 소매업은 제외 업종이 아니어서 일반과세자 가맹점의 전표는 공제될 수 있지만, 직전 연도 공급대가 4,800만원 미만인 간이과세자 가맹점은 영수증 발급 대상이라 카드로 결제해도 공제되지 않습니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "포장재를 다이소나 문구점에서 사도 공제되나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "상대가 일반과세자이고 부가세가 전표에 별도로 찍혀 있으면 사업용 신용카드로 결제한 금액의 부가세를 공제할 수 있습니다. 다만 사업용 카드로 등록되어 있어야 홈택스에 모이고, 신용카드매출전표등 수령명세서를 제출해야 합니다. 개인 카드로 사면 사업 경비로는 쓸 수 있어도 부가세 공제는 어렵고, 간이과세자인 작은 매장이면 카드전표여도 공제되지 않습니다."
+            "text": "있습니다. 쿠팡광고 공식 안내는 광고비를 판매자 정산 금액에서 자동 차감하되 월별로 정산하고, 익월 영업일 기준 7일 이내에 세금계산서를 발행한다고 밝힙니다. 차감은 세금계산서 발행 3일 후부터 시작됩니다. 그래서 12월 광고비가 1월 정산금에서 빠져도 증빙이 없는 것이 아니고, 12월분 계산서를 매입세액으로 챙기면 됩니다."
           }
         },
         {
@@ -171,9 +254,23 @@ pre{white-space:pre-wrap;word-break:break-word}
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://no-office-work.github.io/"},
-        {"@type": "ListItem", "position": 2, "name": "실전 가이드", "item": "https://no-office-work.github.io/guides/"},
-        {"@type": "ListItem", "position": 3, "name": "광고비·택배비·포장재 부가세 공제(42편)"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://no-office-work.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 가이드",
+          "item": "https://no-office-work.github.io/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "광고비·택배비·포장재 부가세 공제(42편)"
+        }
       ]
     }
   ]
@@ -201,16 +298,13 @@ pre{white-space:pre-wrap;word-break:break-word}
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 부가세 매입세액</div>
     <h1>광고비는 계산서가 있고,<br class="m"> 메타는 없고,<br class="m"> 택배는 대리점이 갈린다</h1>
     <p class="lead">
-      12월에 쓴 광고비·택배비·포장재 <b>1,265,000원</b>에 붙은 부가세는 <b>115,000원</b>입니다.
-      그런데 일반과세자가 돌려받는 금액은 <b>105,000원</b>, 간이과세자는 <b>4,950원</b>입니다.
-      차이 <b>100,050원</b>은 계산 실력이 아니라 <b>증빙</b>에서 갈립니다 —
-      네이버는 충전이 아니라 <b>소진</b>, 메타는 <b>계산서 없음</b>, 택배는 <b>대리점 유형</b>.
+      12월에 쓴 광고비·택배비·포장재 <b>1,265,000원</b>의 부가세는 <b>115,000원</b>입니다.
+      일반과세자는 <b>105,000원</b>, 간이과세자는 <b>4,950원</b>을 돌려받아 차이 <b>100,050원</b>이 증빙에서 갈립니다 —
+      네이버는 <b>소진</b>, 메타는 <b>계산서 없음</b>, 택배는 <b>대리점 유형</b>.
     </p>
     <div class="meta">
       <span>✓ 부가세법 §38·§39·§46·§63, 국세청 예규 2026-12-18 확인</span>
-      <span>✓ 네이버애즈·쿠팡광고 공식 도움말</span>
-      <span>✓ 가상 5건 검산 0원 오차</span>
-      <span>✓ 읽는 데 약 15분</span>
+      <span>✓ 네이버애즈·쿠팡광고 공식 도움말 · 가상 5건 검산 0원 오차 · 읽는 데 약 5분</span>
     </div>
   </div>
 </header>
@@ -227,416 +321,356 @@ pre{white-space:pre-wrap;word-break:break-word}
 
     <p class="lead-in">
       기준은 2026-12-18에 직접 열어 확인한 <b>부가가치세법</b>(제38조·제39조·제46조·제63조와 시행령 제88조·제73조),
-      <b>국세청 사전답변</b>(사전-2019-법령해석부가-0404·0650), <b>네이버애즈 도움말</b>(세금계산서 발행 기준·비즈머니 충전 전표),
-      <b>쿠팡광고·쿠팡 마켓플레이스 공식 안내</b>(광고비 정산·로켓그로스 물류비)입니다.
+      <b>국세청 사전답변</b>(사전-2019-법령해석부가-0404·0650), <b>네이버애즈 도움말</b>, <b>쿠팡광고·쿠팡 마켓플레이스 공식 안내</b>입니다.
       화면과 메뉴 이름은 시점에 따라 다를 수 있고, 아래 금액은 설명을 위한 <b>가상 값</b>입니다.
       이 글은 세무·회계 자문이 아니고, 신고서 작성을 대신하지 않습니다.
     </p>
 
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 광고비·택배비·포장재, 먼저 확인할 숫자 4개</div>
+      <div class="vgrid v4">
+        <div class="vcard"><span class="badge">① 일반과세자 공제</span><div class="vv">105,000원</div><div class="vs">지출 1,265,000 중 부가세 115,000 − 메타 10,000</div></div>
+        <div class="vcard"><span class="badge">② 간이과세자 공제</span><div class="vv">4,950원</div><div class="vs">세금계산서 990,000 × 0.5%</div></div>
+        <div class="vcard bad"><span class="badge">③ 메타 광고 공제</span><div class="vv">0원</div><div class="vs">간편사업자등록 외국법인 · 계산서 없음</div></div>
+        <div class="vcard"><span class="badge">④ 2026년 2기 신고기한</span><div class="vv">2027.1.25</div><div class="vs">월요일 · 일반 2기·간이과세자</div></div>
+      </div>
+    </div>
+
     <div class="tip">
       <b>결론 3줄</b>
       <ul class="three">
-        <li>① 공제는 <strong>“부가세가 붙은 거래였는가 + 그 부가세를 증명하는 서류가 있는가”</strong>로 갈립니다.
-        네이버는 소진액 계산서, 쿠팡은 정산 뒤 발행되는 계산서, 메타는 계산서 자체가 없습니다.</li>
-        <li>② 가장 위험한 것은 빠뜨리는 게 아니라 <strong>없는 증빙을 있는 것처럼 쓰는 것</strong>입니다.
-        비즈머니 충전 전표로 45,455원을 잡으면 실제 공제 30,000원과 겹쳐 <strong>15,455원 과다공제</strong>가 됩니다.</li>
-        <li>③ 신고 전 순서는 <strong>① 홈택스 매입 목록에 계산서가 다 있는가 → ② 카드전표가 사업용으로 잡혔는가 → ③ 간이과세자 대리점·매장과의 거래를 빼야 하는가</strong>입니다.</li>
+        <li>① 공제는 <strong>“부가세가 붙은 거래 + 적격증빙”</strong>에서 갈립니다 — 네이버는 소진액 계산서, 쿠팡은 정산 뒤 계산서, 메타는 계산서가 없습니다.</li>
+        <li>② 위험한 것은 없는 증빙을 있는 것처럼 쓰는 것입니다 — 비즈머니 충전 전표로 45,455원을 잡으면 실제 공제 30,000원과 겹쳐 <strong>15,455원 과다공제</strong>.</li>
+        <li>③ 신고 전 순서: ① 홈택스 매입 목록 계산서 → ② 사업용 카드전표 → ③ 간이과세자 대리점·매장 거래 제외.</li>
       </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#five">1. 12월 지출 5건 — 증빙과 공제 한 표</a></li>
-      <li><a href="#three">2. 매입세액 공제 3요건 — 사업·부가세·증빙</a></li>
-      <li><a href="#naver">3. 네이버 — 충전이 아니라 소진의 3영업일</a></li>
-      <li><a href="#bizmoney">4. 비즈머니 충전 전표 — 왜 신고에 못 쓰나</a></li>
-      <li><a href="#coupang">5. 쿠팡 광고 — 정산 차감과 익월 7영업일</a></li>
-      <li><a href="#rg">6. 로켓그로스 — 청구서가 둘로 나뉜다</a></li>
-      <li><a href="#meta">7. 메타 — 계산서가 없는 거래</a></li>
-      <li><a href="#parcel">8. 택배비 — 계약과 편의점이 갈리는 자리</a></li>
-      <li><a href="#pack">9. 포장재 — 도매 계산서와 소매 카드전표</a></li>
-      <li><a href="#type">10. 일반 10% vs 간이 0.5%</a></li>
-      <li><a href="#example">11. 가상 5건 — 1,265,000원의 115,000원</a></li>
-      <li><a href="#check3">12. 신고 전 3분 점검</a></li>
-      <li><a href="#traps">13. 가장 많이 틀리는 7가지</a></li>
-      <li><a href="#jan">14. 1월 25일까지 남은 할 일</a></li>
-      <li><a href="#free">15. 오늘 10분 — 무료 도구와 유료 세팅</a></li>
-      <li><a href="#faq">16. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#five">1 12월 지출 5건</a></li>
+      <li><a href="#three">2 공제 3요건</a></li>
+      <li><a href="#naver">3 네이버 — 소진의 3영업일</a></li>
+      <li><a href="#bizmoney">4 비즈머니 충전 전표</a></li>
+      <li><a href="#coupang">5 쿠팡 광고 — 익월 7영업일</a></li>
+      <li><a href="#rg">6 로켓그로스 — 청구서 둘</a></li>
+      <li><a href="#meta">7 메타 — 계산서 없음</a></li>
+      <li><a href="#parcel">8 택배비 — 대리점 유형</a></li>
+      <li><a href="#pack">9 포장재 — 계산서와 카드전표</a></li>
+      <li><a href="#type">10 일반 10% vs 간이 0.5%</a></li>
+      <li><a href="#example">11 가상 5건 검산</a></li>
+      <li><a href="#check3">12 신고 전 3분 점검</a></li>
+      <li><a href="#traps">13 많이 틀리는 7가지</a></li>
+      <li><a href="#jan">14 1월 25일까지</a></li>
+      <li><a href="#faq">FAQ</a></li>
     </ul>
 
     <h2 id="five">1. 12월 지출 5건 — 증빙과 공제 한 표</h2>
-    <p>
-      광고비·택배비·포장재는 모두 “판매를 위해 쓴 돈”이라 <b>소득세·법인세 비용</b>으로는 대부분 인정됩니다.
-      갈리는 것은 <b>부가세</b>입니다. 같은 1,265,000원이라도 어떤 증빙을 받았는지에 따라 돌려받는 금액이
-      105,000원이 되기도 하고 4,950원이 되기도 합니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>지출과 받은 증빙</th><th class="num">일반</th><th class="num">간이</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><span class="plat n">네이버</span> <b>검색광고 330,000원</b><br><span class="small">12월 유상 소진 · 세금계산서(익월 영업일 3일차)</span></td>
-            <td class="num">30,000</td>
-            <td class="num">1,650</td>
-          </tr>
-          <tr>
-            <td><span class="plat c">쿠팡</span> <b>상품광고 220,000원</b><br><span class="small">월별 정산 · 세금계산서(익월 영업일 7일 이내)</span></td>
-            <td class="num">20,000</td>
-            <td class="num">1,100</td>
-          </tr>
-          <tr>
-            <td><span class="plat m">메타</span> <b>인스타그램 광고 110,000원</b><br><span class="small">해외 결제 영수증만 · 세금계산서 없음</span></td>
-            <td class="num"><b>0</b></td>
-            <td class="num"><b>0</b></td>
-          </tr>
-          <tr>
-            <td><span class="plat d">택배</span> <b>택배비 440,000원</b><br><span class="small">계약 대리점 월 합계 세금계산서</span></td>
-            <td class="num">40,000</td>
-            <td class="num">2,200</td>
-          </tr>
-          <tr>
-            <td><span class="plat d">포장재</span> <b>박스·테이프 165,000원</b><br><span class="small">일반과세자 소매점 · 사업용 카드전표</span></td>
-            <td class="num">15,000</td>
-            <td class="num">0~825</td>
-          </tr>
-          <tr>
-            <td><b>합계</b> <span class="small">1,265,000원 · 부가세 115,000원</span></td>
-            <td class="num"><b>105,000</b></td>
-            <td class="num"><b>4,950</b></td>
-          </tr>
-        </tbody>
-      </table>
+    <p>광고비·택배비·포장재는 모두 “판매를 위해 쓴 돈”이라 소득세·법인세 비용으로는 대부분 인정됩니다. 갈리는 것은 부가세입니다 — 같은 1,265,000원이라도 증빙에 따라 105,000원이 되기도, 4,950원이 되기도 합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 12월 지출 5건 — 증빙과 공제 한 표</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:52%"><col style="width:24%"><col style="width:24%"></colgroup>
+          <thead><tr><th>지출과 받은 증빙</th><th class="num">일반</th><th class="num">간이</th></tr></thead>
+          <tbody>
+            <tr><td><span class="plat n">네이버</span> <b>검색광고 330,000원</b><br><span class="small">12월 유상 소진 · 세금계산서(익월 영업일 3일차)</span></td><td class="num">30,000</td><td class="num">1,650</td></tr>
+            <tr><td><span class="plat c">쿠팡</span> <b>상품광고 220,000원</b><br><span class="small">월별 정산 · 세금계산서(익월 영업일 7일 이내)</span></td><td class="num">20,000</td><td class="num">1,100</td></tr>
+            <tr><td><span class="plat m">메타</span> <b>인스타그램 광고 110,000원</b><br><span class="small">해외 결제 영수증만 · 세금계산서 없음</span></td><td class="num"><b>0</b></td><td class="num"><b>0</b></td></tr>
+            <tr><td><span class="plat d">택배</span> <b>택배비 440,000원</b><br><span class="small">계약 대리점 월 합계 세금계산서</span></td><td class="num">40,000</td><td class="num">2,200</td></tr>
+            <tr><td><span class="plat d">포장재</span> <b>박스·테이프 165,000원</b><br><span class="small">일반과세자 소매점 · 사업용 카드전표</span></td><td class="num">15,000</td><td class="num">0~825</td></tr>
+            <tr><td><b>합계</b> <span class="small">1,265,000원 · 부가세 115,000원</span></td><td class="num"><b>105,000</b></td><td class="num"><b>4,950</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">표의 <b>일반</b>=일반과세자, <b>간이</b>=간이과세자입니다. 간이 열은 세금계산서를 받은 공급대가의 0.5%입니다. 포장재 카드전표는 이 계산에서 뺐고(0.5% 주계산은 세금계산서분), 전표를 신용카드매출전표등 수령명세서로 함께 올리면 825원이 더해집니다 — <a href="#type">10절</a>에서 따로 설명합니다. 가상 값.</div>
     </div>
-    <p class="small">
-      표의 <b>일반</b>=일반과세자, <b>간이</b>=간이과세자입니다.
-      간이 열은 세금계산서를 받은 공급대가의 0.5%입니다. 포장재 카드전표는 이 계산에서 뺐고(0.5% 주계산은 세금계산서분),
-      전표를 신용카드매출전표등 수령명세서로 함께 올리면 825원이 더해집니다 — <a href="#type">10절</a>에서 따로 설명합니다.
-    </p>
 
     <h2 id="three">2. 매입세액 공제 3요건 — 사업·부가세·증빙</h2>
-    <p>
-      부가가치세법 제38조제1항은 공제하는 매입세액을 “사업자가 <b>자기의 사업을 위하여</b> 사용하였거나 사용할 목적으로
-      공급받은 재화 또는 용역에 대한 <b>부가가치세액</b>”으로 정합니다. 여기에 제39조의 불공제 사유가 붙습니다.
-      세 문장으로 줄이면 이렇습니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>① 사업</b><span>내 과세사업을 위해 산 것이어야 합니다. 사업과 직접 관련 없는 지출(§39①4호), 접대비(6호), 면세사업 관련(7호)은 공제되지 않습니다.</span></div>
-      <div class="row"><b>② 부가세</b><span>그 거래에 부가세가 붙어 있어야 합니다. 면세 거래, 부가세가 붙지 않는 사이버머니 충전, 과세 대상에서 빠지는 국외 전자적 용역에는 공제할 세액이 없습니다.</span></div>
-      <div class="row"><b>③ 증빙</b><span>붙은 부가세를 증명하는 적격증빙이 있어야 합니다. <b>세금계산서</b>, <b>부가세가 별도로 구분된 사업용 카드전표</b>, <b>지출증빙용 현금영수증</b> 셋입니다. 세금계산서를 못 받으면 §39①2호로 공제가 막힙니다.</span></div>
+    <p>부가가치세법 제38조제1항은 매입세액을 “사업자가 자기의 사업을 위하여 사용하였거나 사용할 목적으로 공급받은 재화 또는 용역에 대한 부가가치세액”으로 정하고, 제39조가 불공제 사유를 정합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 매입세액 공제 3요건 — 사업·부가세·증빙</div>
+      <div class="quote">“사업자가 자기의 사업을 위하여 사용하였거나 사용할 목적으로 공급받은 재화 또는 용역에 대한 부가가치세액” (부가가치세법 제38조제1항). 여기에 제39조의 불공제 사유가 붙습니다.</div>
+      <div class="fix">
+        <div class="row"><b>① 사업</b><span>과세사업을 위해 산 것이어야 합니다. 사업과 직접 관련 없는 지출(§39①4호), 접대비(6호), 면세사업 관련(7호)은 공제되지 않습니다</span></div>
+        <div class="row"><b>② 부가세</b><span>그 거래에 부가세가 붙어 있어야 합니다. 면세 거래, 부가세가 붙지 않는 사이버머니 충전, 과세 대상에서 빠지는 국외 전자적 용역에는 공제할 세액이 없습니다</span></div>
+        <div class="row"><b>③ 증빙</b><span>붙은 부가세를 증명하는 적격증빙이 있어야 합니다. <b>세금계산서</b>, <b>부가세가 별도로 구분된 사업용 카드전표</b>, <b>지출증빙용 현금영수증</b> 셋입니다. 세금계산서를 못 받으면 §39①2호로 공제가 막힙니다</span></div>
+      </div>
     </div>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>증빙</th><th>요건</th><th>신고 때 내는 서류</th></tr></thead>
-        <tbody>
-          <tr><td><b>세금계산서</b></td><td>공급자·공급받는 자 등록번호, 공급가액과 세액, 작성 연월일이 정확해야 함(§32①)</td><td>매입처별 세금계산서합계표</td></tr>
-          <tr><td><b>신용카드매출전표</b></td><td><b>일반과세자</b>로부터, <b>부가세액이 별도로 구분</b>되어야 함(§46③). 목욕·이발·미용, 여객운송 등은 제외(시행령 §88⑤)</td><td>신용카드매출전표등 수령명세서</td></tr>
-          <tr><td><b>현금영수증</b></td><td>사업자 인증수단으로 <b>“현금(지출증빙)”</b> 발급분. 소비자용 “현금(소득공제)”는 안 됨</td><td>현금영수증 매입내역(지출증빙)</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 증빙 3종 — 요건과 신고 때 내는 서류</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:51%"><col style="width:27%"></colgroup>
+          <thead><tr><th>증빙</th><th>요건</th><th>신고 때 내는 서류</th></tr></thead>
+          <tbody>
+            <tr><td><b>세금계산서</b></td><td>공급자·공급받는 자 등록번호, 공급가액과 세액, 작성 연월일이 정확해야 함(§32①)</td><td>매입처별 세금계산서합계표</td></tr>
+            <tr><td><b>신용카드매출전표</b></td><td><b>일반과세자</b>로부터, <b>부가세액이 별도로 구분</b>되어야 함(§46③). 목욕·이발·미용, 여객운송 등은 제외(시행령 §88⑤)</td><td>신용카드매출전표등 수령명세서</td></tr>
+            <tr><td><b>현금영수증</b></td><td>사업자 인증수단으로 <b>“현금(지출증빙)”</b> 발급분. 소비자용 “현금(소득공제)”는 안 됨</td><td>현금영수증 매입내역(지출증빙)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">같은 건에 세금계산서와 카드전표를 둘 다 받아 둘 다 공제하면 이중공제입니다. 부가가치세법 제33조는 카드전표·현금영수증을 받은 경우 세금계산서를 추가로 발급하지 않도록 하고 있고, 신고 화면에서도 같은 거래가 두 줄로 잡히지 않았는지 확인해야 합니다.</div>
     </div>
-    <p>
-      같은 건에 세금계산서와 카드전표를 <b>둘 다 받아 둘 다 공제</b>하면 이중공제입니다.
-      부가가치세법 제33조는 카드전표·현금영수증을 받은 경우 세금계산서를 추가로 발급하지 않도록 하고 있고,
-      신고 화면에서도 같은 거래가 두 줄로 잡히지 않았는지 확인해야 합니다.
-    </p>
 
     <h2 id="naver">3. 네이버 — 충전이 아니라 소진의 3영업일</h2>
-    <p>
-      네이버 검색광고·쇼핑검색광고의 계산서에서 가장 많이 나오는 질문이 “100만원 충전했는데 왜 계산서가 70만원이냐”입니다.
-      네이버애즈 도움말(2026-11-06 최종 수정)은 발행 기준을 <b>“당월 총 비즈머니 유상 소진 금액”</b>으로 정하고,
-      <b>“충전 금액이 아니라”</b>고 직접 적습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목</th><th>공식 안내</th></tr></thead>
-        <tbody>
-          <tr><td>발행 기준</td><td>네이버애즈를 통해 구매한 모든 상품의 <b>당월 총 비즈머니 유상 소진 금액</b> (무상 비즈머니 제외)</td></tr>
-          <tr><td>발행 단위</td><td><b>광고 계정당 1장</b> 통합 발행, 계산서 안에 상품별 세부 내역 표기</td></tr>
-          <tr><td>발행 시기</td><td><b>매월 영업일 기준 3일차</b> 1회. 운영정책은 “N월 소진분을 N월 말일자 기준, 익월 5영업일 이내”</td></tr>
-          <tr><td>받는 곳</td><td>광고주 정보에 등록된 메일 + <b>광고 계정 관리 &gt; 결제 관리 &gt; 세금계산서</b></td></tr>
-          <tr><td>예시</td><td>5월 충전 100만원, 검색광고 50만원·디스플레이 20만원 소진 → 6월 초 <b>70만원</b> 계산서 1장</td></tr>
-        </tbody>
-      </table>
+    <p>네이버애즈 도움말(2026-11-06 최종 수정)은 계산서 발행 기준을 “당월 총 비즈머니 유상 소진 금액”으로 정하고 “충전 금액이 아니라”고 직접 적습니다. 100만원을 충전하고 70만원을 썼다면 계산서는 70만원입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 네이버 검색광고 세금계산서 — 공식 안내</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:80%"></colgroup>
+          <thead><tr><th>항목</th><th>공식 안내</th></tr></thead>
+          <tbody>
+            <tr><td><b>발행 기준</b></td><td>네이버애즈를 통해 구매한 모든 상품의 <b>당월 총 비즈머니 유상 소진 금액</b> (무상 비즈머니 제외)</td></tr>
+            <tr><td><b>발행 단위</b></td><td><b>광고 계정당 1장</b> 통합 발행, 계산서 안에 상품별 세부 내역 표기</td></tr>
+            <tr><td><b>발행 시기</b></td><td><b>매월 영업일 기준 3일차</b> 1회. 운영정책은 “N월 소진분을 N월 말일자 기준, 익월 5영업일 이내”</td></tr>
+            <tr><td><b>받는 곳</b></td><td>광고주 정보에 등록된 메일 + <b>광고 계정 관리 &gt; 결제 관리 &gt; 세금계산서</b></td></tr>
+            <tr><td><b>예시</b></td><td>5월 충전 100만원, 검색광고 50만원·디스플레이 20만원 소진 → 6월 초 <b>70만원</b> 계산서 1장</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">조회는 계정 책임자·운영관리 권한만 할 수 있고, 세금계산서를 파트너사로 위임했다면 네이버애즈에서 직접 보이지 않아 대행사를 통해 받아야 합니다. 발행된 계산서는 홈택스 매입 목록에서도 확인되므로, 신고 전에 작성일자와 광고를 집행한 달이 맞는지 보세요. 네이버는 소진한 달의 말일자로 발행하므로 12월 소진분은 <b>2026년 2기</b>에 잡히는 것이 자연스럽습니다.</div>
     </div>
-    <p>
-      조회는 계정 책임자·운영관리 권한만 할 수 있고, 세금계산서를 <b>파트너사로 위임</b>했다면 네이버애즈에서 직접 보이지 않습니다.
-      그때는 대행사를 통해 받아야 합니다. 발행된 계산서는 홈택스에서도 확인되므로, 신고 전에
-      <b>홈택스 매입 목록의 작성일자</b>와 광고를 집행한 달이 맞는지 보세요. 네이버는 소진한 달의 말일자로 발행하므로
-      12월 소진분은 <b>2026년 2기</b>에 잡히는 것이 자연스럽습니다.
-    </p>
 
     <h2 id="bizmoney">4. 비즈머니 충전 전표 — 왜 신고에 못 쓰나</h2>
-    <p>
-      네이버는 비즈머니를 <b>“일종의 사이버머니”</b>로 설명합니다. 충전은 광고 용역을 산 것이 아니라
-      광고를 살 수 있는 잔액을 채운 것이어서, 그 결제에는 부가세가 과세되지 않습니다.
-      그래서 네이버애즈 도움말은 <b>“비즈머니 충전을 위해 사용한 신용카드의 결제 전표는 부가가치세 신고에 사용할 수 없습니다”</b>고
-      명시합니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>하면 안 되는 것</b><span>12월에 500,000원을 충전하고, 그 카드전표로 <b>45,455원</b>(500,000 ÷ 11)을 매입세액으로 잡는 것.</span></div>
-      <div class="row"><b>실제 공제</b><span>12월에 실제로 쓴 330,000원의 계산서 → <b>30,000원</b>.</span></div>
-      <div class="row"><b>차이</b><span><b>15,455원 과다공제.</b> 카드전표와 계산서를 함께 올리면 같은 광고비를 두 번 돌려받는 셈이 됩니다.</span></div>
+    <p>네이버는 비즈머니를 “일종의 사이버머니”로 봅니다. 충전은 광고 용역을 산 것이 아니라 잔액을 채운 것이라 부가세 과세 대상이 아니고, 네이버애즈 도움말은 충전 카드전표를 부가세 신고에 쓸 수 없다고 명시합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 비즈머니 충전 전표 — 하면 안 되는 것</div>
+      <div class="fix">
+        <div class="row"><b>하면 안 되는 것</b><span>12월에 500,000원을 충전하고, 그 카드전표로 <b>45,455원</b>(500,000 ÷ 11)을 매입세액으로 잡는 것</span></div>
+        <div class="row"><b>실제 공제</b><span>12월에 실제로 쓴 330,000원의 계산서 → <b>30,000원</b></span></div>
+        <div class="row"><b>차이</b><span><b>15,455원 과다공제</b>. 카드전표와 계산서를 함께 올리면 같은 광고비를 두 번 돌려받는 셈이 됩니다</span></div>
+      </div>
+      <div class="tip"><b>남은 잔액은 공제가 줄어든다</b>반대로 충전만 하고 12월에 다 쓰지 못했다면 공제액은 더 줄어듭니다. 남은 잔액은 아직 용역을 받지 않은 돈이라 계산서도 나오지 않습니다. 이 구조 때문에 “광고비를 몰아서 충전”하면 그 달 공제가 줄고, 다음 달 소진할 때 계산서가 나옵니다.</div>
     </div>
-    <p>
-      반대로 <b>충전만 하고 12월에 다 쓰지 못했다면</b> 공제액은 더 줄어듭니다. 남은 잔액은 아직 용역을 받지 않은 돈이라
-      계산서도 나오지 않습니다. 이 구조 때문에 “광고비를 몰아서 충전”하면 그 달 공제가 줄고,
-      다음 달 소진할 때 계산서가 나옵니다.
-    </p>
 
     <h2 id="coupang">5. 쿠팡 광고 — 정산 차감과 익월 7영업일</h2>
-    <p>
-      쿠팡 광고는 충전이 아니라 <b>정산금에서 빼는 후불</b>입니다. 쿠팡광고 공식 안내는 이렇게 적습니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>정산</b><span>광고비를 <b>판매자 정산 금액에서 자동 차감</b>. 기본적으로 <b>월별 정산</b>.</span></div>
-      <div class="row"><b>계산서</b><span><b>익월 영업일 기준 7일 이내</b> 발행. 발행 <b>3일 후</b>부터 지급 예정액에서 광고비가 차감.</span></div>
-      <div class="row"><b>초과</b><span>월 광고비가 정산금을 넘으면 초과분은 <b>다음 정산일에 자동 차감</b>되거나 상계·입금으로 처리.</span></div>
-      <div class="row"><b>보고서</b><span>광고센터 &gt; 광고 보고서에서 <b>일별·월별 광고비 정산 보고서</b>. 조회 시 벤더 유형(Retail=로켓배송, Seller=마켓플레이스·판매자로켓) 선택.</span></div>
+    <p>쿠팡 광고는 충전이 아니라 정산금에서 빼는 후불입니다. 쿠팡광고 공식 안내는 판매자 정산 금액에서 자동 차감하되 월별로 정산하고, 익월 영업일 기준 7일 이내에 세금계산서를 발행한다고 밝힙니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 쿠팡 광고 — 정산 차감과 익월 7영업일</div>
+      <div class="fix">
+        <div class="row"><b>정산</b><span>광고비를 판매자 정산 금액에서 자동 차감. 기본적으로 월별 정산</span></div>
+        <div class="row"><b>계산서</b><span><b>익월 영업일 기준 7일 이내</b> 발행. 발행 3일 후부터 지급 예정액에서 광고비가 차감</span></div>
+        <div class="row"><b>초과</b><span>월 광고비가 정산금을 넘으면 초과분은 다음 정산일에 자동 차감되거나 상계·입금으로 처리</span></div>
+        <div class="row"><b>보고서</b><span>광고센터 &gt; 광고 보고서에서 일별·월별 광고비 정산 보고서. 조회 시 벤더 유형(Retail=로켓배송, Seller=마켓플레이스·판매자로켓) 선택</span></div>
+      </div>
+      <div class="tip"><b>차감일 ≠ 계산서 발행일</b>차감일과 계산서 발행일은 다릅니다. 12월 광고비 220,000원은 1월 초 계산서가 나오고, 그 3일 뒤 1월 정산금에서 빠집니다. 1월 통장에 들어온 정산금이 줄었다고 해서 1월 비용이 아니라 12월 광고비입니다. 광고비 청구는 실제 매출·반품·취소와 무관하게 발생하므로 매출이 적은 달에도 계산서는 나옵니다. 쿠팡 윙의 매입 세금계산서 메뉴·수수료 계산서 발행일은 계정·시점에 따라 화면이 다르므로, 이 글은 공식 광고 안내의 “익월 영업일 기준 7일 이내”만 근거로 쓰고 수수료 계산서의 정확한 날짜는 단정하지 않습니다.</div>
     </div>
-    <p>
-      여기서 헷갈리는 것이 <b>차감일과 계산서 발행일이 다르다</b>는 점입니다. 12월 광고비 220,000원은 1월 초 계산서가 나오고,
-      그 3일 뒤 1월 정산금에서 빠집니다. 1월 통장에 들어온 정산금이 줄었다고 해서 1월 비용이 아니라 <b>12월 광고비</b>입니다.
-      광고비 청구는 실제 매출·반품·취소와 무관하게 발생하므로, 매출이 적은 달에도 계산서는 나옵니다.
-    </p>
-    <p class="small">
-      쿠팡 윙의 매입 세금계산서 메뉴·수수료 계산서 발행일은 계정·시점에 따라 화면이 다릅니다. 이 글은 공식 광고 안내에 있는
-      <b>“익월 영업일 기준 7일 이내”</b>만 근거로 쓰고, 수수료 계산서의 정확한 날짜는 단정하지 않습니다.
-    </p>
 
     <h2 id="rg">6. 로켓그로스 — 청구서가 둘로 나뉜다</h2>
-    <p>
-      로켓그로스는 판매수수료와 물류비의 <b>청구 주체가 다릅니다</b>. 쿠팡 마켓플레이스 공식 안내는
-      “판매 수수료는 쿠팡에서 청구하며, 로켓그로스 물류 처리 비용은 <b>쿠팡풀필먼트서비스</b>에서 청구합니다.
-      판매 수수료, 로켓그로스 물류 처리 비용은 <b>VAT는 모두 별도</b>입니다”라고 적습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>비용</th><th>발행 주체</th><th>공제</th></tr></thead>
-        <tbody>
-          <tr><td>판매수수료</td><td>쿠팡 주식회사</td><td>일반과세자 세액 전액</td></tr>
-          <tr><td>입출고·보관·배송 등 물류 처리비</td><td>쿠팡풀필먼트서비스(유)</td><td>일반과세자 세액 전액</td></tr>
-          <tr><td>상품광고</td><td>쿠팡 주식회사(광고비 계산서)</td><td>일반과세자 세액 전액</td></tr>
-        </tbody>
-      </table>
+    <p>로켓그로스는 판매수수료와 물류비의 청구 주체가 다릅니다. 쿠팡 마켓플레이스 공식 안내는 “판매 수수료는 쿠팡에서 청구하며, 로켓그로스 물류 처리 비용은 쿠팡풀필먼트서비스에서 청구합니다. 판매 수수료, 로켓그로스 물류 처리 비용은 VAT는 모두 별도입니다”라고 적습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 로켓그로스 — 청구서가 둘로 나뉜다</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:35%"><col style="width:31%"><col style="width:34%"></colgroup>
+          <thead><tr><th>비용</th><th>발행 주체</th><th>공제</th></tr></thead>
+          <tbody>
+            <tr><td><b>판매수수료</b></td><td>쿠팡 주식회사</td><td>일반과세자 세액 전액</td></tr>
+            <tr><td><b>입출고·보관·배송 등 물류 처리비</b></td><td>쿠팡풀필먼트서비스(유)</td><td>일반과세자 세액 전액</td></tr>
+            <tr><td><b>상품광고</b></td><td>쿠팡 주식회사(광고비 계산서)</td><td>일반과세자 세액 전액</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">정산명세서에서 물류비가 차감돼도 증빙이 없는 것이 아닙니다. 다만 발행 주체가 둘이라 홈택스 매입 목록에서 쿠팡 주식회사와 쿠팡풀필먼트서비스를 따로 찾아야 하고, 한쪽만 보고 “쿠팡 계산서는 받았다”고 넘기면 입출고·보관료의 부가세를 놓치게 됩니다. 정산현황의 요금과 매입 계산서 금액은 건별·월 합산 방식 차이로 단수 차이가 날 수 있으니, 금액이 아니라 발행 주체와 과세기간을 기준으로 맞추는 편이 빠릅니다.</div>
     </div>
-    <p>
-      정산명세서에서 물류비가 차감돼도 <b>증빙이 없는 것이 아닙니다</b>. 다만 발행 주체가 둘이라
-      홈택스 매입 목록에서 <b>쿠팡 주식회사</b>와 <b>쿠팡풀필먼트서비스</b>를 따로 찾아야 하고,
-      한쪽만 보고 “쿠팡 계산서는 받았다”고 넘기면 입출고·보관료의 부가세를 놓치게 됩니다.
-      정산현황의 요금과 매입 계산서 금액은 건별·월 합산 방식 차이로 단수 차이가 날 수 있으니,
-      금액이 아니라 <b>발행 주체와 과세기간</b>을 기준으로 맞추는 편이 빠릅니다.
-    </p>
 
     <h2 id="meta">7. 메타 — 계산서가 없는 거래</h2>
-    <p>
-      인스타그램·페이스북 광고는 국내 사업자가 아니라 <b>간편사업자등록을 한 외국법인</b>(Meta Platforms Ireland 등)과의 거래입니다.
-      부가가치세법 제53조의2는 국외사업자가 국내에 공급하는 <b>광고를 게재하는 용역</b>을 국내 공급으로 보되,
-      <b>사업자등록을 한 자의 과세사업·면세사업에 공급하는 경우는 제외</b>합니다. 그리고 시행령 제71조제1항제8호는
-      간편사업자등록 사업자의 전자적 용역에 대해 <b>세금계산서 발급의무를 면제</b>합니다.
-    </p>
-    <p>
-      그래서 사업자인 셀러가 메타에 광고비를 내면 <b>세금계산서가 나오지 않습니다</b>. 문제는 여기서 끝나지 않습니다.
-      광고 계정에 사업자등록번호(VAT ID)를 넣지 않으면 메타가 부가세를 붙여 청구하는데,
-      그 부가세는 <b>영수증에 찍혀도 공제되지 않습니다</b>. 국세청이 같은 질문에 이미 답했습니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>예규</b><span><b>사전-2019-법령해석부가-0404</b>(2019-08-28) — 간편사업자등록 외국법인(Facebook Ireland)에 법인카드로 광고비를 내고 부가세 포함 영수증(신용카드매출전표등)을 받아도, “국내 과세사업자가 부담한 부가가치세액은 같은 법 <b>제39조제1항제2호</b>에 따라 … 공제하는 매입세액에 해당하지 아니하는 것”.</span></div>
-      <div class="row"><b>같은 결론</b><span><b>사전-2019-법령해석부가-0650</b>(2019-11-20) — 기존 해석(0404)을 참조.</span></div>
-      <div class="row"><b>이유</b><span>세금계산서를 발급받지 않은 거래라 §39①2호에 걸립니다. 카드전표가 있어도 §46③의 “일반과세자로부터 받은 전표”가 아닙니다.</span></div>
+    <p>인스타그램·페이스북 광고는 간편사업자등록을 한 외국법인(Meta Platforms Ireland 등)과의 거래라 세금계산서가 나오지 않습니다. 국세청은 카드전표가 있어도 부가가치세법 제39조제1항제2호로 공제할 수 없다고 답했습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 왜 막히나 — 법령·예규·이유</div>
+      <div class="quote"><b>법령</b> — 부가가치세법 제53조의2는 국외사업자가 국내에 공급하는 광고를 게재하는 용역을 국내 공급으로 보되, 사업자등록을 한 자의 과세사업·면세사업에 공급하는 경우는 제외합니다. 시행령 제71조제1항제8호는 간편사업자등록 사업자의 전자적 용역에 대해 세금계산서 발급의무를 면제합니다.</div>
+      <div class="quote"><b>예규</b> — 사전-2019-법령해석부가-0404(2019-08-28): 간편사업자등록 외국법인(Facebook Ireland)에 법인카드로 광고비를 내고 부가세 포함 영수증(신용카드매출전표등)을 받아도, “국내 과세사업자가 부담한 부가가치세액은 같은 법 제39조제1항제2호에 따라 … 공제하는 매입세액에 해당하지 아니하는 것”.</div>
+      <div class="quote"><b>같은 결론</b> — 사전-2019-법령해석부가-0650(2019-11-20): 기존 해석(0404)을 참조.</div>
+      <div class="fix">
+        <div class="row"><b>이유</b><span>세금계산서를 발급받지 않은 거래라 §39①2호에 걸립니다. 카드전표가 있어도 §46③의 “일반과세자로부터 받은 전표”가 아닙니다</span></div>
+      </div>
     </div>
-    <p>
-      메타 도움말(대한민국 부가가치세 정보)은 판매 대상 국가가 대한민국이고 Meta Platforms Ireland에서 광고를 산 경우,
-      계정에 유효한 <b>대한민국 VAT ID(사업자등록번호)</b>가 없으면 현지 세율로 부가세가 붙고, 번호를 넣으면
-      <b>부가세를 부과하지 않는다</b>고 안내합니다. 즉 사업자번호를 넣는 것은 “세금계산서를 받는 방법”이 아니라
-      <b>“붙을 세금을 없애는 방법”</b>입니다. 넣지 않아 낸 10%는 공제 없이 그대로 부담입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구조</th><th>청구</th><th>부가세 공제</th></tr></thead>
-        <tbody>
-          <tr><td>사업자번호 <b>없음</b></td><td>광고비 + 부가세 10%</td><td><b>0원</b> (계산서 없음)</td></tr>
-          <tr><td>사업자번호 <b>있음</b></td><td>광고비만</td><td>낼 세금도, 돌려받을 세금도 없음</td></tr>
-          <tr><td>국내 대행사 경유(대행사 명의 계산서)</td><td>광고비 + 부가세</td><td>대행사 계산서로 공제 가능</td></tr>
-          <tr><td>대행사는 운영만, 결제는 내 카드로 해외 직접</td><td>광고비 + 부가세 10%</td><td><b>0원</b> — 메타 직접 결제와 같음</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 메타 광고 — 사업자번호(VAT ID)와 대행사 4가지 구조</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:36%"><col style="width:26%"><col style="width:38%"></colgroup>
+          <thead><tr><th>구조</th><th>청구</th><th>부가세 공제</th></tr></thead>
+          <tbody>
+            <tr><td><b>사업자번호 없음</b></td><td>광고비 + 부가세 10%</td><td><b>0원</b> (계산서 없음)</td></tr>
+            <tr><td><b>사업자번호 있음</b></td><td>광고비만</td><td>낼 세금도, 돌려받을 세금도 없음</td></tr>
+            <tr><td><b>국내 대행사 경유</b>(대행사 명의 계산서)</td><td>광고비 + 부가세</td><td>대행사 계산서로 공제 가능</td></tr>
+            <tr><td><b>대행사는 운영만, 결제는 내 카드로 해외 직접</b></td><td>광고비 + 부가세 10%</td><td><b>0원</b> — 메타 직접 결제와 같음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">월 광고비가 1,000,000원이라면 붙는 부가세가 월 100,000원, 1년이면 <b>1,200,000원</b>입니다. 이 돈은 비용으로는 처리되지만 부가세로 돌려받지는 못합니다. 광고 계정의 결제 설정에서 사업자등록번호가 들어가 있는지부터 확인하는 이유입니다.</div>
     </div>
-    <p>
-      월 광고비가 1,000,000원이라면 붙는 부가세가 월 100,000원, 1년이면 <b>1,200,000원</b>입니다.
-      이 돈은 비용으로는 처리되지만 부가세로 돌려받지는 못합니다. 광고 계정의 결제 설정에서
-      사업자등록번호가 들어가 있는지부터 확인하는 이유입니다.
-    </p>
-    <p class="small">
-      면세사업·겸영사업자는 국외 용역의 대리납부 대상이 될 수 있고, 그 납부세액은 §38①1호(§52④ 납부세액 포함)로
-      공제 대상이 될 수 있습니다. 이 판단은 사업 구조에 따라 갈리므로 세무대리인에게 확인하세요.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> VAT ID는 “세금계산서를 받는 방법”이 아니라 “붙을 세금을 없애는 방법”</div>
+      <div class="tip"><b>VAT ID는 “세금계산서를 받는 방법”이 아니라 “붙을 세금을 없애는 방법”</b>메타 도움말(대한민국 부가가치세 정보)은 판매 대상 국가가 대한민국이고 Meta Platforms Ireland에서 광고를 산 경우, 계정에 유효한 대한민국 VAT ID(사업자등록번호)가 없으면 현지 세율로 부가세가 붙고, 번호를 넣으면 부가세를 부과하지 않는다고 안내합니다. 즉 사업자번호를 넣는 것은 “세금계산서를 받는 방법”이 아니라 “붙을 세금을 없애는 방법”입니다. 넣지 않아 낸 10%는 공제 없이 그대로 부담입니다. 면세사업·겸영사업자는 국외 용역의 대리납부 대상이 될 수 있고, 그 납부세액은 §38①1호(§52④ 납부세액 포함)로 공제 대상이 될 수 있습니다. 이 판단은 사업 구조에 따라 갈리므로 세무대리인에게 확인하세요.</div>
+    </div>
+
 
     <h2 id="parcel">8. 택배비 — 계약과 편의점이 갈리는 자리</h2>
-    <p>
-      택배비는 <b>누구와 계약했는지</b>보다 <b>누구에게 돈을 냈는지</b>가 증빙을 정합니다.
-      택배사·대리점과 월 단위로 정산하면 세금계산서, 편의점·무인택배에서 건별로 결제하면 카드전표나 영수증입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>결제 상대</th><th>받는 증빙</th><th>일반과세자 공제</th></tr></thead>
-        <tbody>
-          <tr><td><b>일반과세자</b> 택배사·대리점과 계약(월 정산)</td><td>월 합계 <b>세금계산서</b></td><td>세액 전액</td></tr>
-          <tr><td><b>일반과세자</b> 소매점(편의점 가맹점 등) 카드결제</td><td>부가세 별도 <b>카드전표</b></td><td>세액 전액(§46③·사업용 카드)</td></tr>
-          <tr><td><b>4,800만원 미만 간이과세자</b> 대리점·매장</td><td>영수증(세금계산서 발급 불가)</td><td><b>0원</b></td></tr>
-          <tr><td>계좌이체만, 증빙 없음</td><td>송금 내역뿐</td><td><b>0원</b> + 증빙불비 가산세 위험</td></tr>
-        </tbody>
-      </table>
+    <p>택배비는 누구와 계약했는지보다 누구에게 돈을 냈는지가 증빙을 정합니다. 택배사·대리점과 월 단위로 정산하면 세금계산서, 편의점·무인택배에서 건별로 결제하면 카드전표나 영수증입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 택배비 — 결제 상대별 증빙과 공제</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:40%"><col style="width:27%"><col style="width:33%"></colgroup>
+          <thead><tr><th>결제 상대</th><th>받는 증빙</th><th>일반과세자 공제</th></tr></thead>
+          <tbody>
+            <tr><td><b>일반과세자 택배사·대리점과 계약</b>(월 정산)</td><td>월 합계 세금계산서</td><td>세액 전액</td></tr>
+            <tr><td><b>일반과세자 소매점</b>(편의점 가맹점 등) 카드결제</td><td>부가세 별도 카드전표</td><td>세액 전액(§46③·사업용 카드)</td></tr>
+            <tr><td><b>4,800만원 미만 간이과세자 대리점·매장</b></td><td>영수증(세금계산서 발급 불가)</td><td><b>0원</b></td></tr>
+            <tr><td><b>계좌이체만, 증빙 없음</b></td><td>송금 내역뿐</td><td><b>0원</b> + 증빙불비 가산세 위험</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      4,800만원 기준은 부가가치세법 제36조제1항제2호입니다. 직전 연도 공급대가가 4,800만원 미만인 간이과세자는
-      세금계산서 대신 <b>영수증</b>을 발급하고, 영수증 발급 적용기간에는 사업자가 사업자등록증을 내고 요구해도
-      세금계산서를 발급할 수 없습니다(시행령 §73⑩). 적용기간은 그해 공급대가가 4,800만원에 미달·이상이 되는
-      <b>다음 해 7월 1일부터 그 다음 해 6월 30일까지</b>입니다(§36의2①).
-    </p>
-    <p>
-      월 정산 대리점이 간이과세자라면 카드로 결제해도 공제되지 않습니다. 이때는 <b>비용(소득세)</b>으로만 처리하거나,
-      일반과세자 대리점·택배사 본사 계약으로 바꾸는 것이 방법입니다. 계좌이체만 하고 증빙을 받지 않으면
-      건당 3만원을 넘는 지출에 <b>증빙불비 가산세 2%</b>(소득세법 §81의6)가 붙을 수 있으니,
-      월말에 “세금계산서 주세요” 한 통을 보내는 것이 가장 싼 관리입니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 4,800만원 미만 간이과세자 — 영수증 발급과 증빙불비 가산세</div>
+      <div class="tip"><b>4,800만원 미만 간이과세자 — 영수증 발급과 증빙불비 가산세</b>4,800만원 기준은 부가가치세법 제36조제1항제2호입니다. 직전 연도 공급대가가 4,800만원 미만인 간이과세자는 세금계산서 대신 영수증을 발급하고, 영수증 발급 적용기간에는 사업자가 사업자등록증을 내고 요구해도 세금계산서를 발급할 수 없습니다(시행령 §73⑩). 적용기간은 그해 공급대가가 4,800만원에 미달·이상이 되는 다음 해 7월 1일부터 그 다음 해 6월 30일까지입니다(§36의2①). 월 정산 대리점이 간이과세자라면 카드로 결제해도 공제되지 않습니다. 이때는 비용(소득세)으로만 처리하거나, 일반과세자 대리점·택배사 본사 계약으로 바꾸는 것이 방법입니다. 계좌이체만 하고 증빙을 받지 않으면 건당 3만원을 넘는 지출에 증빙불비 가산세 2%(소득세법 §81의6)가 붙을 수 있으니, 월말에 “세금계산서 주세요” 한 통을 보내는 것이 가장 싼 관리입니다.</div>
+    </div>
 
     <h2 id="pack">9. 포장재 — 도매 계산서와 소매 카드전표</h2>
-    <p>
-      박스·테이프·에어캡은 <b>어디서 샀는지</b>에 따라 증빙이 달라집니다. 도매상·포장재 전문몰에서 사면 세금계산서,
-      생활용품점·문구점에서 사면 카드전표입니다. 카드전표는 <b>상대가 일반과세자이고 부가세가 별도로 찍혀 있어야</b> 공제됩니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구매처</th><th>증빙</th><th>공제 조건</th></tr></thead>
-        <tbody>
-          <tr><td>포장재 도매·전문몰(일반과세자)</td><td>세금계산서</td><td>공급받는 자가 내 사업자번호</td></tr>
-          <tr><td>일반과세자 생활용품점·문구점</td><td>부가세 별도 카드전표</td><td><b>사업용 카드 등록</b> + 수령명세서 제출</td></tr>
-          <tr><td>간이과세자 매장</td><td>영수증</td><td>공제 불가(비용만)</td></tr>
-          <tr><td>개인 카드</td><td>카드 명세</td><td>공제 어려움 — 사업용 등록 필요</td></tr>
-        </tbody>
-      </table>
+    <p>박스·테이프·에어캡은 어디서 샀는지에 따라 증빙이 달라집니다. 도매상·포장재 전문몰이면 세금계산서, 생활용품점·문구점이면 카드전표이고, 카드전표는 상대가 일반과세자이고 부가세가 별도로 찍혀 있어야 공제됩니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 포장재 — 구매처별 증빙과 공제 조건</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:36%"><col style="width:25%"><col style="width:39%"></colgroup>
+          <thead><tr><th>구매처</th><th>증빙</th><th>공제 조건</th></tr></thead>
+          <tbody>
+            <tr><td><b>포장재 도매·전문몰</b>(일반과세자)</td><td>세금계산서</td><td>공급받는 자가 내 사업자번호</td></tr>
+            <tr><td><b>일반과세자 생활용품점·문구점</b></td><td>부가세 별도 카드전표</td><td>사업용 카드 등록 + 수령명세서 제출</td></tr>
+            <tr><td><b>간이과세자 매장</b></td><td>영수증</td><td><b>공제 불가</b>(비용만)</td></tr>
+            <tr><td><b>개인 카드</b></td><td>카드 명세</td><td>공제 어려움 — 사업용 등록 필요</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      사업용 신용카드 등록은 홈택스 <b>계산서·영수증·카드 &gt; 신용카드 매입 &gt; 사업용신용카드 등록 및 조회</b>에서 합니다.
-      개인사업자는 사업자 본인 명의 카드를 <b>최대 50개</b>까지 등록할 수 있고(가족카드·직불카드·선불카드 제외),
-      등록한 <b>다음 달부터</b> 사용내역이 조회됩니다. 신고 때는 「신용카드매출전표 등 수취명세서」에
-      거래처별이 아니라 <b>사업용 카드 매입 합계금액만</b> 적으면 됩니다.
-    </p>
-    <p>
-      다만 국세청이 공급자의 업종과 간이·면세 여부를 미리 분류해 주므로, 조회된 금액 전체가 공제 대상은 아닙니다.
-      간이과세자·면세사업자와의 거래는 <b>당연 불공제</b>로 표시되니, 그 줄을 확인하지 않고 합계만 신고하면
-      나중에 추징될 수 있습니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 사업용 신용카드 등록 — 최대 50개·다음 달부터 조회</div>
+      <div class="tip"><b>사업용 신용카드 등록 — 최대 50개·다음 달부터 조회</b>사업용 신용카드 등록은 홈택스 계산서·영수증·카드 &gt; 신용카드 매입 &gt; 사업용신용카드 등록 및 조회에서 합니다. 개인사업자는 사업자 본인 명의 카드를 최대 50개까지 등록할 수 있고(가족카드·직불카드·선불카드 제외), 등록한 다음 달부터 사용내역이 조회됩니다. 신고 때는 「신용카드매출전표 등 수취명세서」에 거래처별이 아니라 사업용 카드 매입 합계금액만 적으면 됩니다. 다만 국세청이 공급자의 업종과 간이·면세 여부를 미리 분류해 주므로, 조회된 금액 전체가 공제 대상은 아닙니다. 간이과세자·면세사업자와의 거래는 당연 불공제로 표시되니, 그 줄을 확인하지 않고 합계만 신고하면 나중에 추징될 수 있습니다.</div>
+    </div>
 
     <h2 id="type">10. 일반 10% vs 간이 0.5%</h2>
-    <p>
-      같은 증빙이라도 사업자 유형에 따라 계산이 다릅니다. 일반과세자는 <b>계산서·전표에 적힌 부가세액</b>을 그대로 빼고,
-      간이과세자는 부가세를 그대로 빼지 않습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>일반</th><th>간이</th></tr></thead>
-        <tbody>
-          <tr><td>세금계산서</td><td>세액 전액</td><td>공급대가 × <b>0.5%</b></td></tr>
-          <tr><td>신용카드매출전표(부가세 별도)</td><td>세액 전액</td><td>공급대가 × 0.5% (명세서 제출 시)</td></tr>
-          <tr><td>현금영수증(지출증빙)</td><td>세액 전액</td><td>공급대가 × 0.5%</td></tr>
-          <tr><td>초과분</td><td>환급 가능</td><td><b>없는 것으로 봄</b>(§63⑥)</td></tr>
-        </tbody>
-      </table>
+    <p>일반과세자는 계산서·전표에 적힌 부가세액을 그대로 빼지만, 간이과세자는 세액이 아니라 공급대가의 0.5%를 뺍니다. 330,000원 계산서의 공제는 30,000원이 아니라 1,650원입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 일반 10% vs 간이 0.5% — 증빙별 공제 계산</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:42%"><col style="width:29%"><col style="width:29%"></colgroup>
+          <thead><tr><th>구분</th><th>일반</th><th>간이</th></tr></thead>
+          <tbody>
+            <tr><td><b>세금계산서</b></td><td>세액 전액</td><td>공급대가 × 0.5%</td></tr>
+            <tr><td><b>신용카드매출전표</b>(부가세 별도)</td><td>세액 전액</td><td>공급대가 × 0.5% (명세서 제출 시)</td></tr>
+            <tr><td><b>현금영수증</b>(지출증빙)</td><td>세액 전액</td><td>공급대가 × 0.5%</td></tr>
+            <tr><td><b>초과분</b></td><td>환급 가능</td><td>없는 것으로 봄(§63⑥)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      간이과세자 계산에서 중요한 것은 <b>기준이 세액이 아니라 공급대가</b>라는 점입니다. 330,000원 계산서의 세액 30,000원이 아니라
-      330,000원의 0.5%인 1,650원입니다. 3건을 합쳐도 4,950원이라, 같은 지출에서 일반과세자와
-      <b>100,050원</b> 차이가 납니다. 일반과세자 공제액이 간이과세자 공제액의 <b>21.2배</b>입니다.
-    </p>
-    <p>
-      포장재 카드전표 165,000원은 세금계산서가 아니라 이 표의 주계산에서 뺐습니다. 상대가 일반과세자이고 전표에 부가세가
-      별도로 찍혀 있다면 신용카드매출전표등 수령명세서로 함께 올릴 수 있고, 그때 간이과세자 공제는
-      (990,000 + 165,000) × 0.5% = <b>5,775원</b>으로 <b>825원</b> 늘어납니다. 그래도 일반과세자와의 차이는 <b>99,225원</b>입니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 간이 계산의 기준은 세액이 아니라 공급대가 — 21.2배 차이</div>
+      <div class="tip"><b>간이 계산의 기준은 세액이 아니라 공급대가 — 21.2배 차이</b>330,000원 계산서의 세액 30,000원이 아니라 330,000원의 0.5%인 1,650원입니다. 3건을 합쳐도 4,950원이라, 같은 지출에서 일반과세자와 100,050원 차이가 납니다. 일반과세자 공제액이 간이과세자 공제액의 21.2배입니다. 포장재 카드전표 165,000원은 세금계산서가 아니라 이 표의 주계산에서 뺐습니다. 상대가 일반과세자이고 전표에 부가세가 별도로 찍혀 있다면 신용카드매출전표등 수령명세서로 함께 올릴 수 있고, 그때 간이과세자 공제는 (990,000 + 165,000) × 0.5% = 5,775원으로 825원 늘어납니다. 그래도 일반과세자와의 차이는 99,225원입니다.</div>
+    </div>
 
     <h2 id="example">11. 가상 5건 — 1,265,000원의 115,000원</h2>
-    <p>
-      계산을 눈으로 맞춰 보겠습니다. 12월 지출 5건은 모두 부가세 포함 금액이고, 부가세는 <b>÷11</b>로 분해됩니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>건</th><th class="num">공급대가</th><th class="num">공급가액</th><th class="num">세액</th></tr></thead>
-        <tbody>
-          <tr><td>N-1 네이버 검색광고</td><td class="num">330,000</td><td class="num">300,000</td><td class="num">30,000</td></tr>
-          <tr><td>C-1 쿠팡 상품광고</td><td class="num">220,000</td><td class="num">200,000</td><td class="num">20,000</td></tr>
-          <tr><td>M-1 메타 인스타그램 광고</td><td class="num">110,000</td><td class="num">100,000</td><td class="num">10,000</td></tr>
-          <tr><td>D-1 택배비(계약 계산서)</td><td class="num">440,000</td><td class="num">400,000</td><td class="num">40,000</td></tr>
-          <tr><td>P-1 포장재(사업용 카드)</td><td class="num">165,000</td><td class="num">150,000</td><td class="num">15,000</td></tr>
-          <tr><td><b>합계</b></td><td class="num"><b>1,265,000</b></td><td class="num"><b>1,150,000</b></td><td class="num"><b>115,000</b></td></tr>
-        </tbody>
-      </table>
+    <p>12월 지출 5건은 모두 부가세 포함 금액이라 ÷11로 분해됩니다. 일반과세자는 115,000원 중 메타 10,000원만 빼고 105,000원, 간이과세자는 세금계산서 3건 990,000원의 0.5%인 4,950원입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 가상 5건 — 1,265,000원의 115,000원</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:34%"><col style="width:22%"><col style="width:22%"><col style="width:22%"></colgroup>
+          <thead><tr><th>건</th><th class="num">공급대가</th><th class="num">공급가액</th><th class="num">세액</th></tr></thead>
+          <tbody>
+            <tr><td><b>N-1</b> 네이버 검색광고</td><td class="num">330,000</td><td class="num">300,000</td><td class="num">30,000</td></tr>
+            <tr><td><b>C-1</b> 쿠팡 상품광고</td><td class="num">220,000</td><td class="num">200,000</td><td class="num">20,000</td></tr>
+            <tr><td><b>M-1</b> 메타 인스타그램 광고</td><td class="num">110,000</td><td class="num">100,000</td><td class="num">10,000</td></tr>
+            <tr><td><b>D-1</b> 택배비(계약 계산서)</td><td class="num">440,000</td><td class="num">400,000</td><td class="num">40,000</td></tr>
+            <tr><td><b>P-1</b> 포장재(사업용 카드)</td><td class="num">165,000</td><td class="num">150,000</td><td class="num">15,000</td></tr>
+            <tr><td><b>합계</b></td><td class="num"><b>1,265,000</b></td><td class="num"><b>1,150,000</b></td><td class="num"><b>115,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">가상 값.</div>
     </div>
-    <p>
-      여기서 <b>일반과세자</b>는 115,000원 중 메타 10,000원만 빼고 <b>105,000원</b>을 공제합니다.
-      <b>간이과세자</b>는 세금계산서가 있는 3건(330,000 + 220,000 + 440,000 = 990,000원)의 0.5%인 <b>4,950원</b>입니다.
-      메타 110,000원은 어느 쪽도 공제하지 못합니다.
-    </p>
-    <pre>일반과세자 = 30,000 + 20,000 + 40,000 + 15,000 = 105,000
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 가상 검산 — 105,000원과 4,950원</div>
+      <pre class="mono">일반과세자 = 30,000 + 20,000 + 40,000 + 15,000 = 105,000
 간이과세자 = (330,000 + 220,000 + 440,000) × 0.5% = 4,950
-차이       = 105,000 − 4,950 = 100,050
-메타       = 10,000 (부담, 공제 0)</pre>
-    <p>
-      같은 돈을 썼는데 돌려받는 금액이 21배 차이 나는 이유는 <b>매출 쪽 계산 방식이 다르기 때문</b>입니다.
-      간이과세자는 매출세액 자체가 공급대가 × 업종별 부가가치율 × 10%로 작고, 매입도 0.5%만 인정합니다.
-      이 구조와 전환 판단은 <a href="/guides/simplified-taxpayer-seller-vat.html">간이과세자 부가세 신고</a>와
-      <a href="/guides/seller-tax-type-switch-vat.html">간이·일반 전환 기준</a>에서 따로 다뤘습니다.
-    </p>
+차이 = 105,000 − 4,950 = 100,050
+메타 = 10,000 (부담, 공제 0)</pre>
+      <div class="tip"><b>21배 차이는 매출 구조</b>일반과세자는 115,000원 중 메타 10,000원만 빼고 105,000원을 공제합니다. 간이과세자는 세금계산서가 있는 3건(330,000 + 220,000 + 440,000 = 990,000원)의 0.5%인 4,950원입니다. 메타 110,000원은 어느 쪽도 공제하지 못합니다. 같은 돈을 썼는데 돌려받는 금액이 21배 차이 나는 이유는 매출 쪽 계산 방식이 다르기 때문입니다. 간이과세자는 매출세액 자체가 공급대가 × 업종별 부가가치율 × 10%로 작고, 매입도 0.5%만 인정합니다. 이 구조와 전환 판단은 <a href="/guides/simplified-taxpayer-seller-vat.html">간이과세자 부가세 신고</a>와 <a href="/guides/seller-tax-type-switch-vat.html">간이·일반 전환 기준</a>에서 따로 다뤘습니다.</div>
+    </div>
 
     <h2 id="check3">12. 신고 전 3분 점검</h2>
-    <p>
-      1월 25일 전에 할 일은 계산이 아니라 <b>서류 맞추기</b>입니다. 홈택스에서 세 줄만 보면 됩니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>① 계산서</b><span>홈택스 <b>계산서·영수증·카드 &gt; 전자세금계산서 &gt; 매입 세금계산서</b>에서 12월(2기) 목록을 연다. 네이버·쿠팡·쿠팡풀필먼트·택배사가 있는지, 공급받는 자 번호가 내 사업자번호인지 확인.</span></div>
-      <div class="row"><b>② 카드</b><span><b>신용카드 매입 &gt; 사업용신용카드 사용내역</b>에서 포장재·택배 카드분을 확인. 공급자가 간이과세자로 분류된 줄은 공제에서 뺀다.</span></div>
-      <div class="row"><b>③ 현금영수증</b><span><b>현금영수증(매입·지출증빙) &gt; 매입내역 조회</b>에서 “현금(지출증빙)”으로 발급된 건만 남긴다.</span></div>
-    </div>
-    <p>
-      이 세 줄을 합쳐 <b>매입처별 세금계산서합계표</b>와 <b>신용카드매출전표등 수령명세서</b>를 만들고,
-      신고서의 매입세액 칸에 넣습니다. 계산서를 빠뜨렸다면 신고기한 안에 수정해 받을 수 있지만,
-      카드전표는 <b>사업용으로 등록한 카드</b>여야 조회되므로 늦게라도 등록해 두는 편이 낫습니다.
-    </p>
-    <div class="tip">
-      <b>3분 점검 한 줄</b> — “12월에 돈이 나간 곳 중 <b>세금계산서·카드전표·현금영수증</b>이 없는 곳은 어디인가?”
-      그 한 곳이 이번 신고에서 <b>공제 0원</b>이 되는 자리입니다.
+    <p>1월 25일 전에 할 일은 계산이 아니라 서류 맞추기입니다. 홈택스에서 계산서·카드·현금영수증 세 줄만 보면 됩니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 신고 전 3분 점검 — 홈택스 세 줄</div>
+      <ol class="flow">
+        <li><b>계산서</b>홈택스 계산서·영수증·카드 &gt; 전자세금계산서 &gt; 매입 세금계산서에서 12월(2기) 목록을 엽니다. 네이버·쿠팡·쿠팡풀필먼트·택배사가 있는지, 공급받는 자 번호가 내 사업자번호인지 확인합니다</li>
+        <li><b>카드</b>신용카드 매입 &gt; 사업용신용카드 사용내역에서 포장재·택배 카드분을 확인합니다. 공급자가 간이과세자로 분류된 줄은 공제에서 뺍니다</li>
+        <li><b>현금영수증</b>현금영수증(매입·지출증빙) &gt; 매입내역 조회에서 “현금(지출증빙)”으로 발급된 건만 남깁니다</li>
+      </ol>
+      <div class="tip"><b>3분 점검 한 줄</b>이 세 줄을 합쳐 매입처별 세금계산서합계표와 신용카드매출전표등 수령명세서를 만들고, 신고서의 매입세액 칸에 넣습니다. 계산서를 빠뜨렸다면 신고기한 안에 수정해 받을 수 있지만, 카드전표는 사업용으로 등록한 카드여야 조회되므로 늦게라도 등록해 두는 편이 낫습니다.<br>“12월에 돈이 나간 곳 중 세금계산서·카드전표·현금영수증이 없는 곳은 어디인가?” 그 한 곳이 이번 신고에서 공제 0원이 되는 자리입니다.</div>
     </div>
 
     <h2 id="traps">13. 가장 많이 틀리는 7가지</h2>
-    <ol>
-      <li><b>비즈머니 충전 전표로 공제.</b> 충전은 과세 대상이 아닙니다. 실제 소진 계산서와 겹쳐 15,455원 과다공제가 됩니다.</li>
-      <li><b>메타 광고에 붙은 10%를 카드전표로 공제.</b> 간편사업자등록 외국법인의 영수증은 §39①2호로 막힙니다(사전-2019-법령해석부가-0404).</li>
-      <li><b>쿠팡 광고비는 정산에서 빠졌으니 증빙이 없다고 생각.</b> 익월 영업일 7일 이내 계산서가 발행됩니다.</li>
-      <li><b>로켓그로스 물류비 계산서를 한 장만 확인.</b> 판매수수료는 쿠팡, 물류비는 쿠팡풀필먼트서비스로 발행 주체가 다릅니다.</li>
-      <li><b>택배 대리점에 계좌이체만.</b> 공제 0원에 건당 3만원 초과분은 증빙불비 가산세 2% 위험.</li>
-      <li><b>간이과세자 대리점·매장 카드결제를 공제.</b> 4,800만원 미만이면 영수증 발급 대상이라 §46③에서 빠집니다.</li>
-      <li><b>포장재를 개인 카드로 사고 등록을 안 함.</b> 사업용 카드로 등록해야 홈택스에 모이고 명세서에 잡힙니다.</li>
-    </ol>
+    <p>틀리는 곳은 대부분 증빙이 있다고 생각한 자리입니다. 아래 7가지는 이번 신고에서 가장 많이 나오는 실수입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 가장 많이 틀리는 7가지</div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>① 비즈머니 충전 전표로 공제</div><div class="o"><span class="mk">✓</span>충전은 과세 대상이 아닙니다. 실제 소진 계산서와 겹쳐 15,455원 과다공제가 됩니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>② 메타 광고에 붙은 10%를 카드전표로 공제</div><div class="o"><span class="mk">✓</span>간편사업자등록 외국법인의 영수증은 §39①2호로 막힙니다(사전-2019-법령해석부가-0404)</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>③ 쿠팡 광고비는 정산에서 빠졌으니 증빙이 없다고 생각</div><div class="o"><span class="mk">✓</span>익월 영업일 7일 이내 계산서가 발행됩니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>④ 로켓그로스 물류비 계산서를 한 장만 확인</div><div class="o"><span class="mk">✓</span>판매수수료는 쿠팡, 물류비는 쿠팡풀필먼트서비스로 발행 주체가 다릅니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑤ 택배 대리점에 계좌이체만</div><div class="o"><span class="mk">✓</span>공제 0원에 건당 3만원 초과분은 증빙불비 가산세 2% 위험</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑥ 간이과세자 대리점·매장 카드결제를 공제</div><div class="o"><span class="mk">✓</span>4,800만원 미만이면 영수증 발급 대상이라 §46③에서 빠집니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑦ 포장재를 개인 카드로 사고 등록을 안 함</div><div class="o"><span class="mk">✓</span>사업용 카드로 등록해야 홈택스에 모이고 명세서에 잡힙니다</div></div>
+    </div>
 
     <h2 id="jan">14. 1월 25일까지 남은 할 일</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>시기</th><th>할 일</th></tr></thead>
-        <tbody>
-          <tr><td>12월 말</td><td>광고 계정(네이버·쿠팡·메타)의 <b>12월 소진·집행 금액</b>을 캡처해 둔다. 메타는 VAT ID가 들어가 있는지 확인.</td></tr>
-          <tr><td>1월 초</td><td>네이버 계산서(영업일 3일차), 쿠팡 광고 계산서(익월 7영업일 이내) 수령 확인. 택배 대리점에 12월 합계 계산서 요청.</td></tr>
-          <tr><td>1월 중순</td><td>홈택스 매입 목록에서 계산서·카드·현금영수증 세 줄을 합계표로 정리. 간이과세자·면세 거래 줄 제외.</td></tr>
-          <tr><td>1월 25일</td><td><b>2026년 2기 확정신고·납부</b>(월요일). 간이과세자는 1년분 신고.</td></tr>
-          <tr><td>2월</td><td>공제받지 못한 메타 광고비는 <b>광고선전비</b>로 비용 처리. 다음 달부터 VAT ID·증빙 습관 점검.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">
-      2027년 1월 25일은 월요일입니다. 신고기한이 공휴일이면 다음 영업일로 밀리지만, 이번 기한은 평일이므로 그대로 잡으면 됩니다.
-    </p>
+    <p>2027년 1월 25일은 월요일입니다. 신고기한이 공휴일이면 다음 영업일로 밀리지만, 이번 기한은 평일이므로 그대로 잡으면 됩니다.</p>
 
-    <div class="cta" id="free">
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 1월 25일까지 남은 할 일</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:80%"></colgroup>
+          <thead><tr><th>시기</th><th>할 일</th></tr></thead>
+          <tbody>
+            <tr><td><b>12월 말</b></td><td>광고 계정(네이버·쿠팡·메타)의 <b>12월 소진·집행 금액</b>을 캡처해 둡니다. 메타는 VAT ID가 들어가 있는지 확인합니다</td></tr>
+            <tr><td><b>1월 초</b></td><td>네이버 계산서(영업일 3일차), 쿠팡 광고 계산서(익월 7영업일 이내) 수령 확인. 택배 대리점에 12월 합계 계산서 요청</td></tr>
+            <tr><td><b>1월 중순</b></td><td>홈택스 매입 목록에서 계산서·카드·현금영수증 세 줄을 합계표로 정리. 간이과세자·면세 거래 줄 제외</td></tr>
+            <tr><td><b>1월 25일</b></td><td><b>2026년 2기 확정신고·납부</b>(월요일). 간이과세자는 1년분 신고</td></tr>
+            <tr><td><b>2월</b></td><td>공제받지 못한 메타 광고비는 <b>광고선전비</b>로 비용 처리. 다음 달부터 VAT ID·증빙 습관 점검</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">2027년 1월 25일은 월요일입니다. 신고기한이 공휴일이면 다음 영업일로 밀리지만, 이번 기한은 평일이므로 그대로 잡으면 됩니다.</div>
+    </div>
+
+
+<div class="cta" id="free">
       <div class="eyebrow">무료 대조 · 매입자료 정리 · 세팅</div>
       <h3>증빙이 없는 곳부터 찾는 게 빠릅니다</h3>
       <p>
@@ -692,55 +726,40 @@ pre{white-space:pre-wrap;word-break:break-word}
         플랫폼 로그인 정보는 받지 않고 내려받은 파일만 다룹니다. 신고서 작성을 대신하지 않습니다.
       </p>
     </div>
-
-    <h2 id="faq">16. 자주 묻는 질문</h2>
+    <h2 id="faq">자주 묻는 질문</h2>
     <details>
       <summary>네이버 검색광고 세금계산서는 충전한 금액으로 나오나요?</summary>
-      <p>아닙니다. 네이버애즈 도움말은 발행 기준을 '당월 총 비즈머니 유상 소진 금액'으로 정하고, 충전 금액이 아니라고 못 박습니다. 5월에 100만원을 충전하고 검색광고 50만원·디스플레이 20만원을 썼다면 6월 초에 70만원짜리 세금계산서 1장이 발행됩니다. 무상 비즈머니는 발행 대상이 아니고, 광고 계정당 1장으로 통합 발행됩니다.</p>
+      <p>아닙니다. 네이버애즈 도움말은 발행 기준을 '당월 총 비즈머니 유상 소진 금액'으로 정하고 충전 금액이 아니라고 못 박습니다. 5월에 100만원을 충전하고 검색광고 50만원·디스플레이 20만원을 썼다면 6월 초에 70만원짜리 세금계산서 1장이 발행됩니다. 무상 비즈머니는 발행 대상이 아니고, 광고 계정당 1장으로 통합 발행됩니다. <a href="#naver">→ 3절·시각자료 5</a></p>
     </details>
     <details>
       <summary>비즈머니 충전에 쓴 신용카드 전표로 부가세를 돌려받을 수 있나요?</summary>
-      <p>받을 수 없습니다. 네이버애즈는 비즈머니를 부가가치세 과세 대상이 아닌 사이버머니로 보고, 충전 카드전표는 부가세 신고에 사용할 수 없다고 안내합니다. 실제 공제는 소진액으로 발행된 세금계산서로 받습니다. 충전 50만원 전표로 45,455원을 잡고 소진 33만원 계산서로 30,000원을 또 잡으면 15,455원을 과다공제하게 됩니다.</p>
-    </details>
-    <details>
-      <summary>쿠팡 광고비는 정산금에서 빠지는데 세금계산서가 있나요?</summary>
-      <p>있습니다. 쿠팡광고 공식 안내는 광고비를 판매자 정산 금액에서 자동 차감하되 월별로 정산하고, 익월 영업일 기준 7일 이내에 세금계산서를 발행한다고 밝힙니다. 차감은 세금계산서 발행 3일 후부터 시작됩니다. 그래서 12월 광고비가 1월 정산금에서 빠져도 증빙이 없는 것이 아니고, 12월분 계산서를 매입세액으로 챙기면 됩니다.</p>
-    </details>
-    <details>
-      <summary>로켓그로스 입출고·보관료도 매입세액 공제가 되나요?</summary>
-      <p>됩니다. 쿠팡 마켓플레이스 공식 안내는 판매 수수료는 쿠팡이, 로켓그로스 물류 처리 비용은 쿠팡풀필먼트서비스가 청구하며 두 비용 모두 부가세가 별도라고 적습니다. 즉 발행 주체가 둘로 나뉘므로, 매입 세금계산서를 볼 때 쿠팡 주식회사 발행분과 쿠팡풀필먼트서비스 발행분을 모두 확인해야 입출고·보관·배송비의 부가세를 빠뜨리지 않습니다.</p>
+      <p>받을 수 없습니다. 네이버애즈는 비즈머니를 부가가치세 과세 대상이 아닌 사이버머니로 보고, 충전 카드전표는 부가세 신고에 사용할 수 없다고 안내합니다. 실제 공제는 소진액으로 발행된 세금계산서로 받습니다. 충전 50만원 전표로 45,455원을 잡고 소진 33만원 계산서로 30,000원을 또 잡으면 15,455원을 과다공제하게 됩니다. <a href="#bizmoney">→ 4절·시각자료 6</a></p>
     </details>
     <details>
       <summary>인스타그램·페이스북 광고비는 왜 공제가 안 되나요?</summary>
-      <p>광고를 파는 곳이 국내 사업자가 아니라 간편사업자등록을 한 외국법인(Meta Platforms Ireland)이어서 세금계산서가 발행되지 않기 때문입니다. 국세청은 사전-2019-법령해석부가-0404에서 부가세가 포함된 영수증(신용카드매출전표등)을 받았더라도 세금계산서를 발급받지 않은 거래라 부가가치세법 제39조제1항제2호에 따라 공제할 수 없다고 답했습니다. 사업 경비로는 처리할 수 있지만 부가세 공제는 0원입니다.</p>
-    </details>
-    <details>
-      <summary>메타 광고 계정에 사업자등록번호를 넣으면 무엇이 달라지나요?</summary>
-      <p>메타가 광고비에 부가세를 붙이지 않습니다. 메타 도움말(대한민국 부가가치세 정보)은 판매 대상 국가가 대한민국이고 Meta Platforms Ireland에서 광고를 산 경우, 계정에 유효한 대한민국 VAT ID(사업자등록번호)가 없으면 현지 세율로 부가세가 부과되고, 번호를 넣으면 부과하지 않는다고 안내합니다. 세금계산서가 나오는 것이 아니라 애초에 붙는 세금이 없어지는 것이므로, 번호를 넣지 않아 낸 10%는 공제 없이 그대로 부담하게 됩니다.</p>
+      <p>광고를 파는 곳이 국내 사업자가 아니라 간편사업자등록을 한 외국법인(Meta Platforms Ireland)이어서 세금계산서가 발행되지 않기 때문입니다. 국세청은 사전-2019-법령해석부가-0404에서 부가세가 포함된 영수증(신용카드매출전표등)을 받았더라도 세금계산서를 발급받지 않은 거래라 부가가치세법 제39조제1항제2호에 따라 공제할 수 없다고 답했습니다. 사업 경비로는 처리할 수 있지만 부가세 공제는 0원입니다. <a href="#meta">→ 7절·시각자료 9·10</a></p>
     </details>
     <details>
       <summary>택배비는 어떤 증빙을 받아야 부가세를 돌려받나요?</summary>
-      <p>일반과세자인 택배사·대리점과 계약해 월 단위로 정산한다면 월 합계 세금계산서가 가장 깔끔합니다. 사업자 명의 카드로 결제했다면 부가세가 별도로 표시된 신용카드매출전표도 되고, 사업자번호로 발급받은 지출증빙용 현금영수증도 됩니다. 계좌이체만 하고 증빙을 받지 않으면 매입세액은 0원이고, 건당 3만원을 넘는 지출은 증빙불비 가산세 2%가 붙을 수 있습니다.</p>
+      <p>일반과세자인 택배사·대리점과 계약해 월 단위로 정산한다면 월 합계 세금계산서가 가장 깔끔합니다. 사업자 명의 카드로 결제했다면 부가세가 별도로 표시된 신용카드매출전표도 되고, 사업자번호로 발급받은 지출증빙용 현금영수증도 됩니다. 계좌이체만 하고 증빙을 받지 않으면 매입세액은 0원이고, 건당 3만원을 넘는 지출은 증빙불비 가산세 2%가 붙을 수 있습니다. <a href="#parcel">→ 8절·시각자료 12·13</a></p>
     </details>
     <details>
-      <summary>편의점 택배나 무인택배 카드결제도 공제되나요?</summary>
-      <p>결제한 가맹점의 과세유형에 따라 갈립니다. 부가가치세법 제46조제3항은 일반과세자로부터 받은, 부가세가 별도로 구분된 신용카드매출전표를 공제 대상으로 봅니다. 소매업은 제외 업종이 아니어서 일반과세자 가맹점의 전표는 공제될 수 있지만, 직전 연도 공급대가 4,800만원 미만인 간이과세자 가맹점은 영수증 발급 대상이라 카드로 결제해도 공제되지 않습니다.</p>
-    </details>
-    <details>
-      <summary>포장재를 다이소나 문구점에서 사도 공제되나요?</summary>
-      <p>상대가 일반과세자이고 부가세가 전표에 별도로 찍혀 있으면 사업용 신용카드로 결제한 금액의 부가세를 공제할 수 있습니다. 다만 사업용 카드로 등록되어 있어야 홈택스에 모이고, 신용카드매출전표등 수령명세서를 제출해야 합니다. 개인 카드로 사면 사업 경비로는 쓸 수 있어도 부가세 공제는 어렵고, 간이과세자인 작은 매장이면 카드전표여도 공제되지 않습니다.</p>
+      <summary>쿠팡 광고비는 정산금에서 빠지는데 세금계산서가 있나요?</summary>
+      <p>있습니다. 쿠팡광고 공식 안내는 광고비를 판매자 정산 금액에서 자동 차감하되 월별로 정산하고, 익월 영업일 기준 7일 이내에 세금계산서를 발행한다고 밝힙니다. 차감은 세금계산서 발행 3일 후부터 시작됩니다. 그래서 12월 광고비가 1월 정산금에서 빠져도 증빙이 없는 것이 아니고, 12월분 계산서를 매입세액으로 챙기면 됩니다. <a href="#coupang">→ 5절·시각자료 7</a></p>
     </details>
     <details>
       <summary>간이과세자는 이 비용들로 얼마나 돌려받나요?</summary>
-      <p>부가세를 그대로 돌려받는 구조가 아닙니다. 부가가치세법 제63조제3항에 따라 세금계산서등을 받은 공급대가의 0.5%를 납부세액에서 빼고, 공제액이 납부세액을 넘으면 초과분은 없는 것으로 봅니다. 12월 예시에서는 세금계산서 3건 990,000원의 0.5%인 4,950원으로, 일반과세자 105,000원의 1/21.2 수준입니다.</p>
+      <p>부가세를 그대로 돌려받는 구조가 아닙니다. 부가가치세법 제63조제3항에 따라 세금계산서등을 받은 공급대가의 0.5%를 납부세액에서 빼고, 공제액이 납부세액을 넘으면 초과분은 없는 것으로 봅니다. 12월 예시에서는 세금계산서 3건 990,000원의 0.5%인 4,950원으로, 일반과세자 105,000원의 1/21.2 수준입니다. <a href="#type">→ 10절·시각자료 16·17</a></p>
     </details>
+    <p class="small" style="margin-top:14px">이 글은 법률·세무 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-18에 확인한 공개 법령·국세청·공식 도움말을 정리한 것이고, 모든 금액은 가상 값입니다. 신고 전 홈택스 매입자료와 세무대리인에게 내 사업장 숫자로 확인하세요.</p>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
-      <li>부가가치세법 제38조(공제하는 매입세액): <a href="https://www.law.go.kr/lsLinkProc.do?joNo=003800000&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=10" rel="nofollow noopener" target="_blank">국가법령정보센터</a></li>
+    <details class="srcbox"><summary>근거 법령·공개 자료 보기 (2026-12-18 확인)</summary>
+<ul class="small">
+      <li>부가가치세법(시행 2026-01-02, 법률 제21065호) 제38조(공제하는 매입세액): <a href="https://www.law.go.kr/lsLinkProc.do?joNo=003800000&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=10" rel="nofollow noopener" target="_blank">국가법령정보센터</a></li>
       <li>부가가치세법 제39조(공제하지 아니하는 매입세액): <a href="https://www.law.go.kr/lsLinkProc.do?efYd=20261104&amp;joNo=003900&amp;lsClsCd=L&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">국가법령정보센터</a></li>
       <li>부가가치세법 제46조(신용카드 등의 사용에 따른 세액공제 등)·제33조(세금계산서 발급의무의 면제 등): <a href="https://www.law.go.kr/LSW/lsPdfPrint.do?ancYnChk=0&amp;bylChaChk=N&amp;efGubun=Y&amp;efYd=20260102&amp;joAllCheck=Y&amp;joEfOutPutYn=on&amp;lsiSeq=276117&amp;mokChaChk=N" rel="nofollow noopener" target="_blank">부가가치세법 전문</a></li>
-      <li>부가가치세법 시행령 제88조(신용카드 등의 사용에 따른 세액공제 등 — “대통령령으로 정하는 사업자”의 제외 업종): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=008800&amp;lsClsCd=L&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" rel="nofollow noopener" target="_blank">국가법령정보센터</a></li>
+      <li>부가가치세법 시행령(시행 2026-04-01, 대통령령 제36133호) 제88조(신용카드 등의 사용에 따른 세액공제 등 — “대통령령으로 정하는 사업자”의 제외 업종): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=008800&amp;lsClsCd=L&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" rel="nofollow noopener" target="_blank">국가법령정보센터</a></li>
       <li>부가가치세법 제36조(영수증 등)·제36조의2(간이과세자의 영수증 발급 적용기간): <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032458829" rel="nofollow noopener" target="_blank">국가법령정보센터</a></li>
       <li>부가가치세법 시행령 제73조(영수증 등 — 소매업의 세금계산서 발급 요구, 간이과세자 적용 제외): <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1027281375" rel="nofollow noopener" target="_blank">국가법령정보센터</a></li>
       <li>부가가치세법 제63조(간이과세자의 과세표준과 세액 — 0.5%·납부세액 한도): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&amp;joNo=006300000&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">국가법령정보센터</a></li>
@@ -761,6 +780,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       <li>참고(2차) — 페이스북 광고비 세금계산서 미발급·비용 처리, 국내 대행사 경유 시 공제: <a href="https://m.blog.naver.com/taxbaegr/222413878146" rel="nofollow noopener" target="_blank">배상우 세무사 2021-07-05</a></li>
       <li>참고(2차) — 택배비·포장재의 적격증빙과 3만원 기준, 간이과세자 카드전표 공제 제외: <a href="https://dameuntax.kr/qa/ec-118/" rel="nofollow noopener" target="_blank">담은세무회계(기준일 2026-11-05)</a></li>
     </ul>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -779,7 +799,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
