@@ -31,13 +31,16 @@
 header.hero h1{text-wrap:balance}
 br.m{display:none}
 @media(max-width:640px){br.m{display:inline}}
-/* 표 머리글 숫자 열도 줄바꿈 허용 — 넓은 화면에서 머리글 때문에 표가 가로로 넘치지 않게 */
-.tablewrap table.compact th.num,.tablewrap table.tiny th.num{white-space:normal}
 /* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
 .toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
 table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
@@ -47,12 +50,99 @@ pre{white-space:pre-wrap;word-break:break-word}
 /* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
 @media screen and (max-width:640px){
   .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
-  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:keep-all;overflow-wrap:anywhere}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
   .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
-  .tablewrap table.tiny td.num,.tablewrap table.tiny th.num{white-space:normal}
-  .tablewrap table.tiny{font-size:10.5px;table-layout:fixed}
-  .tablewrap table.tiny th,.tablewrap table.tiny td{padding:5px 3px;word-break:keep-all;overflow-wrap:anywhere}
 }
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 이 글의 7열 compact 표는 넓은 화면에서도 폭 안에 맞춘다 */
+.tablewrap table.fit{table-layout:fixed;font-size:12px}
+.tablewrap table.fit th,.tablewrap table.fit td{padding:7px 6px;word-break:break-word}
+.tablewrap table.fit td.num,.tablewrap table.fit th.num{white-space:normal}
 </style>
 <script type="application/ld+json">
 {
@@ -91,7 +181,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "연말정산 때 사업소득도 합산되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아니요. 연말정산은 회사가 근로소득만으로 하는 정산입니다. 소득세법 제137조 제1항은 ‘근로소득금액에 종합소득공제를 적용하여 종합소득과세표준을 계산’하도록 정하고, 사업소득을 더하는 절차가 없습니다. 사업소득(3.3% 원천징수 인적용역 포함)은 다음 해 5월 종합소득세 확정신고에서 근로소득과 합산합니다(제70조 제1항)."
+            "text": "아니요. 연말정산은 회사가 근로소득만으로 하는 정산입니다. 소득세법 §137①은 '근로소득금액에 종합소득공제를 적용하여 종합소득과세표준을 계산'하도록 정하고 사업소득을 더하는 절차가 없습니다. 사업소득(3.3% 인적용역 포함)은 다음 해 5월 확정신고에서 근로소득과 합산합니다(§70①)."
           }
         },
         {
@@ -99,23 +189,15 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "3.3% 떼고 받았는데 5월에도 신고해야 하나요? 환급도 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네, 신고 대상입니다. 3.3%는 소득세 3%(소득세법 제129조 제1항 제3호)와 개인지방소득세 0.3%(지방세법 제103조의13 제1항)를 합한 미리 낸 세금입니다. 5월에 경비율·공제를 반영해 다시 계산한 세금에서 이 3.3%와 연말정산 세액을 기납부세액으로 빼고 차액을 냅니다. 원천징수세액이 실제 세액보다 많으면 차액을 환급받으며, 기한 안에 신고해야 지급됩니다."
+            "text": "네, 신고 대상입니다. 3.3%는 소득세 3%(§129①3호)와 개인지방소득세 0.3%(지방세법 §103조의13①)를 합한 미리 낸 세금입니다. 5월에 경비율·공제를 반영해 다시 계산한 세금에서 이 3.3%와 연말정산 세액을 기납부세액으로 빼고 차액을 냅니다. 원천징수세액이 실제 세액보다 많으면 환급받으며, 기한 안에 신고해야 지급됩니다."
           }
         },
         {
           "@type": "Question",
-          "name": "근로소득만 있으면 5월 신고를 안 해도 되나요?",
+          "name": "근로소득만 있으면 5월 신고를 안 해도 되나요? 언제까지 신고·납부하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 근로소득만 있는 자는 확정신고를 하지 않아도 됩니다(소득세법 제73조 제1항 제1호). 다만 2곳 이상 직장에서 받고 주된 근무지의 합산 연말정산을 하지 않았거나, 사업소득·연금소득·기타소득(기타소득금액 연 300만 원 초과)이 있으면 신고해야 합니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "언제까지 신고·납부하나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "다음 해 5월 1일부터 5월 31일까지입니다(소득세법 제70조 제1항). 2026년 귀속은 2027-05-31(월)이고, 성실신고확인서 제출 대상자는 2027-06-30까지입니다. 5월 31일이 토요일·일요일·공휴일이면 다음 날로 넘어갑니다(국세기본법 제5조). 2025년 귀속은 5월 31일이 일요일이어 2026-06-01(월)까지였습니다."
+            "text": "근로소득만 있는 자는 확정신고를 하지 않아도 됩니다(§73①1호). 다만 2곳 이상 직장에서 받고 주된 근무지 합산 연말정산을 하지 않았거나 사업소득·연금소득·기타소득(기타소득금액 연 300만 원 초과)이 있으면 신고해야 합니다. 기한은 다음 해 5월 1~31일(§70①)로 2026년 귀속은 2027-05-31(월), 성실신고확인서 제출 대상자는 2027-06-30(수)까지입니다(2025년 귀속은 2026-06-01(월)까지)."
           }
         },
         {
@@ -123,15 +205,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "5월에 얼마나 더 내나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "① 근로소득금액 + 사업소득금액(+ 기타 소득) ② 종합소득공제 차감 → 과세표준 ③ 과세표준 × 기본세율(6~45%) − 세액공제 ④ − 기납부세액(연말정산 근로소득세 + 3.3% 원천징수 + 중간예납) 순서입니다. 예를 들어 총급여 5,000만 원·사업소득금액 500만 원(수입 1,000만 원, 경비 50% 가정)이면 추가 소득세 약 45만 원 + 지방소득세 4만 5,000원입니다(가상 검산)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "연말정산에서 낸 세금은 어떻게 되나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "5월 종합소득세 신고에서 기납부세액으로 차감합니다(소득세법 제76조 제3항 제4호). 홈택스 종합소득세 신고의 ‘근로소득 불러오기’로 연말정산 자료를 불러오면 급여·원천징수·공제 내역이 채워집니다."
+            "text": "① 근로소득금액 + 사업소득금액(+ 기타 소득) ② 종합소득공제 차감 → 과세표준 ③ 과세표준 × 기본세율(6~45%) − 세액공제 ④ − 기납부세액(연말정산 근로소득세 + 3.3% 원천징수 + 중간예납) 순서입니다. 예: 총급여 5,000만 원·사업소득금액 500만 원(수입 1,000만 원·경비 50% 가정)이면 추가 소득세 약 45만 원 + 지방소득세 4만 5,000원(가상 검산)."
           }
         },
         {
@@ -139,63 +213,15 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "신고하지 않으면 가산세가 얼마인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "무신고가산세는 무신고납부세액의 20%(부정행위 40%)입니다(국세기본법 제47조의2 제1항). 과소신고는 10%(제47조의3), 납부지연가산세는 일 0.022%(제47조의4, 시행령 제27조의4)입니다. 고지 후 지정납부기한을 넘기면 3% + 월 0.67%가 더해집니다."
+            "text": "무신고가산세는 무신고납부세액의 20%(부정행위 40%, 역외거래 60%)입니다(국세기본법 §47조의2①). 과소신고는 10%(§47조의3), 납부지연가산세는 일 0.022%(§47조의4, 시행령 §27조의4)입니다. 고지 후 지정납부기한을 넘기면 3% + 월 0.67%가 더해집니다. 돌려받을 세금이 있어도 기한 안에 신고하지 않으면 지급되지 않습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "건강보험료는 얼마나 오르나요?",
+          "name": "건강보험료는 얼마나 오르나요? 언제부터 붙나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "직장가입자의 연간 보수 외 소득이 2,000만 원을 초과하면 (연간 보수 외 소득 − 2,000만 원) ÷ 12 × 소득평가율 × 7.19%를 직장가입자 본인이 전액 부담합니다(국민건강보험법 제71조, 시행령 제41조·제44조, 시행규칙 제44조). 사업소득은 100% 반영하고, 2027년 장기요양보험료율 0.9994%(건강보험료의 13.90%)가 붙습니다. 연 2,500만 원이면 월 34,110원(가상, 2027년 요율)입니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "건보료는 언제부터 붙나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "보수 외 소득 자료는 1~10월분에는 전전년도, 11~12월분에는 전년도 소득을 반영합니다(시행령 제41조 제3항). 2026년 귀속 부업 소득은 2027년 5월 신고를 거쳐 2027년 11월분부터 2028년 10월분에 반영됩니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "11월에 미리 내는 중간예납은 뭔가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "직전 과세기간 종합소득세 납부세액(중간예납기준액)의 1/2을 11월 30일까지 미리 내는 제도입니다(소득세법 제65조 제1항). 국세청이 11월 1~15일에 고지하며, 직전 연도 납부세액 100만 원 이상자 등 일부가 대상입니다. 중간예납은 다음 해 5월 신고에서 기납부세액으로 차감됩니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "2곳 이상 직장이면 연말정산은 어떻게 하나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "주된 근무지와 종된 근무지를 정해, 종된 근무지의 근로소득 원천징수영수증을 다음 해 2월분 급여를 받기 전에 주된 근무지에 제출하면 주된 근무지가 합산해 연말정산합니다(소득세법 제137조의2 제1항). 합산하지 않았다면 5월에 모든 근로소득을 합산해 신고합니다(제73조 제2항)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "보험설계사·방문판매원은 어떻게 다른가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "보험모집인·방문판매원·계약배달판매원이 받는 사업소득은 간편장부대상자(직전연도 수입 7,500만 원 미만 등 업종별 기준, 시행령 제208조 제5항)이면 회사가 연말정산을 합니다(소득세법 제144조의2, 시행령 제137조). 이 사업소득만 있고 다른 소득이 없으면 5월 신고를 생략할 수 있지만, 근로소득 등 다른 소득이 있으면 5월에 합산 신고해야 합니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "회사에 부업 소득이 알려지나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "연말정산은 회사가 근로소득만 정산하는 절차이고, 회사가 사업소득을 합산 신고하는 구조는 아닙니다. 다만 국세청은 3.3% 원천징수·지급명세 자료로 소득을 확인할 수 있고, 5월 미신고는 경정·고지로 이어질 수 있으며, 건강보험공단은 종합소득 자료로 보수 외 소득월액보험료를 고지합니다. ‘들키지 않는다’를 전제로 판단하지 마세요."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "이 글은 세무 자문인가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "아닙니다. 2026-12-19에 확인한 공개 법령·국세청·국민건강보험공단 안내를 정리한 것이고, 모든 급여·사업소득·건보료 예시는 가상입니다. 신고 대상과 세액은 본인 소득 기준으로 국세상담센터(126)·관할 세무서·세무대리인에게 확인하세요."
+            "text": "직장가입자의 연간 보수 외 소득이 2,000만 원을 초과하면 (연간 보수 외 소득 − 2,000만 원) ÷ 12 × 소득평가율 × 7.19%를 본인이 전액 부담합니다(국민건강보험법 §71①, 시행령 §41·§44, 시행규칙 §44). 사업소득은 100% 반영하고, 2027년 장기요양 0.9994%(건강보험료의 13.90%)가 붙습니다. 연 2,500만 원이면 월 34,110원(가상, 2027년 요율). 보수 외 소득은 1~10월분에 전전년도, 11~12월분에 전년도 소득을 반영하므로(시행령 §41③) 2026년 귀속 부업 소득은 2027년 11월분부터 2028년 10월분에 반영됩니다."
           }
         }
       ]
@@ -241,19 +267,21 @@ pre{white-space:pre-wrap;word-break:break-word}
   </div>
 </nav>
 
+
 <header class="hero">
   <div class="wrap">
     <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>직장인 투잡 연말정산 vs 종합소득세</div>
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 직장인 겸업 셀러 세금</div>
     <h1>직장인 셀러는 연말정산과 5월 종합소득세를<br class="m"> 두 번 합니다 — 사업소득이 합쳐지는 자리</h1>
     <p class="lead">
-      회사 다니면서 스마트스토어·오픈마켓 부업을 시작하면 세금 정산이 <b>두 번</b>으로 늘어납니다. <b>연말정산</b>은 회사가 <b>근로소득만</b> 가지고 하는 정산입니다. 소득세법은 연말정산 때 “근로소득자의 해당 과세기간 <b>근로소득금액</b>에 … 종합소득공제를 적용하여 종합소득과세표준을 계산”하도록 정하고 있습니다(제137조 제1항). 그래서 부업에서 받은 <b>사업소득</b>이나 계약 3.3%를 떼고 받은 <b>프리랜서 인적용역 소득</b>은 연말정산에 합산되지 않습니다. 대신 그 다음 해 <b>5월 1일부터 5월 31일까지</b> 종합소득세 확정신고에서 <b>근로소득과 사업소득을 합산</b>해 신고합니다(소득세법 제70조 제1항). 이때 연말정산에서 이미 낸 근로소득세는 <b>기납부세액</b>으로 빼고, 사업소득을 받을 때 3.3%를 떼여 나간 세금도 기납부세액으로 뺍니다. <b>3.3%는 세금을 다 낸 것이 아니라 미리 낸 것</b>입니다. 5월에 신고하지 않으면 무신고가산세 <b>20%</b>(부정행위 40%)가 붙고, 늦게 낼수록 하루 <b>0.022%</b>의 납부지연가산세가 붙습니다. 그리고 세금과 별개로, 부업 소득이 커지면 <b>건강보험료</b>도 붙습니다 — 직장가입자의 보수 외 소득이 <b>연 2,000만 원을 초과</b>하면 그 초과분에 대해 <b>(초과분 ÷ 12) × 소득평가율 × 7.19%</b>를 직장가입자 본인이 전액 냅니다.
+      회사 다니며 스마트스토어·오픈마켓 부업을 하면 세금 정산이 두 번입니다. 연말정산은 <b>근로소득만</b>(소득세법 §137①), 사업소득과 3.3% 인적용역 소득은 다음 해 <b>5월 1~31일 확정신고</b>에서 합산합니다(§70①).
+    </p>
+    <p class="lead">
+      3.3%는 미리 낸 세금이고 연말정산에서 낸 근로소득세도 기납부세액으로 뺍니다. 5월에 신고하지 않으면 무신고 20%(부정 40%)와 하루 0.022% 납부지연가산세가 붙고, 부업 소득이 커지면 연 2,000만 원 초과분에 건강보험료도 붙습니다.
     </p>
     <div class="meta">
-      <span>✓ 소득세법 §47 · §50 · §55 · §65 · §70 · §73 · §76 · §77 · §129 · §137 · §137의2 · §144조의2, 시행령 §137 · §140 · §184 · §208, 국세기본법 §47조의2~4, 국민건강보험법 §71 · §73 · §76, 시행령 §41 · §44, 시행규칙 §44 2026-12-19 확인</span>
-      <span>✓ 연말정산: 다음 해 2월분 급여 지급 시(§137①) · 5월 확정신고: 5월 1일~31일 → 2026년 귀속은 2027-05-31(월)</span>
-      <span>✓ 3.3% = 소득세 3%(§129①3) + 개인지방소득세 0.3%(지방세법 §103조의13) · 5월에 정산</span>
-      <span>✓ 무신고 20%·부정 40%·과소 10%·납부지연 일 0.022% · 2027년 건보료율 7.19%·장기요양 0.9994% · 읽는 데 약 16분</span>
+      <span>✓ 소득세법 §47 · §50 · §55 · §65 · §70 · §73 · §76 · §77 · §129 · §137 · §137의2 · §144조의2, 시행령 §137 · §140 · §184 · §208, 국세기본법 §47조의2~4, 국민건강보험법 §71 · §73 · §76, 시행령 §41 · §44, 시행규칙 §44 — 2026-12-19 확인</span>
+      <span>✓ 연말정산: 다음 해 2월분 급여 지급 시(§137①) · 5월 확정신고: 5월 1일~31일 → 2026년 귀속 2027-05-31(월) · 3.3% = 소득세 3%(§129①3) + 개인지방소득세 0.3%(지방세법 §103조의13) · 무신고 20% · 부정 40% · 과소 10% · 납부지연 일 0.022% · 2027년 건보료율 7.19% · 장기요양 0.9994% · 읽는 데 약 5분</span>
     </div>
   </div>
 </header>
@@ -269,313 +297,416 @@ pre{white-space:pre-wrap;word-break:break-word}
     </div>
 
     <p class="lead-in">
-      기준은 2026-12-19에 직접 열어 확인한 <b>소득세법</b>(제47조·제50조·제55조·제65조·제70조·제73조·제76조·제77조·제129조·제137조·제137조의2·제144조의2), <b>소득세법 시행령</b>(제137조·제140조·제184조·제208조), <b>국세기본법</b>(제47조의2~제47조의4)과 시행령, <b>지방세법</b>(제103조의13), <b>국민건강보험법</b>(제71조·제73조·제76조)과 <b>시행령</b>(제41조·제44조)·<b>시행규칙</b>(제44조), 국세청 「종합소득세 개요」·「모두채움 신고 안내」·「세율」·「근로소득금액」·「사업소득 연말정산」·「연말정산 종합 안내」, 보건복지부 2027년도 보험료율 결정(건강보험 7.19% 동결·장기요양 0.9994%), 국민건강보험공단 「2026년도 보험료율 인상 안내」·「직장가입자 보수 외 소득월액보험료」입니다. 아래 급여·사업소득·건보료는 설명을 위한 <b>가상 값</b>입니다. 이 글은 법률·세무 자문이 아니고, 신고서 작성을 대신하지 않습니다.
+      기준은 2026-12-19에 확인한 소득세법·시행령, 국세기본법·시행령, 지방세법, 국민건강보험법·시행령·시행규칙, 국세청·국민건강보험공단·보건복지부 안내입니다. 급여·사업소득·건보료는 가상 값이고 법률·세무 자문이 아닙니다. 신고서 작성을 대신 처리하지 않으며, 자세한 근거는 아래 '확인한 공개 자료'에 있습니다.
     </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 직장인 셀러, 두 번 정산하는 숫자 4개</div>
+      <div class="vgrid v4">
+        <div class="vcard ok"><span class="badge">① 2월 — 연말정산</span><div class="vv">2월</div><div class="vs">다음 해 2월분 급여 지급 시(§137①) · 근로소득만 정산</div></div>
+        <div class="vcard warnc"><span class="badge">② 5월 1~31일 — 5월 종합소득세 확정신고</span><div class="vv">5월 1~31일</div><div class="vs">2026년 귀속 2027-05-31(월) · 근로소득 + 사업소득 합산</div></div>
+        <div class="vcard"><span class="badge">③ 3.3% — 미리 낸 세금</span><div class="vv">3.3%</div><div class="vs">소득세 3% + 개인지방소득세 0.3%</div></div>
+        <div class="vcard"><span class="badge">④ 보수 외 소득 건보료 기준</span><div class="vv">2,000만 원</div><div class="vs">초과분 ÷ 12 × 소득평가율(사업 100%·근로·연금 50%) × 7.19%, 2027년 11월분부터 반영</div></div>
+      </div>
+      <p class="cap">가상: 총급여 5,000만 원 + 부업 사업소득금액 500만 원(수입 1,000만 원·경비 50%) → 5월 추가 495,000원(6절 검산)</p>
+    </div>
 
     <div class="tip">
       <b>결론 3줄</b>
       <ul class="three">
-        <li>① <strong>연말정산은 근로소득만 정산하고, 사업소득은 5월에 합산합니다.</strong> 회사(원천징수의무자)는 연말정산에서 근로소득금액에 종합소득공제를 적용해 세액을 계산합니다(소득세법 제137조 제1항). 사업소득(3.3%를 떼는 인적용역 소득 포함)은 연말정산에 넣지 않고, 다음 해 <strong>5월 1일~5월 31일</strong> 종합소득세 확정신고에서 근로소득과 합산해 신고한 뒤, 연말정산에서 낸 근로소득세와 3.3% 원천징수세액을 <strong>기납부세액으로 차감</strong>합니다. 근로소득만 있는 사람은 확정신고를 하지 않아도 되지만(제73조 제1항 제1호), <strong>사업소득이 하나라도 있으면 5월 신고는 필수</strong>입니다.</li>
-        <li>② <strong>3.3%는 “다 낸 세금”이 아니라 “미리 낸 세금”입니다.</strong> 3.3%는 원천징수대상 사업소득에 대한 <strong>소득세 3%</strong>(제129조 제1항 제3호)와 그 10%인 <strong>개인지방소득세 0.3%</strong>(지방세법 제103조의13 제1항)를 합한 값입니다. 5월에 장부·경비율로 필요경비를 반영해 다시 계산하면 더 낼 수도, 돌려받을 수도 있습니다. 기한 안에 신고하지 않으면 더 낼 세금에는 <strong>무신고가산세 20%</strong>(부정행위 40%)·<strong>과소신고 10%</strong>·<strong>납부지연 일 0.022%</strong>가 붙고, 돌려받을 세금은 지급되지 않습니다.</li>
-        <li>③ <strong>세금과 별개로 건강보험료도 봐야 합니다.</strong> 직장가입자의 연간 <strong>보수 외 소득</strong>(이자·배당·사업·근로·연금·기타, 비과세 제외)이 <strong>2,000만 원을 초과</strong>하면 (초과분 ÷ 12) × 소득평가율(사업소득 100%, 근로·연금 50%) × <strong>7.19%</strong>의 보수 외 소득월액보험료를 <strong>직장가입자 본인이 전액</strong> 부담합니다(국민건강보험법 제71조 제1항·제76조 제2항, 시행령 제41조·제44조, 시행규칙 제44조). 2027년 요율은 건강보험 7.19% 동결·장기요양 0.9994%(13.90%)이고, 2026년 귀속 소득은 <strong>2027년 11월분부터 2028년 10월분까지</strong>의 고지에 반영됩니다(시행령 제41조 제3항).</li>
+        <li>① 연말정산은 근로소득만 정산하고, 사업소득은 5월에 합산합니다. 사업소득(3.3% 인적용역 포함)은 다음 해 5월 1~31일 확정신고에서 합산하고, 연말정산에서 낸 근로소득세와 3.3% 원천징수세액은 기납부세액으로 뺍니다(소득세법 §137①·§70①). 사업소득이 하나라도 있으면 5월 신고는 필수입니다(근로소득만 있으면 면제, §73①1호).</li>
+        <li>② 3.3%는 '다 낸 세금'이 아니라 '미리 낸 세금'입니다 — 소득세 3%(§129①3호) + 개인지방소득세 0.3%(지방세법 §103조의13①). 5월에 필요경비를 반영해 다시 계산하면 더 낼 수도, 돌려받을 수도 있습니다. 기한 안에 신고하지 않으면 무신고 20%(부정 40%)·과소 10%·납부지연 일 0.022%가 붙고, 돌려받을 세금은 지급되지 않습니다.</li>
+        <li>③ 직장가입자의 연간 보수 외 소득이 2,000만 원을 초과하면 (초과분 ÷ 12) × 소득평가율(사업 100%, 근로·연금 50%) × 7.19%를 본인이 전액 부담합니다(국민건강보험법 §71①·§76②). 2027년 요율은 건보 7.19% 동결·장기요양 0.9994%이고, 2026년 귀속 소득은 2027년 11월분부터 2028년 10월분까지 반영됩니다(시행령 §41③).</li>
       </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#diff">1. 연말정산과 5월 신고, 무엇이 다른가 — 두 번 하는 이유</a></li>
-      <li><a href="#yearend">2. 연말정산은 근로소득만 정산한다 — 조문이 정한 범위</a></li>
-      <li><a href="#income">3. 5월에 합산되는 소득 — 사업소득·3.3% 인적용역·기타소득</a></li>
-      <li><a href="#withholding">4. 3.3% 원천징수의 구조 — 3% + 0.3%, 미리 낸 세금이다</a></li>
-      <li><a href="#deadline">5. 5월 종합소득세 신고 대상과 기한 — 2027-05-31(월), 예외 3가지</a></li>
-      <li><a href="#calc">6. 5월에 얼마 더 내나 — 합산 계산 구조와 기납부세액</a></li>
-      <li><a href="#example">7. 3.3%를 뗐는데 왜 더 내나 — 가상 검산 3가지</a></li>
-      <li><a href="#penalty">8. 신고하지 않으면 — 무신고 20%·과소 10%·납부지연 일 0.022%</a></li>
-      <li><a href="#installment">9. 낼 돈이 크면 — 분할납부(2개월)와 납부기한 연장</a></li>
-      <li><a href="#health">10. 건강보험료 — 보수외소득 연 2,000만 원 초과분에 7.19%</a></li>
-      <li><a href="#timing">11. 2026년 귀속 소득은 언제 건보료로 돌아오나 — 2027년 11월</a></li>
-      <li><a href="#midyear">12. 중간예납 — 11월에 미리 내는 경우와 아닌 경우</a></li>
-      <li><a href="#special">13. 연말정산 사업소득 특례 — 보험설계사·방문판매원</a></li>
-      <li><a href="#company">14. 회사에 알려지나 — 연말정산·건보·국세청 자료의 흐름</a></li>
-      <li><a href="#mistakes">15. 가장 많이 틀리는 7가지</a></li>
-      <li><a href="#calendar">16. 오늘 확인 — 2027년 1월~11월 달력</a></li>
-      <li><a href="#free">17. 오늘 10분 — 무료 도구와 유료 세팅</a></li>
-      <li><a href="#faq">18. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#diff">1 두 번 정산</a></li>
+      <li><a href="#yearend">2 연말정산=근로소득만</a></li>
+      <li><a href="#income">3 5월 합산 소득</a></li>
+      <li><a href="#withholding">4 3.3% 구조</a></li>
+      <li><a href="#deadline">5 신고 대상·기한</a></li>
+      <li><a href="#calc">6 계산 구조·가상 검산</a></li>
+      <li><a href="#penalty">7 가산세·분할납부</a></li>
+      <li><a href="#health">8 건강보험료</a></li>
+      <li><a href="#midyear">9 중간예납·특례</a></li>
+      <li><a href="#company">10 회사에 알려지나</a></li>
+      <li><a href="#mistakes">11 많이 틀리는 7가지</a></li>
+      <li><a href="#calendar">12 오늘 확인 달력</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#source">근거 자료</a></li>
     </ul>
-
 
     <h2 id="diff">1. 연말정산과 5월 신고, 무엇이 다른가 — 두 번 하는 이유</h2>
-    <p>직장인 겸업 셀러가 매년 만나는 정산은 두 개이고, <b>정산하는 소득과 시기·주체가 다릅니다</b>.</p>
-    <div class="tablewrap">
-      <table class="compact">
-        <colgroup><col style="width:16%"><col style="width:34%"><col style="width:50%"></colgroup>
-        <thead><tr><th>구분</th><th>연말정산</th><th>5월 종합소득세 확정신고</th></tr></thead>
-        <tbody>
-          <tr><td>무엇을 정산하나</td><td><b>근로소득만</b></td><td><b>종합소득 전체</b> — 근로소득 + 사업소득(+ 이자·배당·연금·기타)</td></tr>
-          <tr><td>근거</td><td>소득세법 제137조 제1항</td><td>소득세법 제70조 제1항</td></tr>
-          <tr><td>누가 하나</td><td>회사(원천징수의무자)가 급여에서 원천징수·환급</td><td>본인이 홈택스·세무서에 신고</td></tr>
-          <tr><td>언제</td><td>해당 과세기간의 <b>다음 연도 2월분 급여</b> 지급 시(2월분 급여가 없으면 2월 말일, 제137조 제1항)</td><td>다음 연도 <b>5월 1일~5월 31일</b></td></tr>
-          <tr><td>사업소득</td><td><b>합산하지 않음</b></td><td><b>근로소득과 합산</b></td></tr>
-          <tr><td>이미 낸 세금</td><td>월급에서 뗀 근로소득세를 정산</td><td>연말정산으로 낸 세액은 <b>기납부세액으로 차감</b></td></tr>
-        </tbody>
-      </table>
+    <p>직장인 겸업 셀러가 매년 만나는 정산은 두 개이고, 정산하는 소득·시기·주체가 다릅니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 연말정산 vs 5월 종합소득세 확정신고</div>
+      <div class="tablewrap">
+        <table class="compact">
+          <thead><tr><th>구분</th><th>연말정산</th><th>5월 종합소득세 확정신고</th></tr></thead>
+          <tbody>
+            <tr><td>무엇을 정산하나</td><td>근로소득만</td><td>종합소득 전체 — 근로소득 + 사업소득(+ 이자·배당·연금·기타)</td></tr>
+            <tr><td>근거</td><td>소득세법 §137①</td><td>§70①</td></tr>
+            <tr><td>누가 하나</td><td>회사(원천징수의무자)가 급여에서 원천징수·환급</td><td>본인이 홈택스·세무서에 신고</td></tr>
+            <tr><td>언제</td><td>해당 과세기간의 다음 연도 2월분 급여 지급 시(2월분 급여가 없으면 2월 말일, §137①)</td><td>다음 연도 5월 1일~5월 31일</td></tr>
+            <tr><td><b>사업소득</b></td><td><b>합산하지 않음</b></td><td><b>근로소득과 합산</b></td></tr>
+            <tr><td>이미 낸 세금</td><td>월급에서 뗀 근로소득세를 정산</td><td>연말정산으로 낸 세액은 기납부세액으로 차감</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>연말정산은 회사가 급여명세에서 미리 뗀 근로소득세(간이세액표)를 1년 치 계산으로 다시 맞추는 절차입니다. 회사는 근로자에게 사업소득이 있는지 조회해서 합산하는 절차를 밟지 않습니다. 조문도 연말정산의 과세표준을 <b>“근로소득금액에 … 종합소득공제를 적용하여”</b> 계산하도록 정하고 있습니다(제137조 제1항 제1호). 그래서 5월에 종합소득세 신고를 하지 않으면 사업소득에 대한 세금은 <b>아예 신고되지 않은 상태</b>로 남습니다.</p>
+    <p>연말정산은 회사가 급여명세에서 미리 뗀 근로소득세(간이세액표)를 1년 치 계산으로 다시 맞추는 절차입니다. 회사가 근로자의 사업소득을 조회해 합산하는 절차는 없습니다. 조문도 연말정산 과세표준을 "근로소득금액에 … 종합소득공제를 적용하여" 계산하도록 정합니다(§137①1호). 5월에 신고하지 않으면 사업소득 세금은 아예 신고되지 않은 상태로 남습니다.</p>
 
-    <h2 id="yearend">2. 연말정산은 근로소득만 정산한다 — 조문이 정한 범위</h2>
-    <p>소득세법 제137조 제1항은 원천징수의무자가 다음 순서로 연말정산 세액을 계산한다고 정합니다.</p>
-    <ol>
-      <li><b>근로소득금액</b>(총급여 − 근로소득공제)에 근로소득자가 신고한 내용에 따라 <b>종합소득공제</b>를 적용해 종합소득과세표준을 계산</li>
-      <li>그 과세표준에 <b>기본세율</b>을 적용해 종합소득산출세액을 계산</li>
-      <li>산출세액에서 해당 과세기간에 <b>월급에서 원천징수한 근로소득세</b>, 외국납부세액공제, <b>근로소득세액공제</b>, 자녀세액공제, 연금계좌세액공제, 특별세액공제를 공제</li>
-    </ol>
-    <p>여기에 사업소득을 더하는 대목이 없습니다. 국세청도 「연말정산 종합 안내」에서 소득 종류를 이렇게 가릅니다 — 근로소득은 고용관계에 따라 근로를 제공하고 받는 대가로 <b>간이세액표에 따라 원천징수</b>, 사업소득은 고용관계 없이 독립된 자격으로 계속적으로 용역을 제공하고 받는 대가로 <b>수입금액의 3%를 원천징수</b>, 기타소득은 일시적으로 용역을 제공하고 받는 대가로 <b>기타소득금액의 20%를 원천징수</b>합니다.</p>
-    <ul>
-      <li><b>근로소득공제</b>(제47조): 총급여 500만 원 이하 70%, 500만~1,500만 원 350만 원 + 초과분 40%, 1,500만~4,500만 원 750만 원 + 초과분 15%, 4,500만~1억 원 1,200만 원 + 초과분 5%, 1억 원 초과 1,475만 원 + 초과분 2%, <b>한도 2,000만 원</b>.</li>
-      <li><b>기본공제</b>(제50조): 본인·배우자·부양가족 등 1명당 연 <b>150만 원</b>.</li>
-      <li><b>기본세율</b>(제55조): 과세표준 1,400만 원 이하 6%부터 10억 원 초과 45%까지 8구간(누진공제 0·126만·576만·1,544만·1,994만·2,594만·3,594만·6,594만 원). 2026년 귀속(2027년 5월 신고)도 같은 표입니다.</li>
-    </ul>
+    <h2 id="yearend">2. 연말정산은 근로소득만 정산합니다 — 조문이 정한 범위</h2>
+    <p>소득세법 §137①은 원천징수의무자가 다음 순서로 연말정산 세액을 계산한다고 정합니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 연말정산 세액 계산 순서(§137①)</div>
+      <div class="stepsx s3">
+        <div class="stepx"><span class="no">1</span><b>과세표준</b>근로소득금액(총급여 − 근로소득공제)에 근로소득자가 신고한 내용에 따라 종합소득공제를 적용해 종합소득과세표준 계산</div>
+        <div class="stepx"><span class="no">2</span><b>산출세액</b>그 과세표준에 기본세율을 적용해 종합소득산출세액 계산</div>
+        <div class="stepx"><span class="no">3</span><b>공제</b>산출세액에서 해당 과세기간에 월급에서 원천징수한 근로소득세, 외국납부세액공제, 근로소득세액공제, 자녀세액공제, 연금계좌세액공제, 특별세액공제를 공제</div>
+      </div>
+      <p class="cap">여기에 사업소득을 더하는 대목이 없습니다</p>
+      <ul class="chips">
+        <li><b>근로소득</b> — 고용관계에 따라 근로를 제공하고 받는 대가, 간이세액표에 따라 원천징수</li>
+        <li><b>사업소득</b> — 고용관계 없이 독립된 자격으로 계속적으로 용역을 제공하고 받는 대가, 수입금액의 3% 원천징수</li>
+        <li><b>기타소득</b> — 일시적으로 용역을 제공하고 받는 대가, 기타소득금액의 20% 원천징수</li>
+      </ul>
+      <p class="cap">소득 구분: 국세청 「연말정산 종합 안내」</p>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 연말정산 계산에 쓰는 3가지 숫자 — 근로소득공제(§47)·기본공제(§50)·기본세율(§55)</div>
+      <div class="vgrid v3">
+        <div class="vcard">
+          <span class="badge">근로소득공제(§47)</span>
+          <ul>
+            <li>총급여 500만 원 이하 — 70%</li>
+            <li>500만~1,500만 원 — 350만 원 + 초과분 40%</li>
+            <li>1,500만~4,500만 원 — 750만 원 + 초과분 15%</li>
+            <li>4,500만~1억 원 — 1,200만 원 + 초과분 5%</li>
+            <li>1억 원 초과 — 1,475만 원 + 초과분 2%, 한도 2,000만 원</li>
+          </ul>
+        </div>
+        <div class="vcard">
+          <span class="badge">기본공제(§50)</span>
+          <div class="vv" style="font-size:17px">1명당 연 150만 원</div>
+          <div class="vs">본인·배우자·부양가족 등</div>
+        </div>
+        <div class="vcard">
+          <span class="badge">기본세율(§55)</span>
+          <div class="vs">과세표준 1,400만 원 이하 6%부터 10억 원 초과 45%까지 8구간(누진공제 0·126만·576만·1,544만·1,994만·2,594만·3,594만·6,594만 원). 2026년 귀속(2027년 5월 신고)도 같은 표</div>
+        </div>
+      </div>
+    </div>
+
+    <p>계산에 쓰는 근로소득공제(§47)·기본공제(§50)·기본세율(§55)은 위 카드에 정리했습니다. 2026년 귀속(2027년 5월 신고)도 같은 표입니다.</p>
 
     <h2 id="income">3. 5월에 합산되는 소득 — 사업소득·3.3% 인적용역·기타소득</h2>
-    <p>5월 종합소득세에서 합산하는 소득은 <b>이자·배당·사업(부동산임대 포함)·근로·연금·기타소득</b>입니다(소득세법 제70조 제1항, 국세청 「종합소득세 개요」). 직장인 셀러에게 현실적으로 걸리는 것은 다음입니다.</p>
-    <div class="tablewrap">
-      <table class="compact">
-        <colgroup><col style="width:25%"><col style="width:51%"><col style="width:24%"></colgroup>
-        <thead><tr><th>소득</th><th>직장인 셀러에게 해당하는 예</th><th>5월 합산</th></tr></thead>
-        <tbody>
-          <tr><td>사업소득</td><td>스마트스토어·오픈마켓 판매 이익, 사업자등록 후 받은 용역 대가</td><td><b>필수</b></td></tr>
-          <tr><td>사업소득(3.3% 원천징수 인적용역)</td><td>계약 3.3%를 떼고 받은 번역·디자인·촬영·강의 등</td><td><b>필수</b></td></tr>
-          <tr><td>기타소득</td><td>일시적 강연료·원고료 등</td><td>기타소득금액 연 <b>300만 원 초과</b> 시</td></tr>
-          <tr><td>사적연금</td><td>연금저축·IRP 연금</td><td>연간 합계 <b>1,500만 원 초과</b> 시 (또는 분리과세 15% 선택)</td></tr>
-          <tr><td>이자·배당</td><td>예금·주식 배당</td><td>종합과세 대상 금융소득이 연 <b>2,000만 원 초과</b> 시</td></tr>
-        </tbody>
-      </table>
+    <p>5월 종합소득세에서 합산하는 소득은 이자·배당·사업(부동산임대 포함)·근로·연금·기타소득입니다(소득세법 §70①, 국세청 「종합소득세 개요」). 직장인 셀러에게 현실적으로 걸리는 것은 아래 표입니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 직장인 셀러가 5월에 합산하는 소득</div>
+      <div class="tablewrap">
+        <table class="compact">
+          <thead><tr><th>소득</th><th>직장인 셀러에게 해당하는 예</th><th>5월 합산</th></tr></thead>
+          <tbody>
+            <tr><td>사업소득</td><td>스마트스토어·오픈마켓 판매 이익, 사업자등록 후 받은 용역 대가</td><td><span class="tag">필수</span></td></tr>
+            <tr><td>사업소득(3.3% 원천징수 인적용역)</td><td>계약 3.3%를 떼고 받은 번역·디자인·촬영·강의 등</td><td><span class="tag">필수</span></td></tr>
+            <tr><td>기타소득</td><td>일시적 강연료·원고료 등</td><td>기타소득금액 연 300만 원 초과 시</td></tr>
+            <tr><td>사적연금</td><td>연금저축·IRP 연금</td><td>연간 합계 1,500만 원 초과 시(또는 분리과세 15% 선택)</td></tr>
+            <tr><td>이자·배당</td><td>예금·주식 배당</td><td>종합과세 대상 금융소득이 연 2,000만 원 초과 시</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <ul>
-      <li>국세청 「모두채움 신고 안내(납부)」는 “<b>인적용역 사업소득(3.3% 원천징수)이 있는 경우에도 종합소득세 신고 대상</b>”이라고 적고, “근로소득 연말정산을 하였더라도 신고대상 다른 소득(사업소득, 연금소득, 기타소득)이 있는 경우 ⇒ 근로소득과 다른 소득을 합산하여 신고”라고 안내합니다.</li>
-      <li><b>부업 부가세</b>는 소득세와 별개입니다. 간이과세자는 직전연도 공급대가가 1억 400만 원 미만이면 부가세 납부세액이 0일 수 있지만, 신고 의무와 일반과세자 전환 기준은 따로 챙겨야 합니다(15편 <a href="/guides/simplified-taxpayer-seller-vat.html">간이과세자 부가세</a>).</li>
-      <li><b>주택임대소득</b>처럼 분리과세되는 소득이 있어도 확정신고 대상입니다(제70조 제2항).</li>
-    </ul>
+    <p>국세청 「모두채움 신고 안내(납부)」는 '인적용역 사업소득(3.3% 원천징수)이 있는 경우에도 종합소득세 신고 대상', '연말정산을 했더라도 다른 소득이 있으면 합산 신고'라고 안내합니다.</p>
+    <p>부업 부가세는 소득세와 별개입니다. 간이과세자는 직전연도 공급대가가 1억 400만 원 미만이면 부가세 납부세액이 0일 수 있지만, 신고 의무와 일반과세자 전환 기준은 따로 챙겨야 합니다(15편 간이과세자 부가세). 주택임대소득처럼 분리과세되는 소득이 있어도 확정신고 대상입니다(§70②).</p>
 
-    <h2 id="withholding">4. 3.3% 원천징수의 구조 — 3% + 0.3%, 미리 낸 세금이다</h2>
+    <h2 id="withholding">4. 3.3% 원천징수의 구조 — 3% + 0.3%, 미리 낸 세금입니다</h2>
     <p>프리랜서가 계약 대가를 받을 때 떼이는 3.3%는 하나의 세율이 아니라 두 세목입니다.</p>
-    <div class="tablewrap">
-      <table class="compact">
-        <colgroup><col style="width:24%"><col style="width:14%"><col style="width:26%"><col style="width:36%"></colgroup>
-        <thead><tr><th>세목</th><th class="num">세율</th><th>계산</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr><td>소득세</td><td class="num">3%</td><td>지급액 × 3%</td><td>소득세법 제129조 제1항 제3호</td></tr>
-          <tr><td>개인지방소득세</td><td class="num">0.3%</td><td>원천징수 소득세 × 10%</td><td>지방세법 제103조의13 제1항</td></tr>
-          <tr><td><b>합계</b></td><td class="num"><b>3.3%</b></td><td>지급액 × 3.3%</td><td>—</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 3.3% = 3% + 0.3%</div>
+      <div class="tablewrap">
+        <table class="compact">
+          <thead><tr><th>세목</th><th>세율</th><th>계산</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td>소득세</td><td>3%</td><td>지급액 × 3%</td><td>소득세법 §129①3호</td></tr>
+            <tr><td>개인지방소득세</td><td>0.3%</td><td>원천징수 소득세 × 10%</td><td>지방세법 §103조의13①</td></tr>
+            <tr><td><b>합계</b></td><td><b>3.3%</b></td><td>지급액 × 3.3%</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note" style="margin:12px 0 0"><b>100만 원 예시</b> 100만 원 → 소득세 3만 원 + 지방소득세 3천 원 = 3만 3천 원 떼고 96만 7천 원 입금 → 다음 해 5월 종합소득세에서 기납부세액으로 차감(소득세법 §76③4호)</div>
+      <ul class="chips">
+        <li><b>원천징수대상 사업소득</b> — 「부가가치세법」 §26①5호·15호 용역의 공급에서 나는 소득(소득세법 §127①3호, 시행령 §184①)</li>
+        <li>지급하는 사업자·법인·국가·지방자치단체 등이 원천징수(시행령 §184③)</li>
+      </ul>
     </div>
-    <ul>
-      <li>대상은 <b>원천징수대상 사업소득</b> — 「부가가치세법」 제26조 제1항 제5호·제15호 용역의 공급에서 나는 소득입니다(소득세법 제127조 제1항 제3호, 시행령 제184조 제1항). 지급하는 사업자·법인·국가·지방자치단체 등이 원천징수합니다(시행령 제184조 제3항).</li>
-      <li>100만 원을 받으면 소득세 3만 원 + 지방소득세 3천 원 = <b>3만 3천 원</b>을 떼고 <b>96만 7천 원</b>이 입금됩니다. 이 3만 3천 원은 <b>다음 해 5월 종합소득세에서 기납부세액으로 빼 줍니다</b>(소득세법 제76조 제3항 제4호).</li>
-      <li>같은 강연·원고라도 고용관계 없이 <b>계속·반복적</b>으로 제공하면 사업소득(3.3%), <b>일시적</b>으로 제공하면 기타소득(필요경비 60% 반영 시 8.8% = 기타소득세 20% × (1−60%) × 1.1)으로 갈립니다. 어느 쪽인지는 지급자가 원천징수영수증에 표시한 소득 구분으로 확인합니다.</li>
-      <li>3.3%는 원천징수 시점에 필요경비를 빼지 않고 <b>지급액 전액</b>에 곱합니다. 실제 경비율(단순경비율·기준경비율)이나 장부 경비는 <b>5월 신고</b>에서 반영합니다.</li>
-    </ul>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 같은 강연·원고라도 — 사업소득 3.3% vs 기타소득 8.8%</div>
+      <div class="vgrid v2">
+        <div class="vcard"><span class="badge">① 고용관계 없이 계속·반복적으로 제공</span><div class="vs">사업소득, <b>3.3%</b> 원천징수</div></div>
+        <div class="vcard"><span class="badge">② 일시적으로 제공</span><div class="vs">기타소득, 필요경비 60% 반영 시 <b>8.8%</b> = 기타소득세 20% × (1−60%) × 1.1</div></div>
+      </div>
+      <p class="cap">어느 쪽인지는 지급자가 원천징수영수증에 표시한 소득 구분으로 확인. 3.3%는 원천징수 시점에 필요경비를 빼지 않고 지급액 전액에 곱하고, 실제 경비율(단순·기준경비율)이나 장부 경비는 5월 신고에서 반영합니다</p>
+    </div>
+    <p>3.3%는 원천징수 시점에 필요경비를 빼지 않고 지급액 전액에 곱합니다. 실제 경비율(단순·기준경비율)이나 장부 경비는 5월 신고에서 반영합니다.</p>
 
     <h2 id="deadline">5. 5월 종합소득세 신고 대상과 기한 — 2027-05-31(월), 예외 3가지</h2>
-    <ul>
-      <li><b>기한</b>: 해당 과세기간의 다음 연도 <b>5월 1일부터 5월 31일까지</b>입니다(소득세법 제70조 제1항). 2025년 귀속은 5월 31일이 일요일이어 <b>2026-06-01(월)</b>까지였고, <b>2026년 귀속은 2027-05-31(월)</b>입니다. 기한이 토요일·일요일·공휴일이면 다음 날로 넘어갑니다(국세기본법 제5조). <b>성실신고확인서 제출 대상자</b>는 6월 30일까지입니다(제70조의2, 2026년 귀속은 2027-06-30(수)).</li>
-      <li><b>신고 면제(제73조 제1항)</b>: 다음 소득만 있는 사람은 확정신고를 하지 않아도 됩니다. — ① 근로소득만 있는 자 ② 퇴직소득만 있는 자 ③ 공적연금소득만 있는 자 ④ <b>원천징수되는 사업소득으로서 대통령령으로 정하는 사업소득만 있는 자</b> ⑤ 분리과세소득만 있는 자 등.</li>
-      <li><b>직장인 셀러에게 해당하는 면제·비면제 경계</b>:
-        <ol>
-          <li><b>근로소득만</b> 있으면 ⇒ 5월 신고 대상 아님(연말정산으로 끝).</li>
-          <li><b>근로소득 + 사업소득</b> ⇒ 5월 합산 신고 대상.</li>
-          <li><b>2곳 이상 직장</b>에서 받고 주된 근무지에서 합산 연말정산하지 않았으면 ⇒ 모든 근로소득을 합산해 5월에 신고(제137조의2, 제73조 제2항). 주된 근무지에 종된 근무지 원천징수영수증을 내고 합산 연말정산을 했으면 확정신고 납부할 세액이 없는 한 면제됩니다.</li>
-        </ol>
-      </li>
-      <li><b>홈택스 경로</b>: 홈택스 로그인 → 세금신고 → <b>종합소득세 신고</b> → 정기신고. 직장인은 ‘근로소득 불러오기’로 연말정산 자료를 불러오면 급여·원천징수·공제 내역이 채워지고, 사업소득은 장부(복식부기) 또는 추계(단순·기준경비율)로 입력합니다. 국세청이 계산해 안내하는 <b>모두채움 대상자</b>는 안내 내용을 확인·수정해 신고합니다.</li>
-    </ul>
+    <p>기한은 해당 과세기간의 다음 연도 5월 1일부터 5월 31일까지입니다(소득세법 §70①). 2025년 귀속은 5월 31일이 일요일이어 2026-06-01(월)까지였고, 2026년 귀속은 2027-05-31(월)입니다. 토·일·공휴일이면 다음 날로 넘어가고(국세기본법 §5조), 성실신고확인서 제출 대상자는 6월 30일까지입니다(§70의2, 2026년 귀속 2027-06-30(수)).</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 나에게 5월 신고가 필요한가?</div>
+      <div class="vgrid v3">
+        <div class="vcard ok"><span class="badge">① 근로소득만 있으면</span><div class="vs">⇒ 5월 신고 대상 아님(연말정산으로 끝)</div></div>
+        <div class="vcard bad"><span class="badge">② 근로소득 + 사업소득</span><div class="vs">⇒ 5월 합산 신고 대상</div></div>
+        <div class="vcard warnc"><span class="badge">③ 2곳 이상 직장</span><div class="vs">주된 근무지에서 합산 연말정산하지 않았으면 ⇒ 모든 근로소득을 합산해 5월에 신고(§137의2, §73②). 주된 근무지에 종된 근무지 원천징수영수증을 내고 합산 연말정산을 했으면 확정신고 납부할 세액이 없는 한 면제</div></div>
+      </div>
+      <div class="note" style="margin:12px 0 0"><b>신고 면제(§73①)</b> ① 근로소득만 있는 자 ② 퇴직소득만 있는 자 ③ 공적연금소득만 있는 자 ④ 원천징수되는 사업소득으로서 대통령령으로 정하는 사업소득만 있는 자 ⑤ 분리과세소득만 있는 자 등</div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 홈택스 신고 4단계</div>
+      <div class="stepsx">
+        <div class="stepx"><span class="no">1</span><b>로그인</b>홈택스 로그인 → 세금신고 → 종합소득세 신고 → 정기신고</div>
+        <div class="stepx"><span class="no">2</span><b>근로소득 불러오기</b>직장인은 '근로소득 불러오기'로 연말정산 자료를 불러오면 급여·원천징수·공제 내역이 채워짐</div>
+        <div class="stepx"><span class="no">3</span><b>사업소득 입력</b>사업소득은 장부(복식부기) 또는 추계(단순·기준경비율)로 입력</div>
+        <div class="stepx"><span class="no">4</span><b>확인·제출</b>국세청이 계산해 안내하는 모두채움 대상자는 안내 내용을 확인·수정해 신고</div>
+      </div>
+    </div>
+    <p>홈택스 경로와 입력 방법은 위 카드에 정리했습니다.</p>
 
     <h2 id="calc">6. 5월에 얼마 더 내나 — 합산 계산 구조와 기납부세액</h2>
     <p>국세청 안내의 계산 순서입니다.</p>
-    <ol>
-      <li><b>사업소득금액</b> = 사업 수입 − 필요경비(장부 또는 경비율), <b>근로소득금액</b> = 총급여 − 근로소득공제</li>
-      <li><b>종합소득금액</b> = 근로소득금액 + 사업소득금액(+ 이자·배당·연금·기타소득금액)</li>
-      <li><b>종합소득공제</b> 차감 → <b>과세표준</b></li>
-      <li>과세표준 × <b>기본세율(6~45%)</b> → <b>산출세액</b></li>
-      <li>산출세액 − <b>세액공제·감면</b> − <b>기납부세액</b> = <b>납부(환급)세액</b></li>
-    </ol>
-    <p>여기서 <b>기납부세액</b>에 들어가는 것이 ① 연말정산에서 이미 낸 <b>근로소득세</b> ② 사업소득에서 3.3%로 떼인 <b>원천징수 소득세</b> ③ 11월에 낸 <b>중간예납세액</b>입니다(소득세법 제76조 제3항). 즉, 5월에 내는 세금은 “합산해서 다시 계산한 세금에서 이미 낸 것을 뺀 차액”입니다. 개인지방소득세는 소득세와 별도로 <b>산출세액의 10%</b>가 붙고, 원천징수 지방소득세·연말정산 지방소득세도 차감합니다.</p>
-    <p class="small"><b>세액공제는 두 경우 같다고 가정합니다.</b> 실제로는 근로소득세액공제(제59조)가 근로소득 산출세액에 따라 계산되므로, 사업소득이 커지면 달라질 수 있습니다. 아래 가상 검산은 추가 부담만 보이기 위한 단순화입니다.</p>
-
-    <h2 id="example">7. 3.3%를 뗐는데 왜 더 내나 — 가상 검산 3가지</h2>
-    <p>2026년 귀속에 <b>총급여 5,000만 원</b>(근로소득공제 1,225만 원 → 근로소득금액 <b>3,775만 원</b>), 종합소득공제 <b>450만 원</b>(가정), 세액공제 변동 없음으로 놓고 계산합니다. 부업은 3.3% 원천징수 인적용역이고, 필요경비는 수입의 50%로 가정했습니다.</p>
-    <ul>
-      <li>연말정산만(근로소득만): 과세표준 3,325만 원 → 산출세액 3,325만 × 15% − 126만 = <b>372만 7,500원</b></li>
-    </ul>
-    <div class="tablewrap">
-      <table class="tiny">
-        <colgroup><col style="width:15%"><col style="width:12%"><col style="width:12%"><col style="width:13%"><col style="width:11%"><col style="width:10%"><col style="width:27%"></colgroup>
-        <thead><tr><th>사례 · 부업 수입</th><th class="num">사업소득금액</th><th class="num">합산 과세표준</th><th class="num">합산 산출세액</th><th class="num">차액</th><th class="num">3.3% 원천</th><th class="num">5월 추가 (+지방) = 합계</th></tr></thead>
-        <tbody>
-          <tr><td><b>A</b> · 1,000</td><td class="num">500</td><td class="num">3,825</td><td class="num">447.75</td><td class="num"><b>75</b></td><td class="num">30</td><td class="num"><b>45</b> + 4.5 = <b>49.5</b></td></tr>
-          <tr><td><b>B</b> · 2,000</td><td class="num">1,000</td><td class="num">4,325</td><td class="num">522.75</td><td class="num"><b>150</b></td><td class="num">60</td><td class="num"><b>90</b> + 9 = <b>99</b></td></tr>
-          <tr><td><b>C</b> · 4,000</td><td class="num">2,000</td><td class="num">5,325</td><td class="num">702</td><td class="num"><b>329.25</b></td><td class="num">120</td><td class="num"><b>209.25</b> + 20.925 = <b>230.175</b></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 5월 납부(환급)세액 계산</div>
+      <ol class="flow">
+        <li><b>소득금액</b>사업소득금액 = 사업 수입 − 필요경비(장부 또는 경비율), 근로소득금액 = 총급여 − 근로소득공제</li>
+        <li><b>종합소득금액</b>종합소득금액 = 근로소득금액 + 사업소득금액(+ 이자·배당·연금·기타소득금액)</li>
+        <li><b>과세표준</b>종합소득공제 차감 → 과세표준</li>
+        <li><b>산출세액</b>과세표준 × 기본세율(6~45%) → 산출세액</li>
+        <li><b>납부(환급)세액</b>산출세액 − 세액공제·감면 − 기납부세액 = 납부(환급)세액</li>
+      </ol>
+      <ul class="chips">
+        <li><b>기납부세액</b> ① 연말정산에서 이미 낸 근로소득세</li>
+        <li>② 사업소득에서 3.3%로 떼인 원천징수 소득세</li>
+        <li>③ 11월에 낸 중간예납세액(소득세법 §76③)</li>
+      </ul>
+      <p class="cap">개인지방소득세는 소득세와 별도로 산출세액의 10%가 붙고, 원천징수 지방소득세·연말정산 지방소득세도 차감합니다</p>
     </div>
-    <p class="small">표의 단위는 <b>만 원</b>입니다(447.75만 = 4,477,500원). ‘5월 추가’는 차액에서 3.3% 원천징수 소득세를 뺀 값이고, 괄호의 지방소득세는 차액의 10%에서 이미 뗀 지방소득세(3.3% 중 0.3%)를 뺀 값입니다.</p>
-    <h3>검산 줄</h3>
-    <ul>
-      <li><b>A</b>: 합산 산출세액 447만 7,500원 − 연말정산 기준 372만 7,500원 = 차액 75만 원. 원천징수 소득세 30만 원을 빼면 추가 소득세 <b>450,000원</b>, 지방소득세 75만 × 10% − 3만 = <b>45,000원</b>, 합계 <b>495,000원</b>.</li>
-      <li><b>B</b>: 522만 7,500원 − 372만 7,500원 = 150만 원. 원천징수 60만 원을 빼면 <b>900,000원</b>, 지방 15만 − 6만 = <b>90,000원</b>, 합계 <b>990,000원</b>.</li>
-      <li><b>C</b>: 702만 원 − 372만 7,500원 = <b>3,292,500원</b>. 과세표준이 <b>5,000만 원</b>을 넘어 15% 구간에서 24% 구간으로 올라갑니다. 2,000만 × 15% = 300만 원에, 5,000만 원을 넘은 325만 원 × (24% − 15%) = <b>29만 2,500원</b>을 더한 값입니다. 원천징수 120만 원을 빼면 <b>2,092,500원</b>, 지방 329만 2,500원 × 10% − 12만 = <b>209,250원</b>, 합계 <b>2,301,750원</b>.</li>
-      <li>15% 구간의 여유: 기준 과세표준 3,325만 원에서 5,000만 원까지 <b>1,675만 원</b>입니다. 부업 사업소득금액이 이보다 크면 구간이 올라갑니다.</li>
-    </ul>
-    <h3>이 표가 말하는 것</h3>
-    <ol>
-      <li><b>3.3%는 실제 세율보다 낮습니다.</b> 부업 소득이 15% 구간에 얹히면 실제 한계세율은 15%(+지방 1.5%)인데 원천징수는 3.3%뿐입니다. 그래서 대부분의 직장인 겸업자는 5월에 <b>차액을 더 냅니다</b>. 반대로 경비율이 커서 실제 소득금액이 작거나 공제가 크면 <b>돌려받을 수도</b> 있습니다.</li>
-      <li><b>“연말정산에서 세금을 냈다”는 이유로 5월을 건너뛰면, 그 차액이 무신고 상태</b>가 됩니다. 연말정산에서 낸 세금은 근로소득에 대한 것이고, 사업소득에 대한 3.3%는 그 일부만 미리 낸 것입니다.</li>
-      <li><b>구간을 넘으면 1년 치 소득에 24%가 붙는 게 아니라, 넘은 금액에만 9%포인트가 더 붙습니다.</b> C처럼 325만 원 초과분에만 29만 2,500원이 더 붙는 계산입니다.</li>
-    </ol>
+    <p>5월에 내는 세금은 "합산해서 다시 계산한 세금에서 이미 낸 것을 뺀 차액"입니다. 기납부세액에는 ① 연말정산에서 이미 낸 근로소득세 ② 사업소득에서 3.3%로 떼인 원천징수 소득세 ③ 11월에 낸 중간예납세액이 들어갑니다(소득세법 §76③).</p>
+    <p>세액공제는 동일하다고 가정했습니다 — 실제로는 근로소득세액공제(§59)가 사업소득에 따라 달라질 수 있어, 아래 검산은 단순화입니다.</p>
 
-    <h2 id="penalty">8. 신고하지 않으면 — 무신고 20%·과소 10%·납부지연 일 0.022%</h2>
-    <div class="tablewrap">
-      <table class="compact">
-        <colgroup><col style="width:20%"><col style="width:44%"><col style="width:36%"></colgroup>
-        <thead><tr><th>구분</th><th>가산세</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr><td>무신고(일반)</td><td><b>무신고납부세액 × 20%</b></td><td>국세기본법 제47조의2 제1항 제2호</td></tr>
-          <tr><td>무신고(부정행위)</td><td><b>× 40%</b> (역외거래 60%)</td><td>국세기본법 제47조의2 제1항 제1호</td></tr>
-          <tr><td>과소신고(일반)</td><td><b>과소신고납부세액 × 10%</b></td><td>국세기본법 제47조의3 제1항 제2호</td></tr>
-          <tr><td>과소신고(부정행위)</td><td>부정행위 부분 40% + 나머지 10%</td><td>국세기본법 제47조의3 제1항 제1호</td></tr>
-          <tr><td>납부지연</td><td>미납세액 × 지연일수 × <b>일 0.022%</b> (1일 10만분의 22)</td><td>국세기본법 제47조의4 제1항 제1호, 시행령 제27조의4</td></tr>
-          <tr><td>고지 후 미납</td><td>지정납부기한까지 미납액의 <b>3%</b>, 그 후 <b>월 0.67%</b>, 독촉장 비용</td><td>국세기본법 제47조의4 제1항 제3호·제4호·제1호의2</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul>
-      <li><b>가상 예(A)</b>: 5월에 더 낼 소득세 45만 원을 신고하지 않았다면 ⇒ 무신고가산세 45만 × 20% = <b>9만 원</b>. 여기에 납부지연가산세가 1년(365일) 붙으면 45만 × 0.022% × 365 = <b>3만 6,135원</b>. (개인지방소득세에는 지방세기본법에 따른 가산세가 별도로 붙습니다.)</li>
-      <li><b>복식부기의무자</b>가 무신고하면 ‘무신고납부세액 × 20%’와 ‘수입금액 × 0.07%’ 중 큰 금액, 부정무신고면 ‘수입금액 × 0.14%’와의 비교도 봅니다(제47조의2 제2항).</li>
-      <li><b>돌려받을 세금이 있어도</b> 기한 안에 신고하지 않으면 환급금이 지급되지 않습니다(국세청 모두채움(환급) 안내).</li>
-      <li><b>2027-01-01 시행 예정 개정(공포 전)</b>: 2026-12-02 국회 본회의를 통과해 2026-12-11 정부로 이송된 국세기본법 개정안(의안 2223413)은 납부지연가산세 기간의 끝을 ‘납부일의 전날’에서 ‘납부일’로 바꿉니다. 적용례가 시행일 이후 법정납부기한이 도래하는 경우라면 <b>2027-05-31 기한분부터 하루를 더 셉니다</b>. 2026-12-19 기준 아직 공포 전이므로, 공포·부칙이 확인되면 적용됩니다.</li>
-    </ul>
-
-    <h2 id="installment">9. 낼 돈이 크면 — 분할납부(2개월)와 납부기한 연장</h2>
-    <ul>
-      <li><b>분할납부</b>(소득세법 제77조, 시행령 제140조): 납부할 세액이 <b>1천만 원을 초과</b>하면 일부를 <b>납부기한이 지난 후 2개월 이내</b>에 나눠 낼 수 있습니다. 금액은 ① 세액 2천만 원 이하이면 <b>1천만 원을 초과하는 금액</b>, ② 세액 2천만 원 초과이면 <b>세액의 50% 이하</b>입니다.</li>
-      <li>2027-05-31이 기한이면 분할납부 기한은 2개월 뒤인 7월 31일이지만 그 날이 토요일이므로 <b>2027-08-02(월)</b>까지로 넘어갑니다(국세기본법 제5조). 기한 연장·분납 신청은 홈택스에서 하며, 승인 여부·기간은 관할 세무서가 정합니다(절차는 53편 <a href="/guides/seller-vat-payment-extension-card-fee.html">부가세 납부기한 연장·분납</a>이 참고됩니다 — 부가세에는 분납 제도가 없지만 국세징수법 기한 연장 구조는 같습니다).</li>
-      <li><b>분할납부는 신청만 하면 되는 것이 아니라 세무서 승인·고지 절차를 거칩니다.</b> 5월 신고서 제출 뒤 분할납부를 선택하는 화면인지, 고지서를 받아야 하는지는 2027년 홈택스 안내를 따르세요.</li>
-    </ul>
-
-    <h2 id="health">10. 건강보험료 — 보수외소득 연 2,000만 원 초과분에 7.19%</h2>
-    <p>직장가입자도 월급(보수) 외에 소득이 있으면 <b>보수 외 소득월액보험료</b>가 따로 붙습니다. 기준은 국민건강보험법 제71조 제1항·시행령 제41조입니다.</p>
-    <ul>
-      <li><b>대상</b>: 보수월액 산정에 포함된 보수를 제외한 직장가입자의 소득(이자·배당·사업·근로·연금·기타, 비과세 제외)이 <b>연간 2,000만 원을 초과</b>할 때(시행령 제41조 제4항). 이자·배당은 「소득세법」 제14조 제3항 제6호에 따른 소득이 1천만 원 이하이면 합산하지 않습니다(시행규칙 제44조 제1항 단서).</li>
-      <li><b>계산식</b>: 보수 외 소득월액 = (연간 보수 외 소득 − 2,000만 원) ÷ 12 × 소득평가율
-        <ul>
-          <li><b>소득평가율</b>: 사업·이자·배당·기타소득 <b>100%</b>, 근로·연금소득 <b>50%</b>(시행규칙 제44조 제2항).</li>
-          <li><b>보험료율</b>: <b>2027년도 직장가입자 7.19%</b>(2026-09-08 건강보험정책심의위원회 의결로 2026년과 같은 수준 동결, 시행령 제44조 제1항 1만분의 719). <b>장기요양보험료율은 2026년 0.9448% → 2027년 0.9994%</b>(건강보험료 대비 13.90%, 2026-10-30 장기요양위원회 의결)이며 <b>건강보험료 × 0.9994 ÷ 7.19</b>로 붙습니다.</li>
+    <h3 id="example">6-1. 3.3%를 뗐는데 왜 더 내나 — 가상 검산 3가지</h3>
+    <p>2026년 귀속에 총급여 5,000만 원(근로소득공제 1,225만 원 → 근로소득금액 3,775만 원), 종합소득공제 450만 원(가정), 세액공제 변동 없음으로 놓습니다. 부업은 3.3% 원천징수 인적용역, 필요경비는 수입의 50% 가정입니다. 연말정산만 하면 과세표준 3,325만 원 → 산출세액 372만 7,500원입니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 가상 검산 3가지 (단위: 만 원)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <thead><tr><th>사례·부업 수입</th><th class="num">사업소득금액</th><th class="num">합산 과세표준</th><th class="num">합산 산출세액</th><th class="num">차액</th><th class="num">3.3% 원천</th><th class="num">5월 추가 (+지방) = 합계</th></tr></thead>
+          <tbody>
+            <tr><td>A·1,000</td><td class="num">500</td><td class="num">3,825</td><td class="num">447.75</td><td class="num">75</td><td class="num">30</td><td class="num">45 + 4.5 = <b>49.5</b></td></tr>
+            <tr><td>B·2,000</td><td class="num">1,000</td><td class="num">4,325</td><td class="num">522.75</td><td class="num">150</td><td class="num">60</td><td class="num">90 + 9 = <b>99</b></td></tr>
+            <tr><td>C·4,000</td><td class="num">2,000</td><td class="num">5,325</td><td class="num">702</td><td class="num">329.25</td><td class="num">120</td><td class="num">209.25 + 20.925 = <b>230.175</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">단위 만 원(447.75만 = 4,477,500원). '5월 추가'는 차액에서 3.3% 원천징수 소득세를 뺀 값, 괄호의 지방소득세는 차액의 10%에서 이미 뗀 지방소득세(3.3% 중 0.3%)를 뺀 값</p>
+      <div class="vgrid v3" style="margin-top:10px">
+        <div class="vcard"><span class="badge">검산 A</span><div class="vs">합산 산출세액 447만 7,500원 − 연말정산 기준 372만 7,500원 = 차액 75만 원. 원천징수 소득세 30만 원을 빼면 추가 소득세 450,000원, 지방소득세 75만 × 10% − 3만 = 45,000원, 합계 <b>495,000원</b></div></div>
+        <div class="vcard"><span class="badge">검산 B</span><div class="vs">522만 7,500원 − 372만 7,500원 = 150만 원. 원천징수 60만 원을 빼면 900,000원, 지방 15만 − 6만 = 90,000원, 합계 <b>990,000원</b></div></div>
+        <div class="vcard"><span class="badge">검산 C</span><div class="vs">702만 원 − 372만 7,500원 = 3,292,500원. 과세표준이 5,000만 원을 넘어 15% 구간에서 24% 구간으로 올라갑니다. 2,000만 × 15% = 300만 원에, 5,000만 원을 넘은 325만 원 × (24% − 15%) = 29만 2,500원을 더한 값입니다. 원천징수 120만 원을 빼면 2,092,500원, 지방 329만 2,500원 × 10% − 12만 = 209,250원, 합계 <b>2,301,750원</b></div></div>
+      </div>
+      <ul class="chips">
+        <li>15% 구간의 여유: 기준 과세표준 3,325만 원에서 5,000만 원까지 1,675만 원 — 부업 사업소득금액이 이보다 크면 구간이 올라갑니다</li>
+      </ul>
+      <div class="note" style="margin:12px 0 0">
+        <b>이 표가 말하는 것</b>
+        <ul class="small" style="margin:6px 0 0;padding-left:18px">
+          <li>① 3.3%는 실제 세율보다 낮습니다. 부업 소득이 15% 구간에 얹히면 실제 한계세율은 15%(+지방 1.5%)인데 원천징수는 3.3%뿐이라, 대부분의 직장인 겸업자는 5월에 차액을 더 냅니다. 반대로 경비율이 커서 실제 소득금액이 작거나 공제가 크면 돌려받을 수도 있습니다.</li>
+          <li>② "연말정산에서 세금을 냈다"는 이유로 5월을 건너뛰면 그 차액이 무신고 상태가 됩니다. 연말정산에서 낸 세금은 근로소득에 대한 것이고, 사업소득의 3.3%는 그 일부만 미리 낸 것입니다.</li>
+          <li>③ 구간을 넘으면 1년 치 소득에 24%가 붙는 게 아니라 넘은 금액에만 9%포인트가 더 붙습니다. C처럼 325만 원 초과분에만 29만 2,500원이 더 붙는 계산입니다.</li>
         </ul>
-      </li>
-      <li><b>부담</b>: <b>직장가입자 본인이 전액</b> 부담합니다(국민건강보험법 제76조 제2항, 공단 「직장가입자 보수 외 소득월액보험료」).</li>
-      <li><b>중요</b>: 여기서 ‘사업소득’은 수입 전액이 아니라 <b>소득세법상 사업소득금액</b>(수입 − 필요경비)입니다(시행규칙 제44조 제1항 제3호).</li>
-    </ul>
-    <div class="tablewrap">
-      <table class="compact">
-        <colgroup><col style="width:16%"><col style="width:11%"><col style="width:15%"><col style="width:15%"><col style="width:14%"><col style="width:14%"><col style="width:15%"></colgroup>
-        <thead><tr><th class="num">가상: 2026년 귀속 연간 보수 외 소득(사업소득금액)</th><th class="num">초과분</th><th class="num">월 소득월액(×100%)</th><th class="num">월 건강보험료(7.19%)</th><th class="num">월 장기요양(0.9994%)</th><th class="num">월 합계</th><th class="num">연간</th></tr></thead>
-        <tbody>
-          <tr><td class="num">1,800만 원</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>0원</b></td><td class="num">0원</td></tr>
-          <tr><td class="num">2,000만 원</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>0원</b></td><td class="num">0원</td></tr>
-          <tr><td class="num">2,500만 원</td><td class="num">500만 원</td><td class="num">41만 6,666원</td><td class="num">29,950원</td><td class="num">4,160원</td><td class="num"><b>34,110원</b></td><td class="num">약 40만 9,320원</td></tr>
-          <tr><td class="num">3,000만 원</td><td class="num">1,000만 원</td><td class="num">83만 3,333원</td><td class="num">59,910원</td><td class="num">8,320원</td><td class="num"><b>68,230원</b></td><td class="num">약 81만 8,760원</td></tr>
-          <tr><td class="num">4,000만 원</td><td class="num">2,000만 원</td><td class="num">166만 6,666원</td><td class="num">119,830원</td><td class="num">16,650원</td><td class="num"><b>136,480원</b></td><td class="num">약 163만 7,760원</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">표의 월 보험료는 소득월액·보험료의 10원 미만을 버린 <b>가상 계산(2027년 요율 기준)</b>입니다. 2026년 부과분 장기요양보험료율은 0.9448%(건강보험료 대비 13.14%)였으므로, 0.9994% 인상분만큼 2027년 11월분부터 월 보험료가 늘어납니다. 2026년 보수 외 소득월액보험료 상한은 월 4,591,740원(보건복지부고시 제2025-222호)입니다. <b>2027년 상한은 2026-12-19 기준 공표 전</b>이며, 2028년 1~10월분은 2028년 요율이 바뀌면 달라질 수 있습니다(2027-11·12월분은 2027년 요율). 실제 금액은 공단 고지서가 기준입니다.</p>
-    <p class="small"><b>배우자의 직장건강보험 피부양자로 들어가 있다면 기준이 다릅니다.</b> 피부양자 탈락(합산소득 2,000만 원 초과, 사업자등록 등)과 지역가입자 전환은 4편(<a href="/guides/seller-health-insurance-dependent-loss.html">건강보험 피부양자 탈락·지역가입자</a>)에서 다룹니다.</p>
-
-    <h2 id="timing">11. 2026년 귀속 소득은 언제 건보료로 돌아오나 — 2027년 11월</h2>
-    <p>보수 외 소득은 국세청의 종합소득세 신고 자료를 공단이 받아 반영하므로 <b>1년 이상 늦게</b> 붙습니다. 시행령 제41조 제3항은 소득 자료의 반영 시기를 이렇게 정합니다.</p>
-    <div class="tablewrap">
-      <table class="compact">
-        <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
-        <thead><tr><th>보험료 부과 월</th><th>반영하는 소득 자료</th></tr></thead>
-        <tbody>
-          <tr><td>매년 <b>1월~10월</b></td><td><b>전전년도</b> 귀속 소득 (연금소득은 전년도)</td></tr>
-          <tr><td>매년 <b>11월~12월</b></td><td><b>전년도</b> 귀속 소득</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul>
-      <li>따라서 <b>2026년 귀속 부업 소득</b>은 2027년 5월 종합소득세 신고를 거쳐 <b>2027년 11월분부터 2028년 10월분까지</b>의 보수 외 소득월액보험료에 반영됩니다.</li>
-      <li>반대로 2026년 1~10월 고지에는 2024년 귀속, 2026년 11~12월 고지에는 2025년 귀속 소득이 반영되어 있습니다.</li>
-      <li>매년 11월에 고지가 바뀌므로, 부업 소득이 늘어난 해가 있다면 <b>다음 해 11월</b>의 급여명세·고지서를 미리 살펴보세요. 소득이 줄었을 때 반영되는 시점도 같습니다.</li>
-    </ul>
-
-    <h2 id="midyear">12. 중간예납 — 11월에 미리 내는 경우와 아닌 경우</h2>
-    <ul>
-      <li>종합소득이 있는 거주자는 국세청이 정한 <b>중간예납세액</b>을 <b>11월 30일까지</b> 낼 수 있습니다. 국세청은 <b>11월 1일~15일</b>에 납부고지서를 발급합니다(소득세법 제65조 제1항). 중간예납세액은 직전 과세기간의 종합소득에 대한 소득세 납부세액(중간예납기준액)의 <b>1/2</b>입니다.</li>
-      <li><b>누구에게 고지되나</b>: 국세청은 “직전 과세기간(’24년) 종합소득세액의 1/2을 미리 납부 — ’24년 과세기간의 종합소득세 납부세액 100만 원 이상자 등 일부만 해당”이라고 안내합니다(국세청 모두채움(환급) 안내). 고지서를 받지 않았다면 내지 않습니다.</li>
-      <li><b>부업 소득이 있으면 내년 11월에 고지가 올 수 있습니다.</b> 2026년 귀속 종합소득세를 2027년 5월에 냈다면, 그 납부세액의 1/2이 2027년 11월 중간예납으로 고지될 수 있습니다. 중간예납으로 낸 세액도 2028년 5월 신고에서 <b>기납부세액</b>으로 차감됩니다.</li>
-      <li>직전 과세기간에 낸 세금이 없거나 금액이 작으면 고지되지 않을 수 있습니다. <b>고지서가 왔는데 대상이 아니라고 생각되면 국세상담센터(126)에 확인</b>하세요.</li>
-    </ul>
-
-    <h2 id="special">13. 연말정산 사업소득 특례 — 보험설계사·방문판매원</h2>
-    <p>모든 사업소득이 5월 신고 대상은 아닙니다. <b>보험설계사(보험모집인)·방문판매원·계약배달판매원</b>이 받는 사업소득은 일정 요건을 갖추면 회사가 <b>연말정산</b>을 해 줍니다(소득세법 제144조의2, 제73조 제1항 제4호, 시행령 제137조).</p>
-    <ul>
-      <li><b>대상</b>: 간편장부대상자로서 ① 독립된 자격으로 보험가입자를 모집하는 자 ② 방문판매업자를 대신해 방문판매를 하거나 후원방문판매조직의 판매원으로 가입해 수당을 받는 자 ③ 사업장을 개설하지 않고 음료품을 배달하는 계약배달 판매원(②·③은 지급처가 연말정산을 한 경우만 해당). 국세청 「사업소득 — 사업소득 연말정산」은 간편장부대상자를 “해당 과세기간 신규 사업 개시 또는 해당 사업소득만 있는 자로서 직전 과세기간 수입금액 <b>7,500만 원 미만</b>”으로 안내합니다. 간편장부대상자의 업종별 수입금액 기준은 시행령 제208조 제5항 제2호(도·소매업 등 3억 원, 제조업·숙박음식업 등 1억 5천만 원, 부동산임대업·서비스업 등 7,500만 원 미만)입니다.</li>
-      <li><b>방식</b>: 지급처가 다음 해 <b>2월분 수당</b>을 지급할 때(2월분이 없으면 2월 말일, 계약 해지 시 해지한 달) 그해 사업소득금액에 소득률(1−단순경비율)을 곱해 정산하고, 이미 3.3%로 뗀 세금과 비교해 추가 징수하거나 환급합니다(제144조의2 제1항). 추가 납부세액이 <b>10만 원을 초과</b>하면 2월~4월분 수당에서 나눠 뗄 수 있습니다(같은 조 제2항. 다만 계약을 해지하는 달의 사업소득을 지급할 때는 나눠 떼지 않습니다 — 2025-12-23 개정).</li>
-      <li><b>5월 신고 면제</b>: 이 사업소득<b>만</b> 있고 다른 소득이 없으면 확정신고를 하지 않아도 됩니다(제73조 제1항 제4호). 그러나 <b>근로소득·임대소득 등 다른 소득이 있으면</b> 5월에 합산해 신고해야 하고, 2곳 이상에서 받아 합산 연말정산이 되지 않은 경우에도 5월에 신고합니다(제73조 제2항).</li>
-    </ul>
-
-    <h2 id="company">14. 회사에 알려지나 — 연말정산·건보·국세청 자료의 흐름</h2>
-    <p>“회사에 부업 사실이 티 나나요?”는 흔한 질문이지만, <b>단정할 수 없습니다.</b> 확인 가능한 제도 흐름만 정리합니다.</p>
-    <ul>
-      <li><b>연말정산</b>: 회사는 근로소득만 정산합니다(제137조 제1항). 회사가 근로자의 사업소득을 조회해 합산하는 절차는 없습니다.</li>
-      <li><b>근로소득 지급명세서·건강보험 신고</b>: 회사는 근로소득 지급명세서를 제출하고, 국민건강보험공단이 보수(급여) 자료를 받습니다. 회사가 사업소득 신고 자료를 받는 구조는 아닙니다.</li>
-      <li><b>건강보험 보수 외 소득월액보험료</b>: 공단이 국세청의 종합소득 자료로 고지합니다. 고지서는 가입자 본인에게 가고, 직장가입자 본인이 전액 부담합니다(국민건강보험법 제76조 제2항).</li>
-      <li><b>국세청</b>: 5월에 신고하지 않아도 국세청이 종합소득 자료(3.3% 원천징수 지급명세·간이지급명세서 등)로 확인할 수 있고, 이 경우 <b>경정·고지</b>가 이뤄집니다. 이 과정에서 소득 자료가 사업장·기관에 확인될 수 있다고 단정하거나, 반대로 “절대 모른다”고 말할 수 없습니다.</li>
-      <li><b>정리</b>: “회사에 안 알려진다”를 전제로 신고 여부를 정하지 말고, <b>5월 신고</b>와 <b>11월 건보 고지</b>를 기준으로 계획하세요.</li>
-    </ul>
-
-    <h2 id="mistakes">15. 가장 많이 틀리는 7가지</h2>
-    <div class="tablewrap">
-      <table class="compact">
-        <colgroup><col style="width:30%"><col style="width:70%"></colgroup>
-        <thead><tr><th>자주 하는 생각</th><th>사실</th></tr></thead>
-        <tbody>
-          <tr><td>“연말정산 때 사업소득도 함께 정산된다”</td><td>연말정산은 <b>근로소득만</b> 정산합니다(소득세법 제137조 제1항). 사업소득은 5월 종합소득세에서 합산합니다(제70조).</td></tr>
-          <tr><td>“3.3% 떼고 받았으니 세금은 끝났다”</td><td>3.3%는 <b>미리 낸 세금</b>입니다. 5월에 경비율·공제를 반영해 다시 계산하면 차액을 더 내거나 돌려받습니다.</td></tr>
-          <tr><td>“회사가 연말정산을 했으니 5월 신고는 안 해도 된다”</td><td>근로소득만 있는 사람만 면제됩니다(제73조 제1항 제1호). <b>사업소득이 있으면 5월 신고는 필수</b>입니다.</td></tr>
-          <tr><td>“5월에 안 내도 나중에 내면 된다”</td><td>무신고가산세 <b>20%</b>(부정 40%) + 납부지연 <b>일 0.022%</b> + 과소신고 10%가 붙습니다(국세기본법 제47조의2~4).</td></tr>
-          <tr><td>“부업이 2,000만 원 이하니까 건보료는 0원”</td><td>보수 외 소득은 <b>연 2,000만 원 초과분</b>에만 붙습니다. 초과하지 않으면 0원이 맞지만, <b>초과하면 초과분÷12×100%×7.19%</b>를 냅니다.</td></tr>
-          <tr><td>“11월에 고지된 건보료는 올해 소득 기준”</td><td>11~12월분은 <b>전년도</b>, 1~10월분은 <b>전전년도</b> 소득 기준입니다(시행령 제41조 제3항).</td></tr>
-          <tr><td>“회사에 안 알려진다”</td><td>연말정산은 근로소득만 하지만 5월 미신고는 국세청 경정·건보 고지로 이어질 수 있습니다. 단정하지 말고 신고로 정리하세요.</td></tr>
-        </tbody>
-      </table>
+      </div>
     </div>
 
-    <h2 id="calendar">16. 오늘 확인 — 2027년 1월~11월 달력</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>시기</th><th>할 일</th></tr></thead>
-        <tbody>
-          <tr><td><b>2026년 12월 (지금)</b></td><td>2026년 부업 매출·매입 정리, 3.3% 원천징수 내역(지급처 원천징수영수증·지급명세) 모으기, 홈택스에서 사업소득·매출 자료 확인</td></tr>
-          <tr><td>2027년 1월 중순</td><td>국세청 <b>연말정산 간소화</b> 자료 공개 시점 확인(회사 제출용 — 사업소득은 회사 연말정산에 내지 않음)</td></tr>
-          <tr><td>2027년 2월</td><td>회사 연말정산(2월분 급여). 사업소득은 회사에 제출하지 않음</td></tr>
-          <tr><td>2027년 3월 10일</td><td>회사가 근로소득 지급명세서 제출</td></tr>
-          <tr><td>2027년 4월</td><td>사업소득 경비율·장부 경비 확정, 5월 신고 준비. 국세청 모두채움 안내 대상 여부 확인</td></tr>
-          <tr><td><b>2027-05-01(토) ~ 2027-05-31(월)</b></td><td><b>종합소득세 확정신고·납부</b> — 근로소득 불러오기 + 사업소득 입력, 기납부세액(연말정산 세액 + 3.3%) 차감</td></tr>
-          <tr><td>2027-06-30(수)</td><td>성실신고확인서 제출 대상자 신고·납부</td></tr>
-          <tr><td>2027-07-31(토) → <b>2027-08-02(월)</b></td><td>분할납부(1천만 원 초과 시) 2개월 한도</td></tr>
-          <tr><td>2027-11-01~15</td><td>국세청 <b>중간예납 고지서</b> 발급(대상인 경우)</td></tr>
-          <tr><td><b>2027-11-30(화)</b></td><td>중간예납 납부(고지된 경우)</td></tr>
-          <tr><td>2027년 11월분부터</td><td><b>2026년 귀속 보수 외 소득월액보험료</b> 반영 시작(2028년 10월분까지)</td></tr>
-        </tbody>
-      </table>
+    <h2 id="penalty">7. 신고하지 않으면 — 무신고 20%·과소 10%·납부지연 일 0.022%</h2>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 신고를 빠뜨렸을 때 가산세</div>
+      <div class="tablewrap">
+        <table class="compact">
+          <thead><tr><th>구분</th><th>가산세</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td>무신고(일반)</td><td><b>무신고납부세액 × 20%</b></td><td>국세기본법 §47조의2①2호</td></tr>
+            <tr><td>무신고(부정행위)</td><td><b>× 40%</b>(역외거래 60%)</td><td>§47조의2①1호</td></tr>
+            <tr><td>과소신고(일반)</td><td><b>과소신고납부세액 × 10%</b></td><td>§47조의3①2호</td></tr>
+            <tr><td>과소신고(부정행위)</td><td>부정행위 부분 40% + 나머지 10%</td><td>§47조의3①1호</td></tr>
+            <tr><td>납부지연</td><td><b>미납세액 × 지연일수 × 일 0.022%</b>(1일 10만분의 22)</td><td>§47조의4①1호, 시행령 §27조의4</td></tr>
+            <tr><td>고지 후 미납</td><td>지정납부기한까지 미납액의 3%, 그 후 월 0.67%, 독촉장 비용</td><td>§47조의4①3호·4호·1호의2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>가상 예(A): 5월에 더 낼 소득세 45만 원을 신고하지 않았다면 무신고가산세 45만 × 20% = 9만 원입니다. 여기에 납부지연가산세가 1년(365일) 붙으면 45만 × 0.022% × 365 = 3만 6,135원입니다(개인지방소득세에는 지방세기본법에 따른 가산세가 별도로 붙습니다).</p>
+    <p>복식부기의무자가 무신고하면 '무신고납부세액 × 20%'와 '수입금액 × 0.07%' 중 큰 금액, 부정무신고면 '수입금액 × 0.14%'와의 비교도 봅니다(§47조의2②). 돌려받을 세금이 있어도 기한 안에 신고하지 않으면 환급금이 지급되지 않습니다(국세청 모두채움(환급) 안내).</p>
+    <p>2027-01-01 시행 예정 개정(공포 전): 국세기본법 개정안(의안 2223413, 2026-12-02 국회 본회의 통과·12-11 정부 이송)은 납부지연가산세 기간의 끝을 '납부일의 전날'에서 '납부일'로 바꿔, 시행일 이후 법정납부기한 도래분이면 2027-05-31 기한분부터 하루를 더 셉니다(2026-12-19 기준 공포 전).</p>
+
+    <h3 id="installment">7-1. 낼 돈이 크면 — 분할납부(2개월)와 납부기한 연장</h3>
+    <p>납부할 세액이 1천만 원을 초과하면 일부를 납부기한이 지난 후 2개월 이내에 나눠 낼 수 있습니다(소득세법 §77, 시행령 §140). 금액은 ① 세액 2천만 원 이하이면 1천만 원을 초과하는 금액 ② 세액 2천만 원 초과이면 세액의 50% 이하입니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 분할납부 — 금액 기준과 기한</div>
+      <div class="vgrid v2">
+        <div class="vcard"><span class="badge">① 세액 2천만 원 이하</span><div class="vv" style="font-size:17px">1천만 원 초과 금액</div><div class="vs">예: 세액 1,500만 원 → 500만 원</div></div>
+        <div class="vcard"><span class="badge">② 세액 2천만 원 초과</span><div class="vv" style="font-size:17px">세액의 50% 이하</div><div class="vs">예: 세액 3,000만 원 → 1,500만 원 이하</div></div>
+      </div>
+      <ul class="tl" style="margin-top:12px">
+        <li><div class="d"><span class="hot">2027-05-31(월)</span></div><div class="task">납부기한 — 1차분 납부·신고서에 분납할 세액 기재</div></li>
+        <li><div class="d">2개월 후</div><div class="task">7월 31일(토)</div></li>
+        <li><div class="d"><span class="hot">2027-08-02(월)</span></div><div class="task">분할납부 기한(국세기본법 §5조 순연) — 2차분 납부</div></li>
+      </ul>
+      <p class="cap">분납은 별도 신청서나 승인 절차 없이 종합소득세 신고서의 '분납할 세액' 칸에 2차로 낼 금액을 적으면 됩니다(홈택스 신고서 작성 마지막 납부 단계). 기준은 가산세·지방소득세를 뺀 종합소득세 납부세액입니다. 납부기한 연장은 사유가 있을 때 별도로 신청해 세무서 승인을 받는 제도입니다(53편 부가세 납부기한 연장 참고). 2차 분납분을 기한까지 내지 않으면 그때부터 납부지연가산세가 붙습니다.</p>
+    </div>
+    <p>2027-05-31이 기한이면 분할납부 기한은 2개월 뒤인 7월 31일이지만 그 날이 토요일이므로 2027-08-02(월)까지로 넘어갑니다(국세기본법 §5조). 분납 금액은 홈택스 종합소득세 신고서의 '분납할 세액' 칸에 적으면 됩니다 — 별도 신청서·승인 없이 1차분은 신고·납부기한까지, 2차분은 기한이 지난 후 2개월 이내에 냅니다.</p>
+
+    <h2 id="health">8. 건강보험료 — 보수외소득 연 2,000만 원 초과분에 7.19%</h2>
+    <p>직장가입자도 월급(보수) 외에 소득이 있으면 보수 외 소득월액보험료가 따로 붙습니다(국민건강보험법 §71①, 시행령 §41).</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 보수 외 소득월액보험료 공식</div>
+      <div class="note">
+        <b style="font-size:16px">보수 외 소득월액 = (연간 보수 외 소득 − 2,000만 원) ÷ 12 × 소득평가율 → × 보험료율 7.19% + 장기요양</b>
+      </div>
+      <ul class="chips">
+        <li><b>대상</b> — 보수월액 산정에 포함된 보수를 제외한 직장가입자의 소득(이자·배당·사업·근로·연금·기타, 비과세 제외)이 연간 2,000만 원을 초과할 때(시행령 §41④). 이자·배당은 「소득세법」 §14③6호에 따른 소득이 1천만 원 이하이면 합산하지 않음(시행규칙 §44① 단서)</li>
+        <li><b>소득평가율</b> — 사업·이자·배당·기타 100%, 근로·연금 50%(시행규칙 §44②)</li>
+        <li><b>보험료율</b> — 2027년 직장가입자 7.19%(2026-09-08 건강보험정책심의위원회 의결로 2026년과 같은 수준 동결, 시행령 §44① 1만분의 719). 장기요양보험료율 2026년 0.9448% → 2027년 0.9994%(건강보험료 대비 13.90%, 2026-10-30 장기요양위원회 의결), 건강보험료 × 0.9994 ÷ 7.19</li>
+        <li><b>부담</b> — 직장가입자 본인 전액(국민건강보험법 §76②, 공단 「직장가입자 보수 외 소득월액보험료」)</li>
+        <li><b>'사업소득'</b>은 수입 전액이 아니라 소득세법상 사업소득금액(수입 − 필요경비)(시행규칙 §44①3호)</li>
+      </ul>
+    </div>
+    <p>여기서 '사업소득'은 수입 전액이 아니라 소득세법상 사업소득금액(수입 − 필요경비)입니다(시행규칙 §44①3호). 보험료는 직장가입자가 전액 부담합니다(국민건강보험법 §76②).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 연간 보수 외 소득별 건보료(2027년 요율, 가상)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <thead><tr><th>연간 보수 외 소득(사업소득금액)</th><th class="num">초과분</th><th class="num">월 소득월액(×100%)</th><th class="num">월 건강보험료(7.19%)</th><th class="num">월 장기요양(0.9994%)</th><th class="num">월 합계</th><th class="num">연간</th></tr></thead>
+          <tbody>
+            <tr><td>1,800만 원</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0원</td><td class="num">0원</td></tr>
+            <tr><td>2,000만 원</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0원</td><td class="num">0원</td></tr>
+            <tr><td>2,500만 원</td><td class="num">500만 원</td><td class="num">41만 6,666원</td><td class="num">29,950원</td><td class="num">4,160원</td><td class="num"><b>34,110원</b></td><td class="num">약 40만 9,320원</td></tr>
+            <tr><td>3,000만 원</td><td class="num">1,000만 원</td><td class="num">83만 3,333원</td><td class="num">59,910원</td><td class="num">8,320원</td><td class="num"><b>68,230원</b></td><td class="num">약 81만 8,760원</td></tr>
+            <tr><td>4,000만 원</td><td class="num">2,000만 원</td><td class="num">166만 6,666원</td><td class="num">119,830원</td><td class="num">16,650원</td><td class="num"><b>136,480원</b></td><td class="num">약 163만 7,760원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">표의 월 보험료는 소득월액·보험료의 10원 미만을 버린 가상 계산(2027년 요율 기준). 2026년 부과분 장기요양보험료율은 0.9448%(건강보험료 대비 13.14%)였으므로, 0.9994% 인상분만큼 2027년 11월분부터 월 보험료가 늘어납니다. 2026년 보수 외 소득월액보험료 상한은 월 4,591,740원(보건복지부고시 제2025-222호)입니다. 2027년 상한은 2026-12-19 기준 공표 전이며, 2028년 1~10월분은 2028년 요율이 바뀌면 달라질 수 있습니다(2027-11·12월분은 2027년 요율). 실제 금액은 공단 고지서가 기준입니다.<br>배우자의 직장건강보험 피부양자로 들어가 있다면 기준이 다릅니다. 피부양자 탈락(합산소득 2,000만 원 초과, 사업자등록 등)과 지역가입자 전환은 4편(건강보험 피부양자 탈락·지역가입자)에서 다룹니다.</p>
+    </div>
+
+    <h3 id="timing">8-1. 2026년 귀속 소득은 언제 건보료로 돌아오나 — 2027년 11월</h3>
+    <p>보수 외 소득은 국세청의 종합소득세 신고 자료를 공단이 받아 반영하므로 1년 이상 늦게 붙습니다(시행령 §41③).</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 보수 외 소득 반영 시기</div>
+      <div class="tablewrap">
+        <table class="compact">
+          <thead><tr><th>보험료 부과 월</th><th>반영하는 소득 자료</th></tr></thead>
+          <tbody>
+            <tr><td>매년 1월~10월</td><td>전전년도 귀속 소득(연금소득은 전년도)</td></tr>
+            <tr><td><b>매년 11월~12월</b></td><td><b>전년도 귀속 소득</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="tl" style="margin-top:12px">
+        <li><div class="d">2026년 귀속 부업 소득</div><div class="task">→ 2027년 5월 종합소득세 신고</div></li>
+        <li><div class="d"><span class="hot">2027년 11월분부터</span></div><div class="task">2028년 10월분까지의 보수 외 소득월액보험료에 반영</div></li>
+      </ul>
+      <p class="cap">반대로 2026년 1~10월 고지에는 2024년 귀속, 2026년 11~12월 고지에는 2025년 귀속 소득이 반영되어 있습니다. 매년 11월에 고지가 바뀌므로, 부업 소득이 늘어난 해가 있다면 다음 해 11월의 급여명세·고지서를 미리 살펴보세요. 소득이 줄었을 때 반영되는 시점도 같습니다.</p>
+    </div>
+
+    <h2>9. 중간예납과 보험설계사·방문판매원 특례</h2>
+    <h3 id="midyear">9-1. 11월에 미리 내는 중간예납</h3>
+    <p>종합소득이 있는 거주자는 국세청이 정한 중간예납세액을 11월 30일까지 낼 수 있습니다. 국세청은 11월 1~15일에 납부고지서를 발급합니다(소득세법 §65①). 중간예납세액은 직전 과세기간의 종합소득에 대한 소득세 납부세액(중간예납기준액)의 1/2입니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 중간예납 — 대상·일정·차감</div>
+      <div class="vgrid v3">
+        <div class="vcard"><span class="badge">대상</span><div class="vs">국세청 안내 "직전 과세기간(’24년) 종합소득세액의 1/2을 미리 납부 — ’24년 과세기간의 종합소득세 납부세액 100만 원 이상자 등 일부만 해당"(국세청 모두채움(환급) 안내). 고지서를 받지 않았다면 내지 않음</div></div>
+        <div class="vcard"><span class="badge">일정</span><div class="vs">11월 1~15일 납부고지서 발급 → 11월 30일까지 납부(소득세법 §65①)</div></div>
+        <div class="vcard"><span class="badge">차감</span><div class="vs">중간예납으로 낸 세액은 다음 해 5월 신고에서 기납부세액으로 차감</div></div>
+      </div>
+      <p class="cap">2026년 귀속 종합소득세를 2027년 5월에 냈다면 그 납부세액의 1/2이 2027년 11월 중간예납으로 고지될 수 있습니다. 직전 과세기간에 낸 세금이 없거나 금액이 작으면 고지되지 않을 수 있고, 고지서가 왔는데 대상이 아니라고 생각되면 국세상담센터(126)에 확인하세요.</p>
+    </div>
+
+    <h3 id="special">9-2. 연말정산 사업소득 특례 — 보험설계사·방문판매원</h3>
+    <p>모든 사업소득이 5월 신고 대상은 아닙니다. 보험설계사(보험모집인)·방문판매원·계약배달판매원이 받는 사업소득은 일정 요건을 갖추면 회사가 연말정산을 해 줍니다(소득세법 §144조의2, §73①4호, 시행령 §137).</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 연말정산 사업소득 특례</div>
+      <div class="vgrid v3">
+        <div class="vcard"><span class="badge">① 보험모집인</span><div class="vs">독립된 자격으로 보험가입자를 모집하는 자(간편장부대상자)</div></div>
+        <div class="vcard"><span class="badge">② 방문판매원</span><div class="vs">방문판매업자를 대신해 방문판매를 하거나 후원방문판매조직의 판매원으로 가입해 수당을 받는 자(지급처가 연말정산을 한 경우만 해당)</div></div>
+        <div class="vcard"><span class="badge">③ 계약배달 판매원</span><div class="vs">사업장을 개설하지 않고 음료품을 배달하는 계약배달 판매원(지급처가 연말정산을 한 경우만 해당)</div></div>
+      </div>
+      <ul class="chips">
+        <li><b>간편장부대상자 기준</b>: 국세청 「사업소득 — 사업소득 연말정산」 "해당 과세기간 신규 사업 개시 또는 해당 사업소득만 있는 자로서 직전 과세기간 수입금액 7,500만 원 미만". 업종별 기준 시행령 §208⑤2호 — 도·소매업 등 3억 원, 제조업·숙박음식업 등 1억 5천만 원, 부동산임대업·서비스업 등 7,500만 원 미만</li>
+      </ul>
+      <div class="note" style="margin:12px 0 0">
+        <b>방식·면제</b>
+        <ul class="small" style="margin:6px 0 0;padding-left:18px">
+          <li><b>방식</b>: 지급처가 다음 해 2월분 수당을 지급할 때(2월분이 없으면 2월 말일, 계약 해지 시 해지한 달) 그해 사업소득금액에 소득률(1−단순경비율)을 곱해 정산하고, 이미 3.3%로 뗀 세금과 비교해 추가 징수하거나 환급(§144조의2①). 추가 납부세액이 10만 원을 초과하면 2월~4월분 수당에서 나눠 뗄 수 있음(같은 조 ②. 다만 계약을 해지하는 달의 사업소득을 지급할 때는 나눠 떼지 않음 — 2025-12-23 개정)</li>
+          <li><b>면제</b>: 이 사업소득만 있고 다른 소득이 없으면 확정신고를 하지 않아도 됨(§73①4호). 그러나 근로소득·임대소득 등 다른 소득이 있으면 5월에 합산해 신고해야 하고, 2곳 이상에서 받아 합산 연말정산이 되지 않은 경우에도 5월에 신고(§73②)</li>
+        </ul>
+      </div>
+    </div>
+    <p>간편장부대상자 기준·2월분 정산·10만 원 초과 분할·5월 신고 면제는 위 카드와 각주에 정리했습니다.</p>
+
+    <h2 id="company">10. 회사에 알려지나 — 연말정산·건보·국세청 자료의 흐름</h2>
+    <p>"회사에 부업 사실이 티 나나요?"는 흔한 질문이지만, 단정할 수 없습니다. 확인 가능한 제도 흐름만 정리합니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 돈과 자료는 어디로 가나</div>
+      <div class="vgrid v2">
+        <div class="vcard"><span class="badge">연말정산</span><div class="vs">회사는 근로소득만 정산(§137①). 회사가 근로자의 사업소득을 조회해 합산하는 절차는 없음</div></div>
+        <div class="vcard"><span class="badge">지급명세·건보 신고</span><div class="vs">회사는 근로소득 지급명세서를 제출하고, 국민건강보험공단이 보수(급여) 자료를 받음. 회사가 사업소득 신고 자료를 받는 구조는 아님</div></div>
+        <div class="vcard"><span class="badge">보수 외 소득월액보험료</span><div class="vs">공단이 국세청의 종합소득 자료로 고지. 고지서는 가입자 본인에게 가고 직장가입자 본인이 전액 부담(국민건강보험법 §76②)</div></div>
+        <div class="vcard"><span class="badge">국세청</span><div class="vs">5월에 신고하지 않아도 국세청이 종합소득 자료(3.3% 원천징수 지급명세·간이지급명세서 등)로 확인할 수 있고, 이 경우 경정·고지가 이뤄짐. 이 과정에서 소득 자료가 사업장·기관에 확인될 수 있다고 단정하거나, 반대로 "절대 모른다"고 말할 수 없음</div></div>
+      </div>
+      <div class="note" style="margin:12px 0 0"><b>정리</b> '회사에 안 알려진다'를 전제로 신고 여부를 정하지 말고, 5월 신고와 11월 건보 고지를 기준으로 계획하세요</div>
+    </div>
+    <p>연말정산은 회사가 근로소득만 정산하는 절차이고, 회사가 사업소득을 합산 신고하는 구조는 아닙니다. 다만 국세청은 3.3% 원천징수·지급명세 자료로 소득을 확인해 경정·고지할 수 있고, 공단은 종합소득 자료로 보수 외 소득월액보험료를 고지합니다.</p>
+
+    <h2 id="mistakes">11. 가장 많이 틀리는 7가지</h2>
+    <p>아래 7개만 바로잡으면 됩니다.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 자주 하는 생각 ✗ → 사실 ✓</div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"연말정산 때 사업소득도 함께 정산된다"</div><div class="o"><span class="mk">✓</span>연말정산은 <b>근로소득만</b> 정산합니다(소득세법 §137①). 사업소득은 5월 종합소득세에서 합산합니다(§70).</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"3.3% 떼고 받았으니 세금은 끝났다"</div><div class="o"><span class="mk">✓</span>3.3%는 <b>미리 낸 세금</b>입니다. 5월에 경비율·공제를 반영해 다시 계산하면 차액을 더 내거나 돌려받습니다.</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"회사가 연말정산을 했으니 5월 신고는 안 해도 된다"</div><div class="o"><span class="mk">✓</span>근로소득만 있는 사람만 면제됩니다(§73①1호). 사업소득이 있으면 5월 신고는 필수입니다.</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"5월에 안 내도 나중에 내면 된다"</div><div class="o"><span class="mk">✓</span>무신고가산세 20%(부정 40%) + 납부지연 일 0.022% + 과소신고 10%가 붙습니다(국세기본법 §47조의2~4).</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"부업이 2,000만 원 이하니까 건보료는 0원"</div><div class="o"><span class="mk">✓</span>보수 외 소득은 연 2,000만 원 초과분에만 붙습니다. 초과하지 않으면 0원이 맞지만, 초과하면 초과분÷12×100%×7.19%를 냅니다.</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"11월에 고지된 건보료는 올해 소득 기준"</div><div class="o"><span class="mk">✓</span>11~12월분은 전년도, 1~10월분은 전전년도 소득 기준입니다(시행령 §41③).</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"회사에 안 알려진다"</div><div class="o"><span class="mk">✓</span>연말정산은 근로소득만 하지만 5월 미신고는 국세청 경정·건보 고지로 이어질 수 있습니다. 단정하지 말고 신고로 정리하세요.</div></div>
+    </div>
+
+    <h2 id="calendar">12. 오늘 확인 — 2027년 1월~11월 달력</h2>
+    <p>2027년 1월부터 11월까지, 이 순서로 확인하세요.</p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 체크리스트 타임라인</div>
+      <ul class="tl">
+        <li><div class="d">2026년 12월 (지금)</div><div class="task">2026년 부업 매출·매입 정리, 3.3% 원천징수 내역(지급처 원천징수영수증·지급명세) 모으기, 홈택스에서 사업소득·매출 자료 확인</div></li>
+        <li><div class="d">2027년 1월 중순</div><div class="task">국세청 연말정산 간소화 자료 공개 시점 확인(회사 제출용 — 사업소득은 회사 연말정산에 내지 않음)</div></li>
+        <li><div class="d">2027년 2월</div><div class="task">회사 연말정산(2월분 급여). 사업소득은 회사에 제출하지 않음</div></li>
+        <li><div class="d">2027년 3월 10일</div><div class="task">회사가 근로소득 지급명세서 제출</div></li>
+        <li><div class="d">2027년 4월</div><div class="task">사업소득 경비율·장부 경비 확정, 5월 신고 준비. 국세청 모두채움 안내 대상 여부 확인</div></li>
+        <li><div class="d"><span class="hot">2027-05-01(토) ~ 2027-05-31(월)</span></div><div class="task">종합소득세 확정신고·납부 — 근로소득 불러오기 + 사업소득 입력, 기납부세액(연말정산 세액 + 3.3%) 차감</div></li>
+        <li><div class="d">2027-06-30(수)</div><div class="task">성실신고확인서 제출 대상자 신고·납부</div></li>
+        <li><div class="d"><span class="hot">2027-07-31(토) → 2027-08-02(월)</span></div><div class="task">분할납부(1천만 원 초과 시) 2개월 한도</div></li>
+        <li><div class="d">2027-11-01~15</div><div class="task">국세청 중간예납 고지서 발급(대상인 경우)</div></li>
+        <li><div class="d"><span class="hot">2027-11-30(화)</span></div><div class="task">중간예납 납부(고지된 경우)</div></li>
+        <li><div class="d">2027년 11월분부터</div><div class="task">2026년 귀속 보수 외 소득월액보험료 반영 시작(2028년 10월분까지)</div></li>
+      </ul>
+      <p class="cap">근거: 소득세법 §65·§70·§70의2·§77·§137①, 시행령 §41③·§140. 상세 일정은 국세청 공고로 다시 확인하세요.</p>
     </div>
 
 
-    <div class="cta" id="free">
+<div class="cta" id="free">
       <div class="eyebrow">무료 대조 · 누락 찾기 · 세팅</div>
       <h3>5월 신고 전에 부업 매출부터 한 표로 — 정산 내역 대조부터</h3>
       <p>
@@ -630,66 +761,35 @@ pre{white-space:pre-wrap;word-break:break-word}
       </p>
     </div>
 
-    <h2 id="faq">18. 자주 묻는 질문</h2>
+    <h2 id="faq">자주 묻는 질문</h2>
     <details>
       <summary>연말정산 때 사업소득도 합산되나요?</summary>
-      <p>아니요. 연말정산은 회사가 근로소득만으로 하는 정산입니다. 소득세법 제137조 제1항은 ‘근로소득금액에 종합소득공제를 적용하여 종합소득과세표준을 계산’하도록 정하고, 사업소득을 더하는 절차가 없습니다. 사업소득(3.3% 원천징수 인적용역 포함)은 다음 해 5월 종합소득세 확정신고에서 근로소득과 합산합니다(제70조 제1항).</p>
+      <p>아니요. 연말정산은 회사가 근로소득만으로 하는 정산입니다. 소득세법 §137①은 '근로소득금액에 종합소득공제를 적용하여 종합소득과세표준을 계산'하도록 정하고 사업소득을 더하는 절차가 없습니다. 사업소득(3.3% 인적용역 포함)은 다음 해 5월 확정신고에서 근로소득과 합산합니다(§70①). <a href="#diff">→ 1·2절</a></p>
     </details>
     <details>
       <summary>3.3% 떼고 받았는데 5월에도 신고해야 하나요? 환급도 되나요?</summary>
-      <p>네, 신고 대상입니다. 3.3%는 소득세 3%(소득세법 제129조 제1항 제3호)와 개인지방소득세 0.3%(지방세법 제103조의13 제1항)를 합한 미리 낸 세금입니다. 5월에 경비율·공제를 반영해 다시 계산한 세금에서 이 3.3%와 연말정산 세액을 기납부세액으로 빼고 차액을 냅니다. 원천징수세액이 실제 세액보다 많으면 차액을 환급받으며, 기한 안에 신고해야 지급됩니다.</p>
+      <p>네, 신고 대상입니다. 3.3%는 소득세 3%(§129①3호)와 개인지방소득세 0.3%(지방세법 §103조의13①)를 합한 미리 낸 세금입니다. 5월에 경비율·공제를 반영해 다시 계산한 세금에서 이 3.3%와 연말정산 세액을 기납부세액으로 빼고 차액을 냅니다. 원천징수세액이 실제 세액보다 많으면 환급받으며, 기한 안에 신고해야 지급됩니다. <a href="#withholding">→ 4·6절</a></p>
     </details>
     <details>
-      <summary>근로소득만 있으면 5월 신고를 안 해도 되나요?</summary>
-      <p>네. 근로소득만 있는 자는 확정신고를 하지 않아도 됩니다(소득세법 제73조 제1항 제1호). 다만 2곳 이상 직장에서 받고 주된 근무지의 합산 연말정산을 하지 않았거나, 사업소득·연금소득·기타소득(기타소득금액 연 300만 원 초과)이 있으면 신고해야 합니다.</p>
-    </details>
-    <details>
-      <summary>언제까지 신고·납부하나요?</summary>
-      <p>다음 해 5월 1일부터 5월 31일까지입니다(소득세법 제70조 제1항). 2026년 귀속은 2027-05-31(월)이고, 성실신고확인서 제출 대상자는 2027-06-30까지입니다. 5월 31일이 토요일·일요일·공휴일이면 다음 날로 넘어갑니다(국세기본법 제5조). 2025년 귀속은 5월 31일이 일요일이어 2026-06-01(월)까지였습니다.</p>
+      <summary>근로소득만 있으면 5월 신고를 안 해도 되나요? 언제까지 신고·납부하나요?</summary>
+      <p>근로소득만 있는 자는 확정신고를 하지 않아도 됩니다(§73①1호). 다만 2곳 이상 직장에서 받고 주된 근무지 합산 연말정산을 하지 않았거나 사업소득·연금소득·기타소득(기타소득금액 연 300만 원 초과)이 있으면 신고해야 합니다. 기한은 다음 해 5월 1~31일(§70①)로 2026년 귀속은 2027-05-31(월), 성실신고확인서 제출 대상자는 2027-06-30(수)까지입니다(2025년 귀속은 2026-06-01(월)까지). <a href="#deadline">→ 5절</a></p>
     </details>
     <details>
       <summary>5월에 얼마나 더 내나요?</summary>
-      <p>① 근로소득금액 + 사업소득금액(+ 기타 소득) ② 종합소득공제 차감 → 과세표준 ③ 과세표준 × 기본세율(6~45%) − 세액공제 ④ − 기납부세액(연말정산 근로소득세 + 3.3% 원천징수 + 중간예납) 순서입니다. 예를 들어 총급여 5,000만 원·사업소득금액 500만 원(수입 1,000만 원, 경비 50% 가정)이면 추가 소득세 약 45만 원 + 지방소득세 4만 5,000원입니다(가상 검산).</p>
-    </details>
-    <details>
-      <summary>연말정산에서 낸 세금은 어떻게 되나요?</summary>
-      <p>5월 종합소득세 신고에서 기납부세액으로 차감합니다(소득세법 제76조 제3항 제4호). 홈택스 종합소득세 신고의 ‘근로소득 불러오기’로 연말정산 자료를 불러오면 급여·원천징수·공제 내역이 채워집니다.</p>
+      <p>① 근로소득금액 + 사업소득금액(+ 기타 소득) ② 종합소득공제 차감 → 과세표준 ③ 과세표준 × 기본세율(6~45%) − 세액공제 ④ − 기납부세액(연말정산 근로소득세 + 3.3% 원천징수 + 중간예납) 순서입니다. 예: 총급여 5,000만 원·사업소득금액 500만 원(수입 1,000만 원·경비 50% 가정)이면 추가 소득세 약 45만 원 + 지방소득세 4만 5,000원(가상 검산). <a href="#example">→ 6절</a></p>
     </details>
     <details>
       <summary>신고하지 않으면 가산세가 얼마인가요?</summary>
-      <p>무신고가산세는 무신고납부세액의 20%(부정행위 40%)입니다(국세기본법 제47조의2 제1항). 과소신고는 10%(제47조의3), 납부지연가산세는 일 0.022%(제47조의4, 시행령 제27조의4)입니다. 고지 후 지정납부기한을 넘기면 3% + 월 0.67%가 더해집니다.</p>
+      <p>무신고가산세는 무신고납부세액의 20%(부정행위 40%, 역외거래 60%)입니다(국세기본법 §47조의2①). 과소신고는 10%(§47조의3), 납부지연가산세는 일 0.022%(§47조의4, 시행령 §27조의4)입니다. 고지 후 지정납부기한을 넘기면 3% + 월 0.67%가 더해집니다. 돌려받을 세금이 있어도 기한 안에 신고하지 않으면 지급되지 않습니다. <a href="#penalty">→ 7절</a></p>
     </details>
     <details>
-      <summary>건강보험료는 얼마나 오르나요?</summary>
-      <p>직장가입자의 연간 보수 외 소득이 2,000만 원을 초과하면 (연간 보수 외 소득 − 2,000만 원) ÷ 12 × 소득평가율 × 7.19%를 직장가입자 본인이 전액 부담합니다(국민건강보험법 제71조, 시행령 제41조·제44조, 시행규칙 제44조). 사업소득은 100% 반영하고, 2027년 장기요양보험료율 0.9994%(건강보험료의 13.90%)가 붙습니다. 연 2,500만 원이면 월 34,110원(가상, 2027년 요율)입니다.</p>
-    </details>
-    <details>
-      <summary>건보료는 언제부터 붙나요?</summary>
-      <p>보수 외 소득 자료는 1~10월분에는 전전년도, 11~12월분에는 전년도 소득을 반영합니다(시행령 제41조 제3항). 2026년 귀속 부업 소득은 2027년 5월 신고를 거쳐 2027년 11월분부터 2028년 10월분에 반영됩니다.</p>
-    </details>
-    <details>
-      <summary>11월에 미리 내는 중간예납은 뭔가요?</summary>
-      <p>직전 과세기간 종합소득세 납부세액(중간예납기준액)의 1/2을 11월 30일까지 미리 내는 제도입니다(소득세법 제65조 제1항). 국세청이 11월 1~15일에 고지하며, 직전 연도 납부세액 100만 원 이상자 등 일부가 대상입니다. 중간예납은 다음 해 5월 신고에서 기납부세액으로 차감됩니다.</p>
-    </details>
-    <details>
-      <summary>2곳 이상 직장이면 연말정산은 어떻게 하나요?</summary>
-      <p>주된 근무지와 종된 근무지를 정해, 종된 근무지의 근로소득 원천징수영수증을 다음 해 2월분 급여를 받기 전에 주된 근무지에 제출하면 주된 근무지가 합산해 연말정산합니다(소득세법 제137조의2 제1항). 합산하지 않았다면 5월에 모든 근로소득을 합산해 신고합니다(제73조 제2항).</p>
-    </details>
-    <details>
-      <summary>보험설계사·방문판매원은 어떻게 다른가요?</summary>
-      <p>보험모집인·방문판매원·계약배달판매원이 받는 사업소득은 간편장부대상자(직전연도 수입 7,500만 원 미만 등 업종별 기준, 시행령 제208조 제5항)이면 회사가 연말정산을 합니다(소득세법 제144조의2, 시행령 제137조). 이 사업소득만 있고 다른 소득이 없으면 5월 신고를 생략할 수 있지만, 근로소득 등 다른 소득이 있으면 5월에 합산 신고해야 합니다.</p>
-    </details>
-    <details>
-      <summary>회사에 부업 소득이 알려지나요?</summary>
-      <p>연말정산은 회사가 근로소득만 정산하는 절차이고, 회사가 사업소득을 합산 신고하는 구조는 아닙니다. 다만 국세청은 3.3% 원천징수·지급명세 자료로 소득을 확인할 수 있고, 5월 미신고는 경정·고지로 이어질 수 있으며, 건강보험공단은 종합소득 자료로 보수 외 소득월액보험료를 고지합니다. ‘들키지 않는다’를 전제로 판단하지 마세요.</p>
-    </details>
-    <details>
-      <summary>이 글은 세무 자문인가요?</summary>
-      <p>아닙니다. 2026-12-19에 확인한 공개 법령·국세청·국민건강보험공단 안내를 정리한 것이고, 모든 급여·사업소득·건보료 예시는 가상입니다. 신고 대상과 세액은 본인 소득 기준으로 국세상담센터(126)·관할 세무서·세무대리인에게 확인하세요.</p>
+      <summary>건강보험료는 얼마나 오르나요? 언제부터 붙나요?</summary>
+      <p>직장가입자의 연간 보수 외 소득이 2,000만 원을 초과하면 (연간 보수 외 소득 − 2,000만 원) ÷ 12 × 소득평가율 × 7.19%를 본인이 전액 부담합니다(국민건강보험법 §71①, 시행령 §41·§44, 시행규칙 §44). 사업소득은 100% 반영하고, 2027년 장기요양 0.9994%(건강보험료의 13.90%)가 붙습니다. 연 2,500만 원이면 월 34,110원(가상, 2027년 요율). 보수 외 소득은 1~10월분에 전전년도, 11~12월분에 전년도 소득을 반영하므로(시행령 §41③) 2026년 귀속 부업 소득은 2027년 11월분부터 2028년 10월분에 반영됩니다. <a href="#health">→ 8절</a></p>
     </details>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
+    <details class="srcbox"><summary>근거 법령·공개 자료 보기 (2026-12-19 확인)</summary>
+<ul class="small">
       <li>소득세법 제70조(종합소득과세표준 확정신고 — 5월 1일~31일), 제73조(과세표준확정신고의 예외 — 근로소득만 있는 자, 원천징수 사업소득만 있는 자, 2곳 이상 근로소득): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=007000&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">국가법령정보센터</a> · <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=007300&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">제73조</a> (시행 2026-01-01, 법률 제21221호, 2026-12-19 확인)</li>
       <li>소득세법 제137조(근로소득세액의 연말정산 — 근로소득금액에 종합소득공제 적용), 제137조의2(2인 이상 근로소득 연말정산): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=013700&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">제137조</a> · <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=013702&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">제137조의2</a> (2026-12-19 확인)</li>
       <li>소득세법 제144조의2(과세표준확정신고 예외 사업소득세액의 연말정산 — 2월분, 10만 원 초과 2~4월 분할, 2025-12-23 개정), 제129조(원천징수세율 — ①3호 사업소득 100분의 3): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=014402&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">제144조의2</a> · <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=012900&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">제129조</a> (2026-12-19 확인)</li>
@@ -714,6 +814,7 @@ pre{white-space:pre-wrap;word-break:break-word}
     <p class="small">
       기준은 2026-12-19에 확인한 소득세법·시행령, 국세기본법·시행령, 지방세법, 국민건강보험법·시행령·시행규칙과 국세청·국민건강보험공단·보건복지부 안내입니다. 급여·사업소득·건보료 예시는 가상이고, 신고 대상과 세액은 본인 소득 기준으로 확인해야 합니다. 이 글은 법률·세무 자문이 아닙니다.
     </p>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -727,7 +828,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
