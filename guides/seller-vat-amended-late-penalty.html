@@ -36,22 +36,125 @@ br.m{display:none}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
 table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
-/* 요건·판정 카드 — 조건과 결과를 눈으로 나눠 본다 */
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 44편에서만: 요건·판정 카드(.fix)·구분 이름표(.plat) — 원문 규칙 유지 */
 .fix{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft)}
 .fix .row{display:grid;grid-template-columns:78px 1fr;gap:6px 10px;font-size:14px;line-height:1.6;margin:4px 0}
 .fix .row b{color:var(--ink)}
 @media(max-width:640px){.fix .row{grid-template-columns:1fr;gap:2px}.fix .row b{font-size:12px;opacity:.7}}
-/* 구분 이름표 */
 .plat{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:#111;color:#fff;vertical-align:2px}
 .plat.f{background:#b45309}
 .plat.l{background:#2563eb}
 .plat.n{background:#4b5563}
-/* 결론 상자 안의 줄 */
-.three{margin:0;padding-left:18px}
-.three li{margin:6px 0}
+article .cta#free{scroll-margin-top:70px}
+.note > b:not(:first-of-type),.warn > b:not(:first-of-type),.tip > b:not(:first-of-type){display:inline;margin:0;font-size:inherit;letter-spacing:0}
+@media screen and (max-width:640px){
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -64,7 +167,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "keywords": "부가세 수정신고, 부가세 기한후신고, 부가세 가산세, 무신고가산세 20%, 과소신고가산세 10%, 납부지연가산세 0.022%, 국세기본법 제48조, 가산세 감면 90%, 기한후신고 1개월 50%, 2027년 기한후신고 1주일 75%, 부정행위 가산세 40%, 간이과세자 4800만원 납부면제, 2027년 1월 25일 부가세 확정신고, 홈택스 수정신고, 예정신고 50% 감면",
       "articleSection": "정산·주문",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -90,7 +193,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "기한후신고와 수정신고는 뭐가 다른가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "법정신고기한까지 신고서를 냈으면 수정신고(국세기본법 제45조), 내지 않았으면 기한 후 신고(제45조의3)입니다. 수정신고는 과소신고가산세(10%)만, 기한 후 신고는 무신고가산세(20%)만 감면 대상입니다. 감면율도 수정신고가 1개월 이내 90%부터 10%까지, 기한 후 신고는 1주일 이내 75%(2027년부터)·1개월 이내 50%부터 20%까지로 다릅니다."
+            "text": "법정신고기한까지 신고서를 냈으면 수정신고(국세기본법 제45조), 내지 않았으면 기한 후 신고(제45조의3)입니다. 수정신고는 과소신고가산세(10%)만, 기한 후 신고는 무신고가산세(20%)만 감면 대상이고, 감면율은 1개월 이내 90%·1주일 이내 75%(2027년부터)·1개월 이내 50%부터 20%까지로 다릅니다."
           }
         },
         {
@@ -98,15 +201,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "부가세 신고를 아예 안 했는데 1개월 안에 하면 가산세가 얼마인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "무신고가산세 20%(납부세액 500,000원이면 100,000원)에서 50%를 감면받아 50,000원이 남고, 납부지연가산세가 하루 0.022%(500,000원이면 110원)씩 붙습니다. 2026년 2기(기한 2027-01-25)는 2027-01-01 시행 개정이 적용돼 1주일 이내(2월 1일까지) 기한 후 신고하면 75% 감면되어 25,000원이 됩니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "2027년 기한후신고 1주일 이내 75% 감면은 언제부터인가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "2026년 12월 2일 국회를 통과한 국세기본법 개정안(의안 2223413)은 2027년 1월 1일 이후 기한 후 신고하는 경우부터 1주일 이내 구간을 신설해 무신고가산세의 75%를 감면합니다(1주일 초과 1개월 이내는 50% 유지). 2026년 12월 18일 기준 공포 전이며, 2026년 2기 신고기한(2027-01-25)을 놓쳤다면 시행 후 기한 후 신고가 되므로 2월 1일까지 75% 구간에 들어갑니다."
+            "text": "무신고가산세 20%(500,000원이면 100,000원)에서 50%를 감면받아 50,000원이 남고, 납부지연가산세가 하루 0.022%(110원)씩 붙습니다. 2026년 2기(기한 2027-01-25)는 1주일 이내(2월 1일까지) 기한 후 신고하면 75% 감면되어 25,000원입니다."
           }
         },
         {
@@ -114,7 +209,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "납부지연가산세도 수정신고하면 깎이나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아니요. 국세기본법 제48조 제2항의 수정신고 감면은 과소신고가산세(제47조의3)만, 기한 후 신고 감면은 무신고가산세(제47조의2)만 대상으로 합니다. 납부지연가산세는 미납세액 × 일수 × 0.022%(연 8.03%)로 빨리 낼수록 줄어듭니다."
+            "text": "아니요. 국세기본법 제48조 제2항의 수정신고 감면은 과소신고가산세(제47조의3)만, 기한 후 신고 감면은 무신고가산세(제47조의2)만 대상입니다. 납부지연가산세는 미납세액 × 일수 × 0.022%(연 8.03%)로 빨리 낼수록 줄어듭니다."
           }
         },
         {
@@ -122,7 +217,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "가산세는 어느 날부터 세나요? 1월 25일이 기한이면 언제까지가 1개월인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "법정신고기한 다음 날부터 셉니다. 2027년 1월 25일(월)이 기한이면 1월 26일이 1일째이고, 1개월 이내는 2월 25일(목)까지입니다. 3개월 이내는 4월 25일이 일요일이라 다음 영업일인 4월 26일(월)까지, 6개월 이내는 7월 25일이 일요일이라 7월 26일(월)까지입니다."
+            "text": "법정신고기한 다음 날부터 셉니다. 2027년 1월 25일(월)이 기한이면 1월 26일이 1일째이고, 1개월 이내는 2월 25일(목)까지입니다. 3개월 이내는 4월 26일(월), 6개월 이내는 7월 26일(월)까지입니다(4월 25일·7월 25일이 일요일)."
           }
         },
         {
@@ -130,31 +225,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "500,000원을 3개월 안에 수정신고하면 가산세가 얼마인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "과소신고가산세는 500,000원의 10%인 50,000원이고, 1개월 초과 3개월 이내 수정신고는 75%를 감면받아 12,500원이 남습니다. 납부지연가산세는 110원 × 경과일수(예: 44일이면 4,840원)를 더합니다. 같은 금액을 신고 자체를 안 했다가 기한 후 신고하면 3개월 구간 감면은 30%라 무신고가산세 70,000원이 남습니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "2년이 지나면 감면이 전혀 없나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "수정신고 감면은 기한 후 2년 이내까지만 받을 수 있고, 그 뒤에는 과소신고가산세 10%를 전액 부담합니다. 기한 후 신고 감면은 6개월이 지나면 없습니다. 다만 부과제척기간(일반 5년, 무신고 7년 등) 안이고 세무서가 경정·결정을 통지하기 전이라면 수정신고 자체는 할 수 있습니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "부정행위로 과소신고하면 가산세가 얼마인가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "부정행위로 과소신고한 부분에는 40%(역외거래 60%)가 붙고, 부정행위가 아닌 부분에는 10%가 붙습니다. 무신고도 부정행위면 40%입니다. 부정행위는 이중장부 작성, 거짓 증빙, 장부 파기, 재산 은닉, 거래 조작·은폐, 사기 등입니다(국세기본법 시행령 제12조의2)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "간이과세자는 연매출 4,800만원 미만이면 신고를 안 해도 되나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "아닙니다. 납부의무만 면제될 뿐(부가가치세법 제69조) 확정신고 의무는 그대로입니다(제67조). 대신 납부의무가 면제되는 과세기간에는 무신고가산세를 적용하지 않습니다(국세기본법 제47조의2 제3항). 재고납부세액처럼 납부세액에 더하는 세액은 면제되지 않고, 사업자등록을 늦게 한 가산세는 따로 붙습니다."
+            "text": "과소신고가산세는 500,000원의 10%인 50,000원이고, 1개월 초과 3개월 이내 수정신고는 75% 감면으로 12,500원이 남습니다. 납부지연가산세는 110원 × 경과일수(44일이면 4,840원)를 더합니다. 신고 자체를 안 했다면 3개월 구간 감면 30%로 무신고가산세 70,000원이 남습니다."
           }
         },
         {
@@ -162,7 +233,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "세무서에서 안내문을 받은 뒤에도 수정신고 감면을 받을 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "안내문을 받았다는 사실만으로는 감면에서 빠지지 않습니다. 다만 세무공무원이 해당 부가가치세에 관하여 조사에 착수한 것을 알고 수정신고·기한 후 신고를 하거나, 관할 세무서장으로부터 과세자료 해명 통지를 받고 수정신고를 하면 감면에서 제외됩니다(국세기본법 시행령 제29조). 통지가 오기 전에 신고해야 감면을 받습니다."
+            "text": "안내문을 받았다는 사실만으로는 빠지지 않습니다. 다만 세무공무원이 해당 부가가치세 조사에 착수한 것을 알고 신고하거나, 관할 세무서장으로부터 과세자료 해명 통지를 받고 수정신고를 하면 감면에서 제외됩니다(국세기본법 시행령 제29조)."
           }
         }
       ]
@@ -170,9 +241,23 @@ pre{white-space:pre-wrap;word-break:break-word}
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://no-office-work.github.io/"},
-        {"@type": "ListItem", "position": 2, "name": "실전 가이드", "item": "https://no-office-work.github.io/guides/"},
-        {"@type": "ListItem", "position": 3, "name": "부가세 수정신고·기한후신고·가산세(44편)"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://no-office-work.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 가이드",
+          "item": "https://no-office-work.github.io/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "부가세 수정신고·기한후신고·가산세(44편)"
+        }
       ]
     }
   ]
@@ -200,16 +285,13 @@ pre{white-space:pre-wrap;word-break:break-word}
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 신고 불성실 가산세</div>
     <h1>덜 냈으면 10%,<br class="m"> 안 냈으면 20%,<br class="m"> 늦은 하루는 0.022%</h1>
     <p class="lead">
-      12월 매출에서 <b>5,500,000원</b>을 빠뜨렸다면 추가로 낼 부가세는 <b>500,000원</b>입니다.
-      신고를 했는데 덜 냈다면 과소신고가산세 <b>10%(50,000원)</b>, 아예 안 냈다면 무신고가산세 <b>20%(100,000원)</b>.
-      같은 500,000원이라도 1개월 안에 수정신고하면 <b>5,000원</b>, 기한 후 신고로 3개월 안이면 <b>70,000원</b>,
-      6개월이 지나면 <b>100,000원</b>이 되고, 늦은 날마다 <b>110원</b>이 따로 붙습니다.
+      12월 매출에서 <b>5,500,000원</b>을 빠뜨리면 추가 부가세는 <b>500,000원</b>입니다.
+      덜 냈으면 <b>과소신고 10%(50,000원)</b>, 아예 안 냈으면 <b>무신고 20%(100,000원)</b>.
+      1개월 안 수정신고는 <b>5,000원</b>, 기한 후 신고 3개월 안은 <b>70,000원</b>, 6개월이 지나면 <b>100,000원</b>이고 늦은 날마다 <b>110원</b>이 붙습니다.
     </p>
     <div class="meta">
-      <span>✓ 국세기본법 §45·§45의3·§47의2~4·§48, 시행령 §27의4·§29 2026-12-18 확인</span>
-      <span>✓ 부가가치세법 §48·§49·§60·§67·§69</span>
-      <span>✓ 가상 500,000원 검산 0원 오차</span>
-      <span>✓ 읽는 데 약 14분</span>
+      <span>✓ 국세기본법 §45·§45의3·§47의2~4·§48, 시행령 §27의4·§29 · 부가가치세법 §48·§49·§60·§67·§69 2026-12-18 확인 · 가상 500,000원 검산 0원 오차</span>
+      <span>✓ 2026년 2기 기한 2027.1.25(월) · 읽는 데 약 5분</span>
     </div>
   </div>
 </header>
@@ -225,455 +307,435 @@ pre{white-space:pre-wrap;word-break:break-word}
     </div>
 
     <p class="lead-in">
-      기준은 2026-12-18에 직접 열어 확인한 <b>국세기본법</b>(제45조·제45조의3·제47조의2~제47조의4·제48조, 시행령 제12조의2·제27조의4·제29조),
-      <b>부가가치세법</b>(제48조·제49조·제60조·제67조·제69조), <b>국세청 「가산세·과태료」 안내</b>,
-      <b>국회 의안정보시스템</b>(의안 2223413, 2026-12-02 의결·2026-12-18 기준 공포 전)입니다.
-      화면과 메뉴 이름은 시점에 따라 다를 수 있고, 아래 금액은 설명을 위한 <b>가상 값</b>입니다.
-      이 글은 세무·회계 자문이 아니고, 신고서 작성을 대신하지 않습니다.
+      기준은 2026-12-18에 확인한 <b>국세기본법</b>(제45조·제45조의3·제47조의2~제47조의4·제48조, 시행령 제12조의2·제27조의4·제29조),
+      <b>부가가치세법</b>(제48조·제49조·제60조·제67조·제69조), <b>국세청 「가산세·과태료」</b>,
+      <b>국회 의안정보시스템</b>(의안 2223413, 2026-12-02 의결·공포 전)입니다. 메뉴 이름은 달라질 수 있고 금액은 가상 값입니다.
+      세무·회계 자문이 아닙니다.
     </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 부가세 가산세, 먼저 확인할 숫자 4개</div>
+      <div class="vgrid v4">
+        <div class="vcard"><span class="badge">① 과소신고 (일반)</span><div class="vv">10%</div><div class="vs">수정신고 1개월 이내 90% 감면 → 실효 1%</div></div>
+        <div class="vcard"><span class="badge">② 무신고 (일반)</span><div class="vv">20%</div><div class="vs">기한 후 신고 1개월 이내 50% 감면</div></div>
+        <div class="vcard"><span class="badge">③ 납부지연</span><div class="vv">0.022%</div><div class="vs">하루 110원(500,000원 기준) · 감면 없음</div></div>
+        <div class="vcard ok"><span class="badge">④ 2026년 2기 신고기한</span><div class="vv">2027.1.25</div><div class="vs">월요일 · 일반 2기·간이과세자</div></div>
+      </div>
+    </div>
 
     <div class="tip">
       <b>결론 3줄</b>
       <ul class="three">
-        <li>① 먼저 길을 가른다 — <strong>신고는 했는데 덜 냈으면 수정신고</strong>(과소신고 10%, 1개월 이내 90% 감면 → 실효 1%),
-        <strong>아예 안 냈으면 기한 후 신고</strong>(무신고 20%, 1개월 이내 50% → 실효 10%). 같은 지각이라도 수정신고 쪽 부담이 훨씬 작습니다.</li>
-        <li>② 감면은 <strong>신고 가산세에만</strong> 붙는다 — 납부지연가산세(하루 0.022%)는 수정·기한 후 신고와 무관하게
-        <strong>납부하는 날까지 계속</strong> 늘어납니다. 신고와 납부는 같은 날 끝내는 것이 좋습니다.</li>
-        <li>③ 날짜가 곧 돈이다 — 2027-01-25 이후 <strong>1개월(2월 25일) 안</strong>에 수정신고하면 90% 감면, 기한 후 신고는
-        <strong>1주일(2월 1일) 안</strong>에 해야 2027년 개정으로 75% 감면. 구간은 <strong>기한 다음 날</strong>부터 셉니다.</li>
+        <li>① <strong>먼저 길을 가른다</strong> — 신고했는데 덜 냈으면 <strong>수정신고</strong>(과소신고 10%, 1개월 이내 90% 감면 → 실효 1%), 아예 안 냈으면 <strong>기한 후 신고</strong>(무신고 20%, 1개월 이내 50% → 실효 10%). 같은 지각이라도 수정신고 쪽이 훨씬 작습니다.</li>
+        <li>② <strong>감면은 신고 가산세에만</strong> 붙는다 — 납부지연가산세(하루 0.022%)는 납부하는 날까지 계속 늘어납니다.</li>
+        <li>③ <strong>날짜가 곧 돈이다</strong> — 2027-01-25 이후 1개월(2월 25일) 안 수정신고는 90%, 기한 후 신고는 1주일(2월 1일) 안이어야 2027년 개정으로 75% 감면. 구간은 <b>기한 다음 날</b>부터 셉니다.</li>
       </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#situation">1. 세 가지 길 — 수정신고·경정청구·기한 후 신고</a></li>
-      <li><a href="#three">2. 가산세 3종 — 20%·10%·0.022%는 어디에 붙나</a></li>
-      <li><a href="#under">3. 과소신고 10% — 수정신고하면 90%가 깎인다</a></li>
-      <li><a href="#none">4. 무신고 20% — 기한 후 신고, 6개월이 지나면 감면 없음</a></li>
-      <li><a href="#late">5. 납부지연 0.022% — 감면은 없고 하루 110원</a></li>
-      <li><a href="#example">6. 가상 5,500,000원 — 500,000원이 얼마가 되나</a></li>
-      <li><a href="#dates">7. 구간은 날짜로 갈린다 — 2027-01-25가 0일째</a></li>
-      <li><a href="#guilt">8. 부정행위 40% — '알면서 안 했다'의 선</a></li>
-      <li><a href="#simple">9. 간이과세자 — 4,800만원 미만이면 무신고가산세 0</a></li>
-      <li><a href="#prepay">10. 예정신고·예정고지 — 확정신고 전에 고치면 50%</a></li>
-      <li><a href="#other">11. 세금계산서·현금영수증 가산세는 따로 붙는다</a></li>
-      <li><a href="#nomit">12. 감면을 못 받는 경우 — 이 세 줄을 먼저 본다</a></li>
-      <li><a href="#hometax">13. 홈택스 순서와 납부 — 신고와 납부는 따로</a></li>
-      <li><a href="#traps">14. 가장 많이 틀리는 7가지</a></li>
-      <li><a href="#free">15. 오늘 10분 — 무료 도구와 유료 세팅</a></li>
-      <li><a href="#faq">16. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#situation">1 세 가지 길</a></li>
+      <li><a href="#three">2 가산세 3종</a></li>
+      <li><a href="#under">3 과소신고 10%</a></li>
+      <li><a href="#none">4 무신고 20%</a></li>
+      <li><a href="#late">5 납부지연 0.022%</a></li>
+      <li><a href="#example">6 가상 검산</a></li>
+      <li><a href="#dates">7 구간 날짜</a></li>
+      <li><a href="#guilt">8 부정행위 40%</a></li>
+      <li><a href="#simple">9 간이과세자</a></li>
+      <li><a href="#prepay">10 예정신고·예정고지</a></li>
+      <li><a href="#other">11 세금계산서 가산세</a></li>
+      <li><a href="#nomit">12 감면 제외</a></li>
+      <li><a href="#hometax">13 홈택스·납부</a></li>
+      <li><a href="#traps">14 자주 틀리는 7가지</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#source">근거 자료</a></li>
     </ul>
 
     <h2 id="situation">1. 세 가지 길 — 수정신고·경정청구·기한 후 신고</h2>
-    <p>
-      “부가세를 잘못 냈다”는 말은 세 가지 다른 상황을 한꺼번에 부릅니다.
-      갈림길은 <b>처음에 신고서를 냈는지</b>, 그리고 <b>돈을 덜 냈는지 더 냈는지</b> 단 두 가지입니다.
-      길을 잘못 잡으면 홈택스 메뉴가 열리지도 않고, 가산세율도 두 배로 뛰어듭니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>상황</th><th>절차</th><th>언제까지</th><th>가산세</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>신고는 했는데 <b>덜 냈나</b></td>
-            <td><span class="plat l">수정신고</span> §45</td>
-            <td>세무서가 경정·결정 통지하기 전 · 부과제척기간 전</td>
-            <td>과소신고 <b>10%</b> + 납부지연<br><span class="small">1개월 이내 90% 감면</span></td>
-          </tr>
-          <tr>
-            <td>신고는 했는데 <b>더 냈나</b></td>
-            <td><span class="plat n">경정청구</span> §45의2</td>
-            <td>법정신고기한 후 <b>5년</b> 이내</td>
-            <td>없음 (돌려받는 절차)</td>
-          </tr>
-          <tr>
-            <td>기한까지 <b>아예 안 냈나</b></td>
-            <td><span class="plat f">기한 후 신고</span> §45의3</td>
-            <td>세무서가 세액을 결정·통지하기 전</td>
-            <td>무신고 <b>20%</b> + 납부지연<br><span class="small">1개월 이내 50% 감면</span></td>
-          </tr>
-        </tbody>
-      </table>
+    <p>“부가세를 잘못 냈다”는 말은 세 가지 상황을 한꺼번에 부릅니다. 갈림길은 <b>신고서를 냈는지</b>, <b>돈을 덜 냈는지 더 냈는지</b>입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 세 가지 길 — 수정신고·경정청구·기한 후 신고</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:18%"><col style="width:27%"><col style="width:31%"></colgroup>
+          <thead><tr><th>상황</th><th>절차</th><th>언제까지</th><th>가산세</th></tr></thead>
+          <tbody>
+            <tr><td>신고는 했는데 <b>덜 냈나</b></td><td><span class="plat l">수정신고</span> §45</td><td>세무서가 경정·결정 통지하기 전 · 부과제척기간 전</td><td>과소신고 <b>10%</b> + 납부지연 <span class="small">1개월 이내 90% 감면</span></td></tr>
+            <tr><td>신고는 했는데 <b>더 냈나</b></td><td><span class="plat n">경정청구</span> §45의2</td><td>법정신고기한 후 <b>5년</b> 이내</td><td>없음 (돌려받는 절차)</td></tr>
+            <tr><td>기한까지 <b>아예 안 냈나</b></td><td><span class="plat f">기한 후 신고</span> §45의3</td><td>세무서가 세액을 결정·통지하기 전</td><td>무신고 <b>20%</b> + 납부지연 <span class="small">1개월 이내 50% 감면</span></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      부가가치세 확정신고 기한은 과세기간이 끝난 후 <b>25일 이내</b>입니다(부가가치세법 §49①).
-      개인 일반과세자의 2026년 2기(7월 1일~12월 31일)와 간이과세자의 2026년 귀속분은 모두
-      <b>2027년 1월 25일(월)</b>이 기한입니다(§67①). 이 날이 지나면 “수정신고”가 아니라 “기한 후 신고”가 되는 것이니,
-      기한을 넘겼다는 사실을 안 순간 <b>신고서를 이미 냈었는지</b>부터 되짚어야 합니다.
-    </p>
-    <div class="tip">
-      <b>한 줄 기준</b> — “이 과세기간 부가세 신고서를 <b>한 번이라도 냈나?</b>”
-      냈다면 수정신고(§45), 안 냈다면 기한 후 신고(§45의3). 기한 후 신고 뒤에 다시 고치는 것은 수정신고지만,
-      감면 비율은 ‘기한 내 신고자’와 다릅니다(12절).
+    <p>부가가치세 확정신고 기한은 과세기간이 끝난 후 <b>25일 이내</b>(부가가치세법 §49①)이고, 2026년 2기(7월 1일~12월 31일)와 간이과세자 2026년 귀속분은 모두 <b>2027년 1월 25일(월)</b>입니다(§67①). 이 날이 지나면 수정신고가 아니라 기한 후 신고가 되니, 신고서를 이미 냈었는지부터 되짚어야 합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 한 줄 기준</div>
+      <div class="tip"><b>한 줄 기준</b>“이 과세기간 부가세 신고서를 <b>한 번이라도 냈나?</b>” 냈다면 수정신고(§45), 안 냈다면 기한 후 신고(§45의3). 기한 후 신고 뒤에 다시 고치는 것은 수정신고지만, 감면 비율은 ‘기한 내 신고자’와 다릅니다(12절).</div>
     </div>
 
     <h2 id="three">2. 가산세 3종 — 20%·10%·0.022%는 어디에 붙나</h2>
-    <p>
-      부가세 신고·납부와 관련된 가산세는 <b>국세기본법</b>에 세 가지로 정해져 있습니다.
-      이름이 비슷해 보여도 붙는 조건과 계산 기준이 다르고, <b>같은 거래에 여럿이 함께 붙을 수 있습니다</b>.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>가산세</th><th>붙는 경우</th><th>일반</th><th>부정</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>무신고</b></td>
-            <td>기한까지 신고서 없음</td>
-            <td><b>20%</b></td>
-            <td>40%</td>
-            <td>§47의2①</td>
-          </tr>
-          <tr>
-            <td><b>과소신고</b></td>
-            <td>신고했으나 적게 신고</td>
-            <td><b>10%</b></td>
-            <td>부정분 40% + 나머지 10%</td>
-            <td>§47의3①</td>
-          </tr>
-          <tr>
-            <td><b>납부지연</b></td>
-            <td>기한까지 안 냄·덜 냄</td>
-            <td colspan="2"><b>미납세액 × 일수 × 0.022%</b></td>
-            <td>§47의4①, 영 §27의4①</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>부가세 가산세는 국세기본법에 세 가지로 정해져 있고, 같은 거래에 여럿이 붙을 수 있습니다. 기준은 산출세액이 아니라 그 신고로 더 내야 할 세액입니다. 무신고는 <b>무신고납부세액</b>(§47의2① 괄호), 과소신고는 <b>과소신고납부세액등</b>=과소신고한 납부세액+초과신고한 환급세액(§47의3① 괄호)이고, 둘 다 가산세와 이자 상당 가산액은 빼고 셉니다. 500,000원을 더 내야 한다면 무신고 100,000원, 과소신고 50,000원, 납부지연 하루 110원이 출발점입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 가산세 3종 — 붙는 경우와 근거</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:15%"><col style="width:30%"><col style="width:13%"><col style="width:25%"><col style="width:17%"></colgroup>
+          <thead><tr><th>가산세</th><th>붙는 경우</th><th>일반</th><th>부정</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td><b>무신고</b></td><td>기한까지 신고서 없음</td><td><b>20%</b></td><td>40%</td><td>§47의2①</td></tr>
+            <tr><td><b>과소신고</b></td><td>신고했으나 적게 신고</td><td><b>10%</b></td><td>부정분 40% + 나머지 10%</td><td>§47의3①</td></tr>
+            <tr><td><b>납부지연</b></td><td>기한까지 안 냄·덜 냄</td><td colspan="2"><b>미납세액 × 일수 × 0.022%</b></td><td>§47의4①, 영 §27의4①</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      계산의 출발점이 되는 금액은 ‘산출세액’이 아니라 <b>그 신고로 더 내야 할 세액</b>입니다.
-      무신고가산세의 기준은 <b>무신고납부세액</b>(§47의2① 괄호), 과소신고가산세의 기준은
-      <b>과소신고납부세액등</b>=과소신고한 납부세액 + 초과신고한 환급세액(§47의3① 괄호)이고,
-      둘 다 <b>가산세와 이자 상당 가산액은 빼고</b> 셉니다. 500,000원을 더 내야 한다면
-      무신고는 100,000원, 과소신고는 50,000원, 납부지연은 하루 110원이 출발점입니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>영세율</b><span>수출 등 영세율 과세표준이 있는 사업자가 무신고·과소신고하면 그 과세표준의 <b>0.5%</b>가 더해집니다(§47의2②2, §47의3②2).</span></div>
-      <div class="row"><b>함께 붙음</b><span>신고서를 안 내고 돈도 안 냈다면 무신고가산세와 납부지연가산세가 <b>각각</b> 붙습니다. 서로 다른 사유로 매기는 가산세라 겹쳐도 이상하지 않습니다.</span></div>
-      <div class="row"><b>기준 제외</b><span>가산세와 ‘세법에 따라 가산하여 납부하여야 할 이자 상당 가산액’은 가산세 산정 기초에서 뺍니다(§47의2①, §47의3① 괄호).</span></div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 꼭 같이 보는 세 줄</div>
+      <div class="fix">
+        <div class="row"><b>영세율</b><span>수출 등 영세율 과세표준이 있는 사업자가 무신고·과소신고하면 그 과세표준의 <b>0.5%</b>가 더해집니다(§47의2②2, §47의3②2).</span></div>
+        <div class="row"><b>함께 붙음</b><span>신고서를 안 내고 돈도 안 냈다면 무신고가산세와 납부지연가산세가 <b>각각</b> 붙습니다. 서로 다른 사유로 매기는 가산세라 겹쳐도 이상하지 않습니다.</span></div>
+        <div class="row"><b>기준 제외</b><span>가산세와 ‘세법에 따라 가산하여 납부하여야 할 이자 상당 가산액’은 가산세 산정 기초에서 뺍니다(§47의2①, §47의3① 괄호).</span></div>
+      </div>
     </div>
 
     <h2 id="under">3. 과소신고 10% — 수정신고하면 90%가 깎인다</h2>
-    <p>
-      기한 안에 신고서를 냈는데 매출 한 줄을 빠뜨렸다면 과소신고가산세입니다.
-      과소신고납부세액등의 <b>10%</b>(§47의3①2호)이고, 여기에 수정신고 감면(§48②1호)이 붙습니다.
-      감면율은 법정신고기한이 지난 뒤 <b>얼마나 빨리 수정신고했는지</b>로 여섯 단계입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>기한이 지난 뒤</th><th>감면율</th><th>실효 세율</th><th>500,000원이면</th></tr></thead>
-        <tbody>
-          <tr><td><b>1개월 이내</b></td><td><b>90%</b></td><td>1%</td><td><b>5,000원</b></td></tr>
-          <tr><td>1개월 초과 3개월 이내</td><td>75%</td><td>2.5%</td><td>12,500원</td></tr>
-          <tr><td>3개월 초과 6개월 이내</td><td>50%</td><td>5%</td><td>25,000원</td></tr>
-          <tr><td>6개월 초과 1년 이내</td><td>30%</td><td>7%</td><td>35,000원</td></tr>
-          <tr><td>1년 초과 1년 6개월 이내</td><td>20%</td><td>8%</td><td>40,000원</td></tr>
-          <tr><td>1년 6개월 초과 2년 이내</td><td>10%</td><td>9%</td><td>45,000원</td></tr>
-          <tr><td>2년 초과</td><td>없음</td><td>10%</td><td>50,000원</td></tr>
-        </tbody>
-      </table>
+    <p>기한 안에 신고서를 냈는데 매출 한 줄을 빠뜨렸다면 과소신고가산세입니다. 과소신고납부세액등의 <b>10%(§47의3①2호)</b>이고, 여기에 수정신고 감면(§48②1호)이 붙습니다. 감면율은 법정신고기한이 지난 뒤 얼마나 빨리 수정신고했는지로 여섯 단계입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 과소신고가산세 — 수정신고 감면 7구간</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:34%"><col style="width:16%"><col style="width:18%"><col style="width:32%"></colgroup>
+          <thead><tr><th>기한이 지난 뒤</th><th>감면율</th><th>실효 세율</th><th>500,000원이면</th></tr></thead>
+          <tbody>
+            <tr><td><b>1개월 이내</b></td><td><b>90%</b></td><td><b>1%</b></td><td><b>5,000원</b></td></tr>
+            <tr><td>1개월 초과 3개월 이내</td><td>75%</td><td>2.5%</td><td>12,500원</td></tr>
+            <tr><td>3개월 초과 6개월 이내</td><td>50%</td><td>5%</td><td>25,000원</td></tr>
+            <tr><td>6개월 초과 1년 이내</td><td>30%</td><td>7%</td><td>35,000원</td></tr>
+            <tr><td>1년 초과 1년 6개월 이내</td><td>20%</td><td>8%</td><td>40,000원</td></tr>
+            <tr><td>1년 6개월 초과 2년 이내</td><td>10%</td><td>9%</td><td>45,000원</td></tr>
+            <tr><td>2년 초과</td><td>없음</td><td>10%</td><td>50,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="small">
-      ‘실효 세율’은 과소신고가산세율 10%에 (1 − 감면율)을 곱한 값입니다. 감면 대상은 <b>제47조의3의 과소신고·초과환급신고가산세뿐</b>이고,
-      납부지연가산세는 깎이지 않습니다(§48②1호 괄호). 수정신고는 세무서가 경정·결정을 통지하기 전이고
-      부과제척기간(§26조의2①~④)이 끝나기 전이면 할 수 있습니다(§45①).
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 실효 세율과 수정신고 기한</div>
+      <div class="note"><b>실효 세율과 수정신고 기한</b>‘실효 세율’은 과소신고가산세율 10%에 (1 − 감면율)을 곱한 값입니다. 감면 대상은 제47조의3의 과소신고·초과환급신고가산세뿐이고, 납부지연가산세는 깎이지 않습니다(§48②1호 괄호). 수정신고는 세무서가 경정·결정을 통지하기 전이고 부과제척기간(§26조의2①~④)이 끝나기 전이면 할 수 있습니다(§45①).</div>
+    </div>
 
     <h2 id="none">4. 무신고 20% — 기한 후 신고, 6개월이 지나면 감면 없음</h2>
-    <p>
-      기한까지 신고서를 아예 내지 않았다면 무신고가산세 <b>20%</b>(§47의2①2호)입니다.
-      기한이 지난 뒤 스스로 <b>기한 후 신고</b>(§45의3)를 하면 무신고가산세를 기간별로 깎아 줍니다(§48②2호).
-      다만 수정신고처럼 길지 않고 <b>6개월이 한계</b>입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>기한이 지난 뒤</th><th>2026년까지</th><th>2027년~</th><th>실효(20% 기준)</th><th>500,000원</th></tr></thead>
-        <tbody>
-          <tr><td><b>1주일 이내</b></td><td>50%</td><td><b>75%</b></td><td>5%</td><td><b>25,000원</b></td></tr>
-          <tr><td>1주일 초과 1개월 이내</td><td>50%</td><td>50%</td><td>10%</td><td>50,000원</td></tr>
-          <tr><td>1개월 초과 3개월 이내</td><td>30%</td><td>30%</td><td>14%</td><td>70,000원</td></tr>
-          <tr><td>3개월 초과 6개월 이내</td><td>20%</td><td>20%</td><td>16%</td><td>80,000원</td></tr>
-          <tr><td>6개월 초과</td><td>없음</td><td>없음</td><td>20%</td><td>100,000원</td></tr>
-        </tbody>
-      </table>
+    <p>기한까지 신고서를 아예 내지 않았다면 무신고가산세 <b>20%(§47의2①2호)</b>입니다. 기한 후 신고(§45의3)를 하면 기간별로 깎아 주지만(§48②2호) 6개월이 한계입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 무신고가산세 — 기한 후 신고 감면 구간</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:28%"><col style="width:16%"><col style="width:16%"><col style="width:19%"><col style="width:21%"></colgroup>
+          <thead><tr><th>기한이 지난 뒤</th><th>2026년까지</th><th>2027년~</th><th>실효(20% 기준)</th><th>500,000원</th></tr></thead>
+          <tbody>
+            <tr><td>1주일 이내</td><td>50%</td><td><b>75%</b></td><td>5%</td><td>25,000원</td></tr>
+            <tr><td>1주일 초과 1개월 이내</td><td>50%</td><td>50%</td><td>10%</td><td>50,000원</td></tr>
+            <tr><td>1개월 초과 3개월 이내</td><td>30%</td><td>30%</td><td>14%</td><td>70,000원</td></tr>
+            <tr><td>3개월 초과 6개월 이내</td><td>20%</td><td>20%</td><td>16%</td><td>80,000원</td></tr>
+            <tr><td>6개월 초과</td><td>없음</td><td>없음</td><td>20%</td><td>100,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="fix">
-      <div class="row"><b>2027년 개정</b><span>2026년 12월 2일 국회를 통과한 국세기본법 개정안(의안 2223413)은 <b>2027년 1월 1일 이후 기한 후 신고</b>부터 1주일 이내 구간을 새로 두고 감면율을 <b>75%</b>로 올립니다(종전 1개월 이내 50%). 2026년 12월 18일 기준 공포 전이고, 시행일은 2027-01-01, 적용례는 ‘시행 이후 기한 후 신고분’입니다.</span></div>
-      <div class="row"><b>2기 적용</b><span>2026년 2기 신고기한은 2027-01-25입니다. 이 기한을 놓치면 기한 후 신고는 2027년에 하게 되므로 <b>2월 1일(월)까지가 1주일 이내 75% 구간</b>, 2월 25일(목)까지가 50% 구간이 됩니다.</span></div>
-      <div class="row"><b>주의</b><span>이 개정은 확정신고·상속세·증여세 같은 일반 기한 후 신고에 적용됩니다. 양도세 예정신고처럼 별도 조항(§48②3호라목)이 있는 경우는 50% 그대로입니다.</span></div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 2027년 개정 — 1주일 이내 75%</div>
+      <div class="fix">
+        <div class="row"><b>2027년 개정</b><span>2026년 12월 2일 국회를 통과한 국세기본법 개정안(의안 2223413)은 2027년 1월 1일 이후 기한 후 신고부터 1주일 이내 구간을 새로 두고 감면율을 <b>75%</b>로 올립니다(종전 1개월 이내 50%). 2026년 12월 18일 기준 공포 전이고, 시행일은 2027-01-01, 적용례는 ‘시행 이후 기한 후 신고분’입니다.</span></div>
+        <div class="row"><b>2기 적용</b><span>2026년 2기 신고기한은 2027-01-25입니다. 이 기한을 놓치면 기한 후 신고는 2027년에 하게 되므로 <b>2월 1일(월)</b>까지가 1주일 이내 75% 구간, <b>2월 25일(목)</b>까지가 50% 구간이 됩니다.</span></div>
+        <div class="row"><b>주의</b><span>이 개정은 확정신고·상속세·증여세 같은 일반 기한 후 신고에 적용됩니다. 양도세 예정신고처럼 별도 조항(§48②3호라목)이 있는 경우는 50% 그대로입니다.</span></div>
+      </div>
     </div>
-    <p>
-      같은 1개월 안이라도 <b>수정신고 5,000원과 기한 후 신고 50,000원</b>으로 10배 차이가 납니다.
-      “아직 신고서를 안 냈다”가 “냈는데 틀렸다”보다 항상 비쌉니다.
-      그래서 돈이 없어도 <b>기한 안에 신고서라도 내 두는 것</b>이 납부지연가산세(하루 0.022%)만 남는 길입니다.
-    </p>
+    <p>같은 1개월 안이라도 수정신고 5,000원과 기한 후 신고 50,000원으로 10배 차입니다. 돈이 없어도 기한 안에 신고서라도 내 두면 납부지연가산세(하루 0.022%)만 남습니다.</p>
 
     <h2 id="late">5. 납부지연 0.022% — 감면은 없고 하루 110원</h2>
-    <p>
-      세금을 늦게 낸 데 대한 가산세는 <b>미납세액 × 일수 × 1일 10만분의 22(0.022%)</b>입니다
-      (§47의4①1호, 시행령 §27조의4①). 연으로 환산하면 약 <b>8.03%</b>입니다.
-      500,000원을 늦게 내면 <b>하루 110원</b>씩 늘어납니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>늦은 날수</th><th>500,000원의 납부지연가산세</th></tr></thead>
-        <tbody>
-          <tr><td>7일</td><td>770원</td></tr>
-          <tr><td>16일</td><td>1,760원</td></tr>
-          <tr><td>31일</td><td>3,410원</td></tr>
-          <tr><td>44일</td><td>4,840원</td></tr>
-          <tr><td>91일</td><td>10,010원</td></tr>
-          <tr><td>105일</td><td>11,550원</td></tr>
-          <tr><td>182일</td><td>20,020원</td></tr>
-          <tr><td>365일</td><td>40,150원</td></tr>
-        </tbody>
-      </table>
+    <p>세금을 늦게 낸 데 대한 가산세는 미납세액 × 일수 × 1일 10만분의 22(0.022%)입니다(§47의4①1호, 시행령 §27조의4①). 연으로 환산하면 약 8.03%입니다. 500,000원을 늦게 내면 하루 110원씩 늘어납니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 500,000원의 납부지연가산세 — 늦은 날수별</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:40%"><col style="width:60%"></colgroup>
+          <thead><tr><th>늦은 날수</th><th class="num">500,000원의 납부지연가산세</th></tr></thead>
+          <tbody>
+            <tr><td>7일</td><td class="num">770원</td></tr>
+            <tr><td>16일</td><td class="num">1,760원</td></tr>
+            <tr><td>31일</td><td class="num">3,410원</td></tr>
+            <tr><td>44일</td><td class="num">4,840원</td></tr>
+            <tr><td>91일</td><td class="num">10,010원</td></tr>
+            <tr><td>105일</td><td class="num">11,550원</td></tr>
+            <tr><td>182일</td><td class="num">20,020원</td></tr>
+            <tr><td>365일</td><td class="num">40,150원</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="fix">
-      <div class="row"><b>기산·종기</b><span>법정납부기한의 <b>다음 날</b>부터 셉니다. 고지서를 받기 전에 내면 <b>2026년 12월 31일까지 납부기한이 도래한 세액</b>은 납부일 <b>전날</b>까지, <b>2027년 1월 1일 이후 납부기한이 도래하는 세액</b>(2026년 2기 포함)은 개정(국회 의안 2223413, 2027-01-01 시행)에 따라 납부일<b>까지</b> 셉니다.</span></div>
-      <div class="row"><b>감면 없음</b><span>§48②1호의 수정신고 감면은 제47조의3만, 2호의 기한 후 신고 감면은 제47조의2만 대상입니다. <b>납부지연가산세는 어느 쪽 감면도 받지 못합니다.</b></span></div>
-      <div class="row"><b>고지 후</b><span>고지서에 적힌 지정납부기한을 넘기면 미납세액의 <b>3%</b>가 한 번 붙고(§47의4①3호), 그 뒤에는 한 달에 <b>0.67%</b>(월 1만분의 67)와 독촉 등기우편비용이 더해집니다(①1호의2·4호). 고지서별·세목별 세액이 <b>150만원 미만</b>이면 이 월 단위 가산세와 독촉비용은 붙지 않습니다(⑧).</span></div>
-      <div class="row"><b>5년 상한</b><span>고지서의 지정납부기한을 넘긴 기간은 <b>5년</b>을 넘으면 5년으로 계산합니다(§47의4⑦).</span></div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 납부지연가산세의 네 가지 규칙</div>
+      <div class="fix">
+        <div class="row"><b>기산·종기</b><span>법정납부기한의 다음 날부터 셉니다. 고지서를 받기 전에 내면 <b>2026년 12월 31일까지 납부기한이 도래한 세액은 납부일 전날까지</b>, <b>2027년 1월 1일 이후 납부기한이 도래하는 세액(2026년 2기 포함)은 개정(국회 의안 2223413, 2027-01-01 시행)에 따라 납부일까지</b> 셉니다.</span></div>
+        <div class="row"><b>감면 없음</b><span>§48②1호의 수정신고 감면은 제47조의3만, 2호의 기한 후 신고 감면은 제47조의2만 대상입니다. 납부지연가산세는 어느 쪽 감면도 받지 못합니다.</span></div>
+        <div class="row"><b>고지 후</b><span>고지서에 적힌 지정납부기한을 넘기면 미납세액의 <b>3%</b>가 한 번 붙고(§47의4①3호), 그 뒤에는 한 달에 <b>0.67%(월 1만분의 67)</b>와 독촉 등기우편비용이 더해집니다(①1호의2·4호). 고지서별·세목별 세액이 <b>150만원 미만</b>이면 이 월 단위 가산세와 독촉비용은 붙지 않습니다(⑧).</span></div>
+        <div class="row"><b>5년 상한</b><span>고지서의 지정납부기한을 넘긴 기간은 5년을 넘으면 5년으로 계산합니다(§47의4⑦).</span></div>
+      </div>
     </div>
 
     <h2 id="example">6. 가상 5,500,000원 — 500,000원이 얼마가 되나</h2>
-    <p>
-      가상의 셀러 A가 2026년 2기 부가세 신고에서 매출 <b>5,500,000원</b>(부가세 포함)을 빠뜨렸다고 합시다.
-      공급가액 5,000,000원에 대한 매출세액 <b>500,000원</b>이 추가로 낼 세금이고, 매입세액 변동은 없습니다.
-      기한은 2027-01-25(월), 신고·납부는 같은 날, 부정행위와 영세율 매출은 없다고 가정합니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>누락 매출</b><span>5,500,000원(부가세 포함) = 공급가액 5,000,000 + 매출세액 <b>500,000</b></span></div>
-      <div class="row"><b>출발값</b><span>과소신고가산세 50,000 · 무신고가산세 100,000 · 납부지연가산세 110원/일</span></div>
-      <div class="row"><b>별도</b><span>본세 500,000원은 어느 경우든 그대로 냅니다. 아래 표는 본세를 뺀 <b>가산세</b>만 셉니다.</span></div>
+    <p>가상 셀러 A가 2026년 2기 신고에서 매출 <b>5,500,000원(부가세 포함)</b>을 빠뜨렸다고 합시다. 공급가액 5,000,000원의 매출세액 <b>500,000원</b>이 추가로 낼 세금이고, 기한은 2027-01-25(월), 신고·납부는 같은 날, 부정행위와 영세율 매출은 없다고 가정합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 가상 예시의 출발값</div>
+      <div class="fix">
+        <div class="row"><b>누락 매출</b><span>5,500,000원(부가세 포함) = 공급가액 5,000,000 + 매출세액 500,000</span></div>
+        <div class="row"><b>출발값</b><span>과소신고가산세 50,000 · 무신고가산세 100,000 · 납부지연가산세 110원/일</span></div>
+        <div class="row"><b>별도</b><span>본세 500,000원은 어느 경우든 그대로 냅니다. 아래 표는 본세를 뺀 가산세만 셉니다.</span></div>
+      </div>
+      <p class="small">가상 값</p>
     </div>
 
     <h3>가. 신고는 했는데 빠뜨렸다 — 수정신고</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>신고·납부일(경과)</th><th>구간 · 감면</th><th>과소신고</th><th>납부지연</th><th>합계</th></tr></thead>
-        <tbody>
-          <tr><td>2027-02-01 · 7일</td><td>1개월 이내 · 90%</td><td>5,000</td><td>770</td><td><b>5,770</b></td></tr>
-          <tr><td>2027-02-10 · 16일</td><td>1개월 이내 · 90%</td><td>5,000</td><td>1,760</td><td>6,760</td></tr>
-          <tr><td>2027-02-25 · 31일</td><td>1개월 이내 끝 · 90%</td><td>5,000</td><td>3,410</td><td>8,410</td></tr>
-          <tr><td>2027-02-26 · 32일</td><td>1~3개월 · 75%</td><td>12,500</td><td>3,520</td><td>16,020</td></tr>
-          <tr><td>2027-03-10 · 44일</td><td>1~3개월 · 75%</td><td>12,500</td><td>4,840</td><td>17,340</td></tr>
-          <tr><td>2027-04-26 · 91일</td><td>1~3개월 끝 · 75%</td><td>12,500</td><td>10,010</td><td>22,510</td></tr>
-          <tr><td>2027-05-10 · 105일</td><td>3~6개월 · 50%</td><td>25,000</td><td>11,550</td><td>36,550</td></tr>
-          <tr><td>2027-07-26 · 182일</td><td>3~6개월 끝 · 50%</td><td>25,000</td><td>20,020</td><td>45,020</td></tr>
-          <tr><td>2027-08-10 · 197일</td><td>6개월~1년 · 30%</td><td>35,000</td><td>21,670</td><td>56,670</td></tr>
-          <tr><td>2028-03-10 · 410일</td><td>1년~1년 6개월 · 20%</td><td>40,000</td><td>45,100</td><td>85,100</td></tr>
-          <tr><td>2029-01-26 · 732일</td><td>2년 초과 · 없음</td><td>50,000</td><td>80,520</td><td>130,520</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 수정신고 — 신고·납부일별 가산세 (500,000원 기준)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:26%"><col style="width:16%"><col style="width:17%"><col style="width:17%"></colgroup>
+          <thead><tr><th>신고·납부일(경과)</th><th>구간 · 감면</th><th class="num">과소신고</th><th class="num">납부지연</th><th class="num">합계</th></tr></thead>
+          <tbody>
+            <tr><td><b>2027-02-01 · 7일</b></td><td>1개월 이내 · 90%</td><td class="num">5,000</td><td class="num">770</td><td class="num"><b>5,770</b></td></tr>
+            <tr><td><b>2027-02-10 · 16일</b></td><td>1개월 이내 · 90%</td><td class="num">5,000</td><td class="num">1,760</td><td class="num"><b>6,760</b></td></tr>
+            <tr><td><b>2027-02-25 · 31일</b></td><td>1개월 이내 끝 · 90%</td><td class="num">5,000</td><td class="num">3,410</td><td class="num"><b>8,410</b></td></tr>
+            <tr><td>2027-02-26 · 32일</td><td>1~3개월 · 75%</td><td class="num">12,500</td><td class="num">3,520</td><td class="num">16,020</td></tr>
+            <tr><td>2027-03-10 · 44일</td><td>1~3개월 · 75%</td><td class="num">12,500</td><td class="num">4,840</td><td class="num">17,340</td></tr>
+            <tr><td>2027-04-26 · 91일</td><td>1~3개월 끝 · 75%</td><td class="num">12,500</td><td class="num">10,010</td><td class="num">22,510</td></tr>
+            <tr><td>2027-05-10 · 105일</td><td>3~6개월 · 50%</td><td class="num">25,000</td><td class="num">11,550</td><td class="num">36,550</td></tr>
+            <tr><td>2027-07-26 · 182일</td><td>3~6개월 끝 · 50%</td><td class="num">25,000</td><td class="num">20,020</td><td class="num">45,020</td></tr>
+            <tr><td>2027-08-10 · 197일</td><td>6개월~1년 · 30%</td><td class="num">35,000</td><td class="num">21,670</td><td class="num">56,670</td></tr>
+            <tr><td>2028-03-10 · 410일</td><td>1년~1년 6개월 · 20%</td><td class="num">40,000</td><td class="num">45,100</td><td class="num">85,100</td></tr>
+            <tr><td>2029-01-26 · 732일</td><td>2년 초과 · 없음</td><td class="num">50,000</td><td class="num">80,520</td><td class="num">130,520</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">가상 값</p>
     </div>
 
     <h3>나. 아예 신고서를 안 냈다 — 기한 후 신고</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>신고·납부일(경과)</th><th>구간 · 감면</th><th>무신고</th><th>납부지연</th><th>합계</th></tr></thead>
-        <tbody>
-          <tr><td>2027-02-01 · 7일</td><td>1주일 이내 · 75%</td><td>25,000</td><td>770</td><td><b>25,770</b></td></tr>
-          <tr><td>2027-02-10 · 16일</td><td>1주일 초과~1개월 · 50%</td><td>50,000</td><td>1,760</td><td>51,760</td></tr>
-          <tr><td>2027-02-25 · 31일</td><td>1개월 이내 끝 · 50%</td><td>50,000</td><td>3,410</td><td>53,410</td></tr>
-          <tr><td>2027-02-26 · 32일</td><td>1~3개월 · 30%</td><td>70,000</td><td>3,520</td><td>73,520</td></tr>
-          <tr><td>2027-03-10 · 44일</td><td>1~3개월 · 30%</td><td>70,000</td><td>4,840</td><td>74,840</td></tr>
-          <tr><td>2027-04-26 · 91일</td><td>1~3개월 끝 · 30%</td><td>70,000</td><td>10,010</td><td>80,010</td></tr>
-          <tr><td>2027-05-10 · 105일</td><td>3~6개월 · 20%</td><td>80,000</td><td>11,550</td><td>91,550</td></tr>
-          <tr><td>2027-07-26 · 182일</td><td>3~6개월 끝 · 20%</td><td>80,000</td><td>20,020</td><td>100,020</td></tr>
-          <tr><td>2027-08-10 · 197일</td><td>6개월 초과 · 없음</td><td>100,000</td><td>21,670</td><td>121,670</td></tr>
-          <tr><td>2028-01-25 · 365일</td><td>6개월 초과 · 없음</td><td>100,000</td><td>40,150</td><td>140,150</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">
-      나 표의 감면율은 2027-01-01 시행 개정(1주일 이내 75%)을 반영했습니다. 개정 전 규칙이라면 1개월 이내가 모두 50%라
-      2027-02-01에 내도 무신고가산세가 50,000원이었습니다. 두 표 모두 2027-01-01 이후 납부일까지 포함해 일수를 셌습니다(납부지연가산세).
-    </p>
-    <div class="tip">
-      <b>같은 날 내도 이만큼 다릅니다</b> — 2027-02-10(16일째)에 끝냈다면 수정신고는 <b>6,760원</b>, 기한 후 신고는 <b>51,760원</b>으로
-      <b>45,000원</b> 차이입니다. 3개월이 지난 2027-05-10(105일째)에는 <b>36,550원 vs 91,550원</b>으로 벌어지고,
-      6개월이 지난 2027-08-10(197일째)에는 <b>56,670원 vs 121,670원</b>이 됩니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 기한 후 신고 — 신고·납부일별 가산세 (500,000원 기준)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:29%"><col style="width:15%"><col style="width:16%"><col style="width:16%"></colgroup>
+          <thead><tr><th>신고·납부일(경과)</th><th>구간 · 감면</th><th class="num">무신고</th><th class="num">납부지연</th><th class="num">합계</th></tr></thead>
+          <tbody>
+            <tr><td>2027-02-01 · 7일</td><td>1주일 이내 · 75%</td><td class="num">25,000</td><td class="num">770</td><td class="num">25,770</td></tr>
+            <tr><td>2027-02-10 · 16일</td><td>1주일 초과~1개월 · 50%</td><td class="num">50,000</td><td class="num">1,760</td><td class="num">51,760</td></tr>
+            <tr><td>2027-02-25 · 31일</td><td>1개월 이내 끝 · 50%</td><td class="num">50,000</td><td class="num">3,410</td><td class="num">53,410</td></tr>
+            <tr><td>2027-02-26 · 32일</td><td>1~3개월 · 30%</td><td class="num">70,000</td><td class="num">3,520</td><td class="num">73,520</td></tr>
+            <tr><td>2027-03-10 · 44일</td><td>1~3개월 · 30%</td><td class="num">70,000</td><td class="num">4,840</td><td class="num">74,840</td></tr>
+            <tr><td>2027-04-26 · 91일</td><td>1~3개월 끝 · 30%</td><td class="num">70,000</td><td class="num">10,010</td><td class="num">80,010</td></tr>
+            <tr><td>2027-05-10 · 105일</td><td>3~6개월 · 20%</td><td class="num">80,000</td><td class="num">11,550</td><td class="num">91,550</td></tr>
+            <tr><td>2027-07-26 · 182일</td><td>3~6개월 끝 · 20%</td><td class="num">80,000</td><td class="num">20,020</td><td class="num">100,020</td></tr>
+            <tr><td>2027-08-10 · 197일</td><td>6개월 초과 · 없음</td><td class="num">100,000</td><td class="num">21,670</td><td class="num">121,670</td></tr>
+            <tr><td>2028-01-25 · 365일</td><td>6개월 초과 · 없음</td><td class="num">100,000</td><td class="num">40,150</td><td class="num">140,150</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">가상 값</p>
     </div>
 
-    <h2 id="dates">7. 구간은 날짜로 갈린다 — 2027-01-25가 0일째</h2>
-    <p>
-      감면 구간은 ‘신고한 날’이 아니라 <b>법정신고기한이 지난 날부터 신고일까지</b>의 기간으로 정합니다.
-      기산일은 기한 다음 날이고(초일 불산입), 말일이 공휴일이면 다음 영업일까지입니다(국세기본법 §4·§5①, 민법 §160·§161).
-      2027-01-25가 기한인 2026년 2기의 경계일은 아래와 같습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>이 날까지</th><th>메모</th></tr></thead>
-        <tbody>
-          <tr><td>기한 후 신고 1주일 이내 (75%)</td><td><b>2027-02-01(월)</b></td><td>1월 26일이 1일째</td></tr>
-          <tr><td>수정·기한 후 신고 1개월 이내</td><td>2027-02-25(목)</td><td>수정 90% · 기한 후 50%</td></tr>
-          <tr><td>1개월 초과 3개월 이내</td><td>2027-04-26(월)</td><td>4/25(일) → 다음 영업일</td></tr>
-          <tr><td>3개월 초과 6개월 이내</td><td>2027-07-26(월)</td><td>7/25(일) → 다음 영업일</td></tr>
-          <tr><td>6개월 초과 1년 이내</td><td>2028-01-25(화)</td><td>수정신고만 (기한 후 감면 없음)</td></tr>
-          <tr><td>1년 초과 1년 6개월 이내</td><td>2028-07-25(화)</td><td>수정신고만</td></tr>
-          <tr><td>1년 6개월 초과 2년 이내</td><td>2029-01-25(목)</td><td>수정신고만 · 마지막 감면</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 이 표의 감면율은 2027-01-01 시행 개정을 반영</div>
+      <div class="note"><b>이 표의 감면율은 2027-01-01 시행 개정을 반영</b>나 표의 감면율은 2027-01-01 시행 개정(1주일 이내 75%)을 반영했습니다. 개정 전 규칙이라면 1개월 이내가 모두 50%라 2027-02-01에 내도 무신고가산세가 50,000원이었습니다. 두 표 모두 2027-01-01 이후 납부일까지 포함해 일수를 셌습니다(납부지연가산세).</div>
     </div>
-    <p>
-      경계일을 하루 넘기면 감면율이 한 단계 떨어집니다. 1개월 구간이 끝나는 <b>2027-02-25</b>에 수정신고하면 90% 감면이지만,
-      <b>2027-02-26</b>에는 75% 구간이 되어 500,000원 기준 과소신고가산세가 5,000원에서 12,500원으로 7,500원 늘어납니다.
-      기준 시각은 <b>신고서를 제출한 날</b>이고, 신고만 하고 납부를 미루면 미룬 날만큼 납부지연가산세가 따로 쌓입니다.
-    </p>
-    <div class="note">
-      <b>기한이 주말·공휴일이면</b> 다음 영업일로 밀립니다(국세기본법 §5①). 2027-01-25는 월요일이라 그대로 적용됩니다.
-      경계일이 공휴일이면 하루 이틀 늘어날 수 있으니, 그 날짜에 하겠다면 홈택스 안내를 한 번 더 확인하세요.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 같은 날 내도 이만큼 다릅니다</div>
+      <div class="tip"><b>같은 날 내도 이만큼 다릅니다</b>2027-02-10(16일째)에 끝냈다면 수정신고는 6,760원, 기한 후 신고는 51,760원으로 45,000원 차이입니다. 3개월이 지난 2027-05-10(105일째)에는 36,550원 vs 91,550원으로 벌어지고, 6개월이 지난 2027-08-10(197일째)에는 56,670원 vs 121,670원이 됩니다.</div>
+    </div>
+    <p>표의 합계는 본세 500,000원을 뺀 가산세입니다.</p>
+
+    <h2 id="dates">7. 구간은 날짜로 갈린다 — 2027-01-25가 0일째</h2>
+    <p>감면 구간은 법정신고기한이 지난 날부터 신고일까지의 기간으로 정합니다. 기산일은 기한 다음 날(초일 불산입)이고, 말일이 공휴일이면 다음 영업일까지입니다(국세기본법 §4·§5①, 민법 §160·§161).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 2026년 2기(기한 2027-01-25) 감면 구간 경계일</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:34%"><col style="width:22%"><col style="width:44%"></colgroup>
+          <thead><tr><th>구분</th><th>이 날까지</th><th>메모</th></tr></thead>
+          <tbody>
+            <tr><td><b>기한 후 신고 1주일 이내 (75%)</b></td><td><b>2027-02-01(월)</b></td><td>1월 26일이 1일째</td></tr>
+            <tr><td>수정·기한 후 신고 1개월 이내</td><td><b>2027-02-25(목)</b></td><td>수정 90% · 기한 후 50%</td></tr>
+            <tr><td>1개월 초과 3개월 이내</td><td><b>2027-04-26(월)</b></td><td>4/25(일) → 다음 영업일</td></tr>
+            <tr><td>3개월 초과 6개월 이내</td><td><b>2027-07-26(월)</b></td><td>7/25(일) → 다음 영업일</td></tr>
+            <tr><td>6개월 초과 1년 이내</td><td><b>2028-01-25(화)</b></td><td>수정신고만 (기한 후 감면 없음)</td></tr>
+            <tr><td>1년 초과 1년 6개월 이내</td><td><b>2028-07-25(화)</b></td><td>수정신고만</td></tr>
+            <tr><td>1년 6개월 초과 2년 이내</td><td><b>2029-01-25(목)</b></td><td>수정신고만 · 마지막 감면</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>경계일을 하루 넘기면 감면율이 한 단계 떨어집니다. 2027-02-25 수정신고는 90%지만, 2027-02-26에는 75% 구간이라 500,000원 기준 과소신고가산세가 5,000원에서 12,500원으로 7,500원 늘어납니다. 기준 시각은 신고서 제출일이고, 납부를 미루면 그만큼 납부지연가산세가 따로 쌓입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 기한이 주말·공휴일이면 다음 영업일로</div>
+      <div class="note"><b>기한이 주말·공휴일이면 다음 영업일로</b>기한이 주말·공휴일이면 다음 영업일로 밀립니다(국세기본법 §5①). 2027-01-25는 월요일이라 그대로 적용됩니다. 경계일이 공휴일이면 하루 이틀 늘어날 수 있으니, 그 날짜에 하겠다면 홈택스 안내를 한 번 더 확인하세요.</div>
     </div>
 
     <h2 id="guilt">8. 부정행위 40% — ‘알면서 안 했다’의 선</h2>
-    <p>
-      무신고·과소신고 가산세는 ‘부정행위’가 있으면 세율이 오릅니다.
-      무신고는 <b>40%</b>(역외거래 60%, §47의2①1호), 과소신고는 부정행위로 인한 부분 <b>40%</b>에
-      나머지 부분 10%를 더합니다(§47조의3①1호).
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>부정행위가 있으면</th><th>500,000원 기준</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr><td>부정 무신고 40%</td><td>200,000원</td><td>§47의2①1호</td></tr>
-          <tr><td>부정 과소신고 40% (+ 나머지 10%)</td><td>200,000원</td><td>§47조의3①1호</td></tr>
-          <tr><td>부정 과소신고의 역외거래 60%</td><td>300,000원</td><td>같은 호</td></tr>
-        </tbody>
-      </table>
+    <p>무신고·과소신고 가산세는 부정행위가 있으면 세율이 오릅니다. 무신고 <b>40%</b>(역외거래 60%, §47의2①1호), 과소신고는 부정행위 부분 <b>40%</b>에 나머지 10%를 더합니다(§47조의3①1호).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 부정행위가 있으면 — 500,000원 기준</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:36%"><col style="width:24%"><col style="width:40%"></colgroup>
+          <thead><tr><th>부정행위가 있으면</th><th class="num">500,000원 기준</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td><b>부정 무신고 40%</b></td><td class="num"><b>200,000원</b></td><td>§47의2①1호</td></tr>
+            <tr><td><b>부정 과소신고 40% (+ 나머지 10%)</b></td><td class="num"><b>200,000원</b></td><td>§47조의3①1호</td></tr>
+            <tr><td>부정 과소신고의 역외거래 60%</td><td class="num">300,000원</td><td>같은 호</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      ‘부정행위’는 시행령 제12조의2가 여섯 가지로 적습니다 — 이중장부 작성 등 장부의 거짓 기장,
-      거짓 증빙·거짓 문서의 작성 및 수취, 장부와 기록의 파기, 재산의 은닉과 소득·수익·행위·거래의 조작·은폐,
-      사기 그 밖의 부정한 행위입니다. 단순 계산 착오·매출 누락·해석 착오는 보통 여기까지 가지 않습니다.
-    </p>
-    <p class="small">
-      확인 대기: §48②1호의 수정신고 감면은 “경정할 것을 미리 알고” 한 경우만 제외하고 부정행위를 따로 배제하지 않아,
-      문언상 40%로 가중된 부정 과소신고가산세도 수정신고 감면 대상이 될 여지가 있습니다. 다만 과세관청 해석은 확인되지 않았으니
-      해당된다면 관할 세무서에 먼저 확인하세요.
-    </p>
+    <p>부정행위는 시행령 제12조의2가 정한 여섯 가지(이중장부 등 거짓 기장, 거짓 증빙·문서, 장부 파기, 재산 은닉, 소득·거래의 조작·은폐, 사기)이고, 단순 계산 착오·매출 누락·해석 착오는 보통 여기까지 가지 않습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 확인 대기 — 부정 과소신고와 수정신고 감면</div>
+      <div class="note"><b>확인 대기 — 부정 과소신고와 수정신고 감면</b>§48②1호의 수정신고 감면은 “경정할 것을 미리 알고” 한 경우만 제외하고 부정행위를 따로 배제하지 않아, 문언상 40%로 가중된 부정 과소신고가산세도 수정신고 감면 대상이 될 여지가 있습니다. 다만 과세관청 해석은 확인되지 않았으니 해당된다면 관할 세무서에 먼저 확인하세요.</div>
+    </div>
 
     <h2 id="simple">9. 간이과세자 — 4,800만원 미만이면 무신고가산세 0</h2>
-    <p>
-      간이과세자라면 한 가지 예외를 꼭 봐야 합니다. 해당 과세기간 <b>공급대가 합계액이 4,800만원 미만</b>이면
-      부가가치세 <b>납부의무가 면제</b>됩니다(부가가치세법 §69①). 그리고 국세기본법은
-      “부가가치세법 제69조에 따라 납부의무가 면제되는 경우”에는 <b>무신고가산세를 적용하지 않습니다</b>(§47조의2③2호).
-    </p>
-    <div class="fix">
-      <div class="row"><b>신고 의무</b><span>면제되는 것은 <b>납부의무</b>뿐입니다. 확정신고 의무(§67①)는 그대로라 기한 안에 신고서는 내야 합니다.</span></div>
-      <div class="row"><b>면제 안 됨</b><span>§64에 따라 납부세액에 더하는 세액(재고납부세액 등)은 면제되지 않습니다(§69① 단서). 사업자등록을 기한까지 안 한 경우의 가산세는 “0.5%와 5만원 중 큰 금액”으로 따로 붙습니다(§69②).</span></div>
-      <div class="row"><b>12개월 환산</b><span>신규로 시작한 해, 휴업·폐업한 해, 과세유형을 전환한 해는 공급대가 합계액을 <b>12개월로 환산</b>해 판단합니다(§69③). 4,800만원은 월 400만원이 1년 쌓인 금액입니다.</span></div>
+    <p>간이과세자는 해당 과세기간 공급대가 합계액이 <b>4,800만원 미만</b>이면 부가가치세 납부의무가 면제됩니다(부가가치세법 §69①). 국세기본법은 “부가가치세법 제69조에 따라 납부의무가 면제되는 경우”에는 무신고가산세를 적용하지 않습니다(§47조의2③2호).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 간이과세자 — 면제의 범위</div>
+      <div class="fix">
+        <div class="row"><b>신고 의무</b><span>면제되는 것은 납부의무뿐입니다. 확정신고 의무(§67①)는 그대로라 기한 안에 신고서는 내야 합니다.</span></div>
+        <div class="row"><b>면제 안 됨</b><span>§64에 따라 납부세액에 더하는 세액(재고납부세액 등)은 면제되지 않습니다(§69① 단서). 사업자등록을 기한까지 안 한 경우의 가산세는 “0.5%와 5만원 중 큰 금액”으로 따로 붙습니다(§69②).</span></div>
+        <div class="row"><b>12개월 환산</b><span>신규로 시작한 해, 휴업·폐업한 해, 과세유형을 전환한 해는 공급대가 합계액을 12개월로 환산해 판단합니다(§69③). 4,800만원은 월 400만원이 1년 쌓인 금액입니다.</span></div>
+      </div>
     </div>
-    <p>
-      예를 들어 2026년 공급대가가 3,600만원인 간이과세자는 납부세액이 0원이라 무신고가산세도 0원입니다.
-      반대로 공급대가가 5,000만원을 넘어 납부세액이 500,000원이라면 일반과 같은 20%·10% 규칙이 그대로 적용됩니다.
-      세금계산서·합계표 관련 가산세(11절)는 납부의무와 별개로 부과될 수 있습니다.
-    </p>
+    <p>2026년 공급대가가 3,600만원이면 납부세액 0원이라 무신고가산세도 0원입니다. 5,000만원을 넘어 납부세액이 500,000원이면 일반과 같은 20%·10%가 적용됩니다.</p>
 
     <h2 id="prepay">10. 예정신고·예정고지 — 확정신고 전에 고치면 50%</h2>
-    <p>
-      부가세는 4월 25일(1~3월분)과 10월 25일(7~9월분)에 <b>예정신고</b>를 합니다(부가가치세법 §48①).
-      개인사업자는 보통 신고 대신 직전 과세기간 납부세액의 <b>50%</b>를 <b>예정고지</b>받아 냅니다(§48③).
-      낼 금액이 50만원 미만이면 징수하지 않습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>예정신고에서 틀렸을 때</th><th>확정신고기한(2027-01-25)까지</th><th>감면</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr><td>예정신고 과소·초과 → 수정신고</td><td>고치면</td><td>그 기간 과소신고가산세 <b>50%</b></td><td>§48②3호다목</td></tr>
-          <tr><td>예정신고를 아예 안 함 → 기한 후 신고</td><td>신고하면</td><td>그 기간 무신고가산세 <b>50%</b></td><td>§48②3호라목</td></tr>
-        </tbody>
-      </table>
+    <p>부가세는 4월 25일(1~3월분)과 10월 25일(7~9월분)에 예정신고를 합니다(부가가치세법 §48①). 개인사업자는 보통 직전 과세기간 납부세액의 50%를 예정고지 받아 냅니다(§48③). 낼 금액이 50만원 미만이면 징수하지 않습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 예정신고에서 틀렸을 때 — 확정신고기한(2027-01-25)까지</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:28%"><col style="width:22%"><col style="width:32%"><col style="width:18%"></colgroup>
+          <thead><tr><th>예정신고에서 틀렸을 때</th><th>확정신고기한(2027-01-25)까지</th><th>감면</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td>예정신고 과소·초과 → 수정신고</td><td>고치면</td><td>그 기간 과소신고가산세 <b>50%</b></td><td>§48②3호다목</td></tr>
+            <tr><td>예정신고를 아예 안 함 → 기한 후 신고</td><td>신고하면</td><td>그 기간 무신고가산세 <b>50%</b></td><td>§48②3호라목</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      500,000원을 예정신고에서 빠뜨렸다면 과소신고가산세 50,000원의 50%인 <b>25,000원</b>만 남습니다.
-      이 조항은 “제2호에도 불구하고”가 붙어 있어, 확정신고기한까지 고치기만 하면 경과 기간이 길어도 50%를 받습니다.
-      다만 <b>경정할 것을 미리 알고</b> 신고한 경우는 빠지고, 개인 일반과세자의 예정고지는 신고가 아니라 고지라서 이 조항과 다르게 움직입니다 —
-      예정고지 세액을 기한까지 내지 않으면 그 금액에 납부지연가산세가 붙습니다.
-    </p>
+    <p>500,000원을 예정신고에서 빠뜨렸다면 과소신고가산세 50,000원의 50%인 25,000원만 남습니다. 확정신고기한까지 고치면 경과 기간과 무관하게 50%입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 예정고지는 신고가 아니라 고지</div>
+      <div class="note"><b>예정고지는 신고가 아니라 고지</b>다만 경정할 것을 미리 알고 신고한 경우는 빠지고, 개인 일반과세자의 예정고지는 신고가 아니라 고지라서 이 조항과 다르게 움직입니다 — 예정고지 세액을 기한까지 내지 않으면 그 금액에 납부지연가산세가 붙습니다.</div>
+    </div>
 
     <h2 id="other">11. 세금계산서·현금영수증 가산세는 따로 붙는다</h2>
-    <p>
-      무신고·과소신고·납부지연(국세기본법) 외에 <b>부가가치세법 제60조</b>는 세금계산서·합계표를 잘못했을 때의 가산세를 따로 정합니다.
-      이 금액은 납부세액에 더하거나 환급세액에서 빼며, 신고 불성실 가산세와 <b>각각</b> 부과될 수 있습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>무엇을 잘못했나</th><th>가산세</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr><td>세금계산서 발급시기가 지난 뒤 확정신고기한까지 발급</td><td>공급가액 <b>1%</b></td><td>§60②1호</td></tr>
-          <tr><td>세금계산서를 기한까지 발급하지 않음</td><td>공급가액 <b>2%</b></td><td>§60②2호</td></tr>
-          <tr><td>전자세금계산서 발급명세 지연 전송 / 미전송</td><td>0.3% / 0.5%</td><td>§60②3·4호</td></tr>
-          <tr><td>필요적 기재사항 착오·누락·사실과 다름</td><td>공급가액 <b>1%</b></td><td>§60②5호</td></tr>
-          <tr><td>공급가액을 과다하게 기재</td><td>과다분 <b>2%</b></td><td>§60③5호</td></tr>
-          <tr><td>매출처별 세금계산서합계표 미제출·부실</td><td>공급가액 <b>0.5%</b></td><td>§60⑥1·2호</td></tr>
-        </tbody>
-      </table>
+    <p>무신고·과소신고·납부지연(국세기본법) 외에 부가가치세법 제60조는 세금계산서·합계표를 잘못했을 때의 가산세를 따로 정합니다. 납부세액에 더하거나 환급세액에서 빼며, 신고 불성실 가산세와 각각 부과됩니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> 세금계산서·합계표 가산세 (부가가치세법 제60조)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:52%"><col style="width:26%"><col style="width:22%"></colgroup>
+          <thead><tr><th>무엇을 잘못했나</th><th>가산세</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td>세금계산서 발급시기가 지난 뒤 확정신고기한까지 발급</td><td><b>공급가액 1%</b></td><td>§60②1호</td></tr>
+            <tr><td>세금계산서를 기한까지 발급하지 않음</td><td><b>공급가액 2%</b></td><td>§60②2호</td></tr>
+            <tr><td>전자세금계산서 발급명세 지연 전송 / 미전송</td><td><b>0.3% / 0.5%</b></td><td>§60②3·4호</td></tr>
+            <tr><td>필요적 기재사항 착오·누락·사실과 다름</td><td><b>공급가액 1%</b></td><td>§60②5호</td></tr>
+            <tr><td>공급가액을 과다하게 기재</td><td><b>과다분 2%</b></td><td>§60③5호</td></tr>
+            <tr><td>매출처별 세금계산서합계표 미제출·부실</td><td><b>공급가액 0.5%</b></td><td>§60⑥1·2호</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="small">
-      간이과세자는 공급가액이 공급대가로, 1%가 0.5%로, 2%가 1%로 바뀌어 적용됩니다(§68의2①).
-      세금계산서를 빠뜨려 신고서의 매출이 적어졌다면 과소신고가산세(§47의3)와 세금계산서 가산세(§60)가 함께 붙을 수 있으니,
-      수정신고 전에 두 종류를 모두 확인해야 합니다.
-    </p>
+    <p>간이과세자는 공급가액이 공급대가로, 1%가 0.5%로, 2%가 1%로 바뀝니다(§68의2①). 과소신고가산세(§47의3)와 세금계산서 가산세(§60)가 함께 붙을 수 있으니 둘 다 확인합니다.</p>
 
     <h2 id="nomit">12. 감면을 못 받는 경우 — 이 세 줄을 먼저 본다</h2>
-    <p>
-      감면은 “자진해서 고쳤다”는 사실에 대한 보상입니다. 그래서 <b>이미 세무서가 알고 움직인 뒤</b>에 고치면 깎아 주지 않습니다.
-      국세기본법 시행령 제29조는 이를 두 가지로 정합니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>① 조사 착수</b><span>해당 국세에 관하여 <b>세무공무원이 조사에 착수한 것을 알고</b> 과세표준수정신고서·기한후과세표준신고서를 제출한 경우.</span></div>
-      <div class="row"><b>② 해명 통지</b><span>해당 국세에 관하여 <b>관할 세무서장으로부터 과세자료 해명 통지</b>를 받고 과세표준수정신고서를 제출한 경우.</span></div>
-      <div class="row"><b>기준</b><span>‘해당 국세’ 기준입니다. 다른 세목·다른 과세기간 조사 중이어도, 고치려는 부가세 조사 착수를 알았는지가 문제가 됩니다. 안내문을 받았다는 사실만으로는 빠지지 않습니다.</span></div>
+    <p>감면은 자진해서 고쳤을 때의 보상이라, 이미 세무서가 알고 움직인 뒤에 고치면 깎아 주지 않습니다. 국세기본법 시행령 제29조는 조사 착수·해명 통지 두 가지를 정합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 25</span> 감면 제외 사유 두 가지와 기준</div>
+      <div class="fix">
+        <div class="row"><b>① 조사 착수</b><span>해당 국세에 관하여 세무공무원이 조사에 착수한 것을 알고 과세표준수정신고서·기한후과세표준신고서를 제출한 경우.</span></div>
+        <div class="row"><b>② 해명 통지</b><span>해당 국세에 관하여 관할 세무서장으로부터 과세자료 해명 통지를 받고 과세표준수정신고서를 제출한 경우.</span></div>
+        <div class="row"><b>기준</b><span>‘해당 국세’ 기준입니다. 다른 세목·다른 과세기간 조사 중이어도, 고치려는 부가세 조사 착수를 알았는지가 문제가 됩니다. 안내문을 받았다는 사실만으로는 빠지지 않습니다.</span></div>
+        <div class="row"><b>신청</b><span>감면 신청은 시행령 제28조②가 정한 신청서로 하지만, 실무에서는 신고서에 감면을 반영해 제출합니다.</span></div>
+      </div>
     </div>
-    <p>
-      그리고 놓치기 쉬운 한 줄 — 수정신고 감면(§48②1호)은 <b>“과세표준신고서를 법정신고기한까지 제출한 자”</b>의 수정신고에만 적용됩니다.
-      기한 후 신고를 한 뒤 다시 고쳐도 수정신고는 되지만(§45①), 그 수정신고에는 §48②1호의 감면이 붙지 않습니다.
-      또 하나, 세법에 따라 기한을 늘린 사유나 정당한 사유가 있으면 아예 가산세를 부과하지 않습니다(§48①).
-      감면 신청은 시행령 제28조②가 정한 신청서로 하지만, 실무에서는 신고서에 감면을 반영해 제출하는 방식으로 처리됩니다.
-    </p>
+    <p>수정신고 감면(§48②1호)은 “과세표준신고서를 법정신고기한까지 제출한 자”의 수정신고에만 적용됩니다. 기한 후 신고 뒤 다시 고친 수정신고(§45①)에는 붙지 않습니다. 기한을 늘린 사유나 정당한 사유가 있으면 아예 부과하지 않습니다(§48①).</p>
 
     <h2 id="hometax">13. 홈택스 순서와 납부 — 신고와 납부는 따로</h2>
-    <p>
-      홈택스의 부가세 전자신고는 <b>수정신고·기한 후 신고·경정청구</b>가 같은 메뉴 안에 있고, 기본정보 화면에서
-      신고구분을 고르는 순서입니다. 아래는 일반적인 경로이고, 메뉴 이름은 시점에 따라 다를 수 있습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>순서</th><th>할 일</th></tr></thead>
-        <tbody>
-          <tr><td><b>1</b></td><td>홈택스 → 전체메뉴 → <b>세금신고</b> → <b>부가가치세 신고</b> → 부가가치세 과세신고(일반·간이·대리납부)</td></tr>
-          <tr><td><b>2</b></td><td>신고구분에서 <b>수정신고</b> 또는 <b>기한 후 신고</b> 선택 · 과세기간(2026년 2기) 확인 → [확인]</td></tr>
-          <tr><td><b>3</b></td><td>수정신고면 처음 신고 금액이 불러와짐 → 고칠 줄의 [입력/수정]으로 금액 수정</td></tr>
-          <tr><td><b>4</b></td><td>가산세 칸 [펼치기] → (신고 불성실) 과소·초과환급신고 계산기(미납세액·기한·신고일)와 <b>납부지연 계산기</b>(미납세액·경과일수)로 금액 확인 → [적용하기]</td></tr>
-          <tr><td><b>5</b></td><td>[신고서 미리보기]로 제출될 신고서 확인 → [이대로 신고하기] → 동의 체크 → [신고서 제출하기]</td></tr>
-          <tr><td><b>6</b></td><td>납부는 따로 — 납부·고지·환급 → 납부 → 납부할 세액 조회·납부(홈택스 납부 07:00~23:30)</td></tr>
-        </tbody>
-      </table>
+    <p>홈택스 부가세 전자신고는 수정신고·기한 후 신고·경정청구가 같은 메뉴 안에 있고, 기본정보 화면에서 신고구분을 고르는 순서입니다. 메뉴 이름은 시점에 따라 다를 수 있습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 26</span> 홈택스 부가세 수정신고·기한 후 신고 순서</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:10%"><col style="width:90%"></colgroup>
+          <thead><tr><th>순서</th><th>할 일</th></tr></thead>
+          <tbody>
+            <tr><td><b>1</b></td><td>홈택스 → 전체메뉴 → 세금신고 → 부가가치세 신고 → 부가가치세 과세신고(일반·간이·대리납부)</td></tr>
+            <tr><td><b>2</b></td><td>신고구분에서 수정신고 또는 기한 후 신고 선택 · 과세기간(2026년 2기) 확인 → [확인]</td></tr>
+            <tr><td><b>3</b></td><td>수정신고면 처음 신고 금액이 불러와짐 → 고칠 줄의 [입력/수정]으로 금액 수정</td></tr>
+            <tr><td><b>4</b></td><td>가산세 칸 [펼치기] → (신고 불성실) 과소·초과환급신고 계산기(미납세액·기한·신고일)와 납부지연 계산기(미납세액·경과일수)로 금액 확인 → [적용하기]</td></tr>
+            <tr><td><b>5</b></td><td>[신고서 미리보기]로 제출될 신고서 확인 → [이대로 신고하기] → 동의 체크 → [신고서 제출하기]</td></tr>
+            <tr><td><b>6</b></td><td>납부는 따로 — 납부·고지·환급 → 납부 → 납부할 세액 조회·납부(홈택스 납부 07:00~23:30)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="fix">
-      <div class="row"><b>신고와 납부</b><span>기한 후 신고는 세액을 함께 내지 않아도 신고 효력과 감면이 인정됩니다(2014년 개정 이후). 다만 안 낸 세액에는 납부지연가산세가 계속 붙습니다. 당장 낼 돈이 없다면 <b>신고부터</b> 하고, 납부기한 연장·납부고지 유예·분납은 <a href="/guides/seller-vat-payment-extension-card-fee.html">53편(부가세 납부기한 연장·카드 납부 수수료)</a>와 세무서에서 확인하세요.</span></div>
-      <div class="row"><b>계산기</b><span>홈택스 계산기는 <b>신고일</b>까지로 계산합니다. 신고한 뒤 납부를 늦추면 그만큼 납부지연가산세가 늘어납니다.</span></div>
-      <div class="row"><b>결정 통지</b><span>기한 후 신고를 받은 세무서는 신고일부터 <b>3개월 이내</b>에 과세표준과 세액을 결정·경정해 통지합니다(§45의3③).</span></div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 27</span> 신고와 납부·계산기·결정 통지</div>
+      <div class="fix">
+        <div class="row"><b>신고와 납부</b><span>기한 후 신고는 세액을 함께 내지 않아도 신고 효력과 감면이 인정됩니다(2014년 개정 이후). 다만 안 낸 세액에는 납부지연가산세가 계속 붙습니다. 당장 낼 돈이 없다면 <b>신고부터</b> 하고, 납부기한 연장·납부고지 유예·분납은 <a href="/guides/seller-vat-payment-extension-card-fee.html">53편(부가세 납부기한 연장·카드 납부 수수료)</a>와 세무서에서 확인하세요.</span></div>
+        <div class="row"><b>계산기</b><span>홈택스 계산기는 신고일까지로 계산합니다. 신고한 뒤 납부를 늦추면 그만큼 납부지연가산세가 늘어납니다.</span></div>
+        <div class="row"><b>결정 통지</b><span>기한 후 신고를 받은 세무서는 신고일부터 3개월 이내에 과세표준과 세액을 결정·경정해 통지합니다(§45의3③).</span></div>
+      </div>
     </div>
 
     <h2 id="traps">14. 가장 많이 틀리는 7가지</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>#</th><th>틀리는 방식</th><th>바르게</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>기한 후 신고와 수정신고를 바꿔 쓴다</td><td>신고서를 냈으면 <b>수정신고</b>. 기한 후 신고는 ‘아예 안 냈을 때’만</td></tr>
-          <tr><td>2</td><td>납부지연가산세도 감면된다고 본다</td><td>감면은 과소신고·무신고 가산세만. 납부지연은 하루 110원씩 끝까지</td></tr>
-          <tr><td>3</td><td>경계일을 ‘한 달 뒤 같은 날’로만 센다</td><td>다음 날부터 셈. 2/25, 4/26(4/25 일요일), 7/26(7/25 일요일)</td></tr>
-          <tr><td>4</td><td>1주일 75%를 2026년 기한 후 신고에 적용</td><td>2027-01-01 이후 기한 후 신고분부터</td></tr>
-          <tr><td>5</td><td>신고만 하고 납부를 미룬다</td><td>신고일 다음 날부터 납부일까지 0.022%가 계속</td></tr>
-          <tr><td>6</td><td>간이과세자 4,800만원 미만이면 ‘신고도 안 해도 된다’</td><td>신고 의무는 그대로, 무신고가산세만 0</td></tr>
-          <tr><td>7</td><td>해명 통지·조사 착수 뒤에 고친다</td><td>그때부터 감면 0. 통지 전에 신고해야 받는다</td></tr>
-        </tbody>
-      </table>
+    <p>일곱 가지 실수는 날짜와 명칭을 바꿔 쓰는 데서 생깁니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 28</span> 가장 많이 틀리는 7가지</div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>① 기한 후 신고와 수정신고를 바꿔 쓴다</div><div class="o"><span class="mk">✓</span>신고서를 냈으면 수정신고. 기한 후 신고는 ‘아예 안 냈을 때’만</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>② 납부지연가산세도 감면된다고 본다</div><div class="o"><span class="mk">✓</span>감면은 과소신고·무신고 가산세만. 납부지연은 하루 110원씩 끝까지</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>③ 경계일을 ‘한 달 뒤 같은 날’로만 센다</div><div class="o"><span class="mk">✓</span>다음 날부터 셈. 2/25, 4/26(4/25 일요일), 7/26(7/25 일요일)</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>④ 1주일 75%를 2026년 기한 후 신고에 적용</div><div class="o"><span class="mk">✓</span>2027-01-01 이후 기한 후 신고분부터</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑤ 신고만 하고 납부를 미룬다</div><div class="o"><span class="mk">✓</span>신고일 다음 날부터 납부일까지 0.022%가 계속</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑥ 간이과세자 4,800만원 미만이면 ‘신고도 안 해도 된다’</div><div class="o"><span class="mk">✓</span>신고 의무는 그대로, 무신고가산세만 0</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑦ 해명 통지·조사 착수 뒤에 고친다</div><div class="o"><span class="mk">✓</span>그때부터 감면 0. 통지 전에 신고해야 받는다</div></div>
     </div>
 
-    <div class="cta" id="free">
+
+<div class="cta" id="free">
       <div class="eyebrow">무료 대조 · 누락 찾기 · 세팅</div>
       <h3>얼마를 더 내야 하는지부터 확인하세요</h3>
       <p>
@@ -726,67 +788,53 @@ pre{white-space:pre-wrap;word-break:break-word}
         플랫폼 로그인 정보는 받지 않고 내려받은 파일만 다룹니다. 신고서 작성을 대신하지 않습니다.
       </p>
     </div>
-
-    <h2 id="faq">16. 자주 묻는 질문</h2>
+    <h2 id="faq">자주 묻는 질문</h2>
     <details>
       <summary>기한후신고와 수정신고는 뭐가 다른가요?</summary>
-      <p>법정신고기한까지 신고서를 냈으면 수정신고(국세기본법 제45조), 내지 않았으면 기한 후 신고(제45조의3)입니다. 수정신고는 과소신고가산세(10%)만, 기한 후 신고는 무신고가산세(20%)만 감면 대상입니다. 감면율도 수정신고가 1개월 이내 90%부터 10%까지, 기한 후 신고는 1주일 이내 75%(2027년부터)·1개월 이내 50%부터 20%까지로 다릅니다.</p>
+      <p>법정신고기한까지 신고서를 냈으면 수정신고(국세기본법 제45조), 내지 않았으면 기한 후 신고(제45조의3)입니다. 수정신고는 과소신고가산세(10%)만, 기한 후 신고는 무신고가산세(20%)만 감면 대상이고, 감면율은 1개월 이내 90%·1주일 이내 75%(2027년부터)·1개월 이내 50%부터 20%까지로 다릅니다. <a href="#situation">→ 1·3·4절</a></p>
     </details>
     <details>
       <summary>부가세 신고를 아예 안 했는데 1개월 안에 하면 가산세가 얼마인가요?</summary>
-      <p>무신고가산세 20%(납부세액 500,000원이면 100,000원)에서 50%를 감면받아 50,000원이 남고, 납부지연가산세가 하루 0.022%(500,000원이면 110원)씩 붙습니다. 2026년 2기(기한 2027-01-25)는 2027-01-01 시행 개정이 적용돼 1주일 이내(2월 1일까지) 기한 후 신고하면 75% 감면되어 25,000원이 됩니다.</p>
-    </details>
-    <details>
-      <summary>2027년 기한후신고 1주일 이내 75% 감면은 언제부터인가요?</summary>
-      <p>2026년 12월 2일 국회를 통과한 국세기본법 개정안(의안 2223413)은 2027년 1월 1일 이후 기한 후 신고하는 경우부터 1주일 이내 구간을 신설해 무신고가산세의 75%를 감면합니다(1주일 초과 1개월 이내는 50% 유지). 2026년 12월 18일 기준 공포 전이며, 2026년 2기 신고기한(2027-01-25)을 놓쳤다면 시행 후 기한 후 신고가 되므로 2월 1일까지 75% 구간에 들어갑니다.</p>
+      <p>무신고가산세 20%(500,000원이면 100,000원)에서 50%를 감면받아 50,000원이 남고, 납부지연가산세가 하루 0.022%(110원)씩 붙습니다. 2026년 2기(기한 2027-01-25)는 1주일 이내(2월 1일까지) 기한 후 신고하면 75% 감면되어 25,000원입니다. <a href="#none">→ 4절</a></p>
     </details>
     <details>
       <summary>납부지연가산세도 수정신고하면 깎이나요?</summary>
-      <p>아니요. 국세기본법 제48조 제2항의 수정신고 감면은 과소신고가산세(제47조의3)만, 기한 후 신고 감면은 무신고가산세(제47조의2)만 대상으로 합니다. 납부지연가산세는 미납세액 × 일수 × 0.022%(연 8.03%)로 빨리 낼수록 줄어듭니다.</p>
+      <p>아니요. 국세기본법 제48조 제2항의 수정신고 감면은 과소신고가산세(제47조의3)만, 기한 후 신고 감면은 무신고가산세(제47조의2)만 대상입니다. 납부지연가산세는 미납세액 × 일수 × 0.022%(연 8.03%)로 빨리 낼수록 줄어듭니다. <a href="#late">→ 5절</a></p>
     </details>
     <details>
       <summary>가산세는 어느 날부터 세나요? 1월 25일이 기한이면 언제까지가 1개월인가요?</summary>
-      <p>법정신고기한 다음 날부터 셉니다. 2027년 1월 25일(월)이 기한이면 1월 26일이 1일째이고, 1개월 이내는 2월 25일(목)까지입니다. 3개월 이내는 4월 25일이 일요일이라 다음 영업일인 4월 26일(월)까지, 6개월 이내는 7월 25일이 일요일이라 7월 26일(월)까지입니다.</p>
+      <p>법정신고기한 다음 날부터 셉니다. 2027년 1월 25일(월)이 기한이면 1월 26일이 1일째이고, 1개월 이내는 2월 25일(목)까지입니다. 3개월 이내는 4월 26일(월), 6개월 이내는 7월 26일(월)까지입니다(4월 25일·7월 25일이 일요일). <a href="#dates">→ 7절</a></p>
     </details>
     <details>
       <summary>500,000원을 3개월 안에 수정신고하면 가산세가 얼마인가요?</summary>
-      <p>과소신고가산세는 500,000원의 10%인 50,000원이고, 1개월 초과 3개월 이내 수정신고는 75%를 감면받아 12,500원이 남습니다. 납부지연가산세는 110원 × 경과일수(예: 44일이면 4,840원)를 더합니다. 같은 금액을 신고 자체를 안 했다가 기한 후 신고하면 3개월 구간 감면은 30%라 무신고가산세 70,000원이 남습니다.</p>
-    </details>
-    <details>
-      <summary>2년이 지나면 감면이 전혀 없나요?</summary>
-      <p>수정신고 감면은 기한 후 2년 이내까지만 받을 수 있고, 그 뒤에는 과소신고가산세 10%를 전액 부담합니다. 기한 후 신고 감면은 6개월이 지나면 없습니다. 다만 부과제척기간(일반 5년, 무신고 7년 등) 안이고 세무서가 경정·결정을 통지하기 전이라면 수정신고 자체는 할 수 있습니다.</p>
-    </details>
-    <details>
-      <summary>부정행위로 과소신고하면 가산세가 얼마인가요?</summary>
-      <p>부정행위로 과소신고한 부분에는 40%(역외거래 60%)가 붙고, 부정행위가 아닌 부분에는 10%가 붙습니다. 무신고도 부정행위면 40%입니다. 부정행위는 이중장부 작성, 거짓 증빙, 장부 파기, 재산 은닉, 거래 조작·은폐, 사기 등입니다(국세기본법 시행령 제12조의2).</p>
-    </details>
-    <details>
-      <summary>간이과세자는 연매출 4,800만원 미만이면 신고를 안 해도 되나요?</summary>
-      <p>아닙니다. 납부의무만 면제될 뿐(부가가치세법 제69조) 확정신고 의무는 그대로입니다(제67조). 대신 납부의무가 면제되는 과세기간에는 무신고가산세를 적용하지 않습니다(국세기본법 제47조의2 제3항). 재고납부세액처럼 납부세액에 더하는 세액은 면제되지 않고, 사업자등록을 늦게 한 가산세는 따로 붙습니다.</p>
+      <p>과소신고가산세는 500,000원의 10%인 50,000원이고, 1개월 초과 3개월 이내 수정신고는 75% 감면으로 12,500원이 남습니다. 납부지연가산세는 110원 × 경과일수(44일이면 4,840원)를 더합니다. 신고 자체를 안 했다면 3개월 구간 감면 30%로 무신고가산세 70,000원이 남습니다. <a href="#under">→ 3·6절</a></p>
     </details>
     <details>
       <summary>세무서에서 안내문을 받은 뒤에도 수정신고 감면을 받을 수 있나요?</summary>
-      <p>안내문을 받았다는 사실만으로는 감면에서 빠지지 않습니다. 다만 세무공무원이 해당 부가가치세에 관하여 조사에 착수한 것을 알고 수정신고·기한 후 신고를 하거나, 관할 세무서장으로부터 과세자료 해명 통지를 받고 수정신고를 하면 감면에서 제외됩니다(국세기본법 시행령 제29조). 통지가 오기 전에 신고해야 감면을 받습니다.</p>
+      <p>안내문을 받았다는 사실만으로는 빠지지 않습니다. 다만 세무공무원이 해당 부가가치세 조사에 착수한 것을 알고 신고하거나, 관할 세무서장으로부터 과세자료 해명 통지를 받고 수정신고를 하면 감면에서 제외됩니다(국세기본법 시행령 제29조). <a href="#nomit">→ 12절</a></p>
     </details>
+    <p class="small" style="margin-top:14px">이 글은 법률·세무·행정 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-18에 확인한 공개 안내·법령을 정리한 것이고, 모든 금액·예시는 가상입니다. 신고 전 세무대리인·관할 세무서에 확인하세요.</p>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
-      <li>국세기본법 제47조의2(무신고가산세 — 일반 20%·부정 40%, 영세율 0.5%, §69 납부면제 시 미적용): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95/%EC%A0%9C47%EC%A1%B0%EC%9D%982" rel="nofollow noopener" target="_blank">국가법령정보센터 조문</a></li>
+    <details class="srcbox"><summary>근거 자료·공개 안내 보기 (2026-12-18 확인)</summary>
+<ul class="small">
+      <li>국세기본법(시행 2026-10-02, 법률 제21987호) 제47조의2(무신고가산세 — 일반 20%·부정 40%, 영세율 0.5%, §69 납부면제 시 미적용): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95/%EC%A0%9C47%EC%A1%B0%EC%9D%982" rel="nofollow noopener" target="_blank">국가법령정보센터 조문</a></li>
       <li>국세기본법 제47조의3(과소신고·초과환급신고가산세 — 일반 10%, 부정 40%+10%, 영세율 0.5%): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95/%EC%A0%9C47%EC%A1%B0%EC%9D%983" rel="nofollow noopener" target="_blank">국가법령정보센터 조문</a></li>
       <li>국세기본법 제47조의4(납부지연가산세 — 1일 10만분의 22, 고지 후 3%·월 0.67%, 150만원 미만 특례, 5년 상한): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95/%EC%A0%9C47%EC%A1%B0%EC%9D%984" rel="nofollow noopener" target="_blank">국가법령정보센터 조문</a></li>
       <li>국세기본법 제48조(가산세 감면 등 — 수정신고 90/75/50/30/20/10%, 기한 후 신고 50/30/20%, 예정신고 50%, 정당한 사유): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95/%EC%A0%9C48%EC%A1%B0" rel="nofollow noopener" target="_blank">국가법령정보센터 조문</a></li>
       <li>국세기본법 제45조(수정신고)·제45조의2(경정청구)·제45조의3(기한 후 신고): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95/%EC%A0%9C45%EC%A1%B0" rel="nofollow noopener" target="_blank">제45조</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95/%EC%A0%9C45%EC%A1%B0%EC%9D%98%203" rel="nofollow noopener" target="_blank">제45조의3</a></li>
-      <li>국세기본법 시행령 제27조의4(이자율 1일 10만분의 22, 월 1만분의 67): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C27%EC%A1%B0%EC%9D%984" rel="nofollow noopener" target="_blank">국가법령정보센터(시행령)</a></li>
+      <li>국세기본법 시행령(시행 2026-07-01, 대통령령 제36125호) 제27조의4(이자율 1일 10만분의 22, 월 1만분의 67): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C27%EC%A1%B0%EC%9D%984" rel="nofollow noopener" target="_blank">국가법령정보센터(시행령)</a></li>
       <li>국세기본법 시행령 제29조(감면 제외 — 조사 착수 인지·과세자료 해명 통지 후 수정신고): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EC%84%B8%EA%B8%B0%EB%B3%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C29%EC%A1%B0" rel="nofollow noopener" target="_blank">국가법령정보센터(시행령)</a></li>
-      <li>부가가치세법 제49조(확정신고 — 과세기간 끝난 후 25일)·제48조(예정신고·예정고지 50%): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95/%EC%A0%9C49%EC%A1%B0" rel="nofollow noopener" target="_blank">제49조</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95/%EC%A0%9C48%EC%A1%B0" rel="nofollow noopener" target="_blank">제48조</a></li>
+      <li>부가가치세법(시행 2026-01-02, 법률 제21065호) 제49조(확정신고 — 과세기간 끝난 후 25일)·제48조(예정신고·예정고지 50%): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95/%EC%A0%9C49%EC%A1%B0" rel="nofollow noopener" target="_blank">제49조</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95/%EC%A0%9C48%EC%A1%B0" rel="nofollow noopener" target="_blank">제48조</a></li>
       <li>부가가치세법 제60조(세금계산서·합계표 가산세)·제67조(간이과세자 신고)·제69조(간이과세자 납부의무 면제 4,800만원): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95/%EC%A0%9C60%EC%A1%B0" rel="nofollow noopener" target="_blank">제60조</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95/%EC%A0%9C69%EC%A1%B0" rel="nofollow noopener" target="_blank">제69조</a></li>
       <li>국세청 「가산세·과태료」 — 무신고 20%/40%, 과소신고 10%/40%, 납부지연 미납세액 × 일수 × 0.022%: <a href="https://www.nts.go.kr/gmt/cm/cntnts/cntntsView.do?cntntsId=239059&amp;mi=41010" rel="nofollow noopener" target="_blank">nts.go.kr</a></li>
-      <li>국회 의안정보시스템 의안 2223413(국세기본법 일부개정법률안, 2026-12-02 의결·2026-12-18 공포 전) — 2027-01-01 시행, 1주일 이내 기한 후 신고 75% 감면, 납부지연 납부일까지: <a href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_542B8546F65D4124BC378520B5AF51" rel="nofollow noopener" target="_blank">likms.assembly.go.kr</a> · <a href="https://lawtrack.kr/bill/2223413" rel="nofollow noopener" target="_blank">LAWtrack 정리</a></li>
+      <li>국회 의안정보시스템 의안 2223413(국세기본법 일부개정법률안, 2026-12-02 의결·2026-12-20 확인 시점 공포 전) — 2027-01-01 시행, 1주일 이내 기한 후 신고 75% 감면, 납부지연 납부일까지: <a href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_542B8546F65D4124BC378520B5AF51" rel="nofollow noopener" target="_blank">likms.assembly.go.kr</a> · <a href="https://lawtrack.kr/bill/2223413" rel="nofollow noopener" target="_blank">LAWtrack 정리</a></li>
       <li>참고(2차) — 국세기본법 제48조 감면율·부정 과소신고 감면 해석·감면 신청 절차: <a href="https://xn--vj5bv2ew3n.com/notes/substantive/penalty-relief-amended-late-returns" rel="nofollow noopener" target="_blank">조세전문변호사 허진영 2026-12-08</a></li>
       <li>참고(2차) — 2027년 개정 1주일 75%·납부일까지 계산 적용 시점: <a href="https://www.damyeontax.com/blog/vat-late-filing-penalty" rel="nofollow noopener" target="_blank">담연 세무회계 2026-12-16</a></li>
       <li>참고(2차) — 홈택스 수정신고·경정청구·기한후신고 화면 순서와 가산세 계산기(2026년 11월 화면): <a href="https://nahonse.kr/2026/11/10/hometax-vat-amend-refund/" rel="nofollow noopener" target="_blank">나혼세 2026-11-10</a></li>
       <li>참고(2차) — 2026년 2기 확정신고 기한 2027-01-25(월), 기한후신고 감면 구간 경계: <a href="https://bizhelp.kr/mag/vat-late-filing-penalty-january-2027/" rel="nofollow noopener" target="_blank">비즈헬프 2026-12-09</a></li>
     </ul>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -806,7 +854,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
