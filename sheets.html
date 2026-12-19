@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>노코드 구글시트 템플릿 — 키워드 새 글 알림·환율 일일 기록 | 노오피스워크</title>
+<meta name="description" content="파이썬·서버 설치 없이 구글시트와 Apps Script 코드 1개 붙여넣기로 끝. 1-A 키워드 새 글 알림 시트 29,000원 · 1-B 환율·시장지표 일일 기록 시트 19,000원 · 2종 세트 39,000원. 개인 Gmail 권장, 최초 1회 권한 승인 3컷 안내.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://no-office-work.github.io/sheets.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="업무 자동화 세팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="노코드 구글시트 템플릿 — 키워드 새 글 알림·환율 일일 기록 | 노오피스워크">
+<meta property="og:description" content="구글시트 + Apps Script 코드 1개 붙여넣기로 끝. 1-A 키워드 새 글 알림 29,000원 · 1-B 환율 일일 기록 19,000원 · 2종 세트 39,000원.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:url" content="https://no-office-work.github.io/sheets.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="노코드 구글시트 템플릿 — 키워드 새 글 알림·환율 일일 기록">
+<meta name="twitter:description" content="구글시트 + Apps Script 코드 1개 붙여넣기로 끝. 1-A 키워드 새 글 알림 29,000원 · 1-B 환율 일일 기록 19,000원 · 2종 세트 39,000원.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<meta name="theme-color" content="#0b0d10">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://no-office-work.github.io/sheets.html#webpage",
+      "url": "https://no-office-work.github.io/sheets.html",
+      "name": "노코드 구글시트 템플릿 — 키워드 새 글 알림·환율 일일 기록 | 노오피스워크",
+      "description": "파이썬·서버 설치 없이 구글시트와 Apps Script 코드 1개 붙여넣기로 끝. 1-A 키워드 새 글 알림 시트 29,000원 · 1-B 환율·시장지표 일일 기록 시트 19,000원 · 2종 세트 39,000원. 개인 Gmail 권장, 최초 1회 권한 승인 3컷 안내.",
+      "inLanguage": "ko-KR",
+      "isPartOf": {
+        "@id": "https://no-office-work.github.io/#website"
+      },
+      "publisher": {
+        "@id": "https://no-office-work.github.io/#org"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "노코드 구글시트 템플릿 — 1-A · 1-B · 2종 세트",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Product",
+            "name": "노코드 구글시트 1-A · 키워드 새 글 알림 시트",
+            "description": "RSS·Atom·RDF 피드에 키워드를 걸어 새 글만 골라 구글시트에 쌓고 이메일로 알려 주는 앱스 스크립트 템플릿",
+            "offers": {
+              "@type": "Offer",
+              "price": "29000",
+              "priceCurrency": "KRW",
+              "url": "https://litt.ly/noofiice/sale/o708a97",
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Product",
+            "name": "노코드 구글시트 1-B · 환율·시장지표 일일 기록 시트",
+            "description": "매일 정한 시각에 공개 환율 API에서 USD/KRW·JPY(100엔)/KRW·EUR/KRW를 받아 일일기록 탭에 누적하는 앱스 스크립트 템플릿",
+            "offers": {
+              "@type": "Offer",
+              "price": "19000",
+              "priceCurrency": "KRW",
+              "url": "https://litt.ly/noofiice/sale/LVElWe2",
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Product",
+            "name": "노코드 구글시트 템플릿 2종 세트",
+            "description": "1-A 키워드 새 글 알림 시트 + 1-B 환율·시장지표 일일 기록 시트. 단품 합 48,000원에서 9,000원 할인",
+            "offers": {
+              "@type": "Offer",
+              "price": "39000",
+              "priceCurrency": "KRW",
+              "url": "https://litt.ly/noofiice/sale/8wjw1aw",
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "무료인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 유료 디지털 템플릿입니다. 1-A 29,000원 · 1-B 19,000원 · 2종 세트 39,000원(단품 합 48,000원에서 9,000원 할인)이고, 두 판매처 모두 표시가가 결제가입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "엑셀(.xlsx)처럼 열자마자 쓰는 파일인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 구글시트에서 확장 프로그램 → Apps Script → Code.gs 전체를 붙여넣고 최초 1회 권한을 승인해야 동작합니다. 엑셀처럼 여는 파일이 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "파이썬이나 서버 설치가 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "필요 없습니다. 구글시트와 Apps Script만 쓰고 파이썬 설치·서버·GitHub는 필요 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "개인 Gmail이어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "개인 Gmail 계정을 권장합니다. 회사·학교(Workspace) 계정은 관리자가 외부 스크립트를 막으면 「(안전하지 않음) 앱으로 이동」 버튼이 보이지 않거나 승인이 막힐 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실시간으로 알려 주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 1-A는 매시간·6시간·하루 1회 중에서 고르고, 1-B는 매일 1회 설정한 시각(기본 08:00 한국 시간)에 정기 실행합니다. 구글 시간 트리거는 몇 분 늦게 실행될 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1-A는 어떤 글을 모으나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RSS·Atom·RDF 피드(언론사·블로그·유튜브·협회 등)입니다. 주소 최대 10개에 포함·제외 키워드를 걸면 새 글 중 걸린 것만 시트에 쌓고 이메일 1통(설정하면 텔레그램·Slack)으로 알립니다. 로그인·자바스크립트 페이지와 RSS가 없는 HTML 게시판(기업마당 등)은 지원하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1-B의 환율은 실제 결제 환율인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. frankfurter.app(ECB 기준환율, 키 없음) 등 공개 API 값을 참고용으로 기록하며 실제 카드사·은행·결제대행 환율과 다릅니다. 무료 API라 값이 늦거나 중단될 수 있어 다른 출처로 자동 전환하거나 실패를 기록합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "환불은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "리틀리는 파일 발송 전 100% 환불, 발송 후 파일 오류·손상 시 교체, 표시·광고한 내용과 다르게 이행된 경우 전액 환불입니다. 크티는 다운로드·열람 후 단순 변심 환불이 불가하고, 파일 오류·손상은 교체·재발송합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "여러 곳에서 쓸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "구매자 본인 사업(소속 팀 포함)에서 쓰는 것만 허용합니다. 재판매·재배포·공유는 금지합니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://no-office-work.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "노코드 구글시트",
+          "item": "https://no-office-work.github.io/sheets.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  /* 올블랙 테마 — webdata.html·vat-type.html과 같은 색 토큰
+     바탕 #0b0d10 · 카드 #141a20 · 선 #232b34
+     제목 #e9edf1 · 본문 #b7bfc9 · 보조 #98a1ac · 액센트 1색 #4ade80 */
+  :root{
+    --ink:#e9edf1; --ink2:#b7bfc9; --mut:#98a1ac;
+    --line:#232b34; --line2:#2f3843; --soft:#10151a;
+    --card:#141a20; --card2:#11161b; --paper:#0b0d10;
+    --brand:#4ade80; --brand-hover:#57e88c; --brand-soft:rgba(74,222,128,.12);
+    --brand-line:rgba(74,222,128,.28); --ink-on-brand:#08120c;
+    --amber:#e6bf72; --amber-bg:#1c1a12; --amber-line:#3a3320; --amber-ink:#ecd9a8;
+    --red:#f19a9a; --red-bg:#1b1315; --red-line:#3a2427; --red-ink:#f2c3c3;
+    --num:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--paper);scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);line-height:1.65;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;font-size:15px;word-break:keep-all;overflow-wrap:break-word}
+  a{color:inherit}
+  ::selection{background:rgba(74,222,128,.28);color:#fff}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--brand);text-transform:uppercase}
+  h1{font-size:34px;line-height:1.28;letter-spacing:-.03em;margin:14px 0 14px;font-weight:700;color:#f3f6f9}
+  h1 span{color:var(--brand)}
+  h2{font-size:25px;line-height:1.35;letter-spacing:-.02em;margin:10px 0 12px;font-weight:700;color:var(--ink)}
+  h3{font-size:16px;margin:0 0 6px;letter-spacing:-.3px}
+  p{margin:0 0 12px}
+  .lead{font-size:16px;color:var(--ink2)}
+  .muted{color:var(--mut);font-size:13.5px}
+  b,strong{color:#f1f5f9;font-weight:700}
+  code{font-family:var(--num);font-size:12px;background:#1a2129;border:1px solid var(--line);border-radius:5px;
+    padding:1px 6px;color:#d5dbe2;overflow-wrap:anywhere}
+
+  /* ── 상단 내비 ─────────────────────────────────────────── */
+  nav{position:sticky;top:0;z-index:30;background:rgba(11,13,16,.88);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #1b2229}
+  .navin{max-width:1000px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:16px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.4px;text-decoration:none;white-space:nowrap;color:var(--ink)}
+  .logo .sq{width:26px;height:26px;border-radius:7px;background:var(--brand);color:var(--ink-on-brand);display:grid;place-items:center;font-size:13px}
+  .navlinks{margin-left:auto;display:flex;gap:16px;font-size:13.5px;white-space:nowrap}
+  .navlinks a{text-decoration:none;color:#a7b0bb}
+  .navlinks a:hover,.navlinks a.on{color:var(--brand)}
+  .navcta{background:var(--brand);color:var(--ink-on-brand);padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .navcta:hover{background:var(--brand-hover);color:var(--ink-on-brand)}
+  @media(max-width:900px){.navlinks{display:none} .navcta{margin-left:auto}}
+
+  /* ── 첫 화면 ──────────────────────────────────────────── */
+  .hero{padding:46px 0 34px;border-bottom:1px solid #1b2229;
+    background:radial-gradient(1100px 520px at 50% -8%,#151b22 0%,#0d1115 52%,#0b0d10 100%)}
+  .hero .lead{max-width:780px}
+  .hero .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .trust{display:flex;gap:10px 18px;flex-wrap:wrap;margin-top:20px;font-size:13px;color:var(--ink2)}
+  .trust div{display:flex;gap:6px;align-items:center}
+  .tick{color:var(--brand);font-weight:900}
+  .hero .fine{margin:14px 0 0;font-size:12.5px;color:var(--mut);line-height:1.7}
+  .jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .jump a{font-size:12.5px;font-weight:700;text-decoration:none;color:#c8d0d9;border:1px solid var(--line2);
+    border-radius:999px;padding:6px 12px;background:var(--card2)}
+  .jump a:hover{border-color:var(--brand-line);color:var(--brand)}
+  @media(max-width:640px){.hero h1{font-size:26px} .hero{padding:34px 0 26px}}
+
+  /* ── 버튼 ─────────────────────────────────────────────── */
+  .btn{appearance:none;cursor:pointer;font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;
+    border-radius:11px;padding:12px 16px;min-height:44px;border:1px solid transparent;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;text-align:center}
+  .btn.p,.btn.primary{background:var(--brand);color:var(--ink-on-brand)}
+  .btn.p:hover,.btn.primary:hover{background:var(--brand-hover)}
+  .btn.s,.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line2)}
+  .btn.s:hover,.btn.ghost:hover{background:#1a2129}
+  .btn.sm{padding:8px 12px;min-height:38px;font-size:12.5px}
+
+  /* ── 섹션·카드 ────────────────────────────────────────── */
+  section.band{padding:46px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  section.band.soft{background:var(--soft)}
+  section.plain{padding:46px 0;border-top:1px solid var(--line)}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:860px){.g2,.g3{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+  .card h3{color:var(--ink);font-weight:800;line-height:1.45;margin:6px 0 8px}
+  .card p{font-size:13.5px;color:var(--ink2);line-height:1.7}
+  .card .k{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--brand)}
+  .ok-card{border-color:var(--brand-line);background:linear-gradient(180deg,rgba(74,222,128,.07) 0%,var(--card) 55%)}
+  .no-card{border-color:var(--red-line);background:linear-gradient(180deg,rgba(241,154,154,.06) 0%,var(--card) 55%)}
+  ul.checks{margin:10px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--ink2);line-height:1.65}
+  ul.checks li{display:flex;gap:9px;padding:7px 0;border-top:1px solid var(--line);min-width:0}
+  ul.checks li:first-child{border-top:0}
+  ul.checks li .m{flex:0 0 auto;font-weight:900;width:16px;text-align:center}
+  ul.checks.ok li .m{color:var(--brand)}
+  ul.checks.no li .m{color:var(--red)}
+  ul.checks li b{color:var(--ink)}
+  .cond{margin-top:14px;background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:12px;
+    padding:13px 15px;font-size:13px;color:var(--amber-ink);line-height:1.7}
+  .cond b{color:#f5e3b6}
+  .tiny{font-size:12px;color:var(--mut);line-height:1.65}
+  .note{background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:12px;padding:14px 16px;
+    font-size:13px;color:var(--amber-ink);margin-top:14px;line-height:1.7}
+  .note b{color:#f5e3b6}
+
+  /* ── 비교표 (데스크톱 표 → 모바일 상품 카드) ─────────────── */
+  .cmpbox{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  table.cmp{width:100%;border-collapse:collapse;table-layout:fixed}
+  table.cmp th,table.cmp td{padding:12px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--line);
+    font-size:13px;line-height:1.65;color:var(--ink2);overflow-wrap:anywhere}
+  table.cmp thead th{border-top:0;background:#11161b;color:var(--ink);font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+  table.cmp tbody th{color:var(--ink);font-size:14px;font-weight:800}
+  table.cmp .pr{display:block;font-size:19px;font-weight:800;color:#f5f8fb;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  table.cmp .old{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+  table.cmp .save{display:inline-block;font-size:11px;font-weight:800;color:var(--brand);background:var(--brand-soft);
+    border:1px solid var(--brand-line);border-radius:999px;padding:2px 8px;margin-top:5px}
+  .cmp-hint{display:none}
+  @media(max-width:820px){
+    .cmpbox{border:0;background:transparent;border-radius:0;overflow:visible}
+    table.cmp,table.cmp tbody,table.cmp tr,table.cmp th,table.cmp td{display:block;width:100%}
+    table.cmp thead{display:none}
+    table.cmp tr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-top:10px}
+    table.cmp tbody th{border-top:0;padding:12px 0 4px;font-size:15px}
+    table.cmp td{display:flex;gap:12px;padding:9px 0}
+    table.cmp td::before{content:attr(data-label);flex:0 0 74px;color:var(--mut);font-size:11.5px;font-weight:800;letter-spacing:.03em;padding-top:2px}
+    table.cmp td .cell{flex:1 1 auto;min-width:0}
+    table.cmp td:last-child{border-bottom:0}
+  }
+
+  /* ── 가격·구매 카드 ───────────────────────────────────── */
+  .buys{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  @media(max-width:860px){.buys{grid-template-columns:1fr}}
+  .buy{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;min-width:0}
+  .buy.hl{border-color:var(--brand-line);box-shadow:inset 0 0 0 1px var(--brand-line);
+    background:linear-gradient(180deg,rgba(74,222,128,.07) 0%,var(--card) 50%)}
+  .buy .nm{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--brand)}
+  .buy h3{font-size:17px;line-height:1.4;margin:6px 0 2px;color:#f2f6f9;font-weight:800}
+  .buy .amt{font-size:26px;font-weight:800;letter-spacing:-.03em;color:#f5f8fb;font-variant-numeric:tabular-nums;margin:3px 0 2px}
+  .buy .amt small{font-size:11.5px;color:var(--mut);font-weight:600;margin-left:3px}
+  .buy .save{display:inline-block;font-size:11.5px;font-weight:800;color:var(--brand);background:var(--brand-soft);
+    border:1px solid var(--brand-line);border-radius:999px;padding:3px 9px;margin:4px 0 2px;align-self:flex-start}
+  .buy p{font-size:13px;color:var(--ink2);line-height:1.65;margin:8px 0 0}
+  .buy .btns{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:16px}
+  .buy .btn{width:100%}
+
+  /* ── 진행 순서 ────────────────────────────────────────── */
+  ol.steps{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;counter-reset:st}
+  ol.steps.five{grid-template-columns:repeat(auto-fit,minmax(178px,1fr))}
+  @media(max-width:860px){ol.steps,ol.steps.five{grid-template-columns:1fr}}
+  ol.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--ink2);line-height:1.65;min-width:0}
+  ol.steps li b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+  ol.steps li b::before{counter-increment:st;content:counter(st) ". ";color:var(--brand);font-weight:900}
+
+  /* ── 권한 승인 3컷 ────────────────────────────────────── */
+  .cuts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  @media(max-width:820px){.cuts{grid-template-columns:1fr}}
+  .cut{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+  .cut .no{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--brand-soft);
+    color:var(--brand);font-weight:800;font-size:13px;margin-bottom:8px}
+  .cut h3{font-size:15px;line-height:1.45;margin:0 0 6px;color:var(--ink);font-weight:800}
+  .cut p{font-size:13px;color:var(--ink2);line-height:1.7;margin:0}
+  .cut .ex{font-family:var(--num);font-size:11.5px;background:#1a2129;border:1px solid var(--line);border-radius:7px;
+    padding:8px 10px;color:#d5dbe2;margin-top:10px;overflow-wrap:anywhere;line-height:1.6}
+
+  /* ── FAQ ──────────────────────────────────────────────── */
+  details.faq{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 16px;margin-top:10px}
+  details.faq > summary{cursor:pointer;font-size:14px;font-weight:800;color:var(--ink);list-style:none;
+    display:flex;align-items:center;gap:9px;min-height:50px;letter-spacing:-.02em}
+  details.faq > summary::-webkit-details-marker{display:none}
+  details.faq > summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;
+    border-radius:5px;background:#1a2129;color:var(--ink2);font-size:13px;font-weight:700;flex:0 0 auto}
+  details.faq[open] > summary::before{content:"–";background:var(--brand-soft);color:var(--brand)}
+  details.faq .body{padding:0 0 15px 28px;font-size:13.5px;color:var(--ink2);line-height:1.8}
+  details.faq .body p{margin:0 0 8px}
+
+  /* ── 푸터 ─────────────────────────────────────────────── */
+  footer{border-top:1px solid var(--line);padding:28px 0 46px;font-size:12.5px;color:var(--mut)}
+  footer .biz{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px;color:var(--ink2)}
+  footer a{color:#c2cad3;text-decoration:none}
+  footer a:hover{color:var(--brand)}
+  .demo-note{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:12px;line-height:1.65}
+  footer .links{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:12.5px;font-weight:700}
+</style>
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="index.html" data-goatcounter-click="sheets/nav-home" data-goatcounter-title="상단 내비 — 서비스 소개"><span class="sq">자</span> 업무 자동화 세팅</a>
+    <div class="navlinks">
+      <a href="#lineup" data-goatcounter-click="sheets/nav-lineup" data-goatcounter-title="상단 내비 — 비교표">비교표</a>
+      <a href="#how" data-goatcounter-click="sheets/nav-how" data-goatcounter-title="상단 내비 — 붙여넣기 순서">붙여넣기 순서</a>
+      <a href="#gmail" data-goatcounter-click="sheets/nav-gmail" data-goatcounter-title="상단 내비 — 권한 승인 3컷">권한 승인 3컷</a>
+      <a href="#refund" data-goatcounter-click="sheets/nav-refund" data-goatcounter-title="상단 내비 — 환불·라이선스">환불·라이선스</a>
+      <a href="#faq" data-goatcounter-click="sheets/nav-faq" data-goatcounter-title="상단 내비 — 자주 묻는 질문">자주 묻는 질문</a>
+    </div>
+    <a class="navcta" href="#buy" data-goatcounter-click="sheets/nav-buy" data-goatcounter-title="상단 버튼 — 가격·구매">구매하기</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">노코드 구글시트 · 앱스 스크립트 코드 붙여넣기</div>
+    <h1>파이썬·서버 없이,<br>구글시트에 <span>코드 1개</span> 붙여넣으면 끝</h1>
+    <p class="lead">
+      키워드에 걸린 새 글만 골라 알려 주거나, 매일 정한 시각에 환율을 기록합니다.
+      구글시트에서 <b>확장 프로그램 → Apps Script → 코드 1개 붙여넣기 → 최초 1회 권한 승인</b>만 하면 되고,
+      파이썬 설치·서버·GitHub는 필요 없습니다.
+    </p>
+    <div class="btns">
+      <a class="btn p" href="#buy-1a" data-goatcounter-click="sheets/hero-1a" data-goatcounter-title="첫 화면 — 1-A 키워드 새 글 알림 29,000원">1-A 키워드 새 글 알림 — 29,000원</a>
+      <a class="btn s" href="#buy-1b" data-goatcounter-click="sheets/hero-1b" data-goatcounter-title="첫 화면 — 1-B 환율 일일 기록 19,000원">1-B 환율 일일 기록 — 19,000원</a>
+      <a class="btn s" href="#buy-set" data-goatcounter-click="sheets/hero-set" data-goatcounter-title="첫 화면 — 2종 세트 39,000원">2종 세트 — 39,000원</a>
+    </div>
+    <div class="trust">
+      <div><span class="tick">✓</span> 파이썬·서버 설치 없음</div>
+      <div><span class="tick">✓</span> 앱스 스크립트 코드 1개 붙여넣기</div>
+      <div><span class="tick">✓</span> 최초 1회 권한 승인 3컷 안내</div>
+      <div><span class="tick">✓</span> 개인 Gmail 계정 권장</div>
+    </div>
+    <p class="fine">1-A RSS·Atom 키워드 새 글 알림 · 1-B 환율 3종(USD/KRW · JPY(100엔)/KRW · EUR/KRW) 일일 기록 · 2종 세트 9,000원 할인</p>
+    <div class="jump">
+      <a href="#lineup" data-goatcounter-click="sheets/jump-lineup" data-goatcounter-title="바로가기 — 비교표">비교표</a>
+      <a href="#buy" data-goatcounter-click="sheets/jump-buy" data-goatcounter-title="바로가기 — 가격·구매">가격·구매</a>
+      <a href="#how" data-goatcounter-click="sheets/jump-how" data-goatcounter-title="바로가기 — 붙여넣기 순서">붙여넣기 순서</a>
+      <a href="#gmail" data-goatcounter-click="sheets/jump-gmail" data-goatcounter-title="바로가기 — 권한 승인 3컷">권한 승인 3컷</a>
+      <a href="#refund" data-goatcounter-click="sheets/jump-refund" data-goatcounter-title="바로가기 — 환불·라이선스">환불·라이선스</a>
+      <a href="#faq" data-goatcounter-click="sheets/jump-faq" data-goatcounter-title="바로가기 — 자주 묻는 질문">자주 묻는 질문</a>
+    </div>
+  </div>
+</header>
+
+<section class="band soft" id="lineup">
+  <div class="wrap">
+    <div class="eyebrow">비교표</div>
+    <h2>1-A · 1-B · 2종 세트 — 하는 일과 구성 비교</h2>
+    <p class="lead" style="max-width:820px">둘 다 구글시트 + Apps Script로 돌아갑니다. 필요한 쪽만 골라도 되고, 두 템플릿을 함께 쓰려면 세트가 단품 합 48,000원에서 <b>9,000원 저렴</b>합니다.</p>
+
+    <div class="cmpbox">
+      <table class="cmp">
+        <colgroup>
+          <col style="width:15%"><col style="width:15%"><col style="width:32%"><col style="width:22%"><col style="width:16%">
+        </colgroup>
+        <thead>
+          <tr><th>상품</th><th>가격</th><th>하는 일</th><th>시트 구성 · 파일</th><th>실행 주기</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1-A<br>키워드 새 글 알림</th>
+            <td data-label="가격"><div class="cell"><span class="pr">29,000원</span><span class="old">부가세 포함 · 표시가 = 결제가</span></div></td>
+            <td data-label="하는 일"><div class="cell">RSS·Atom·RDF 주소 <b>최대 10곳</b>에 포함·제외 키워드를 걸어, 새 글 중 걸린 것만 골라 시트에 쌓고 이메일(설정하면 텔레그램·Slack)로 알립니다. 같은 글은 다시 알리지 않습니다.</div></td>
+            <td data-label="시트 구성"><div class="cell">설정 · 수집결과 · 실행로그 · _상태(숨김)<br>zip 1개 · 7파일(code·guide·권한승인 3컷·라이선스)</div></td>
+            <td data-label="실행 주기"><div class="cell">매시간 · 6시간 · 하루 1회 중 선택(정기 실행)</div></td>
+          </tr>
+          <tr>
+            <th scope="row">1-B<br>환율·시장지표 일일 기록</th>
+            <td data-label="가격"><div class="cell"><span class="pr">19,000원</span><span class="old">부가세 포함 · 표시가 = 결제가</span></div></td>
+            <td data-label="하는 일"><div class="cell">공개 환율 API에서 <b>USD/KRW · JPY(100엔)/KRW · EUR/KRW</b>를 받아 일일기록 탭에 한 줄씩 누적합니다. 전일·전주 대비를 계산하고, 임계치(기본 0.5%) 초과·실패 시 이메일로 알립니다. <b>참고용 환율</b>입니다.</div></td>
+            <td data-label="시트 구성"><div class="cell">설정 · 일일기록 · 실행로그<br>zip 1개 · 7파일(code·guide·권한승인 3컷·라이선스)</div></td>
+            <td data-label="실행 주기"><div class="cell">매일 1회, 설정한 시각(기본 08:00)</div></td>
+          </tr>
+          <tr>
+            <th scope="row">2종 세트<br>1-A + 1-B</th>
+            <td data-label="가격"><div class="cell"><span class="pr">39,000원</span><span class="old">단품 합 48,000원</span><span class="save">9,000원 할인</span></div></td>
+            <td data-label="하는 일"><div class="cell">1-A와 1-B <b>두 템플릿 모두</b>. 템플릿마다 시트를 따로 만들어 각각 붙여넣습니다. 공통 설치 안내와 FAQ가 함께 들어 있습니다.</div></td>
+            <td data-label="시트 구성"><div class="cell">1-A·1-B 코드·요약 + 공통 GUIDE<br>zip 1개 · 13파일(권한승인 3컷 각 3장)</div></td>
+            <td data-label="실행 주기"><div class="cell">각 템플릿 규칙대로(1-A 정기 · 1-B 매일 1회)</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tiny" style="margin-top:12px">모든 상품은 코드와 안내서를 담은 <b>디지털 파일</b>입니다. 맞춤 제작·대행·유지보수 서비스가 아닙니다. 실시간이 아니라 정기 실행이며, 구글 시간 트리거는 몇 분 늦게 실행될 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="band" id="buy">
+  <div class="wrap">
+    <div class="eyebrow">가격 · 구매</div>
+    <h2>리틀리 또는 크티에서 바로 받으세요</h2>
+    <p class="lead" style="max-width:820px">두 판매처 모두 <b>표시가가 결제가</b>입니다(구매자 추가 수수료 없음). 결제하면 파일을 바로 내려받습니다.</p>
+
+    <div class="buys">
+      <article class="buy" id="buy-1a">
+        <span class="nm">1-A · 키워드 새 글 알림</span>
+        <h3>키워드 새 글 알림 시트</h3>
+        <div class="amt">29,000<small>원 · 부가세 포함</small></div>
+        <p>RSS·Atom·RDF 주소 최대 10곳에서 내 키워드에 걸린 새 글만 골라 구글시트에 쌓고 이메일로 알려 줍니다. 중복 글은 다시 알리지 않습니다.</p>
+        <div class="btns">
+          <a class="btn p" href="https://litt.ly/noofiice/sale/o708a97" target="_blank" rel="noopener" data-goatcounter-click="sheets/1a-littly" data-goatcounter-title="1-A 키워드 새 글 알림 29,000원 — 리틀리">리틀리에서 받기 — 29,000원</a>
+          <a class="btn s" href="https://ctee.kr/item/store/130238" target="_blank" rel="noopener" data-goatcounter-click="sheets/1a-ctee" data-goatcounter-title="1-A 키워드 새 글 알림 29,000원 — 크티">크티에서 보기</a>
+        </div>
+      </article>
+
+      <article class="buy" id="buy-1b">
+        <span class="nm">1-B · 환율·시장지표 일일 기록</span>
+        <h3>환율 일일 기록 시트</h3>
+        <div class="amt">19,000<small>원 · 부가세 포함</small></div>
+        <p>매일 정한 시각에 달러·엔(100엔)·유로 환율을 공개 API에서 받아 일일기록 탭에 누적하고, 변동이 임계치를 넘거나 실패하면 이메일로 알립니다.</p>
+        <div class="btns">
+          <a class="btn p" href="https://litt.ly/noofiice/sale/LVElWe2" target="_blank" rel="noopener" data-goatcounter-click="sheets/1b-littly" data-goatcounter-title="1-B 환율 일일 기록 19,000원 — 리틀리">리틀리에서 받기 — 19,000원</a>
+          <a class="btn s" href="https://ctee.kr/item/store/130245" target="_blank" rel="noopener" data-goatcounter-click="sheets/1b-ctee" data-goatcounter-title="1-B 환율 일일 기록 19,000원 — 크티">크티에서 보기</a>
+        </div>
+      </article>
+
+      <article class="buy hl" id="buy-set">
+        <span class="nm">2종 세트 · 1-A + 1-B</span>
+        <h3>노코드 구글시트 2종 세트</h3>
+        <div class="amt">39,000<small>원 · 부가세 포함</small></div>
+        <span class="save">단품 합 48,000원 → 9,000원 할인</span>
+        <p>키워드 새 글 알림(1-A)과 환율 일일 기록(1-B)을 함께. 템플릿마다 시트를 따로 만들어 각각 붙여넣습니다.</p>
+        <div class="btns">
+          <a class="btn p" href="https://litt.ly/noofiice/sale/8wjw1aw" target="_blank" rel="noopener" data-goatcounter-click="sheets/set-littly" data-goatcounter-title="2종 세트 39,000원 — 리틀리">리틀리에서 받기 — 39,000원</a>
+          <a class="btn s" href="https://ctee.kr/item/store/130250" target="_blank" rel="noopener" data-goatcounter-click="sheets/set-ctee" data-goatcounter-title="2종 세트 39,000원 — 크티">크티에서 보기</a>
+        </div>
+      </article>
+    </div>
+    <p class="tiny" style="margin-top:12px">구성: 1-A·1-B 각 zip 1개(7파일) · 세트 zip 1개(13파일). 코드·가이드·권한승인 3컷 도해·라이선스 안내가 들어 있습니다. 환불 조건은 아래 <a href="#refund" style="color:#c2cad3">환불·라이선스</a>에서 확인하세요.</p>
+  </div>
+</section>
+
+<section class="band soft" id="scope">
+  <div class="wrap">
+    <div class="eyebrow">먼저 말합니다</div>
+    <h2>되는 것과 안 되는 것</h2>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card ok-card">
+        <span class="k">되는 것</span>
+        <h3>구글시트 안에서 끝나는 자동화</h3>
+        <ul class="checks ok">
+          <li><span class="m">✓</span><span><b>1-A</b> — RSS·Atom·RDF 피드(최대 10곳)의 키워드 새 글 수집, 실행 간 중복 제거, 이메일(설정 시 텔레그램·Slack) 알림</span></li>
+          <li><span class="m">✓</span><span><b>1-B</b> — USD/KRW · JPY(100엔)/KRW · EUR/KRW 매일 정기 기록, 전일·전주 대비, 임계치 초과·실패 알림, 출처 자동 전환</span></li>
+          <li><span class="m">✓</span><span>실행 로그, 상단 메뉴 3개(① 설정 확인 · ② 지금 테스트 실행 · ③ 자동 실행 켜기/끄기)</span></li>
+          <li><span class="m">✓</span><span>최초 1회 권한 승인 3컷 안내 — 파일에 교육용 도해 3장 포함</span></li>
+        </ul>
+      </div>
+      <div class="card no-card">
+        <span class="k">안 되는 것</span>
+        <h3>미리 말합니다</h3>
+        <ul class="checks no">
+          <li><span class="m">✗</span><span>로그인·비밀번호가 필요한 페이지, 자바스크립트로만 그려지는 페이지, 캡차·봇 차단 사이트</span></li>
+          <li><span class="m">✗</span><span>RSS가 없는 HTML 게시판(기업마당 등) · 10개를 넘는 소스 · 회당 6분·하루 쿼터를 넘는 실행</span></li>
+          <li><span class="m">✗</span><span>회사·학교(Workspace) 관리자 정책으로 외부 스크립트가 막힌 계정</span></li>
+          <li><span class="m">✗</span><span>분 단위 실시간 감시 · 맞춤 수정·기능 추가·유지보수</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="cond">
+      <b>1-B는 참고용 환율입니다</b> — 실제 카드사·은행·결제대행 환율과 다르며, 투자·정산 판단의 근거로 쓰지 마세요.
+      무료 공개 API라 사전 고지 없이 값이 늦거나 중단될 수 있고, 그 경우 다른 출처로 자동 전환하거나 실패를 기록합니다.
+    </div>
+  </div>
+</section>
+
+<section class="plain" id="how">
+  <div class="wrap">
+    <div class="eyebrow">붙여넣기 순서</div>
+    <h2>코드 붙여넣기부터 자동 실행까지 다섯 단계</h2>
+    <ol class="steps five">
+      <li><b>새 스프레드시트</b>구글 드라이브에서 새 스프레드시트를 만듭니다(개인 Gmail 권장).</li>
+      <li><b>Code.gs 붙여넣기</b>확장 프로그램 → Apps Script → 기본 코드를 지우고 Code.gs 전체를 붙여넣고 저장합니다.</li>
+      <li><b>시트 새로고침</b>상단에 [키워드 새 글 알림](1-A) 또는 [환율 일일 기록](1-B) 메뉴가 생깁니다.</li>
+      <li><b>최초 1회 권한 승인</b>확인 → 계정 선택 → (안전하지 않음) 앱으로 이동 → 이메일 주소 동의 → 세부 권한 4항목 체크 → 계속.</li>
+      <li><b>설정 → 테스트 → 켜기</b>① 설정 확인 → 설정 탭 입력 → ② 지금 테스트 실행 → ③ 자동 실행 켜기/끄기. 트리거는 코드가 대신 만들고 지웁니다.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band soft" id="gmail">
+  <div class="wrap">
+    <div class="eyebrow">권한 승인 3컷</div>
+    <h2>처음 한 번만 — 승인 화면은 이 순서 그대로입니다</h2>
+    <p class="lead" style="max-width:820px">구글이 확인하지 않은 개인 스크립트라 처음 실행할 때 승인 화면이 나옵니다. 파일에는 같은 내용의 교육용 도해 3장이 들어 있습니다.</p>
+    <div class="cuts">
+      <div class="cut">
+        <span class="no">1</span>
+        <h3>승인 필요 · 계정 선택</h3>
+        <p>「승인 필요」 창이 뜨면 <b>[확인]</b>을 누르고, 권한을 승인할 구글 계정을 고릅니다.</p>
+        <div class="ex">승인 필요 → [확인] → 계정 선택</div>
+      </div>
+      <div class="cut">
+        <span class="no">2</span>
+        <h3>(안전하지 않음) 앱으로 이동</h3>
+        <p>「Google에서 확인하지 않은 앱」 화면이 나오면 <b>프로젝트 이름(안전하지 않음) 앱으로 이동</b> 버튼을 누릅니다. 오른쪽의 「안전한 환경으로 돌아가기」가 아닙니다.</p>
+        <div class="ex">프로젝트 이름(안전하지 않음) 앱으로 이동</div>
+      </div>
+      <div class="cut">
+        <span class="no">3</span>
+        <h3>세부 권한 체크 · 계속</h3>
+        <p>이메일 주소 동의 화면에서 계정을 확인하고, 세부 권한 <b>4항목 체크박스</b>를 모두 선택한 뒤 <b>[계속]</b>을 누릅니다.</p>
+        <div class="ex">이메일 주소 동의 → 세부 권한 4항목 체크 → [계속]</div>
+      </div>
+    </div>
+    <div class="note">
+      <b>개인 Gmail 계정을 권장합니다</b> — 회사·학교(Workspace) 계정은 관리자가 외부 스크립트를 막으면
+      「(안전하지 않음) 앱으로 이동」 버튼이 보이지 않거나 승인이 막힐 수 있습니다.
+    </div>
+  </div>
+</section>
+
+<section class="band" id="refund">
+  <div class="wrap">
+    <div class="eyebrow">환불 · 라이선스</div>
+    <h2>환불과 사용 범위, 짧게 정리했습니다</h2>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card">
+        <span class="k">리틀리 환불</span>
+        <h3>파일 발송 전 100% 환불</h3>
+        <p>발송 후에는 파일 오류·손상 시 교체해 드리고, 표시·광고한 내용과 다르게 이행된 경우에는 전액 환불합니다.</p>
+      </div>
+      <div class="card">
+        <span class="k">크티 환불</span>
+        <h3>다운로드·열람 후 단순 변심 불가</h3>
+        <p>파일이 열리지 않거나 압축이 풀리지 않으면 상품 페이지 문의로 알려 주세요. 파일 오류·손상은 교체·재발송하고, 표시·광고한 내용과 다르게 이행된 경우에는 크티 기준에 따라 처리합니다.</p>
+      </div>
+      <div class="card">
+        <span class="k">라이선스</span>
+        <h3>본인 사업에서만 사용</h3>
+        <p>구매자 본인 사업(소속 팀 포함)에서 쓰는 것만 허용합니다. 재판매·재배포·공유는 금지합니다.</p>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top:12px">위 「안 되는 것」에 해당하는 경우는 환불 사유가 되지 않습니다. 이 템플릿의 코드와 안내서는 제작 과정에서 AI 도구의 도움을 받아 만들고, 판매자가 직접 검토·수정해 완성했습니다.</p>
+  </div>
+</section>
+
+<section class="band soft" id="faq">
+  <div class="wrap">
+    <div class="eyebrow">자주 묻는 질문</div>
+    <h2>먼저 물어보시는 것 아홉 가지</h2>
+    <details class="faq">
+      <summary>무료인가요?</summary>
+      <div class="body"><p>아니요. 유료 디지털 템플릿입니다. 1-A 29,000원 · 1-B 19,000원 · 2종 세트 39,000원(단품 합 48,000원에서 9,000원 할인)이고, 두 판매처 모두 표시가가 결제가입니다.</p></div>
+    </details>
+    <details class="faq">
+      <summary>엑셀(.xlsx)처럼 열자마자 쓰는 파일인가요?</summary>
+      <div class="body"><p>아니요. 구글시트에서 확장 프로그램 → Apps Script → Code.gs 전체를 붙여넣고 최초 1회 권한을 승인해야 동작합니다. 엑셀처럼 여는 파일이 아닙니다.</p></div>
+    </details>
+    <details class="faq">
+      <summary>파이썬이나 서버 설치가 필요한가요?</summary>
+      <div class="body"><p>필요 없습니다. 구글시트와 Apps Script만 쓰고 파이썬 설치·서버·GitHub는 필요 없습니다.</p></div>
+    </details>
+    <details class="faq">
+      <summary>개인 Gmail이어야 하나요?</summary>
+      <div class="body"><p>개인 Gmail 계정을 권장합니다. 회사·학교(Workspace) 계정은 관리자가 외부 스크립트를 막으면 「(안전하지 않음) 앱으로 이동」 버튼이 보이지 않거나 승인이 막힐 수 있습니다.</p></div>
+    </details>
+    <details class="faq">
+      <summary>실시간으로 알려 주나요?</summary>
+      <div class="body"><p>아닙니다. 1-A는 매시간·6시간·하루 1회 중에서 고르고, 1-B는 매일 1회 설정한 시각(기본 08:00 한국 시간)에 정기 실행합니다. 구글 시간 트리거는 몇 분 늦게 실행될 수 있습니다.</p></div>
+    </details>
+    <details class="faq">
+      <summary>1-A는 어떤 글을 모으나요?</summary>
+      <div class="body"><p>RSS·Atom·RDF 피드(언론사·블로그·유튜브·협회 등)입니다. 주소 최대 10개에 포함·제외 키워드를 걸면 새 글 중 걸린 것만 시트에 쌓고 이메일 1통(설정하면 텔레그램·Slack)으로 알립니다. 로그인·자바스크립트 페이지와 RSS가 없는 HTML 게시판(기업마당 등)은 지원하지 않습니다.</p></div>
+    </details>
+    <details class="faq">
+      <summary>1-B의 환율은 실제 결제 환율인가요?</summary>
+      <div class="body"><p>아닙니다. frankfurter.app(ECB 기준환율, 키 없음) 등 공개 API 값을 참고용으로 기록하며 실제 카드사·은행·결제대행 환율과 다릅니다. 무료 API라 값이 늦거나 중단될 수 있어 다른 출처로 자동 전환하거나 실패를 기록합니다.</p></div>
+    </details>
+    <details class="faq">
+      <summary>환불은 어떻게 되나요?</summary>
+      <div class="body"><p>리틀리는 파일 발송 전 100% 환불, 발송 후 파일 오류·손상 시 교체, 표시·광고한 내용과 다르게 이행된 경우 전액 환불입니다. 크티는 다운로드·열람 후 단순 변심 환불이 불가하고, 파일 오류·손상은 교체·재발송합니다.</p></div>
+    </details>
+    <details class="faq">
+      <summary>여러 곳에서 쓸 수 있나요?</summary>
+      <div class="body"><p>구매자 본인 사업(소속 팀 포함)에서 쓰는 것만 허용합니다. 재판매·재배포·공유는 금지합니다.</p></div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>상호 <b>우아</b></span>
+      <span>대표 <b>함가영</b></span>
+      <span>사업자등록번호 <b>738-05-03771</b></span>
+      <span>문의 <b>212000@naver.com</b></span>
+      <span>통신판매업 신고 면제(간이과세자)</span>
+      <span>소재지 <b>서울특별시 영등포구 도신로29길 28 103동 2201호 (영등포동, 영등포푸르지오)</b></span>
+      <span>전화 <a href="tel:01079328656">010-7932-8656</a></span>
+    </div>
+    <div class="demo-note">
+      <b>면책</b> — 이 페이지는 2026년 12월 19일 확인 기준입니다. 1-B의 환율은 공개 API 기준 참고용 값이며
+      실제 카드사·은행·결제대행 환율과 다릅니다. 정기 실행은 구글 시간 트리거 사정으로 몇 분 늦게 실행될 수 있습니다.
+      이 상품은 코드와 안내서를 담은 디지털 파일이며, 맞춤 제작·대행·유지보수 서비스가 아닙니다.
+    </div>
+    <div class="links">
+      <a href="index.html" data-goatcounter-click="sheets/foot-home" data-goatcounter-title="하단 — 서비스 소개">서비스 소개</a>
+      <a href="webdata.html" data-goatcounter-click="sheets/foot-webdata" data-goatcounter-title="하단 — 웹수집 스타터 키트 49,000원">웹수집 스타터 키트 49,000원</a>
+      <a href="margin.html" data-goatcounter-click="sheets/foot-margin" data-goatcounter-title="하단 — 마진 계산기">마진 계산기</a>
+      <a href="vat-type.html" data-goatcounter-click="sheets/foot-vattype" data-goatcounter-title="하단 — 부가세 전환 계산기">부가세 전환 계산기</a>
+      <a href="customs.html" data-goatcounter-click="sheets/foot-customs" data-goatcounter-title="하단 — 관부가세 계산기">관부가세 계산기</a>
+      <a href="try.html" data-goatcounter-click="sheets/foot-try" data-goatcounter-title="하단 — 무료 체험">무료 체험</a>
+      <a href="guides/index.html" data-goatcounter-click="sheets/foot-guides" data-goatcounter-title="하단 — 실전 가이드 57편">실전 가이드 57편</a>
+    </div>
+  
+    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p><p class="legal" style="margin:4px 0 0;font-size:12px;opacity:.9"><a href="/labor.html" data-goatcounter-click="foot/labor" data-goatcounter-title="근로 계산기 — 연차·주휴·퇴직금">근로 계산기(연차·주휴·퇴직금)</a></p>
+  
+    <p style="font-size:12px;opacity:.75;margin-top:14px">방문 수 집계 — 쿠키 없이 페이지 조회수만 익명으로 셉니다(GoatCounter). 개인을 식별하는 정보는 저장하지 않습니다.</p>
+  </div>
+</footer>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
