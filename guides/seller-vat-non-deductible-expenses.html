@@ -36,22 +36,133 @@ br.m{display:none}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
 table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
-/* 요건·판정 카드 — 조건과 결과를 눈으로 나눠 본다 */
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 47편에서만: 요건·판정 카드(.fix) — 원문 47편 CSS 유지 */
 .fix{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft)}
 .fix .row{display:grid;grid-template-columns:94px 1fr;gap:6px 10px;font-size:14px;line-height:1.6;margin:4px 0}
 .fix .row b{color:var(--ink)}
 @media(max-width:640px){.fix .row{grid-template-columns:1fr;gap:2px}.fix .row b{font-size:12px;opacity:.7}}
-/* 구분 이름표 */
-.plat{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:#111;color:#fff;vertical-align:2px}
-.plat.f{background:#b45309}
-.plat.l{background:#2563eb}
-.plat.n{background:#4b5563}
-/* 결론 상자 안의 줄 */
-.three{margin:0;padding-left:18px}
-.three li{margin:6px 0}
+@media screen{.fix{background:var(--card2,#11161b);border-color:var(--line)}}
+/* 넓은 표 — 고정 레이아웃·작은 글자 */
+.tablewrap table.t47{table-layout:fixed;font-size:12.5px}
+.tablewrap table.t47 th,.tablewrap table.t47 td{padding:7px 6px;word-break:keep-all;overflow-wrap:anywhere}
+.tablewrap table.t47 th{font-size:11.5px}
+.tablewrap table.t47 td.num{white-space:normal}
+.tablewrap table.t47 td.bad{color:var(--red)}
+.tablewrap table.t47 td.ok{color:var(--teal2);font-weight:700}
+@media screen and (max-width:640px){
+  .tablewrap table.t47{font-size:10.8px}
+  .tablewrap table.t47 th,.tablewrap table.t47 td{padding:5px 4px}
+  .tablewrap table.t47 th{font-size:10.3px}
+  .tablewrap table.t47 td.num{font-size:10.1px;letter-spacing:-.02em;white-space:nowrap}
+}
+/* 5단계 스텝 */
+.stepsx.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:760px){.stepsx.s5{grid-template-columns:1fr}}
+/* 시각자료 안 작은 주석 */
+.fig .fn{flex:none}
 </style>
 <script type="application/ld+json">
 {
@@ -64,7 +175,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "keywords": "매입세액 불공제, 부가가치세법 제39조, 접대비 부가세 불공제, 업무용 승용차 부가세, 개인카드 부가세 공제, 간이과세자 매입세액 0.5%, 세금계산서 지연수취 가산세, 사업자등록 전 매입세액, 면세사업 공통매입세액 안분, 사업용 신용카드 등록, 가족카드 매입세액, 매입처별 세금계산서합계표, 공제받지 못할 매입세액 명세서, 불공제 매입세액 필요경비",
       "articleSection": "정산·주문",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-19",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -103,22 +214,6 @@ pre{white-space:pre-wrap;word-break:break-word}
         },
         {
           "@type": "Question",
-          "name": "거래처와의 식사비는 세금계산서가 있어도 부가세를 못 빼나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "네. 기업업무추진비(접대비)와 이와 유사한 비용의 지출에 관련된 매입세액은 금액이나 접대비 한도와 관계없이 공제하지 않습니다(부가가치세법 제39조 제1항 제6호, 시행령 제79조). 반면 직원 회식비·식대는 복리후생 목적의 지출로 매입세액 공제가 가능하고, 개인사업자 본인의 식대는 사업과 무관한 비용으로 공제되지 않습니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "업무용 승용차의 주유비·리스료는 부가세 공제가 안 되나요? 경차는?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "개별소비세 과세 대상 승용자동차(정원 8명 이하)의 구입·임차·유지 매입세액은 공제되지 않습니다(부가가치세법 제39조 제1항 제5호). 배기량 1,000cc 이하이면서 길이 3.6m·너비 1.6m 이하인 경차, 9인승 이상 승차, 화물차는 과세 대상이 아니어서 사업용이면 공제됩니다. 승용차도 사업과 무관하게 쓰면 제4호로 불공제됩니다."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "간이과세자는 매입세액을 어떻게 공제받나요?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -131,22 +226,6 @@ pre{white-space:pre-wrap;word-break:break-word}
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "공급시기가 속하는 과세기간의 확정신고기한까지 받으면 공제되고, 공급가액의 0.5%를 지연수취 가산세로 냅니다(시행령 제75조 제3호, 법 제60조 제7항 제1호). 기한이 지났어도 발급일이 확정신고기한 다음 날부터 1년 이내이고 수정신고·경정청구와 함께 제출하거나 세무서가 거래사실을 확인해 경정하면 공제됩니다(같은 영 제7호). 그 1년이 지나면 원칙대로 불공제입니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "사업자등록 전에 산 재고의 부가세는 공제받을 수 있나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "공급시기가 속하는 과세기간이 끝난 후 20일 이내에 사업자등록을 신청하면, 등록신청일부터 그 과세기간 기산일까지의 매입세액은 공제됩니다(부가가치세법 제39조 제1항 제8호 단서). 2026년 2기(7월 1일~12월 31일) 공급분은 2027년 1월 20일까지 등록을 신청해야 7월 1일 이후 매입분을 공제받습니다. 그 기한을 넘기면 불공제입니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "면세 상품과 과세 상품을 함께 팔면 매입세액을 어떻게 나누나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "과세사업과 면세사업에 공통으로 쓰인 매입세액은 총공급가액 중 면세공급가액의 비율만큼 불공제합니다(부가가치세법 제40조, 시행령 제81조 제1항). 다만 면세공급가액이 5% 미만이면 공통매입세액이 500만 원 미만일 때 전액 공제하고, 공통매입세액이 5만 원 미만이면 비율과 관계없이 전액 공제합니다(같은 조 제2항)."
           }
         },
         {
@@ -170,9 +249,23 @@ pre{white-space:pre-wrap;word-break:break-word}
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://no-office-work.github.io/"},
-        {"@type": "ListItem", "position": 2, "name": "실전 가이드", "item": "https://no-office-work.github.io/guides/"},
-        {"@type": "ListItem", "position": 3, "name": "매입세액 불공제 8가지(47편)"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://no-office-work.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 가이드",
+          "item": "https://no-office-work.github.io/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "매입세액 불공제 8가지(47편)"
+        }
       ]
     }
   ]
@@ -194,23 +287,18 @@ pre{white-space:pre-wrap;word-break:break-word}
   </div>
 </nav>
 
+
 <header class="hero">
   <div class="wrap">
     <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>매입세액 불공제 8가지</div>
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 셀러 부가세 매입세액</div>
     <h1>세금계산서가 있어도<br class="m"> 공제가 안 되는 매입,<br class="m"> 8가지</h1>
     <p class="lead">
-      2026년 2기 부가세 확정신고는 <b>2027-01-25(월)</b>입니다.
-      매입세액 공제는 증빙, 사업 관련성, 그리고 <b>부가가치세법 제39조의 불공제 8가지</b>를 모두 통과해야 합니다.
-      거래처 접대비, 승용차 유지비, 가사 지출에 쓴 개인카드는 <b>세금계산서와 카드전표가 있어도 빠지지 않습니다</b>.
-      반대로 세금계산서를 늦게 받았어도 확정신고기한까지 받으면 공제되고, 공급가액의 <b>0.5%</b>인 지연수취 가산세만 붙습니다.
-      간이과세자는 부가세액 10%가 아니라 <b>공급대가의 0.5%</b>를 공제합니다.
+      2026년 2기 부가세 확정신고는 <b>2027-01-25(월)</b>입니다. 매입세액 공제는 증빙·사업 관련성·<b>부가가치세법 제39조의 불공제 8가지</b>, 세 관문을 모두 통과해야 합니다. 접대비·승용차 유지비·가사 지출 개인카드는 세금계산서와 카드전표가 있어도 빠지지 않습니다. 세금계산서를 늦게 받아도 확정신고기한까지 받으면 공제되고, 공급가액의 <b>0.5%</b> 지연수취 가산세만 붙습니다. 간이과세자는 부가세액 10%가 아니라 <b>공급대가의 0.5%</b>를 공제합니다.
     </p>
     <div class="meta">
-      <span>✓ 부가가치세법 §38·§39·§40·§46·§60·§63, 시행령 §74·§75·§77~§81·§88·§108 2026-12-18 확인</span>
-      <span>✓ 2026년 2기 확정신고 2027-01-25(월) · 등록 20일 기한 2027-01-20</span>
-      <span>✓ 가상 2026년 2기 매입 12건 검산</span>
-      <span>✓ 읽는 데 약 14분</span>
+      <span>✓ 부가가치세법 §38·§39·§40·§46·§60·§63, 시행령 §74·§75·§77~§81·§88·§108 2026-12-18 확인 · 2026년 2기 확정신고 2027-01-25(월) · 등록 20일 기한 2027-01-20</span>
+      <span>✓ 가상 2026년 2기 매입 12건 검산 · 읽는 데 약 5분</span>
     </div>
   </div>
 </header>
@@ -226,514 +314,566 @@ pre{white-space:pre-wrap;word-break:break-word}
     </div>
 
     <p class="lead-in">
-      기준은 2026-12-18에 직접 열어 확인한 <b>부가가치세법</b>(제32조·제38조·제39조·제40조·제46조·제60조·제63조)과 <b>시행령</b>(제19조·제74조·제75조·제77조~제81조·제88조·제108조),
-      <b>개별소비세법</b>(제1조 제2항 제3호)과 시행령 별표 1, <b>소득세법</b>(제33조·제33조의2·제35조)과 시행령(제74조·제78조·제78조의3),
-      <b>국세기본법</b>(제47조의2~4·제48조), <b>국세청</b> 안내·자주묻는질문·해석사례입니다.
-      화면과 메뉴 이름은 시점에 따라 다를 수 있고, 아래 금액은 설명을 위한 <b>가상 값</b>입니다.
-      이 글은 세무·회계·법률 자문이 아니고, 신고서 작성이나 불공제 판정을 대신하지 않습니다.
+      기준은 2026-12-18에 직접 열어 확인한 <b>부가가치세법</b>(제32조·제38조·제39조·제40조·제46조·제60조·제63조)과 <b>시행령</b>(제19조·제74조·제75조·제77조~제81조·제88조·제108조), <b>개별소비세법</b>(제1조 제2항 제3호)과 시행령 별표 1, <b>소득세법</b>(제33조·제33조의2·제35조)과 시행령(제74조·제78조·제78조의3), <b>국세기본법</b>(제47조의2~4·제48조), <b>국세청</b> 안내·자주묻는질문·해석사례입니다. 화면과 메뉴 이름은 시점에 따라 다를 수 있고, 아래 금액은 설명을 위한 <b>가상 값</b>입니다. 이 글은 세무·회계·법률 자문이 아니고, 신고서 작성이나 불공제 판정을 대신하지 않습니다.
     </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 매입세액 불공제, 먼저 확인할 숫자 4개</div>
+      <div class="vgrid v4">
+        <div class="vcard"><span class="badge">① 불공제 항목</span><div class="vv">8가지</div><div class="vs">§39① 7개 호, 제3호 삭제 · 내용은 8가지</div></div>
+        <div class="vcard bad"><span class="badge">② 지연수취 가산세</span><div class="vv">0.5%</div><div class="vs">공급가액 기준 · 확정신고기한까지 받으면 공제</div></div>
+        <div class="vcard"><span class="badge">③ 등록 전 매입 구제</span><div class="vv">20일</div><div class="vs">과세기간 종료 후 20일 이내 등록 신청</div></div>
+        <div class="vcard"><span class="badge">④ 간이과세자 매입 공제</span><div class="vv">0.5%</div><div class="vs">공급대가 × 0.5% · 환급은 없음</div></div>
+      </div>
+    </div>
 
     <div class="tip">
       <b>결론 3줄</b>
       <ul class="three">
-        <li>① 부가세 매입세액 공제는 세 관문을 모두 통과해야 합니다. 자기의 사업을 위해 사용한 재화·용역(법 제38조 제1항), 적격 증빙(세금계산서 또는 카드전표·현금영수증, 법 제39조 제1항 제1·2호·제46조 제3항), 그리고 제39조 제1항의 불공제 항목에 해당하지 않을 것.
-        <strong>불공제 8가지</strong>는 세금계산서 미수취·합계표 미제출, 사업 무관 지출(개인카드 가사 지출), 비영업용 승용차, 기업업무추진비(접대비), 면세사업 관련, 토지 관련, 사업자등록 신청 전 매입입니다.</li>
-        <li>② 세금계산서를 늦게 받아도 공급시기가 속하는 과세기간의 확정신고기한(<strong>2026년 2기 2027-01-25</strong>)까지 받으면 공제되고, 공급가액의 <strong>0.5%</strong> 지연수취 가산세가 붙습니다.
-        기한이 지나도 확정신고기한 다음 날부터 <strong>1년</strong> 이내에 받고 수정신고·경정청구를 하면 공제됩니다(0.5%). 그 1년이 지나면 불공제입니다.</li>
-        <li>③ 불공제 매입세액은 부가세에서는 못 빼지만, <strong>비영업용 승용차·기업업무추진비·면세사업 관련·영수증 거래분</strong>은 종합소득세 필요경비로 다시 들어옵니다(소득세법 시행령 제74조).
-        반면 세금계산서 미수취·합계표 미제출·사업 무관 지출·등록 전 매입의 매입세액은 필요경비로도 인정되지 않습니다.</li>
+        <li>① 부가세 매입세액 공제는 세 관문을 모두 통과해야 합니다. 자기의 사업을 위해 사용한 재화·용역(법 제38조 제1항), 적격 증빙(세금계산서 또는 카드전표·현금영수증, 법 제39조 제1항 제1·2호·제46조 제3항), 그리고 제39조 제1항의 불공제 항목에 해당하지 않을 것. 불공제 8가지는 세금계산서 미수취·합계표 미제출, 사업 무관 지출(개인카드 가사 지출), 비영업용 승용차, 기업업무추진비(접대비), 면세사업 관련, 토지 관련, 사업자등록 신청 전 매입입니다.</li>
+        <li>② 세금계산서를 늦게 받아도 공급시기가 속하는 과세기간의 확정신고기한(2026년 2기 2027-01-25)까지 받으면 공제되고, 공급가액의 0.5% 지연수취 가산세가 붙습니다. 기한이 지나도 확정신고기한 다음 날부터 1년 이내에 받고 수정신고·경정청구를 하면 공제됩니다(0.5%). 그 1년이 지나면 불공제입니다.</li>
+        <li>③ 불공제 매입세액은 부가세에서는 못 빼지만, 비영업용 승용차·기업업무추진비·면세사업 관련·영수증 거래분은 종합소득세 필요경비로 다시 들어옵니다(소득세법 시행령 제74조). 반면 세금계산서 미수취·합계표 미제출·사업 무관 지출·등록 전 매입의 매입세액은 필요경비로도 인정되지 않습니다.</li>
       </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#three">1. 매입세액 공제 3관문 — 증빙·사업 관련성·§39</a></li>
-      <li><a href="#eight">2. 불공제 8가지 한눈에 — 7개 호와 8가지</a></li>
-      <li><a href="#evidence">3. 증빙 불공제 — ① 세금계산서(제2호) ② 합계표(제1호)</a></li>
-      <li><a href="#unrelated">4. 사업과 직접 관련 없는 지출 — 개인카드·가사 지출(제4호)</a></li>
-      <li><a href="#car">5. 업무용 승용차 — 구입·임차·유지(제5호)</a></li>
-      <li><a href="#entertain">6. 기업업무추진비 — 접대비는 금액과 무관하게 불공제(제6호)</a></li>
-      <li><a href="#exempt">7. 면세사업 관련 매입과 공통매입세액 안분(제7호)</a></li>
-      <li><a href="#land">8. 토지 관련 매입 — 땅에 붙는 부가세는 못 뺀다(제7호)</a></li>
-      <li><a href="#before">9. 사업자등록 신청 전 매입 — 과세기간 종료 후 20일(제8호)</a></li>
-      <li><a href="#card">10. 카드·현금영수증 — 사업용 신용카드·가족카드·개인카드</a></li>
-      <li><a href="#late">11. 세금계산서 지연수취 — 확정신고기한·1년·0.5%</a></li>
-      <li><a href="#simple">12. 간이과세자 매입 0.5% — 제39조 불공제는 그대로</a></li>
-      <li><a href="#penalty">13. 불공제를 공제받았다면 — 가산세와 수정신고</a></li>
-      <li><a href="#income">14. 종합소득세 필요경비 — 불공제여도 경비가 되는 것과 안 되는 것</a></li>
-      <li><a href="#example">15. 가상 2026년 2기 검산 — 매입 12건, 불공제 1,360,000원</a></li>
-      <li><a href="#free">16. 오늘 10분 — 무료 도구와 유료 세팅</a></li>
-      <li><a href="#faq">17. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#three">1 매입세액 공제 3관문</a></li>
+      <li><a href="#eight">1-1 불공제 8가지 한눈에</a></li>
+      <li><a href="#evidence">2 증빙 불공제</a></li>
+      <li><a href="#unrelated">3 사업 무관 지출</a></li>
+      <li><a href="#car">4 업무용 승용차</a></li>
+      <li><a href="#entertain">4-1 기업업무추진비</a></li>
+      <li><a href="#exempt">4-2 면세사업·공통매입세액</a></li>
+      <li><a href="#land">4-3 토지 관련 매입</a></li>
+      <li><a href="#before">5 사업자등록 전 매입</a></li>
+      <li><a href="#card">6 카드·현금영수증</a></li>
+      <li><a href="#late">7 세금계산서 지연수취</a></li>
+      <li><a href="#simple">7-1 간이과세자 0.5%</a></li>
+      <li><a href="#penalty">8 가산세와 수정신고</a></li>
+      <li><a href="#income">8-1 종합소득세 필요경비</a></li>
+      <li><a href="#example">9 가상 검산</a></li>
+      <li><a href="#checklist">10 오늘 확인 5단계</a></li>
+      <li><a href="#traps">10-1 가장 많이 틀리는 7가지</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#source">근거 자료</a></li>
     </ul>
 
     <h2 id="three">1. 매입세액 공제 3관문 — 증빙·사업 관련성·§39</h2>
-    <p>
-      부가가치세법 제38조 제1항은 “사업자가 자기의 사업을 위하여 사용하였거나 사용할 목적으로 공급받은 재화 또는 용역에 대한 부가가치세액”을 매출세액에서 공제한다고 정합니다.
-      그런데 같은 법 제39조 제1항은 “제38조에도 불구하고 다음 각 호의 매입세액은 매출세액에서 공제하지 아니한다”며 예외를 열거합니다.
-      그래서 셀러의 매입 한 줄은 <b>세 관문</b>을 차례로 통과해야 공제됩니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>관문</th><th>무엇을 보나</th><th>근거</th><th>셀러가 자주 걸리는 자리</th></tr></thead>
-        <tbody>
-          <tr><td><b>① 사업 관련성</b></td><td>자기 사업을 위해 사용했거나 사용할 목적</td><td>법 제38조 제1항</td><td>개인카드 가사 지출, 가족 외식·생필품</td></tr>
-          <tr><td><b>② 적격 증빙</b></td><td>세금계산서(필요적 기재사항 포함) 또는 카드전표·현금영수증(요건 충족)</td><td>법 제39조 제1항 제1·2호, 제46조 제3항</td><td>거래명세서만 받음, 합계표 누락, 지출증빙 아닌 현금영수증</td></tr>
-          <tr><td><b>③ 불공제 아님</b></td><td>제39조 제1항 각 호의 지출 성격·대상에 해당하지 않을 것</td><td>법 제39조 제1항 제4~8호</td><td>접대비, 승용차, 면세 공통매입, 토지, 등록 전 매입</td></tr>
-          <tr><td><b>간이과세자는 별도</b></td><td>부가세액 10% 공제가 아니라 공급대가 × 0.5%</td><td>법 제63조 제3항</td><td>세금계산서등을 모아도 0.5%, 제39조는 그대로</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="fix">
-      <div class="row"><b>제3호는 없다</b><span>제39조 제1항 제3호는 2014-01-01 삭제돼 남은 호는 1·2·4·5·6·7·8호 일곱 개입니다. 내용을 나누면 제7호가 면세사업 관련과 토지 관련으로 갈라져 <b>8가지</b>가 됩니다. 국세청 안내도 “공제하지 않는 매입세액 7가지”로 묶어 적습니다.</span></div>
-      <div class="row"><b>신고서의 칸</b><span>부가세 신고서에는 <b>공제받지 못할 매입세액 명세서</b>가 있어 불공제 사유별로 적게 됩니다. 다음 해 5월 종합소득세 신고 전에 필요경비로 다시 분류할 때 이 명세서를 그대로 씁니다.</span></div>
-      <div class="row"><b>예외도 열려 있다</b><span>세금계산서를 늦게 받았거나(시행령 제75조 제3·7·8호), 합계표를 뒤에 내는 경우(시행령 제74조)에는 공제가 가능합니다. 아래 절에서 하나씩 정리합니다.</span></div>
+    <p>부가가치세법 제38조 제1항은 자기의 사업을 위해 사용했거나 사용할 재화·용역의 부가가치세액을 매출세액에서 공제한다고 정합니다. 같은 법 제39조 제1항은 “제38조에도 불구하고 다음 각 호의 매입세액은 매출세액에서 공제하지 아니한다”며 예외를 엽니다. 그래서 매입 한 줄은 세 관문을 차례로 통과해야 공제됩니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 매입세액 공제 3관문 — 증빙·사업 관련성·§39</div>
+      <div class="tablewrap">
+        <table class="compact t47">
+          <colgroup><col style="width:16%"><col style="width:36%"><col style="width:22%"><col style="width:26%"></colgroup>
+          <thead><tr><th>관문</th><th>무엇을 보나</th><th>근거</th><th>셀러가 자주 걸리는 자리</th></tr></thead>
+          <tbody>
+            <tr><td><b>① 사업 관련성</b></td><td>자기 사업을 위해 사용했거나 사용할 목적</td><td>법 제38조 제1항</td><td>개인카드 가사 지출, 가족 외식·생필품</td></tr>
+            <tr><td><b>② 적격 증빙</b></td><td>세금계산서(필요적 기재사항 포함) 또는 카드전표·현금영수증(요건 충족)</td><td>법 제39조 제1항 제1·2호, 제46조 제3항</td><td>거래명세서만 받음, 합계표 누락, 지출증빙 아닌 현금영수증</td></tr>
+            <tr><td><b>③ 불공제 아님</b></td><td>제39조 제1항 각 호의 지출 성격·대상에 해당하지 않을 것</td><td>법 제39조 제1항 제4~8호</td><td>접대비, 승용차, 면세 공통매입, 토지, 등록 전 매입</td></tr>
+            <tr><td><b>간이과세자는 별도</b></td><td>부가세액 10% 공제가 아니라 공급대가 × 0.5%</td><td>법 제63조 제3항</td><td>세금계산서등을 모아도 0.5%, 제39조는 그대로</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <h2 id="eight">2. 불공제 8가지 한눈에 — 7개 호와 8가지</h2>
-    <p>
-      제39조 제1항의 항목을 셀러 장부에서 보이는 모습으로 옮기면 아래 표입니다.
-      <b>종소세 경비</b> 열은 그 불공제 매입세액을 종합소득세 필요경비로 다시 넣을 수 있는지입니다(소득세법 시행령 제74조, 시행규칙 제39조).
-      부가세·소득세·법인세 신고서를 만들 때 이 표를 먼저 대조해 두면 좋습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>#</th><th>불공제 항목</th><th>근거</th><th>셀러 장부에서 자주 보이는 것</th><th>종소세 경비</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td><b>매입처별 세금계산서합계표</b> 미제출·부실기재</td><td>법 §39①1호, 영 §74</td><td>합계표 누락, 거래처 등록번호·공급가액 오기</td><td>불인정</td></tr>
-          <tr><td>2</td><td><b>세금계산서 미수취</b>·필요적 기재사항 누락/오류</td><td>법 §39①2호, 영 §75</td><td>거래명세서만 받음, 공급받는 자 등록번호 오기</td><td>불인정</td></tr>
-          <tr><td>3</td><td><b>사업과 직접 관련 없는 지출</b></td><td>법 §39①4호, 영 §77</td><td>개인카드 가사 지출, 대표 가족 외식·생필품</td><td>불인정</td></tr>
-          <tr><td>4</td><td><b>비영업용 승용차</b> 구입·임차·유지</td><td>법 §39①5호, 영 §78</td><td>승용차 리스료·주유비·수리비·보험료</td><td>인정 (한도·업무사용분)</td></tr>
-          <tr><td>5</td><td><b>기업업무추진비</b>(접대비)</td><td>법 §39①6호, 영 §79</td><td>거래처 식사·명절 선물·경조사비</td><td>인정 (한도 내)</td></tr>
-          <tr><td>6</td><td><b>면세사업 관련</b> 매입</td><td>법 §39①7호</td><td>도서·미가공 농산물과 겸영하는 공통매입</td><td>인정 (면세사업 경비)</td></tr>
-          <tr><td>7</td><td><b>토지 관련</b> 매입</td><td>법 §39①7호, 영 §80</td><td>창고 부지 취득·조성, 토지 중개수수료</td><td>취득원가(자산)</td></tr>
-          <tr><td>8</td><td><b>사업자등록 신청 전</b> 매입</td><td>법 §39①8호</td><td>개업 준비 재고·간판·인테리어</td><td>불인정</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">
-      출처: 부가가치세법 제39조 제1항, 같은 법 시행령 제74조·제75조·제77조~제80조, 소득세법 제33조 제1항 제9호, 같은 법 시행령 제74조·시행규칙 제39조.
-      종소세 경비 ‘인정’은 조건부입니다 — 승용차는 업무사용비율과 연 800만 원 감가상각 한도(소득세법 제33조의2), 기업업무추진비는 연 한도(제35조) 안에서만입니다.
-    </p>
-    <div class="warn">
-      <b>카드전표·현금영수증으로 냈어도 불공제일 수 있습니다</b>
-      적격 증빙을 갖췄어도 제39조 제1항 제4~8호의 <b>지출 성격·대상</b>에 해당하면 공제되지 않습니다.
-      셀러에게 자주 걸리는 것은 접대비, 승용차, 가사 지출, 면세 겸영의 공통매입입니다.
-      <a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-vat-non-deductible/link-vat-prep" data-goatcounter-title="부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장">부가세 신고 준비</a> 글의 매입세액 불공제 표도 함께 보세요.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 제3호는 없다 · 신고서의 칸 · 예외도 열려 있다</div>
+      <div class="fix">
+        <div class="row"><b>제3호는 없다</b><span>제39조 제1항 제3호는 2014-01-01 삭제돼 남은 호는 1·2·4·5·6·7·8호 일곱 개입니다. 내용을 나누면 제7호가 면세사업 관련과 토지 관련으로 갈라져 <b>8가지</b>가 됩니다. 국세청 안내도 “공제하지 않는 매입세액 7가지”로 묶어 적습니다.</span></div>
+        <div class="row"><b>신고서의 칸</b><span>부가세 신고서에는 <b>공제받지 못할 매입세액 명세서</b>가 있어 불공제 사유별로 적게 됩니다. 다음 해 5월 종합소득세 신고 전에 필요경비로 다시 분류할 때 이 명세서를 그대로 씁니다.</span></div>
+        <div class="row"><b>예외도 열려 있다</b><span>세금계산서를 늦게 받았거나(시행령 제75조 제3·7·8호), 합계표를 뒤에 내는 경우(시행령 제74조)에는 공제가 가능합니다.</span></div>
+      </div>
     </div>
 
-    <h2 id="evidence">3. 증빙 불공제 — ① 세금계산서(제2호) ② 합계표(제1호)</h2>
-    <p>
-      증빙 불공제는 두 호로 나뉩니다. <b>제2호</b>는 세금계산서·수입세금계산서를 발급받지 않았거나, <b>필요적 기재사항</b>이 빠졌거나 사실과 다르게 적힌 경우입니다.
-      필요적 기재사항은 법 제32조 제1항 제1~4호의 네 가지 — ① 공급하는 사업자의 등록번호와 성명·명칭, ② 공급받는 자의 등록번호, ③ 공급가액과 부가가치세액, ④ 작성 연월일입니다.
-      공급가액이 사실과 다르게 적힌 경우에는 실제 공급가액과 적힌 금액의 차액에 해당하는 세액만 불공제됩니다.
-    </p>
-    <p>
-      <b>제1호</b>는 매입처별 세금계산서합계표를 제출하지 않은 경우의 매입세액, 또는 제출한 합계표에서 거래처별 등록번호·공급가액이 적히지 않았거나 사실과 다르게 적힌 부분의 매입세액입니다.
-      합계표를 내지 않았거나 잘못 적어 세금계산서에 따라 공제받으면 공급가액의 <b>0.5%</b> 가산세가 따로 붙습니다(법 제60조 제7항 제2호).
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>받은 때·상황</th><th>공제</th><th>매입자 가산세</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr><td>세금계산서를 제때 받음</td><td>공제</td><td>없음</td><td>법 §39①2호</td></tr>
-          <tr><td>공급시기 뒤에 받았지만 확정신고기한(2027-01-25)까지</td><td>공제</td><td>0.5% 지연수취</td><td>영 §75 3호, 법 §60⑦1호</td></tr>
-          <tr><td>기한이 지난 뒤, 발급일이 기한 다음 날부터 1년 이내 + 수정신고·경정청구·경정</td><td>공제</td><td>0.5%</td><td>영 §75 7호</td></tr>
-          <tr><td>공급시기 전 발급, 공급시기가 발급일부터 6개월 이내 + 경정</td><td>공제</td><td>0.5%</td><td>영 §75 8호</td></tr>
-          <tr><td>발급은 제때, 전자세금계산서 전송만 누락</td><td>공제</td><td>없음</td><td>영 §75 4호</td></tr>
-          <tr><td>착오로 일부 기재 오류, 나머지로 거래사실 확인</td><td>공제</td><td>없음</td><td>영 §75 2호</td></tr>
-          <tr><td>기한 다음 날부터 1년이 지나 받음</td><td><b>불공제</b></td><td>—</td><td>영 §75 예외 없음</td></tr>
-          <tr><td>거래 없이 받은 가공 세금계산서</td><td><b>불공제</b></td><td>4% (수취)</td><td>법 §60③2호</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="fix">
-      <div class="row"><b>합계표 예외</b><span>시행령 제74조 — ① 수정신고서와 함께 합계표·수령명세서 제출 ② 경정청구서와 함께 제출해 경정 ③ 기한 후 신고서와 함께 제출 ④ 거래처별 등록번호·공급가액이 착오로 틀렸지만 세금계산서로 거래사실 확인 ⑤ 경정 시 경정기관 확인을 거쳐 제출.</span></div>
-      <div class="row"><b>2026년 2기 날짜</b><span>확정신고기한 <b>2027-01-25(월)</b>, 그 다음 날부터 1년은 <b>2028-01-25(화)</b>. 12월 공급분의 월합계 세금계산서는 공급일이 속하는 달의 다음 달 10일인 2027-01-10(일)이 일요일이라 <b>2027-01-11(월)</b>까지 발급할 수 있고, 이 안에 받으면 지연수취가 아닙니다(법 제34조 제3항).</span></div>
-      <div class="row"><b>수정세금계산서</b><span>착오로 일부 기재사항이 틀린 세금계산서는 수정세금계산서로 고칠 수 있고(법 제32조 제7항, 시행령 제70조 제1항), 나머지 기재사항으로 거래사실이 확인되면 가산세 없이 공제됩니다(시행령 제75조 제2호).</span></div>
-      <div class="row"><b>두 장이 겹쳐도</b><span>카드전표와 세금계산서를 같은 거래로 둘 다 받아 양쪽에서 공제하면 이중공제입니다. 카드·간편결제로 결제한 거래는 카드사·PG가 전표를 발급하면 세금계산서를 발급할 수 없습니다(법 제33조 제2항).</span></div>
+    <h3 id="eight">1-1. 불공제 8가지 한눈에 — 7개 호와 8가지</h3>
+    <p>제39조 제1항의 항목을 셀러 장부에서 보이는 모습으로 옮기면 아래 표입니다. <b>종소세 경비</b> 열은 그 불공제 매입세액을 종합소득세 필요경비로 다시 넣을 수 있는지입니다(소득세법 시행령 제74조, 시행규칙 제39조).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 불공제 8가지 한눈에 — 7개 호와 8가지</div>
+      <div class="tablewrap">
+        <table class="compact t47">
+          <colgroup><col style="width:5%"><col style="width:25%"><col style="width:19%"><col style="width:30%"><col style="width:21%"></colgroup>
+          <thead><tr><th>#</th><th>불공제 항목</th><th>근거</th><th>셀러 장부에서 자주 보이는 것</th><th>종소세 경비</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><b>매입처별 세금계산서합계표</b> 미제출·부실기재</td><td>법 §39①1호, 영 §74</td><td>합계표 누락, 거래처 등록번호·공급가액 오기</td><td>불인정</td></tr>
+            <tr><td>2</td><td><b>세금계산서 미수취</b>·필요적 기재사항 누락/오류</td><td>법 §39①2호, 영 §75</td><td>거래명세서만 받음, 공급받는 자 등록번호 오기</td><td>불인정</td></tr>
+            <tr><td>3</td><td><b>사업과 직접 관련 없는 지출</b></td><td>법 §39①4호, 영 §77</td><td>개인카드 가사 지출, 대표 가족 외식·생필품</td><td>불인정</td></tr>
+            <tr><td>4</td><td><b>비영업용 승용차</b> 구입·임차·유지</td><td>법 §39①5호, 영 §78</td><td>승용차 리스료·주유비·수리비·보험료</td><td class="ok">인정 (한도·업무사용분)</td></tr>
+            <tr><td>5</td><td><b>기업업무추진비</b>(접대비)</td><td>법 §39①6호, 영 §79</td><td>거래처 식사·명절 선물·경조사비</td><td class="ok">인정 (한도 내)</td></tr>
+            <tr><td>6</td><td><b>면세사업 관련</b> 매입</td><td>법 §39①7호</td><td>도서·미가공 농산물과 겸영하는 공통매입</td><td class="ok">인정 (면세사업 경비)</td></tr>
+            <tr><td>7</td><td><b>토지 관련</b> 매입</td><td>법 §39①7호, 영 §80</td><td>창고 부지 취득·조성, 토지 중개수수료</td><td>취득원가(자산)</td></tr>
+            <tr><td>8</td><td><b>사업자등록 신청 전</b> 매입</td><td>법 §39①8호</td><td>개업 준비 재고·간판·인테리어</td><td>불인정</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">출처: 부가가치세법 제39조 제1항, 같은 법 시행령 제74조·제75조·제77조~제80조, 소득세법 제33조 제1항 제9호, 같은 법 시행령 제74조·시행규칙 제39조. 종소세 경비 ‘인정’은 조건부입니다 — 승용차는 업무사용비율과 연 800만 원 감가상각 한도(소득세법 제33조의2), 기업업무추진비는 연 한도(제35조) 안에서만입니다</p>
     </div>
 
-    <h2 id="unrelated">4. 사업과 직접 관련 없는 지출 — 개인카드·가사 지출(제4호)</h2>
-    <p>
-      제39조 제1항 제4호는 “사업과 직접 관련이 없는 지출로서 대통령령으로 정하는 것”에 대한 매입세액입니다.
-      시행령 제77조가 그 범위를 소득세법 시행령 제78조(개인사업자)와 법인세법 시행령 제48조·제49조 제3항·제50조(법인)에 따르도록 하며, 개인사업자 기준으로는
-      ① 업무와 관련 없는 자산의 취득·유지·수선비 ② 사업에 직접 사용하지 않고 타인(종업원 제외)이 주로 사용하는 토지·건물 등의 유지비·수선비·사용료
-      ③ 업무와 관련 없는 자산을 취득하기 위해 차입한 금액의 지급이자 ④ 사업과 관련 없이 지출한 기업업무추진비가 들어갑니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>개인 명의 카드·지출</th><th>사업용 신용카드 등록</th><th>매입세액 공제</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr><td>사업주 본인 명의 신용·체크카드(사업용)</td><td>가능 (최대 50개)</td><td>공제 — 등록 전 사용분도 명세서 제출로 가능</td><td>법 §46③, 국세청 안내</td></tr>
-          <tr><td>가족·종업원 명의 카드(사업용)</td><td>불가</td><td>사업용 사용이 확인되면 공제, 명세서 직접 작성</td><td>서면3팀-899 (2004.5.11.)</td></tr>
-          <tr><td>타인 명의 카드</td><td>불가</td><td><b>불공제</b></td><td>서면3팀-1912 (2007.7.5.)</td></tr>
-          <tr><td>가사 지출·개인 소비</td><td>등록과 무관</td><td><b>불공제</b> (사업 무관)</td><td>법 §39①4호</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      “개인카드로 썼으니 무조건 불공제”라는 말은 정확하지 않습니다. 기준은 카드 명의가 아니라 <b>사업 관련성과 증빙</b>입니다.
-      사업주 본인 명의 카드는 홈택스에 <b>사업용 신용카드</b>로 등록하면 사용내역이 자동으로 조회되지만, 등록은 편의 절차일 뿐이고 공제의 근거는 법 제46조 제3항의 요건(수령명세서 제출·전표 보관·영수증 발급기간 간이과세자 전표 아님)입니다.
-      등록하지 않은 카드 사용분도 사업용 사용이 확인되면 신용카드매출전표등 수령명세서에 직접 적어 공제받습니다.
-    </p>
-    <p>
-      반대로 <b>가사 지출</b>은 제4호로 불공제입니다. 국세청은 개인사업자가 본인의 식대를 부담한 경우 사회통념상 사업과 관련이 없는 비용으로 보아 매입세액을 공제하지 않는다고 답했습니다(부가-3065, 2016.7.13.).
-      직원 회식비·식대는 복리후생 성격의 지출로 공제가 가능합니다(서삼46015-10413, 2001.10.8.).
-      예를 들어 12월에 본인 카드로 가족 생일 선물 330,000원(부가세 30,000원)과 사무용 소모품 110,000원(부가세 10,000원)을 샀다면, 소모품 10,000원만 공제되고 선물 30,000원은 불공제입니다.
-    </p>
-    <div class="warn">
-      <b>홈택스의 ‘매입세액 공제’ 표시는 사전분류입니다</b>
-      국세청은 가맹점 업종과 과세유형으로 거래를 <b>매입세액 공제 / 선택 불공제 / 당연 불공제</b>로 미리 나눠 보여 줍니다.
-      선택 불공제 예시는 음식·숙박·항공운송·승차권·주유소·차량유지·과세유흥업소·목욕·이발·승용차구입·골프연습장 등인데, 사업 용도로 지출한 거래는 <b>공제로 수정</b>할 수 있고,
-      사업 무관·접대성·가사·비영업용 승용차는 <b>불공제로 고쳐야</b> 합니다. 간이과세자·면세사업자와의 거래는 <b>당연 불공제</b>로 수정 자체가 되지 않습니다(국세청 「사업용 신용카드」 안내).
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 카드전표·현금영수증으로 냈어도 불공제일 수 있습니다</div>
+      <div class="warn">
+        <b>카드전표·현금영수증으로 냈어도 불공제일 수 있습니다</b>
+        적격 증빙을 갖췄어도 제39조 제1항 제4~8호의 지출 성격·대상에 해당하면 공제되지 않습니다. 셀러에게 자주 걸리는 것은 접대비, 승용차, 가사 지출, 면세 겸영의 공통매입입니다. <a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-vat-non-deductible/link-vat-prep" data-goatcounter-title="부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장">부가세 신고 준비</a> 글의 매입세액 불공제 표도 함께 보세요.
+      </div>
     </div>
 
-    <h2 id="car">5. 업무용 승용차 — 구입·임차·유지(제5호)</h2>
-    <p>
-      제39조 제1항 제5호는 「개별소비세법」 제1조 제2항 제3호에 따른 자동차(운수업·자동차판매업 등 대통령령으로 정하는 업종에 직접 영업으로 사용되는 것은 제외)의 <b>구입과 임차 및 유지</b>에 관한 매입세액을 불공제로 정합니다.
-      개별소비세 대상 자동차는 배기량 2,000cc 초과 승용자동차와 캠핑용 자동차, 2,000cc 이하 승용자동차(1,000cc 이하로서 대통령령으로 정하는 규격의 것은 제외), 이륜자동차, 전기승용자동차(대통령령으로 정하는 규격의 것은 제외)입니다.
-    </p>
-    <p>
-      시행령 별표 1을 보면 승용자동차는 <b>정원 8명 이하</b>로 한정되고, 배기량 1,000cc 이하이면서 길이 3.6m·너비 1.6m 이하인 경차는 개별소비세 대상에서 빠집니다.
-      전기·수소·하이브리드 승용차는 길이 3.6m·너비 1.6m 이하인 것이 빠지고, 이륜자동차는 내연기관은 총배기량 125cc 초과, 그 밖의 원동기는 최고정격출력 12kW 초과가 대상입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>차량</th><th>예</th><th>개별소비세</th><th>부가세 매입세액</th></tr></thead>
-        <tbody>
-          <tr><td><b>승용차</b> (정원 8명 이하)</td><td>아반떼·쏘나타·K5·5인승 SUV·전기 SUV</td><td>과세</td><td><b>불공제</b> — 구입·리스·주유·수리·보험·통행료</td></tr>
-          <tr><td><b>경차</b></td><td>모닝·캐스퍼 (1,000cc 이하, 길이 3.6m·폭 1.6m 이하)</td><td>제외</td><td>공제 (사업용)</td></tr>
-          <tr><td><b>9인승 이상 승차</b></td><td>카니발 9인승·스타리아</td><td>제외</td><td>공제 (사업용)</td></tr>
-          <tr><td><b>화물차</b></td><td>포터·봉고</td><td>제외</td><td>공제 (사업용)</td></tr>
-          <tr><td><b>이륜차</b></td><td>125cc 초과 오토바이</td><td>과세</td><td>불공제</td></tr>
-          <tr><td><b>캠핑용 자동차</b></td><td>캠핑카·캠핑 트레일러</td><td>과세</td><td>불공제</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="fix">
-      <div class="row"><b>예외 업종</b><span>시행령 제78조가 제19조 각 호 업종을 정합니다 — 운수업, 자동차 판매업, 자동차 임대업, 운전학원업, 경비업법에 따른 기계경비업무를 하는 경비업(출동차량), 이와 유사한 업종. 온라인 셀러는 보통 해당하지 않습니다.</span></div>
-      <div class="row"><b>9인승도 무관하면 불공제</b><span>9인승 승합차는 개별소비세 대상이 아니지만, 사업과 무관하게 쓰면 제4호로 불공제입니다. 화물운수업자가 화물운송용이 아닌 9인승 승합차를 구입한 경우 매입세액을 공제하지 않는다는 사례가 있습니다(조심-2008-부-2837).</span></div>
-      <div class="row"><b>통행료도</b><span>개별소비세 대상 승용차로 유료도로(민자고속도로)를 이용한 통행료는 승용차 유지비에 해당해 불공제입니다(서면3팀-1553, 2005.9.16.). 트럭 등 구입세액이 공제되는 차량의 통행료는 공제할 수 있습니다.</span></div>
-      <div class="row"><b>종소세 업무용승용차</b><span>복식부기의무자는 소득세법 제33조의2에 따라 업무용승용차(개별소비세 대상) 관련 비용을 업무사용비율(업무용 주행거리 ÷ 총 주행거리)만큼만 필요경비에 넣습니다. 감가상각비(임차료 중 감가상각비 상당액)는 차 1대당 연 800만 원 한도이고 초과분은 이월합니다. 운행기록부를 작성하지 않으면 관련비용 1,500만 원 이하일 때 전액, 초과하면 1,500만 원까지만 업무사용으로 봅니다(시행령 제78조의3 제7항).</span></div>
-    </div>
-    <p>
-      가상 예: 2,000cc 승용차 리스료 6개월분 6,600,000원(부가세 600,000원)과 주유비 550,000원(부가세 50,000원)은 부가세 <b>650,000원 전액 불공제</b>입니다.
-      같은 돈을 화물차 포터 주유비 550,000원(부가세 50,000원)에 썼다면 <b>50,000원 공제</b>입니다.
-    </p>
+    <h2 id="evidence">2. 증빙 불공제 — ① 세금계산서(제2호) ② 합계표(제1호)</h2>
+    <p>제2호는 세금계산서·수입세금계산서를 발급받지 않았거나, 필요적 기재사항이 빠졌거나 사실과 다르게 적힌 경우입니다. 필요적 기재사항은 법 제32조 제1항 제1~4호의 네 가지 — 공급하는 사업자의 등록번호와 성명·명칭, 공급받는 자의 등록번호, 공급가액과 부가가치세액, 작성 연월일입니다. 공급가액이 과다하게 적힌 경우에는 실제 공급가액과 적힌 금액의 차액에 해당하는 세액만 불공제됩니다.</p>
+    <p>제1호는 매입처별 세금계산서합계표를 제출하지 않은 경우의 매입세액, 또는 제출한 합계표에서 거래처별 등록번호·공급가액이 적히지 않았거나 사실과 다르게 적힌 부분의 매입세액입니다. 합계표를 내지 않았거나 잘못 적어 세금계산서에 따라 공제받으면 공급가액의 0.5% 가산세가 따로 붙습니다(법 제60조 제7항 제2호).</p>
 
-    <h2 id="entertain">6. 기업업무추진비 — 접대비는 금액과 무관하게 불공제(제6호)</h2>
-    <p>
-      제39조 제1항 제6호는 <b>기업업무추진비 및 이와 유사한 비용</b>의 지출에 관련된 매입세액을 불공제로 정하고, 시행령 제79조가 그 비용을 소득세법 제35조·법인세법 제25조의 기업업무추진비 및 이와 유사한 비용으로 정합니다.
-      2023-02-28 개정으로 조문의 이름이 ‘접대비’에서 ‘기업업무추진비’로 바뀌었습니다.
-      소득세법 제35조 제1항의 정의는 “접대, 교제, 사례 또는 그 밖에 어떠한 명목이든 상관없이 이와 유사한 목적으로 지출한 비용으로서 사업자가 직접적 또는 간접적으로 업무와 관련이 있는 자와 업무를 원활하게 진행하기 위하여 지출한 금액”입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>지출</th><th>성격</th><th>부가세 매입세액</th></tr></thead>
-        <tbody>
-          <tr><td>거래처 대표와 저녁 식사</td><td>기업업무추진비</td><td><b>불공제</b></td></tr>
-          <tr><td>거래처 명절 선물·기프트카드</td><td>기업업무추진비</td><td><b>불공제</b></td></tr>
-          <tr><td>거래처 경조사비</td><td>기업업무추진비</td><td><b>불공제</b></td></tr>
-          <tr><td>접대 목적 골프회원권 사용</td><td>기업업무추진비</td><td><b>불공제</b> (부가-1624, 2011.12.26.)</td></tr>
-          <tr><td>직원 회식·야근 식대</td><td>복리후생비</td><td>공제</td></tr>
-          <tr><td>사업주 본인 식대</td><td>사업 무관</td><td><b>불공제</b> (부가-3065, 2016.7.13.)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      부가세에서는 <b>금액 기준이 없습니다</b>. 1원이라도 접대 목적이면 불공제이고, 종합소득세의 기업업무추진비 한도와도 상관없습니다.
-      세금계산서·카드전표를 받았어도 마찬가지입니다.
-      반면 종합소득세에서는 증빙을 갖춘 기업업무추진비가 아래 한도 안에서 필요경비로 인정됩니다(소득세법 제35조 제3항).
-    </p>
-    <div class="fix">
-      <div class="row"><b>기본한도</b><span>1,200만 원(조세특례제한법 제6조 제1항의 중소기업은 <b>3,600만 원</b>) × 과세기간 개월 수 ÷ 12.</span></div>
-      <div class="row"><b>수입금액별 한도</b><span>수입금액 100억 원 이하 <b>0.3%</b>(1만분의 30), 100억 원 초과 500억 원 이하 3,000만 원 + (100억 원 초과분 × 0.2%), 500억 원 초과 1억 1,000만 원 + (500억 원 초과분 × 0.03%). 특수관계인과의 거래 수입금액은 위 금액의 10%.</span></div>
-      <div class="row"><b>적격증빙</b><span>한 번의 접대에 3만 원(경조사비 20만 원)을 넘으면 신용카드·현금영수증·세금계산서 등 적격증빙이 있어야 합니다(소득세법 제35조 제2항). 없으면 한도를 따지기 전에 그 지출 전체가 필요경비 불산입입니다.</span></div>
-      <div class="row"><b>가상 계산</b><span>2026년 12개월 영업, 연 매출 300,000,000원인 중소기업 셀러: 기본한도 36,000,000원 + 300,000,000원 × 0.3% = 900,000원 → 한도 <b>36,900,000원</b>. 2026년 접대비 3,300,000원(부가세 300,000원 포함)을 카드로 썼다면 부가세 300,000원은 불공제, 종소세에서는 3,300,000원 전액을 한도 안에서 필요경비로 인정합니다.</span></div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 세금계산서를 받은 때·상황별 공제와 가산세</div>
+      <div class="tablewrap">
+        <table class="compact t47">
+          <colgroup><col style="width:42%"><col style="width:12%"><col style="width:22%"><col style="width:24%"></colgroup>
+          <thead><tr><th>받은 때·상황</th><th>공제</th><th>매입자 가산세</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td>세금계산서를 제때 받음</td><td class="ok">공제</td><td>없음</td><td>법 §39①2호</td></tr>
+            <tr><td>공급시기 뒤에 받았지만 확정신고기한(2027-01-25)까지</td><td class="ok">공제</td><td>0.5% 지연수취</td><td>영 §75 3호, 법 §60⑦1호</td></tr>
+            <tr><td>기한이 지난 뒤, 발급일이 기한 다음 날부터 1년 이내 + 수정신고·경정청구·경정</td><td class="ok">공제</td><td>0.5%</td><td>영 §75 7호</td></tr>
+            <tr><td>공급시기 전 발급, 공급시기가 발급일부터 6개월 이내 + 경정</td><td class="ok">공제</td><td>0.5%</td><td>영 §75 8호</td></tr>
+            <tr><td>발급은 제때, 전자세금계산서 전송만 누락</td><td class="ok">공제</td><td>없음</td><td>영 §75 4호</td></tr>
+            <tr><td>착오로 일부 기재 오류, 나머지로 거래사실 확인</td><td class="ok">공제</td><td>없음</td><td>영 §75 2호</td></tr>
+            <tr><td>기한 다음 날부터 1년이 지나 받음</td><td class="bad">불공제</td><td>—</td><td>영 §75 예외 없음</td></tr>
+            <tr><td>거래 없이 받은 가공 세금계산서</td><td class="bad">불공제</td><td>4% (수취)</td><td>법 §60③2호</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <h2 id="exempt">7. 면세사업 관련 매입과 공통매입세액 안분(제7호)</h2>
-    <p>
-      제39조 제1항 제7호 앞부분은 면세사업등에 관련된 매입세액(면세사업등을 위한 투자에 관련된 매입세액 포함)을 불공제로 정합니다.
-      과세사업과 면세사업을 함께 하면 법 제40조에 따라 실제 귀속(실지귀속)대로 나누고, 어느 사업에 쓴지 구분할 수 없는 <b>공통매입세액</b>은 총공급가액에 대한 면세공급가액의 비율로 안분합니다.
-      시행령 제81조 제1항의 계산식은 <b>면세사업등 관련 매입세액 = 공통매입세액 × 면세공급가액 ÷ 총공급가액</b>입니다.
-      예정신고 때는 예정신고기간의 비율로 계산하고 확정신고에서 정산합니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>2026년 2기 가상 (도서 겸영)</th><th>금액</th><th>계산</th></tr></thead>
-        <tbody>
-          <tr><td>과세 공급가액</td><td>84,000,000</td><td>매출세액 8,400,000원</td></tr>
-          <tr><td>면세 공급가액 (도서 등)</td><td>16,000,000</td><td>면세비율 16%</td></tr>
-          <tr><td>총공급가액</td><td>100,000,000</td><td>84,000,000 + 16,000,000</td></tr>
-          <tr><td>공통매입세액 (임차료·전기료 등)</td><td>1,000,000</td><td>부가가치세액</td></tr>
-          <tr><td><b>불공제 (면세분)</b></td><td><b>160,000</b></td><td>1,000,000 × 16%</td></tr>
-          <tr><td><b>공제</b></td><td><b>840,000</b></td><td>1,000,000 − 160,000</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="fix">
-      <div class="row"><b>전액 공제 예외</b><span>시행령 제81조 제2항 — ① 해당 과세기간 총공급가액 중 면세공급가액이 <b>5% 미만</b>이면 공통매입세액 전액 공제. 다만 그 과세기간의 공통매입세액이 <b>500만 원 이상</b>이면 이 예외를 못 쓰고 안분합니다. ② 그 과세기간의 공통매입세액이 <b>5만 원 미만</b>이면 비율과 관계없이 전액 공제합니다.</span></div>
-      <div class="row"><b>경계 계산</b><span>총공급가액 100,000,000원, 면세 4,000,000원(4%)일 때 — 공통매입세액 4,000,000원이면(500만 원 미만) 전액 공제, 5,000,000원이면 5,000,000 × 4% = <b>200,000원 불공제</b>. 면세 5,000,000원(5%)이면 ‘5% 미만’이 아니라 공통매입세액 × 5%를 안분합니다(공통매입세액 5,000,000원이면 250,000원 불공제).</span></div>
-      <div class="row"><b>먼저 빼는 것</b><span>공통매입세액 중 접대비·승용차처럼 본래 불공제 대상인 금액은 안분하지 않고 먼저 전액 불공제합니다(부가가치세법 집행기준 40-81-2).</span></div>
-      <div class="row"><b>면세 매출의 예</b><span>온라인 셀러에게서 면세는 주로 도서, 미가공 농수산물, 신문·잡지 등입니다. 과세와 면세를 함께 팔면 공통매입세액이 생기므로 이 절의 안분이 그대로 적용됩니다.</span></div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 합계표 예외·2026년 2기 날짜·수정세금계산서·두 장이 겹쳐도</div>
+      <div class="fix">
+        <div class="row"><b>합계표 예외</b><span>시행령 제74조 — ① 수정신고서와 함께 합계표·수령명세서 제출 ② 경정청구서와 함께 제출해 경정 ③ 기한 후 신고서와 함께 제출 ④ 거래처별 등록번호·공급가액이 착오로 틀렸지만 세금계산서로 거래사실 확인 ⑤ 경정 시 경정기관 확인을 거쳐 제출</span></div>
+        <div class="row"><b>2026년 2기 날짜</b><span>확정신고기한 <b>2027-01-25(월)</b>, 그 다음 날부터 1년은 2028-01-25(화). 12월 공급분의 월합계 세금계산서는 공급일이 속하는 달의 다음 달 10일인 2027-01-10(일)이 일요일이라 <b>2027-01-11(월)</b>까지 발급할 수 있고, 이 안에 받으면 지연수취가 아닙니다(법 제34조 제3항).</span></div>
+        <div class="row"><b>수정세금계산서</b><span>착오로 일부 기재사항이 틀린 세금계산서는 수정세금계산서로 고칠 수 있고(법 제32조 제7항, 시행령 제70조 제1항), 나머지 기재사항으로 거래사실이 확인되면 가산세 없이 공제됩니다(시행령 제75조 제2호).</span></div>
+        <div class="row"><b>두 장이 겹쳐도</b><span>카드전표와 세금계산서를 같은 거래로 둘 다 받아 양쪽에서 공제하면 이중공제입니다. 카드·간편결제로 결제한 거래는 카드사·PG가 전표를 발급하면 세금계산서를 발급할 수 없습니다(법 제33조 제2항).</span></div>
+      </div>
     </div>
 
-    <h2 id="land">8. 토지 관련 매입 — 땅에 붙는 부가세는 못 뺀다(제7호)</h2>
-    <p>
-      제39조 제1항 제7호 뒷부분과 시행령 제80조는 토지 관련 매입세액을 세 가지로 정합니다.
-      ① 토지의 취득 및 형질변경, 공장부지 및 택지의 조성 등에 관련된 매입세액
-      ② 건축물이 있는 토지를 취득하여 그 건축물을 철거하고 토지만 사용하는 경우 철거한 건축물의 취득 및 철거 비용과 관련된 매입세액
-      ③ 토지의 가치를 현실적으로 증가시켜 토지의 취득원가를 구성하는 비용에 관련된 매입세액입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>지출</th><th>부가세 공제</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr><td>창고 부지 토지 취득 대금</td><td>해당 없음 (토지 공급은 면세)</td><td>법 §26</td></tr>
-          <tr><td>토지 취득 중개수수료·감정평가·컨설팅·명의이전 비용</td><td><b>불공제</b></td><td>집행기준 39-80-1</td></tr>
-          <tr><td>토지 형질변경·부지 조성 공사</td><td><b>불공제</b></td><td>영 §80 1호</td></tr>
-          <tr><td>건물 있는 토지를 사서 철거 후 토지만 사용</td><td>건물 취득·철거 비용 <b>불공제</b></td><td>영 §80 2호</td></tr>
-          <tr><td>건물 신축에 따른 주변 조경공사</td><td>공제</td><td>집행기준 39-80-1</td></tr>
-          <tr><td>과세사업에 쓰던 노후 건물 철거 후 신축</td><td>공제</td><td>집행기준 39-80-1</td></tr>
-          <tr><td>토지 임차인이 조성한 자본적 지출</td><td>공제</td><td>대법원 2007두20744 (2010.1.14.)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      가상 예: 창고 부지 500,000,000원을 사면서 중개수수료 공급가액 5,000,000원(부가세 500,000원)을 냈다면 부가세 <b>500,000원 불공제</b>입니다.
-      같은 토지에 창고를 신축하며 낸 공사비 100,000,000원(부가세 10,000,000원)은 건물에 붙는 부가세라 <b>공제</b>됩니다.
-      토지 관련 매입세액은 종합소득세에서도 토지 취득원가(자본적 지출)로 처리되고, 토지는 감가상각 대상이 아니어서 필요경비로 바로 빠지지 않습니다.
-    </p>
+    <h2 id="unrelated">3. 사업과 직접 관련 없는 지출 — 개인카드·가사 지출(제4호)</h2>
+    <p>제39조 제1항 제4호는 “사업과 직접 관련이 없는 지출로서 대통령령으로 정하는 것”입니다. 시행령 제77조는 그 범위를 소득세법 시행령 제78조(개인사업자)와 법인세법 시행령 제48조·제49조 제3항·제50조(법인)에 따르도록 합니다. 개인사업자 기준으로는 업무와 관련 없는 자산의 취득·유지·수선비, 사업에 직접 사용하지 않고 타인(종업원 제외)이 주로 사용하는 토지·건물 등의 유지비·수선비·사용료, 업무와 관련 없는 자산을 취득하기 위해 차입한 금액의 지급이자, 사업과 관련 없이 지출한 기업업무추진비입니다.</p>
 
-    <h2 id="before">9. 사업자등록 신청 전 매입 — 과세기간 종료 후 20일(제8호)</h2>
-    <p>
-      제39조 제1항 제8호는 제8조에 따른 사업자등록을 <b>신청하기 전의 매입세액</b>을 원칙적으로 불공제로 정합니다.
-      다만 공급시기가 속하는 과세기간이 끝난 후 <b>20일 이내</b>에 등록을 신청한 경우, 등록신청일부터 그 과세기간 기산일까지 역산한 기간 내의 것은 제외합니다.
-      다시 말해 과세기간이 끝난 뒤 20일 안에 등록을 신청하면, 그 과세기간 기산일(일반과세자 2기는 7월 1일) 이후에 받은 매입세액은 공제됩니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>사업자등록 신청일</th><th>2026년 2기 매입 (7/1~12/31)</th><th>2026년 1기 매입 (1/1~6/30)</th></tr></thead>
-        <tbody>
-          <tr><td>2027-01-15 (기한 내)</td><td><b>공제</b> — 7/1 이후 매입분</td><td>기한(2026-07-20) 경과 — 불공제</td></tr>
-          <tr><td>2027-01-20 (20일째)</td><td><b>공제</b> — 7/1 이후 매입분</td><td>불공제</td></tr>
-          <tr><td>2027-01-21 (하루 늦음)</td><td><b>불공제</b></td><td>불공제</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="fix">
-      <div class="row"><b>가상 예</b><span>2026-12-10에 재고 3,300,000원(공급가액 3,000,000원, 부가세 300,000원)을 샀다. 2027-01-15에 사업자등록을 신청하면 <b>300,000원 공제</b>, 2027-01-21에 신청하면 <b>300,000원 불공제</b>입니다.</span></div>
-      <div class="row"><b>등록증 발급 전 거래</b><span>사업자등록을 신청한 사업자가 사업자등록증 발급일까지의 거래에 대해 사업자 또는 대표자의 주민등록번호를 적어 세금계산서를 발급받은 경우에는 공제됩니다(시행령 제75조 제1호).</span></div>
-      <div class="row"><b>공급자가 끝내 발급하지 않을 때</b><span>매입자발행세금계산서 — 공급받는 자가 관할 세무서장의 확인을 받아 세금계산서를 발행할 수 있고(법 제34조의2), 공급시기가 속하는 과세기간 종료일부터 1년 이내, 건당 공급대가 5만 원 이상이 대상입니다(시행령 제71조의2).</span></div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 개인 명의 카드·지출 — 등록·공제·근거</div>
+      <div class="tablewrap">
+        <table class="compact t47">
+          <colgroup><col style="width:28%"><col style="width:19%"><col style="width:30%"><col style="width:23%"></colgroup>
+          <thead><tr><th>개인 명의 카드·지출</th><th>사업용 신용카드 등록</th><th>매입세액 공제</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td><b>사업주 본인 명의 신용·체크카드</b>(사업용)</td><td>가능 (최대 50개)</td><td>공제 — 등록 전 사용분도 명세서 제출로 가능</td><td>법 §46③, 국세청 안내</td></tr>
+            <tr><td><b>가족·종업원 명의 카드</b>(사업용)</td><td>불가</td><td>사업용 사용이 확인되면 공제, 명세서 직접 작성</td><td>서면3팀-899 (2004.5.11.)</td></tr>
+            <tr><td><b>타인 명의 카드</b></td><td>불가</td><td class="bad">불공제</td><td>서면3팀-1912 (2007.7.5.)</td></tr>
+            <tr><td><b>가사 지출·개인 소비</b></td><td>등록과 무관</td><td class="bad">불공제 (사업 무관)</td><td>법 §39①4호</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <h2 id="card">10. 카드·현금영수증 — 사업용 신용카드·가족카드·개인카드</h2>
-    <p>
-      세금계산서가 없어도 <b>신용카드매출전표·현금영수증</b>으로 매입세액을 공제할 수 있습니다. 법 제46조 제3항은 ① 대통령령으로 정하는 사업자로부터 ② 부가가치세액이 별도로 구분되는 신용카드매출전표등을 발급받고 ③ 신용카드매출전표등 수령명세서를 제출 ④ 전표를 보관(확정신고기한 후 5년, 법 제71조 제3항 준용) ⑤ 간이과세자가 영수증을 발급해야 하는 기간에 발급한 전표가 아닐 것을 요구합니다.
-    </p>
-    <p>
-      공급자 쪽 제외 업종은 시행령 제88조 제5항에 정해져 있습니다 — 목욕·이발·미용업, 여객운송업(전세버스운송사업 제외), 입장권을 발행하여 경영하는 사업, 미용 목적의 성형수술 등 과세되는 의료용역, 수의사가 제공하는 과세되는 동물진료용역, 무도학원·자동차운전학원입니다.
-      이 업종에서 받은 카드전표는 사업용이어도 매입세액 공제가 되지 않습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>결제 수단·명의</th><th>사업용 신용카드 등록</th><th>매입세액 공제</th><th>비고</th></tr></thead>
-        <tbody>
-          <tr><td>사업자 본인 명의 신용카드</td><td>가능 (최대 50개)</td><td>사업 관련이면 공제</td><td>등록한 다음 달부터 조회</td></tr>
-          <tr><td>사업자 본인 명의 체크카드</td><td>가능</td><td>사업 관련이면 공제</td><td>—</td></tr>
-          <tr><td>가족카드·직불카드</td><td>불가</td><td>사업용 사용 확인 시 공제</td><td>수령명세서 직접 작성</td></tr>
-          <tr><td>타인 명의 카드</td><td>불가</td><td><b>불공제</b></td><td>서면3팀-1912</td></tr>
-          <tr><td>법인 대표·임직원 개인카드</td><td>법인카드 자동 등록 아님</td><td>법인 업무·정산 입증 필요</td><td>국세청 안내</td></tr>
-          <tr><td>현금영수증 (지출증빙용)</td><td>—</td><td>공제</td><td>사업자번호로 발급</td></tr>
-          <tr><td>현금영수증 (소득공제용)</td><td>—</td><td><b>불공제</b></td><td>사업자번호 아님</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="fix">
-      <div class="row"><b>등록은 편의 제도</b><span>개인사업자는 홈택스·손택스에서 <b>사업자 본인 명의</b> 신용카드(직불카드·가족카드 제외)를 최대 50개까지 사업용 신용카드로 등록할 수 있습니다. 등록하면 거래처별 합계가 아닌 사업용 신용카드 매입 합계금액만 적어 간편하게 매입세액을 공제할 수 있고, 등록한 다음 달부터 월별 사용내역이 조회됩니다(국세청 「사업용 신용카드」).</span></div>
-      <div class="row"><b>경로</b><span>홈택스 → 계산서·영수증·카드 → 신용카드 매입 → 사업용 신용카드 등록 및 조회 / 사업용 신용카드 사용내역 → 매입세액 공제 확인·변경.</span></div>
-      <div class="row"><b>가족·종업원 카드</b><span>가족카드·직불카드는 사업용 신용카드로 등록할 수 없지만, 종업원·가족 명의 카드도 사업을 위해 사용한 것이 확인되면 공제대상이라는 국세청 해석이 있습니다(서면3팀-899, 2004.5.11.). 홈택스에 자동으로 모이지 않으니 전표를 모아 수령명세서에 직접 적습니다.</span></div>
-      <div class="row"><b>가상 예</b><span>사업용 신용카드로 소모품 110,000원(부가세 10,000원) → 공제 10,000원. 같은 카드로 거래처 접대 식사 220,000원(부가세 20,000원)을 결제 → 불공제 20,000원. 홈택스가 ‘선택 불공제’로 분류한 주유 55,000원(부가세 5,000원)은 화물차면 공제로, 승용차면 불공제로 둡니다.</span></div>
-    </div>
-    <p class="small">
-      현금영수증·세금계산서를 어느 결제수단에 발급해야 하는지는
-      <a href="/guides/seller-cash-receipt-tax-invoice.html" data-goatcounter-click="guide-vat-non-deductible/link-cash-receipt" data-goatcounter-title="스마트스토어·쿠팡 현금영수증·세금계산서 발행 기준 총정리">현금영수증·세금계산서 발행 기준</a>에 따로 정리했습니다.
-    </p>
+    <p>“개인카드로 썼으니 무조건 불공제”라는 말은 정확하지 않습니다. 기준은 카드 명의가 아니라 사업 관련성과 증빙입니다. 사업주 본인 명의 카드는 홈택스에 사업용 신용카드로 등록하면 사용내역이 자동으로 조회되지만, 등록은 편의 절차일 뿐이고 공제의 근거는 법 제46조 제3항의 요건(수령명세서 제출·전표 보관·영수증 발급기간 간이과세자 전표 아님)입니다. 등록하지 않은 카드 사용분도 사업용 사용이 확인되면 신용카드매출전표등 수령명세서에 직접 적어 공제받습니다.</p>
+    <p>반대로 가사 지출은 제4호로 불공제입니다. 국세청은 개인사업자가 본인의 식대를 부담한 경우 사회통념상 사업과 관련이 없는 비용으로 보아 매입세액을 공제하지 않는다고 답했습니다(부가-3065, 2016.7.13.). 직원 회식비·식대는 복리후생 성격의 지출로 공제가 가능합니다(서삼46015-10413, 2001.10.8.).</p>
 
-    <h2 id="late">11. 세금계산서 지연수취 — 확정신고기한·1년·0.5%</h2>
-    <p>
-      공급시기 뒤에 받은 세금계산서가 공제되는지는 <b>받은 날</b>이 기준입니다.
-      공급시기가 속하는 과세기간의 확정신고기한(2026년 2기는 2027-01-25)까지 받으면 공제되고, 공급가액의 <b>0.5%</b>를 지연수취 가산세로 냅니다(시행령 제75조 제3호, 법 제60조 제7항 제1호, 시행령 제108조 제5항).
-      기한이 지났어도 세금계산서 발급일이 확정신고기한 다음 날부터 <b>1년 이내</b>이고 수정신고서·경정청구서와 함께 제출하거나 세무서가 거래사실을 확인해 경정하면 공제됩니다(시행령 제75조 제7호).
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>2026-12-20 공급분</th><th>받은 날</th><th>공제</th><th>매입자 가산세</th></tr></thead>
-        <tbody>
-          <tr><td>월합계 발급기한 안</td><td>2027-01-11(월)</td><td>공제</td><td>없음</td></tr>
-          <tr><td>발급기한 후 ~ 확정신고기한</td><td>2027-01-20(수)</td><td>공제</td><td>0.5% (20,000원)</td></tr>
-          <tr><td>기한 후 ~ 1년 이내</td><td>2027-02-10(수)</td><td>공제 (수정신고·경정청구)</td><td>0.5% (20,000원)</td></tr>
-          <tr><td>1년 경과</td><td>2028-01-26(수) 이후</td><td><b>불공제</b></td><td>—</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="fix">
-      <div class="row"><b>가산세 계산</b><span>공급가액 4,000,000원(부가세 400,000원)을 2027-01-20에 받았으면 매입세액 400,000원 공제 + 지연수취 가산세 4,000,000원 × 0.5% = <b>20,000원</b>. 가산세는 납부세액에 더하거나 환급세액에서 뺍니다(법 제60조 제1항). 매출세액이 1,000,000원이라면 납부세액 = 1,000,000 − 400,000 + 20,000 = <b>620,000원</b>입니다.</span></div>
-      <div class="row"><b>공급자 몫은 별도</b><span>공급자가 발급시기가 지난 뒤 확정신고기한까지 발급하면 지연발급 가산세 1%(4,000,000 × 1% = 40,000원), 기한까지 발급하지 않으면 미발급 가산세 2%(80,000원)를 냅니다(법 제60조 제2항 제1·2호). 전자세금계산서 전송 지연 0.3%, 미전송 0.5%, 기재불성실 1%(거래사실 확인 시 제외). 공급자가 냈다고 매입자 0.5%가 사라지지 않습니다.</span></div>
-      <div class="row"><b>월합계는 늦은 게 아니다</b><span>공급일이 속하는 달의 다음 달 10일(토요일·공휴일이면 다음 영업일)까지 발급하는 것은 법이 정한 발급시기 안이므로 지연수취로 보지 않습니다(법 제34조 제3항). 2026년 12월 공급분은 2027-01-10이 일요일이라 1월 11일(월)까지입니다.</span></div>
-      <div class="row"><b>매입장 점검</b><span>매입장에서 세금계산서 ‘작성일자’가 아니라 ‘발급일자(홈택스 조회일)’를 봅니다. 공급시기와 발급일이 다른 줄을 뽑아 공급가액의 0.5%를 계산하고, <a href="/guides/seller-vat-purchase-records.html" data-goatcounter-click="guide-vat-non-deductible/link-purchase" data-goatcounter-title="셀러 부가세 매입자료 정리 — 세금계산서·사업용카드·현금영수증 누락 막는 5단계">매입자료 5단계</a>대로 매입처별 세금계산서합계표와 대조합니다.</span></div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 12월 본인 카드 결제 — 선물 330,000원 vs 소모품 110,000원</div>
+      <div class="vgrid v2">
+        <div class="vcard bad"><span class="badge">가족 생일 선물</span><div class="vv">330,000원</div><div class="vs">부가세 30,000원 → <b>불공제 30,000원</b></div></div>
+        <div class="vcard ok"><span class="badge">사무용 소모품</span><div class="vv">110,000원</div><div class="vs">부가세 10,000원 → <b>공제 10,000원</b></div></div>
+      </div>
+      <p class="cap">가상 예 · 12월 본인 카드 결제</p>
     </div>
 
-    <h2 id="simple">12. 간이과세자 매입 0.5% — 제39조 불공제는 그대로</h2>
-    <p>
-      간이과세자는 매출세액을 업종별 부가가치율로 계산하고(제63조 제2항), 매입 쪽은 일반과세자처럼 부가세액을 전액 빼지 않습니다.
-      제63조 제3항은 다른 사업자로부터 세금계산서등을 발급받아 매입처별 세금계산서합계표 또는 신용카드매출전표등 수령명세서를 제출하면 <b>공급대가의 0.5%</b>를 납부세액에서 공제한다고 정합니다.
-      다만 같은 항 단서 — “제39조에 따라 공제되지 아니하는 매입세액은 그러하지 아니하다”.
-      즉 접대비·승용차·사업 무관 지출 같은 불공제 항목은 간이과세자의 0.5% 공제에서도 빠집니다.
-      그리고 제63조 제6항에 따라 공제액 합계가 납부세액을 넘어도 초과분은 없는 것으로 보므로 <b>환급은 없습니다</b>.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>일반과세자</th><th>간이과세자</th></tr></thead>
-        <tbody>
-          <tr><td>매입 공제 방식</td><td>공급가액 × 10% (증빙의 부가가치세액)</td><td><b>공급대가 × 0.5%</b> 정액</td></tr>
-          <tr><td>증빙·절차</td><td>세금계산서, 신용카드매출전표·현금영수증 등</td><td>세금계산서·카드전표등 + 합계표·수령명세서 제출</td></tr>
-          <tr><td>제39조 불공제</td><td>적용</td><td><b>그대로 적용</b> (§63③ 단서)</td></tr>
-          <tr><td>환급</td><td>가능</td><td><b>없음</b> (§63⑥)</td></tr>
-          <tr><td>세금계산서 발급 의무</td><td>—</td><td>직전연도 공급대가 <b>4,800만 원 이상</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="fix">
-      <div class="row"><b>같은 매입, 다른 공제</b><span>공급대가 2,200,000원(공급가액 2,000,000원, 부가세 200,000원) 매입 — 일반과세자 공제 <b>200,000원</b>, 간이과세자 공제 2,200,000 × 0.5% = <b>11,000원</b>. 차이 189,000원입니다.</span></div>
-      <div class="row"><b>불공제는 0.5%도 못 받는다</b><span>간이과세자가 접대비 1,100,000원(부가세 100,000원)을 썼다면 제39조 제1항 제6호로 불공제 — 0.5% 공제 5,500원도 받지 못합니다.</span></div>
-      <div class="row"><b>영수증 발급기간 간이과세자</b><span>직전연도 공급대가 4,800만 원 미만인 간이과세자와 신규 간이과세자의 최초 과세기간에 발급한 영수증·신용카드매출전표는 일반과세자의 매입세액 공제 대상이 아닙니다(법 제46조 제3항 제3호, 제36조의2). 간이과세자도 직전연도 공급대가 4,800만 원 이상이면 세금계산서를 발급할 수 있고, 그 세금계산서는 매입세액 공제에 쓸 수 있습니다.</span></div>
-      <div class="row"><b>간이과세자에게도 가산세</b><span>세금계산서 발급의무자로부터 공급받고 세금계산서를 받지 않으면 공급대가의 0.5% 가산세가 붙습니다(법 제68조의2 제2항 제1호, 영수증 발급기간 제외).</span></div>
-    </div>
-    <p class="small">
-      간이과세자의 1.5%·0.5%·1.3% 3단 계산과 납부면제 4,800만 원은
-      <a href="/guides/simplified-taxpayer-seller-vat.html" data-goatcounter-click="guide-vat-non-deductible/link-simplified" data-goatcounter-title="간이과세자 셀러 부가세 신고 — 소매업 15%·매입 0.5%·납부면제 4,800만원">간이과세자 셀러 부가세 신고</a>에 따로 정리했습니다.
-    </p>
-
-    <h2 id="penalty">13. 불공제를 공제받았다면 — 가산세와 수정신고</h2>
-    <p>
-      불공제 매입세액을 매출세액에서 공제해 신고했다면 덜 낸 세금에 대해 <b>과소신고가산세</b>와 <b>납부지연가산세</b>가 붙습니다.
-      국세기본법 제47조의3 제1항은 과소신고납부세액등의 10%(부정행위 40%)를, 제47조의4 제1항과 같은 법 시행령 제27조의4 제1항은 미납세액 × 경과일수 × 1일 0.022%를 정합니다.
-      세금계산서 자체에 문제가 있으면 부가가치세법 제60조의 가산세가 따로 붙습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>상황</th><th>가산세</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr><td>과소신고(일반)</td><td>과소신고납부세액등 × 10%</td><td>국세기본법 §47조의3①</td></tr>
-          <tr><td>과소신고(부정행위)</td><td>부정 과소신고분 × 40%</td><td>국세기본법 §47조의3①</td></tr>
-          <tr><td>납부지연</td><td>미납세액 × 일수 × 0.022%</td><td>국세기본법 §47조의4①, 영 §27조의4①</td></tr>
-          <tr><td>세금계산서 지연수취</td><td>공급가액 × 0.5%</td><td>법 §60⑦1호, 영 §108⑤</td></tr>
-          <tr><td>합계표 미제출·부실기재·과다기재</td><td>공급가액 × 0.5%</td><td>법 §60⑦2·3호</td></tr>
-          <tr><td>가공 세금계산서 수취(거래 없음)</td><td>공급가액 × 4% (2026년 시행)</td><td>법 §60③2호</td></tr>
-          <tr><td>위장 수취(실제 공급자 아닌 명의)</td><td>공급가액 × 2%</td><td>법 §60③4호</td></tr>
-          <tr><td>공급가액 과다기재 세금계산서 수취</td><td>과다분 × 2%</td><td>법 §60③6호</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="fix">
-      <div class="row"><b>가상 예</b><span>불공제 매입세액 300,000원을 그대로 공제해 신고 → 과소신고가산세 10% = 30,000원. 1개월 이내에 수정신고하면 과소신고가산세의 90%가 감면돼 3,000원(국세기본법 제48조 제2항 제1호). 납부지연가산세는 300,000원 × 0.022% = 하루 66원입니다.</span></div>
-      <div class="row"><b>부정·가공은 무겁다</b><span>거래 없이 받은 세금계산서(가공 수취 4%)는 부정행위 40% 과소신고가산세까지 문제됩니다. 부정 과소신고에 수정신고 감면이 적용되는지에 대한 해석 여지는 있어 과세관청 확인이 필요합니다.</span></div>
-      <div class="row"><b>겹칠 때의 순서</b><span>법 제60조 제9항은 제60조 제3항(가공·위장·과다)이 적용되는 부분에는 제7항(합계표·지연수취) 가산세를 겹쳐 매기지 않도록 정합니다. 같은 거래에 국세기본법 신고불성실 가산세는 별도로 붙을 수 있습니다.</span></div>
-      <div class="row"><b>어디에 보나</b><span>수정신고 감면율(1개월 90%·1~3개월 75%·3~6개월 50%·6개월~1년 30%·1년~1년6개월 20%·1년6개월~2년 10%)과 기한 후 신고 감면은 <a href="/guides/seller-vat-amended-late-penalty.html" data-goatcounter-click="guide-vat-non-deductible/link-amended" data-goatcounter-title="온라인 셀러 부가세 수정신고·기한후신고·가산세 계산 총정리">부가세 수정신고·가산세</a>에 정리했습니다.</span></div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 홈택스의 ‘매입세액 공제’ 표시는 사전분류입니다</div>
+      <div class="warn">
+        <b>홈택스의 ‘매입세액 공제’ 표시는 사전분류입니다</b>
+        국세청은 가맹점 업종과 과세유형으로 거래를 매입세액 공제 / 선택 불공제 / 당연 불공제로 미리 나눠 보여 줍니다. 선택 불공제 예시는 음식·숙박·항공운송·승차권·주유소·차량유지·과세유흥업소·목욕·이발·승용차구입·골프연습장 등인데, 사업 용도로 지출한 거래는 공제로 수정할 수 있고, 사업 무관·접대성·가사·비영업용 승용차는 불공제로 고쳐야 합니다. 간이과세자·면세사업자와의 거래는 당연 불공제로 수정 자체가 되지 않습니다(국세청 「사업용 신용카드」 안내).
+      </div>
     </div>
 
-    <h2 id="income">14. 종합소득세 필요경비 — 불공제여도 경비가 되는 것과 안 되는 것</h2>
-    <p>
-      소득세법 제33조 제1항 제9호는 “부가가치세의 매입세액”을 사업소득금액 계산 시 필요경비에 산입하지 않는다고 정합니다.
-      다만 같은 호 단서로 “부가가치세가 면제되거나 그 밖에 대통령령으로 정하는 경우의 세액과 부가가치세 간이과세자가 납부한 부가가치세액”은 뺍니다.
-      그 대통령령이 정한 경우를 시행령 제74조가 정하고, 다시 재정경제부령(시행규칙 제39조)이 세부 내용을 정합니다.
-      시행령 제74조는 ① 부가가치세법 제39조 제1항 제5호의 매입세액(자본적 지출은 제외) ② 같은 항 제6호의 매입세액 ③ 기타 사업자가 부담한 사실이 확인되는 매입세액으로서 재정경제부령이 정하는 것을 열거합니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>불공제 사유</th><th>종소세 필요경비</th><th>조건·근거</th></tr></thead>
-        <tbody>
-          <tr><td>5호 비영업용 승용차</td><td><b>인정</b></td><td>업무사용비율·감가상각 연 800만 원 한도 (소득세법 §33의2, 영 §74 1호)</td></tr>
-          <tr><td>6호 기업업무추진비(접대비)</td><td><b>인정</b></td><td>연 한도 안에서, 적격증빙 (소득세법 §35, 영 §74 1호의2)</td></tr>
-          <tr><td>7호 면세사업 관련</td><td><b>인정</b></td><td>면세사업 소득금액 계산 시 (소득세법 §33①9호 단서)</td></tr>
-          <tr><td>영수증 거래분 (간이과세자 등)</td><td><b>인정</b></td><td>소득세법 시행규칙 §39 1호</td></tr>
-          <tr><td>간이과세자가 납부한 부가가치세</td><td><b>인정</b></td><td>소득세법 §33①9호 단서</td></tr>
-          <tr><td>1호 합계표 미제출·부실기재</td><td><b>불인정</b></td><td>—</td></tr>
-          <tr><td>2호 세금계산서 미수취·기재 오류</td><td><b>불인정</b></td><td>—</td></tr>
-          <tr><td>4호 사업과 직접 관련 없는 지출</td><td><b>불인정</b></td><td>소득세법 §33①5호·13호</td></tr>
-          <tr><td>8호 사업자등록 신청 전 매입</td><td><b>불인정</b></td><td>시행령 §74 예외 없음</td></tr>
-          <tr><td>7호 토지 관련</td><td>취득원가(자산)</td><td>자본적 지출·감가상각 대상 아님</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="fix">
-      <div class="row"><b>가상 계산</b><span>불공제 매입세액 800,000원 중 접대비 300,000원 + 승용차 유류·리스 200,000원 = <b>500,000원</b>이 필요경비로 인정됩니다. 소득세율 24% 구간이면 소득세 120,000원 감소(지방소득세 별도, 한도·업무사용분 충족 가정). 나머지 300,000원(세금계산서 미수취)은 경비로도 인정되지 않습니다.</span></div>
-      <div class="row"><b>장부 자동분리 주의</b><span>장부 프로그램이 카드 금액을 공급가액과 부가세로 자동 분리하면서 불공제 부가세가 경비에서 빠지는 일이 있습니다. 불공제로 표시한 건은 <b>부가세 포함 금액</b>으로 경비에 다시 넣어야 합니다.</span></div>
-      <div class="row"><b>면세·간이 매입</b><span>면세사업자·간이과세자에게서 산 매입은 부가세가 포함된 공급대가를 매입비용으로 인정합니다(국세청 해석 서일46011-10328, 2002.3.15.).</span></div>
+    <h2 id="car">4. 업무용 승용차 — 구입·임차·유지(제5호)</h2>
+    <p>제39조 제1항 제5호는 「개별소비세법」 제1조 제2항 제3호에 따른 자동차(운수업·자동차판매업 등 대통령령으로 정하는 업종에 직접 영업으로 사용되는 것은 제외)의 구입과 임차 및 유지에 관한 매입세액을 불공제로 정합니다. 개별소비세 대상 자동차는 배기량 2,000cc 초과 승용자동차, 캠핑용 자동차, 2,000cc 이하 승용자동차(1,000cc 이하로서 대통령령으로 정하는 규격의 것은 제외), 이륜자동차, 전기승용자동차(대통령령으로 정하는 규격의 것은 제외)입니다.</p>
+    <p>시행령 별표 1을 보면 승용자동차는 정원 8명 이하로 한정되고, 배기량 1,000cc 이하이면서 길이 3.6m·너비 1.6m 이하인 경차는 개별소비세 대상에서 빠집니다. 전기·수소·하이브리드 승용차는 길이 3.6m·너비 1.6m 이하인 것이 빠지고, 이륜자동차는 내연기관은 총배기량 125cc 초과, 그 밖의 원동기는 최고정격출력 12kW 초과가 대상입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 차량별 개별소비세와 부가세 매입세액</div>
+      <div class="tablewrap">
+        <table class="compact t47">
+          <colgroup><col style="width:20%"><col style="width:36%"><col style="width:14%"><col style="width:30%"></colgroup>
+          <thead><tr><th>차량</th><th>예</th><th>개별소비세</th><th>부가세 매입세액</th></tr></thead>
+          <tbody>
+            <tr><td><b>승용차</b> (정원 8명 이하)</td><td>아반떼·쏘나타·K5·5인승 SUV·전기 SUV</td><td>과세</td><td class="bad">불공제 — 구입·리스·주유·수리·보험·통행료</td></tr>
+            <tr><td><b>경차</b></td><td>모닝·캐스퍼 (1,000cc 이하, 길이 3.6m·폭 1.6m 이하)</td><td>제외</td><td class="ok">공제 (사업용)</td></tr>
+            <tr><td><b>9인승 이상 승차</b></td><td>카니발 9인승·스타리아</td><td>제외</td><td class="ok">공제 (사업용)</td></tr>
+            <tr><td><b>화물차</b></td><td>포터·봉고</td><td>제외</td><td class="ok">공제 (사업용)</td></tr>
+            <tr><td><b>이륜차</b></td><td>125cc 초과 오토바이</td><td>과세</td><td class="bad">불공제</td></tr>
+            <tr><td><b>캠핑용 자동차</b></td><td>캠핑카·캠핑 트레일러</td><td>과세</td><td class="bad">불공제</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <h2 id="example">15. 가상 2026년 2기 검산 — 매입 12건, 불공제 1,360,000원</h2>
-    <p>
-      일반과세자 소매 셀러 A의 2026년 2기(7월 1일~12월 31일) 가상 숫자입니다.
-      과세 공급가액 84,000,000원과 면세 도서 16,000,000원을 팔아 총공급가액 100,000,000원, 매출세액은 84,000,000원 × 10% = <b>8,400,000원</b>입니다.
-      매입 12건의 부가세 합계는 6,180,000원인데, 그중 <b>4,820,000원만 공제</b>되고 <b>1,360,000원은 불공제</b>입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>매입 건</th><th class="num">공급가액</th><th class="num">부가세</th><th>판정·공제</th></tr></thead>
-        <tbody>
-          <tr><td>상품 매입 (10월, 세금계산서)</td><td class="num">30,000,000</td><td class="num">3,000,000</td><td>공제 3,000,000</td></tr>
-          <tr><td>상품 매입 (12월 공급, 1/20 발급)</td><td class="num">4,000,000</td><td class="num">400,000</td><td>공제 400,000 · 지연수취 0.5% 20,000</td></tr>
-          <tr><td>스마트스토어 수수료 계산서</td><td class="num">1,500,000</td><td class="num">150,000</td><td>공제 150,000</td></tr>
-          <tr><td>네이버 광고 계산서</td><td class="num">500,000</td><td class="num">50,000</td><td>공제 50,000</td></tr>
-          <tr><td>포장재 (사업용 카드, 일반과세 소매점)</td><td class="num">800,000</td><td class="num">80,000</td><td>공제 80,000</td></tr>
-          <tr><td>거래처 접대 식사</td><td class="num">200,000</td><td class="num">20,000</td><td>불공제 20,000 (§39①6호)</td></tr>
-          <tr><td>승용차 리스료 (6개월)</td><td class="num">6,000,000</td><td class="num">600,000</td><td>불공제 600,000 (§39①5호)</td></tr>
-          <tr><td>승용차 주유비</td><td class="num">500,000</td><td class="num">50,000</td><td>불공제 50,000 (§39①5호)</td></tr>
-          <tr><td>개인카드 가족 외식·생필품</td><td class="num">300,000</td><td class="num">30,000</td><td>불공제 30,000 (§39①4호)</td></tr>
-          <tr><td>겸영 공통매입 (임차료 등)</td><td class="num">10,000,000</td><td class="num">1,000,000</td><td>공제 840,000 · 불공제 160,000 (면세 16%)</td></tr>
-          <tr><td>창고 토지 중개수수료</td><td class="num">5,000,000</td><td class="num">500,000</td><td>불공제 500,000 (§39①7호)</td></tr>
-          <tr><td>등록 전 재고 (12/10 매입, 1/15 등록)</td><td class="num">3,000,000</td><td class="num">300,000</td><td>공제 300,000 (§39①8호 단서)</td></tr>
-          <tr><td><b>합계</b></td><td class="num"><b>61,800,000</b></td><td class="num"><b>6,180,000</b></td><td>공제 <b>4,820,000</b> · 불공제 <b>1,360,000</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="fix">
-      <div class="row"><b>매출세액</b><span>과세 공급가액 84,000,000원 × 10% = <b>8,400,000원</b>. 면세 도서 16,000,000원은 면세라 매출세액이 0입니다.</span></div>
-      <div class="row"><b>납부세액</b><span>8,400,000 − 4,820,000 = 3,580,000원. 여기에 지연수취 가산세 4,000,000 × 0.5% = 20,000원을 더해 <b>3,600,000원</b>입니다.</span></div>
-      <div class="row"><b>모두 공제했다면</b><span>12건을 전부 공제하면 8,400,000 − 6,180,000 = 2,220,000원이 되어 <b>1,380,000원</b>을 덜 냅니다(불공제 1,360,000원 + 가산세 20,000원).</span></div>
-      <div class="row"><b>나중에 고치면</b><span>1,360,000원을 더 공제한 것에 대한 과소신고가산세 10% = 136,000원. 1개월 안에 수정신고하면 90% 감면돼 13,600원입니다. 납부지연가산세는 1,360,000원 × 0.022% = 하루 299원(원 미만 반올림 전 299.2원)입니다.</span></div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 예외 업종·9인승도 무관하면 불공제·통행료도·종소세 업무용승용차</div>
+      <div class="fix">
+        <div class="row"><b>예외 업종</b><span>시행령 제78조가 제19조 각 호 업종을 정합니다 — 운수업, 자동차 판매업, 자동차 임대업, 운전학원업, 경비업법에 따른 기계경비업무를 하는 경비업(출동차량), 이와 유사한 업종. 온라인 셀러는 보통 해당하지 않습니다</span></div>
+        <div class="row"><b>9인승도 무관하면 불공제</b><span>9인승 승합차는 개별소비세 대상이 아니지만, 사업과 무관하게 쓰면 제4호로 불공제입니다. 화물운수업자가 화물운송용이 아닌 9인승 승합차를 구입한 경우 매입세액을 공제하지 않는다는 사례가 있습니다(조심-2008-부-2837)</span></div>
+        <div class="row"><b>통행료도</b><span>개별소비세 대상 승용차로 유료도로(민자고속도로)를 이용한 통행료는 승용차 유지비에 해당해 불공제입니다(서면3팀-1553, 2005.9.16.). 트럭 등 구입세액이 공제되는 차량의 통행료는 공제할 수 있습니다</span></div>
+        <div class="row"><b>종소세 업무용승용차</b><span>복식부기의무자는 소득세법 제33조의2에 따라 업무용승용차(개별소비세 대상) 관련 비용을 업무사용비율(업무용 주행거리 ÷ 총 주행거리)만큼만 필요경비에 넣습니다. 감가상각비(임차료 중 감가상각비 상당액)는 차 1대당 연 800만 원 한도이고 초과분은 이월합니다. 운행기록부를 작성하지 않으면 관련비용 1,500만 원 이하일 때 전액, 초과하면 1,500만 원까지만 업무사용으로 봅니다(시행령 제78조의3 제7항)</span></div>
+        <div class="row"><b>가상 예</b><span>2,000cc 승용차 리스료 6개월분 6,600,000원(부가세 600,000원)과 주유비 550,000원(부가세 50,000원)은 부가세 650,000원 전액 불공제. 같은 돈을 화물차 포터 주유비 550,000원(부가세 50,000원)에 썼다면 50,000원 공제</span></div>
+      </div>
     </div>
 
-    <h3 id="checklist">오늘 확인할 5단계</h3>
-    <ol class="flow">
-      <li><b>매입장에 ‘성격’ 열 하나 더하기</b> — 사입·수수료·광고·포장재 / 접대 / 승용차 / 면세 공통 / 토지 / 가사 / 등록 전 중 하나를 적고, 제39조 제1항 각 호에 걸리는 줄에 표시합니다.</li>
-      <li><b>홈택스 사업용 신용카드 공제 확인·변경</b> — 계산서·영수증·카드 → 신용카드 매입 → 사업용 신용카드 사용내역 → 매입세액 공제 확인·변경. ‘선택 불공제’는 실제 용도대로 공제·불공제를 정하고, 접대·가사·승용차는 불공제로 바꿉니다.</li>
-      <li><b>사업용 신용카드 등록</b> — 개인사업자는 본인 명의 신용카드(직불카드·가족카드 제외)를 최대 50개까지. 이번 달에 등록하면 다음 달부터 조회됩니다. 가족·종업원 카드는 등록이 안 되니 전표를 따로 모읍니다.</li>
-      <li><b>세금계산서 수취일 점검</b> — 12월 공급분은 월합계 2027-01-11(월), 확정신고기한 2027-01-25(월). 늦게 받은 줄은 공급가액의 0.5% 지연수취 가산세를 계산하고, 매입처별 세금계산서합계표의 사업자번호·공급가액과 대조합니다.</li>
-      <li><b>공제받지 못할 매입세액 명세서 정리</b> — 불공제 사유별로 적어 두고, 5월 종합소득세 신고 전에 접대비·승용차·면세·영수증 거래분은 부가세 포함 금액으로 필요경비에 다시 올립니다.</li>
-    </ol>
+    <h3 id="entertain">4-1. 기업업무추진비 — 접대비는 금액과 무관하게 불공제(제6호)</h3>
+    <p>제39조 제1항 제6호는 기업업무추진비 및 이와 유사한 비용의 지출에 관련된 매입세액을 불공제로 정하고, 시행령 제79조가 그 비용을 소득세법 제35조·법인세법 제25조의 기업업무추진비 및 이와 유사한 비용으로 정합니다. 2023-02-28 개정으로 조문의 이름이 ‘접대비’에서 ‘기업업무추진비’로 바뀌었습니다. 소득세법 제35조 제1항은 접대·교제·사례 등 어떠한 명목이든 업무와 관련 있는 자와 업무를 원활하게 진행하기 위하여 지출한 금액을 기업업무추진비로 정의합니다.</p>
 
-    <h3 id="traps">가장 많이 틀리는 7가지</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>자주 하는 생각</th><th>사실</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr><td>“세금계산서가 있으면 다 공제된다”</td><td>접대비·승용차·가사 지출은 세금계산서·카드전표가 있어도 불공제</td><td>법 §39①4~6호</td></tr>
-          <tr><td>“개인카드로 쓴 건 무조건 불공제”</td><td>사업 관련이면 공제. 사업용 신용카드 등록은 편의 제도이고, 가족·종업원 카드도 사업용 사용이 확인되면 공제</td><td>법 §46③, 서면3팀-899</td></tr>
-          <tr><td>“홈택스가 ‘매입세액 공제’로 분류했으니 그대로 신고”</td><td>가맹점 업종으로 한 사전분류. 접대·가사·승용차는 불공제로 변경, 간이·면세 거래는 당연 불공제</td><td>국세청 사업용 신용카드 안내</td></tr>
-          <tr><td>“간이과세자도 매입 부가세 10%를 공제한다”</td><td>공급대가 × 0.5% 정액 공제, 제39조 불공제는 그대로, 환급 없음</td><td>법 §63③⑥</td></tr>
-          <tr><td>“확정신고기한을 넘겨 받은 세금계산서는 포기한다”</td><td>기한 다음 날부터 1년 이내 발급분은 수정신고·경정청구로 공제 (0.5% 가산세)</td><td>영 §75 7호</td></tr>
-          <tr><td>“불공제 매입세액은 버리는 돈”</td><td>승용차·접대비·면세·영수증 거래분은 종소세 필요경비 인정. 세금계산서 미수취·가사·등록 전은 불인정</td><td>소득세법 시행령 §74</td></tr>
-          <tr><td>“매입처별 세금계산서합계표는 안 내도 된다”</td><td>미제출·부실기재는 그 부분 불공제 + 0.5% 가산세</td><td>법 §39①1호, §60⑦2호</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 접대비 vs 복리후생비 — 부가세 매입세액</div>
+      <div class="tablewrap">
+        <table class="compact t47">
+          <colgroup><col style="width:44%"><col style="width:26%"><col style="width:30%"></colgroup>
+          <thead><tr><th>지출</th><th>성격</th><th>부가세 매입세액</th></tr></thead>
+          <tbody>
+            <tr><td>거래처 대표와 저녁 식사</td><td>기업업무추진비</td><td class="bad">불공제</td></tr>
+            <tr><td>거래처 명절 선물·기프트카드</td><td>기업업무추진비</td><td class="bad">불공제</td></tr>
+            <tr><td>거래처 경조사비</td><td>기업업무추진비</td><td class="bad">불공제</td></tr>
+            <tr><td>접대 목적 골프회원권 사용</td><td>기업업무추진비</td><td class="bad">불공제 (부가-1624, 2011.12.26.)</td></tr>
+            <tr><td>직원 회식·야근 식대</td><td>복리후생비</td><td class="ok">공제</td></tr>
+            <tr><td>사업주 본인 식대</td><td>사업 무관</td><td class="bad">불공제 (부가-3065, 2016.7.13.)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <div class="cta" id="free">
+    <p>부가세에서는 금액 기준이 없습니다. 1원이라도 접대 목적이면 불공제이고, 종합소득세의 기업업무추진비 한도와도 상관없습니다. 세금계산서·카드전표를 받았어도 마찬가지입니다(부가가치세법 제39조 제1항 제6호, 시행령 제79조). 반면 종합소득세에서는 증빙을 갖춘 기업업무추진비가 아래 한도 안에서 필요경비로 인정됩니다(소득세법 제35조 제3항).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 기업업무추진비 한도 — 기본한도·수입금액별 한도·적격증빙·가상 계산</div>
+      <div class="fix">
+        <div class="row"><b>기본한도</b><span>1,200만 원(조세특례제한법 제6조 제1항의 중소기업은 3,600만 원) × 과세기간 개월 수 ÷ 12</span></div>
+        <div class="row"><b>수입금액별 한도</b><span>수입금액 100억 원 이하 0.3%(1만분의 30), 100억 원 초과 500억 원 이하 3,000만 원 + (100억 원 초과분 × 0.2%), 500억 원 초과 1억 1,000만 원 + (500억 원 초과분 × 0.03%). 특수관계인과의 거래 수입금액은 위 금액의 10%</span></div>
+        <div class="row"><b>적격증빙</b><span>한 번의 접대에 3만 원(경조사비 20만 원)을 넘으면 신용카드·현금영수증·세금계산서 등 적격증빙이 있어야 합니다(소득세법 제35조 제2항). 없으면 한도를 따지기 전에 그 지출 전체가 필요경비 불산입입니다</span></div>
+        <div class="row"><b>가상 계산</b><span>2026년 12개월 영업, 연 매출 300,000,000원인 중소기업 셀러 — 기본한도 36,000,000원 + 300,000,000원 × 0.3% = 900,000원 → 한도 36,900,000원. 2026년 접대비 3,300,000원(부가세 300,000원 포함)을 카드로 썼다면 부가세 300,000원은 불공제, 종소세에서는 3,300,000원 전액을 한도 안에서 필요경비로 인정합니다</span></div>
+      </div>
+    </div>
+
+    <h3 id="exempt">4-2. 면세사업 관련 매입과 공통매입세액 안분(제7호)</h3>
+    <p>제39조 제1항 제7호 앞부분은 면세사업등에 관련된 매입세액(면세사업등을 위한 투자에 관련된 매입세액 포함)을 불공제로 정합니다. 과세사업과 면세사업을 함께 하면 법 제40조에 따라 실제 귀속(실지귀속)대로 나누고, 어느 사업에 쓴지 구분할 수 없는 공통매입세액은 총공급가액에 대한 면세공급가액의 비율로 안분합니다. 시행령 제81조 제1항의 계산식은 면세사업등 관련 매입세액 = 공통매입세액 × 면세공급가액 ÷ 총공급가액입니다. 예정신고 때는 예정신고기간의 비율로 계산하고 확정신고에서 정산합니다. Q: 과세·면세를 함께 팔 때 매입세액을 어떻게 나누나요? — 총공급가액 중 면세공급가액의 비율만큼 불공제합니다(부가가치세법 제40조, 시행령 제81조 제1항). 다만 면세공급가액이 5% 미만이면 공통매입세액이 500만 원 미만일 때 전액 공제하고, 공통매입세액이 5만 원 미만이면 비율과 관계없이 전액 공제합니다(같은 조 제2항). 이 내용은 아래 시각자료 16에 표로 정리됩니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 공통매입세액 안분 — 2026년 2기 가상(도서 겸영)</div>
+      <div class="tablewrap">
+        <table class="compact t47">
+          <colgroup><col style="width:44%"><col style="width:22%"><col style="width:34%"></colgroup>
+          <thead><tr><th>2026년 2기 가상 (도서 겸영)</th><th>금액</th><th>계산</th></tr></thead>
+          <tbody>
+            <tr><td>과세 공급가액</td><td class="num">84,000,000</td><td>매출세액 8,400,000원</td></tr>
+            <tr><td>면세 공급가액 (도서 등)</td><td class="num">16,000,000</td><td>면세비율 16%</td></tr>
+            <tr><td>총공급가액</td><td class="num">100,000,000</td><td>84,000,000 + 16,000,000</td></tr>
+            <tr><td>공통매입세액 (임차료·전기료 등)</td><td class="num">1,000,000</td><td>부가가치세액</td></tr>
+            <tr><td><b>불공제 (면세분)</b></td><td class="num"><b>160,000</b></td><td>1,000,000 × 16%</td></tr>
+            <tr><td><b>공제</b></td><td class="num"><b>840,000</b></td><td>1,000,000 − 160,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">가상 값 · 2026년 2기</p>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 전액 공제 예외·경계 계산·먼저 빼는 것·면세 매출의 예</div>
+      <div class="fix">
+        <div class="row"><b>전액 공제 예외</b><span>시행령 제81조 제2항 — ① 해당 과세기간 총공급가액 중 면세공급가액이 5% 미만이면 공통매입세액 전액 공제. 다만 그 과세기간의 공통매입세액이 500만 원 이상이면 이 예외를 못 쓰고 안분합니다. ② 그 과세기간의 공통매입세액이 5만 원 미만이면 비율과 관계없이 전액 공제합니다</span></div>
+        <div class="row"><b>경계 계산</b><span>총공급가액 100,000,000원, 면세 4,000,000원(4%)일 때 — 공통매입세액 4,000,000원이면(500만 원 미만) 전액 공제, 5,000,000원이면 5,000,000 × 4% = 200,000원 불공제. 면세 5,000,000원(5%)이면 ‘5% 미만’이 아니라 공통매입세액 × 5%를 안분합니다(공통매입세액 5,000,000원이면 250,000원 불공제)</span></div>
+        <div class="row"><b>먼저 빼는 것</b><span>공통매입세액 중 접대비·승용차처럼 본래 불공제 대상인 금액은 안분하지 않고 먼저 전액 불공제합니다(부가가치세법 집행기준 40-81-2)</span></div>
+        <div class="row"><b>면세 매출의 예</b><span>온라인 셀러에게서 면세는 주로 도서, 미가공 농수산물, 신문·잡지 등입니다. 과세와 면세를 함께 팔면 공통매입세액이 생기므로 이 절의 안분이 그대로 적용됩니다</span></div>
+      </div>
+    </div>
+
+    <h3 id="land">4-3. 토지 관련 매입 — 땅에 붙는 부가세는 못 뺀다(제7호)</h3>
+    <p>제39조 제1항 제7호 뒷부분과 시행령 제80조는 토지 관련 매입세액을 세 가지로 정합니다. 토지의 취득 및 형질변경, 공장부지 및 택지의 조성 등에 관련된 매입세액, 건축물이 있는 토지를 취득하여 그 건축물을 철거하고 토지만 사용하는 경우 철거한 건축물의 취득 및 철거 비용과 관련된 매입세액, 토지의 가치를 현실적으로 증가시켜 토지의 취득원가를 구성하는 비용에 관련된 매입세액입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 토지 관련 매입 — 공제와 불공제</div>
+      <div class="tablewrap">
+        <table class="compact t47">
+          <colgroup><col style="width:46%"><col style="width:26%"><col style="width:28%"></colgroup>
+          <thead><tr><th>지출</th><th>부가세 공제</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td>창고 부지 토지 취득 대금</td><td>해당 없음 (토지 공급은 면세)</td><td>법 §26</td></tr>
+            <tr><td>토지 취득 중개수수료·감정평가·컨설팅·명의이전 비용</td><td class="bad">불공제</td><td>집행기준 39-80-1</td></tr>
+            <tr><td>토지 형질변경·부지 조성 공사</td><td class="bad">불공제</td><td>영 §80 1호</td></tr>
+            <tr><td>건물 있는 토지를 사서 철거 후 토지만 사용</td><td class="bad">건물 취득·철거 비용 불공제</td><td>영 §80 2호</td></tr>
+            <tr><td>건물 신축에 따른 주변 조경공사</td><td class="ok">공제</td><td>집행기준 39-80-1</td></tr>
+            <tr><td>과세사업에 쓰던 노후 건물 철거 후 신축</td><td class="ok">공제</td><td>집행기준 39-80-1</td></tr>
+            <tr><td>토지 임차인이 조성한 자본적 지출</td><td class="ok">공제</td><td>대법원 2007두20744 (2010.1.14.)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p>가상 예: 창고 부지 500,000,000원을 사면서 중개수수료 공급가액 5,000,000원(부가세 500,000원)을 냈다면 부가세 500,000원 불공제입니다. 같은 토지에 창고를 신축하며 낸 공사비 100,000,000원(부가세 10,000,000원)은 건물에 붙는 부가세라 공제됩니다. 토지 관련 매입세액은 종합소득세에서도 토지 취득원가(자본적 지출)로 처리되고, 토지는 감가상각 대상이 아니어서 필요경비로 바로 빠지지 않습니다.</p>
+
+    <h2 id="before">5. 사업자등록 신청 전 매입 — 과세기간 종료 후 20일(제8호)</h2>
+    <p>제39조 제1항 제8호는 제8조에 따른 사업자등록을 신청하기 전의 매입세액을 원칙적으로 불공제로 정합니다. 다만 공급시기가 속하는 과세기간이 끝난 후 20일 이내에 등록을 신청한 경우, 등록신청일부터 그 과세기간 기산일까지 역산한 기간 내의 것은 제외합니다. 다시 말해 과세기간이 끝난 뒤 20일 안에 등록을 신청하면, 그 과세기간 기산일(일반과세자 2기는 7월 1일) 이후에 받은 매입세액은 공제됩니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 사업자등록 신청일별 공제 — 2026년 2기·1기</div>
+      <div class="tablewrap">
+        <table class="compact t47">
+          <colgroup><col style="width:26%"><col style="width:37%"><col style="width:37%"></colgroup>
+          <thead><tr><th>사업자등록 신청일</th><th>2026년 2기 매입 (7/1~12/31)</th><th>2026년 1기 매입 (1/1~6/30)</th></tr></thead>
+          <tbody>
+            <tr><td>2027-01-15 (기한 내)</td><td class="ok">공제 — 7/1 이후 매입분</td><td class="bad">기한(2026-07-20) 경과 — 불공제</td></tr>
+            <tr><td>2027-01-20 (20일째)</td><td class="ok">공제 — 7/1 이후 매입분</td><td class="bad">불공제</td></tr>
+            <tr><td>2027-01-21 (하루 늦음)</td><td class="bad">불공제</td><td class="bad">불공제</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 가상 예·등록증 발급 전 거래·공급자가 끝내 발급하지 않을 때</div>
+      <div class="fix">
+        <div class="row"><b>가상 예</b><span>2026-12-10에 재고 3,300,000원(공급가액 3,000,000원, 부가세 300,000원)을 샀다. 2027-01-15에 사업자등록을 신청하면 300,000원 공제, 2027-01-21에 신청하면 300,000원 불공제입니다</span></div>
+        <div class="row"><b>등록증 발급 전 거래</b><span>사업자등록을 신청한 사업자가 사업자등록증 발급일까지의 거래에 대해 사업자 또는 대표자의 주민등록번호를 적어 세금계산서를 발급받은 경우에는 공제됩니다(시행령 제75조 제1호)</span></div>
+        <div class="row"><b>공급자가 끝내 발급하지 않을 때</b><span>매입자발행세금계산서 — 공급받는 자가 관할 세무서장의 확인을 받아 세금계산서를 발행할 수 있고(법 제34조의2), 공급시기가 속하는 과세기간 종료일부터 1년 이내, 건당 공급대가 5만 원 이상이 대상입니다(시행령 제71조의2)</span></div>
+        <div class="row"><b>날짜 기준</b><span>과세기간 기산일(2026년 2기 7월 1일)부터, 기한은 과세기간 종료 후 20일(2027-01-20)</span></div>
+      </div>
+    </div>
+
+    <h2 id="card">6. 카드·현금영수증 — 사업용 신용카드·가족카드·개인카드</h2>
+    <p>세금계산서가 없어도 신용카드매출전표·현금영수증으로 매입세액을 공제할 수 있습니다. 법 제46조 제3항은 대통령령으로 정하는 사업자로부터, 부가가치세액이 별도로 구분되는 신용카드매출전표등을 발급받고, 신용카드매출전표등 수령명세서를 제출하며, 전표를 보관(확정신고기한 후 5년, 법 제71조 제3항 준용)하고, 간이과세자가 영수증을 발급해야 하는 기간에 발급한 전표가 아닐 것을 요구합니다.</p>
+    <p>공급자 쪽 제외 업종은 시행령 제88조 제5항에 정해져 있습니다 — 목욕·이발·미용업, 여객운송업(전세버스운송사업 제외), 입장권을 발행하여 경영하는 사업, 미용 목적의 성형수술 등 과세되는 의료용역, 수의사가 제공하는 과세되는 동물진료용역, 무도학원·자동차운전학원입니다. 이 업종에서 받은 카드전표는 사업용이어도 매입세액 공제가 되지 않습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 결제 수단·명의별 사업용 신용카드 등록과 매입세액 공제</div>
+      <div class="tablewrap">
+        <table class="compact t47">
+          <colgroup><col style="width:27%"><col style="width:22%"><col style="width:26%"><col style="width:25%"></colgroup>
+          <thead><tr><th>결제 수단·명의</th><th>사업용 신용카드 등록</th><th>매입세액 공제</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>사업자 본인 명의 신용카드</td><td>가능 (최대 50개)</td><td class="ok">사업 관련이면 공제</td><td>등록한 다음 달부터 조회</td></tr>
+            <tr><td>사업자 본인 명의 체크카드</td><td>가능</td><td class="ok">사업 관련이면 공제</td><td>—</td></tr>
+            <tr><td>가족카드·직불카드</td><td>불가</td><td class="ok">사업용 사용 확인 시 공제</td><td>수령명세서 직접 작성</td></tr>
+            <tr><td>타인 명의 카드</td><td>불가</td><td class="bad">불공제</td><td>서면3팀-1912</td></tr>
+            <tr><td>법인 대표·임직원 개인카드</td><td>법인카드 자동 등록 아님</td><td>법인 업무·정산 입증 필요</td><td>국세청 안내</td></tr>
+            <tr><td>현금영수증 (지출증빙용)</td><td>—</td><td class="ok">공제</td><td>사업자번호로 발급</td></tr>
+            <tr><td>현금영수증 (소득공제용)</td><td>—</td><td class="bad">불공제</td><td>사업자번호 아님</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 등록은 편의 제도·경로·가족·종업원 카드·가상 예</div>
+      <div class="fix">
+        <div class="row"><b>등록은 편의 제도</b><span>개인사업자는 홈택스·손택스에서 사업자 본인 명의 신용카드(직불카드·가족카드 제외)를 최대 50개까지 사업용 신용카드로 등록할 수 있습니다. 등록하면 거래처별 합계가 아닌 사업용 신용카드 매입 합계금액만 적어 간편하게 매입세액을 공제할 수 있고, 등록한 다음 달부터 월별 사용내역이 조회됩니다(국세청 「사업용 신용카드」)</span></div>
+        <div class="row"><b>경로</b><span>홈택스 → 계산서·영수증·카드 → 신용카드 매입 → 사업용 신용카드 등록 및 조회 / 사업용 신용카드 사용내역 → 매입세액 공제 확인·변경</span></div>
+        <div class="row"><b>가족·종업원 카드</b><span>가족카드·직불카드는 사업용 신용카드로 등록할 수 없지만, 종업원·가족 명의 카드도 사업을 위해 사용한 것이 확인되면 공제대상이라는 국세청 해석이 있습니다(서면3팀-899, 2004.5.11.). 홈택스에 자동으로 모이지 않으니 전표를 모아 수령명세서에 직접 적습니다</span></div>
+        <div class="row"><b>가상 예</b><span>사업용 신용카드로 소모품 110,000원(부가세 10,000원) → 공제 10,000원. 같은 카드로 거래처 접대 식사 220,000원(부가세 20,000원)을 결제 → 불공제 20,000원. 홈택스가 ‘선택 불공제’로 분류한 주유 55,000원(부가세 5,000원)은 화물차면 공제로, 승용차면 불공제로 둡니다</span></div>
+      </div>
+    </div>
+
+    <p>현금영수증·세금계산서를 어느 결제수단에 발급해야 하는지는 <a href="/guides/seller-cash-receipt-tax-invoice.html" data-goatcounter-click="guide-vat-non-deductible/link-cash-receipt" data-goatcounter-title="스마트스토어·쿠팡 현금영수증·세금계산서 발행 기준 총정리">현금영수증·세금계산서 발행 기준</a>에 따로 정리했습니다.</p>
+
+    <h2 id="late">7. 세금계산서 지연수취 — 확정신고기한·1년·0.5%</h2>
+    <p>공급시기 뒤에 받은 세금계산서가 공제되는지는 받은 날이 기준입니다. 공급시기가 속하는 과세기간의 확정신고기한(2026년 2기는 2027-01-25)까지 받으면 공제되고, 공급가액의 0.5%를 지연수취 가산세로 냅니다(시행령 제75조 제3호, 법 제60조 제7항 제1호, 시행령 제108조 제5항). 기한이 지났어도 세금계산서 발급일이 확정신고기한 다음 날부터 1년 이내이고 수정신고서·경정청구서와 함께 제출하거나 세무서가 거래사실을 확인해 경정하면 공제됩니다(시행령 제75조 제7호).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 2026-12-20 공급분 — 받은 날별 공제와 가산세</div>
+      <div class="tablewrap">
+        <table class="compact t47">
+          <colgroup><col style="width:31%"><col style="width:23%"><col style="width:23%"><col style="width:23%"></colgroup>
+          <thead><tr><th>2026-12-20 공급분</th><th>받은 날</th><th>공제</th><th>매입자 가산세</th></tr></thead>
+          <tbody>
+            <tr><td>월합계 발급기한 안</td><td>2027-01-11(월)</td><td class="ok">공제</td><td>없음</td></tr>
+            <tr><td>발급기한 후 ~ 확정신고기한</td><td>2027-01-20(수)</td><td class="ok">공제</td><td>0.5% (20,000원)</td></tr>
+            <tr><td>기한 후 ~ 1년 이내</td><td>2027-02-10(수)</td><td class="ok">공제 (수정신고·경정청구)</td><td>0.5% (20,000원)</td></tr>
+            <tr><td>1년 경과</td><td>2028-01-26(수) 이후</td><td class="bad">불공제</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 가산세 계산·공급자 몫은 별도·월합계는 늦은 게 아니다·매입장 점검</div>
+      <div class="fix">
+        <div class="row"><b>가산세 계산</b><span>공급가액 4,000,000원(부가세 400,000원)을 2027-01-20에 받았으면 매입세액 400,000원 공제 + 지연수취 가산세 4,000,000원 × 0.5% = 20,000원. 가산세는 납부세액에 더하거나 환급세액에서 뺍니다(법 제60조 제1항). 매출세액이 1,000,000원이라면 납부세액 = 1,000,000 − 400,000 + 20,000 = 620,000원입니다</span></div>
+        <div class="row"><b>공급자 몫은 별도</b><span>공급자가 발급시기가 지난 뒤 확정신고기한까지 발급하면 지연발급 가산세 1%(4,000,000 × 1% = 40,000원), 기한까지 발급하지 않으면 미발급 가산세 2%(80,000원)를 냅니다(법 제60조 제2항 제1·2호). 전자세금계산서 전송 지연 0.3%, 미전송 0.5%, 기재불성실 1%(거래사실 확인 시 제외). 공급자가 냈다고 매입자 0.5%가 사라지지 않습니다</span></div>
+        <div class="row"><b>월합계는 늦은 게 아니다</b><span>공급일이 속하는 달의 다음 달 10일(토요일·공휴일이면 다음 영업일)까지 발급하는 것은 법이 정한 발급시기 안이므로 지연수취로 보지 않습니다(법 제34조 제3항). 2026년 12월 공급분은 2027-01-10이 일요일이라 1월 11일(월)까지입니다</span></div>
+        <div class="row"><b>매입장 점검</b><span>매입장에서 세금계산서 ‘작성일자’가 아니라 ‘발급일자(홈택스 조회일)’를 봅니다. 공급시기와 발급일이 다른 줄을 뽑아 공급가액의 0.5%를 계산하고, 매입자료 5단계대로 매입처별 세금계산서합계표와 대조합니다</span></div>
+      </div>
+    </div>
+
+    <p>매입장 점검에는 <a href="/guides/seller-vat-purchase-records.html" data-goatcounter-click="guide-vat-non-deductible/link-purchase" data-goatcounter-title="셀러 부가세 매입자료 정리 — 세금계산서·사업용카드·현금영수증 누락 막는 5단계">매입자료 5단계</a>를 함께 보세요.</p>
+
+    <h3 id="simple">7-1. 간이과세자 매입 0.5% — 제39조 불공제는 그대로</h3>
+    <p>간이과세자는 매출세액을 업종별 부가가치율로 계산하고(제63조 제2항), 매입 쪽은 일반과세자처럼 부가세액을 전액 빼지 않습니다. 제63조 제3항은 다른 사업자로부터 세금계산서등을 발급받아 매입처별 세금계산서합계표 또는 신용카드매출전표등 수령명세서를 제출하면 공급대가의 0.5%를 납부세액에서 공제한다고 정합니다. 다만 같은 항 단서 — “제39조에 따라 공제되지 아니하는 매입세액은 그러하지 아니하다”. 즉 접대비·승용차·사업 무관 지출 같은 불공제 항목은 간이과세자의 0.5% 공제에서도 빠집니다. 제63조 제6항에 따라 공제액 합계가 납부세액을 넘어도 초과분은 없는 것으로 보므로 환급은 없습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> 일반과세자 vs 간이과세자 — 매입 공제</div>
+      <div class="tablewrap">
+        <table class="compact t47">
+          <colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+          <thead><tr><th>구분</th><th>일반과세자</th><th>간이과세자</th></tr></thead>
+          <tbody>
+            <tr><td>매입 공제 방식</td><td>공급가액 × 10% (증빙의 부가가치세액)</td><td>공급대가 × 0.5% 정액</td></tr>
+            <tr><td>증빙·절차</td><td>세금계산서, 신용카드매출전표·현금영수증 등</td><td>세금계산서·카드전표등 + 합계표·수령명세서 제출</td></tr>
+            <tr><td>제39조 불공제</td><td>적용</td><td>그대로 적용 (§63③ 단서)</td></tr>
+            <tr><td>환급</td><td>가능</td><td>없음 (§63⑥)</td></tr>
+            <tr><td>세금계산서 발급 의무</td><td>—</td><td>직전연도 공급대가 4,800만 원 이상</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 25</span> 같은 매입, 다른 공제·불공제는 0.5%도 못 받는다·영수증 발급기간 간이과세자·간이과세자에게도 가산세</div>
+      <div class="fix">
+        <div class="row"><b>같은 매입, 다른 공제</b><span>공급대가 2,200,000원(공급가액 2,000,000원, 부가세 200,000원) 매입 — 일반과세자 공제 200,000원, 간이과세자 공제 2,200,000 × 0.5% = 11,000원. 차이 189,000원입니다</span></div>
+        <div class="row"><b>불공제는 0.5%도 못 받는다</b><span>간이과세자가 접대비 1,100,000원(부가세 100,000원)을 썼다면 제39조 제1항 제6호로 불공제 — 0.5% 공제 5,500원도 받지 못합니다</span></div>
+        <div class="row"><b>영수증 발급기간 간이과세자</b><span>직전연도 공급대가 4,800만 원 미만인 간이과세자와 신규 간이과세자의 최초 과세기간에 발급한 영수증·신용카드매출전표는 일반과세자의 매입세액 공제 대상이 아닙니다(법 제46조 제3항 제3호, 제36조의2). 간이과세자도 직전연도 공급대가 4,800만 원 이상이면 세금계산서를 발급할 수 있고, 그 세금계산서는 매입세액 공제에 쓸 수 있습니다</span></div>
+        <div class="row"><b>간이과세자에게도 가산세</b><span>세금계산서 발급의무자로부터 공급받고 세금계산서를 받지 않으면 공급대가의 0.5% 가산세가 붙습니다(법 제68조의2 제2항 제1호, 영수증 발급기간 제외)</span></div>
+      </div>
+    </div>
+
+    <p>간이과세자의 1.5%·0.5%·1.3% 3단 계산과 납부면제 4,800만 원은 <a href="/guides/simplified-taxpayer-seller-vat.html" data-goatcounter-click="guide-vat-non-deductible/link-simplified" data-goatcounter-title="간이과세자 셀러 부가세 신고 — 소매업 15%·매입 0.5%·납부면제 4,800만원">간이과세자 셀러 부가세 신고</a>에 따로 정리했습니다.</p>
+
+    <h2 id="penalty">8. 불공제를 공제받았다면 — 가산세와 수정신고</h2>
+    <p>불공제 매입세액을 매출세액에서 공제해 신고했다면 덜 낸 세금에 대해 과소신고가산세와 납부지연가산세가 붙습니다. 국세기본법 제47조의3 제1항은 과소신고납부세액등의 10%(부정행위 40%)를, 제47조의4 제1항과 같은 법 시행령 제27조의4 제1항은 미납세액 × 경과일수 × 1일 0.022%를 정합니다. 세금계산서 자체에 문제가 있으면 부가가치세법 제60조의 가산세가 따로 붙습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 26</span> 가산세 한눈에 — 과소신고·납부지연·세금계산서</div>
+      <div class="tablewrap">
+        <table class="compact t47">
+          <colgroup><col style="width:42%"><col style="width:32%"><col style="width:26%"></colgroup>
+          <thead><tr><th>상황</th><th>가산세</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td>과소신고(일반)</td><td>과소신고납부세액등 × 10%</td><td>국세기본법 §47조의3①</td></tr>
+            <tr><td>과소신고(부정행위)</td><td>부정 과소신고분 × 40%</td><td>국세기본법 §47조의3①</td></tr>
+            <tr><td>납부지연</td><td>미납세액 × 일수 × 0.022%</td><td>국세기본법 §47조의4①, 영 §27조의4①</td></tr>
+            <tr><td>세금계산서 지연수취</td><td>공급가액 × 0.5%</td><td>법 §60⑦1호, 영 §108⑤</td></tr>
+            <tr><td>합계표 미제출·부실기재·과다기재</td><td>공급가액 × 0.5%</td><td>법 §60⑦2·3호</td></tr>
+            <tr><td>가공 세금계산서 수취(거래 없음)</td><td>공급가액 × 4% (2026년 시행)</td><td>법 §60③2호</td></tr>
+            <tr><td>위장 수취(실제 공급자 아닌 명의)</td><td>공급가액 × 2%</td><td>법 §60③4호</td></tr>
+            <tr><td>공급가액 과다기재 세금계산서 수취</td><td>과다분 × 2%</td><td>법 §60③6호</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 27</span> 가상 예·부정·가공은 무겁다·겹칠 때의 순서·어디에 보나</div>
+      <div class="fix">
+        <div class="row"><b>가상 예</b><span>불공제 매입세액 300,000원을 그대로 공제해 신고 → 과소신고가산세 10% = 30,000원. 1개월 이내에 수정신고하면 과소신고가산세의 90%가 감면돼 3,000원(국세기본법 제48조 제2항 제1호). 납부지연가산세는 300,000원 × 0.022% = 하루 66원입니다</span></div>
+        <div class="row"><b>부정·가공은 무겁다</b><span>거래 없이 받은 세금계산서(가공 수취 4%)는 부정행위 40% 과소신고가산세까지 문제됩니다. 부정 과소신고에 수정신고 감면이 적용되는지에 대한 해석 여지는 있어 과세관청 확인이 필요합니다</span></div>
+        <div class="row"><b>겹칠 때의 순서</b><span>법 제60조 제9항은 제60조 제3항(가공·위장·과다)이 적용되는 부분에는 제7항(합계표·지연수취) 가산세를 겹쳐 매기지 않도록 정합니다. 같은 거래에 국세기본법 신고불성실 가산세는 별도로 붙을 수 있습니다</span></div>
+        <div class="row"><b>어디에 보나</b><span>수정신고 감면율(1개월 90%·1~3개월 75%·3~6개월 50%·6개월~1년 30%·1년~1년6개월 20%·1년6개월~2년 10%)과 기한 후 신고 감면은 <a href="/guides/seller-vat-amended-late-penalty.html" data-goatcounter-click="guide-vat-non-deductible/link-amended" data-goatcounter-title="온라인 셀러 부가세 수정신고·기한후신고·가산세 계산 총정리">부가세 수정신고·가산세</a>에 정리했습니다</span></div>
+      </div>
+    </div>
+
+    <h3 id="income">8-1. 종합소득세 필요경비 — 불공제여도 경비가 되는 것과 안 되는 것</h3>
+    <p>소득세법 제33조 제1항 제9호는 “부가가치세의 매입세액”을 사업소득금액 계산 시 필요경비에 산입하지 않는다고 정합니다. 다만 같은 호 단서로 “부가가치세가 면제되거나 그 밖에 대통령령으로 정하는 경우의 세액과 부가가치세 간이과세자가 납부한 부가가치세액”은 뺍니다. 그 대통령령이 정한 경우를 시행령 제74조가 정하고, 다시 재정경제부령(시행규칙 제39조)이 세부 내용을 정합니다. 시행령 제74조는 부가가치세법 제39조 제1항 제5호의 매입세액(자본적 지출은 제외), 같은 항 제6호의 매입세액, 기타 사업자가 부담한 사실이 확인되는 매입세액으로서 재정경제부령이 정하는 것을 열거합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 28</span> 불공제 사유별 종합소득세 필요경비 인정</div>
+      <div class="tablewrap">
+        <table class="compact t47">
+          <colgroup><col style="width:38%"><col style="width:20%"><col style="width:42%"></colgroup>
+          <thead><tr><th>불공제 사유</th><th>종소세 필요경비</th><th>조건·근거</th></tr></thead>
+          <tbody>
+            <tr><td>5호 비영업용 승용차</td><td class="ok">인정</td><td>업무사용비율·감가상각 연 800만 원 한도 (소득세법 §33의2, 영 §74 1호)</td></tr>
+            <tr><td>6호 기업업무추진비(접대비)</td><td class="ok">인정</td><td>연 한도 안에서, 적격증빙 (소득세법 §35, 영 §74 1호의2)</td></tr>
+            <tr><td>7호 면세사업 관련</td><td class="ok">인정</td><td>면세사업 소득금액 계산 시 (소득세법 §33①9호 단서)</td></tr>
+            <tr><td>영수증 거래분 (간이과세자 등)</td><td class="ok">인정</td><td>소득세법 시행규칙 §39 1호</td></tr>
+            <tr><td>간이과세자가 납부한 부가가치세</td><td class="ok">인정</td><td>소득세법 §33①9호 단서</td></tr>
+            <tr><td>1호 합계표 미제출·부실기재</td><td>불인정</td><td>—</td></tr>
+            <tr><td>2호 세금계산서 미수취·기재 오류</td><td>불인정</td><td>—</td></tr>
+            <tr><td>4호 사업과 직접 관련 없는 지출</td><td>불인정</td><td>소득세법 §33①5호·13호</td></tr>
+            <tr><td>8호 사업자등록 신청 전 매입</td><td>불인정</td><td>시행령 §74 예외 없음</td></tr>
+            <tr><td>7호 토지 관련</td><td>취득원가(자산)</td><td>자본적 지출·감가상각 대상 아님</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 29</span> 가상 계산·장부 자동분리 주의·면세·간이 매입</div>
+      <div class="fix">
+        <div class="row"><b>가상 계산</b><span>불공제 매입세액 800,000원 중 접대비 300,000원 + 승용차 유류·리스 200,000원 = 500,000원이 필요경비로 인정됩니다. 소득세율 24% 구간이면 소득세 120,000원 감소(지방소득세 별도, 한도·업무사용분 충족 가정). 나머지 300,000원(세금계산서 미수취)은 경비로도 인정되지 않습니다</span></div>
+        <div class="row"><b>장부 자동분리 주의</b><span>장부 프로그램이 카드 금액을 공급가액과 부가세로 자동 분리하면서 불공제 부가세가 경비에서 빠지는 일이 있습니다. 불공제로 표시한 건은 부가세 포함 금액으로 경비에 다시 넣어야 합니다</span></div>
+        <div class="row"><b>면세·간이 매입</b><span>면세사업자·간이과세자에게서 산 매입은 부가세가 포함된 공급대가를 매입비용으로 인정합니다(국세청 해석 서일46011-10328, 2002.3.15.)</span></div>
+        <div class="row"><b>링크 참고</b><span>면세사업·간이 매입 외 증빙별 경비 인정은 국세청 해석 사례를 따릅니다</span></div>
+      </div>
+    </div>
+
+    <h2 id="example">9. 가상 2026년 2기 검산 — 매입 12건, 불공제 1,360,000원</h2>
+    <p>일반과세자 소매 셀러 A의 2026년 2기(7월 1일~12월 31일) 가상 숫자입니다. 과세 공급가액 84,000,000원과 면세 도서 16,000,000원을 팔아 총공급가액 100,000,000원, 매출세액은 84,000,000원 × 10% = 8,400,000원입니다. 매입 12건의 부가세 합계는 6,180,000원인데, 그중 4,820,000원만 공제되고 1,360,000원은 불공제입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 30</span> 가상 2026년 2기 매입 12건 — 공제 4,820,000 vs 불공제 1,360,000</div>
+      <div class="tablewrap">
+        <table class="compact t47">
+          <colgroup><col style="width:32%"><col style="width:22%"><col style="width:16%"><col style="width:30%"></colgroup>
+          <thead><tr><th>매입 건</th><th>공급가액</th><th>부가세</th><th>판정·공제</th></tr></thead>
+          <tbody>
+            <tr><td>상품 매입 (10월, 세금계산서)</td><td class="num">30,000,000</td><td class="num">3,000,000</td><td>공제 3,000,000</td></tr>
+            <tr><td>상품 매입 (12월 공급, 1/20 발급)</td><td class="num">4,000,000</td><td class="num">400,000</td><td>공제 400,000 · 지연수취 0.5% 20,000</td></tr>
+            <tr><td>스마트스토어 수수료 계산서</td><td class="num">1,500,000</td><td class="num">150,000</td><td>공제 150,000</td></tr>
+            <tr><td>네이버 광고 계산서</td><td class="num">500,000</td><td class="num">50,000</td><td>공제 50,000</td></tr>
+            <tr><td>포장재 (사업용 카드, 일반과세 소매점)</td><td class="num">800,000</td><td class="num">80,000</td><td>공제 80,000</td></tr>
+            <tr><td>거래처 접대 식사</td><td class="num">200,000</td><td class="num">20,000</td><td class="bad">불공제 20,000 (§39①6호)</td></tr>
+            <tr><td>승용차 리스료 (6개월)</td><td class="num">6,000,000</td><td class="num">600,000</td><td class="bad">불공제 600,000 (§39①5호)</td></tr>
+            <tr><td>승용차 주유비</td><td class="num">500,000</td><td class="num">50,000</td><td class="bad">불공제 50,000 (§39①5호)</td></tr>
+            <tr><td>개인카드 가족 외식·생필품</td><td class="num">300,000</td><td class="num">30,000</td><td class="bad">불공제 30,000 (§39①4호)</td></tr>
+            <tr><td>겸영 공통매입 (임차료 등)</td><td class="num">10,000,000</td><td class="num">1,000,000</td><td>공제 840,000 · 불공제 160,000 (면세 16%)</td></tr>
+            <tr><td>창고 토지 중개수수료</td><td class="num">5,000,000</td><td class="num">500,000</td><td class="bad">불공제 500,000 (§39①7호)</td></tr>
+            <tr><td>등록 전 재고 (12/10 매입, 1/15 등록)</td><td class="num">3,000,000</td><td class="num">300,000</td><td>공제 300,000 (§39①8호 단서)</td></tr>
+            <tr><td><b>합계</b></td><td class="num"><b>61,800,000</b></td><td class="num"><b>6,180,000</b></td><td><b>공제 4,820,000 · 불공제 1,360,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">가상 값 · 2026년 2기</p>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 31</span> 매출세액·납부세액·모두 공제했다면·나중에 고치면</div>
+      <div class="fix">
+        <div class="row"><b>매출세액</b><span>과세 공급가액 84,000,000원 × 10% = 8,400,000원. 면세 도서 16,000,000원은 면세라 매출세액이 0입니다</span></div>
+        <div class="row"><b>납부세액</b><span>8,400,000 − 4,820,000 = 3,580,000원. 여기에 지연수취 가산세 4,000,000 × 0.5% = 20,000원을 더해 3,600,000원입니다</span></div>
+        <div class="row"><b>모두 공제했다면</b><span>12건을 전부 공제하면 8,400,000 − 6,180,000 = 2,220,000원이 되어 1,380,000원을 덜 냅니다(불공제 1,360,000원 + 가산세 20,000원)</span></div>
+        <div class="row"><b>나중에 고치면</b><span>1,360,000원을 더 공제한 것에 대한 과소신고가산세 10% = 136,000원. 1개월 안에 수정신고하면 90% 감면돼 13,600원입니다. 납부지연가산세는 1,360,000원 × 0.022% = 하루 299원(원 미만 반올림 전 299.2원)입니다</span></div>
+      </div>
+    </div>
+
+    <h2 id="checklist">10. 오늘 확인할 5단계</h2>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 32</span> 오늘 확인할 5단계</div>
+      <div class="stepsx s5">
+        <div class="stepx"><span class="no">1</span><b>매입장에 ‘성격’ 열</b> 하나 더하기 — 사입·수수료·광고·포장재 / 접대 / 승용차 / 면세 공통 / 토지 / 가사 / 등록 전 중 하나를 적고, 제39조 제1항 각 호에 걸리는 줄에 표시</div>
+        <div class="stepx"><span class="no">2</span><b>홈택스 사업용 신용카드 공제 확인·변경</b> — 계산서·영수증·카드 → 신용카드 매입 → 사업용 신용카드 사용내역 → 매입세액 공제 확인·변경. ‘선택 불공제’는 실제 용도대로 공제·불공제를 정하고, 접대·가사·승용차는 불공제로 바꿈</div>
+        <div class="stepx"><span class="no">3</span><b>사업용 신용카드 등록</b> — 개인사업자는 본인 명의 신용카드(직불카드·가족카드 제외)를 최대 50개까지. 이번 달에 등록하면 다음 달부터 조회. 가족·종업원 카드는 등록이 안 되니 전표를 따로 모음</div>
+        <div class="stepx"><span class="no">4</span><b>세금계산서 수취일 점검</b> — 12월 공급분은 월합계 2027-01-11(월), 확정신고기한 2027-01-25(월). 늦게 받은 줄은 공급가액의 0.5% 지연수취 가산세를 계산하고, 매입처별 세금계산서합계표의 사업자번호·공급가액과 대조</div>
+        <div class="stepx"><span class="no">5</span><b>공제받지 못할 매입세액 명세서 정리</b> — 불공제 사유별로 적어 두고, 5월 종합소득세 신고 전에 접대비·승용차·면세·영수증 거래분은 부가세 포함 금액으로 필요경비에 다시 올림</div>
+      </div>
+    </div>
+    <p>한 줄 요약 — 매입장에 성격 열을 하나 더하고, 홈택스 사전분류에서 접대·가사·승용차를 불공제로 바꿉니다. 12월 공급분 수취일과 합계표는 1월 25일 신고 전에 대조합니다.</p>
+
+    <h3 id="traps">10-1. 가장 많이 틀리는 7가지</h3>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 33</span> 가장 많이 틀리는 7가지</div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"세금계산서가 있으면 다 공제된다"</div><div class="o"><span class="mk">✓</span>접대비·승용차·가사 지출은 세금계산서·카드전표가 있어도 불공제 (법 §39①4~6호)</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"개인카드로 쓴 건 무조건 불공제"</div><div class="o"><span class="mk">✓</span>사업 관련이면 공제. 사업용 신용카드 등록은 편의 제도이고, 가족·종업원 카드도 사업용 사용이 확인되면 공제 (법 §46③, 서면3팀-899)</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"홈택스가 ‘매입세액 공제’로 분류했으니 그대로 신고"</div><div class="o"><span class="mk">✓</span>가맹점 업종으로 한 사전분류. 접대·가사·승용차는 불공제로 변경, 간이·면세 거래는 당연 불공제 (국세청 사업용 신용카드 안내)</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"간이과세자도 매입 부가세 10%를 공제한다"</div><div class="o"><span class="mk">✓</span>공급대가 × 0.5% 정액 공제, 제39조 불공제는 그대로, 환급 없음 (법 §63③⑥)</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"확정신고기한을 넘겨 받은 세금계산서는 포기한다"</div><div class="o"><span class="mk">✓</span>기한 다음 날부터 1년 이내 발급분은 수정신고·경정청구로 공제 (0.5% 가산세) (영 §75 7호)</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"불공제 매입세액은 버리는 돈"</div><div class="o"><span class="mk">✓</span>승용차·접대비·면세·영수증 거래분은 종소세 필요경비 인정. 세금계산서 미수취·가사·등록 전은 불인정 (소득세법 시행령 §74)</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>"매입처별 세금계산서합계표는 안 내도 된다"</div><div class="o"><span class="mk">✓</span>미제출·부실기재는 그 부분 불공제 + 0.5% 가산세 (법 §39①1호, §60⑦2호)</div></div>
+    </div>
+
+
+<div class="cta" id="free">
       <div class="eyebrow">무료 대조 · 누락 찾기 · 세팅</div>
       <h3>내 매입 중 불공제로 빠질 줄부터 찾아보세요</h3>
       <p>
@@ -793,50 +933,36 @@ pre{white-space:pre-wrap;word-break:break-word}
       </p>
     </div>
 
-    <h2 id="faq">17. 자주 묻는 질문</h2>
+    <h2 id="faq">자주 묻는 질문</h2>
     <details>
       <summary>세금계산서를 받았는데도 부가세 공제가 안 되는 경우는 무엇인가요?</summary>
-      <p>부가가치세법 제39조 제1항의 불공제 항목에 해당하면 세금계산서가 있어도 공제되지 않습니다. 사업과 직접 관련 없는 지출, 비영업용 승용차의 구입·임차·유지, 기업업무추진비(접대비), 면세사업·토지 관련 매입, 사업자등록 신청 전 매입이 여기에 해당합니다. 인적 사항·공급가액이 사실과 다른 세금계산서나 매입처별 세금계산서합계표를 내지 않은 매입도 불공제입니다.</p>
+      <p>부가가치세법 제39조 제1항의 불공제 항목에 해당하면 세금계산서가 있어도 공제되지 않습니다. 사업과 직접 관련 없는 지출, 비영업용 승용차의 구입·임차·유지, 기업업무추진비(접대비), 면세사업·토지 관련 매입, 사업자등록 신청 전 매입이 여기에 해당합니다. 인적 사항·공급가액이 사실과 다른 세금계산서나 매입처별 세금계산서합계표를 내지 않은 매입도 불공제입니다. <a href="#three">→ 1절</a> <a href="#evidence">→ 2절</a></p>
     </details>
     <details>
       <summary>개인카드로 사업 물품을 사면 매입세액을 못 받나요?</summary>
-      <p>결제한 카드의 명의보다 사업 관련성과 증빙 요건이 기준입니다. 사업주 본인 명의 카드는 홈택스에 사업용 신용카드로 등록할 수 있고, 등록하지 않았어도 사업용으로 쓴 것이 확인되고 신용카드매출전표등 수령명세서를 제출하면 공제됩니다. 다만 가사 지출·개인 소비는 제39조 제1항 제4호로 불공제이고, 가족카드·직불카드는 사업용 신용카드로 등록할 수 없으며 타인 명의 카드는 공제되지 않습니다.</p>
-    </details>
-    <details>
-      <summary>거래처와의 식사비는 세금계산서가 있어도 부가세를 못 빼나요?</summary>
-      <p>네. 기업업무추진비(접대비)와 이와 유사한 비용의 지출에 관련된 매입세액은 금액이나 접대비 한도와 관계없이 공제하지 않습니다(부가가치세법 제39조 제1항 제6호, 시행령 제79조). 반면 직원 회식비·식대는 복리후생 목적의 지출로 매입세액 공제가 가능하고, 개인사업자 본인의 식대는 사업과 무관한 비용으로 공제되지 않습니다.</p>
-    </details>
-    <details>
-      <summary>업무용 승용차의 주유비·리스료는 부가세 공제가 안 되나요? 경차는?</summary>
-      <p>개별소비세 과세 대상 승용자동차(정원 8명 이하)의 구입·임차·유지 매입세액은 공제되지 않습니다(부가가치세법 제39조 제1항 제5호). 배기량 1,000cc 이하이면서 길이 3.6m·너비 1.6m 이하인 경차, 9인승 이상 승차, 화물차는 과세 대상이 아니어서 사업용이면 공제됩니다. 승용차도 사업과 무관하게 쓰면 제4호로 불공제됩니다.</p>
+      <p>결제한 카드의 명의보다 사업 관련성과 증빙 요건이 기준입니다. 사업주 본인 명의 카드는 홈택스에 사업용 신용카드로 등록할 수 있고, 등록하지 않았어도 사업용으로 쓴 것이 확인되고 신용카드매출전표등 수령명세서를 제출하면 공제됩니다. 다만 가사 지출·개인 소비는 제39조 제1항 제4호로 불공제이고, 가족카드·직불카드는 사업용 신용카드로 등록할 수 없으며 타인 명의 카드는 공제되지 않습니다. <a href="#unrelated">→ 3절</a> <a href="#card">→ 6절</a></p>
     </details>
     <details>
       <summary>간이과세자는 매입세액을 어떻게 공제받나요?</summary>
-      <p>간이과세자는 일반과세자처럼 부가세액을 전액 공제하지 않습니다. 세금계산서·신용카드매출전표등을 발급받아 매입처별 세금계산서합계표나 신용카드매출전표등 수령명세서를 제출하면 공급대가의 0.5%를 납부세액에서 공제합니다(부가가치세법 제63조 제3항). 이때도 제39조의 불공제 항목은 빠지고, 공제액이 납부세액을 넘어도 환급은 없습니다(같은 조 제6항).</p>
+      <p>간이과세자는 일반과세자처럼 부가세액을 전액 공제하지 않습니다. 세금계산서·신용카드매출전표등을 발급받아 매입처별 세금계산서합계표나 신용카드매출전표등 수령명세서를 제출하면 공급대가의 0.5%를 납부세액에서 공제합니다(부가가치세법 제63조 제3항). 이때도 제39조의 불공제 항목은 빠지고, 공제액이 납부세액을 넘어도 환급은 없습니다(같은 조 제6항). <a href="#simple">→ 7-1절</a></p>
     </details>
     <details>
       <summary>세금계산서를 늦게 받으면 공제를 못 받나요?</summary>
-      <p>공급시기가 속하는 과세기간의 확정신고기한까지 받으면 공제되고, 공급가액의 0.5%를 지연수취 가산세로 냅니다(시행령 제75조 제3호, 법 제60조 제7항 제1호). 기한이 지났어도 발급일이 확정신고기한 다음 날부터 1년 이내이고 수정신고·경정청구와 함께 제출하거나 세무서가 거래사실을 확인해 경정하면 공제됩니다(같은 영 제7호). 그 1년이 지나면 원칙대로 불공제입니다.</p>
-    </details>
-    <details>
-      <summary>사업자등록 전에 산 재고의 부가세는 공제받을 수 있나요?</summary>
-      <p>공급시기가 속하는 과세기간이 끝난 후 20일 이내에 사업자등록을 신청하면, 등록신청일부터 그 과세기간 기산일까지의 매입세액은 공제됩니다(부가가치세법 제39조 제1항 제8호 단서). 2026년 2기(7월 1일~12월 31일) 공급분은 2027년 1월 20일까지 등록을 신청해야 7월 1일 이후 매입분을 공제받습니다. 그 기한을 넘기면 불공제입니다.</p>
-    </details>
-    <details>
-      <summary>면세 상품과 과세 상품을 함께 팔면 매입세액을 어떻게 나누나요?</summary>
-      <p>과세사업과 면세사업에 공통으로 쓰인 매입세액은 총공급가액 중 면세공급가액의 비율만큼 불공제합니다(부가가치세법 제40조, 시행령 제81조 제1항). 다만 면세공급가액이 5% 미만이면 공통매입세액이 500만 원 미만일 때 전액 공제하고, 공통매입세액이 5만 원 미만이면 비율과 관계없이 전액 공제합니다(같은 조 제2항).</p>
+      <p>공급시기가 속하는 과세기간의 확정신고기한까지 받으면 공제되고, 공급가액의 0.5%를 지연수취 가산세로 냅니다(시행령 제75조 제3호, 법 제60조 제7항 제1호). 기한이 지났어도 발급일이 확정신고기한 다음 날부터 1년 이내이고 수정신고·경정청구와 함께 제출하거나 세무서가 거래사실을 확인해 경정하면 공제됩니다(같은 영 제7호). 그 1년이 지나면 원칙대로 불공제입니다. <a href="#late">→ 7절</a></p>
     </details>
     <details>
       <summary>부가세에서 불공제된 매입세액은 종합소득세 경비로 인정받을 수 있나요?</summary>
-      <p>일부만 됩니다. 비영업용 승용차와 기업업무추진비의 매입세액, 면세사업 관련 매입세액, 영수증 거래분 등 소득세법 시행령 제74조와 시행규칙 제39조가 정한 것은 필요경비로 인정됩니다(한도와 업무사용비율 적용). 반면 세금계산서 미수취, 합계표 미제출, 사업과 무관한 지출, 사업자등록 전 매입의 매입세액은 필요경비로도 인정되지 않습니다.</p>
+      <p>일부만 됩니다. 비영업용 승용차와 기업업무추진비의 매입세액, 면세사업 관련 매입세액, 영수증 거래분 등 소득세법 시행령 제74조와 시행규칙 제39조가 정한 것은 필요경비로 인정됩니다(한도와 업무사용비율 적용). 반면 세금계산서 미수취, 합계표 미제출, 사업과 무관한 지출, 사업자등록 전 매입의 매입세액은 필요경비로도 인정되지 않습니다. <a href="#income">→ 8-1절</a></p>
     </details>
     <details>
       <summary>불공제 매입세액을 실수로 공제해 신고하면 어떻게 되나요?</summary>
-      <p>과소신고가산세 10%(부정행위 40%)와 납부지연가산세 1일 0.022%가 붙습니다(국세기본법 제47조의3, 제47조의4). 1개월 이내에 수정신고하면 과소신고가산세의 90%가 감면됩니다(같은 법 제48조 제2항). 세금계산서 자체에 문제가 있으면 가공 수취 4%, 위장·과다기재 수취 2%, 지연수취·합계표 0.5% 같은 부가가치세법 제60조 가산세가 따로 붙습니다.</p>
+      <p>과소신고가산세 10%(부정행위 40%)와 납부지연가산세 1일 0.022%가 붙습니다(국세기본법 제47조의3, 제47조의4). 1개월 이내에 수정신고하면 과소신고가산세의 90%가 감면됩니다(같은 법 제48조 제2항). 세금계산서 자체에 문제가 있으면 가공 수취 4%, 위장·과다기재 수취 2%, 지연수취·합계표 0.5% 같은 부가가치세법 제60조 가산세가 따로 붙습니다. <a href="#penalty">→ 8절</a></p>
     </details>
+    <p class="small" style="margin-top:14px">이 글은 세무·회계·법률 자문이 아니고, 신고서 작성이나 불공제 판정을 대신하지 않습니다. 2026-12-18에 확인한 공개 법령·국세청 안내를 정리한 것이고, 모든 금액 예시는 가상입니다. 신고 전 관할 세무서(126) 또는 세무대리인에게 확인하세요.</p>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
+    <details class="srcbox"><summary>근거 법령·공개 자료 보기 (2026-12-18 확인)</summary>
+<ul class="small">
       <li>부가가치세법 제32조(세금계산서 — 필요적 기재사항)·제38조(공제하는 매입세액)·제39조(공제하지 아니하는 매입세액)·제40조(공통매입세액의 안분): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95/%EC%A0%9C39%EC%A1%B0" rel="nofollow noopener" target="_blank">제39조</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95/%EC%A0%9C40%EC%A1%B0" rel="nofollow noopener" target="_blank">제40조</a></li>
       <li>부가가치세법 제46조(신용카드 등의 사용에 따른 세액공제 등 — 제3항 카드전표 매입세액 공제 요건)·제60조(가산세 — 제2항 발급·전송, 제3항 가공·위장·과다, 제7항 지연수취·합계표): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95/%EC%A0%9C60%EC%A1%B0" rel="nofollow noopener" target="_blank">제60조</a></li>
       <li>부가가치세법 제63조(간이과세자의 과세표준과 세액 — 제3항 공급대가 0.5%, 제6항 환급 없음)·제68조의2(간이과세자 가산세): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95/%EC%A0%9C63%EC%A1%B0" rel="nofollow noopener" target="_blank">제63조</a></li>
@@ -857,6 +983,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       <li>대법원 2007두20744 (2010.1.14. — 토지를 임차한 사업자의 조성 자본적 지출은 불공제 토지 관련 매입세액이 아님): <a href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=191866" rel="nofollow noopener" target="_blank">law.go.kr</a></li>
       <li>참고(2차) — 매입세액 불공제 8가지 해설: <a href="https://suhotax.com/guide/vat-input-tax-non-deductible/" rel="nofollow noopener" target="_blank">수호세무회계 2026-11-30</a> · <a href="https://www.watax.kr/vat/vat-non-deductible-input-tax" rel="nofollow noopener" target="_blank">와택스 2026-05-18</a> · 불공제분 필요경비: <a href="https://crossborderbizguide.com/ko/%eb%a7%a4%ec%9e%85%ec%84%b8%ec%95%a1-%eb%b6%88%ea%b3%b5%ec%a0%9c-%eb%b9%84%ec%9a%a9%ec%b2%98%eb%a6%ac/" rel="nofollow noopener" target="_blank">방태성 회계사 2026-09-27</a></li>
     </ul>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -874,7 +1001,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
