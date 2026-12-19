@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>EU VAT OSS &amp; IOSS 2026 — register once, file one VAT return</title>
+<meta name="description" content="Which EU VAT scheme a cross-border seller needs: Union OSS for goods in the EU, IOSS for imports up to €150, the €10,000 threshold, return dates and 10-year records.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/en/eu-vat-oss-ioss-registration-2026.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="no-office-work">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="EU VAT OSS &amp; IOSS 2026 — one registration, one return">
+<meta property="og:description" content="Union OSS, Non-Union OSS or IOSS: who can use each scheme, the €10,000 threshold, the EU intermediary rule for non-EU sellers, quarterly or monthly returns and 10-year records.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/en/eu-vat-oss-ioss-registration-2026.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EU VAT OSS &amp; IOSS 2026 — one registration, one return">
+<meta name="twitter:description" content="Union OSS, Non-Union OSS or IOSS: who can use each scheme, the €10,000 threshold, the EU intermediary rule for non-EU sellers, quarterly or monthly returns and 10-year records.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="../guide.css">
+<style>
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","DejaVu Sans",sans-serif;word-break:normal}
+pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono",monospace}
+pre code{background:none!important;border:0!important;padding:0!important;color:inherit!important}
+.tag.v{background:#221830;color:#c084fc;border-color:#4a2f63}
+.tag.t{background:#102522;color:#5eead4;border-color:#2a5b52}
+.key{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
+  padding:2px 7px;border-radius:6px;border:1px solid var(--line2,#2f3843);background:#1a2129;color:#d5dbe2;white-space:nowrap}
+/* Free 10-row audit — conversion banner */
+.f10bar{border:1px solid rgba(74,222,128,.28);background:linear-gradient(120deg,rgba(74,222,128,.10),#141a20);border-radius:12px;padding:14px 16px;margin:18px 0 22px}
+.f10bar p{font-size:13.5px;line-height:1.65;color:#c8e7d3;margin:0 0 11px}
+.f10bar p:last-child{margin-bottom:0}
+.f10bar b{font-weight:800;color:#eaf7ef}
+.f10bar-b{display:flex;gap:8px;flex-wrap:wrap}
+.f10bar .btn{padding:10px 15px;font-size:13px}
+@media(max-width:560px){.f10bar-b .btn{flex:1 1 100%;justify-content:center}.cta .btns .btn{flex:1 1 100%;justify-content:center}}
+/* 400px 이하: 내비 CTA 와 숫자 열이 화면을 넘지 않게 (2026-12-15) */
+@media screen and (max-width:400px){
+  .navin{padding:11px 12px;gap:10px}
+  .logo{font-size:14px}
+  .navcta{padding:7px 10px;font-size:12px}
+  .tablewrap td.num,.tablewrap th.num{white-space:normal}
+}
+/* 340px 이하(구형 소형 화면): 3열 표를 고정 배치로 접어 가로스크롤을 없앤다 */
+@media screen and (max-width:340px){
+  .tablewrap table{font-size:11px;table-layout:fixed}
+  .tablewrap th,.tablewrap td{padding:6px 5px;overflow-wrap:anywhere;word-break:break-word}
+  .key{font-size:10px;padding:1px 4px;white-space:normal}
+}
+@media print{.tag.v,.tag.t{background:#fff!important;color:#0b1220!important;border-color:#cfd8e3!important}.f10bar{background:#fff!important;border-color:#cdeee9!important}.f10bar p,.f10bar b{color:#134e4a!important}.key{background:#fff;color:#0b1220;border-color:#cfd8e3}}
+/* 2026-12-18 신규 EN 가이드 — 360px에서도 표 안 가로스크롤 0 */
+@media screen and (max-width:380px){
+  .tablewrap table{table-layout:fixed}
+  .tablewrap th,.tablewrap td{overflow-wrap:anywhere;word-break:break-word}
+}
+
+/* 제목 줄바꿈을 고르게 — 390px에서 마지막 줄에 한 단어만 남는 것을 막는다 */
+header.hero h1{text-wrap:balance}
+br.m{display:none}
+@media(max-width:640px){br.m{display:inline}}
+/* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
+/* 표 머리글이 글자 중간에서 끊기지 않게 */
+table th{word-break:keep-all}
+pre{white-space:pre-wrap;word-break:break-word}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 2026-12-19 EN short guides — visual blocks */
+.stepsx.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.stepsx.s1{grid-template-columns:1fr}
+@media(max-width:760px){.stepsx.s5{grid-template-columns:1fr}}
+.fig .cap{margin-top:10px}
+.bar{height:8px;border-radius:999px;background:rgba(74,222,128,.55);margin-top:8px;max-width:100%}
+.bar.b2{background:rgba(230,191,114,.7)}
+.bar.b3{background:rgba(120,160,255,.6)}
+.mock{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:12px 14px}
+.mock .mh{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;margin-bottom:4px}
+.mock .mrow{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--ink2)}
+.mock .mrow:first-of-type{border-top:0}
+.mock .mrow b{color:var(--ink)}
+.mock .mno{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800}
+@media screen{.mock{background:var(--card);border-color:var(--line)}}
+@media print{.mock{background:#fff!important;border-color:#cfd8e3!important}}
+/* Guide 3: 4-column OSS scheme table fits 390px without horizontal scroll */
+.tablewrap table.osst{table-layout:fixed;width:100%}
+.tablewrap table.osst th:nth-child(1),.tablewrap table.osst td:nth-child(1){width:21%}
+.tablewrap table.osst th:nth-child(2),.tablewrap table.osst td:nth-child(2){width:24%}
+.tablewrap table.osst th:nth-child(3),.tablewrap table.osst td:nth-child(3){width:27%}
+.tablewrap table.osst th:nth-child(4),.tablewrap table.osst td:nth-child(4){width:28%}
+.tablewrap table.osst th,.tablewrap table.osst td{word-break:normal;overflow-wrap:break-word}
+@media screen and (max-width:680px){
+  .tablewrap table.osst{font-size:10.9px}
+  .tablewrap table.osst th,.tablewrap table.osst td{padding:6px 5px}
+}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "EU VAT OSS & IOSS 2026 — register once, file one VAT return",
+      "description": "Which EU VAT scheme a cross-border seller needs: Union OSS for goods in the EU, IOSS for imports up to €150, the €10,000 threshold, return dates and 10-year records.",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "en-US",
+      "author": {
+        "@type": "Organization",
+        "name": "no-office-work",
+        "url": "https://no-office-work.github.io/en.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "no-office-work",
+        "url": "https://no-office-work.github.io/en.html"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/en/eu-vat-oss-ioss-registration-2026.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "OSS vs IOSS — what is the difference?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "OSS is the umbrella. The Union scheme covers goods already in the EU (and certain services); IOSS is the import scheme for goods imported from outside the EU in consignments up to €150."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the €10,000 threshold apply to me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if you are established in a single EU Member State and dispatch the goods from that State. It does not apply to non-EU-established sellers, imported goods (IOSS) or services other than TBE services."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a non-EU seller use IOSS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, through an EU-established intermediary — unless established in a third country with a VAT mutual-assistance agreement and shipping only from there (the Commission's example is Norway)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does IOSS cover the customs duty on my parcels?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. VAT and customs duty are separate. From 1 July 2026 a temporary €3 customs duty per item applies to distance-sale consignments up to €150 (until 1 July 2028), and a €2 Union handling fee per item applies from 1 November 2026, whatever VAT scheme is used. See the landed cost guide."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if I miss a record request?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Records must be kept 10 years and provided electronically on request; failure to make them available within a month of a reminder is treated as persistent failure and can result in exclusion from the scheme."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this tax advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a summary of the European Commission's published guidance; confirm your scheme and registration with the Member State of identification or a VAT adviser."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "English guides",
+      "item": "https://no-office-work.github.io/guides/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EU VAT OSS & IOSS 2026",
+      "item": "https://no-office-work.github.io/guides/en/eu-vat-oss-ioss-registration-2026.html"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="../../en.html"><span class="sq">n</span> no-office-work</a>
+    <div class="navlinks">
+      <a href="../../en.html#how">How it works</a>
+      <a href="../../en.html#demo">Try it</a>
+      <a href="../../en.html#free10" data-goatcounter-click="guide-en-osseu/free10-nav" data-goatcounter-title="Free 10-row payout audit">Free audit</a>
+      <a href="../../en.html#pricing" data-goatcounter-click="guide-en-osseu/pricing-nav" data-goatcounter-title="Pricing — $9 / $19 / $24">Pricing</a>
+      <a href="./" class="on">Guides</a>
+    </div>
+    <a class="navcta" href="../../en.html#free10" data-goatcounter-click="guide-en-osseu/free10-navcta" data-goatcounter-title="Free 10-row payout audit">Free 10-row audit</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="../../en.html">Home</a><span>›</span><a href="./">Guides</a><span>›</span>EU VAT OSS &amp; IOSS 2026</div>
+    <div class="eyebrow" style="margin-top:12px">Field guide · EU VAT One Stop Shop</div>
+    <h1>Selling to the EU from outside?<br>Register once. File one VAT return.</h1>
+    <p class="lead">
+      The EU One Stop Shop (OSS) lets a seller declare and pay VAT through one Member State portal, at the customer's country rate. Three schemes: the <b>Union</b> scheme for goods already in the EU, the <b>Import</b> scheme (IOSS) for goods imported in consignments up to €150, and the <b>Non-Union</b> scheme for services. Since 1 July 2021 all three are optional — and one registration covers every EU sale that falls under the scheme you choose.
+    </p>
+    <div class="meta">
+      <span>✓ Checked 2026-12-19 · European Commission VAT One Stop Shop · Your Europe · Guide to the VAT OSS (rev. 1 Jan 2027)</span>
+      <span>✓ Union &amp; Non-Union: quarterly returns · Import scheme (IOSS): monthly returns · due end of the month following the period</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="f10bar">
+      <p><b>Free before you pay.</b> Take the first ten lines of your order export and of your payout or deposit
+        export — header row included, names, emails and addresses deleted — and email them. One page comes back:
+        which rows do not match, by how much, and the likely reason. One audit per business, usually within one
+        business day.</p>
+      <div class="f10bar-b">
+        <a class="btn p" href="../../en.html#free10" data-goatcounter-click="guide-en-osseu/free10-top" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+        <a class="btn s" href="../../en.html#pricing" data-goatcounter-click="guide-en-osseu/pricing-top" data-goatcounter-title="Workbooks — $9 / $19 / $24">Workbooks — $9 / $19 / $24</a>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>The short version</b>
+      ① <strong>Three schemes, one registration.</strong> Non-Union (services to EU consumers by a business outside the EU), Union (intra-Community distance sales of goods; certain services; domestic sales by deemed suppliers) and Import / IOSS (distance sales of goods imported from outside the EU in consignments up to €150).<br>
+      ② <strong>The €10,000 threshold is narrow.</strong> It covers only intra-Community distance sales of goods (plus TBE services) dispatched from the Member State where the seller is established, and only where the seller is established in one Member State. It does <strong>not</strong> apply to sellers established outside the EU, to imported goods (IOSS), or to services other than TBE.<br>
+      ③ <strong>Pick one Member State of identification and file there.</strong> Union and Non-Union returns are quarterly; IOSS returns are monthly. All are due by the end of the month following the period — a nil return is still required. Keep records for 10 years.
+    </div>
+
+    <h2 id="toc" style="margin-top:26px">Contents</h2>
+    <ul class="toc">
+      <li><a href="#scheme">1. Pick your scheme</a></li>
+      <li><a href="#threshold">2. The €10,000 threshold</a></li>
+      <li><a href="#register">3. Register once — and the intermediary rule</a></li>
+      <li><a href="#returns">4. Return calendar and records</a></li>
+      <li><a href="#deemed">5. Marketplaces as deemed supplier</a></li>
+      <li><a href="#faq">Questions</a></li>
+      <li><a href="#source">Sources</a></li>
+    </ul>
+
+    <div class="fig" role="img" aria-label="EU VAT OSS in four numbers: started 1 July 2021, €10,000 EU-wide threshold, €150 IOSS consignment cap, keep records 10 years">
+      <div class="fh"><span class="fn">Figure 1</span> EU VAT OSS in 4 numbers</div>
+    <div class="vgrid v4">
+      <div class="vcard"><span class="badge">① OSS start</span><div class="vv">1 Jul 2021</div><div class="vs">three schemes: Non-Union · Union · Import (IOSS)</div></div>
+      <div class="vcard ok"><span class="badge">② EU-wide threshold</span><div class="vv">€10,000</div><div class="vs">intra-Community distance sales from the Member State where you are established</div></div>
+      <div class="vcard"><span class="badge">③ IOSS cap</span><div class="vv">€150</div><div class="vs">per consignment, imported from a third country — excise goods excluded</div></div>
+      <div class="vcard"><span class="badge">④ keep records</span><div class="vv">10 years</div><div class="vs">from the end of the year of the transaction — available electronically on request</div></div>
+    </div>
+      <p class="cap">Checked 2026-12-19 · European Commission VAT One Stop Shop</p>
+    </div>
+
+    <h2 id="scheme">1. Pick your scheme</h2>
+    <p>
+      Where the goods are stocked decides the scheme. Goods already inside the EU (3PL, EU warehouse) →
+      <strong>Union OSS</strong>. Goods shipped from outside the EU, consignment ≤ €150 → <strong>IOSS</strong>.
+      Services → <strong>Non-Union OSS</strong> (non-EU sellers) or Union OSS (EU sellers).
+    </p>
+
+    <div class="fig" role="img" aria-label="Comparison of the three EU VAT OSS schemes: Non-Union for services by non-EU businesses, Union for intra-EU distance sales of goods, Import IOSS for imported consignments up to €150">
+      <div class="fh"><span class="fn">Figure 2</span> Which OSS scheme fits?</div>
+    <div class="tablewrap">
+      <table class="osst">
+        <thead><tr><th></th><th>Non-Union scheme</th><th>Union scheme</th><th>Import scheme (IOSS)</th></tr></thead>
+        <tbody>
+          <tr><td><b>Who can register</b></td><td>a business outside the EU</td><td>EU businesses; non-EU businesses (goods only); deemed suppliers</td><td>EU businesses; non-EU <b>through an EU intermediary</b></td></tr>
+          <tr><td><b>What is covered</b></td><td>services to EU consumers</td><td>intra-EU distance sales of goods; some services; deemed-supplier domestic sales</td><td>imported goods ≤ €150 per consignment (no excise goods)</td></tr>
+          <tr><td><b>Register in</b></td><td>any Member State</td><td>where you are established or have a fixed establishment; non-EU: where dispatch begins</td><td>where you or your intermediary are established</td></tr>
+          <tr><td><b>Return</b></td><td>quarterly</td><td>quarterly</td><td>monthly</td></tr>
+        </tbody>
+      </table>
+    </div>
+      <p class="cap">The schemes are optional. Once you opt in, declare all supplies that fall under that scheme in every Member State through one OSS return.</p>
+    </div>
+
+    <h2 id="threshold">2. The €10,000 threshold</h2>
+    <p>
+      An EU-wide <strong>€10,000</strong> threshold replaced the old country thresholds. Below it, cross-border TBE
+      services and intra-Community distance sales of goods may stay subject to VAT in the Member State where you are
+      established. The value is the total of both, exclusive of VAT, in the current and the preceding calendar year.
+    </p>
+    <p>
+      Four limits matter: (1) you must be established in <strong>only one</strong> Member State and dispatch the goods
+      from that State; (2) it does not apply to sellers established outside the EU; (3) it does not apply to imported
+      goods (IOSS), to services other than TBE services, or to goods dispatched from a stock in another Member State;
+      and (4) a supplier established in more than one Member State cannot use it. Once you exceed the threshold, the
+      general rule applies — the VAT rate of the destination Member State. You can also opt to apply the general rule
+      below the threshold.
+    </p>
+
+    <div class="fig" role="img" aria-label="The €10,000 threshold applies to intra-EU distance sales of goods dispatched from the Member State where the seller is established; it does not apply to non-EU sellers, imported goods or goods from stock in another Member State">
+      <div class="fh"><span class="fn">Figure 3</span> €10,000 — applies / does not apply</div>
+    <div class="vgrid v2">
+      <div class="vcard ok"><span class="badge">Applies to</span><div class="vv" style="font-size:16px">intra-EU distance sales + TBE services</div><div class="vs">goods dispatched from the Member State where you are established · services to consumers in other Member States · supplier established in only one Member State · total ≤ €10,000 (excl. VAT) in the current and preceding calendar year</div></div>
+      <div class="vcard bad"><span class="badge">Does not apply to</span><div class="vv" style="font-size:16px">non-EU sellers · IOSS · other services</div><div class="vs">sellers established outside the EU · distance sales of imported goods (IOSS) · services other than TBE · goods dispatched from a stock in another Member State · a supplier established in more than one Member State · domestic supplies by a deemed supplier</div></div>
+    </div>
+    </div>
+
+    <h2 id="register">3. Register once — and the intermediary rule</h2>
+    <p>
+      You register in <strong>one</strong> Member State — the Member State of identification — through its electronic
+      portal. A non-EU seller using the Union scheme registers in the Member State where the dispatch or transport of
+      the goods begins. A non-EU seller using <strong>IOSS must appoint an intermediary established in the EU</strong>,
+      unless it is established in a third country with which the EU has a VAT mutual-assistance agreement and ships
+      only from there (Norway is the Commission's example).
+    </p>
+
+    <div class="fig" role="img" aria-label="An EU-established seller registers for IOSS directly; a non-EU seller appoints an EU-established intermediary who registers and gets an IM number for the seller">
+      <div class="fh"><span class="fn">Figure 4</span> Non-EU seller — how IOSS registration works</div>
+    <div class="vgrid v2">
+      <div class="vcard ok"><span class="badge">EU-established seller</span><div class="vv" style="font-size:16px">Register directly</div><div class="vs">Register for IOSS in the Member State where you are established — you get your own IOSS number.</div></div>
+      <div class="vcard"><span class="badge">Non-EU seller</span><div class="vv" style="font-size:16px">Appoint an EU intermediary →</div><div class="vs">The intermediary registers first (IN number), then registers each seller it represents — each gets an IOSS identification number (IM number).</div></div>
+    </div>
+    <ul class="chips">
+      <li>Exception: third country with a VAT mutual-assistance agreement, shipping only from there (e.g. Norway) → no intermediary</li>
+    </ul>
+    </div>
+
+    <h2 id="returns">4. Return calendar and records</h2>
+    <p>
+      One OSS return covers all supplies under that scheme in all Member States — list each Member State of
+      consumption and the VAT due. Union and Non-Union are <strong>quarterly</strong>; IOSS is <strong>monthly</strong>.
+      Submit by the end of the month following the period, even when there is no supply (nil return). The deadline does
+      not move if it falls on a weekend or public holiday. Keep records for <strong>10 years</strong> from the end of
+      the year of the transaction and make them available electronically on request; missing a record request within
+      one month of a reminder can lead to exclusion from the scheme.
+    </p>
+
+    <div class="fig" role="img" aria-label="OSS return deadlines: quarterly for Union and Non-Union schemes, due 30 April, 31 July, 31 October and 31 January; IOSS monthly, due by the end of the following month; nil returns required">
+      <div class="fh"><span class="fn">Figure 5</span> OSS return calendar — quarterly, or monthly for IOSS</div>
+    <div class="vgrid v4">
+      <div class="vcard"><span class="badge">Q1 · Jan–Mar</span><div class="vv">30 Apr</div><div class="vs">Union &amp; Non-Union quarterly return</div></div>
+      <div class="vcard"><span class="badge">Q2 · Apr–Jun</span><div class="vv">31 Jul</div><div class="vs">Union &amp; Non-Union quarterly return</div></div>
+      <div class="vcard"><span class="badge">Q3 · Jul–Sep</span><div class="vv">31 Oct</div><div class="vs">Union &amp; Non-Union quarterly return</div></div>
+      <div class="vcard"><span class="badge">Q4 · Oct–Dec</span><div class="vv">31 Jan</div><div class="vs">due 31 January of the following year</div></div>
+    </div>
+    <ul class="chips">
+      <li>IOSS: each calendar month → due by the end of the following month</li>
+      <li>Nil return still required</li>
+      <li>Records 10 years</li>
+      <li>No move for weekends or public holidays</li>
+    </ul>
+    </div>
+
+    <h2 id="deemed">5. Marketplaces as deemed supplier</h2>
+    <p>
+      An online marketplace can be a <strong>deemed supplier</strong> for VAT: for certain sales — goods imported in
+      consignments up to €150 sold through the platform, or sales by non-EU sellers through the platform — it is
+      treated as having received and supplied the goods itself and collects and pays the VAT, using IOSS or the Union
+      OSS. Where the marketplace is the deemed supplier, you do not also declare that same sale in your own OSS return.
+    </p>
+
+    <div class="fig" role="img" aria-label="When a marketplace is deemed supplier it collects and pays VAT via IOSS or Union OSS; your own direct sales go on your own OSS return">
+      <div class="fh"><span class="fn">Figure 6</span> Marketplace as the deemed supplier — and you</div>
+    <div class="vgrid v2">
+      <div class="vcard ok"><span class="badge">Marketplace is the deemed supplier</span><div class="vv" style="font-size:16px">Collects and pays VAT</div><div class="vs">IOSS or Union OSS — for example goods imported in consignments up to €150 sold through the platform, or sales by non-EU sellers through the platform.</div></div>
+      <div class="vcard"><span class="badge">You</span><div class="vv" style="font-size:16px">Your own direct sales → your OSS return</div><div class="vs">If the marketplace is the deemed supplier, you do not also declare that same sale in your own OSS return.</div></div>
+    </div>
+    </div>
+
+    <div class="note" style="margin-top:16px">
+      <b>Customs duty is separate from VAT</b>
+      From 1 July 2026 a temporary €3 customs duty per item applies to distance-sale consignments up to €150 (until
+      1 July 2028), and a €2 Union handling fee per item applies from 1 November 2026 — whichever VAT scheme is used
+      (IOSS, special arrangements or standard import VAT). IOSS collects VAT, not duty. See the
+      <a href="landed-cost-duty-de-minimis-2026.html">landed cost guide</a> or run the
+      <a href="../../landed-cost.html">Landed Cost &amp; De Minimis Calculator</a>.
+    </div>
+
+    <div class="f10bar">
+      <p><b>Do it on ten rows first.</b> Before you set aside VAT for your next OSS return, pull the first ten lines of your order and payout exports — header included, names removed — and send them. One page comes back: which rows do not match, by how much, and the likely reason.</p>
+      <div class="f10bar-b">
+        <a class="btn p" href="../../en.html#free10" data-goatcounter-click="guide-en-osseu/free10-mid" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+        <a class="btn s" href="../../en.html#demo" data-goatcounter-click="guide-en-osseu/demo-mid" data-goatcounter-title="Try the reconciler in your browser">Or run the demo in your browser</a>
+      </div>
+    </div>
+
+    <div class="rgrid" style="margin-bottom:18px">
+      <a class="rcard" href="landed-cost-duty-de-minimis-2026.html" data-goatcounter-click="guide-en-osseu/landed-tools" data-goatcounter-title="Landed cost in 2026: duty, import VAT and de minimis"><div class="k">Related</div><div class="t">What lands at the border — duty and import VAT on parcels in 2026</div></a>
+      <a class="rcard" href="../../landed-cost.html" data-goatcounter-click="guide-en-osseu/calc-tools" data-goatcounter-title="Free calculator — landed cost 2026"><div class="k">Free calculator</div><div class="t">Landed Cost &amp; De Minimis Calculator 2026 — US, EU, UK, Korea</div></a>
+      <a class="rcard" href="us-sales-tax-nexus-marketplace-2026.html" data-goatcounter-click="guide-en-osseu/usnexus-tools" data-goatcounter-title="US sales tax nexus 2026 — economic thresholds and marketplace sales"><div class="k">Related · US tax</div><div class="t">US sales tax nexus 2026 — economic thresholds and marketplace sales</div></a>
+      <a class="rcard" href="../../en.html#free10" data-goatcounter-click="guide-en-osseu/free10-tools" data-goatcounter-title="Send 10 rows — free payout audit"><div class="k">Free first</div><div class="t">Send ten rows before you buy anything</div></a>
+    </div>
+
+    <div class="cta">
+      <div class="eyebrow">Two workbooks · Excel and Google Sheets</div>
+      <h3>If you would rather not build this in a blank sheet</h3>
+      <p>
+        VAT is one line in the margin. The <b>True Profit Calculator</b> ($9) answers what each product keeps after fees, ads, returns and shipping; the <b>Payout Reconciler</b> ($19) matches order exports to payouts and stamps the seven codes on every row for 500 orders. Both together are <b>$24</b>. One .xlsx plus a PDF quick start, no subscription, no account, and the file never leaves your machine. Not ready to buy? The ten-row audit is free — the same two exports, the first ten lines only.
+      </p>
+      <div class="btns">
+        <a class="btn p" href="../../en.html#pricing" data-goatcounter-click="guide-en-osseu/pricing-cta" data-goatcounter-title="See the three options — $9 / $19 / $24">See the three options</a>
+        <a class="btn s" href="../../en.html#free10" data-goatcounter-click="guide-en-osseu/free10-cta" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows instead — free</a>
+        <a class="btn s" href="../../en.html#demo" data-goatcounter-click="guide-en-osseu/demo-cta" data-goatcounter-title="Try the demo first">Try the demo first</a>
+        <a class="btn s" href="mailto:212000@naver.com?subject=Order%20-%20Payout%20Reconciler%20(%2419)" data-goatcounter-click="guide-en-osseu/mail" data-goatcounter-title="Order by email">Order by email</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        Checkout is not live yet: email us and we send the file plus an invoice, usually the same day. Digital
+        download — no refunds once downloaded; if a file will not open or a formula breaks, write to us and it gets
+        fixed or refunded.
+      </p>
+    </div>
+
+    <h2 id="faq">Questions</h2>
+    <details>
+      <summary>OSS vs IOSS — what is the difference?</summary>
+      <p>OSS is the umbrella. The Union scheme covers goods already in the EU (and certain services); IOSS is the import scheme for goods imported from outside the EU in consignments up to €150.</p>
+    </details>
+    <details>
+      <summary>Does the €10,000 threshold apply to me?</summary>
+      <p>Only if you are established in a single EU Member State and dispatch the goods from that State. It does not apply to non-EU-established sellers, imported goods (IOSS) or services other than TBE services.</p>
+    </details>
+    <details>
+      <summary>Can a non-EU seller use IOSS?</summary>
+      <p>Yes, through an EU-established intermediary — unless established in a third country with a VAT mutual-assistance agreement and shipping only from there (the Commission's example is Norway).</p>
+    </details>
+    <details>
+      <summary>Does IOSS cover the customs duty on my parcels?</summary>
+      <p>No. VAT and customs duty are separate. From 1 July 2026 a temporary €3 customs duty per item applies to distance-sale consignments up to €150 (until 1 July 2028), and a €2 Union handling fee per item applies from 1 November 2026, whatever VAT scheme is used. See the landed cost guide.</p>
+    </details>
+    <details>
+      <summary>What happens if I miss a record request?</summary>
+      <p>Records must be kept 10 years and provided electronically on request; failure to make them available within a month of a reminder is treated as persistent failure and can result in exclusion from the scheme.</p>
+    </details>
+    <details>
+      <summary>Is this tax advice?</summary>
+      <p>No. It is a summary of the European Commission's published guidance; confirm your scheme and registration with the Member State of identification or a VAT adviser.</p>
+    </details>
+
+    <h2 id="source">Sources</h2>
+    <ul class="small">
+      <li>European Commission — VAT One Stop Shop (home: three schemes; €10,000 threshold; deemed supplier; IOSS) <a href="https://vat-one-stop-shop.ec.europa.eu/index_en" rel="noopener">https://vat-one-stop-shop.ec.europa.eu/index_en</a> (checked 2026-12-19)</li>
+      <li>European Commission — The One Stop Shop (scope of the three schemes; registration in one Member State; optional; quarterly / monthly returns) <a href="https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en" rel="noopener">https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en</a> (checked 2026-12-19)</li>
+      <li>European Commission — Register to OSS (who can register; Member State of identification; non-EU intermediary; IN and IM numbers; Norway example) <a href="https://vat-one-stop-shop.ec.europa.eu/one-stop-shop/register-oss_en" rel="noopener">https://vat-one-stop-shop.ec.europa.eu/one-stop-shop/register-oss_en</a> (checked 2026-12-19)</li>
+      <li>European Commission — Declare and pay in OSS (quarterly / monthly periods; due end of the following month; nil returns; deadline not moved by weekends or holidays) <a href="https://vat-one-stop-shop.ec.europa.eu/one-stop-shop/declare-and-pay-oss_en" rel="noopener">https://vat-one-stop-shop.ec.europa.eu/one-stop-shop/declare-and-pay-oss_en</a> (checked 2026-12-19)</li>
+      <li>European Commission — Record Keeping and Audits in OSS (records 10 years from the end of the year; electronic on request; exclusion after a reminder) <a href="https://vat-one-stop-shop.ec.europa.eu/one-stop-shop/record-keeping-and-audits-oss_en" rel="noopener">https://vat-one-stop-shop.ec.europa.eu/one-stop-shop/record-keeping-and-audits-oss_en</a> (checked 2026-12-19)</li>
+      <li>Your Europe — EU VAT One Stop Shop (OSS) <a href="https://europa.eu/youreurope/business/finance-and-tax/vat/one-stop-shop/index_en.htm" rel="noopener">https://europa.eu/youreurope/business/finance-and-tax/vat/one-stop-shop/index_en.htm</a> (last checked 13/05/2026; opened 2026-12-19)</li>
+      <li>European Commission — Guide to the VAT One Stop Shop (revised for ViDA changes entering into force on 1 January 2027) <a href="https://vat-one-stop-shop.ec.europa.eu/document/download/55f4ec9d-83e6-4942-9e8d-11d44c243087_en?filename=OSS%2BGuidelines_revised_1Jan2027_0.pdf" rel="noopener">PDF</a> (checked 2026-12-19)</li>
+      <li>Council Implementing Regulation (EU) No 282/2011 — record-keeping (Article 63c) <a href="https://eur-lex.europa.eu/eli/reg_impl/2011/282/oj/eng" rel="noopener">https://eur-lex.europa.eu/eli/reg_impl/2011/282/oj/eng</a> (checked 2026-12-19)</li>
+      <li>Council Directive 2006/112/EC — VAT Directive (OSS provisions) <a href="https://eur-lex.europa.eu/eli/dir/2006/112/oj/eng" rel="noopener">https://eur-lex.europa.eu/eli/dir/2006/112/oj/eng</a> (checked 2026-12-19)</li>
+      <li>Council Regulation (EU) 2026/382 of 11 February 2026 — elimination of the €150 customs duty relief; temporary €3 duty per item from 1 July 2026 <a href="https://eur-lex.europa.eu/eli/reg/2026/382/oj/eng" rel="noopener">https://eur-lex.europa.eu/eli/reg/2026/382/oj/eng</a> (checked 2026-12-19)</li>
+      <li>European Commission — EUR 3 Customs duty — VAT guidelines (16 June 2026) <a href="https://vat-one-stop-shop.ec.europa.eu/eur-3-customs-duty-vat-guidelines-2026-06-16_en" rel="noopener">https://vat-one-stop-shop.ec.europa.eu/eur-3-customs-duty-vat-guidelines-2026-06-16_en</a> · EC Taxation and Customs — temporary flat fee guidance (8 June 2026) <a href="https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en" rel="noopener">https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en</a> (checked 2026-12-19)</li>
+      <li>Council of the EU — EU action on the influx of small parcels (€2 handling fee per item from 1 November 2026; €3 transitional duty since 1 July 2026) <a href="https://www.consilium.europa.eu/en/policies/eu-action-influx-of-small-parcels/" rel="noopener">https://www.consilium.europa.eu/en/policies/eu-action-influx-of-small-parcels/</a> (checked 2026-12-19)</li>
+    </ul>
+    <p class="small">
+      Rules are as checked on 2026-12-19 from the European Commission's VAT One Stop Shop pages (register, declare and pay, record keeping), Your Europe's EU VAT OSS page and the Commission's Guide to the VAT One Stop Shop (revised for ViDA changes entering into force on 1 January 2027). The schemes are optional; this page does not cover customs duty (see the landed cost guide). Every example is fictional. This is not tax advice — confirm your registration with the Member State of identification or a VAT adviser.
+    </p>
+
+    <div class="related">
+      <div class="h">More guides</div>
+      <div class="rgrid">
+        <a class="rcard" href="landed-cost-duty-de-minimis-2026.html" data-goatcounter-click="guide-en-osseu/landed-rcard" data-goatcounter-title="Landed cost in 2026: duty, import VAT and de minimis"><div class="k">Related · Landed cost</div><div class="t">Landed cost in 2026: duty, import VAT and what happened to de minimis</div></a>
+        <a class="rcard" href="us-sales-tax-nexus-marketplace-2026.html" data-goatcounter-click="guide-en-osseu/usnexus-rcard" data-goatcounter-title="US sales tax nexus 2026"><div class="k">Related · US tax</div><div class="t">US sales tax nexus 2026 — economic thresholds and marketplace sales</div></a>
+        <a class="rcard" href="../../landed-cost.html" data-goatcounter-click="guide-en-osseu/calc-rcard" data-goatcounter-title="Free calculator — landed cost 2026"><div class="k">Free calculator</div><div class="t">Landed Cost &amp; De Minimis Calculator 2026 — US, EU, UK, Korea</div></a>
+        <a class="rcard" href="../../en.html#free10" data-goatcounter-click="guide-en-osseu/free10-rcard" data-goatcounter-title="Free 10-row payout audit"><div class="k">Free first</div><div class="t">Send ten rows before you buy anything</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>no-office-work</span>
+      <span>Wooa · Business Registration No. 738-05-03771</span>
+      <span>Contact <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+      <span>Mail-order sales report exempt (simplified tax payer)</span>
+      <span>Address 서울특별시 영등포구 도신로29길 28 103동 2201호 (영등포동, 영등포푸르지오)</span>
+      <span>Phone <a href="tel:+821079328656">010-7932-8656</a></span>
+    </div>
+    <div class="demo-note">
+      <b>About the numbers on this page</b> — VAT rules and OSS guidance are the European Commission's published pages checked on 2026-12-19 and may change (the OSS guide was revised for ViDA changes in force from 1 January 2027); customs duty and the Union handling fee are covered in the landed cost guide. Every example is fictional; this is not tax advice.
+    </div>
+  
+    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+  
+    <p style="font-size:12px;opacity:.75;margin-top:14px">Visit counting — page views only, counted anonymously without cookies (GoatCounter). Nothing that identifies a visitor is stored.</p>
+  </div>
+</footer>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

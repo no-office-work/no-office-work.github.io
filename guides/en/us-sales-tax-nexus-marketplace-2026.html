@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>US sales tax nexus 2026 — economic thresholds and marketplace sales</title>
+<meta name="description" content="When an online seller must collect US sales tax without physical presence: the 2026 economic nexus thresholds, marketplace facilitator rules and a 5-step state-by-state check.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/en/us-sales-tax-nexus-marketplace-2026.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="no-office-work">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="US sales tax nexus 2026 — the $100,000 line is not the same in every state">
+<meta property="og:description" content="Wayfair ended physical presence. Now thresholds decide. California and Texas $500,000, New York $500,000 + 100 sales, Washington $100,000 — and marketplace sales can count toward your own.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/en/us-sales-tax-nexus-marketplace-2026.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="US sales tax nexus 2026 — thresholds and marketplace sales">
+<meta name="twitter:description" content="Wayfair ended physical presence. California and Texas $500,000, New York $500,000 + 100 sales, Washington $100,000 — and marketplace sales can count toward your own.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="../guide.css">
+<style>
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","DejaVu Sans",sans-serif;word-break:normal}
+pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono",monospace}
+pre code{background:none!important;border:0!important;padding:0!important;color:inherit!important}
+.tag.v{background:#221830;color:#c084fc;border-color:#4a2f63}
+.tag.t{background:#102522;color:#5eead4;border-color:#2a5b52}
+.key{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
+  padding:2px 7px;border-radius:6px;border:1px solid var(--line2,#2f3843);background:#1a2129;color:#d5dbe2;white-space:nowrap}
+/* Free 10-row audit — conversion banner */
+.f10bar{border:1px solid rgba(74,222,128,.28);background:linear-gradient(120deg,rgba(74,222,128,.10),#141a20);border-radius:12px;padding:14px 16px;margin:18px 0 22px}
+.f10bar p{font-size:13.5px;line-height:1.65;color:#c8e7d3;margin:0 0 11px}
+.f10bar p:last-child{margin-bottom:0}
+.f10bar b{font-weight:800;color:#eaf7ef}
+.f10bar-b{display:flex;gap:8px;flex-wrap:wrap}
+.f10bar .btn{padding:10px 15px;font-size:13px}
+@media(max-width:560px){.f10bar-b .btn{flex:1 1 100%;justify-content:center}.cta .btns .btn{flex:1 1 100%;justify-content:center}}
+/* 400px 이하: 내비 CTA 와 숫자 열이 화면을 넘지 않게 (2026-12-15) */
+@media screen and (max-width:400px){
+  .navin{padding:11px 12px;gap:10px}
+  .logo{font-size:14px}
+  .navcta{padding:7px 10px;font-size:12px}
+  .tablewrap td.num,.tablewrap th.num{white-space:normal}
+}
+/* 340px 이하(구형 소형 화면): 3열 표를 고정 배치로 접어 가로스크롤을 없앤다 */
+@media screen and (max-width:340px){
+  .tablewrap table{font-size:11px;table-layout:fixed}
+  .tablewrap th,.tablewrap td{padding:6px 5px;overflow-wrap:anywhere;word-break:break-word}
+  .key{font-size:10px;padding:1px 4px;white-space:normal}
+}
+@media print{.tag.v,.tag.t{background:#fff!important;color:#0b1220!important;border-color:#cfd8e3!important}.f10bar{background:#fff!important;border-color:#cdeee9!important}.f10bar p,.f10bar b{color:#134e4a!important}.key{background:#fff;color:#0b1220;border-color:#cfd8e3}}
+/* 2026-12-18 신규 EN 가이드 — 360px에서도 표 안 가로스크롤 0 */
+@media screen and (max-width:380px){
+  .tablewrap table{table-layout:fixed}
+  .tablewrap th,.tablewrap td{overflow-wrap:anywhere;word-break:break-word}
+}
+
+/* 제목 줄바꿈을 고르게 — 390px에서 마지막 줄에 한 단어만 남는 것을 막는다 */
+header.hero h1{text-wrap:balance}
+br.m{display:none}
+@media(max-width:640px){br.m{display:inline}}
+/* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
+/* 표 머리글이 글자 중간에서 끊기지 않게 */
+table th{word-break:keep-all}
+pre{white-space:pre-wrap;word-break:break-word}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 2026-12-19 EN short guides — visual blocks */
+.stepsx.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.stepsx.s1{grid-template-columns:1fr}
+@media(max-width:760px){.stepsx.s5{grid-template-columns:1fr}}
+.fig .cap{margin-top:10px}
+.bar{height:8px;border-radius:999px;background:rgba(74,222,128,.55);margin-top:8px;max-width:100%}
+.bar.b2{background:rgba(230,191,114,.7)}
+.bar.b3{background:rgba(120,160,255,.6)}
+.mock{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:12px 14px}
+.mock .mh{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;margin-bottom:4px}
+.mock .mrow{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--ink2)}
+.mock .mrow:first-of-type{border-top:0}
+.mock .mrow b{color:var(--ink)}
+.mock .mno{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800}
+@media screen{.mock{background:var(--card);border-color:var(--line)}}
+@media print{.mock{background:#fff!important;border-color:#cfd8e3!important}}
+/* Guide 3: 4-column OSS scheme table fits 390px without horizontal scroll */
+.tablewrap table.osst{table-layout:fixed;width:100%}
+.tablewrap table.osst th:nth-child(1),.tablewrap table.osst td:nth-child(1){width:21%}
+.tablewrap table.osst th:nth-child(2),.tablewrap table.osst td:nth-child(2){width:24%}
+.tablewrap table.osst th:nth-child(3),.tablewrap table.osst td:nth-child(3){width:27%}
+.tablewrap table.osst th:nth-child(4),.tablewrap table.osst td:nth-child(4){width:28%}
+.tablewrap table.osst th,.tablewrap table.osst td{word-break:normal;overflow-wrap:break-word}
+@media screen and (max-width:680px){
+  .tablewrap table.osst{font-size:10.9px}
+  .tablewrap table.osst th,.tablewrap table.osst td{padding:6px 5px}
+}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "US sales tax nexus 2026 — economic thresholds and marketplace sales",
+      "description": "When an online seller must collect US sales tax without physical presence: the 2026 economic nexus thresholds, marketplace facilitator rules, and a 5-step state-by-state check.",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "en-US",
+      "author": {
+        "@type": "Organization",
+        "name": "no-office-work",
+        "url": "https://no-office-work.github.io/en.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "no-office-work",
+        "url": "https://no-office-work.github.io/en.html"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/en/us-sales-tax-nexus-marketplace-2026.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need to register if I only sell on Amazon, eBay or Etsy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If the marketplace is a facilitator that collects in that state and you have no physical presence, often no — for example, Texas does not require a permit from a seller who only sells through a marketplace provider that certifies it collects. If you also sell on your own site, have inventory or an office there, or the state counts marketplace sales toward your threshold, check the state."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does FBA inventory create nexus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In some states. Washington DOR lists a stock of inventory held in the state — including inventory held by a marketplace facilitator — as physical presence. Texas does not require a sales-tax permit below $500,000 when the only Texas presence is inventory held at a marketplace provider's facility that certifies it collects (franchise tax can still apply). Treat it as a question for the state, not a rule for all 50."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which rate do I charge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a remote sale, most states source the sale to the delivery address — state plus local rate. Some states offer remote sellers a single local rate instead (Texas: 1.75%). Check the state's rate lookup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What changed for 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Illinois removed its 200-transaction threshold on 1 January 2026; Kentucky on 1 August 2026; Utah on 1 July 2025; Alaska's local remote-seller commission on 1 January 2025; Washington in 2019. The dollar thresholds did not change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this tax advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is an operational summary of published state guidance; confirm registration and tax with the state or a tax professional."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "English guides",
+      "item": "https://no-office-work.github.io/guides/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "US sales tax nexus 2026",
+      "item": "https://no-office-work.github.io/guides/en/us-sales-tax-nexus-marketplace-2026.html"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="../../en.html"><span class="sq">n</span> no-office-work</a>
+    <div class="navlinks">
+      <a href="../../en.html#how">How it works</a>
+      <a href="../../en.html#demo">Try it</a>
+      <a href="../../en.html#free10" data-goatcounter-click="guide-en-usnexus/free10-nav" data-goatcounter-title="Free 10-row payout audit">Free audit</a>
+      <a href="../../en.html#pricing" data-goatcounter-click="guide-en-usnexus/pricing-nav" data-goatcounter-title="Pricing — $9 / $19 / $24">Pricing</a>
+      <a href="./" class="on">Guides</a>
+    </div>
+    <a class="navcta" href="../../en.html#free10" data-goatcounter-click="guide-en-usnexus/free10-navcta" data-goatcounter-title="Free 10-row payout audit">Free 10-row audit</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="../../en.html">Home</a><span>›</span><a href="./">Guides</a><span>›</span>US sales tax nexus 2026</div>
+    <div class="eyebrow" style="margin-top:12px">Field guide · US sales tax nexus</div>
+    <h1>Do you have to collect US sales tax?<br>The $100,000 line is not the same in every state.</h1>
+    <p class="lead">
+      After <i>South Dakota v. Wayfair</i> (2018), a US state can require a seller with no office and no staff there to collect its sales tax — once sales into that state cross an economic threshold. Most states sit near $100,000 or 200 transactions; California and Texas are $500,000. New York needs both $500,000 and 100 sales. And the marketplace that collects for you may still count its sales toward your own threshold.
+    </p>
+    <div class="meta">
+      <span>✓ Checked 2026-12-19 · US states · Streamlined Sales Tax, state revenue departments, US Supreme Court</span>
+      <span>✓ Wayfair (2018) ended the physical-presence rule · thresholds and marketplace rules change by state · about 3 minutes</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="f10bar">
+      <p><b>Free before you pay.</b> Take the first ten lines of your order export and of your payout or deposit
+        export — header row included, names, emails and addresses deleted — and email them. One page comes back:
+        which rows do not match, by how much, and the likely reason. One audit per business, usually within one
+        business day.</p>
+      <div class="f10bar-b">
+        <a class="btn p" href="../../en.html#free10" data-goatcounter-click="guide-en-usnexus/free10-top" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+        <a class="btn s" href="../../en.html#pricing" data-goatcounter-click="guide-en-usnexus/pricing-top" data-goatcounter-title="Workbooks — $9 / $19 / $24">Workbooks — $9 / $19 / $24</a>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>The short version</b>
+      ① <strong>Wayfair (2018) ended the physical-presence rule.</strong> A state can now require an out-of-state seller to collect its sales tax once sales into that state pass an economic threshold — no office needed. Physical presence (office, staff, inventory) can still create nexus regardless of amount.<br>
+      ② <strong>There is no single threshold.</strong> Most states use $100,000 or 200 transactions; California and Texas use $500,000; New York uses more than $500,000 <em>and</em> more than 100 sales in four quarters; Alabama $250,000 of retail sales. Illinois, Kentucky, Utah and Alaska repealed the 200-transaction route in 2025–2026. Check <em>what</em> the state counts — gross sales, retail sales or taxable sales.<br>
+      ③ <strong>The marketplace collects on sales it facilitates — but check your own threshold.</strong> Your direct sales still need a registration once you cross. In New York, Texas, Washington, California, Iowa, Kansas, Kentucky, Michigan and Minnesota marketplace sales count toward your threshold; in some states (Arkansas, Georgia, Indiana) they do not.
+    </div>
+
+    <h2 id="toc" style="margin-top:26px">Contents</h2>
+    <ul class="toc">
+      <li><a href="#wayfair">1. What Wayfair changed</a></li>
+      <li><a href="#thresholds">2. Thresholds are not uniform</a></li>
+      <li><a href="#counts">3. Gross vs retail vs taxable</a></li>
+      <li><a href="#marketplace">4. Do marketplace sales count?</a></li>
+      <li><a href="#fba">5. Does FBA inventory count?</a></li>
+      <li><a href="#check">6. Five-step check</a></li>
+      <li><a href="#faq">Questions</a></li>
+      <li><a href="#source">Sources</a></li>
+    </ul>
+
+    <div class="fig" role="img" aria-label="US sales tax economic nexus thresholds: $100,000 in most states, $500,000 in California and Texas, more than $500,000 plus more than 100 sales in New York, $250,000 direct retail sales in Alabama">
+      <div class="fh"><span class="fn">Figure 1</span> The 4 numbers that decide US sales tax nexus</div>
+    <div class="vgrid v4">
+      <div class="vcard"><span class="badge">① most states</span><div class="vv">$100,000</div><div class="vs">Washington · Minnesota · Georgia … many states also have a 200-transaction route</div></div>
+      <div class="vcard ok"><span class="badge">② California · Texas</span><div class="vv">$500,000</div><div class="vs">CA combined sales · TX total Texas revenue, preceding 12 months</div></div>
+      <div class="vcard bad"><span class="badge">③ New York</span><div class="vv">&gt;$500,000 + &gt;100</div><div class="vs">both tests, preceding four sales-tax quarters</div></div>
+      <div class="vcard"><span class="badge">④ Alabama</span><div class="vv">$250,000</div><div class="vs">prior calendar year · direct retail sales · no transaction test</div></div>
+    </div>
+      <p class="cap">Thresholds checked 2026-12-19 · confirm with each state</p>
+    </div>
+
+    <h2 id="wayfair">1. What Wayfair changed</h2>
+    <p>
+      The 2018 Supreme Court decision <em>South Dakota v. Wayfair</em> overruled the old rule that a state could not
+      require a remote seller to collect its sales tax unless the seller had a physical presence there. The Court
+      upheld South Dakota's law covering sellers with more than $100,000 of sales or 200 or more transactions into
+      the state.
+    </p>
+    <p>
+      Physical presence still matters. An office, an employee, or <strong>inventory stored in the state — including
+      stock held by a marketplace facilitator</strong> — creates physical-presence nexus before any threshold is
+      reached in some states (Washington DOR). Check the state's own list — the rules differ (see section 5).
+    </p>
+
+    <div class="fig" role="img" aria-label="Timeline: 21 June 2018 South Dakota v Wayfair, then state economic nexus laws, checked 19 December 2026">
+      <div class="fh"><span class="fn">Figure 2</span> From Wayfair to 2026 — the three dates that matter</div>
+    <div class="stepsx s3">
+      <div class="stepx"><span class="no">1</span><b>21 June 2018</b>South Dakota v. Wayfair (585 U.S. 162) — the physical-presence rule is overruled.</div>
+      <div class="stepx"><span class="no">2</span><b>2018 onward</b>States enact economic-nexus laws — thresholds and lookback periods differ by state.</div>
+      <div class="stepx"><span class="no">3</span><b>19 December 2026</b>This guide's check date — re-check the state page before you register.</div>
+    </div>
+    </div>
+
+    <h2 id="thresholds">2. Thresholds are not uniform</h2>
+    <p>
+      These six states show why one national number is wrong. Each state counts its threshold differently and looks
+      back over a different period. Several states have also dropped the 200-transaction route: <b>Illinois</b>
+      (1 January 2026), <b>Kentucky</b> (1 August 2026), <b>Utah</b> (1 July 2025) and Alaska's local remote-seller
+      commission (1 January 2025); Washington has had no transaction test since 2019.
+    </p>
+
+    <div class="fig" role="img" aria-label="State sales tax nexus thresholds: California $500,000, Texas $500,000, New York $500,000 and 100 sales, Washington $100,000, Alabama $250,000, Florida $100,000">
+      <div class="fh"><span class="fn">Figure 3</span> Six states, six different rules</div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>State</th><th>Threshold</th><th>Lookback</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><b>California</b></td><td><b>$500,000</b> combined sales of tangible personal property (seller + related persons)</td><td>preceding or current calendar year</td><td>gross — includes sales for resale; foreign sellers included; marketplace sales included (R&amp;TC 6044); inventory in CA is physical presence</td></tr>
+          <tr><td><b>Texas</b></td><td><b>$500,000</b> total Texas revenue</td><td>preceding 12 calendar months</td><td>taxable + nontaxable sales of TPP and services, including resale and exempt sales, plus separately stated handling, transport and installation fees; marketplace sales included (since 2020-04-01)</td></tr>
+          <tr><td><b>New York</b></td><td><b>more than $500,000 and more than 100 sales</b></td><td>preceding four sales-tax quarters</td><td>both tests required; gross receipts and sales include taxable, exempt and resale sales; marketplace sales included</td></tr>
+          <tr><td><b>Washington</b></td><td><b>more than $100,000</b> combined gross receipts</td><td>current or prior calendar year</td><td>all Washington income (retailing, wholesaling, services); marketplace sales included; no transaction test</td></tr>
+          <tr><td><b>Alabama</b></td><td><b>more than $250,000</b> retail sales</td><td>prior calendar year</td><td>direct sales only, taxable or not; resale excluded; marketplace sales excluded when the facilitator collects; no transaction test</td></tr>
+          <tr><td><b>Florida</b></td><td><b>more than $100,000</b> taxable remote sales of TPP</td><td>previous calendar year</td><td>no transaction test; marketplace sales excluded when the facilitator collects</td></tr>
+        </tbody>
+      </table>
+    </div>
+      <p class="cap">Official pages: CDTFA · Texas Comptroller · NY Tax Department · WA DOR · Alabama DOR · Florida DOR — links under Sources.</p>
+    </div>
+
+    <h2 id="counts">3. Gross vs retail vs taxable — the same $400,000 can be three numbers</h2>
+    <p>
+      Streamlined Sales Tax gives one example: a seller has $400,000 of sales into a state. If the threshold counts
+      <strong>gross sales</strong>, $400,000 counts. If it counts <strong>retail sales</strong> (excludes sales for
+      resale), $180,000 counts. If it counts <strong>taxable sales</strong>, only $95,000 counts.
+    </p>
+
+    <div class="fig" role="img" aria-label="The same $400,000 of sales is $400,000 gross sales, $180,000 retail sales and $95,000 taxable sales under Streamlined Sales Tax definitions">
+      <div class="fh"><span class="fn">Figure 4</span> The same $400,000 is three different numbers</div>
+    <div class="vgrid v3">
+      <div class="vcard"><span class="badge">Gross sales</span><div class="vv">$400,000</div><div class="vs">All sales into the state, including sales for resale and exempt sales.</div><div class="bar" style="width:100%"></div></div>
+      <div class="vcard"><span class="badge">Retail sales</span><div class="vv">$180,000</div><div class="vs">Excludes $220,000 of sales for resale; keeps exempt sales.</div><div class="bar b2" style="width:45%"></div></div>
+      <div class="vcard"><span class="badge">Taxable sales</span><div class="vv">$95,000</div><div class="vs">Also removes $75,000 exempt and $10,000 product-exempt sales.</div><div class="bar b3" style="width:24%"></div></div>
+    </div>
+      <p class="cap">Worked example: Streamlined Sales Tax — Remote Seller Threshold Terms ($220,000 resale · $75,000 exempt · $10,000 product exempt · $95,000 taxable).</p>
+    </div>
+
+    <p>
+      So a seller who looks safe on one definition can be over the line on another. Read the state's threshold
+      definition before you add up the numbers.
+    </p>
+
+    <h2 id="marketplace">4. Do marketplace sales count toward my own threshold?</h2>
+    <p>
+      It depends on the state. The marketplace facilitator must collect on sales it facilitates. A seller that
+      <strong>only</strong> sells through a collecting facilitator often does not need its own permit — Texas, for
+      example, does not require a permit if the provider certifies it collects; California does not require a
+      marketplace-only seller to register if every sale is through a registered facilitator. But Washington still
+      requires marketplace sellers with nexus to report B&amp;O tax.
+    </p>
+    <p>
+      What does <em>not</em> vary: your <strong>direct</strong> sales (your own website) need a registration once
+      you cross that state's threshold. And the state decides whether marketplace sales count toward the threshold.
+    </p>
+
+    <div class="fig" role="img" aria-label="States that count marketplace sales toward a seller&#x27;s own threshold include New York, Texas, Washington, California, Iowa, Kansas, Kentucky, Michigan and Minnesota; Arkansas, Georgia and Indiana do not">
+      <div class="fh"><span class="fn">Figure 5</span> Marketplace sales in your own threshold?</div>
+    <div class="vgrid v2">
+      <div class="vcard ok"><span class="badge">Count toward your threshold</span><div class="vv" style="font-size:16px">New York · Texas · Washington · California</div><div class="vs">Also Iowa · Kansas · Kentucky · Michigan · Minnesota. Texas has included marketplace sales in the $500,000 test since 1 April 2020.</div></div>
+      <div class="vcard bad"><span class="badge">Do not count</span><div class="vv" style="font-size:16px">Arkansas · Georgia · Indiana</div><div class="vs">Sales facilitated by a collecting marketplace do not move the seller's own threshold.</div></div>
+    </div>
+      <p class="cap">Examples: Streamlined Sales Tax Marketplace Sellers chart and state guidance. Rules change — check your state.</p>
+    </div>
+
+    <h2 id="fba">5. Does FBA inventory count?</h2>
+    <p>
+      In some states, yes. The Washington DOR lists <strong>keeping a stock of inventory in the state — including
+      inventory held by a marketplace facilitator</strong> — as physical presence, so registration is required
+      whatever your sales volume. Other states are narrower: Texas does not require a sales-tax permit below the
+      $500,000 safe harbour when the only Texas presence is inventory temporarily stored at a marketplace provider's
+      facility that has certified it collects for you (a franchise-tax responsibility can still apply). Check the
+      state before you ship stock into its warehouses.
+    </p>
+
+    <h2 id="check">6. The five-step check</h2>
+
+    <div class="fig" role="img" aria-label="Five steps: list states, add up sales by the state&#x27;s rule, test threshold or physical presence, register via SSTRS or state portal, file returns even in zero months">
+      <div class="fh"><span class="fn">Figure 6</span> The five-step check</div>
+    <div class="stepsx s5">
+      <div class="stepx"><span class="no">1</span><b>List states</b>Every state you ship to: direct, FBA, marketplace, 3PL.</div>
+      <div class="stepx"><span class="no">2</span><b>Add the sales</b>The state's lookback period and definition — gross, retail or taxable; marketplace sales where counted.</div>
+      <div class="stepx"><span class="no">3</span><b>Test the line</b>Above the threshold, or physical presence (office, staff, inventory)? You have nexus.</div>
+      <div class="stepx"><span class="no">4</span><b>Register</b>SSTRS for Streamlined member states, or the state's own portal.</div>
+      <div class="stepx"><span class="no">5</span><b>File and keep records</b>Returns even in zero-sales months (New York; SSTRS). Keep the calculation dated.</div>
+    </div>
+    </div>
+
+    <p class="small" style="margin-top:12px">
+      SSTRS registration is free and is not a tax-exemption number. Once you register through it you must collect,
+      file and remit in every state you select — and returns must be filed even if you have no sales in a state.
+      Keep a dated record of the calculation for each state.
+    </p>
+
+    <div class="f10bar">
+      <p><b>Do it on ten rows first.</b> Before you treat US sales tax as a line in your margin, pull the first ten lines of your order and payout exports — header included, names removed — and send them. One page comes back: which rows do not match, by how much, and the likely reason.</p>
+      <div class="f10bar-b">
+        <a class="btn p" href="../../en.html#free10" data-goatcounter-click="guide-en-usnexus/free10-mid" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+        <a class="btn s" href="../../en.html#demo" data-goatcounter-click="guide-en-usnexus/demo-mid" data-goatcounter-title="Try the reconciler in your browser">Or run the demo in your browser</a>
+      </div>
+    </div>
+
+    <div class="rgrid" style="margin-bottom:18px">
+      <a class="rcard" href="true-margin-roas-guide.html" data-goatcounter-click="guide-en-usnexus/margin-tools" data-goatcounter-title="True margin and break-even ROAS"><div class="k">Related</div><div class="t">Sales tax is one line in the true margin behind break-even ROAS</div></a>
+      <a class="rcard" href="eu-vat-oss-ioss-registration-2026.html" data-goatcounter-click="guide-en-usnexus/osseu-tools" data-goatcounter-title="EU VAT OSS &amp; IOSS 2026 — register once, file one return"><div class="k">Next · EU VAT</div><div class="t">The EU answer to VAT on cross-border sales — OSS and IOSS</div></a>
+      <a class="rcard" href="../../en.html#free10" data-goatcounter-click="guide-en-usnexus/free10-tools" data-goatcounter-title="Send 10 rows — free payout audit"><div class="k">Free first</div><div class="t">Send ten rows before you buy anything</div></a>
+    </div>
+
+    <div class="cta">
+      <div class="eyebrow">Two workbooks · Excel and Google Sheets</div>
+      <h3>If you would rather not build this in a blank sheet</h3>
+      <p>
+        Sales tax is one line in the margin. The <b>True Profit Calculator</b> ($9) answers what each product keeps after fees, ads, returns and shipping; the <b>Payout Reconciler</b> ($19) matches order exports to payouts and stamps the seven codes on every row for 500 orders. Both together are <b>$24</b>. One .xlsx plus a PDF quick start, no subscription, no account, and the file never leaves your machine. Not ready to buy? The ten-row audit is free — the same two exports, the first ten lines only.
+      </p>
+      <div class="btns">
+        <a class="btn p" href="../../en.html#pricing" data-goatcounter-click="guide-en-usnexus/pricing-cta" data-goatcounter-title="See the three options — $9 / $19 / $24">See the three options</a>
+        <a class="btn s" href="../../en.html#free10" data-goatcounter-click="guide-en-usnexus/free10-cta" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows instead — free</a>
+        <a class="btn s" href="../../en.html#demo" data-goatcounter-click="guide-en-usnexus/demo-cta" data-goatcounter-title="Try the demo first">Try the demo first</a>
+        <a class="btn s" href="mailto:212000@naver.com?subject=Order%20-%20Payout%20Reconciler%20(%2419)" data-goatcounter-click="guide-en-usnexus/mail" data-goatcounter-title="Order by email">Order by email</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        Checkout is not live yet: email us and we send the file plus an invoice, usually the same day. Digital
+        download — no refunds once downloaded; if a file will not open or a formula breaks, write to us and it gets
+        fixed or refunded.
+      </p>
+    </div>
+
+    <h2 id="faq">Questions</h2>
+    <details>
+      <summary>Do I need to register if I only sell on Amazon, eBay or Etsy?</summary>
+      <p>If the marketplace is a facilitator that collects in that state and you have no physical presence, often no — for example, Texas does not require a permit from a seller who only sells through a marketplace provider that certifies it collects. If you also sell on your own site, have inventory or an office there, or the state counts marketplace sales toward your threshold, check the state.</p>
+    </details>
+    <details>
+      <summary>Does FBA inventory create nexus?</summary>
+      <p>In some states. Washington DOR lists a stock of inventory held in the state — including inventory held by a marketplace facilitator — as physical presence. Texas does not require a sales-tax permit below $500,000 when the only Texas presence is inventory held at a marketplace provider's facility that certifies it collects (franchise tax can still apply). Treat it as a question for the state, not a rule for all 50.</p>
+    </details>
+    <details>
+      <summary>Which rate do I charge?</summary>
+      <p>For a remote sale, most states source the sale to the delivery address — state plus local rate. Some states offer remote sellers a single local rate instead (Texas: 1.75%). Check the state's rate lookup.</p>
+    </details>
+    <details>
+      <summary>What changed for 2026?</summary>
+      <p>Illinois removed its 200-transaction threshold on 1 January 2026; Kentucky on 1 August 2026; Utah on 1 July 2025; Alaska's local remote-seller commission on 1 January 2025; Washington in 2019. The dollar thresholds did not change.</p>
+    </details>
+    <details>
+      <summary>Is this tax advice?</summary>
+      <p>No. It is an operational summary of published state guidance; confirm registration and tax with the state or a tax professional.</p>
+    </details>
+
+    <h2 id="source">Sources</h2>
+    <ul class="small">
+      <li>US Supreme Court — South Dakota v. Wayfair, Inc., 585 U.S. 162 (2018), opinion and syllabus (US GPO, govinfo) <a href="https://www.govinfo.gov/content/pkg/USREPORTS-585/pdf/USREPORTS-585-162.pdf" rel="noopener">https://www.govinfo.gov/content/pkg/USREPORTS-585/pdf/USREPORTS-585-162.pdf</a> (checked 2026-12-19)</li>
+      <li>Supreme Court of the United States — Docket No. 17-494, South Dakota v. Wayfair, Inc. <a href="https://www.supremecourt.gov/docket/docketfiles/html/public/17-494.html" rel="noopener">https://www.supremecourt.gov/docket/docketfiles/html/public/17-494.html</a> (checked 2026-12-19)</li>
+      <li>Streamlined Sales Tax — Remote Seller State Guidance (state thresholds and updates: UT 7/1/2025, AK 1/1/2025, IL 1/1/2026) <a href="https://www.streamlinedsalestax.org/for-businesses/remote-seller-faqs/remote-seller-state-guidance" rel="noopener">https://www.streamlinedsalestax.org/for-businesses/remote-seller-faqs/remote-seller-state-guidance</a> (checked 2026-12-19)</li>
+      <li>Streamlined Sales Tax — Remote Seller Threshold Terms (gross sales vs retail sales vs taxable sales example) <a href="https://www.streamlinedsalestax.org/for-businesses/remote-seller-faqs/remote-seller-thresholds-terms" rel="noopener">https://www.streamlinedsalestax.org/for-businesses/remote-seller-faqs/remote-seller-thresholds-terms</a> (checked 2026-12-19)</li>
+      <li>Streamlined Sales Tax — Marketplace Sellers (marketplace sales and thresholds by state) <a href="https://www.streamlinedsalestax.org/for-businesses/marketplace-sellers" rel="noopener">https://www.streamlinedsalestax.org/for-businesses/marketplace-sellers</a> (checked 2026-12-19)</li>
+      <li>Streamlined Sales Tax — Sales Tax Registration System (SSTRS: returns filed even with no sales; not a tax-exemption number) <a href="https://www.sstregister.org/" rel="noopener">https://www.sstregister.org/</a> (checked 2026-12-19)</li>
+      <li>California Department of Tax and Fee Administration — Use Tax Collection Requirements Based on Sales into California Due to the Wayfair Decision <a href="https://www.cdtfa.ca.gov/industry/wayfair.htm" rel="noopener">https://www.cdtfa.ca.gov/industry/wayfair.htm</a> · Marketplace Facilitator Act (R&amp;TC 6044(b): marketplace sales count) <a href="https://cdtfa.ca.gov/industry/MPFAct.htm" rel="noopener">https://cdtfa.ca.gov/industry/MPFAct.htm</a> (checked 2026-12-19)</li>
+      <li>Texas Comptroller — Remote Sellers <a href="https://comptroller.texas.gov/taxes/sales/remote-sellers.php" rel="noopener">https://comptroller.texas.gov/taxes/sales/remote-sellers.php</a> · Remote Sellers and Marketplace FAQ (marketplace sales included from 1 April 2020; marketplace-only seller needs no permit with certification) <a href="https://comptroller.texas.gov/taxes/sales/remote-sellers-marketplace-faq.php" rel="noopener">https://comptroller.texas.gov/taxes/sales/remote-sellers-marketplace-faq.php</a> (checked 2026-12-19)</li>
+      <li>New York State Department of Taxation and Finance — Registration requirement for businesses with no physical presence (marketplace sales included; gross receipts include taxable, exempt and resale sales) <a href="https://www.tax.ny.gov/pubs_and_bulls/publications/sales/nexus.htm" rel="noopener">https://www.tax.ny.gov/pubs_and_bulls/publications/sales/nexus.htm</a> · Sales tax requirements for marketplace providers <a href="https://www.tax.ny.gov/pubs_and_bulls/publications/sales/marketplace.htm" rel="noopener">https://www.tax.ny.gov/pubs_and_bulls/publications/sales/marketplace.htm</a> · Filing requirements (returns even with no taxable sales, TB-ST-275) <a href="https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/filing_requirements_for_sales_and_use_tax_returns.htm" rel="noopener">https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/filing_requirements_for_sales_and_use_tax_returns.htm</a> (checked 2026-12-19)</li>
+      <li>Washington Department of Revenue — Remote sellers <a href="https://dor.wa.gov/taxes-rates/retail-sales-tax/marketplace-fairness-leveling-playing-field/remote-sellers" rel="noopener">https://dor.wa.gov/taxes-rates/retail-sales-tax/marketplace-fairness-leveling-playing-field/remote-sellers</a> · Out-of-state businesses reporting thresholds and nexus <a href="https://dor.wa.gov/education/industry-guides/out-state-businesses-reporting-thresholds-and-nexus" rel="noopener">https://dor.wa.gov/education/industry-guides/out-state-businesses-reporting-thresholds-and-nexus</a> · Marketplace sellers (B&amp;O tax; marketplace sales included) <a href="https://dor.wa.gov/taxes-rates/retail-sales-tax/marketplace-fairness-leveling-playing-field/marketplace-sellers" rel="noopener">https://dor.wa.gov/taxes-rates/retail-sales-tax/marketplace-fairness-leveling-playing-field/marketplace-sellers</a> · Physical presence nexus (inventory held by a marketplace facilitator) <a href="https://dor.wa.gov/education/industry-guides/physical-presence-nexus" rel="noopener">https://dor.wa.gov/education/industry-guides/physical-presence-nexus</a> (checked 2026-12-19)</li>
+      <li>Alabama Department of Revenue — Are all remote sellers required to register in Alabama? (more than $250,000 of direct retail sales, prior calendar year; resale and marketplace sales excluded) <a href="https://www.revenue.alabama.gov/faqs/are-all-remote-sellers-required-to-register-in-alabama/" rel="noopener">https://www.revenue.alabama.gov/faqs/are-all-remote-sellers-required-to-register-in-alabama/</a> (checked 2026-12-19)</li>
+      <li>Florida Department of Revenue — TIP 21A01-03, New Registration Requirement for Persons Making Remote Sales and for Marketplace Providers and Sellers (more than $100,000 taxable remote sales in the previous calendar year) <a href="https://floridarevenue.com/taxes/tips/Documents/TIP_21A01-03.pdf" rel="noopener">https://floridarevenue.com/taxes/tips/Documents/TIP_21A01-03.pdf</a> (checked 2026-12-19)</li>
+      <li>Illinois Department of Revenue — Informational Bulletin FY 2026-12: the 200-transaction threshold is removed from 1 January 2026 <a href="https://tax.illinois.gov/research/publications/bulletins/fy-2026-12.html" rel="noopener">https://tax.illinois.gov/research/publications/bulletins/fy-2026-12.html</a> (checked 2026-12-19)</li>
+      <li>Kentucky Department of Revenue — Remote Retailers and Marketplace Providers FAQs (200-transaction threshold repealed from 1 August 2026) <a href="https://taxanswers.ky.gov/Sales-and-Excise-Taxes/Pages/Remote-Retailers-Marketplace-Providers-FAQs.aspx" rel="noopener">https://taxanswers.ky.gov/Sales-and-Excise-Taxes/Pages/Remote-Retailers-Marketplace-Providers-FAQs.aspx</a> (checked 2026-12-19)</li>
+      <li>Alaska Remote Seller Sales Tax Commission (local sales tax; 200-transaction threshold repealed 1 January 2025 per Streamlined Sales Tax guidance) <a href="https://arsstc.org/" rel="noopener">https://arsstc.org/</a> (checked 2026-12-19)</li>
+    </ul>
+    <p class="small">
+      Rules are as checked on 2026-12-19 from the US Supreme Court's Wayfair opinion (585 U.S. 162), Streamlined Sales Tax guidance, and the revenue departments of California, Texas, New York, Washington, Alabama, Florida, Illinois and Kentucky. State thresholds and counting rules change — confirm the current rule with the state before you register. Every amount and store here is a fictional example; this page is not legal, financial or tax advice.
+    </p>
+
+    <div class="related">
+      <div class="h">More guides</div>
+      <div class="rgrid">
+        <a class="rcard" href="true-margin-roas-guide.html" data-goatcounter-click="guide-en-usnexus/margin-rcard" data-goatcounter-title="True margin and break-even ROAS"><div class="k">Related · Margin</div><div class="t">True net margin and break-even ROAS after fees, shipping and duties</div></a>
+        <a class="rcard" href="eu-vat-oss-ioss-registration-2026.html" data-goatcounter-click="guide-en-usnexus/osseu-rcard" data-goatcounter-title="EU VAT OSS &amp; IOSS 2026"><div class="k">Next · EU VAT</div><div class="t">EU VAT OSS &amp; IOSS 2026 — register once, file one VAT return</div></a>
+        <a class="rcard" href="../../en.html#free10" data-goatcounter-click="guide-en-usnexus/free10-rcard" data-goatcounter-title="Free 10-row payout audit"><div class="k">Free first</div><div class="t">Send ten rows before you buy anything</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>no-office-work</span>
+      <span>Wooa · Business Registration No. 738-05-03771</span>
+      <span>Contact <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+      <span>Mail-order sales report exempt (simplified tax payer)</span>
+      <span>Address 서울특별시 영등포구 도신로29길 28 103동 2201호 (영등포동, 영등포푸르지오)</span>
+      <span>Phone <a href="tel:+821079328656">010-7932-8656</a></span>
+    </div>
+    <div class="demo-note">
+      <b>About the numbers on this page</b> — state sales tax thresholds and marketplace rules are the published state figures we could read on 2026-12-19 and change by state; every amount and store in the examples is fictional. This page is an operational summary, not legal, financial or tax advice.
+    </div>
+  
+    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+  
+    <p style="font-size:12px;opacity:.75;margin-top:14px">Visit counting — page views only, counted anonymously without cookies (GoatCounter). Nothing that identifies a visitor is stored.</p>
+  </div>
+</footer>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

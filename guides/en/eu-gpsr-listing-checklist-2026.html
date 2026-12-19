@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) — 시스템 폴백만 쓰면 800 가짜 볼드·숫자 세리프로 깨진다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<title>EU GPSR checklist 2026 — what every product listing must show</title>
+<meta name="description" content="Article 19 of the EU General Product Safety Regulation: the 4 items every online listing must show, the EU responsible person under Article 16, and a 6-step check.">
+<link rel="canonical" href="https://no-office-work.github.io/guides/en/eu-gpsr-listing-checklist-2026.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="no-office-work">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="EU GPSR 2026 — every online listing needs 4 things">
+<meta property="og:description" content="Since 13 December 2024 the EU General Product Safety Regulation applies to online sales. Art. 19 listing fields, the EU responsible person (Art. 16) and a 6-step check.">
+<meta property="og:image" content="https://no-office-work.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://no-office-work.github.io/guides/en/eu-gpsr-listing-checklist-2026.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EU GPSR 2026 — every online listing needs 4 things">
+<meta name="twitter:description" content="Since 13 December 2024 the EU General Product Safety Regulation applies to online sales. Art. 19 listing fields, the EU responsible person (Art. 16) and a 6-step check.">
+<meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
+<link rel="stylesheet" href="../guide.css">
+<style>
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","DejaVu Sans",sans-serif;word-break:normal}
+pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono",monospace}
+pre code{background:none!important;border:0!important;padding:0!important;color:inherit!important}
+.tag.v{background:#221830;color:#c084fc;border-color:#4a2f63}
+.tag.t{background:#102522;color:#5eead4;border-color:#2a5b52}
+.key{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
+  padding:2px 7px;border-radius:6px;border:1px solid var(--line2,#2f3843);background:#1a2129;color:#d5dbe2;white-space:nowrap}
+/* Free 10-row audit — conversion banner */
+.f10bar{border:1px solid rgba(74,222,128,.28);background:linear-gradient(120deg,rgba(74,222,128,.10),#141a20);border-radius:12px;padding:14px 16px;margin:18px 0 22px}
+.f10bar p{font-size:13.5px;line-height:1.65;color:#c8e7d3;margin:0 0 11px}
+.f10bar p:last-child{margin-bottom:0}
+.f10bar b{font-weight:800;color:#eaf7ef}
+.f10bar-b{display:flex;gap:8px;flex-wrap:wrap}
+.f10bar .btn{padding:10px 15px;font-size:13px}
+@media(max-width:560px){.f10bar-b .btn{flex:1 1 100%;justify-content:center}.cta .btns .btn{flex:1 1 100%;justify-content:center}}
+/* 400px 이하: 내비 CTA 와 숫자 열이 화면을 넘지 않게 (2026-12-15) */
+@media screen and (max-width:400px){
+  .navin{padding:11px 12px;gap:10px}
+  .logo{font-size:14px}
+  .navcta{padding:7px 10px;font-size:12px}
+  .tablewrap td.num,.tablewrap th.num{white-space:normal}
+}
+/* 340px 이하(구형 소형 화면): 3열 표를 고정 배치로 접어 가로스크롤을 없앤다 */
+@media screen and (max-width:340px){
+  .tablewrap table{font-size:11px;table-layout:fixed}
+  .tablewrap th,.tablewrap td{padding:6px 5px;overflow-wrap:anywhere;word-break:break-word}
+  .key{font-size:10px;padding:1px 4px;white-space:normal}
+}
+@media print{.tag.v,.tag.t{background:#fff!important;color:#0b1220!important;border-color:#cfd8e3!important}.f10bar{background:#fff!important;border-color:#cdeee9!important}.f10bar p,.f10bar b{color:#134e4a!important}.key{background:#fff;color:#0b1220;border-color:#cfd8e3}}
+/* 2026-12-18 신규 EN 가이드 — 360px에서도 표 안 가로스크롤 0 */
+@media screen and (max-width:380px){
+  .tablewrap table{table-layout:fixed}
+  .tablewrap th,.tablewrap td{overflow-wrap:anywhere;word-break:break-word}
+}
+
+/* 제목 줄바꿈을 고르게 — 390px에서 마지막 줄에 한 단어만 남는 것을 막는다 */
+header.hero h1{text-wrap:balance}
+br.m{display:none}
+@media(max-width:640px){br.m{display:inline}}
+/* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
+/* 표 머리글이 글자 중간에서 끊기지 않게 */
+table th{word-break:keep-all}
+pre{white-space:pre-wrap;word-break:break-word}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 2026-12-19 EN short guides — visual blocks */
+.stepsx.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.stepsx.s1{grid-template-columns:1fr}
+@media(max-width:760px){.stepsx.s5{grid-template-columns:1fr}}
+.fig .cap{margin-top:10px}
+.bar{height:8px;border-radius:999px;background:rgba(74,222,128,.55);margin-top:8px;max-width:100%}
+.bar.b2{background:rgba(230,191,114,.7)}
+.bar.b3{background:rgba(120,160,255,.6)}
+.mock{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:12px 14px}
+.mock .mh{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;margin-bottom:4px}
+.mock .mrow{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--ink2)}
+.mock .mrow:first-of-type{border-top:0}
+.mock .mrow b{color:var(--ink)}
+.mock .mno{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800}
+@media screen{.mock{background:var(--card);border-color:var(--line)}}
+@media print{.mock{background:#fff!important;border-color:#cfd8e3!important}}
+/* Guide 3: 4-column OSS scheme table fits 390px without horizontal scroll */
+.tablewrap table.osst{table-layout:fixed;width:100%}
+.tablewrap table.osst th:nth-child(1),.tablewrap table.osst td:nth-child(1){width:21%}
+.tablewrap table.osst th:nth-child(2),.tablewrap table.osst td:nth-child(2){width:24%}
+.tablewrap table.osst th:nth-child(3),.tablewrap table.osst td:nth-child(3){width:27%}
+.tablewrap table.osst th:nth-child(4),.tablewrap table.osst td:nth-child(4){width:28%}
+.tablewrap table.osst th,.tablewrap table.osst td{word-break:normal;overflow-wrap:break-word}
+@media screen and (max-width:680px){
+  .tablewrap table.osst{font-size:10.9px}
+  .tablewrap table.osst th,.tablewrap table.osst td{padding:6px 5px}
+}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "EU GPSR checklist 2026 — what every product listing must show",
+      "description": "Article 19 of the EU General Product Safety Regulation: the 4 items every online listing must show, the EU responsible person under Article 16, and a 6-step check.",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "image": "https://no-office-work.github.io/og-image.png",
+      "inLanguage": "en-US",
+      "author": {
+        "@type": "Organization",
+        "name": "no-office-work",
+        "url": "https://no-office-work.github.io/en.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "no-office-work",
+        "url": "https://no-office-work.github.io/en.html"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://no-office-work.github.io/guides/en/eu-gpsr-listing-checklist-2026.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does GPSR apply to my Etsy or Shopify sales to EU customers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. GPSR applies to products offered to EU consumers through all sales channels, including distance sales, if the offer targets consumers in the Union (Art. 4)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I'm outside the EU. Do I still need an EU responsible person?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A covered product cannot be placed on the market without an economic operator established in the EU responsible for the safety tasks (Art. 16(1)). It can be an EU manufacturer, an importer, an authorised representative or a fulfilment service provider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Isn't the marketplace my responsible person?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The marketplace has its own duties under Art. 22 (single contact point, Safety Gate registration, listing controls and takedowns). You still need a responsible person for your product."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long must I keep records?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Product-safety information — risks, complaints and corrective actions — must be available to authorities for 10 years, and supply-chain traceability information for 6 years (Art. 15(4)–(5)). A manufacturer's technical documentation and an importer's copy are kept for 10 years (Art. 9(3), Art. 11(6))."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the penalties?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each Member State sets penalties for infringements that are effective, proportionate and dissuasive (Art. 44); the level varies by country."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this legal advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is an operational checklist of the regulation's text; confirm your product category and role with a product-safety adviser or the national authority."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://no-office-work.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "English guides",
+      "item": "https://no-office-work.github.io/guides/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EU GPSR checklist 2026",
+      "item": "https://no-office-work.github.io/guides/en/eu-gpsr-listing-checklist-2026.html"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="../../en.html"><span class="sq">n</span> no-office-work</a>
+    <div class="navlinks">
+      <a href="../../en.html#how">How it works</a>
+      <a href="../../en.html#demo">Try it</a>
+      <a href="../../en.html#free10" data-goatcounter-click="guide-en-gpsr/free10-nav" data-goatcounter-title="Free 10-row payout audit">Free audit</a>
+      <a href="../../en.html#pricing" data-goatcounter-click="guide-en-gpsr/pricing-nav" data-goatcounter-title="Pricing — $9 / $19 / $24">Pricing</a>
+      <a href="./" class="on">Guides</a>
+    </div>
+    <a class="navcta" href="../../en.html#free10" data-goatcounter-click="guide-en-gpsr/free10-navcta" data-goatcounter-title="Free 10-row payout audit">Free 10-row audit</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="../../en.html">Home</a><span>›</span><a href="./">Guides</a><span>›</span>EU GPSR checklist 2026</div>
+    <div class="eyebrow" style="margin-top:12px">Field guide · EU General Product Safety Regulation</div>
+    <h1>Selling into the EU?<br>Your listing needs 4 things since 13 December 2024.</h1>
+    <p class="lead">
+      The EU General Product Safety Regulation, Regulation (EU) 2023/988, has applied since 13 December 2024 to consumer products offered to EU consumers — online included. A covered product cannot be placed on the EU market without an economic operator established in the EU responsible for it. And every online offer must clearly show four things: who made it, who is responsible in the EU, what it is, and any safety warnings.
+    </p>
+    <div class="meta">
+      <span>✓ Checked 2026-12-19 · Regulation (EU) 2023/988 (consolidated 29 May 2026) · Regulation (EU) 2019/1020 · Safety Gate</span>
+      <span>✓ Applies 13 December 2024 · online marketplace duties Art. 22 · about 3 minutes</span>
+    </div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+
+    <div class="f10bar">
+      <p><b>Free before you pay.</b> Take the first ten lines of your order export and of your payout or deposit
+        export — header row included, names, emails and addresses deleted — and email them. One page comes back:
+        which rows do not match, by how much, and the likely reason. One audit per business, usually within one
+        business day.</p>
+      <div class="f10bar-b">
+        <a class="btn p" href="../../en.html#free10" data-goatcounter-click="guide-en-gpsr/free10-top" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+        <a class="btn s" href="../../en.html#pricing" data-goatcounter-click="guide-en-gpsr/pricing-top" data-goatcounter-title="Workbooks — $9 / $19 / $24">Workbooks — $9 / $19 / $24</a>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>The short version</b>
+      ① <strong>GPSR applies from 13 December 2024</strong> to consumer products made available on the EU market through any sales channel, including distance sales. An online offer counts if it targets consumers in the Union (Art. 4).<br>
+      ② <strong>Art. 19 — every online offer must clearly and visibly show:</strong> (a) the manufacturer's name, registered trade name or trade mark, and postal and electronic address; (b) where the manufacturer is not established in the EU, the name, postal and electronic address of the EU responsible person (Art. 16(1)); (c) information that identifies the product — including a picture, its type and any other identifier; and (d) any warning or safety information in a language the consumer can easily understand, as the Member State determines.<br>
+      ③ <strong>Art. 16 — no responsible operator, no market.</strong> A covered product cannot be placed on the market unless an economic operator established in the EU is responsible for the safety tasks in Art. 4(3) of Regulation (EU) 2019/1020. Online marketplaces must design their interface so traders can provide — and consumers can see on the listing — the same four items (Art. 22(9)).
+    </div>
+
+    <h2 id="toc" style="margin-top:26px">Contents</h2>
+    <ul class="toc">
+      <li><a href="#scope">1. What GPSR covers</a></li>
+      <li><a href="#article19">2. The 4 things Art. 19 requires</a></li>
+      <li><a href="#rp">3. The EU responsible person (Art. 16)</a></li>
+      <li><a href="#roles">4. Who does what</a></li>
+      <li><a href="#check">5. Six-step listing check</a></li>
+      <li><a href="#faq">Questions</a></li>
+      <li><a href="#source">Sources</a></li>
+    </ul>
+
+    <div class="fig" role="img" aria-label="GPSR in four numbers: applies 13 December 2024, four Article 19 listing items, an EU responsible person under Article 16, keep product safety information 10 years">
+      <div class="fh"><span class="fn">Figure 1</span> GPSR in 4 numbers</div>
+    <div class="vgrid v4">
+      <div class="vcard ok"><span class="badge">① applies</span><div class="vv">13 Dec 2024</div><div class="vs">consumer products offered to EU consumers — every sales channel</div></div>
+      <div class="vcard ok"><span class="badge">② Art. 19</span><div class="vv">4 items</div><div class="vs">what every online listing must clearly show</div></div>
+      <div class="vcard"><span class="badge">③ Art. 16</span><div class="vv">EU responsible person</div><div class="vs">no EU operator = cannot place the product on the market</div></div>
+      <div class="vcard"><span class="badge">④ Art. 15</span><div class="vv">10 years</div><div class="vs">keep product-safety information (risk · complaints · corrective actions) · traceability 6 years</div></div>
+    </div>
+      <p class="cap">Regulation (EU) 2023/988, consolidated 29 May 2026</p>
+    </div>
+
+    <h2 id="scope">1. What GPSR covers</h2>
+    <p>
+      The General Product Safety Regulation, Regulation (EU) 2023/988, repealed the 2001 General Product Safety
+      Directive and applies from 13 December 2024. It covers new, used, repaired or reconditioned consumer products
+      offered to consumers in the EU through any channel — online included. Medicinal products, food and feed, living
+      plants and animals, and a few other categories are outside it. Where a product is also covered by specific EU
+      safety rules (toys, electricals, cosmetics and so on), GPSR applies to the aspects and risks those rules do not
+      cover (Art. 2(1)) — it adds to them, not replaces them.
+    </p>
+    <p>
+      <strong>Distance sales count when they target the EU.</strong> A product offered online or through other
+      distance sales is treated as made available on the market if the offer is targeted at consumers in the Union —
+      if the economic operator directs its activities to one or more Member States (Art. 4).
+    </p>
+
+    <div class="fig" role="img" aria-label="GPSR adopted 10 May 2023, in force 12 June 2023, applies from 13 December 2024; excludes medicines, food, living plants and animals, antiques">
+      <div class="fh"><span class="fn">Figure 2</span> Three dates, and what GPSR leaves out</div>
+    <div class="stepsx s3">
+      <div class="stepx"><span class="no">1</span><b>10 May 2023</b>Regulation (EU) 2023/988 adopted.</div>
+      <div class="stepx"><span class="no">2</span><b>12 June 2023</b>Enters into force — 20 days after publication in the Official Journal (23 May 2023).</div>
+      <div class="stepx"><span class="no">3</span><b>13 December 2024</b>Applies in all Member States; Directive 2001/95/EC is repealed.</div>
+    </div>
+    <ul class="chips">
+      <li>Medicinal products</li><li>Food &amp; feed</li><li>Living plants &amp; animals</li><li>Antiques</li><li>A few other categories (Art. 2)</li>
+    </ul>
+    </div>
+
+    <h2 id="article19">2. The 4 things Art. 19 requires</h2>
+    <p>
+      Article 19 lists the minimum information that the offer must clearly and visibly show. Put all four on the
+      product page — not only on the parcel. When the manufacturer is outside the EU, show the manufacturer's details
+      <em>and</em> the EU responsible person's details: the two requirements apply together.
+    </p>
+
+    <div class="fig" role="img" aria-label="Article 19 listing fields: manufacturer name and address, EU responsible person name and address, product picture and identifier, safety warnings in the consumer&#x27;s language">
+      <div class="fh"><span class="fn">Figure 3</span> Copy this block onto every listing</div>
+    <div class="mock">
+      <div class="mh">PRODUCT LISTING · ARTICLE 19 MINIMUM</div>
+      <div class="mrow"><span class="mno">1</span><div><b>Manufacturer</b> — name, registered trade name or trade mark, and the postal and electronic address at which they can be contacted</div></div>
+      <div class="mrow"><span class="mno">2</span><div><b>EU responsible person</b> (where the manufacturer is not established in the EU) — name, postal and electronic address (Art. 16(1))</div></div>
+      <div class="mrow"><span class="mno">3</span><div><b>Product identity</b> — a picture, the type and any other product identifier</div></div>
+      <div class="mrow"><span class="mno">4</span><div><b>Warnings and safety information</b> — in the language consumers can easily understand, as the Member State determines</div></div>
+    </div>
+      <p class="cap">Article 19, Regulation (EU) 2023/988 · the offer must clearly and visibly indicate at least these four.</p>
+    </div>
+
+    <h2 id="rp">3. The EU responsible person (Art. 16)</h2>
+    <p>
+      A product covered by GPSR shall not be placed on the market unless there is an <strong>economic operator
+      established in the EU</strong> responsible for the tasks in Article 4(3) of Regulation (EU) 2019/1020
+      (Art. 16(1)). It can be an EU manufacturer, an importer, an authorised representative, or a fulfilment service
+      provider. Their name or trade mark and contact details (postal and electronic address) must appear on the
+      product, its packaging, the parcel or an accompanying document (Art. 16(3)).
+    </p>
+
+    <div class="fig" role="img" aria-label="The EU responsible person can be an EU manufacturer, importer, authorised representative or fulfilment service provider; a marketplace does not replace it">
+      <div class="fh"><span class="fn">Figure 4</span> Who can be the EU responsible person?</div>
+    <div class="vgrid v4">
+      <div class="vcard"><span class="badge">① EU manufacturer</span><div class="vv" style="font-size:16px">Made in the EU</div><div class="vs">places the product on the market under its own name or trade mark</div></div>
+      <div class="vcard"><span class="badge">② Importer</span><div class="vv" style="font-size:16px">Brings it in</div><div class="vs">places a product from a third country on the EU market (Art. 11)</div></div>
+      <div class="vcard"><span class="badge">③ Authorised representative</span><div class="vv" style="font-size:16px">Written mandate</div><div class="vs">appointed by a non-EU manufacturer to perform the tasks in the mandate (Art. 10)</div></div>
+      <div class="vcard"><span class="badge">④ Fulfilment service provider</span><div class="vv" style="font-size:16px">Stocks and ships</div><div class="vs">stores, packs and dispatches your goods in the EU</div></div>
+    </div>
+    <div class="note" style="margin-top:12px"><b>Not a substitute</b> A marketplace's Art. 22 duties do not replace your responsible person.</div>
+      <p class="cap">Economic operator established in the EU, responsible for the tasks in Art. 4(3) of Regulation (EU) 2019/1020 (Art. 16(1)).</p>
+    </div>
+
+    <h2 id="roles">4. Who does what</h2>
+
+    <div class="fig" role="img" aria-label="GPSR role table: manufacturer Article 9, authorised representative Article 10, importer Article 11, distributor Article 12, EU responsible person Article 16, online marketplace Article 22">
+      <div class="fh"><span class="fn">Figure 5</span> Who does what under GPSR</div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Role</th><th>Main duty</th><th>Article</th></tr></thead>
+        <tbody>
+          <tr><td><b>Manufacturer</b></td><td>safe by design; risk analysis and technical documentation; type/batch/serial number; name and address; complaint register; report dangerous products via the Safety Business Gateway</td><td>Art. 9</td></tr>
+          <tr><td><b>Authorised representative</b></td><td>tasks set out in a written mandate from the manufacturer — documents, authority requests, Safety Business Gateway notice</td><td>Art. 10</td></tr>
+          <tr><td><b>Importer</b></td><td>check the product meets GPSR; put its name and address on it; instructions and safety information; keep the technical documentation 10 years</td><td>Art. 11</td></tr>
+          <tr><td><b>Distributor</b></td><td>check the labelling and documents; act if a product is dangerous; inform authorities through the Safety Business Gateway</td><td>Art. 12</td></tr>
+          <tr><td><b>EU responsible person</b></td><td>responsible for the safety tasks under Art. 4(3), Regulation (EU) 2019/1020; check technical documentation and labelling on request</td><td>Art. 16</td></tr>
+          <tr><td><b>Online marketplace</b></td><td>single contact point; register with the Safety Gate Portal; listing interface for the four items (Art. 22(9)); remove content within 2 working days of an authority order; suspend repeat non-compliant traders</td><td>Art. 22</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+
+    <p>
+      One company can hold more than one role — an EU seller that imports its own stock is both importer and
+      distributor. Every role has to be covered for the same product.
+    </p>
+
+    <h2 id="check">5. Six-step listing check</h2>
+
+    <div class="fig" role="img" aria-label="Six-step GPSR listing check: scope, your role, EU responsible person, risk analysis, Article 19 listing fields, complaint register and Safety Business Gateway reporting; recall remedies">
+      <div class="fh"><span class="fn">Figure 6</span> Six-step listing check</div>
+    <div class="stepsx s1">
+      <div class="stepx"><span class="no">1</span><b>Scope</b>Is my product a consumer product covered by GPSR? Where other EU safety rules apply, GPSR covers the aspects and risks they do not (Art. 2(1)).</div>
+      <div class="stepx"><span class="no">2</span><b>Your role</b>Manufacturer, importer, distributor, fulfilment? One seller can hold several roles — and each role carries its own duties.</div>
+      <div class="stepx"><span class="no">3</span><b>EU responsible person</b>Do I have an EU-established responsible person? Show its name and address on the product, packaging, parcel or accompanying document — and on the listing (Art. 19(b)).</div>
+      <div class="stepx"><span class="no">4</span><b>Risk analysis and documents</b>Have I done the internal risk analysis and kept the technical documentation? — available to authorities for 10 years (Art. 9(3)).</div>
+      <div class="stepx"><span class="no">5</span><b>Listing fields</b>Does the listing show all four Art. 19 items — including warnings in the right language?</div>
+      <div class="stepx"><span class="no">6</span><b>Complaints and reporting</b>Do I have a complaint register and a way to report a dangerous product through the Safety Business Gateway (Art. 9(8), 9(12))?</div>
+    </div>
+    <div class="note" style="margin-top:12px"><b>Recall box</b> Offer at least two of repair, replacement or an adequate refund — at least the price paid (Art. 37(2)). The consumer can always choose a refund if repair or replacement is not completed within a reasonable time.</div>
+    </div>
+
+    <div class="f10bar">
+      <p><b>Do it on ten rows first.</b> Before a compliance problem shows up in your margin, pull the first ten lines of your order and payout exports — header included, names removed — and send them. One page comes back: which rows do not match, by how much, and the likely reason.</p>
+      <div class="f10bar-b">
+        <a class="btn p" href="../../en.html#free10" data-goatcounter-click="guide-en-gpsr/free10-mid" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows — free</a>
+        <a class="btn s" href="../../en.html#demo" data-goatcounter-click="guide-en-gpsr/demo-mid" data-goatcounter-title="Try the reconciler in your browser">Or run the demo in your browser</a>
+      </div>
+    </div>
+
+    <div class="rgrid" style="margin-bottom:18px">
+      <a class="rcard" href="true-margin-roas-guide.html" data-goatcounter-click="guide-en-gpsr/margin-tools" data-goatcounter-title="True margin and break-even ROAS"><div class="k">Related</div><div class="t">Returns, recalls and compliance are real lines in the true margin</div></a>
+      <a class="rcard" href="../../landed-cost.html" data-goatcounter-click="guide-en-gpsr/calc-tools" data-goatcounter-title="Free calculator — landed cost 2026"><div class="k">Free calculator</div><div class="t">Landed Cost &amp; De Minimis Calculator 2026 — US, EU, UK, Korea</div></a>
+      <a class="rcard" href="eu-vat-oss-ioss-registration-2026.html" data-goatcounter-click="guide-en-gpsr/osseu-tools" data-goatcounter-title="EU VAT OSS &amp; IOSS 2026 — register once, file one return"><div class="k">Next · EU VAT</div><div class="t">EU VAT OSS &amp; IOSS 2026 — register once, file one VAT return</div></a>
+      <a class="rcard" href="../../en.html#free10" data-goatcounter-click="guide-en-gpsr/free10-tools" data-goatcounter-title="Send 10 rows — free payout audit"><div class="k">Free first</div><div class="t">Send ten rows before you buy anything</div></a>
+    </div>
+
+    <div class="cta">
+      <div class="eyebrow">Two workbooks · Excel and Google Sheets</div>
+      <h3>If you would rather not build this in a blank sheet</h3>
+      <p>
+        Compliance is a cost line, and returns are another. The <b>True Profit Calculator</b> ($9) answers what each product keeps after fees, ads, returns and shipping; the <b>Payout Reconciler</b> ($19) matches order exports to payouts and stamps the seven codes on every row for 500 orders. Both together are <b>$24</b>. One .xlsx plus a PDF quick start, no subscription, no account, and the file never leaves your machine. Not ready to buy? The ten-row audit is free — the same two exports, the first ten lines only.
+      </p>
+      <div class="btns">
+        <a class="btn p" href="../../en.html#pricing" data-goatcounter-click="guide-en-gpsr/pricing-cta" data-goatcounter-title="See the three options — $9 / $19 / $24">See the three options</a>
+        <a class="btn s" href="../../en.html#free10" data-goatcounter-click="guide-en-gpsr/free10-cta" data-goatcounter-title="Send 10 rows — free payout audit">Send 10 rows instead — free</a>
+        <a class="btn s" href="../../en.html#demo" data-goatcounter-click="guide-en-gpsr/demo-cta" data-goatcounter-title="Try the demo first">Try the demo first</a>
+        <a class="btn s" href="mailto:212000@naver.com?subject=Order%20-%20Payout%20Reconciler%20(%2419)" data-goatcounter-click="guide-en-gpsr/mail" data-goatcounter-title="Order by email">Order by email</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        Checkout is not live yet: email us and we send the file plus an invoice, usually the same day. Digital
+        download — no refunds once downloaded; if a file will not open or a formula breaks, write to us and it gets
+        fixed or refunded.
+      </p>
+    </div>
+
+    <h2 id="faq">Questions</h2>
+    <details>
+      <summary>Does GPSR apply to my Etsy or Shopify sales to EU customers?</summary>
+      <p>Yes. GPSR applies to products offered to EU consumers through all sales channels, including distance sales, if the offer targets consumers in the Union (Art. 4).</p>
+    </details>
+    <details>
+      <summary>I'm outside the EU. Do I still need an EU responsible person?</summary>
+      <p>Yes. A covered product cannot be placed on the market without an economic operator established in the EU responsible for the safety tasks (Art. 16(1)). It can be an EU manufacturer, an importer, an authorised representative or a fulfilment service provider.</p>
+    </details>
+    <details>
+      <summary>Isn't the marketplace my responsible person?</summary>
+      <p>No. The marketplace has its own duties under Art. 22 (single contact point, Safety Gate registration, listing controls and takedowns). You still need a responsible person for your product.</p>
+    </details>
+    <details>
+      <summary>How long must I keep records?</summary>
+      <p>Product-safety information — risks, complaints and corrective actions — must be available to authorities for 10 years, and supply-chain traceability information for 6 years (Art. 15(4)–(5)). A manufacturer's technical documentation and an importer's copy are kept for 10 years (Art. 9(3), Art. 11(6)).</p>
+    </details>
+    <details>
+      <summary>What are the penalties?</summary>
+      <p>Each Member State sets penalties for infringements that are effective, proportionate and dissuasive (Art. 44); the level varies by country.</p>
+    </details>
+    <details>
+      <summary>Is this legal advice?</summary>
+      <p>No. It is an operational checklist of the regulation's text; confirm your product category and role with a product-safety adviser or the national authority.</p>
+    </details>
+
+    <h2 id="source">Sources</h2>
+    <ul class="small">
+      <li>EUR-Lex — Regulation (EU) 2023/988 of 10 May 2023 on general product safety (consolidated version 29 May 2026, as amended by Regulation (EU) 2024/2748) <a href="https://eur-lex.europa.eu/eli/reg/2023/988/oj/eng" rel="noopener">https://eur-lex.europa.eu/eli/reg/2023/988/oj/eng</a> · consolidated <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023R0988-20260529" rel="noopener">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023R0988-20260529</a> (checked 2026-12-19)</li>
+      <li>EUR-Lex — Summary: General product safety regulation (2023) (application from 13 December 2024; role duties; 10-year and 6-year information; listing cannot be published) <a href="https://eur-lex.europa.eu/EN/legal-content/summary/general-product-safety-regulation-2023.html" rel="noopener">https://eur-lex.europa.eu/EN/legal-content/summary/general-product-safety-regulation-2023.html</a> (checked 2026-12-19)</li>
+      <li>EUR-Lex — Regulation (EU) 2019/1020 on market surveillance and compliance of products (Article 4(3) responsible operator tasks) <a href="https://eur-lex.europa.eu/eli/reg/2019/1020/oj/eng" rel="noopener">https://eur-lex.europa.eu/eli/reg/2019/1020/oj/eng</a> (checked 2026-12-19)</li>
+      <li>European Commission — Safety Gate: product safety requirements for businesses (role articles 9–12, 22; EU responsible person; Safety Business Gateway) <a href="https://ec.europa.eu/safety-gate/screen/pages/obligationsForBusinesses" rel="noopener">https://ec.europa.eu/safety-gate/screen/pages/obligationsForBusinesses</a> (checked 2026-12-19)</li>
+      <li>European Commission — Product safety topic page <a href="https://commission.europa.eu/topics/business-and-industry/product-safety_en" rel="noopener">https://commission.europa.eu/topics/business-and-industry/product-safety_en</a> (checked 2026-12-19)</li>
+      <li>Your Europe — Selling products safely in the EU <a href="https://europa.eu/youreurope/business/product-rules-compliance/product-safety-and-liability/selling-products-safely/index_en.htm" rel="noopener">https://europa.eu/youreurope/business/product-rules-compliance/product-safety-and-liability/selling-products-safely/index_en.htm</a> (last checked 19/08/2026; opened 2026-12-19)</li>
+      <li>European Commission — Safety Business Gateway <a href="https://webgate.ec.europa.eu/safety-business-gateway/screen/public/home" rel="noopener">https://webgate.ec.europa.eu/safety-business-gateway/screen/public/home</a> (checked 2026-12-19)</li>
+    </ul>
+    <p class="small">
+      Rules are as checked on 2026-12-19 from Regulation (EU) 2023/988 (consolidated version 29 May 2026), its EUR-Lex summary, Regulation (EU) 2019/1020, the European Commission's Safety Gate business obligations page and Your Europe. Product-safety information (risks, complaints, corrective actions) must be kept 10 years and supply-chain traceability information 6 years (Art. 15(4)–(5)). The regulation is directly applicable in all Member States; penalties are set by each Member State (Art. 44). Every example is fictional. This is not legal advice — confirm your product and role with a product-safety adviser or market surveillance authority.
+    </p>
+
+    <div class="related">
+      <div class="h">More guides</div>
+      <div class="rgrid">
+        <a class="rcard" href="true-margin-roas-guide.html" data-goatcounter-click="guide-en-gpsr/margin-rcard" data-goatcounter-title="True margin and break-even ROAS"><div class="k">Related · Margin</div><div class="t">True net margin and break-even ROAS after fees, shipping and returns</div></a>
+        <a class="rcard" href="eu-vat-oss-ioss-registration-2026.html" data-goatcounter-click="guide-en-gpsr/osseu-rcard" data-goatcounter-title="EU VAT OSS &amp; IOSS 2026"><div class="k">Next · EU VAT</div><div class="t">EU VAT OSS &amp; IOSS 2026 — register once, file one VAT return</div></a>
+        <a class="rcard" href="../../landed-cost.html" data-goatcounter-click="guide-en-gpsr/calc-rcard" data-goatcounter-title="Free calculator — landed cost 2026"><div class="k">Free calculator</div><div class="t">Landed Cost &amp; De Minimis Calculator 2026 — US, EU, UK, Korea</div></a>
+        <a class="rcard" href="../../en.html#free10" data-goatcounter-click="guide-en-gpsr/free10-rcard" data-goatcounter-title="Free 10-row payout audit"><div class="k">Free first</div><div class="t">Send ten rows before you buy anything</div></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="biz">
+      <span>no-office-work</span>
+      <span>Wooa · Business Registration No. 738-05-03771</span>
+      <span>Contact <a href="mailto:212000@naver.com">212000@naver.com</a></span>
+      <span>Mail-order sales report exempt (simplified tax payer)</span>
+      <span>Address 서울특별시 영등포구 도신로29길 28 103동 2201호 (영등포동, 영등포푸르지오)</span>
+      <span>Phone <a href="tel:+821079328656">010-7932-8656</a></span>
+    </div>
+    <div class="demo-note">
+      <b>About the numbers on this page</b> — product-safety rules are Regulation (EU) 2023/988 as consolidated on 29 May 2026 and the Commission's published guidance checked on 2026-12-19; rules and national penalties change. Every example is fictional. This page is an operational checklist, not legal advice.
+    </div>
+  
+    <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+  
+    <p style="font-size:12px;opacity:.75;margin-top:14px">Visit counting — page views only, counted anonymously without cookies (GoatCounter). Nothing that identifies a visitor is stored.</p>
+  </div>
+</footer>
+
+<!-- 방문 집계: GoatCounter (쿠키 없음, 개인 식별 정보 저장 안 함) -->
+<script data-goatcounter="https://no-office-work.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
