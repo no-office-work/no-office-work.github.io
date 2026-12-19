@@ -36,9 +36,132 @@ br.m{display:none}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
 table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 17편에서만: 수식·계산 박스(.mono), 조회·판단 2행 카드(.fix) — 원문 CSS 유지 */
+.fix{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft)}
+.fix .row{display:grid;grid-template-columns:78px 1fr;gap:6px 10px;font-size:14px;line-height:1.6;margin:4px 0}
+.fix .row b{color:var(--ink)}
+@media(max-width:640px){.fix .row{grid-template-columns:1fr;gap:2px}.fix .row b{font-size:12px;opacity:.7}}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0 0;overflow-x:auto}
+.tablewrap table.fit{table-layout:fixed}
+.tablewrap table.fit th,.tablewrap table.fit td{padding:7px 6px}
+.tablewrap table.compact th,.tablewrap table.compact td{word-break:keep-all;overflow-wrap:anywhere}
+@media screen and (max-width:640px){
+  .tablewrap table.fit{font-size:11px}
+  .tablewrap table.fit th,.tablewrap table.fit td{padding:5px 4px}
+}
+.note > b:not(:first-of-type),.warn > b:not(:first-of-type),.tip > b:not(:first-of-type){display:inline;margin:0;font-size:inherit;letter-spacing:0}
+.vcard .vs b{color:var(--ink)}
+article h2[id],article h3[id]{scroll-margin-top:70px}
+article h2#free{scroll-margin-top:70px}
+@media screen{.fix{background:var(--card2,#11161b);border-color:var(--line)}.mono{background:var(--card2,#11161b);border-color:var(--line);color:var(--ink)}}
+@media screen and (max-width:640px){
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -51,7 +174,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "keywords": "스마트스토어 수수료, 주문관리수수료, Npay 수수료, 네이버페이 수수료, 판매수수료, 매출연동수수료, 스마트스토어 마진, 배송비 수수료, 반품배송비, 부가세, 영세 중소 일반 등급",
       "articleSection": "셀러 마진",
       "datePublished": "2026-12-17",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -77,7 +200,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "스마트스토어 수수료는 모두 몇 퍼센트인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "수수료는 두 종류가 함께 붙습니다. 주문관리(Npay) 수수료가 결제금액(상품금액+배송비)의 1.947%(영세)~3.630%(일반), 판매수수료가 상품금액의 3%(마케팅 유입은 1%)입니다. 합치면 결제금액의 약 4.7~6.4%이고, 배송비에는 주문관리 수수료만 붙습니다."
+            "text": "주문관리(Npay) 수수료가 결제금액(상품금액+배송비)의 1.947%(영세)~3.630%(일반), 판매수수료가 상품금액의 3%(마케팅 유입 1%)입니다. 합치면 결제금액의 약 4.7~6.4%이고, 배송비에는 주문관리 수수료만 붙습니다."
           }
         },
         {
@@ -85,15 +208,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "주문관리수수료와 Npay 수수료는 같은 건가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "같은 수수료입니다. 예전에 결제수수료·네이버페이 수수료로 부르던 것이 지금 도움말의 Npay 수수료이고, 정산 화면과 검색 글에서는 주문관리수수료라는 이름도 함께 쓰입니다. 결제 대행만의 값이 아니라 주문·발송관리, 배송추적, 안심번호, 고객관리·마케팅까지 포함한 값입니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "네이버쇼핑 매출연동수수료 2%는 없어졌나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "2025년 6월 2일 결제분부터 없어졌습니다. 매출연동수수료 안의 유입수수료가 판매수수료로 바뀌었고, 지금은 상품금액에 3%(부가세 포함) 또는 판매자 마케팅 유입 1%(부가세 포함) 중 하나만 붙습니다. 예전 글의 수수료 식에 2%를 더하면 지금은 맞지 않습니다."
+            "text": "같은 수수료입니다. 예전 결제수수료·네이버페이 수수료가 지금의 Npay 수수료이고, 주문관리수수료라는 이름도 함께 씁니다."
           }
         },
         {
@@ -101,15 +216,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "배송비에도 수수료가 붙나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "붙습니다. 주문관리(Npay) 수수료는 상품금액, 초기 배송비, 반품·교환 배송비 모두에 붙고, 판매수수료는 상품금액에만 붙습니다. 그래서 배송비 3,000원에는 일반 등급 109원, 영세 등급 58원의 수수료가 붙고 판매수수료는 0원입니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "영세·중소 등급은 어떻게 정해지나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "판매자가 신청하는 것이 아니라 국세청에 신고된 사업자의 총매출로 자동 산정됩니다. 매출 신고 내역이 없어 처음에 일반 등급으로 적용된 신규 창업 사업자는 도래하는 반기 신고에서 영세·중소에 해당하면 이전 반기 카드 수수료를 소급해 돌려받습니다. 내 등급과 요율은 판매자센터 정산 내역의 나의 수수료 정보에서 확인합니다."
+            "text": "붙습니다. 주문관리(Npay) 수수료는 상품금액, 초기 배송비, 반품·교환 배송비 모두에 붙고 판매수수료는 상품금액에만 붙습니다. 배송비 3,000원에는 일반 등급 109원, 영세 등급 58원이 붙습니다."
           }
         },
         {
@@ -117,15 +224,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "판매가 29,000원에 배송비 3,000원이면 실제로 얼마 들어오나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "결제금액 32,000원에서 주문관리 수수료와 판매수수료를 빼면 영세 등급은 30,507원, 일반 등급은 29,969원이 들어옵니다. 영세는 32,000원의 1.947%인 623원과 판매수수료 870원, 일반은 3.630%인 1,161원과 870원이 빠진 금액입니다. 두 등급의 차이는 같은 주문에서 538원입니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "마진 계산에서 가장 많이 빠뜨리는 것은 무엇인가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "네 가지입니다. 배송비에도 붙는 주문관리 수수료, 내가 건 할인·쿠폰을 수수료 기준금액에서 빼지 않는 것, 반품될 때 왕복 택배비와 반품배송비 수수료, 결제금액에 들어 있는 부가세입니다. 이 넷을 넣으면 표시 마진 46.8%가 실제 36% 안팎으로 내려갑니다."
+            "text": "결제금액 32,000원에서 수수료를 빼면 영세 30,507원, 일반 29,969원입니다. 영세는 623원·870원, 일반은 1,161원·870원이 빠지고 두 등급의 차이는 538원입니다."
           }
         },
         {
@@ -133,7 +232,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "수수료에 붙은 부가세는 돌려받을 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "일반과세자라면 돌려받습니다. 판매수수료는 공지에 2.73%로 적혀 있지만 정산에서는 부가세를 포함한 3%가 빠지고, 그 부가세 몫은 네이버파이낸셜이 발행하는 매입 세금계산서로 공제됩니다. 간이과세자와 면세 사업자는 공제 대상이 아니라 그대로 비용입니다."
+            "text": "일반과세자라면 돌려받습니다. 정산에서는 부가세 포함 3%가 빠지고, 그 부가세 몫은 네이버파이낸셜의 매입 세금계산서로 공제됩니다. 간이과세자와 면세 사업자는 공제 대상이 아니라 비용입니다."
           }
         },
         {
@@ -141,15 +240,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "계산한 금액과 정산 화면이 1~2원 다른 이유는 무엇인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "수수료의 원 단위 처리 규칙이 공개 도움말에 명시되어 있지 않기 때문입니다. 상품금액과 배송비에 각각 적용해 원 미만을 버린 뒤 더하는지, 합산한 금액에 한 번 적용해 버리는지에 따라 1원 안팎이 갈립니다. 확정 금액은 건별 정산내역의 수수료 상세내역에서 확인하세요."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "내 등급과 실제 적용 요율은 어디서 확인하나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "판매자센터의 정산관리, 정산 내역(일별/건별) 화면에 있는 나의 수수료 정보에서 확인합니다. 주문 한 건에 실제로 얼마가 빠졌는지는 같은 화면의 건별 정산내역에서 상품주문번호로 검색해 수수료 상세내역을 열면 항목별로 나옵니다."
+            "text": "원 단위 처리 규칙이 공개 도움말에 명시되어 있지 않기 때문입니다. 각각 적용해 버리는지, 합산에 한 번 적용하는지에 따라 1원 안팎이 갈립니다. 확정 금액은 건별 정산내역에서 확인하세요."
           }
         }
       ]
@@ -202,21 +293,17 @@ pre{white-space:pre-wrap;word-break:break-word}
 
 <header class="hero">
   <div class="wrap">
-    <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>스마트스토어 수수료·마진</div>
+    <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>스마트스토어 수수료</div>
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 수수료 구조</div>
     <h1>스마트스토어 수수료,<br class="m"> 몇 %인지보다 <br class="m">어디에 붙는지가 마진을 바꿉니다</h1>
     <p class="lead">
-      “수수료 3%라며, 왜 10,000원짜리가 9,300원도 안 들어오죠?”
-      지금은 <b>주문관리(Npay) 수수료</b>와 <b>판매수수료</b>가 함께 붙고,
-      <b>배송비에도 주문관리 수수료가 붙기</b> 때문입니다.
-      이 글은 <b>수수료 2종의 요율과 과금 대상 → 29,000원 한 건 정산액 검산 → 마진에서 빠뜨리는 4가지 → 부가세까지 넣은 마진표</b> 순서입니다.
-      기준은 2026-12-17에 확인한 스마트스토어 고객센터 공개 도움말이고, 예시 금액은 전부 가상입니다.
+      “수수료 3%라며, 왜 10,000원짜리가 9,300원도 안 들어오죠?” 지금은 <b>주문관리(Npay) 수수료</b>와 <b>판매수수료</b>가 함께 붙고,
+      배송비에도 주문관리 수수료가 붙기 때문입니다.
+      <b>수수료 2종 → 29,000원 한 건 정산액 검산 → 빠뜨리는 4가지 → 부가세까지 넣은 마진표</b> 순서입니다.
     </p>
     <div class="meta">
-      <span>✓ 공식 도움말 2026-12-17 확인</span>
-      <span>✓ 수수료 2종 · 등급 5개</span>
-      <span>✓ 29,000원 한 건 검산</span>
-      <span>✓ 읽는 데 약 12분</span>
+      <span>✓ 공식 도움말 2026-12-17 확인 · 수수료 2종 · 등급 5개 · 29,000원 한 건 검산</span>
+      <span>✓ 읽는 데 약 5분</span>
     </div>
   </div>
 </header>
@@ -225,378 +312,397 @@ pre{white-space:pre-wrap;word-break:break-word}
   <div class="wrap">
 
     <div class="kpis">
-      <div class="kpi"><div class="l">주문관리(Npay) 수수료</div><div class="v">1.947<small>~3.630%</small></div><div class="n">영세~일반 5등급. VAT 포함. 상품·배송비 모두</div></div>
+      <div class="kpi"><div class="l">주문관리(Npay) 수수료</div><div class="v">1.947~3.630<small>%</small></div><div class="n">영세~일반 5등급. VAT 포함. 상품·배송비 모두</div></div>
       <div class="kpi"><div class="l">판매수수료</div><div class="v">3<small>%</small></div><div class="n">상품금액만. 마케팅 유입은 1%. VAT 포함</div></div>
-      <div class="kpi"><div class="l">옛 매출연동수수료</div><div class="v">2<small>% → 폐지</small></div><div class="n">2025-06-02 결제분부터 판매수수료로 통합</div></div>
-      <div class="kpi"><div class="l">29,000원+배송 3,000원</div><div class="v">30,507<small>/29,969</small></div><div class="n">영세 / 일반 정산액(원 미만 절사 가정)</div></div>
+      <div class="kpi"><div class="l">옛 매출연동수수료</div><div class="v">2% → 폐지</div><div class="n">2025-06-02 결제분부터 판매수수료로 통합</div></div>
+      <div class="kpi"><div class="l">29,000원+배송 3,000원</div><div class="v">30,507 / 29,969</div><div class="n">영세 / 일반 정산액(원 미만 절사 가정)</div></div>
     </div>
 
     <p class="lead-in">
-      요율·등급·과금 대상은 2026-12-17에 다시 확인한 <b>네이버 스마트스토어 고객센터 공개 도움말</b>을 바탕으로 정리했습니다.
-      요율은 결제 시점과 판매자 등급, 유입 경로에 따라 달라지고 예고 없이 바뀔 수 있으니,
-      확정 금액은 항상 <b>내 판매자센터의 정산 내역</b>에서 확인하세요.
-      아래 예시 금액은 설명을 위한 가상 값이고, 이 글은 세무·회계 자문이 아닙니다.
+      요율·등급·과금 대상은 2026-12-17에 다시 확인하고 2026-12-20에 대조한 <b>스마트스토어 고객센터 공개 도움말</b> 기준입니다.
+      요율은 결제 시점·등급·유입 경로에 따라 예고 없이 바뀔 수 있으니 확정 금액은 내 판매자센터 정산 내역에서 확인하세요.
+      아래 예시는 가상 값이고 세무·회계 자문이 아닙니다.
     </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 스마트스토어 수수료, 먼저 볼 숫자 4개</div>
+      <div class="vgrid v4">
+        <div class="vcard"><span class="badge">① 주문관리(Npay) 수수료</span><div class="vv">1.947~3.630%</div><div class="vs">영세~일반 5등급. VAT 포함. 상품·배송비 모두</div></div>
+        <div class="vcard"><span class="badge">② 판매수수료</span><div class="vv">3%</div><div class="vs">상품금액만. 마케팅 유입은 1%. VAT 포함</div></div>
+        <div class="vcard"><span class="badge">③ 옛 매출연동수수료</span><div class="vv">2% → 폐지</div><div class="vs">2025-06-02 결제분부터 판매수수료로 통합</div></div>
+        <div class="vcard"><span class="badge">④ 29,000원+배송 3,000원</span><div class="vv">30,507 / 29,969</div><div class="vs">영세 / 일반 정산액(원 미만 절사 가정)</div></div>
+      </div>
+    </div>
 
     <div class="tip">
       <b>결론 3줄</b>
-      ① 수수료는 <strong>2종</strong>입니다. <strong>주문관리(Npay) 수수료</strong>는 상품금액·배송비·반품배송비 모두에 등급별 1.947~3.630%(VAT 포함), <strong>판매수수료</strong>는 상품금액에만 3%(마케팅 유입 1%).<br>
-      ② 옛 <strong>매출연동수수료 2%</strong>는 2025-06-02 결제분부터 없어졌습니다. 지금 계산식에 2%를 더하면 마진이 그만큼 낮게 나옵니다.<br>
-      ③ 마진은 <strong>정산액 − 원가 − 택배비 − 부가세 − 반품 충당</strong> 순서로 봐야 합니다. 결제금액만 보고 3%를 빼면 배송비 수수료·부가세·반품이 통째로 빠집니다.
+      <ul class="three">
+        <li>① 주문관리(Npay) 수수료는 <strong>상품금액·배송비·반품배송비 모두</strong>에 1.947~3.630%(VAT 포함), 판매수수료는 <strong>상품금액에만</strong> 3%(마케팅 유입 1%)입니다.</li>
+        <li>② 옛 매출연동수수료 2%는 2025-06-02 결제분부터 없어졌습니다. 계산식에 2%를 더하면 마진이 낮게 나옵니다.</li>
+        <li>③ 마진은 <strong>정산액 − 원가 − 택배비 − 부가세 − 반품 충당</strong> 순서로 봅니다. 결제금액만 보고 3%를 빼면 배송비 수수료·부가세·반품이 빠집니다.</li>
+      </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#rename">1. 수수료는 2종입니다 — 이름이 바뀐 것부터</a></li>
-      <li><a href="#grade">2. 주문관리(Npay) 수수료 — 등급 5개, VAT 포함</a></li>
-      <li><a href="#salesfee">3. 판매수수료 — 3% 또는 1%, 상품금액만</a></li>
-      <li><a href="#shipfee">4. 배송비·반품배송비에 붙는 수수료</a></li>
-      <li><a href="#oneorder">5. 29,000원 한 건 — 영세와 일반, 정산액 검산</a></li>
-      <li><a href="#fourmiss">6. 마진에서 가장 많이 빠뜨리는 4가지</a></li>
-      <li><a href="#marginrow">7. 부가세까지 넣은 마진표 — 46.8%가 36%가 되는 과정</a></li>
-      <li><a href="#whereprev">8. 내 등급·내 요율 확인하는 5곳</a></li>
-      <li><a href="#rounding">9. 원 단위 처리 — 확인한 것과 확인하지 못한 것</a></li>
-      <li><a href="#sheetcols">10. 마진 시트에 넣을 열 8개</a></li>
-      <li><a href="#free">11. 오늘 10분 — 무료로 내 숫자 확인하기</a></li>
-      <li><a href="#faq">12. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#rename">1 이름이 바뀐 것</a></li>
+      <li><a href="#grade">2 Npay 등급 5개</a></li>
+      <li><a href="#salesfee">3 판매수수료</a></li>
+      <li><a href="#shipfee">4 배송비 수수료</a></li>
+      <li><a href="#oneorder">5 29,000원 검산</a></li>
+      <li><a href="#fourmiss">6 빠뜨리는 4가지</a></li>
+      <li><a href="#marginrow">7 부가세 마진표</a></li>
+      <li><a href="#whereprev">8 내 요율 5곳</a></li>
+      <li><a href="#rounding">9 원 단위 처리</a></li>
+      <li><a href="#sheetcols">10 마진 시트 8열</a></li>
+      <li><a href="#free">11 무료 도구</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#source">근거 자료</a></li>
     </ul>
 
     <h2 id="rename">1. 수수료는 2종입니다 — 이름이 바뀐 것부터</h2>
-    <p>
-      검색하면 아직 <b>“매출연동수수료 2% + 결제수수료”</b>로 설명하는 글이 많이 나옵니다.
-      2022년까지는 그게 맞았습니다. 그런데 <b>2025년 6월 2일 결제분</b>부터 체계가 바뀌어,
-      매출연동수수료 안의 유입수수료가 <b>판매수수료</b>로 바뀌었습니다.
-      지금 정산 화면에 찍히는 이름은 아래 두 줄입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>지금 이름</th><th>옛 이름(검색어)</th><th>무엇에 붙나</th><th>요율</th></tr></thead>
-        <tbody>
-          <tr><td><b>주문관리(Npay) 수수료</b></td><td>결제수수료·네이버페이 수수료</td><td>상품금액 + 초기배송비 + 반품·교환배송비</td><td>등급별 <b>1.947~3.630%</b>(VAT 포함)</td></tr>
-          <tr><td><b>판매수수료</b></td><td>네이버쇼핑 매출연동수수료 <b>2%</b></td><td>상품금액만</td><td><b>3%</b> 또는 마케팅 유입 <b>1%</b>(VAT 포함)</td></tr>
-          <tr><td>가격비교 수수료 <span class="tag g">해당 시</span></td><td>다나와·에누리 연동</td><td>판매금액</td><td><b>2%</b>(VAT 포함)</td></tr>
-          <tr><td>버티컬·솔루션 사용료 <span class="tag g">해당 시</span></td><td>쇼핑라이브·원쁠딜·렌탈 등</td><td>판매 방식·상품 설정</td><td>1~4% 등</td></tr>
-        </tbody>
-      </table>
+    <p>2022년까지는 “매출연동수수료 2% + 결제수수료”가 맞았습니다. 2025년 6월 2일 결제분부터 유입수수료가 판매수수료로 바뀌었고, 지금 정산 화면의 이름은 두 줄입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 지금 이름과 옛 이름 — 무엇에 붙나·요율</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:28%"><col style="width:28%"><col style="width:20%"></colgroup>
+          <thead><tr><th>지금 이름</th><th>옛 이름(검색어)</th><th>무엇에 붙나</th><th>요율</th></tr></thead>
+          <tbody>
+            <tr><td><b>주문관리(Npay) 수수료</b></td><td>결제수수료·네이버페이 수수료</td><td>상품금액 + 초기배송비 + 반품·교환배송비</td><td>등급별 1.947~3.630% (VAT 포함)</td></tr>
+            <tr><td><b>판매수수료</b></td><td>네이버쇼핑 매출연동수수료 2%</td><td>상품금액만</td><td>3% 또는 마케팅 유입 1% (VAT 포함)</td></tr>
+            <tr><td>가격비교 수수료 해당 시</td><td>다나와·에누리 연동</td><td>판매금액</td><td>2% (VAT 포함)</td></tr>
+            <tr><td>버티컬·솔루션 사용료 해당 시</td><td>쇼핑라이브·원쁠딜·렌탈 등</td><td>판매 방식·상품 설정</td><td>1~4% 등</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="note">
-      <b>“3%라고 들었는데 6%가 빠진다”는 말의 정체</b>
-      판매수수료 3%는 <strong>상품금액에만</strong>, 주문관리 수수료는 <strong>상품금액+배송비에</strong> 붙습니다.
-      두 줄이 함께 빠지므로 10,000원 상품(배송비 없음)이라도 일반 등급이면 663원(6.63%)이 빠집니다.
-      공식 도움말에 적힌 판매수수료 <code>2.73%</code>는 <strong>부가세를 뺀 표기</strong>이고,
-      정산에서는 부가세를 포함한 <code>3%</code>가 빠집니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> “3%라고 들었는데 6%가 빠진다”는 말의 정체</div>
+      <div class="note">
+        <b>10,000원 상품도 일반 등급이면 663원(6.63%)이 빠집니다</b>
+        판매수수료 3%는 상품금액에만, 주문관리 수수료는 상품금액+배송비에 붙습니다. 두 줄이 함께 빠지므로 10,000원 상품(배송비 없음)이라도 일반 등급이면 663원(6.63%)이 빠집니다. 공식 도움말에 적힌 판매수수료 2.73%는 부가세를 뺀 표기이고, 정산에서는 부가세를 포함한 3%가 빠집니다.
+      </div>
     </div>
-    <p class="small">
-      쇼핑라이브·원쁠딜 같은 버티컬 수수료와 렌탈 솔루션 사용료는 해당될 때만 더해집니다.
-      이 글은 일반 스마트스토어 실물 상품 1개 주문을 기준으로 씁니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 이 글의 범위</div>
+      <div class="note">
+        <b>일반 스마트스토어 실물 상품 1개 주문 기준</b>
+        쇼핑라이브·원쁠딜 같은 버티컬 수수료와 렌탈 솔루션 사용료는 해당될 때만 더해집니다. 이 글은 일반 스마트스토어 실물 상품 1개 주문을 기준으로 씁니다.
+      </div>
+    </div>
 
     <h2 id="grade">2. 주문관리(Npay) 수수료 — 등급 5개, VAT 포함</h2>
-    <p>
-      주문관리 수수료는 <b>구매자가 어떤 결제수단을 썼는지와 상관없이</b> 같은 요율이 붙습니다.
-      요율을 정하는 것은 <b>국세청에 신고된 사업자의 총매출</b>이고, 결제 대행 값만이 아니라
-      주문·발송관리, 배송추적, 안심번호, 고객관리·마케팅까지 포함한 값입니다.
-      아래는 2025년 10월 1일 결제분부터 적용되는 요율입니다(모두 <b>부가세 포함</b>).
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>등급</th><th>2025-10-01 결제분부터</th><th>직전 구간<br>(~2025-09-30)</th></tr></thead>
-        <tbody>
-          <tr><td><b>영세</b></td><td><b>1.947%</b> (0.03%▼)</td><td>1.980%</td></tr>
-          <tr><td>중소1</td><td><b>2.563%</b> (0.02%▼)</td><td>2.585%</td></tr>
-          <tr><td>중소2</td><td><b>2.728%</b> (0.02%▼)</td><td>2.750%</td></tr>
-          <tr><td>중소3</td><td><b>3.003%</b> (0.02%▼)</td><td>3.025%</td></tr>
-          <tr><td>일반</td><td><b>3.630%</b> (인하 대상 아님)</td><td>3.630%</td></tr>
-        </tbody>
-      </table>
+    <p>주문관리 수수료는 결제수단과 상관없이 같은 요율입니다. 기준은 국세청에 신고된 사업자 총매출이고, 주문·발송관리·배송추적·안심번호·고객관리·마케팅까지 포함한 값입니다. 2025년 10월 1일 결제분부터의 요율입니다(모두 부가세 포함).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 주문관리(Npay) 수수료 등급별 요율 — 2025-10-01 결제분부터</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+          <thead><tr><th>등급</th><th class="num">2025-10-01 결제분부터</th><th class="num">직전 구간 (~2025-09-30)</th></tr></thead>
+          <tbody>
+            <tr><td><b>영세</b></td><td class="num"><b>1.947%</b> (0.03%▼)</td><td class="num">1.980%</td></tr>
+            <tr><td><b>중소1</b></td><td class="num">2.563% (0.02%▼)</td><td class="num">2.585%</td></tr>
+            <tr><td><b>중소2</b></td><td class="num">2.728% (0.02%▼)</td><td class="num">2.750%</td></tr>
+            <tr><td><b>중소3</b></td><td class="num">3.003% (0.02%▼)</td><td class="num">3.025%</td></tr>
+            <tr><td><b>일반</b></td><td class="num"><b>3.630%</b> (인하 대상 아님)</td><td class="num">3.630%</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      등급 구간(연 매출 얼마까지가 영세인지)은 공개 도움말 표에 금액으로 적혀 있지 않고
-      등급 이름과 요율만 있습니다. 내 등급은 <b>판매자센터 &gt; 정산관리 &gt; 정산 내역(일별/건별) &gt; 나의 수수료 정보</b>에
-      표시된 값이 기준입니다. 판매자별로 <b>별도 계약 요율</b>이 있으면 그 요율이 우선합니다.
-    </p>
-    <div class="note">
-      <b>신규 창업자는 처음에 ‘일반(3.630%)’일 수 있습니다</b>
-      매출 신고 내역이 없으면 등급 산정이 안 돼 일반으로 시작합니다.
-      이후 반기 매출 신고에서 영세·중소에 해당하면 <strong>이전 반기 카드 수수료를 소급해 환급</strong>합니다(매년 3월·9월).
-      그래서 첫해 마진표는 일반 요율로 잡아 두고, 환급은 따로 받는 편이 안전합니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 등급 구간은 비공개 · 신규 창업자는 일반(3.630%)일 수 있음</div>
+      <div class="note">
+        <b>내 등급은 ‘나의 수수료 정보’가 기준</b>
+        등급 구간(연 매출 얼마까지가 영세인지)은 공개 도움말 표에 금액으로 적혀 있지 않고 등급 이름과 요율만 있습니다. 내 등급은 판매자센터 &gt; 정산관리 &gt; 정산 내역(일별/건별) &gt; 나의 수수료 정보에 표시된 값이 기준입니다. 판매자별로 별도 계약 요율이 있으면 그 요율이 우선합니다.
+      </div>
+      <div class="note">
+        <b>신규 창업자는 처음에 ‘일반(3.630%)’일 수 있습니다</b>
+        매출 신고 내역이 없으면 등급 산정이 안 돼 일반으로 시작합니다. 이후 반기 매출 신고에서 영세·중소에 해당하면 이전 반기 카드 수수료를 소급해 환급합니다(매년 3월·9월). 그래서 첫해 마진표는 일반 요율로 잡아 두고, 환급은 따로 받는 편이 안전합니다.
+      </div>
     </div>
 
     <h2 id="salesfee">3. 판매수수료 — 3% 또는 1%, 상품금액만</h2>
-    <p>
-      판매수수료는 <b>주문이 들어온 길</b>과 스토어 종류로 갈립니다. 네 가지 중 <b>하나만</b> 붙습니다.
-      공지에는 부가세를 뺀 요율이 적혀 있고, 정산에서는 부가세를 포함한 값이 빠집니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분(어디로 들어온 주문인가)</th><th>공지 표기</th><th>정산에서 빠지는 값</th></tr></thead>
-        <tbody>
-          <tr><td><b>스마트스토어 판매수수료</b> — 가격비교 검색, 네이버플러스 스토어 앱 노출, MY영역 재구매 등</td><td>2.73%<br>(실제 2.727%)</td><td><b>3%</b></td></tr>
-          <tr><td><b>스마트스토어 판매자 마케팅</b> — 스마트스토어센터 마케팅 링크, 파워링크·쇼핑검색광고 등 네이버 광고</td><td>0.91%<br>(실제 0.909%)</td><td><b>1%</b></td></tr>
-          <tr><td>브랜드스토어 판매수수료</td><td>3.64%</td><td><b>4%</b></td></tr>
-          <tr><td>브랜드스토어 판매자 마케팅</td><td>1.82%</td><td><b>2%</b></td></tr>
-        </tbody>
-      </table>
+    <p>판매수수료는 주문이 들어온 길과 스토어 종류로 갈립니다. 네 가지 중 하나만 붙고, 공지에는 부가세를 뺀 요율, 정산에서는 부가세를 포함한 값이 빠집니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 판매수수료 — 공지 표기 vs 정산에서 빠지는 값</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:36%"><col style="width:18%"><col style="width:22%"></colgroup>
+          <thead><tr><th>구분(어디로 들어온 주문인가)</th><th>예</th><th class="num">공지 표기</th><th class="num">정산에서 빠지는 값</th></tr></thead>
+          <tbody>
+            <tr><td><b>스마트스토어 판매수수료</b></td><td>가격비교 검색, 네이버플러스 스토어 앱 노출, MY영역 재구매 등</td><td class="num">2.73%<br>(실제 2.727%)</td><td class="num"><b>3%</b></td></tr>
+            <tr><td><b>스마트스토어 판매자 마케팅</b></td><td>스마트스토어센터 마케팅 링크, 파워링크·쇼핑검색광고 등 네이버 광고</td><td class="num">0.91%<br>(실제 0.909%)</td><td class="num"><b>1%</b></td></tr>
+            <tr><td><b>브랜드스토어 판매수수료</b></td><td>브랜드스토어</td><td class="num">3.64%</td><td class="num">4%</td></tr>
+            <tr><td><b>브랜드스토어 판매자 마케팅</b></td><td>브랜드스토어 마케팅 링크</td><td class="num">1.82%</td><td class="num">2%</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      공식 예시로 보면 10만원 거래에서 <b>가격비교 검색 유입 3,000원</b>,
-      <b>쇼핑검색광고 유입 1,000원</b>, <b>네이버플러스 스토어 앱 노출 3,000원</b>,
-      <b>브랜드 SNS 마케팅 링크 1,000원</b>이 빠집니다.
-      같은 상품, 같은 가격인데 <b>손님이 들어온 길</b>에 따라 3배 차이가 나는 자리입니다.
-    </p>
-    <ul>
-      <li><b>소상공인 판로지원</b>을 받고 있으면 네이버쇼핑 판매수수료는 <b>면제</b>됩니다. 주문관리 수수료와 버티컬·솔루션 사용료는 그대로이고, 최근 12개월 매출이 5억 원을 넘으면 면제가 중단됩니다.</li>
-      <li><b>다나와·에누리</b>로 팔린 주문은 주문관리 수수료 <b>외에</b> 판매금액의 <b>2%</b>(VAT 포함) 가격비교수수료가 더 붙습니다. 2025-06-02부터는 여기에 판매자 마케팅 수수료도 함께 붙습니다.</li>
-      <li>판매수수료는 <b>배송비에 붙지 않습니다</b>. 그래서 배송비를 따로 받는 상품은 수수료율이 상품금액 기준으로만 계산됩니다.</li>
-    </ul>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 10만원 거래 — 유입 경로에 따라 3배 차이</div>
+      <div class="tip">
+        <b>공식 예시 — 같은 10만원인데 3,000원 vs 1,000원</b>
+        공식 예시로 10만원 거래에서 가격비교 검색 유입 3,000원, 쇼핑검색광고 유입 1,000원, 네이버플러스 스토어 앱 노출 3,000원, 브랜드 SNS 마케팅 링크 1,000원이 빠집니다. 같은 상품, 같은 가격인데 손님이 들어온 길에 따라 3배 차이가 나는 자리입니다.
+      </div>
+      <div class="vgrid v3">
+        <div class="vcard"><span class="badge">소상공인 판로지원</span><div class="vs">소상공인 판로지원을 받고 있으면 <b>네이버쇼핑 판매수수료는 면제</b>됩니다. 주문관리 수수료와 버티컬·솔루션 사용료는 그대로이고, 최근 12개월 매출이 5억 원을 넘으면 면제가 중단됩니다.</div></div>
+        <div class="vcard"><span class="badge">다나와·에누리</span><div class="vs">다나와·에누리로 팔린 주문은 주문관리 수수료 외에 <b>판매금액의 2%(VAT 포함) 가격비교수수료</b>가 더 붙습니다. 2025-06-02부터는 판매자 마케팅 수수료도 함께 붙습니다.</div></div>
+        <div class="vcard"><span class="badge">배송비</span><div class="vs"><b>판매수수료는 배송비에 붙지 않습니다.</b> 배송비를 따로 받는 상품은 수수료율이 상품금액 기준으로만 계산됩니다.</div></div>
+      </div>
+    </div>
 
     <h2 id="shipfee">4. 배송비·반품배송비에 붙는 수수료</h2>
-    <p>
-      “배송비 정산 수수료”를 검색하는 이유가 여기 있습니다.
-      공식 도움말의 과금 기준표는 <b>주문관리 수수료만 배송비에 붙고, 판매수수료는 붙지 않는다</b>고 나눠 놓았습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>주문관리(Npay)</th><th>판매수수료</th></tr></thead>
-        <tbody>
-          <tr><td>상품금액</td><td><b>O</b></td><td><b>O</b></td></tr>
-          <tr><td>초기 배송비</td><td><b>O</b></td><td>X</td></tr>
-          <tr><td>반품·교환 배송비</td><td><b>O</b></td><td>X</td></tr>
-        </tbody>
-      </table>
+    <p>공식 도움말의 과금 기준표는 주문관리 수수료만 배송비에 붙고 판매수수료는 붙지 않는다고 나눠 놓았습니다. 배송비 3,000원에 붙는 주문관리 수수료는 일반 등급 109원, 영세 등급 58원입니다(원 미만 절사 가정).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 어디에 어떤 수수료가 붙나</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:40%"><col style="width:30%"><col style="width:30%"></colgroup>
+          <thead><tr><th>구분</th><th class="num">주문관리(Npay)</th><th class="num">판매수수료</th></tr></thead>
+          <tbody>
+            <tr><td><b>상품금액</b></td><td class="num"><span class="tag">O</span></td><td class="num"><span class="tag">O</span></td></tr>
+            <tr><td><b>초기 배송비</b></td><td class="num"><span class="tag">O</span></td><td class="num"><span class="tag r">X</span></td></tr>
+            <tr><td><b>반품·교환 배송비</b></td><td class="num"><span class="tag">O</span></td><td class="num"><span class="tag r">X</span></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      배송비 3,000원에 붙는 주문관리 수수료는 일반 등급 <b>109원</b>, 영세 등급 <b>58원</b>입니다(원 미만 절사 가정).
-      배송비 줄은 상품과 <b>별도 줄</b>로 정산되고, 장바구니에 여러 상품을 담은 주문은
-      <b>모든 상품이 종료된 다음 영업일</b>에 함께 정산됩니다.
-      배송비가 정산에서 늦게 보이는 이유는
-      <a href="/guides/smartstore-settlement-date-gap.html" data-goatcounter-click="guide-smartstore-fee/date-guide" data-goatcounter-title="스마트스토어 정산일 — 정산예정금과 입금액이 다른 이유 5가지">스마트스토어 정산일 — 정산예정금과 입금액이 다른 이유 5가지</a>에서 다뤘습니다.
-    </p>
-    <div class="warn">
-      <b>반품되면 배송비 수수료는 이미 발생한 뒤입니다</b>
-      반품·교환 배송비에도 주문관리 수수료가 붙습니다.
-      반품이 잦은 상품은 <strong>건당 마진</strong>에서 그 수수료와 왕복 운임을 미리 빼 두지 않으면,
-      월말 정산에서 “판 만큼 안 남는” 결과가 됩니다.
-      조건부 무료배송 상품에서 일부 상품이 취소되면 남은 금액이 무료배송 기준에 미달할 때
-      배송비가 <code>주문후 변동금액</code>으로 다시 잡히고, 그 금액에 과금·환불된 수수료도 세금계산서 대상에 들어갑니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 반품되면 배송비 수수료는 이미 발생한 뒤입니다</div>
+      <div class="warn">
+        <b>반품·교환 배송비에도 주문관리 수수료가 붙습니다</b>
+        배송비 줄은 상품과 별도 줄로 정산되고, 장바구니에 여러 상품을 담은 주문은 모든 상품이 종료된 다음 영업일에 함께 정산됩니다. 배송비가 정산에서 늦게 보이는 이유는 <a href="/guides/smartstore-settlement-date-gap.html" data-goatcounter-click="guide-smartstore-fee/date-guide" data-goatcounter-title="스마트스토어 정산일 — 정산예정금과 입금액이 다른 이유 5가지">스마트스토어 정산일 — 정산예정금과 입금액이 다른 이유 5가지</a>에서 다뤘습니다. 반품·교환 배송비에도 주문관리 수수료가 붙습니다. 반품이 잦은 상품은 건당 마진에서 그 수수료와 왕복 운임을 미리 빼 두지 않으면, 월말 정산에서 “판 만큼 안 남는” 결과가 됩니다. 조건부 무료배송 상품에서 일부 상품이 취소되면 남은 금액이 무료배송 기준에 미달할 때 배송비가 주문후 변동금액으로 다시 잡히고, 그 금액에 과금·환불된 수수료도 세금계산서 대상에 들어갑니다.
+      </div>
     </div>
 
     <h2 id="oneorder">5. 29,000원 한 건 — 영세와 일반, 정산액 검산</h2>
-    <p>
-      아래는 이해를 돕기 위한 <b>가상 예시</b>입니다.
-      상품 판매가 <b>29,000원</b>, 고객이 낸 배송비 <b>3,000원</b>(결제 32,000원),
-      판매수수료 <b>3%</b>(네이버 안 유입), 등급만 영세/일반으로 바꿔 계산했습니다.
-      주문관리 수수료는 상품금액+배송비 합계에 적용하고 <b>원 미만은 버린다</b>고 가정했습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목</th><th class="num">영세 (1.947%)</th><th class="num">일반 (3.630%)</th></tr></thead>
-        <tbody>
-          <tr><td>결제금액 (상품 29,000 + 배송 3,000)</td><td class="num">32,000</td><td class="num">32,000</td></tr>
-          <tr><td>주문관리(Npay) 수수료</td><td class="num">623</td><td class="num">1,161</td></tr>
-          <tr><td>판매수수료 3% (상품금액만)</td><td class="num">870</td><td class="num">870</td></tr>
-          <tr><td><b>수수료 합계</b></td><td class="num"><b>1,493</b></td><td class="num"><b>2,031</b></td></tr>
-          <tr><td><b>정산액</b> (결제 − 수수료)</td><td class="num"><b>30,507</b></td><td class="num"><b>29,969</b></td></tr>
-          <tr><td>수수료율 — 결제금액 대비</td><td class="num">4.67%</td><td class="num">6.35%</td></tr>
-          <tr><td>수수료율 — 상품금액 대비</td><td class="num">5.15%</td><td class="num">7.00%</td></tr>
-        </tbody>
-      </table>
+    <p>가상 예시입니다. 판매가 29,000원, 고객이 낸 배송비 3,000원(결제 32,000원), 판매수수료 3%(네이버 안 유입)에 등급만 영세/일반으로 바꿨습니다. 주문관리 수수료는 상품금액+배송비 합계에 적용하고 원 미만은 버린다고 가정했습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 29,000원 한 건 — 영세(1.947%) vs 일반(3.630%) 정산액 검산</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup>
+          <thead><tr><th>항목</th><th class="num">영세 (1.947%)</th><th class="num">일반 (3.630%)</th></tr></thead>
+          <tbody>
+            <tr><td>결제금액 (상품 29,000 + 배송 3,000)</td><td class="num">32,000</td><td class="num">32,000</td></tr>
+            <tr><td>주문관리(Npay) 수수료</td><td class="num">623</td><td class="num">1,161</td></tr>
+            <tr><td>판매수수료 3% (상품금액만)</td><td class="num">870</td><td class="num">870</td></tr>
+            <tr><td>수수료 합계</td><td class="num">1,493</td><td class="num">2,031</td></tr>
+            <tr><td><b>정산액 (결제 − 수수료)</b></td><td class="num"><b>30,507</b></td><td class="num"><b>29,969</b></td></tr>
+            <tr><td>수수료율 — 결제금액 대비</td><td class="num">4.67%</td><td class="num">6.35%</td></tr>
+            <tr><td>수수료율 — 상품금액 대비</td><td class="num">5.15%</td><td class="num">7.00%</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      검산은 세 줄이면 끝납니다.
-      32,000 × 1.947% = 623.04 → <b>623</b>, 32,000 × 3.630% = 1,161.6 → <b>1,161</b>,
-      29,000 × 3% = <b>870</b>.
-      그러면 32,000 − 1,493 = <b>30,507</b>, 32,000 − 2,031 = <b>29,969</b>이고,
-      두 등급의 차이 538원은 32,000 × (3.630−1.947)% = 538.56을 버린 값과 같습니다.
-    </p>
-    <div class="note">
-      <b>등급이 바뀌면 마진이 이만큼 바뀝니다</b>
-      같은 29,000원 상품을 팔아도 영세와 일반의 정산액 차이는 <strong>538원</strong>입니다.
-      수량이 월 300건이면 <strong>161,400원</strong>입니다.
-      “내 등급이 뭔지 모르겠다”로 두면 이 차이를 매달 놓칩니다.
-      마케팅 유입(1%)까지 붙으면 여기서 580원이 더 벌어집니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 검산 세 줄 · 등급 차이 538원</div>
+      <div class="mono">32,000 × 1.947% = 623.04 → 623
+32,000 × 3.630% = 1,161.6 → 1,161
+29,000 × 3% = 870
+32,000 − 1,493 = 30,507
+32,000 − 2,031 = 29,969</div>
+      <div class="tip" style="margin-top:12px">
+        <b>두 등급의 차이 538원</b>
+        두 등급의 차이 538원은 32,000 × (3.630−1.947)% = 538.56을 버린 값과 같습니다. 같은 29,000원 상품을 팔아도 영세와 일반의 정산액 차이는 538원입니다. 수량이 월 300건이면 161,400원입니다. “내 등급이 뭔지 모르겠다”로 두면 이 차이를 매달 놓칩니다. 마케팅 유입(1%)까지 붙으면 여기서 580원이 더 벌어집니다.
+      </div>
     </div>
 
     <h2 id="fourmiss">6. 마진에서 가장 많이 빠뜨리는 4가지</h2>
-    <p>
-      계산기에서 “수수료 3%”만 넣고 나온 마진과 통장이 맞지 않는 이유는 대부분 아래 네 곳입니다.
-      아래 값은 모두 <b>일반 등급·29,000원 상품 기준</b>입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>빠뜨리는 것</th><th class="num">실제 값</th><th>그래서 생기는 일</th></tr></thead>
-        <tbody>
-          <tr><td><b>① 배송비에 붙는 주문관리 수수료</b></td><td class="num">109원<br>(영세 58원)</td><td>상품금액에만 요율을 곱해 마진을 109원 높게 본다. 100건이면 10,900원</td></tr>
-          <tr><td><b>② 내가 건 할인·쿠폰</b></td><td class="num">3,000원 할인 →<br>수수료 199원만 감소</td><td>할인은 매출에서 그대로 빠지는데 수수료는 조금만 줄어 마진이 2,801원 낮아진다</td></tr>
-          <tr><td><b>③ 반품·교환배송비</b></td><td class="num">10건 중 1건이면<br>건당 2,097원</td><td>표시 마진 14,969원이 12,872원으로. 반품배송비에도 수수료가 붙는다</td></tr>
-          <tr><td><b>④ 결제금액에 든 부가세</b></td><td class="num">1,360원</td><td>정산액은 부가세 포함 금액이다. 신고·납부 후 남는 돈은 13,609원</td></tr>
-        </tbody>
-      </table>
+    <p>계산기에서 “수수료 3%”만 넣고 나온 마진과 통장이 맞지 않는 이유는 대부분 아래 네 곳입니다. 모두 일반 등급·29,000원 상품 기준입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 마진에서 빠뜨리는 4가지 — 실제 값·결과</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:25%"><col style="width:28%"><col style="width:47%"></colgroup>
+          <thead><tr><th>빠뜨리는 것</th><th>실제 값</th><th>그래서 생기는 일</th></tr></thead>
+          <tbody>
+            <tr><td><b>① 배송비에 붙는 주문관리 수수료</b></td><td>109원 (영세 58원)</td><td>상품금액에만 요율을 곱해 마진을 109원 높게 본다. 100건이면 10,900원</td></tr>
+            <tr><td><b>② 내가 건 할인·쿠폰</b></td><td>3,000원 할인 → 수수료 199원만 감소</td><td>할인은 매출에서 그대로 빠지는데 수수료는 조금만 줄어 마진이 2,801원 낮아진다</td></tr>
+            <tr><td><b>③ 반품·교환배송비</b></td><td>10건 중 1건이면 건당 2,097원</td><td>표시 마진 14,969원이 12,872원으로. 반품배송비에도 수수료가 붙는다</td></tr>
+            <tr><td><b>④ 결제금액에 든 부가세</b></td><td>1,360원</td><td>정산액은 부가세 포함 금액이다. 신고·납부 후 남는 돈은 13,609원</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <h3>① 배송비에 붙는 수수료 — 상품만으로 계산하면 109원 낙관</h3>
-    <p>
-      주문관리 수수료는 상품금액과 배송비를 <b>합친 결제금액</b>에 붙습니다.
-      상품 29,000원에만 요율을 곱하면 일반 등급 1,052원, 실제로는 배송비 3,000원이 더해진 32,000원에 붙어
-      <b>1,161원</b>입니다. 109원 차이는 건당으로 작아 보이지만, 배송비를 받는 주문 100건이면 <b>10,900원</b>입니다.
-    </p>
+    <p>상품 29,000원에만 요율을 곱하면 1,052원, 배송비까지 더한 32,000원에 붙으면 1,161원입니다. 109원 차이, 100건이면 10,900원입니다.</p>
 
     <h3>② 할인·쿠폰은 ‘누가 부담했는지’로 갈립니다</h3>
-    <p>
-      수수료는 <b>구매자가 실제로 결제한 금액</b>을 기준으로 붙습니다.
-      판매가 10,000원에 즉시할인 1,000원을 걸면 9,000원에 붙는 것이 공식 예시입니다.
-      그런데 <b>네이버가 부담한 할인지원금</b>은 반대입니다.
-      공식 도움말은 “구매자 결제금액 <b>+ 네이버 할인지원금</b>으로 주문관리 수수료를 산정”한다고 적습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>같은 3,000원인데</th><th class="num">내가 부담(즉시할인)</th><th class="num">네이버가 부담(지원금)</th></tr></thead>
-        <tbody>
-          <tr><td>구매자 결제금액</td><td class="num">26,000</td><td class="num">26,000</td></tr>
-          <tr><td>주문관리 수수료 기준금액</td><td class="num">26,000</td><td class="num"><b>29,000</b></td></tr>
-          <tr><td>주문관리 수수료(일반)</td><td class="num">943</td><td class="num">1,052</td></tr>
-          <tr><td>내가 받는 정산액 <span class="tag a">가정</span></td><td class="num">24,277</td><td class="num">27,168</td></tr>
-        </tbody>
-      </table>
+    <p>수수료는 구매자가 실제로 결제한 금액에 붙습니다(10,000원에 즉시할인 1,000원이면 9,000원 기준). 그런데 네이버가 부담한 할인지원금은 반대입니다 — 공식 도움말은 “구매자 결제금액 + 네이버 할인지원금으로 주문관리 수수료를 산정”한다고 적습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 같은 3,000원인데 — 내가 부담 vs 네이버가 부담</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:40%"><col style="width:30%"><col style="width:30%"></colgroup>
+          <thead><tr><th>같은 3,000원인데</th><th class="num">내가 부담(즉시할인)</th><th class="num">네이버가 부담(지원금)</th></tr></thead>
+          <tbody>
+            <tr><td>구매자 결제금액</td><td class="num">26,000</td><td class="num">26,000</td></tr>
+            <tr><td>주문관리 수수료 기준금액</td><td class="num">26,000</td><td class="num">29,000</td></tr>
+            <tr><td>주문관리 수수료(일반)</td><td class="num">943</td><td class="num">1,052</td></tr>
+            <tr><td>내가 받는 정산액 가정</td><td class="num">24,277</td><td class="num">27,168</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">
+        내가 부담한 3,000원 할인은 수수료를 199원만 줄여 주고 마진은 2,801원 깎습니다(할인 없을 때 정산 27,078원 → 24,277원).
+        네이버 부담 할인지원금은 구매자가 덜 내도 지원금이 내 매출로 들어오고 판매수수료(상품 결제금액 기준)가 90원 줄어, 오히려 정산액이 조금 늘어납니다.
+        판매수수료 기준금액에 지원금이 포함되는지는 <b>공식 도움말에 명시가 없습니다</b> — 2차 정리의 셀러셈 가이드는 네이버가 100% 부담한 할인도 지원액을 포함한 판매자 정산대상액이 기준이라고 해석하지만 공식 문구로 확인된 것은 아니므로, 실제 주문은 건별 정산내역 &gt; 수수료 상세내역에서 확인하세요.
+      </p>
     </div>
-    <p>
-      내가 부담한 3,000원 할인은 <b>수수료를 199원만 줄여 주고 마진은 2,801원 깎습니다</b>
-      (할인 없을 때 정산 27,078원 → 24,277원).
-      반대로 네이버 부담 할인지원금은 구매자가 덜 내도 <b>지원금이 내 매출로 들어오고</b>
-      판매수수료(상품 결제금액 기준)가 90원 줄어, 오히려 정산액이 조금 늘어납니다.
-      단 판매수수료 기준금액에 지원금이 포함되는지는 공식 도움말에 <b>명시가 없어</b> “확인 필요”로 남깁니다 —
-      실제 주문은 <b>건별 정산내역 &gt; 수수료 상세내역</b>에서 확인하세요.
-    </p>
 
     <h3>③ 반품·교환배송비 — 왕복 운임은 마진에서 빠지고 수수료는 붙습니다</h3>
-    <p>
-      반품이 10건에 1건 나온다고 가정해 보겠습니다(왕복 택배비 6,000원).
-      판 9건의 마진은 9 × 14,969 = 134,721원이고, 반품 1건은 매출이 사라지면서 왕복 운임 6,000원을 내가 냅니다.
-      합계 <b>128,721원</b>, 건당 <b>12,872원</b>입니다.
-      표시 마진 14,969원보다 <b>2,097원(14.0%)</b> 낮습니다.
-      여기에 반품·교환배송비에 붙는 주문관리 수수료가 더해집니다.
-    </p>
-    <p class="small">
-      구매자 귀책 반품이라 반품배송비를 구매자가 부담하는 경우에는 손실이 줄어듭니다.
-      그래도 <b>판매자가 먼저 내는 회수 운임</b>과 재판매 불가·재포장 비용은 남습니다.
-    </p>
+    <p>반품이 10건에 1건(왕복 6,000원)이면 건당 12,872원입니다. 표시 마진 14,969원보다 2,097원(14.0%) 낮고, 여기에 반품·교환배송비 주문관리 수수료가 붙습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 반품 10건 중 1건 — 14,969원이 12,872원으로</div>
+      <div class="fix">
+        <div class="row"><b>판 9건</b><span>마진 9 × 14,969 = 134,721원</span></div>
+        <div class="row"><b>반품 1건</b><span>매출이 사라지면서 왕복 운임 6,000원을 내가 냅니다</span></div>
+        <div class="row"><b>합계</b><span>128,721원, 건당 12,872원 — 표시 마진 14,969원보다 2,097원(14.0%) 낮음</span></div>
+      </div>
+      <p class="cap">구매자 귀책 반품이라 반품배송비를 구매자가 부담하는 경우에는 손실이 줄어듭니다. 그래도 판매자가 먼저 내는 회수 운임과 재판매 불가·재포장 비용은 남습니다.</p>
+    </div>
 
     <h3>④ 부가세 — 정산액은 내 돈이 아닌 금액을 포함합니다</h3>
-    <p>
-      정산액 29,969원에는 매출 부가세가 들어 있습니다.
-      일반과세자라면 결제금액 32,000원의 부가세 <b>2,909원</b>(÷11)을 신고하고,
-      수수료에 붙은 매입세액 185원과 원가·택배비 매입세액 1,364원을 빼서 <b>1,360원</b>을 냅니다.
-      마진은 14,969원에서 <b>13,609원</b>으로 내려갑니다.
-      간이과세자·면세 사업자는 공제가 안 되므로 이 칸이 더 무거워집니다.
-      신고 표 3장은 <a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-smartstore-fee/vat-guide" data-goatcounter-title="부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장">부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장</a>에,
-      매출과 정산금이 왜 다른지는
-      <a href="/guides/smartstore-vat-sales-vs-settlement.html" data-goatcounter-click="guide-smartstore-fee/vat-diff" data-goatcounter-title="스마트스토어 부가세 매출 vs 정산 입금액 차이 — 홈택스 신고 전 대조할 4가지">스마트스토어 부가세 매출 vs 정산 입금액 차이</a>에 있습니다.
-    </p>
+    <p>정산액 29,969원에는 매출 부가세가 들어 있습니다. 일반과세자는 결제금액 32,000원의 부가세 2,909원(÷11)에서 매입세액 185원·1,364원을 빼 1,360원을 냅니다. 마진은 14,969원에서 13,609원으로 내려가고, 간이·면세 사업자는 공제가 안 되어 더 무겁습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 납부 부가세 2,909 − 185 − 1,364 = 1,360</div>
+      <div class="note">
+        <b>일반과세자: 32,000원의 부가세 2,909원(÷11) − 수수료 매입세액 185원 − 원가·택배비 매입세액 1,364원 = 1,360원</b>
+        마진 14,969원 → 13,609원. 간이과세자·면세 사업자는 공제가 안 되므로 이 칸이 더 무거워집니다.
+        신고 표 3장은 <a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-smartstore-fee/vat-guide" data-goatcounter-title="부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장">부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장</a>에, 매출과 정산금이 왜 다른지는 <a href="/guides/smartstore-vat-sales-vs-settlement.html" data-goatcounter-click="guide-smartstore-fee/vat-diff" data-goatcounter-title="스마트스토어 부가세 매출 vs 정산 입금액 차이 — 홈택스 신고 전 대조할 4가지">스마트스토어 부가세 매출 vs 정산 입금액 차이</a>에 있습니다.
+      </div>
+    </div>
 
     <h2 id="marginrow">7. 부가세까지 넣은 마진표 — 46.8%가 36%가 되는 과정</h2>
-    <p>
-      같은 29,000원 주문을 <b>정산액 → 원가·택배비 → 부가세 → 반품 충당</b> 순서로 내려가 보겠습니다.
-      상품 원가 <b>12,000원</b>, 내가 내는 택배비 <b>3,000원</b>(둘 다 부가세 포함)입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>단계</th><th class="num">영세</th><th class="num">일반</th></tr></thead>
-        <tbody>
-          <tr><td>정산액</td><td class="num">30,507</td><td class="num">29,969</td></tr>
-          <tr><td>− 상품 원가</td><td class="num">12,000</td><td class="num">12,000</td></tr>
-          <tr><td>− 내가 내는 택배비</td><td class="num">3,000</td><td class="num">3,000</td></tr>
-          <tr><td><b>부가세 신고 전 마진</b></td><td class="num"><b>15,507</b> (48.5%)</td><td class="num"><b>14,969</b> (46.8%)</td></tr>
-          <tr><td>− 납부 부가세</td><td class="num">1,409</td><td class="num">1,360</td></tr>
-          <tr><td><b>부가세까지 넣은 마진</b></td><td class="num"><b>14,098</b> (44.1%)</td><td class="num"><b>13,609</b> (42.5%)</td></tr>
-          <tr><td>− 반품 충당(10건 중 1건)</td><td class="num">2,097</td><td class="num">2,097</td></tr>
-          <tr><td><b>현실 마진(어림)</b></td><td class="num"><b>12,001</b> (37.5%)</td><td class="num"><b>11,512</b> (36.0%)</td></tr>
-        </tbody>
-      </table>
+    <p>같은 29,000원 주문을 정산액 → 원가·택배비 → 부가세 → 반품 충당 순서로 내려갑니다. 상품 원가 12,000원, 내가 내는 택배비 3,000원(둘 다 부가세 포함)입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 부가세까지 넣은 마진표 — 영세 vs 일반</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup>
+          <thead><tr><th>단계</th><th class="num">영세</th><th class="num">일반</th></tr></thead>
+          <tbody>
+            <tr><td>정산액</td><td class="num">30,507</td><td class="num">29,969</td></tr>
+            <tr><td>− 상품 원가</td><td class="num">12,000</td><td class="num">12,000</td></tr>
+            <tr><td>− 내가 내는 택배비</td><td class="num">3,000</td><td class="num">3,000</td></tr>
+            <tr><td>부가세 신고 전 마진</td><td class="num">15,507 (48.5%)</td><td class="num">14,969 (46.8%)</td></tr>
+            <tr><td>− 납부 부가세</td><td class="num">1,409</td><td class="num">1,360</td></tr>
+            <tr><td>부가세까지 넣은 마진</td><td class="num">14,098 (44.1%)</td><td class="num">13,609 (42.5%)</td></tr>
+            <tr><td>− 반품 충당(10건 중 1건)</td><td class="num">2,097</td><td class="num">2,097</td></tr>
+            <tr><td><b>현실 마진(어림)</b></td><td class="num"><b>12,001 (37.5%)</b></td><td class="num"><b>11,512 (36.0%)</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">납부 부가세는 2,909(매출세액) − 185(수수료 매입) − 1,364(원가·택배비 매입) = 1,360원, 영세는 수수료 매입세액이 136원이라 1,409원. 괄호 안 비율은 결제금액 32,000원 대비, 반품 충당은 신고 전 마진 기준 어림값이라 반올림 차이가 날 수 있음.</p>
     </div>
-    <p>
-      납부 부가세는 2,909(매출세액) − 185(수수료 매입) − 1,364(원가·택배비 매입) = <b>1,360원</b>입니다.
-      영세는 수수료 매입세액이 136원이라 <b>1,409원</b>입니다.
-      괄호 안 비율은 <b>결제금액 32,000원</b> 대비입니다.
-      반품 충당은 신고 전 마진 기준으로 뺀 <b>어림값</b>이라 반올림 차이가 날 수 있습니다.
-    </p>
-    <div class="tip">
-      <b>이 표에서 배우는 것</b>
-      “마진 47%”로 가격을 정했다면, 실제로는 <strong>36%</strong>입니다.
-      가격을 올릴 때도, 할인을 걸 때도 <strong>이 마지막 세 줄(부가세·반품·배송비 수수료)</strong>을 넣고 판단해야 합니다.
-      손익분기 광고비도 이 마진으로 계산해야 맞습니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 이 표에서 배우는 것</div>
+      <div class="tip">
+        <b>“마진 47%”로 가격을 정했다면, 실제로는 36%입니다</b>
+        “마진 47%”로 가격을 정했다면, 실제로는 36%입니다. 가격을 올릴 때도, 할인을 걸 때도 이 마지막 세 줄(부가세·반품·배송비 수수료)을 넣고 판단해야 합니다. 손익분기 광고비도 이 마진으로 계산해야 맞습니다.
+      </div>
     </div>
 
     <h2 id="whereprev">8. 내 등급·내 요율 확인하는 5곳</h2>
-    <p>
-      요율표는 같아도 <b>내 등급</b>과 <b>내 주문의 과금 대상액</b>은 계정마다 다릅니다.
-      아래 다섯 화면만 보면 “왜 이 금액이 빠졌는지”를 끝까지 따라갈 수 있습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>화면</th><th>무엇을 보여주나</th><th>주의</th></tr></thead>
-        <tbody>
-          <tr><td>정산관리 &gt; 정산 내역 &gt; <b>나의 수수료 정보</b></td><td>내 등급과 실제 적용 요율(계약 요율 포함)</td><td>여기 값이 요율표보다 우선</td></tr>
-          <tr><td>건별 정산내역 &gt; <b>수수료 상세내역</b></td><td>상품주문번호별로 주문관리·판매수수료가 각각 얼마</td><td>정산예정금액은 이미 수수료가 빠진 값</td></tr>
-          <tr><td>항목별 정산 내역</td><td>혜택정산·일별공제/환급·지급보류</td><td>수수료 밖에서 빠지는 돈</td></tr>
-          <tr><td>정산관리 &gt; <b>세금계산서 조회</b></td><td>구매확정 기준 월별 수수료 매입 계산서(다음 달 3영업일 이내)</td><td>정산일 기준과 기간이 다름</td></tr>
-          <tr><td>정산관리 &gt; <b>부가세신고 내역</b></td><td>수수료·부가세 포함 매출금액(구매확정 기준, 다음 달 3일 이내)</td><td>모바일에서는 안 보임(PC)</td></tr>
-        </tbody>
-      </table>
+    <p>요율표는 같아도 내 등급과 내 주문의 과금 대상액은 계정마다 다릅니다. 아래 다섯 화면만 보면 “왜 이 금액이 빠졌는지”를 끝까지 따라갈 수 있습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 내 등급·요율 확인하는 5곳</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:34%"><col style="width:38%"><col style="width:28%"></colgroup>
+          <thead><tr><th>화면</th><th>무엇을 보여주나</th><th>주의</th></tr></thead>
+          <tbody>
+            <tr><td><b>정산관리 &gt; 정산 내역 &gt; 나의 수수료 정보</b></td><td>내 등급과 실제 적용 요율(계약 요율 포함)</td><td>여기 값이 요율표보다 우선</td></tr>
+            <tr><td><b>건별 정산내역 &gt; 수수료 상세내역</b></td><td>상품주문번호별로 주문관리·판매수수료가 각각 얼마</td><td>정산예정금액은 이미 수수료가 빠진 값</td></tr>
+            <tr><td><b>항목별 정산 내역</b></td><td>혜택정산·일별공제/환급·지급보류</td><td>수수료 밖에서 빠지는 돈</td></tr>
+            <tr><td><b>정산관리 &gt; 세금계산서 조회</b></td><td>구매확정 기준 월별 수수료 매입 계산서(다음 달 3영업일 이내)</td><td>정산일 기준과 기간이 다름</td></tr>
+            <tr><td><b>정산관리 &gt; 부가세신고 내역</b></td><td>수수료·부가세 포함 매출금액(구매확정 기준, 다음 달 3일 이내)</td><td>모바일에서는 안 보임(PC)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">두 파일(주문 내역·정산 내역)을 상품주문번호로 붙여 차액을 찾는 방법 <a href="/guides/smartstore-settlement-reconcile.html" data-goatcounter-click="guide-smartstore-fee/reconcile" data-goatcounter-title="스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표와 차액 수식">스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표와 차액 수식</a> · 채널 셋을 한 장부로 합치는 <a href="/guides/multi-channel-settlement-ledger.html" data-goatcounter-click="guide-smartstore-fee/ledger" data-goatcounter-title="스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 — 한 시트로 합치기">스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부</a></p>
     </div>
-    <p>
-      두 파일(주문 내역·정산 내역)을 상품주문번호로 붙여 차액을 찾는 방법은
-      <a href="/guides/smartstore-settlement-reconcile.html" data-goatcounter-click="guide-smartstore-fee/reconcile" data-goatcounter-title="스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표와 차액 수식">스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표와 차액 수식</a>에 있고,
-      채널 셋을 한 장부로 합치는 방법은
-      <a href="/guides/multi-channel-settlement-ledger.html" data-goatcounter-click="guide-smartstore-fee/ledger" data-goatcounter-title="스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 — 한 시트로 합치기">스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부</a>에 있습니다.
-    </p>
 
     <h2 id="rounding">9. 원 단위 처리 — 확인한 것과 확인하지 못한 것</h2>
-    <p>
-      요율을 곱하면 소수가 나옵니다. 1,161.6원을 1,161원으로 버리는지 1,162원으로 올리는지에 따라
-      정산액이 1원씩 달라집니다. 이 글은 <b>원 미만 절사</b>로 계산했습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>확인한 것</th><th>확인하지 못한 것</th></tr></thead>
-        <tbody>
-          <tr><td>수수료는 상품주문번호 단위 <b>결제금액</b> 기준으로 계산된다(공식)</td><td>상품과 배송비에 <b>각각</b> 적용해 버린 뒤 더하는지, 합산 금액에 한 번 적용하는지</td></tr>
-          <tr><td>공지 요율은 부가세 제외 값을 셋째자리에서 올림해 표기하고, 정산은 <b>부가세 포함</b> 요율로 계산(공식)</td><td>판매수수료의 원 단위 처리(절사·반올림·올림) 규칙</td></tr>
-          <tr><td>쿠폰 할인가 노출은 10원 단위·올림으로 표기한다(공식, 상품 노출가 규칙)</td><td><b>“정산 수수료도 10원 단위 절사”</b>라는 규칙 — 공식 도움말에서 찾지 못했다</td></tr>
-        </tbody>
-      </table>
+    <p>요율을 곱하면 소수가 나옵니다. 1,161.6원을 버리는지 올리는지에 따라 정산액이 1원씩 달라집니다. 이 글은 원 미만 절사로 계산했습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 원 단위 처리 — 확인한 것 vs 확인하지 못한 것</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:50%"><col style="width:50%"></colgroup>
+          <thead><tr><th>확인한 것</th><th>확인하지 못한 것</th></tr></thead>
+          <tbody>
+            <tr><td>수수료는 상품주문번호 단위 결제금액 기준으로 계산된다(공식)</td><td>상품과 배송비에 각각 적용해 버린 뒤 더하는지, 합산 금액에 한 번 적용하는지</td></tr>
+            <tr><td>공지 요율은 부가세 제외 값을 셋째자리에서 올림해 표기하고, 정산은 부가세 포함 요율로 계산(공식)</td><td>판매수수료의 원 단위 처리(절사·반올림·올림) 규칙</td></tr>
+            <tr><td>쿠폰 할인가 노출은 10원 단위·올림으로 표기한다(공식, 상품 노출가 규칙)</td><td>“정산 수수료도 10원 단위 절사”라는 규칙 — 공식 도움말에서 찾지 못했다</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      그래서 이 글의 예시는 <b>1~2원 차이가 날 수 있는 값</b>입니다.
-      상품·배송비를 각각 버려 더하면 영세 622원(564+58), 일반 1,160원(1,052+108)이 되어
-      합계에 한 번 적용한 값과 1원 다릅니다.
-      확정 금액은 <b>건별 정산내역의 수수료 상세내역</b>이 기준입니다.
-      “10원 단위로 딱 떨어져야 한다”는 말은 정산 수수료가 아니라 <b>상품 노출가·쿠폰 계산</b> 규칙입니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 1~2원 차이는 정상 — 622원·1,160원</div>
+      <div class="note">
+        <b>확정 금액은 건별 정산내역의 수수료 상세내역이 기준</b>
+        그래서 이 글의 예시는 1,161.6원 → 1,161원(절사)과 1,162원(올림)처럼 1~2원 차이가 날 수 있습니다. 상품·배송비를 각각 버려 더하면 영세 622원(564+58), 일반 1,160원(1,052+108)이 되어 합계에 한 번 적용한 값과 1원 다릅니다. 확정 금액은 건별 정산내역의 수수료 상세내역이 기준입니다. “10원 단위로 딱 떨어져야 한다”는 말은 정산 수수료가 아니라 상품 노출가·쿠폰 계산 규칙입니다.
+      </div>
+    </div>
 
     <h2 id="sheetcols">10. 마진 시트에 넣을 열 8개</h2>
-    <p>
-      엑셀이나 구글시트로 한 건 마진을 관리한다면, 아래 여덟 열이면 이 글의 계산이 그대로 재현됩니다.
-      수수료율은 <b>주문마다 고정값이 아니라</b> 등급·유입 경로·계약에 따라 달라지므로 <b>열로 두고 행마다 적는</b> 편이 안전합니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>열</th><th>값</th><th>어디서 가져오나</th></tr></thead>
-        <tbody>
-          <tr><td>결제금액</td><td>상품금액 + 고객이 낸 배송비</td><td>주문 내역</td></tr>
-          <tr><td>주문관리 요율</td><td>내 등급 요율(예: 1.947%)</td><td>나의 수수료 정보</td></tr>
-          <tr><td>판매수수료율</td><td>3% 또는 1%(마케팅 유입)</td><td>건별 정산내역</td></tr>
-          <tr><td>수수료 합계</td><td>결제금액×주문관리율 + 상품금액×판매율</td><td>계산 → 정산예정금액과 대조</td></tr>
-          <tr><td>정산액</td><td>결제금액 − 수수료 합계</td><td>계산 → 건별 정산내역</td></tr>
-          <tr><td>원가 + 내 택배비</td><td>부가세 포함 매입가·운임</td><td>매입 장부·택배 청구서</td></tr>
-          <tr><td>납부 부가세</td><td>매출세액 − 매입세액</td><td>부가세신고 내역</td></tr>
-          <tr><td>반품 충당</td><td>반품률 × (왕복 운임 + 반품배송비 수수료)</td><td>월 반품률</td></tr>
-        </tbody>
-      </table>
+    <p>엑셀·구글시트로 한 건 마진을 관리한다면 여덟 열이면 이 글의 계산이 재현됩니다. 수수료율은 등급·유입 경로·계약에 따라 달라지므로 열로 두고 행마다 적으세요.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 마진 시트 열 8개 — 값·출처</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:40%"><col style="width:38%"></colgroup>
+          <thead><tr><th>열</th><th>값</th><th>어디서 가져오나</th></tr></thead>
+          <tbody>
+            <tr><td><b>결제금액</b></td><td>상품금액 + 고객이 낸 배송비</td><td>주문 내역</td></tr>
+            <tr><td><b>주문관리 요율</b></td><td>내 등급 요율(예: 1.947%)</td><td>나의 수수료 정보</td></tr>
+            <tr><td><b>판매수수료율</b></td><td>3% 또는 1%(마케팅 유입)</td><td>건별 정산내역</td></tr>
+            <tr><td><b>수수료 합계</b></td><td>결제금액×주문관리율 + 상품금액×판매율</td><td>계산 → 정산예정금액과 대조</td></tr>
+            <tr><td><b>정산액</b></td><td>결제금액 − 수수료 합계</td><td>계산 → 건별 정산내역</td></tr>
+            <tr><td><b>원가 + 내 택배비</b></td><td>부가세 포함 매입가·운임</td><td>매입 장부·택배 청구서</td></tr>
+            <tr><td><b>납부 부가세</b></td><td>매출세액 − 매입세액</td><td>부가세신고 내역</td></tr>
+            <tr><td><b>반품 충당</b></td><td>반품률 × (왕복 운임 + 반품배송비 수수료)</td><td>월 반품률</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 반품률은 최소 1~2%부터</div>
+      <div class="note">
+        <b>매달 갱신하세요</b>
+        반품률은 최근 3개월 반품 건수 ÷ 주문 건수로 두고, 매달 갱신하세요. 반품이 거의 없는 상품이라도 0으로 두지 말고 최소 1~2%를 넣어 두면 가격을 낮게 잡는 실수를 줄입니다.
+      </div>
+    </div>
+
     <p class="small">
-      반품률은 최근 3개월 반품 건수 ÷ 주문 건수로 두고, 매달 갱신하세요.
-      반품이 거의 없는 상품이라도 0으로 두지 말고 최소 1~2%를 넣어 두면 가격을 낮게 잡는 실수를 줄입니다.
+      이 글은 법률·세무·회계 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-17에 확인하고 2026-12-20에 대조한 공개 안내를 정리한 것이고, 모든 금액·예시는 가상입니다.
     </p>
 
     <h2 id="free">11. 오늘 10분 — 무료로 내 숫자 확인하기</h2>
@@ -663,50 +769,36 @@ pre{white-space:pre-wrap;word-break:break-word}
       </p>
     </div>
 
-    <h2 id="faq">12. 자주 묻는 질문</h2>
+        <h2 id="faq">12. 자주 묻는 질문</h2>
     <details>
       <summary>스마트스토어 수수료는 모두 몇 퍼센트인가요?</summary>
-      <p>수수료는 두 종류가 함께 붙습니다. 주문관리(Npay) 수수료가 결제금액(상품금액+배송비)의 1.947%(영세)~3.630%(일반), 판매수수료가 상품금액의 3%(마케팅 유입은 1%)입니다. 합치면 결제금액의 약 4.7~6.4%이고, 배송비에는 주문관리 수수료만 붙습니다.</p>
+      <p>주문관리(Npay) 수수료가 결제금액(상품금액+배송비)의 1.947%(영세)~3.630%(일반), 판매수수료가 상품금액의 3%(마케팅 유입 1%)입니다. 합치면 결제금액의 약 4.7~6.4%이고, 배송비에는 주문관리 수수료만 붙습니다. <a href="#grade">→ 2·3·4절</a></p>
     </details>
     <details>
       <summary>주문관리수수료와 Npay 수수료는 같은 건가요?</summary>
-      <p>같은 수수료입니다. 예전에 결제수수료·네이버페이 수수료로 부르던 것이 지금 도움말의 Npay 수수료이고, 정산 화면과 검색 글에서는 주문관리수수료라는 이름도 함께 쓰입니다. 결제 대행만의 값이 아니라 주문·발송관리, 배송추적, 안심번호, 고객관리·마케팅까지 포함한 값입니다.</p>
-    </details>
-    <details>
-      <summary>네이버쇼핑 매출연동수수료 2%는 없어졌나요?</summary>
-      <p>2025년 6월 2일 결제분부터 없어졌습니다. 매출연동수수료 안의 유입수수료가 판매수수료로 바뀌었고, 지금은 상품금액에 3%(부가세 포함) 또는 판매자 마케팅 유입 1%(부가세 포함) 중 하나만 붙습니다. 예전 글의 수수료 식에 2%를 더하면 지금은 맞지 않습니다.</p>
+      <p>같은 수수료입니다. 예전 결제수수료·네이버페이 수수료가 지금의 Npay 수수료이고, 주문관리수수료라는 이름도 함께 씁니다. <a href="#rename">→ 1·2절</a></p>
     </details>
     <details>
       <summary>배송비에도 수수료가 붙나요?</summary>
-      <p>붙습니다. 주문관리(Npay) 수수료는 상품금액, 초기 배송비, 반품·교환 배송비 모두에 붙고, 판매수수료는 상품금액에만 붙습니다. 그래서 배송비 3,000원에는 일반 등급 109원, 영세 등급 58원의 수수료가 붙고 판매수수료는 0원입니다.</p>
-    </details>
-    <details>
-      <summary>영세·중소 등급은 어떻게 정해지나요?</summary>
-      <p>판매자가 신청하는 것이 아니라 국세청에 신고된 사업자의 총매출로 자동 산정됩니다. 매출 신고 내역이 없어 처음에 일반 등급으로 적용된 신규 창업 사업자는 도래하는 반기 신고에서 영세·중소에 해당하면 이전 반기 카드 수수료를 소급해 돌려받습니다. 내 등급과 요율은 판매자센터 정산 내역의 나의 수수료 정보에서 확인합니다.</p>
+      <p>붙습니다. 주문관리(Npay) 수수료는 상품금액, 초기 배송비, 반품·교환 배송비 모두에 붙고 판매수수료는 상품금액에만 붙습니다. 배송비 3,000원에는 일반 등급 109원, 영세 등급 58원이 붙습니다. <a href="#shipfee">→ 4절</a></p>
     </details>
     <details>
       <summary>판매가 29,000원에 배송비 3,000원이면 실제로 얼마 들어오나요?</summary>
-      <p>결제금액 32,000원에서 주문관리 수수료와 판매수수료를 빼면 영세 등급은 30,507원, 일반 등급은 29,969원이 들어옵니다. 영세는 32,000원의 1.947%인 623원과 판매수수료 870원, 일반은 3.630%인 1,161원과 870원이 빠진 금액입니다. 두 등급의 차이는 같은 주문에서 538원입니다.</p>
-    </details>
-    <details>
-      <summary>마진 계산에서 가장 많이 빠뜨리는 것은 무엇인가요?</summary>
-      <p>네 가지입니다. 배송비에도 붙는 주문관리 수수료, 내가 건 할인·쿠폰을 수수료 기준금액에서 빼지 않는 것, 반품될 때 왕복 택배비와 반품배송비 수수료, 결제금액에 들어 있는 부가세입니다. 이 넷을 넣으면 표시 마진 46.8%가 실제 36% 안팎으로 내려갑니다.</p>
+      <p>결제금액 32,000원에서 수수료를 빼면 영세 30,507원, 일반 29,969원입니다. 영세는 623원·870원, 일반은 1,161원·870원이 빠지고 두 등급의 차이는 538원입니다. <a href="#oneorder">→ 5절</a></p>
     </details>
     <details>
       <summary>수수료에 붙은 부가세는 돌려받을 수 있나요?</summary>
-      <p>일반과세자라면 돌려받습니다. 판매수수료는 공지에 2.73%로 적혀 있지만 정산에서는 부가세를 포함한 3%가 빠지고, 그 부가세 몫은 네이버파이낸셜이 발행하는 매입 세금계산서로 공제됩니다. 간이과세자와 면세 사업자는 공제 대상이 아니라 그대로 비용입니다.</p>
+      <p>일반과세자라면 돌려받습니다. 정산에서는 부가세 포함 3%가 빠지고, 그 부가세 몫은 네이버파이낸셜의 매입 세금계산서로 공제됩니다. 간이과세자와 면세 사업자는 공제 대상이 아니라 비용입니다. <a href="#marginrow">→ 7절</a></p>
     </details>
     <details>
       <summary>계산한 금액과 정산 화면이 1~2원 다른 이유는 무엇인가요?</summary>
-      <p>수수료의 원 단위 처리 규칙이 공개 도움말에 명시되어 있지 않기 때문입니다. 상품금액과 배송비에 각각 적용해 원 미만을 버린 뒤 더하는지, 합산한 금액에 한 번 적용해 버리는지에 따라 1원 안팎이 갈립니다. 확정 금액은 건별 정산내역의 수수료 상세내역에서 확인하세요.</p>
+      <p>원 단위 처리 규칙이 공개 도움말에 명시되어 있지 않기 때문입니다. 각각 적용해 버리는지, 합산에 한 번 적용하는지에 따라 1원 안팎이 갈립니다. 확정 금액은 건별 정산내역에서 확인하세요. <a href="#rounding">→ 9절</a></p>
     </details>
-    <details>
-      <summary>내 등급과 실제 적용 요율은 어디서 확인하나요?</summary>
-      <p>판매자센터의 정산관리, 정산 내역(일별/건별) 화면에 있는 나의 수수료 정보에서 확인합니다. 주문 한 건에 실제로 얼마가 빠졌는지는 같은 화면의 건별 정산내역에서 상품주문번호로 검색해 수수료 상세내역을 열면 항목별로 나옵니다.</p>
-    </details>
+    <p class="small" style="margin-top:14px">이 글은 법률·세무·회계 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-17에 확인하고 2026-12-20에 대조한 공개 안내를 정리한 것이고, 모든 금액·예시는 가상입니다.</p>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
+    <details class="srcbox"><summary>근거 자료·공개 안내 보기 (2026-12-17 확인 · 2026-12-20 재확인)</summary>
+<ul class="small">
       <li>스마트스토어 고객센터 — 수수료의 종류(주문관리·판매수수료 과금 대상, 즉시할인 시 결제금액 기준): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3558" rel="nofollow noopener" target="_blank">faqId=3558</a></li>
       <li>스마트스토어 고객센터 — Npay 수수료가 무엇인가요(포함 서비스, 결제수단 무관, 등급별 요율): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3713" rel="nofollow noopener" target="_blank">faqId=3713</a></li>
       <li>스마트스토어 고객센터 — 매출 규모에 따른 Npay 수수료 기준(영세 1.947%·중소1 2.563%·중소2 2.728%·중소3 3.003%·일반 3.630%, 2025-10-01 결제분부터, VAT 포함): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=5004" rel="nofollow noopener" target="_blank">faqId=5004</a></li>
@@ -722,8 +814,9 @@ pre{white-space:pre-wrap;word-break:break-word}
       <li>스마트스토어 고객센터 — 부가세신고 내역 자료의 부가세·수수료 포함 여부(수수료 포함 매출, 매입 계산서 활용): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3788" rel="nofollow noopener" target="_blank">faqId=3788</a></li>
       <li>스마트스토어 고객센터 — 항목별 정산 내역(조회기준 4종·정산상태 5종): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=4503" rel="nofollow noopener" target="_blank">faqId=4503</a></li>
       <li>스마트스토어 고객센터 — 쿠폰 할인가 10원 단위 올림 표기(상품 노출가 규칙): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=12592" rel="nofollow noopener" target="_blank">faqId=12592</a></li>
-      <li>참고(2차 정리) — 판매수수료 원 단위 처리 미확정·할인 부담 주체별 기준금액: <a href="https://www.sellersem.com/guides/smartstore-discount-coupon-fee" rel="nofollow noopener" target="_blank">셀러셈 할인·쿠폰 수수료 기준</a>, <a href="https://www.sellersem.com/methodology" rel="nofollow noopener" target="_blank">계산·검증 방법</a></li>
+      <li>참고(2차 정리) — 판매수수료 원 단위 처리 미확정·할인 부담 주체별 기준금액(네이버 100% 부담 할인은 지원액 포함 정산대상액 기준으로 해석, 공식 도움말 문구로는 확인되지 않음): <a href="https://www.sellersem.com/guides/smartstore-discount-coupon-fee" rel="nofollow noopener" target="_blank">셀러셈 할인·쿠폰 수수료 기준</a>, <a href="https://www.sellersem.com/methodology" rel="nofollow noopener" target="_blank">계산·검증 방법</a></li>
     </ul>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
