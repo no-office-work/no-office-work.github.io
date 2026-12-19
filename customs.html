@@ -972,14 +972,17 @@ html{scroll-padding-top:84px}
     } else {
       pay = salePrice; revenue = salePrice / 1.1; vatOut = salePrice - revenue;
     }
-    var fee = salePrice * (feeRate / 100) * (feeVat ? 1.1 : 1);
+    /* 수수료 기준은 고객 결제금액(부가세 포함)이다 — 부가세 별도 모드에서는 입력한 판매가가
+       공급가액이므로 요율을 부가세가 붙은 결제금액(pay)에 적용한다(2026-12-19). */
+    var feeBase = (mode === "excluded") ? pay : salePrice;
+    var fee = feeBase * (feeRate / 100) * (feeVat ? 1.1 : 1);
     var settle = pay - fee;                            // 플랫폼 정산 지급액
     var otherCost = domShip + pack + ad;
     var profit = revenue - (landed + otherCost + fee);
     var margin = revenue > 0 ? (profit / revenue) * 100 : 0;
 
-    // 본전 판매가 — 판매가에 비례하는 수수료를 반영한 해
-    var feeFactor = (feeRate / 100) * (feeVat ? 1.1 : 1);
+    // 본전 판매가 — 판매가에 비례하는 수수료를 반영한 해 (별도 모드의 본전 판매가는 공급가액이라 수수료에도 1.1)
+    var feeFactor = ((mode === "excluded") ? 1.1 : 1) * (feeRate / 100) * (feeVat ? 1.1 : 1);
     var revFactor = (mode === "excluded" || mode === "simple") ? 1 : 1 / 1.1;
     var bePrice = null;
     if (revFactor - feeFactor > 0) {

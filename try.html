@@ -3020,7 +3020,7 @@ html{scroll-padding-top:84px}
     });
     var ratio = S4.mode === 'monthly' ? 1 : 0.7;
     var vat = S4.cfg.vat / 100, shipR = S4.cfg.shipFee / 100;
-    var rows = [], unknownCat = 0, settledN = 0;
+    var rows = [], unknownCat = 0, settledN = 0, exclCancel = 0, exclUnconfirmed = 0;
 
     S4.or.forEach(function(o){
       var st = String(o.st || '').trim() || '구매확정';
@@ -3041,6 +3041,8 @@ html{scroll-padding-top:84px}
 
       if (st !== '구매확정'){
         why = '제외';
+        /* 구매확정 전 상태(배송중·배송완료·결제완료 등)도 대상에서 빠진다 — 취소·반품과 나눠 센다(2026-12-19) */
+        if (/취소|반품|환불/.test(st)) exclCancel++; else exclUnconfirmed++;
       } else {
         if (a.rows) settledN++;
         payDiff = paid - payExp;
@@ -3068,6 +3070,7 @@ html{scroll-padding-top:84px}
     var buy = rows.filter(function(r){ return r.st === '구매확정'; });
     var sum = {
       total: rows.length, buy: buy.length, excl: rows.length - buy.length,
+      exclCancel: exclCancel, exclUnconfirmed: exclUnconfirmed,
       amt: 0, base: 0, paid: 0,
       miss: 0, missAmt: 0, diff: 0, diffAmt: 0,
       feeOver: 0, feeOverAmt: 0, feeUnder: 0, ok: 0, open: 0,
@@ -3144,9 +3147,13 @@ html{scroll-padding-top:84px}
     }
     $('#msg4').innerHTML = msg;
 
+    var exclParts = [];
+    if (s.exclCancel) exclParts.push('취소·반품 ' + fmt(s.exclCancel) + '건');
+    if (s.exclUnconfirmed) exclParts.push('구매확정 전 ' + fmt(s.exclUnconfirmed) + '건');
+    var exclNote = exclParts.length ? ' · ' + exclParts.join(' · ') + ' 제외' : ' · 제외 없음';
     $('#kpi4').innerHTML =
       '<div class="kpi"><div class="l">구매확정 주문</div><div class="v">' + fmt(s.buy) + '<small>건</small></div>' +
-        '<div class="n">전체 ' + fmt(s.total) + '건 · 취소·반품 ' + fmt(s.excl) + '건 제외</div></div>' +
+        '<div class="n">전체 ' + fmt(s.total) + '건' + exclNote + '</div></div>' +
       '<div class="kpi"><div class="l">기대 정산대상액</div><div class="v">' + fmt(s.base) + '<small>원</small></div>' +
         '<div class="n">판매금액 ' + fmt(s.amt) + '원 − 수수료·배송비 수수료</div></div>' +
       '<div class="kpi hl"><div class="l">실제 지급액 합계</div><div class="v">' + fmt(s.paid) + '<small>원</small></div>' +

@@ -842,14 +842,17 @@ html{scroll-padding-top:84px}
       vatOut = goods - revenue;
     }
 
-    var feeSales = price * (rate / 100) * (feeVat ? 1.1 : 1); // 판매수수료 — 상품금액만
+    /* 부가세 별도 모드에서는 입력한 판매가가 공급가액이므로, 수수료는 고객 결제금액(부가세 포함,
+       pay) 기준으로 계산한다 — Npay가 이미 pay 기준인 것과 맞춘다(2026-12-19). */
+    var vatMult = (mode === "excluded") ? 1.1 : 1;
+    var feeSales = price * vatMult * (rate / 100) * (feeVat ? 1.1 : 1); // 판매수수료 — 상품금액(부가세 포함 기준)만
     var feeNpay = pay * (npayRate / 100);                     // Npay — 상품금액 + 받은 배송비
-    var feeShip = shipIn * (shipFeeRate / 100);                // 배송비 수수료 — 받은 배송비에만(쿠팡 3.3%)
+    var feeShip = shipIn * vatMult * (shipFeeRate / 100);      // 배송비 수수료 — 받은 배송비에만(쿠팡 3.3%)
     /* 월 고정비(서비스 이용료) — 월 예상 판매 건수로 나눠 건당 부담으로 넣는다.
        쿠팡은 배송비를 뺀 월 상품 판매금액(100만 원) 이상일 때만 붙는다.
        2026-12-16 — 예전에는 배송비까지 포함한 결제금액(pay)으로 판정해, 상품만 91만 원인데도
        55,000원이 붙어 건당 이익이 실제보다 적게(예: 2,648원 vs 4,095원) 나왔다. */
-    var monthGoods = price * unitsN;
+    var monthGoods = price * vatMult * unitsN;
     var svcTotal = (svcOn && unitsN > 0 && monthGoods >= SVC_BASE) ? SVC_FEE : 0;
     var svcPer = unitsN > 0 ? svcTotal / unitsN : 0;
     var fee = feeSales + feeNpay + feeShip + svcPer;
