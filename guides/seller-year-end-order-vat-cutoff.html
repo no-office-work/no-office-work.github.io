@@ -36,9 +36,131 @@ br.m{display:none}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
 table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 40편에서만: 조건 카드(.fix) — 원문 CSS 유지 */
+.fix{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft)}
+.fix .row{display:grid;grid-template-columns:104px 1fr;gap:6px 10px;font-size:14px;line-height:1.6;margin:4px 0}
+.fix .row b{color:var(--ink)}
+@media(max-width:640px){.fix .row{grid-template-columns:1fr;gap:2px}.fix .row b{font-size:12px;opacity:.7}}
+.tablewrap table.fit{table-layout:fixed}
+.tablewrap table.fit th,.tablewrap table.fit td{padding:7px 6px}
+.tablewrap table.compact th,.tablewrap table.compact td{word-break:keep-all;overflow-wrap:anywhere}
+@media screen and (max-width:640px){
+  .tablewrap table.fit{font-size:11px}
+  .tablewrap table.fit th,.tablewrap table.fit td{padding:5px 4px}
+}
+.note > b:not(:first-of-type),.warn > b:not(:first-of-type),.tip > b:not(:first-of-type){display:inline;margin:0;font-size:inherit;letter-spacing:0}
+.vcard .vs b{color:var(--ink)}
+article h2[id],article h3[id]{scroll-margin-top:70px}
+article h2#free,#free{scroll-margin-top:70px}
+@media screen{.fix{background:var(--card2,#11161b);border-color:var(--line)}}
+@media screen and (max-width:640px){
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -51,7 +173,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "keywords": "12월 주문 1월 정산 부가세, 부가세 귀속시기, 구매확정일 공급시기, 1월 25일 부가세 신고, 2026년 2기 부가세, 스마트스토어 세금신고기준일, 스마트스토어 자동 구매확정 8일, 쿠팡 매출인식일 배송완료 7일, 쿠팡 주정산 70 30, 배달앱 부가세 신고자료, 배민 정산 3영업일, 홈택스 판매결제대행 자료, 홈택스 카드 매출자료 차이, 12월 결제 1월 구매확정, 연말 부가세 이월, 반품완료일 귀속, 종합소득세 인도일",
       "articleSection": "부가세",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -90,22 +212,6 @@ pre{white-space:pre-wrap;word-break:break-word}
         },
         {
           "@type": "Question",
-          "name": "12월 31일 배송완료·1월 7일 자동확정이면 언제 신고하나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "2027년 1기(1~6월) 귀속으로 2027년 7월 26일(25일이 일요일이라 다음 영업일) 확정신고에 넣습니다. 2027년 1월 25일 2026년 2기 신고에서는 빠집니다. 일반과세자는 4월 예정고지(직전 기 납부세액의 50%)와 별개로 7월 확정신고 때 정산합니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "스마트스토어 자동 구매확정은 며칠 뒤에 되나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "배송추적이 되는 택배로 배송완료된 주문은 배송완료일 기준 8일 후 자동 구매확정됩니다. 퀵서비스·방문수령·직접전달처럼 배송완료를 확인할 수 없는 주문은 발송처리일 기준 28일(해외 출고 45일)이고, 구매확정을 연장하면 예정일부터 10일 뒤 최대 3회까지 미뤄집니다."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "쿠팡 주정산 30%가 3월에 들어오면 3월 매출인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -122,26 +228,10 @@ pre{white-space:pre-wrap;word-break:break-word}
         },
         {
           "@type": "Question",
-          "name": "홈택스 카드 매출자료에는 있는데 판매자센터 12월 신고내역에 없어요. 왜인가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "기준일이 다르기 때문입니다. 홈택스 신용카드 매출자료는 카드 결제(승인)일 기준이고, 판매자센터 부가세신고 내역은 구매확정·주문종료일(세금신고기준일) 기준입니다. 12월에 결제하고 1월에 구매확정된 주문은 카드 자료에는 12월로 잡히지만 판매자센터 12월 신고내역에서는 빠지고 2027년 1기로 넘어갑니다."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "홈택스 판매(결제)대행 자료를 판매자센터 금액에 더해야 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "더하지 않습니다. 같은 주문이 양쪽에 함께 보이므로 그대로 더하면 이중 계상됩니다. 신고 매출은 판매자센터·앱의 부가세 신고자료 한 곳에서 잡고, 홈택스 판매(결제)대행 자료는 왜 숫자가 다른지 대조하는 데 씁니다. 홈택스 신용카드 매출자료에도 판매대행을 거친 결제는 빠져 있습니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "12월에 구매확정된 주문이 1월에 반품됐으면 어디서 빼나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "반품완료일이 속한 2027년 1기에서 차감합니다. 2026년 2기 신고에서는 빼지 않습니다. 스마트스토어의 세금신고기준일은 구매확정·반품완료·교환완료된 날이고, 구매확정 후 취소·반품은 반품완료일 기준으로 다음 과세기간에 반영됩니다."
           }
         },
         {
@@ -157,9 +247,23 @@ pre{white-space:pre-wrap;word-break:break-word}
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://no-office-work.github.io/"},
-        {"@type": "ListItem", "position": 2, "name": "실전 가이드", "item": "https://no-office-work.github.io/guides/"},
-        {"@type": "ListItem", "position": 3, "name": "연말 부가세 귀속(40편)"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://no-office-work.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 가이드",
+          "item": "https://no-office-work.github.io/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "연말 부가세 귀속(40편)"
+        }
       ]
     }
   ]
@@ -187,16 +291,13 @@ pre{white-space:pre-wrap;word-break:break-word}
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 부가세 귀속시기</div>
     <h1>12월에 팔고 <br class="m">1월에 확정되면,<br class="m"> 2027년 1기입니다</h1>
     <p class="lead">
-      12월 29일에 주문하고 1월 3일에 구매확정되면, 그 매출은 <b>2026년 2기(7~12월)</b> 1월 25일 신고가 아니라
-      <b>2027년 1기(1~6월)</b>입니다. 기준은 결제일도 정산 입금일도 아닌 <b>공급시기(구매확정일)</b>입니다.
-      홈택스와 판매자센터 숫자가 <b>12월 말~1월 초</b>에 어긋나는 3가지 이유와, 1월 25일 전에 확인하는 순서를
-      가상 주문 6건 <b>726,000원 → 2기 165,000원 + 1기 506,000원</b>으로 검산했습니다.
+      12월 29일에 주문하고 1월 3일에 구매확정되면, 그 매출은 2026년 2기(7~12월) 1월 25일 신고가 아니라 <b>2027년 1기(1~6월)</b>입니다.
+      기준은 결제일도 정산 입금일도 아닌 <b>공급시기(구매확정일)</b>입니다.
+      홈택스와 판매자센터 숫자가 12월 말~1월 초에 어긋나는 3가지 이유와, 1월 25일 전에 확인하는 순서를 가상 주문 6건 <b>726,000원 → 2기 165,000원 + 1기 506,000원</b>으로 검산했습니다.
     </p>
     <div class="meta">
-      <span>✓ 부가세법 §15·§16·시행령 §28② 2026-12-18 확인</span>
-      <span>✓ 국세청 예규 3건 · 스마트스토어·쿠팡·배달앱 공식 안내</span>
-      <span>✓ 12월~1월 경계 주문 6건 검산</span>
-      <span>✓ 읽는 데 약 15분</span>
+      <span>✓ 부가세법 §15·§16·시행령 §28② 2026-12-18 확인 · 국세청 예규 3건 · 스마트스토어·쿠팡·배달앱 공식 안내</span>
+      <span>✓ 12월~1월 경계 주문 6건 검산 · 읽는 데 약 5분</span>
     </div>
   </div>
 </header>
@@ -212,519 +313,475 @@ pre{white-space:pre-wrap;word-break:break-word}
     </div>
 
     <p class="lead-in">
-      기준은 2026-12-18에 다시 확인한 <b>부가가치세법 §15·§16·§49·§75</b>, <b>같은 법 시행령 §28②</b>,
-      <b>국세청 예규(서면-2019-법령해석부가-1949, 서면-2022-법규부가-1407, 사전-2023-법규부가-0485)</b>,
-      <b>스마트스토어 고객센터 도움말(3788·4503·5213·3765)</b>, <b>쿠팡 마켓플레이스 정보센터·Open API</b>,
+      기준은 2026-12-18에 다시 확인한 <b>부가가치세법</b>(시행 2026-01-02, 법률 제21065호) <b>§15·§16·§49·§75</b>,
+      <b>같은 법 시행령</b>(시행 2026-04-01, 대통령령 제36133호) <b>§28②</b>,
+      <b>국세청 예규</b>(서면-2019-법령해석부가-1949, 서면-2022-법규부가-1407, 사전-2023-법규부가-0485),
+      <b>스마트스토어 고객센터 도움말</b>(3788·4503·5213·3765), <b>쿠팡 마켓플레이스 정보센터·Open API</b>,
       <b>배민외식업광장·요기요 사장님포털·쿠팡이츠 사장님포털</b>, <b>국세청 세무일정·신고안내 매뉴얼</b>입니다.
-      내 거래 구조·약관·화면에 따라 달라질 수 있고, 확정 판단은 <b>판매자센터·앱 신고자료와 세무대리인·관할 세무서</b>가 기준입니다.
-      아래 숫자는 설명을 위한 가상 값이고, 이 글은 세무·회계 자문이 아닙니다.
+      확정 판단은 <b>판매자센터·앱 신고자료와 세무대리인·관할 세무서</b>가 기준이고, 아래 숫자는 가상 값이며 이 글은 세무·회계 자문이 아닙니다.
     </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 연말 부가세 귀속, 먼저 확인할 숫자 4개</div>
+      <div class="vgrid v4">
+        <div class="vcard"><span class="badge">① 12월 주문 · 1월 구매확정</span><div class="vv">2027년 1기</div><div class="vs">1월 25일 2026년 2기 신고에서 빠짐</div></div>
+        <div class="vcard warnc"><span class="badge">② 2026년 2기 신고기한</span><div class="vv">1월 25일</div><div class="vs">2027.1.25.(월) · 일반 2기 · 간이과세자</div></div>
+        <div class="vcard"><span class="badge">③ 자동 구매확정</span><div class="vv">8일 · 7일</div><div class="vs">스마트스토어 배송완료+8 · 쿠팡 배송완료+7</div></div>
+        <div class="vcard"><span class="badge">④ 판매대행 자료</span><div class="vv">1.16경</div><div class="vs">2026년 1월 실제 · 2027년은 안내 확인</div></div>
+      </div>
+    </div>
 
     <div class="tip">
       <b>결론 3줄</b>
-      ① 12월에 결제하고 1월에 구매확정되면 부가세 귀속은 결제일이 아니라 <strong>구매확정일(세금신고기준일)</strong>을 따릅니다.
-      <strong>2027년 1기(1~6월)</strong>로 넘어가고, <strong>2027년 1월 25일</strong> 2026년 2기 신고에서는 빠집니다.<br>
-      ② 홈택스와 판매자센터가 12월 말~1월 초에 어긋나는 이유는 셋입니다 — <strong>기준일 차이</strong>(카드 결제일 vs 구매확정일),
-      <strong>판매대행 자료 시점</strong>(분기 다음 달 15일 제출 → 1월 16일경), <strong>연말 이월·반품</strong>(자동확정·반품완료일 귀속).<br>
-      ③ 신고 매출은 <strong>판매자센터·앱 부가세 신고자료</strong>를 세금신고기준일로 내려받아 잡고, 홈택스는 대조용으로만 씁니다.
-      홈택스 판매(결제)대행 자료를 그대로 더하면 <strong>같은 주문이 두 번</strong> 들어갑니다.
+      <ul class="three">
+        <li>① 12월에 결제하고 1월에 구매확정되면 부가세 귀속은 결제일이 아니라 <strong>구매확정일(세금신고기준일)</strong>을 따릅니다. 2027년 1기(1~6월)로 넘어가고, 2027년 1월 25일 2026년 2기 신고에서는 빠집니다.</li>
+        <li>② 홈택스와 판매자센터가 12월 말~1월 초에 어긋나는 이유는 셋입니다 — <strong>기준일 차이</strong>(카드 결제일 vs 구매확정일), <strong>판매대행 자료 시점</strong>(분기 다음 달 15일 제출 → 1월 16일경), <strong>연말 이월·반품</strong>(자동확정·반품완료일 귀속).</li>
+        <li>③ 신고 매출은 <strong>판매자센터·앱 부가세 신고자료를 세금신고기준일로</strong> 내려받아 잡고, 홈택스는 대조용으로만 씁니다. 홈택스 판매(결제)대행 자료를 그대로 더하면 같은 주문이 두 번 들어갑니다.</li>
+      </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#three">1. 12월 주문·1월 확정은 어느 과세기간인가</a></li>
-      <li><a href="#periods">2. 2026년 2기·2027년 1기 경계 한 표</a></li>
-      <li><a href="#smartstore">3. 스마트스토어 — 세금신고기준일은 구매확정·주문종료일</a></li>
-      <li><a href="#coupang">4. 쿠팡 — 매출인식일은 구매확정일 또는 배송완료+7일</a></li>
-      <li><a href="#delivery">5. 배달앱 — 주문·배달일 기준, 정산은 3·4·5영업일 뒤</a></li>
-      <li><a href="#why3">6. 홈택스 vs 판매자센터, 어긋나는 3가지 이유</a></li>
-      <li><a href="#check">7. 확인법 4단계 — 1월 25일 전에</a></li>
-      <li><a href="#example">8. 가상 예시 — 6건이 165,000원과 506,000원으로 갈린다</a></li>
-      <li><a href="#reconcile">9. 숫자 3개 검산 — 726,000 · 165,000 · 506,000</a></li>
-      <li><a href="#hometax">10. 홈택스 3가지 자료 — 무엇을 빼고 더하나</a></li>
-      <li><a href="#income">11. 부가세는 1월, 종합소득세는 12월</a></li>
-      <li><a href="#traps">12. 가장 많이 틀리는 7가지</a></li>
-      <li><a href="#todo">13. 12월 31일·1월 15일·1월 25일에 할 일</a></li>
-      <li><a href="#free">14. 오늘 10분 — 무료 도구와 유료 세팅</a></li>
-      <li><a href="#faq">15. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#three">1 어느 과세기간</a></li>
+      <li><a href="#periods">2 2기·1기 경계</a></li>
+      <li><a href="#smartstore">3 스마트스토어</a></li>
+      <li><a href="#coupang">4 쿠팡</a></li>
+      <li><a href="#delivery">5 배달앱</a></li>
+      <li><a href="#why3">6 어긋나는 3가지 이유</a></li>
+      <li><a href="#check">7 확인법 4단계</a></li>
+      <li><a href="#example">8 가상 6건</a></li>
+      <li><a href="#reconcile">9 숫자 3개 검산</a></li>
+      <li><a href="#hometax">10 홈택스 3가지 자료</a></li>
+      <li><a href="#income">11 부가세 1월·소득세 12월</a></li>
+      <li><a href="#traps">12 많이 틀리는 7가지</a></li>
+      <li><a href="#todo">13 12월 31일·1월 15일·1월 25일</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#source">근거 자료</a></li>
     </ul>
 
     <h2 id="three">1. 12월 주문·1월 확정은 어느 과세기간인가</h2>
-    <p>
-      부가가치세는 돈이 들어온 날이 아니라 <b>재화나 용역의 공급이 확정된 날</b>이 속한 과세기간에 신고합니다.
-      재화의 공급시기는 원칙적으로 <b>인도되는 때</b>이고(부가가치세법 §15①1), 조건부·기한부 판매는
-      <b>그 조건이 성취되거나 기한이 지나 판매가 확정되는 때</b>입니다(같은 법 §15②, 시행령 §28②).
-    </p>
-    <p>
-      온라인 쇼핑몰은 이 두 번째가 적용됩니다. 쇼핑몰 약관에 소비자가 일정 기간 안에 구매결정(확정)·교환·반품 의사를 밝히게 하고,
-      의사표시가 없으면 기간 경과로 <b>자동 구매확정</b>되는 구조가 있으면, 그 <b>구매확정일(자동확정일 포함)</b>이 공급시기입니다.
-      국세청은 카드전표를 먼저 끊어도(서면-2022-법규부가-1407), 현금영수증을 먼저 발급해도(사전-2023-법규부가-0485),
-      공급시기는 구매확정일이라고 답했습니다. 약관에 구매확정 조건이 없고 청약철회 기간만 있으면 인도일이며(서면-2019-법령해석부가-1949),
-      통신판매의 일반 원칙은 택배 발송일입니다(부가가치세과-2555).
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>날짜</th><th>무엇을 정하나</th><th>부가세 귀속 기준인가</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>결제(주문)일</b></td>
-            <td>고객이 카드·포인트로 돈을 낸 날. 홈택스 신용카드 자료의 기준</td>
-            <td><b>아님</b> — 카드전표 선발급도 공급시기가 아닙니다</td>
-          </tr>
-          <tr>
-            <td><b>배송완료일</b></td>
-            <td>자동 구매확정 기간의 출발점(스마트스토어 8일·쿠팡 7일)</td>
-            <td>구매확정 조건이 없는 거래만 인도일로 봄</td>
-          </tr>
-          <tr>
-            <td><b>구매확정일</b><br><span class="small">자동확정 포함</span></td>
-            <td>약관상 조건이 성취되거나 기한이 지나 판매가 확정된 날</td>
-            <td><b>예 — 공급시기</b><br><span class="small">스마트스토어 세금신고기준일 · 쿠팡 매출인식일</span></td>
-          </tr>
-          <tr>
-            <td><b>정산·입금일</b></td>
-            <td>수수료를 떼고 통장에 들어온 날(스마트스토어 +1영업일, 쿠팡 70%·30%, 배달앱 3·4·5영업일)</td>
-            <td><b>아님</b> — 현금 흐름일 뿐입니다</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>부가가치세는 돈이 들어온 날이 아니라 재화나 용역의 <b>공급이 확정된 날</b>이 속한 과세기간에 신고합니다. 재화의 공급시기는 원칙적으로 인도되는 때이고(부가가치세법 §15①1), 조건부·기한부 판매는 그 조건이 성취되거나 기한이 지나 판매가 확정되는 때입니다(같은 법 §15②, 시행령 §28②). 온라인 쇼핑몰은 이 두 번째가 적용됩니다. 약관에 구매결정(확정)·교환·반품 의사를 밝히게 하고 의사표시가 없으면 기간 경과로 자동 구매확정 되는 구조가 있으면, 그 <b>구매확정일(자동확정일 포함)</b>이 공급시기입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 네 가지 날짜 — 부가세 귀속 기준인가</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:40%"><col style="width:38%"></colgroup>
+          <thead><tr><th>날짜</th><th>무엇을 정하나</th><th>부가세 귀속 기준인가</th></tr></thead>
+          <tbody>
+            <tr><td><b>결제(주문)일</b></td><td>고객이 카드·포인트로 돈을 낸 날. 홈택스 신용카드 자료의 기준</td><td><b>아님</b> — 카드전표 선발급도 공급시기가 아닙니다</td></tr>
+            <tr><td><b>배송완료일</b></td><td>자동 구매확정 기간의 출발점(스마트스토어 8일·쿠팡 7일)</td><td>구매확정 조건이 없는 거래만 인도일로 봄</td></tr>
+            <tr><td><b>구매확정일</b><br><span class="small">(자동확정 포함)</span></td><td>약관상 조건이 성취되거나 기한이 지나 판매가 확정된 날</td><td><b>예 — 공급시기.</b> 스마트스토어 세금신고기준일 · 쿠팡 매출인식일</td></tr>
+            <tr><td><b>정산·입금일</b></td><td>수수료를 떼고 통장에 들어온 날(스마트스토어 +1영업일, 쿠팡 70%·30%, 배달앱 3·4·5영업일)</td><td><b>아님</b> — 현금 흐름일 뿐입니다</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="note">
-      <b>같은 주문도 날짜가 세 번 갈립니다</b>
-      12월 29일 카드 결제 → 12월 31일 배송완료 → 배송완료 8일 뒤인 <b>1월 8일 자동 구매확정</b> → 그다음 영업일 정산.
-      결제일(12월)과 구매확정일(1월)이 달라서, 카드 자료에는 12월로 보이고 판매자센터 12월 신고내역에서는 빠집니다.
-      이 한 건이 12월 말~1월 초 모든 차이의 출발점입니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 국세청 예규·통신판매 원칙</div>
+      <div class="fix">
+        <div class="row"><b>예규 ①</b><span><b>서면-2022-법규부가-1407</b>(2022.06.28.) — 카드전표를 먼저 끊어도 공급시기는 구매확정일</span></div>
+        <div class="row"><b>예규 ②</b><span><b>사전-2023-법규부가-0485</b>(2023.08.25.) — 현금영수증을 먼저 발급해도 공급시기는 구매확정일</span></div>
+        <div class="row"><b>예규 ③</b><span><b>서면-2019-법령해석부가-1949</b>(2019.10.08.) — 약관에 구매확정 조건이 없고 청약철회 기간만 있으면 인도일</span></div>
+        <div class="row"><b>통신판매 원칙</b><span>통신판매의 일반 원칙은 택배 발송일입니다(부가가치세과-2555).</span></div>
+      </div>
+      <div class="cap">국세청은 카드전표·현금영수증을 먼저 발급해도 공급시기가 구매확정일이라고 답했습니다. 구매확정 조건이 없고 청약철회만 있으면 인도일이고, 통신판매의 일반 원칙은 발송일입니다.</div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 같은 주문도 날짜가 세 번 갈립니다</div>
+      <div class="note">
+        <b>같은 주문도 날짜가 세 번 갈립니다</b>
+        12월 29일 카드 결제 → 12월 31일 배송완료 → 배송완료 8일 뒤인 1월 8일 자동 구매확정 → 그다음 영업일 정산.
+        결제일(12월)과 구매확정일(1월)이 달라서, 카드 자료에는 12월로 보이고 판매자센터 12월 신고내역에서는 빠집니다. 이 한 건이 12월 말~1월 초 모든 차이의 출발점입니다.
+      </div>
     </div>
 
     <h2 id="periods">2. 2026년 2기·2027년 1기 경계 한 표</h2>
-    <p>
-      2027년 1월 25일은 월요일입니다(기한 특례 없음). 개인 일반과세자는 <b>2026년 7월 1일~12월 31일</b>을,
-      간이과세자는 <b>2026년 1월 1일~12월 31일</b>을 같은 날 신고합니다.
-      12월에 결제했어도 구매확정이 1월이면 그 주문은 <b>2027년 1기(1~6월)</b>의 문이 열린 뒤에 들어갑니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>과세기간</th><th>신고·납부 기한</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>개인 일반과세자 <b>2026년 2기</b></td>
-            <td>2026.7.1.~12.31.</td>
-            <td><b>2027.1.25.(월)</b></td>
-          </tr>
-          <tr>
-            <td>간이과세자 <b>2026년 귀속</b></td>
-            <td>2026.1.1.~12.31.</td>
-            <td><b>2027.1.25.(월)</b></td>
-          </tr>
-          <tr>
-            <td>개인 일반과세자 <b>2027년 1기</b></td>
-            <td>2027.1.1.~6.30.</td>
-            <td>2027.7.25.(일) → <b>7.26.(월)</b></td>
-          </tr>
-          <tr>
-            <td>간이과세자 <b>2027년 귀속</b></td>
-            <td>2027.1.1.~12.31.</td>
-            <td>2028.1.25.</td>
-          </tr>
-        </tbody>
-      </table>
+    <p><b>2027년 1월 25일은 월요일</b>입니다(기한 특례 없음). 개인 일반과세자는 2026년 7월 1일~12월 31일을, 간이과세자는 2026년 1월 1일~12월 31일을 같은 날 신고합니다. 12월에 결제했어도 구매확정이 1월이면 그 주문은 2027년 1기(1~6월)의 문이 열린 뒤에 들어갑니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 2026년 2기·2027년 1기 경계 — 과세기간·신고기한</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:40%"><col style="width:32%"><col style="width:28%"></colgroup>
+          <thead><tr><th>구분</th><th>과세기간</th><th>신고·납부 기한</th></tr></thead>
+          <tbody>
+            <tr><td><b>개인 일반과세자 2026년 2기</b></td><td>2026.7.1.~12.31.</td><td><b>2027.1.25.(월)</b></td></tr>
+            <tr><td><b>간이과세자 2026년 귀속</b></td><td>2026.1.1.~12.31.</td><td><b>2027.1.25.(월)</b></td></tr>
+            <tr><td><b>개인 일반과세자 2027년 1기</b></td><td>2027.1.1.~6.30.</td><td><b>2027.7.25.(일) → 7.26.(월)</b></td></tr>
+            <tr><td>간이과세자 2027년 귀속</td><td>2027.1.1.~12.31.</td><td>2028.1.25.(화)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      <b>12월 주문·1월 구매확정</b>은 위 표의 2027년 1기 줄에 들어갑니다. 일반과세자는 4월에 직전 기 납부세액의 50%를
-      <b>예정고지</b>로 내지만(예정신고 의무 없음), 1월에 확정된 매출은 7월 26일 확정신고 때 제대로 반영됩니다.
-      간이과세자는 2027년 1~12월 전체를 2028년 1월 25일에 한 번에 신고합니다.
-    </p>
-    <p class="small">
-      근거: 부가가치세법 §49, 국세청 세무일정(2027년 1월 25일 ‘2026.2기 부가가치세 확정신고 납부 · 2026.7~12월분’),
-      국세청 신고납부기한(개인 일반과세자·간이는 다음 해 1.1~1.25, 소규모 일반사업자는 예정고지). 2027년 7월 25일은 일요일이라
-      기한 특례로 7월 26일(월)까지입니다(국세기본법 §5).
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 4월 예정고지·7월 확정신고·간이는 한 번에 (원문 FAQ Q3)</div>
+      <div class="note">
+        <b>4월 예정고지·7월 확정신고·간이는 한 번에</b>
+        12월 주문·1월 구매확정은 위 표의 2027년 1기 줄에 들어갑니다. 일반과세자는 4월에 직전 기 납부세액의 50%를 예정고지로 내지만(예정신고 의무 없음), 1월에 확정된 매출은 7월 26일 확정신고 때 제대로 반영됩니다. 간이과세자는 2027년 1~12월 전체를 2028년 1월 25일에 한 번에 신고합니다.
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 근거와 기한 특례</div>
+      <div class="note">
+        <b>근거와 기한 특례</b>
+        근거: 부가가치세법 §49, 국세청 세무일정(2027년 1월 25일 '2026.2기 부가가치세 확정신고 납부 · 2026.7~12월분'), 국세청 신고납부기한(개인 일반과세자·간이는 다음 해 1.1~1.25, 소규모 일반사업자는 예정고지).
+        2027년 7월 25일은 일요일이라 기한 특례로 7월 26일(월)까지입니다(국세기본법 §5, 시행 2026-10-02, 법률 제21987호).
+      </div>
+    </div>
 
     <h2 id="smartstore">3. 스마트스토어 — 세금신고기준일은 구매확정·주문종료일</h2>
-    <p>
-      스마트스토어 판매자센터에는 비슷한 이름의 날짜가 네 개 있습니다. 이것을 섞으면 "왜 부가세신고 내역과 정산서가 다르지"가 시작됩니다.
-      판매자센터 도움말이 정의하는 네 날짜를 먼저 구분합니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>기준일</th><th>뜻</th><th>쓰는 곳</th></tr></thead>
-        <tbody>
-          <tr><td><b>결제일</b></td><td>구매자가 상품을 결제한 날</td><td>매출·주문 조회</td></tr>
-          <tr><td><b>정산기준일</b></td><td>구매확정일. 빠른정산은 집화처리일</td><td>정산 금액·정산예정일 계산</td></tr>
-          <tr><td><b>세금신고기준일</b></td><td><b>구매확정·반품완료·교환완료된 날</b> — 세금계산서 발행·부가세신고의 기준</td><td><b>부가세신고 내역</b></td></tr>
-          <tr><td><b>정산예정일</b></td><td>정산기준일 +1영업일(주말·공휴일 제외)</td><td>통장 입금</td></tr>
-        </tbody>
-      </table>
+    <p>스마트스토어 판매자센터에는 비슷한 이름의 날짜가 <b>네 개</b> 있습니다. 이것을 섞으면 "왜 부가세신고 내역과 정산서가 다르지"가 시작됩니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 스마트스토어 판매자센터의 네 날짜</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:46%"><col style="width:34%"></colgroup>
+          <thead><tr><th>기준일</th><th>뜻</th><th>쓰는 곳</th></tr></thead>
+          <tbody>
+            <tr><td><b>결제일</b></td><td>구매자가 상품을 결제한 날</td><td>매출·주문 조회</td></tr>
+            <tr><td><b>정산기준일</b></td><td>구매확정일. 빠른정산은 집화처리일</td><td>정산 금액·정산예정일 계산</td></tr>
+            <tr><td><b>세금신고기준일</b></td><td>구매확정·반품완료·교환완료된 날 — 세금계산서 발행·부가세신고의 기준</td><td><b>부가세신고 내역</b></td></tr>
+            <tr><td><b>정산예정일</b></td><td>정산기준일 +1영업일(주말·공휴일 제외)</td><td>통장 입금</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      <b>부가세신고 내역</b>은 매월 1일~말일까지의 <b>구매확정 기준</b>으로 만들어지고, 다음 달 3일 이내에 확인됩니다.
-      금액은 부가세·수수료가 모두 포함된 판매금액입니다(수수료 포함 매출로 신고하고, 네이버가 발행한 수수료 세금계산서는 매입으로 받습니다).
-      건별 정산내역과 금액을 대조할 때도 조회기준을 <b>'세금신고기준일'</b>로 바꿔야 숫자가 맞습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>상황</th><th>자동 구매확정</th><th>비고</th></tr></thead>
-        <tbody>
-          <tr><td>배송추적 가능 + <b>배송완료</b></td><td><b>배송완료일 기준 8일 후</b></td><td>3일째 대상 선정 → 5일 내 연장·반품/교환 없으면 확정</td></tr>
-          <tr><td>배송추적 불가<br><span class="small">퀵서비스·방문수령·직접전달·화물배송 등</span></td><td><b>발송처리일 기준 28일 후</b></td><td>출고지가 해외 주소면 45일</td></tr>
-          <tr><td>구매확정 연장</td><td>예정일부터 <b>10일 뒤</b></td><td>최대 3회(재교환 진행 중 최대 4회)</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 부가세신고 내역의 기준과 금액</div>
+      <div class="note">
+        <b>부가세신고 내역의 기준과 금액</b>
+        부가세신고 내역은 매월 1일~말일까지의 구매확정 기준으로 만들어지고, 다음 달 3일 이내에 확인됩니다.
+        금액은 부가세·수수료가 모두 포함된 판매금액입니다(수수료 포함 매출로 신고하고, 네이버가 발행한 수수료 세금계산서는 매입으로 받습니다).
+        건별 정산내역과 금액을 대조할 때도 조회기준을 '세금신고기준일'로 바꿔야 숫자가 맞습니다.
+      </div>
     </div>
-    <p>
-      그래서 <b>12월 29일 결제·12월 31일 배송완료</b> 주문은 고객이 직접 확정하지 않으면 <b>1월 8일</b>에 구매확정되고,
-      2026년 2기가 아니라 <b>2027년 1기</b> 매출이 됩니다. 빠른정산을 써서 집화처리일 기준으로 일찍 정산받았더라도
-      <b>세금신고기준일은 구매확정일</b> 그대로입니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 스마트스토어 자동 구매확정 — 상황별</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:34%"><col style="width:30%"><col style="width:36%"></colgroup>
+          <thead><tr><th>상황</th><th>자동 구매확정</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td><b>배송추적 가능 + 배송완료</b></td><td>배송완료일 기준 <b>8일 후</b></td><td>3일째 대상 선정 → 5일 내 연장·반품/교환 없으면 확정</td></tr>
+            <tr><td><b>배송추적 불가</b><br><span class="small">(퀵서비스·방문수령·직접전달·화물배송 등)</span></td><td>발송처리일 기준 <b>28일 후</b></td><td>출고지가 해외 주소면 45일</td></tr>
+            <tr><td><b>구매확정 연장</b></td><td>예정일부터 <b>10일 뒤</b></td><td>최대 3회(재교환 진행 중 최대 4회)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p>그래서 <b>12월 29일 결제·12월 31일 배송완료</b> 주문은 고객이 직접 확정하지 않으면 <b>1월 8일</b>에 구매확정되고, 2026년 2기가 아니라 <b>2027년 1기</b> 매출이 됩니다. 빠른정산을 써서 집화처리일 기준으로 일찍 정산받았더라도 세금신고기준일은 구매확정일 그대로입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 빠른정산도 세금신고기준일은 그대로</div>
+      <div class="tip">
+        <b>빠른정산도 세금신고기준일은 그대로</b>
+        12월 29일 결제·12월 31일 배송완료 → 1월 8일 자동 구매확정 → 2027년 1기 매출.
+        빠른정산으로 집화처리일 기준 일찍 정산받아도 세금신고기준일은 구매확정일 그대로입니다.
+      </div>
+    </div>
 
     <h2 id="coupang">4. 쿠팡 — 매출인식일은 구매확정일 또는 배송완료+7일</h2>
-    <p>
-      쿠팡 윙의 부가세 신고내역·매출내역은 <b>매출인식일</b> 기준입니다. 쿠팡 Open API 문서는 매출인식일을
-      <b>구매확정일(고객이 확정하지 않으면 배송완료 후 7일)</b>로 설명하고, 결제완료일과 매출인식일을 별개 항목으로 둡니다.
-      윙 화면에도 현금영수증 발행내역은 매출인식 기준으로 국세청 전송자료(결제기준)와 다르다고 안내돼 있습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>정산 방식</th><th>부가세 귀속</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>주정산</b></td>
-            <td>매주 월~일 구매확정 주문의 정산금 <b>70% 지급</b>, 나머지 <b>30%는 보관 후 월 단위 합산 지급</b></td>
-            <td rowspan="2"><b>매출인식일(구매확정 또는 배송완료+7일)</b>이 속한 과세기간<br><span class="small">지급 회차·유보와 무관</span></td>
-          </tr>
-          <tr>
-            <td><b>월정산</b></td>
-            <td>한 달 구매확정 주문의 정산금 <b>100%</b>, 매달 마지막 날부터 <b>영업일 15일 후</b> 지급</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>쿠팡 윙의 부가세 신고내역·매출내역은 <b>매출인식일</b> 기준입니다. 쿠팡 Open API 문서는 매출인식일을 <b>구매확정일(고객이 확정하지 않으면 배송완료 후 7일)</b>로 설명하고, 결제완료일과 매출인식일을 별개 항목으로 둡니다. 윙 화면에도 현금영수증 발행내역은 매출인식 기준으로 국세청 전송자료(결제기준)와 다르다고 안내돼 있습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 쿠팡 정산 방식 — 주정산·월정산</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:14%"><col style="width:46%"><col style="width:40%"></colgroup>
+          <thead><tr><th>구분</th><th>정산 방식</th><th>부가세 귀속</th></tr></thead>
+          <tbody>
+            <tr><td><b>주정산</b></td><td>매주 월~일 구매확정 주문의 정산금 <b>70% 지급</b>, 나머지 30%는 보관 후 월 단위 합산 지급</td><td>매출인식일(구매확정 또는 배송완료+7일)이 속한 과세기간 — <b>지급 회차·유보와 무관</b></td></tr>
+            <tr><td><b>월정산</b></td><td>한 달 구매확정 주문의 정산금 <b>100%</b>, 매달 마지막 날부터 영업일 15일 후 지급</td><td>매출인식일이 속한 과세기간</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      12월 29일 결제·12월 31일 배송완료라면 자동 구매확정일은 <b>1월 7일</b>이고, 이 주문은 2027년 1기 매출입니다.
-      주정산을 택했다면 70%는 1월에, 나머지 30%는 3월에 들어올 수 있지만, 매출 귀속은 <b>1월 7일이 속한 2027년 1기</b> 하나입니다.
-      30%가 늦게 들어오는 것은 <b>입금 시점</b>의 문제이지 과세기간을 바꾸지 않습니다.
-    </p>
-    <div class="note">
-      <b>로켓배송 판매자는 다릅니다</b>
-      쿠팡에 상품을 파는 로켓배송(매입)은 쿠팡이 세금계산서를 발행하는 구조라 위 매출인식일 설명이 적용되지 않습니다.
-      여기서는 쿠팡 마켓플레이스(윙)·로켓그로스 판매자를 기준으로 씁니다. 쿠팡 정산 비율·자동확정 일수는 정책이 바뀔 수 있어
-      윙 공지와 정산 화면에서 확인하세요.
+
+    <p>12월 29일 결제·12월 31일 배송완료라면 자동 구매확정일은 <b>1월 7일</b>이고, 이 주문은 2027년 1기 매출입니다. 주정산을 택했다면 70%는 1월에, 나머지 30%는 3월에 들어올 수 있지만, 매출 귀속은 1월 7일이 속한 2027년 1기 하나입니다. 30%가 늦게 들어오는 것은 입금 시점의 문제이지 과세기간을 바꾸지 않습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 로켓배송 판매자는 다릅니다</div>
+      <div class="note">
+        <b>로켓배송 판매자는 다릅니다</b>
+        쿠팡에 상품을 파는 로켓배송(매입)은 쿠팡이 세금계산서를 발행하는 구조라 위 매출인식일 설명이 적용되지 않습니다.
+        여기서는 쿠팡 마켓플레이스(윙)·로켓그로스 판매자를 기준으로 씁니다. 쿠팡 정산 비율·자동확정 일수는 정책이 바뀔 수 있어 윙 공지와 정산 화면에서 확인하세요.
+      </div>
     </div>
 
     <h2 id="delivery">5. 배달앱 — 주문·배달일 기준, 정산은 3·4·5영업일 뒤</h2>
-    <p>
-      배달앱은 음식 배달이라는 용역이라 역무 제공이 끝난 날(주문·배달일)이 속한 과세기간에 넣습니다.
-      통장에 들어오는 정산금은 배달앱별로 <b>3·4·5영업일</b> 뒤에 들어오므로, 연말 주문의 입금은 대부분 1월입니다.
-      하지만 매출은 <b>2026년 2기</b>입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>앱</th><th>정산 입금</th><th>부가세 신고자료</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>배달의민족</b></td>
-            <td>일 단위, <b>영업일 3일 후</b> 입금(주말·공휴일 제외)</td>
-            <td>배민셀프서비스 → 부가세신고내역. <b>'만나서결제 같이 보기'</b>를 켜야 만나서결제가 보임</td>
-          </tr>
-          <tr>
-            <td><b>쿠팡이츠</b></td>
-            <td>일 단위, <b>4영업일 후</b> 지갑 정산 → <b>출금 신청</b>해야 입금(KYC)</td>
-            <td>사장님포털 → 부가세신고자료. 판매 열 − 환불 열. 현금은 자동 현금영수증 발행 안내</td>
-          </tr>
-          <tr>
-            <td><b>요기요</b></td>
-            <td>일 단위, <b>+5영업일</b> 입금. 이전 미지급·미수금은 다음 회차 가감</td>
-            <td>사장님포털 → 정산/세금 → 부가세신고자료. 현장카드·현금영수증 중복 신고 주의</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>배달앱은 음식 배달이라는 용역이라 <b>역무 제공이 끝난 날(주문·배달일)</b>이 속한 과세기간에 넣습니다. 통장에 들어오는 정산금은 배달앱별로 3·4·5영업일 뒤에 들어오므로, 연말 주문의 입금은 대부분 1월입니다. 하지만 매출은 2026년 2기입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 배달앱 3곳 — 정산 입금·부가세 신고자료</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:15%"><col style="width:42%"><col style="width:43%"></colgroup>
+          <thead><tr><th>앱</th><th>정산 입금</th><th>부가세 신고자료</th></tr></thead>
+          <tbody>
+            <tr><td><b>배달의민족</b></td><td>일 단위, 영업일 3일 후 입금(주말·공휴일 제외)</td><td>배민셀프서비스 → 부가세신고내역. '만나서결제 같이 보기'를 켜야 만나서결제가 보임</td></tr>
+            <tr><td><b>쿠팡이츠</b></td><td>일 단위, 4영업일 후 지갑 정산 → 출금 신청 해야 입금(KYC)</td><td>사장님포털 → 부가세신고자료. 판매 열 − 환불 열. 현금은 자동 현금영수증 발행 안내</td></tr>
+            <tr><td><b>요기요</b></td><td>일 단위, +5영업일 입금. 이전 미지급·미수금은 다음 회차 가감</td><td>사장님포털 → 정산/세금 → 부가세신고자료. 현장카드·현금영수증 중복 신고 주의</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      12월 31일 밤 주문이 1월 5~7일에 입금돼도, 그 주문의 매출은 12월에 배달(제공)됐다면 <b>2026년 2기</b>입니다.
-      반대로 11월 30일 주문·12월 2일 입금은 <b>12월이 아니라 11월(2기 안)</b> 매출입니다.
-      배민 안내 기준 부가세 신고기한은 상반기(1~6월) 7월 25일, 하반기(7~12월) 다음 해 1월 25일입니다.
-    </p>
-    <div class="tip">
-      <b>만나서결제는 매출에는 있고 정산에는 없습니다</b>
-      배민 부가세신고내역은 기본 조회에서 바로결제만 보이고, 필터에서 '만나서결제 같이 보기'를 켜야 배민만나서결제(카드·현금)가 나옵니다.
-      이 금액은 통장에 들어오지 않지만 손님이 가게에서 결제한 <b>매출</b>입니다. 켜지 않으면 12월 매출이 통째로 작아집니다.
-      반대로 현장 카드단말기로 결제된 금액은 카드사 매출자료에도 잡히므로 <b>두 번 넣지 않게</b> 주문번호로 거릅니다.
+
+    <p>12월 31일 밤 주문이 1월 5~7일에 입금돼도, 그 주문의 매출은 12월에 배달(제공)됐다면 <b>2026년 2기</b>입니다. 반대로 11월 30일 주문·12월 2일 입금은 12월이 아니라 11월(2기 안) 매출입니다. 배민 안내 기준 부가세 신고기한은 상반기(1~6월) 7월 25일, 하반기(7~12월) 다음 해 1월 25일입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 만나서결제는 매출에는 있고 정산에는 없습니다</div>
+      <div class="tip">
+        <b>만나서결제는 매출에는 있고 정산에는 없습니다</b>
+        배민 부가세신고내역은 기본 조회에서 바로결제만 보이고, 필터에서 '만나서결제 같이 보기'를 켜야 배민만나서결제(카드·현금)가 나옵니다.
+        이 금액은 통장에 들어오지 않지만 손님이 가게에서 결제한 매출입니다. 켜지 않으면 12월 매출이 통째로 작아집니다.
+        반대로 현장 카드단말기로 결제된 금액은 카드사 매출자료에도 잡히므로 두 번 넣지 않게 주문번호로 거릅니다.
+      </div>
     </div>
 
     <h2 id="why3">6. 홈택스 vs 판매자센터, 어긋나는 3가지 이유</h2>
-    <p>
-      1월 초에 홈택스를 열면 신용카드·현금영수증·판매(결제)대행 자료가 보이고, 판매자센터에는 부가세신고 내역이 있습니다.
-      숫자가 다르면 "누락인가" 싶지만, 12월 말~1월 초 경계에서는 <b>세 가지 구조적 이유</b>로 어긋납니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>이유</th><th>무엇이 다른가</th><th>12월 말~1월 초 예</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>① 기준일 차이</b></td>
-            <td>홈택스 신용카드 자료는 <b>결제(승인)일</b>, 현금영수증은 <b>발급일</b> 기준. 판매자센터·쿠팡·배달앱 신고자료는 <b>구매확정·매출인식·주문·배달일</b> 기준</td>
-            <td>12/29 결제·1/3 구매확정 → 카드 자료에는 <b>12월</b>, 판매자센터 12월 신고내역에는 <b>없음</b>(1기로 이월)</td>
-          </tr>
-          <tr>
-            <td><b>② 판매대행 자료 시점</b></td>
-            <td>판매·결제대행 사업자는 분기 다음 달 15일까지 자료 제출(법 §75). 홈택스 신용카드 자료에서는 <b>판매대행을 거친 결제를 빼고</b> 제공</td>
-            <td>1월 초에 조회하면 10~12월 판매대행 자료가 비어 보임(2026년 1월 실제 <b>1.16</b> 반영). 판매대행 자료와 판매자센터 금액을 그대로 더하면 <b>이중 계상</b></td>
-          </tr>
-          <tr>
-            <td><b>③ 연말 이월·반품</b></td>
-            <td>12월 결제·1월 구매확정(자동확정 포함)은 <b>1기로 이월</b>, 12월 구매확정 후 1월 반품완료는 <b>반품완료일이 속한 1기에서 차감</b>. 부분취소·변동배송비도 기준일이 다름</td>
-            <td>12월 카드 결제분 726,000원 중 4건 561,000원이 1월 확정으로 이월. 12월 확정 55,000원은 1월 반품으로 1기에서 차감</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>1월 초에 홈택스를 열면 신용카드·현금영수증·판매(결제)대행 자료가 보이고, 판매자센터에는 부가세신고 내역이 있습니다. 숫자가 다르면 "누락인가" 싶지만, 12월 말~1월 초 경계에서는 <b>세 가지 구조적 이유</b>로 어긋납니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 홈택스 vs 판매자센터 — 어긋나는 3가지 이유</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:17%"><col style="width:44%"><col style="width:39%"></colgroup>
+          <thead><tr><th>이유</th><th>무엇이 다른가</th><th>12월 말~1월 초 예</th></tr></thead>
+          <tbody>
+            <tr><td><b>① 기준일 차이</b></td><td>홈택스 신용카드 자료는 결제(승인)일, 현금영수증은 발급일 기준. 판매자센터·쿠팡·배달앱 신고자료는 구매확정·매출인식·주문·배달일 기준</td><td>12/29 결제·1/3 구매확정 → 카드 자료에는 12월, 판매자센터 12월 신고내역에는 없음 (1기로 이월)</td></tr>
+            <tr><td><b>② 판매대행 자료 시점</b></td><td>판매·결제대행 사업자는 분기 다음 달 15일까지 자료 제출(법 §75). 홈택스 신용카드 자료에서는 판매대행을 거친 결제를 빼고 제공</td><td>1월 초에 조회하면 10~12월 판매대행 자료가 비어 보임(2026년 1월 실제 1.16 반영). 판매대행 자료와 판매자센터 금액을 그대로 더하면 이중 계상</td></tr>
+            <tr><td><b>③ 연말 이월·반품</b></td><td>12월 결제·1월 구매확정(자동확정 포함)은 1기로 이월, 12월 구매확정 후 1월 반품완료는 반품완료일이 속한 1기에서 차감. 부분취소·변동배송비도 기준일이 다름</td><td>12월 카드 결제분 726,000원 중 4건 561,000원이 1월 확정으로 이월. 12월 확정 55,000원은 1월 반품으로 1기에서 차감</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      세 가지를 알면 확인 순서가 정해집니다. <b>판매자센터 기준으로 신고 숫자를 잡고, 홈택스는 대조표로만 쓰고,
-      1월 16일 이후에 판매대행 자료를 한 번 더 확인</b>하는 것입니다. 다음 절의 4단계가 그 순서입니다.
-    </p>
+
+    <p>세 가지를 알면 확인 순서가 정해집니다. <b>판매자센터 기준으로 신고 숫자를 잡고, 홈택스는 대조표로만 쓰고, 1월 16일 이후에 판매대행 자료를 한 번 더 확인</b>하는 것입니다.</p>
 
     <h2 id="check">7. 확인법 4단계 — 1월 25일 전에</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>순서</th><th>할 일</th><th>어디서 · 무엇으로</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>① 기준일 통일</b></td>
-            <td>판매자센터·앱 부가세 신고자료를 <b>세금신고기준일(구매확정·매출인식·주문·배달일)</b>로 내려받기</td>
-            <td>스마트스토어 건별 정산내역 조회기준 '세금신고기준일' · 쿠팡 매출내역 '매출인식일' · 배민·요기요·쿠팡이츠 부가세 신고자료 7~12월</td>
-          </tr>
-          <tr>
-            <td><b>② 홈택스 최종 조회</b></td>
-            <td><b>1월 15~17일 이후</b> 신용카드·현금영수증·판매(결제)대행 자료를 다시 조회해 확정</td>
-            <td>홈택스 신고자료 통합조회. 2026년 1월 실제: 현금영수증 1.1 · 신용카드 1.14 · 판매대행 1.16 (2027년 날짜는 국세청 안내 확인)</td>
-          </tr>
-          <tr>
-            <td><b>③ 경계 주문 목록</b></td>
-            <td>12월 결제+1월 구매확정 주문, 12월 구매확정+1월 반품완료 주문을 주문번호·금액으로 뽑아 <b>이월 메모</b> 남기기</td>
-            <td>주문번호·결제일·구매확정일·공급대가 4열. 합계가 홈택스와의 차이와 같은지 맞춰 보기(아래 9절)</td>
-          </tr>
-          <tr>
-            <td><b>④ 대조 후 신고</b></td>
-            <td>신고 매출은 <b>판매자센터·앱 신고자료 한 곳</b>에서 잡고, 홈택스는 차이 설명용으로만 사용. 판매대행 자료는 따로 더하지 않기</td>
-            <td>홈택스 판매대행 자료는 판매자센터 신고내역과 같은 주문이 겹칩니다. 수수료 계산서는 매입으로 따로 공제</td>
-          </tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 확인법 4단계 — 순서·할 일·어디서</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:16%"><col style="width:44%"><col style="width:40%"></colgroup>
+          <thead><tr><th>순서</th><th>할 일</th><th>어디서 · 무엇으로</th></tr></thead>
+          <tbody>
+            <tr><td><b>① 기준일 통일</b></td><td>판매자센터·앱 부가세 신고자료를 세금신고기준일(구매확정·매출인식·주문·배달일)로 내려받기</td><td>스마트스토어 건별 정산내역 조회기준 '세금신고기준일' · 쿠팡 매출내역 '매출인식일' · 배민·요기요·쿠팡이츠 부가세 신고자료 7~12월</td></tr>
+            <tr><td><b>② 홈택스 최종 조회</b></td><td>1월 15~17일 이후 신용카드·현금영수증·판매(결제)대행 자료를 다시 조회해 확정</td><td>홈택스 신고자료 통합조회. 2026년 1월 실제: 현금영수증 1.1 · 신용카드 1.14 · 판매대행 1.16 (2027년 날짜는 국세청 안내 확인)</td></tr>
+            <tr><td><b>③ 경계 주문 목록</b></td><td>12월 결제+1월 구매확정 주문, 12월 구매확정+1월 반품완료 주문을 주문번호·금액으로 뽑아 이월 메모 남기기</td><td>주문번호·결제일·구매확정일·공급대가 4열. 합계가 홈택스와의 차이와 같은지 맞춰 보기(아래 9절)</td></tr>
+            <tr><td><b>④ 대조 후 신고</b></td><td>신고 매출은 판매자센터·앱 신고자료 한 곳에서 잡고, 홈택스는 차이 설명용으로만 사용. 판매대행 자료는 따로 더하지 않기</td><td>홈택스 판매대행 자료는 판매자센터 신고내역과 같은 주문이 겹칩니다. 수수료 계산서는 매입으로 따로 공제</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="note">
-      <b>1월 초에 "숫자가 없다"와 "매출이 없다"는 다릅니다</b>
-      판매(결제)대행 자료는 분기 다음 달 15일 제출이라 1월 15일 전에는 10~12월분이 비어 있을 수 있습니다.
-      1월 초에 조회한 홈택스 판매대행 칸이 0원이라도 매출이 없는 것이 아닙니다. 1월 16일 이후에 한 번 더 봅니다.
-      2027년 1월의 정확한 미리채움 제공일은 국세청 신고안내·보도자료에서 확인하세요.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 1월 초에 "숫자가 없다"와 "매출이 없다"는 다릅니다</div>
+      <div class="note">
+        <b>1월 초에 "숫자가 없다"와 "매출이 없다"는 다릅니다</b>
+        판매(결제)대행 자료는 분기 다음 달 15일 제출이라 1월 15일 전에는 10~12월분이 비어 있을 수 있습니다.
+        1월 초에 조회한 홈택스 판매대행 칸이 0원이라도 매출이 없는 것이 아닙니다. 1월 16일 이후에 한 번 더 봅니다.
+        2027년 1월의 정확한 미리채움 제공일은 국세청 신고안내·보도자료에서 확인하세요.
+      </div>
     </div>
 
     <h2 id="example">8. 가상 예시 — 6건이 165,000원과 506,000원으로 갈린다</h2>
-    <p>
-      2026년 12월~2027년 1월 경계 주문 6건을 가정합니다. 모두 카드 결제, 스마트스토어·쿠팡 마켓플레이스 등
-      구매확정 구조가 있는 채널이고, 금액은 부가세 포함 공급대가입니다.
-      <b>O-001·O-006은 12월 구매확정</b>, <b>O-002~O-005는 1월 구매확정</b>이며, O-006은 1월 4일 반품완료됐습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>주문 · 날짜</th><th class="num">공급대가</th><th>부가세 귀속</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>O-001</b> · 결제 12/22 → 배송완료 12/24 → <b>구매확정 12/26</b>(직접) · 정산 12/28</td>
-            <td class="num">110,000</td>
-            <td><b>2026년 2기</b></td>
-          </tr>
-          <tr>
-            <td><b>O-002</b> · 결제 12/28 → 배송완료 12/30 → <b>자동확정 1/6</b>(+7) · 정산 1/7</td>
-            <td class="num">165,000</td>
-            <td><b>2027년 1기</b> 이월</td>
-          </tr>
-          <tr>
-            <td><b>O-003</b> · 결제 12/29 → 배송완료 12/31 → <b>자동확정 1/7</b>(+7) · 정산 1/8</td>
-            <td class="num">99,000</td>
-            <td><b>2027년 1기</b> 이월</td>
-          </tr>
-          <tr>
-            <td><b>O-004</b> · 결제 12/30 → 배송완료 1/2 → <b>구매확정 1/5</b>(직접) · 정산 1/6</td>
-            <td class="num">220,000</td>
-            <td><b>2027년 1기</b> 이월</td>
-          </tr>
-          <tr>
-            <td><b>O-005</b> · 결제 12/31 → 배송완료 1/4 → <b>자동확정 1/11</b>(+7) · 정산 1/12</td>
-            <td class="num">77,000</td>
-            <td><b>2027년 1기</b> 이월</td>
-          </tr>
-          <tr>
-            <td><b>O-006</b> · 결제 12/17 → 배송완료 12/19 → <b>구매확정 12/22</b> · 정산 12/23 → <b>1/4 반품완료</b></td>
-            <td class="num">55,000</td>
-            <td>2기 귀속 → <b>1기에서 −55,000</b></td>
-          </tr>
-        </tbody>
-      </table>
+    <p>2026년 12월~2027년 1월 경계 주문 6건을 가정합니다. 모두 카드 결제, 스마트스토어·쿠팡 마켓플레이스 등 구매확정 구조가 있는 채널이고, 금액은 부가세 포함 공급대가입니다. O-001·O-006은 12월 구매확정, O-002~O-005는 1월 구매확정이며, O-006은 1월 4일 반품완료됐습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 가상 경계 주문 6건 — 공급대가와 부가세 귀속</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:56%"><col style="width:16%"><col style="width:28%"></colgroup>
+          <thead><tr><th>주문 · 날짜</th><th>공급대가</th><th>부가세 귀속</th></tr></thead>
+          <tbody>
+            <tr><td><b>O-001</b> · 결제 12/22 → 배송완료 12/24 → 구매확정 12/26 (직접) · 정산 12/28</td><td>110,000</td><td><b>2026년 2기</b></td></tr>
+            <tr><td><b>O-002</b> · 결제 12/28 → 배송완료 12/30 → 자동확정 1/6 (+7) · 정산 1/7</td><td>165,000</td><td><b>2027년 1기 이월</b></td></tr>
+            <tr><td><b>O-003</b> · 결제 12/29 → 배송완료 12/31 → 자동확정 1/7 (+7) · 정산 1/8</td><td>99,000</td><td><b>2027년 1기 이월</b></td></tr>
+            <tr><td><b>O-004</b> · 결제 12/30 → 배송완료 1/2 → 구매확정 1/5 (직접) · 정산 1/6</td><td>220,000</td><td><b>2027년 1기 이월</b></td></tr>
+            <tr><td><b>O-005</b> · 결제 12/31 → 배송완료 1/4 → 자동확정 1/11 (+7) · 정산 1/12</td><td>77,000</td><td><b>2027년 1기 이월</b></td></tr>
+            <tr><td><b>O-006</b> · 결제 12/17 → 배송완료 12/19 → 구매확정 12/22 · 정산 12/23 → 1/4 반품완료</td><td>55,000</td><td>2기 귀속 → <b>1기에서 −55,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">가상 거래. 모두 카드 결제, 구매확정 구조가 있는 채널이라고 가정한 부가세 포함 공급대가입니다.</div>
     </div>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>계산</th><th class="num">금액</th></tr></thead>
-        <tbody>
-          <tr><td><b>2026년 2기 귀속</b></td><td>O-001 110,000 + O-006 55,000</td><td class="num"><b>165,000</b></td></tr>
-          <tr><td>2027년 1기 이월</td><td>O-002 165,000 + O-003 99,000 + O-004 220,000 + O-005 77,000</td><td class="num">561,000</td></tr>
-          <tr><td>1기 반품 차감</td><td>O-006 반품완료 1/4 → 1기에서 차감</td><td class="num">−55,000</td></tr>
-          <tr><td><b>2027년 1기 귀속</b></td><td>561,000 − 55,000</td><td class="num"><b>506,000</b></td></tr>
-          <tr><td><b>2기 + 1기</b></td><td>165,000 + 506,000 = 726,000 − 55,000</td><td class="num"><b>671,000</b></td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 6건의 귀속 합계 — 2기 165,000 · 1기 506,000</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:26%"><col style="width:52%"><col style="width:22%"></colgroup>
+          <thead><tr><th>구분</th><th>계산</th><th>금액</th></tr></thead>
+          <tbody>
+            <tr><td><b>2026년 2기 귀속</b></td><td>O-001 110,000 + O-006 55,000</td><td><b>165,000</b></td></tr>
+            <tr><td><b>2027년 1기 이월</b></td><td>O-002 165,000 + O-003 99,000 + O-004 220,000 + O-005 77,000</td><td><b>561,000</b></td></tr>
+            <tr><td>1기 반품 차감</td><td>O-006 반품완료 1/4 → 1기에서 차감</td><td><b>−55,000</b></td></tr>
+            <tr><td><b>2027년 1기 귀속</b></td><td>561,000 − 55,000</td><td><b>506,000</b></td></tr>
+            <tr><td>2기 + 1기</td><td>165,000 + 506,000 = 726,000 − 55,000</td><td>671,000</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      결제일로 보면 6건 모두 12월이라 <b>726,000원</b>이 2026년 2기처럼 보이지만, 구매확정일로 나누면
-      <b>2기 165,000원 + 1기 506,000원 = 671,000원</b>이고, 차이 55,000원은 1월 반품 차감입니다.
-      정산 입금일로 보면 12월 정산 165,000원, 1월 정산 561,000원인데 1기 매출은 506,000원입니다 — <b>정산일은 귀속 기준이 아닙니다</b>.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 결제일·구매확정일·정산 입금일 비교</div>
+      <div class="note">
+        <b>결제일·구매확정일·정산 입금일 비교</b>
+        결제일로 보면 6건 모두 12월이라 <b>726,000원</b>이 2026년 2기처럼 보이지만, 구매확정일로 나누면 <b>2기 165,000원 + 1기 506,000원 = 671,000원</b>이고, 차이 55,000원은 1월 반품 차감입니다.
+        정산 입금일로 보면 12월 정산 165,000원, 1월 정산 561,000원인데 1기 매출은 506,000원입니다 — 정산일은 귀속 기준이 아닙니다.
+      </div>
+    </div>
 
     <h2 id="reconcile">9. 숫자 3개 검산 — 726,000 · 165,000 · 506,000</h2>
-    <p>
-      같은 6건을 세 자료에 놓으면 이렇게 닫힙니다. 일반과세자 가정으로 부가세는 공급대가 × 10/110입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>자료</th><th>기준</th><th class="num">금액</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>홈택스 신용카드 매출자료</b></td>
-            <td>결제일(전부 12월 결제)</td>
-            <td class="num"><b>726,000</b></td>
-          </tr>
-          <tr>
-            <td><b>판매자센터 2026년 2기</b></td>
-            <td>12월 구매확정(세금신고기준일)</td>
-            <td class="num"><b>165,000</b></td>
-          </tr>
-          <tr>
-            <td>차이</td>
-            <td>726,000 − 165,000 = 1월 구매확정 이월 4건</td>
-            <td class="num"><b>561,000</b></td>
-          </tr>
-          <tr>
-            <td><b>판매자센터 2027년 1기</b></td>
-            <td>1월 이월 561,000 − 1월 반품 55,000</td>
-            <td class="num"><b>506,000</b></td>
-          </tr>
-          <tr>
-            <td>전체 검산</td>
-            <td>165,000 + 506,000 = 726,000 − 55,000 → <b>오차 0원</b></td>
-            <td class="num">671,000</td>
-          </tr>
-          <tr>
-            <td>부가세(일반, 10/110)</td>
-            <td>2기 15,000 · 1기 46,000 · 합계 61,000</td>
-            <td class="num"><b>61,000</b></td>
-          </tr>
-          <tr>
-            <td>정산 입금(참고)</td>
-            <td>12월 165,000 · 1월 561,000 — 1기 매출 506,000과 다름</td>
-            <td class="num">561,000</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>같은 6건을 세 자료에 놓으면 이렇게 닫힙니다. 일반과세자 가정으로 부가세는 공급대가 × 10/110입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 세 자료 대조 검산 — 726,000 · 165,000 · 561,000 · 506,000</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:26%"><col style="width:46%"><col style="width:28%"></colgroup>
+          <thead><tr><th>자료</th><th>기준</th><th>금액</th></tr></thead>
+          <tbody>
+            <tr><td>홈택스 신용카드 매출자료</td><td>결제일(전부 12월 결제)</td><td>726,000</td></tr>
+            <tr><td><b>판매자센터 2026년 2기</b></td><td>12월 구매확정(세금신고기준일)</td><td><b>165,000</b></td></tr>
+            <tr><td>차이</td><td>726,000 − 165,000 = 1월 구매확정 이월 4건</td><td>561,000</td></tr>
+            <tr><td><b>판매자센터 2027년 1기</b></td><td>1월 이월 561,000 − 1월 반품 55,000</td><td><b>506,000</b></td></tr>
+            <tr><td><b>전체 검산</b></td><td>165,000 + 506,000 = 726,000 − 55,000 → 오차 0원</td><td><b>671,000</b></td></tr>
+            <tr><td>부가세(일반, 10/110)</td><td>2기 15,000 · 1기 46,000 · 합계 61,000</td><td>61,000</td></tr>
+            <tr><td>정산 입금(참고)</td><td>12월 165,000 · 1월 561,000 — 1기 매출 506,000과 다름</td><td>561,000</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      부가세 검산은 이렇습니다. 공급대가 726,000원의 매출세액은 <b>66,000원</b>(726,000 × 10/110)이고,
-      반품 55,000원의 세액은 <b>5,000원</b>이라 최종 <b>61,000원</b>입니다. 2기 15,000원 + 1기 46,000원 = 61,000원으로 같습니다.
-      이 숫자는 글의 검산용 가상 예시이며 실제 신고 결과가 아닙니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 부가세 검산 — 66,000 · 5,000 · 61,000</div>
+      <div class="note">
+        <b>부가세 검산 — 66,000 · 5,000 · 61,000</b>
+        공급대가 726,000원의 매출세액은 <b>66,000원</b>(726,000 × 10/110)이고, 반품 55,000원의 세액은 <b>5,000원</b>이라 최종 <b>61,000원</b>입니다.
+        2기 15,000원 + 1기 46,000원 = 61,000원으로 같습니다. 이 숫자는 글의 검산용 가상 예시이며 실제 신고 결과가 아닙니다.
+      </div>
+    </div>
 
     <h2 id="hometax">10. 홈택스 3가지 자료 — 무엇을 빼고 더하나</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>자료</th><th>기준일 · 제공</th><th>신고에 쓰는 법</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>신용카드 매출자료</b></td>
-            <td>결제(승인)일. 매월 15일경 직전 달까지. 부가세 포함</td>
-            <td>참고용. <b>현금영수증 발행분 제외</b>, <b>판매대행 경유 카드 결제 제외</b></td>
-          </tr>
-          <tr>
-            <td><b>현금영수증 매출</b></td>
-            <td>발급일. 분기 시작일(1.1)에 직전 분기 조회</td>
-            <td>발급분은 신고서에 반영. 배달앱·스토어 신고자료와 겹치면 한 번만</td>
-          </tr>
-          <tr>
-            <td><b>판매(결제)대행 자료</b></td>
-            <td>결제 기준. 분기 다음 달 15일 제출(법 §75) → 2026년 1월 실제 1.16 반영</td>
-            <td>판매자센터·앱 신고자료와 <b>대조용</b>. 그대로 더하면 중복</td>
-          </tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> 홈택스 3가지 자료 — 기준일·제공·신고에 쓰는 법</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:44%"><col style="width:34%"></colgroup>
+          <thead><tr><th>자료</th><th>기준일 · 제공</th><th>신고에 쓰는 법</th></tr></thead>
+          <tbody>
+            <tr><td><b>신용카드 매출자료</b></td><td>결제(승인)일. 매월 15일경 직전 달까지. 부가세 포함</td><td>참고용. 현금영수증 발행분 제외, 판매대행 경유 카드 결제 제외</td></tr>
+            <tr><td><b>현금영수증 매출</b></td><td>발급일. 분기 시작일(1.1)에 직전 분기 조회</td><td>발급분은 신고서에 반영. 배달앱·스토어 신고자료와 겹치면 한 번만</td></tr>
+            <tr><td><b>판매(결제)대행 자료</b></td><td>결제 기준. 분기 다음 달 15일 제출(법 §75) → 2026년 1월 실제 1.16 반영</td><td>판매자센터·앱 신고자료와 대조용. 그대로 더하면 중복</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      홈택스 <b>신고자료 통합조회</b>에는 전자세금계산서·신용카드·현금영수증·판매(결제)대행·사업용 카드 매입이 칸별로 나옵니다.
-      신용카드 매출 칸과 판매(결제)대행 칸은 서로 다른 결제 경로라 <b>둘 다 봐야 전체 매출</b>이 보이고,
-      반대로 판매자센터 신고자료와 판매(결제)대행 자료는 <b>같은 주문을 양쪽에서 자른 것</b>이라 더하지 않습니다.
-      현금영수증으로 발급된 판매대행 거래는 판매대행 자료에서 빠지는 구조(전자상거래 자료제출 고시)라,
-      결제수단별로 나눠 보고 한 번만 넣습니다.
-    </p>
-    <div class="tip">
-      <b>홈택스에서 보는 순서</b>
-      ① 홈택스 &gt; 세금신고 &gt; 부가가치세 신고 &gt; 신고도움 자료 조회 &gt; 신고자료 통합조회에서 2026년 2기(개인 일반은 확정 하반기, 간이는 확정)를 고릅니다.
-      ② 신용카드·판매(결제)대행·현금영수증 칸을 각각 열어 12월 말~1월 초 경계를 확인합니다.
-      ③ 내 판매자센터 2기 합계와 비교해 차이를 '이월·반품·기준일' 세 가지로 설명해 봅니다. 설명이 안 되는 차이만 세무대리인에게 묻습니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 25</span> 신고자료 통합조회 읽는 법</div>
+      <div class="note">
+        <b>신고자료 통합조회 읽는 법</b>
+        홈택스 신고자료 통합조회에는 전자세금계산서·신용카드·현금영수증·판매(결제)대행·사업용 카드 매입이 칸별로 나옵니다.
+        신용카드 매출 칸과 판매(결제)대행 칸은 서로 다른 결제 경로라 둘 다 봐야 전체 매출이 보이고, 반대로 판매자센터 신고자료와 판매(결제)대행 자료는 같은 주문을 양쪽에서 자른 것이라 더하지 않습니다.
+        현금영수증으로 발급된 판매대행 거래는 판매대행 자료에서 빠지는 구조(전자상거래 자료제출 고시)라, 결제수단별로 나눠 보고 한 번만 넣습니다.
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 26</span> 홈택스에서 보는 순서</div>
+      <div class="tip">
+        <b>홈택스에서 보는 순서</b>
+        <b>①</b> 홈택스 &gt; 세금신고 &gt; 부가가치세 신고 &gt; 신고도움 자료 조회 &gt; 신고자료 통합조회에서 2026년 2기(개인 일반은 확정 하반기, 간이는 확정)를 고릅니다.
+        <b>②</b> 신용카드·판매(결제)대행·현금영수증 칸을 각각 열어 12월 말~1월 초 경계를 확인합니다.
+        <b>③</b> 내 판매자센터 2기 합계와 비교해 차이를 '이월·반품·기준일' 세 가지로 설명해 봅니다. 설명이 안 되는 차이만 세무대리인에게 묻습니다.
+      </div>
     </div>
 
     <h2 id="income">11. 부가세는 1월, 종합소득세는 12월</h2>
-    <p>
-      같은 주문인데 부가가치세와 종합소득세의 귀속이 다릅니다. 부가세는 약관상 <b>구매확정일</b>이 공급시기지만,
-      소득세는 <b>상품을 인도한 날</b>이 수입시기입니다(소득세법 시행령 §48).
-      그래서 12월에 배송하고 1월에 구매확정된 주문은 <b>부가세는 2027년 1기, 종합소득세 수입금액은 2026년</b>이 됩니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>부가가치세</th><th>종합소득세</th></tr></thead>
-        <tbody>
-          <tr><td>귀속 기준</td><td>구매확정(자동확정 포함)일</td><td>상품을 인도한 날</td></tr>
-          <tr><td>12월 배송·1월 확정</td><td><b>2027년 1기</b> 매출</td><td><b>2026년</b> 수입금액</td></tr>
-          <tr><td>신고 시기</td><td>2027.7.26. 1기 확정신고</td><td>2027.5.31.까지</td></tr>
-        </tbody>
-      </table>
+    <p>같은 주문인데 부가가치세와 종합소득세의 귀속이 다릅니다. 부가세는 약관상 구매확정일이 공급시기지만, 소득세는 <b>상품을 인도한 날</b>이 수입시기입니다(소득세법 시행령 §48, 시행 2026-12-03, 대통령령 제36878호). 그래서 12월에 배송하고 1월에 구매확정된 주문은 부가세는 2027년 1기, 종합소득세 수입금액은 2026년이 됩니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 27</span> 부가가치세 vs 종합소득세 — 귀속 기준·신고 시기</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+          <thead><tr><th>구분</th><th>부가가치세</th><th>종합소득세</th></tr></thead>
+          <tbody>
+            <tr><td><b>귀속 기준</b></td><td>구매확정(자동확정 포함)일</td><td>상품을 인도한 날</td></tr>
+            <tr><td><b>12월 배송·1월 확정</b></td><td><b>2027년 1기 매출</b></td><td><b>2026년 수입금액</b></td></tr>
+            <tr><td><b>신고 시기</b></td><td>2027.7.26. 1기 확정신고</td><td>2027.5.31.까지</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      장부에는 두 기준을 메모로 남겨 두면 좋습니다. "12월 배송·1월 구매확정 O-002~O-005 합계 561,000원 —
-      부가세 1기, 소득세 2026년." 신고 숫자가 다른 것이 오류가 아니라 <b>세목별 기준이 다른 것</b>임을 설명할 수 있습니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 28</span> 장부 메모 예시</div>
+      <div class="note">
+        <b>장부 메모 예시</b>
+        장부에는 두 기준을 메모로 남겨 두면 좋습니다. "12월 배송·1월 구매확정 O-002~O-005 합계 561,000원 — 부가세 1기, 소득세 2026년."
+        신고 숫자가 다른 것이 오류가 아니라 세목별 기준이 다른 것임을 설명할 수 있습니다.
+      </div>
+    </div>
 
     <h2 id="traps">12. 가장 많이 틀리는 7가지</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>틀리는 생각</th><th>실제</th></tr></thead>
-        <tbody>
-          <tr><td>정산금이 통장에 들어온 날이 매출 귀속이다</td><td>정산·입금일은 기준이 아닙니다. <b>구매확정일</b>이 공급시기입니다</td></tr>
-          <tr><td>카드 결제일이 공급시기다</td><td>카드전표 선발급도 공급시기가 아닙니다(서면-2022-법규부가-1407)</td></tr>
-          <tr><td>12월에 결제했으니 12월 매출이다</td><td>1월 구매확정이면 <b>2027년 1기</b>로 이월됩니다</td></tr>
-          <tr><td>홈택스 카드 자료 합계가 신고 매출 전부다</td><td>현금영수증·판매대행 경유 결제가 빠져 있고, 판매대행은 별도 칸입니다</td></tr>
-          <tr><td>홈택스 판매대행 자료와 판매자센터 금액을 더한다</td><td>같은 주문이 겹칩니다. 신고는 신고자료 한 곳, 홈택스는 대조용</td></tr>
-          <tr><td>12월 확정 주문의 1월 반품은 12월에서 뺀다</td><td><b>반품완료일</b>이 속한 1기에서 차감합니다</td></tr>
-          <tr><td>쿠팡 30% 유보금은 들어온 달 매출이다</td><td>매출은 매출인식일(구매확정·배송완료+7일) 귀속. 유보는 지급 시점</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 29</span> 가장 많이 틀리는 7가지</div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>① 정산금이 통장에 들어온 날이 매출 귀속이다</div><div class="o"><span class="mk">✓</span>정산·입금일은 기준이 아닙니다. 구매확정일이 공급시기입니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>② 카드 결제일이 공급시기다</div><div class="o"><span class="mk">✓</span>카드전표 선발급도 공급시기가 아닙니다(서면-2022-법규부가-1407)</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>③ 12월에 결제했으니 12월 매출이다</div><div class="o"><span class="mk">✓</span>1월 구매확정이면 2027년 1기로 이월됩니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>④ 홈택스 카드 자료 합계가 신고 매출 전부다</div><div class="o"><span class="mk">✓</span>현금영수증·판매대행 경유 결제가 빠져 있고, 판매대행은 별도 칸입니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑤ 홈택스 판매대행 자료와 판매자센터 금액을 더한다</div><div class="o"><span class="mk">✓</span>같은 주문이 겹칩니다. 신고는 신고자료 한 곳, 홈택스는 대조용</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑥ 12월 확정 주문의 1월 반품은 12월에서 뺀다</div><div class="o"><span class="mk">✓</span>반품완료일이 속한 1기에서 차감합니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑦ 쿠팡 30% 유보금은 들어온 달 매출이다</div><div class="o"><span class="mk">✓</span>매출은 매출인식일(구매확정·배송완료+7일) 귀속. 유보는 지급 시점</div></div>
     </div>
 
     <h2 id="todo">13. 12월 31일·1월 15일·1월 25일에 할 일</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>날짜</th><th>할 일</th></tr></thead>
-        <tbody>
-          <tr><td><b>12월 31일</b></td><td>판매자센터·쿠팡·배달앱에서 12월 부가세 신고자료(구매확정·매출인식·주문·배달일 기준)를 예비로 내려받아 둡니다</td></tr>
-          <tr><td><b>1월 1일</b></td><td>홈택스 현금영수증 매출 조회(직전 분기 공개)로 7~12월 발급분 확인</td></tr>
-          <tr><td><b>1월 14~15일경</b></td><td>홈택스 신용카드 매출자료·사업용 카드 매입 확인(2026년 1월 실제 일정 기준)</td></tr>
-          <tr><td><b>1월 16~17일경</b></td><td>판매(결제)대행 자료 최종 확인 — 10~12월 플랫폼 자료가 다 들어온 뒤 한 번 더 봅니다(2027년 날짜는 국세청 안내 확인)</td></tr>
-          <tr><td><b>1월 25일(월)</b></td><td>2026년 2기 확정신고·간이과세자 신고·납부. 12월 주문·1월 확정 주문은 1기 이월 메모로 남깁니다</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">
-      12월 말에 세금계산서를 월합계로 발급하지 않았다면 2027년 1월 11일(월)까지 마무리합니다(1월 10일이 일요일).
-      세금계산서·수수료 계산서 매입은 별도로 챙깁니다.
-    </p>
 
-    <h2 id="free">14. 오늘 10분 — 무료 도구와 유료 세팅</h2>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 30</span> 12월 31일·1월 15일·1월 25일 할 일</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+          <thead><tr><th>날짜</th><th>할 일</th></tr></thead>
+          <tbody>
+            <tr><td><b>12월 31일</b></td><td>판매자센터·쿠팡·배달앱에서 12월 부가세 신고자료(구매확정·매출인식·주문·배달일 기준)를 예비로 내려받아 둡니다</td></tr>
+            <tr><td><b>1월 1일</b></td><td>홈택스 현금영수증 매출 조회(직전 분기 공개)로 7~12월 발급분 확인</td></tr>
+            <tr><td><b>1월 14~15일경</b></td><td>홈택스 신용카드 매출자료·사업용 카드 매입 확인(2026년 1월 실제 일정 기준)</td></tr>
+            <tr><td><b>1월 16~17일경</b></td><td>판매(결제)대행 자료 최종 확인 — 10~12월 플랫폼 자료가 다 들어온 뒤 한 번 더 봅니다(2027년 날짜는 국세청 안내 확인)</td></tr>
+            <tr><td><b>1월 25일(월)</b></td><td>2026년 2기 확정신고·간이과세자 신고·납부. 12월 주문·1월 확정 주문은 1기 이월 메모로 남깁니다</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 31</span> 월합계 세금계산서 — 1월 11일(월)까지</div>
+      <div class="note">
+        <b>월합계 세금계산서 — 1월 11일(월)까지</b>
+        12월 말에 세금계산서를 월합계로 발급하지 않았다면 2027년 1월 11일(월)까지 마무리합니다(1월 10일이 일요일).
+        세금계산서·수수료 계산서 매입은 별도로 챙깁니다.
+      </div>
+    </div>
+
+    <p class="small" style="margin-top:14px">이 글은 법률·세무·행정 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-18에 확인한 공개 안내·법령을 정리한 것이고, 모든 금액·예시는 가상입니다. 신고 전 세무대리인·관할 세무서에 확인하세요.</p>
+
+<h2 id="free">14. 오늘 10분 — 무료 도구와 유료 세팅</h2>
     <p>
       아래 도구는 <b>파일을 서버로 보내지 않고</b> 브라우저 안에서만 계산하는 무료 체험과,
       파일 앞 10줄로 결과 1쪽을 받아 보는 무료 대조입니다.
@@ -795,53 +852,38 @@ pre{white-space:pre-wrap;word-break:break-word}
         플랫폼 로그인 정보는 받지 않고 내려받은 파일만 다룹니다. 신고서 작성을 대신하지 않습니다.
       </p>
     </div>
-
     <h2 id="faq">15. 자주 묻는 질문</h2>
     <details>
       <summary>12월에 주문하고 1월에 구매확정됐는데 1월 25일 신고에 넣나요?</summary>
-      <p>넣지 않습니다. 부가세는 상품이 인도된 날이 아니라 약관상 구매확정(자동확정 포함)으로 판매가 확정되는 때가 공급시기이고, 1월에 구매확정됐다면 2027년 1기(1~6월) 귀속입니다. 2026년 2기 확정신고(2027년 1월 25일)에는 12월 31일까지 구매확정된 주문만 들어갑니다.</p>
+      <p>넣지 않습니다. 부가세는 상품이 인도된 날이 아니라 약관상 구매확정(자동확정 포함)으로 판매가 확정되는 때가 공급시기이고, 1월에 구매확정됐다면 2027년 1기(1~6월) 귀속입니다. 2026년 2기 확정신고(2027년 1월 25일)에는 12월 31일까지 구매확정된 주문만 들어갑니다. <a href="#three">→ 1·2절</a></p>
     </details>
     <details>
       <summary>결제일과 구매확정일 중 어느 날이 부가세 귀속 기준인가요?</summary>
-      <p>구매확정일(자동확정일 포함)입니다. 국세청 예규는 신용카드매출전표를 선발급해도, 현금영수증을 먼저 발급해도 공급시기는 약관상 구매확정 또는 자동확정일이라고 답했습니다(서면-2022-법규부가-1407, 사전-2023-법규부가-0485). 카드 결제일·정산 입금일은 부가세 귀속 기준이 아닙니다.</p>
-    </details>
-    <details>
-      <summary>12월 31일 배송완료·1월 7일 자동확정이면 언제 신고하나요?</summary>
-      <p>2027년 1기(1~6월) 귀속으로 2027년 7월 26일(25일이 일요일이라 다음 영업일) 확정신고에 넣습니다. 2027년 1월 25일 2026년 2기 신고에서는 빠집니다. 일반과세자는 4월 예정고지(직전 기 납부세액의 50%)와 별개로 7월 확정신고 때 정산합니다.</p>
-    </details>
-    <details>
-      <summary>스마트스토어 자동 구매확정은 며칠 뒤에 되나요?</summary>
-      <p>배송추적이 되는 택배로 배송완료된 주문은 배송완료일 기준 8일 후 자동 구매확정됩니다. 퀵서비스·방문수령·직접전달처럼 배송완료를 확인할 수 없는 주문은 발송처리일 기준 28일(해외 출고 45일)이고, 구매확정을 연장하면 예정일부터 10일 뒤 최대 3회까지 미뤄집니다.</p>
+      <p>구매확정일(자동확정일 포함)입니다. 국세청 예규는 신용카드매출전표를 선발급해도, 현금영수증을 먼저 발급해도 공급시기는 약관상 구매확정 또는 자동확정일이라고 답했습니다(서면-2022-법규부가-1407, 사전-2023-법규부가-0485). 카드 결제일·정산 입금일은 부가세 귀속 기준이 아닙니다. <a href="#three">→ 1절</a></p>
     </details>
     <details>
       <summary>쿠팡 주정산 30%가 3월에 들어오면 3월 매출인가요?</summary>
-      <p>아닙니다. 쿠팡의 매출인식일은 구매확정일 또는 배송완료 후 7일이고, 부가세 귀속도 이 날을 따릅니다. 주정산 70%를 먼저 받고 30%를 나중에 받는 것은 입금 시점일 뿐이라, 12월 구매확정분의 30%가 3월에 들어와도 매출은 2026년 2기입니다.</p>
+      <p>아닙니다. 쿠팡의 매출인식일은 구매확정일 또는 배송완료 후 7일이고, 부가세 귀속도 이 날을 따릅니다. 주정산 70%를 먼저 받고 30%를 나중에 받는 것은 입금 시점일 뿐이라, 12월 구매확정분의 30%가 3월에 들어와도 매출은 2026년 2기입니다. <a href="#coupang">→ 4절</a></p>
     </details>
     <details>
       <summary>배달앱 12월 31일 주문이 1월에 입금되면 어느 과세기간인가요?</summary>
-      <p>2026년 2기(7~12월)입니다. 배달앱 매출은 정산금 입금일이 아니라 주문·배달이 이뤄진 날이 속한 과세기간에 넣습니다. 배민은 영업일 3일, 쿠팡이츠는 4일, 요기요는 5영업일 뒤에 입금되므로 12월 31일 주문은 1월에 들어와도 12월 매출입니다.</p>
-    </details>
-    <details>
-      <summary>홈택스 카드 매출자료에는 있는데 판매자센터 12월 신고내역에 없어요. 왜인가요?</summary>
-      <p>기준일이 다르기 때문입니다. 홈택스 신용카드 매출자료는 카드 결제(승인)일 기준이고, 판매자센터 부가세신고 내역은 구매확정·주문종료일(세금신고기준일) 기준입니다. 12월에 결제하고 1월에 구매확정된 주문은 카드 자료에는 12월로 잡히지만 판매자센터 12월 신고내역에서는 빠지고 2027년 1기로 넘어갑니다.</p>
+      <p>2026년 2기(7~12월)입니다. 배달앱 매출은 정산금 입금일이 아니라 주문·배달이 이뤄진 날이 속한 과세기간에 넣습니다. 배민은 영업일 3일, 쿠팡이츠는 4일, 요기요는 5영업일 뒤에 입금되므로 12월 31일 주문은 1월에 들어와도 12월 매출입니다. <a href="#delivery">→ 5절</a></p>
     </details>
     <details>
       <summary>홈택스 판매(결제)대행 자료를 판매자센터 금액에 더해야 하나요?</summary>
-      <p>더하지 않습니다. 같은 주문이 양쪽에 함께 보이므로 그대로 더하면 이중 계상됩니다. 신고 매출은 판매자센터·앱의 부가세 신고자료 한 곳에서 잡고, 홈택스 판매(결제)대행 자료는 왜 숫자가 다른지 대조하는 데 씁니다. 홈택스 신용카드 매출자료에도 판매대행을 거친 결제는 빠져 있습니다.</p>
-    </details>
-    <details>
-      <summary>12월에 구매확정된 주문이 1월에 반품됐으면 어디서 빼나요?</summary>
-      <p>반품완료일이 속한 2027년 1기에서 차감합니다. 2026년 2기 신고에서는 빼지 않습니다. 스마트스토어의 세금신고기준일은 구매확정·반품완료·교환완료된 날이고, 구매확정 후 취소·반품은 반품완료일 기준으로 다음 과세기간에 반영됩니다.</p>
+      <p>더하지 않습니다. 같은 주문이 양쪽에 함께 보이므로 그대로 더하면 이중 계상됩니다. 신고 매출은 판매자센터·앱의 부가세 신고자료 한 곳에서 잡고, 홈택스 판매(결제)대행 자료는 왜 숫자가 다른지 대조하는 데 씁니다. 홈택스 신용카드 매출자료에도 판매대행을 거친 결제는 빠져 있습니다. <a href="#why3">→ 6·10절</a></p>
     </details>
     <details>
       <summary>홈택스 자료는 언제 최종 확인하나요?</summary>
-      <p>2027년 1월 15~17일 이후에 한 번 더 확인합니다. 판매·결제대행 사업자는 분기 다음 달 15일까지 자료를 국세청에 제출하므로(부가가치세법 제75조) 10~12월 판매대행 자료가 늦게 반영됩니다. 2026년 1월(2025년 2기) 실제 제공일은 현금영수증 1일, 신용카드 14일, 판매·결제대행 16일이었고, 2027년 1월 정확한 날짜는 국세청 신고안내에서 확인하세요.</p>
+      <p>2027년 1월 15~17일 이후에 한 번 더 확인합니다. 판매·결제대행 사업자는 분기 다음 달 15일까지 자료를 국세청에 제출하므로(부가가치세법 제75조) 10~12월 판매대행 자료가 늦게 반영됩니다. 2026년 1월(2025년 2기) 실제 제공일은 현금영수증 1일, 신용카드 14일, 판매·결제대행 16일이었고, 2027년 1월 정확한 날짜는 국세청 신고안내에서 확인하세요. <a href="#check">→ 7절</a></p>
     </details>
+    <p class="small" style="margin-top:14px">이 글은 법률·세무·행정 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-18에 확인한 공개 안내·법령을 정리한 것이고, 모든 금액·예시는 가상입니다. 신고 전 세무대리인·관할 세무서에 확인하세요.</p>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
-      <li>법령 — 재화의 공급시기·조건부 공급(§15), 용역의 공급시기(§16), 확정신고(§49), 판매·결제 대행 자료 제출(§75): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">부가가치세법</a> · <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032154709" rel="nofollow noopener" target="_blank">§15 조문</a></li>
-      <li>법령 — 시행령 §28(구체적인 거래 형태에 따른 재화의 공급시기, §28② 조건부·기한부 판매): <a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032155401" rel="nofollow noopener" target="_blank">부가가치세법 시행령 §28</a></li>
+    <details class="srcbox"><summary>근거 자료·공개 안내 보기 (2026-12-18 확인)</summary>
+<ul class="small">
+      <li>법령 — 부가가치세법(시행 2026-01-02, 법률 제21065호) 재화의 공급시기·조건부 공급(§15), 용역의 공급시기(§16), 확정신고(§49), 판매·결제 대행 자료 제출(§75): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">부가가치세법</a> · <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032154709" rel="nofollow noopener" target="_blank">§15 조문</a></li>
+      <li>법령 — 부가가치세법 시행령(시행 2026-04-01, 대통령령 제36133호) §28(구체적인 거래 형태에 따른 재화의 공급시기, §28② 조건부·기한부 판매): <a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032155401" rel="nofollow noopener" target="_blank">부가가치세법 시행령 §28</a></li>
       <li>국세청 예규 — 서면-2019-법령해석부가-1949(2019.10.08., 약관상 구매확정·자동확정일이 공급시기): <a href="https://albup.co.kr/page/interpretation_detail.php?com_idx=5875" rel="nofollow noopener" target="_blank">해석 요약</a></li>
       <li>국세청 예규 — 서면-2022-법규부가-1407(2022.06.28., 신용카드매출전표 선발급에도 구매확정일): <a href="https://albup.co.kr/page/interpretation_detail.php?com_idx=10659" rel="nofollow noopener" target="_blank">해석 요약</a></li>
       <li>국세청 예규 — 사전-2023-법규부가-0485(2023.08.25., 현금영수증 발급일이 아니라 구매확정·자동확정일): <a href="https://albup.co.kr/page/interpretation_detail.php?com_idx=6788" rel="nofollow noopener" target="_blank">해석 요약</a></li>
@@ -863,7 +905,9 @@ pre{white-space:pre-wrap;word-break:break-word}
       <li>참고(2차) — 배달앱 매출 귀속(주문·배달일)과 정산일 차이: <a href="https://bangcpa.com/industry/restaurant-delivery-app-sales-delivery-fee-commission-invoice/" rel="nofollow noopener" target="_blank">방회계사 2026-11-04</a> · <a href="https://bizmentor.net/baemin-settlement-details/" rel="nofollow noopener" target="_blank">비즈멘토 2026-10-30</a> · <a href="https://rgleetax.co.kr/delivery-app" rel="nofollow noopener" target="_blank">이룡권 세무사 2026-10-22</a></li>
       <li>참고(2차) — 홈택스 신용카드 매출자료(결제일 기준·판매대행 제외·매월 15일경)와 판매(결제)대행 자료 제출·제공 시점: <a href="https://gagemoa.kr/guide/card-sales" rel="nofollow noopener" target="_blank">가게모아 2026-11-29</a> · <a href="https://welllifeme.com/card-sales-lookup-hometax-2026/" rel="nofollow noopener" target="_blank">생활정보창고 2026-11-28</a></li>
       <li>참고(2차) — 윙 부가세 신고내역의 현금영수증 칸 안내(매출인식 기준 vs 국세청 전송자료 결제기준): <a href="https://www.findsemusa.com/service/consult/consultView.do?qidx=25237" rel="nofollow noopener" target="_blank">찾아줘세무사 사례</a></li>
+      <li>법령 — 기한의 특례(2027.7.25.(일) → 7.26.(월)): 국세기본법(시행 2026-10-02, 법률 제21987호) §5 · 종합소득세 수입시기(상품 인도일): 소득세법 시행령(시행 2026-12-03, 대통령령 제36878호) §48.</li>
     </ul>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -880,7 +924,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">

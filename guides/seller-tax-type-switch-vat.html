@@ -36,9 +36,133 @@ br.m{display:none}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
 table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 39편에서만: 의무 배지(.plat) — 원문 CSS 유지 */
+.plat{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:#111;color:#fff;vertical-align:2px;white-space:nowrap}
+.fix{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft)}
+.fix .row{display:grid;grid-template-columns:92px 1fr;gap:6px 10px;font-size:14px;line-height:1.6;margin:4px 0}
+.fix .row b{color:var(--ink)}
+@media(max-width:640px){.fix .row{grid-template-columns:1fr;gap:2px}.fix .row b{font-size:12px;opacity:.7}}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0 0;overflow-x:auto}
+.tablewrap table.fit{table-layout:fixed}
+.tablewrap table.fit th,.tablewrap table.fit td{padding:7px 6px}
+.tablewrap table.compact th,.tablewrap table.compact td{word-break:keep-all;overflow-wrap:anywhere}
+@media screen and (max-width:640px){
+  .tablewrap table.fit{font-size:11px}
+  .tablewrap table.fit th,.tablewrap table.fit td{padding:5px 4px}
+}
+.note > b:not(:first-of-type),.warn > b:not(:first-of-type),.tip > b:not(:first-of-type){display:inline;margin:0;font-size:inherit;letter-spacing:0}
+.vcard .vs b{color:var(--ink)}
+article h2[id],article h3[id]{scroll-margin-top:70px}
+article h2#free,#free{scroll-margin-top:70px}
+@media screen{.fix{background:var(--card2,#11161b);border-color:var(--line)}.mono{background:var(--card2,#11161b);border-color:var(--line);color:var(--ink)}.plat{background:#1a2129;color:var(--ink)}}
+@media screen and (max-width:640px){
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -51,7 +175,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "keywords": "간이과세자 일반과세자 전환, 1억 400만원, 간이과세 기준, 세금계산서 발급 의무 4800만원, 과세유형 전환 7월 1일, 재고매입세액, 일반과세 전환 재고품등 신고서, 재고납부세액, 간이과세 포기 3년, 도매업 간이과세 배제, 부가가치율 15% 소매업, 간이과세자 세금계산서 10%, 온라인 셀러 부가세, 간이과세 2억원 개정안",
       "articleSection": "부가세",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -90,14 +214,6 @@ pre{white-space:pre-wrap;word-break:break-word}
         },
         {
           "@type": "Question",
-          "name": "간이과세자인데 세금계산서를 발급할 수 있나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "직전 연도 공급대가가 4,800만원 이상이면 발급해야 합니다. 적용기간은 4,800만원에 미달하거나 이상이 된 해의 다음 해 7월 1일부터 그다음 해 6월 30일까지입니다. 4,800만원 미만이면 영수증만 발급할 수 있고, 세금계산서가 필요하면 간이과세를 포기해야 합니다."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "세금계산서에 10%를 적으면 부가세도 10% 내나요?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -117,31 +233,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "재고품등 신고서를 안 내면 어떻게 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "공제받을 수 없습니다. 시행령 제86조제3항은 신고한 자에 대해서만 재고매입세액을 공제합니다. 전환일 직전 과세기간 신고(7월 1일 전환이면 7월 25일)와 함께 내야 하고, 기한이 지나면 공제액이 그대로 사라집니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "간이과세를 포기했다가 다시 간이과세자가 될 수 있나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "원칙적으로 3년이 지나야 합니다. 일반과세를 적용받으려는 달의 1일부터 3년이 되는 날이 속하는 과세기간까지 간이과세를 적용받지 못합니다(법 제70조제3항). 다만 직전 연도 공급대가가 4,800만원 이상 1억 400만원 미만이면 적용받으려는 과세기간 개시 10일 전까지 신고해 다시 간이과세를 적용받을 수 있습니다(같은 조 제4항·제5항)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "도매 납품을 시작하면 매출과 관계없이 일반과세자가 되나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "도매업은 소매업을 겸영하는 경우까지 간이과세 배제 업종입니다(시행령 제109조제2항제3호). 간이과세자가 도매업을 새로 겸영하면 그 사업 개시일이 속하는 과세기간의 다음 과세기간부터 간이과세가 적용되지 않습니다(시행령 제110조제4항). 2026년 5월에 시작하면 2027년 1월 1일부터 일반과세입니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "마진이 얇으면 일반과세자가 유리한가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "매입률이 88.36%(마진율 11.64%)를 넘으면 일반과세가 유리합니다. 간이는 매출의 1.5%에서 매입의 0.5%만 빼고, 일반은 매출과 매입 차액의 10/110을 냅니다. 원가·수수료·배송비를 모두 매입으로 잡았을 때 그 비율을 넘는지로 판단합니다."
+            "text": "공제받을 수 없습니다. 시행령 제86조제3항은 신고한 자에 대해서만 재고매입세액을 공제합니다. 전환일 직전 과세기간 신고(7월 1일 전환이면 7월 25일, 2027년은 그날이 일요일이라 7월 26일)와 함께 내야 하고, 기한이 지나면 공제액이 그대로 사라집니다."
           }
         },
         {
@@ -149,7 +241,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "2027년부터 간이과세 기준이 2억원으로 오르나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "2026년 12월 18일 기준으로 확정되지 않았습니다. 기준금액을 2억원으로 올리는 부가가치세법 개정안이 2026년 10월 발의돼 위원회 심사 중입니다. 공포 전에는 현행 1억 400만원 기준으로 판단하고, 2027년 7월 1일 과세유형도 2026년 매출과 현행 기준으로 이미 정해집니다."
+            "text": "2026년 12월 20일 기준으로 확정되지 않았습니다. 기준금액을 2억원으로 올리는 부가가치세법 개정안(의안 2222009)이 2026년 10월 발의돼 위원회 심사 중이고 공포되지 않았습니다. 공포 전에는 현행 1억 400만원 기준으로 판단하고, 2027년 7월 1일 과세유형도 2026년 매출과 현행 기준으로 이미 정해집니다."
           }
         }
       ]
@@ -157,9 +249,23 @@ pre{white-space:pre-wrap;word-break:break-word}
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://no-office-work.github.io/"},
-        {"@type": "ListItem", "position": 2, "name": "실전 가이드", "item": "https://no-office-work.github.io/guides/"},
-        {"@type": "ListItem", "position": 3, "name": "간이·일반 전환(39편)"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://no-office-work.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 가이드",
+          "item": "https://no-office-work.github.io/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "간이·일반 전환(39편)"
+        }
       ]
     }
   ]
@@ -188,14 +294,12 @@ pre{white-space:pre-wrap;word-break:break-word}
     <h1>1억 400만원을 넘으면,<br class="m"> 7월 1일에<br class="m"> 일반과세자가 됩니다</h1>
     <p class="lead">
       2026년 공급대가 합계가 <b>1억 400만원</b>을 넘으면 <b>2027년 7월 1일</b>부터 일반과세자, 못 넘으면 지금처럼 간이과세자입니다.
-      이 금액은 <b>정산금이 아니라 부가세가 포함된 판매금액</b>입니다.
-      12월 31일 매출이 그 판단을 끝내고, <b>6월 30일 재고</b>가 3,300만원이면 <b>2,835,000원</b>을 만들거나 잃습니다.
+      기준은 정산금이 아니라 <b>부가세가 포함된 판매금액</b>입니다.
+      12월 31일 매출이 판단을 끝내고, <b>6월 30일 재고</b> 3,300만원이면 <b>2,835,000원</b>을 만들거나 잃습니다.
     </p>
     <div class="meta">
-      <span>✓ 부가세법 §61·§62·§86·§112 2026-12-18 확인</span>
-      <span>✓ 전환 달력 · 재고 계산 · 손익분기</span>
-      <span>✓ 2026년 12월 가상 예시 검산</span>
-      <span>✓ 읽는 데 약 16분</span>
+      <span>✓ 부가세법 §61·§62·§86·§112 2026-12-18 확인 · 전환 달력 · 재고 계산 · 손익분기</span>
+      <span>✓ 2026년 12월 가상 예시 검산 · 읽는 데 약 6분</span>
     </div>
   </div>
 </header>
@@ -211,594 +315,522 @@ pre{white-space:pre-wrap;word-break:break-word}
     </div>
 
     <p class="lead-in">
-      기준은 2026-12-18에 다시 확인한 <b>부가가치세법 §61·§62·§63·§64·§69·§70</b>, <b>같은 법 시행령 §86·§109·§110·§111·§112</b>,
+      기준은 2026-12-18에 다시 확인한 <b>부가가치세법</b>(시행 2026-01-02, 법률 제21065호) <b>§61·§62·§63·§64·§69·§70</b>,
+      <b>같은 법 시행령</b>(시행 2026-04-01, 대통령령 제36133호) <b>§86·§109·§110·§111·§112</b>,
       <b>국세청 「자주묻는 Q&amp;A — 간이과세」</b>, <b>국세청 부가가치세 신고안내 매뉴얼</b>, <b>국세청 보도참고자료(2024.6.18.)</b>,
-      <b>국회 의안정보(2222009)</b>입니다. 내 업종·증빙·거래 구조에 따라 결과가 달라지고, 확정 판단은 <b>홈택스 신고자료와 관할 세무서</b>가 기준입니다.
-      아래 숫자는 설명을 위한 가상 값이고, 이 글은 세무·회계 자문이 아닙니다.
+      <b>국회 의안정보(2222009)</b>입니다. 확정 판단은 <b>홈택스 신고자료와 관할 세무서</b>가 기준이고,
+      아래 숫자는 설명을 위한 가상 값이며 이 글은 세무·회계 자문이 아닙니다.
     </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 간이·일반 전환, 먼저 확인할 숫자 4개</div>
+      <div class="vgrid v4">
+        <div class="vcard"><span class="badge">① 간이과세 기준선</span><div class="vv">1억 400만</div><div class="vs">직전 연도 공급대가(부가세 포함) 미만</div></div>
+        <div class="vcard"><span class="badge">② 세금계산서 발급 의무</span><div class="vv">4,800만</div><div class="vs">직전 연도 공급대가 이상</div></div>
+        <div class="vcard"><span class="badge">③ 과세유형 전환일</span><div class="vv">7월 1일</div><div class="vs">2026년 매출 → 2027년 7월 1일</div></div>
+        <div class="vcard ok"><span class="badge">④ 재고 3,300만 공제</span><div class="vv">2,835,000</div><div class="vs">×10/110×0.945, 신고해야 받음</div></div>
+      </div>
+    </div>
 
     <div class="tip">
       <b>결론 3줄</b>
-      ① 판단은 <strong>직전 연도 1월 1일~12월 31일 공급대가 합계</strong>(부가세 포함, 채널·사업장 합산)로 합니다. 넘으면
-      <strong>다음 해 7월 1일</strong>부터 일반과세이고, 통지는 <strong>6월 11일</strong>까지 옵니다.<br>
-      ② 간이과세자는 <strong>세금계산서 발급 여부와 상관없이 공급대가 × 15% × 10% = 1.5%</strong>(소매업 기준)로 신고합니다.
-      세금계산서에 적는 10%는 문서상 숫자이고, 실제 납부는 1.5%입니다.<br>
-      ③ 간이→일반 전환에서 놓치는 돈은 <strong>재고매입세액</strong>입니다. 재고 3,300만원이면 <strong>2,835,000원</strong>,
-      <strong>재고품등 신고서를 낸 사람만</strong> 받습니다.
+      <ul class="three">
+        <li>① 판단은 <strong>직전 연도 1월 1일~12월 31일 공급대가 합계</strong>(부가세 포함, 채널·사업장 합산)입니다. 넘으면 <strong>다음 해 7월 1일</strong>부터 일반과세이고, 통지는 <strong>6월 11일</strong>까지 옵니다.</li>
+        <li>② 간이과세자는 <strong>세금계산서 발급 여부와 상관없이 공급대가 × 15% × 10% = 1.5%</strong>(소매업 기준)로 신고합니다. 세금계산서에 적는 10%는 문서상 숫자이고, 실제 납부는 1.5%입니다.</li>
+        <li>③ 간이→일반 전환에서 놓치는 돈은 <strong>재고매입세액</strong>입니다. 재고 3,300만원이면 <strong>2,835,000원</strong>, <strong>재고품등 신고서를 낸 사람만</strong> 받습니다.</li>
+      </ul>
     </div>
 
-    <div class="tip">
-      <b>내 숫자로 바로 계산해 보기</b> — 2026년 공급대가·매입·카드 결제액을 넣으면
-      2027년 7월 1일 전환 여부, 2027-01-25·2027-07-26·2028-01-25 세 번의 신고 세액,
-      재고매입세액·손익분기 매입률을 브라우저에서 바로 계산합니다(회원가입 없음·입력값 미전송).
-      <a href="/vat-type.html" data-goatcounter-click="guide-tax-type-switch/calc" data-goatcounter-title="간이·일반 과세유형 전환 계산기 (무료)">간이·일반 과세전환 계산기(무료) →</a>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 내 숫자로 바로 계산해 보기</div>
+      <div class="tip">
+        <b>내 숫자로 바로 계산해 보기</b> — 2026년 공급대가·매입·카드 결제액을 넣으면 2027년 7월 1일 전환 여부,
+        2027-01-25·2027-07-26·2028-01-25 세 번의 신고 세액, 재고매입세액·손익분기 매입률을 브라우저에서 바로 계산합니다(회원가입 없음·입력값 미전송).
+        <a href="/vat-type.html" data-goatcounter-click="guide-tax-type-switch/calc" data-goatcounter-title="간이·일반 과세유형 전환 계산기 (무료)">간이·일반 과세전환 계산기(무료) →</a>
+      </div>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#three">1. 판단에 쓰는 숫자는 셋입니다</a></li>
-      <li><a href="#criteria">2. 전환 기준 한 표 — 요건·결과·시기</a></li>
-      <li><a href="#now">3. 2026년 12월, 내 매출은 어느 쪽인가</a></li>
-      <li><a href="#invoice">4. 세금계산서 4,800만원 — 문서 10%, 신고 1.5%</a></li>
-      <li><a href="#wholesale">5. 도매·B2B를 시작하면 금액과 무관합니다</a></li>
-      <li><a href="#calendar">6. 전환 달력 — 2027년 7월 1일 기준</a></li>
-      <li><a href="#inventory">7. 재고매입세액 — 94.5%를 찾는 계산</a></li>
-      <li><a href="#reverse">8. 반대 방향 — 간이로 내려갈 때는 토해냅니다</a></li>
-      <li><a href="#breakeven">9. 마진율 11.64%가 손익분기입니다</a></li>
-      <li><a href="#example1">10. 실전 계산 — 1억 500만원이면 64,000원</a></li>
-      <li><a href="#example2">11. 전환 첫해 — 신고를 두 번 합니다</a></li>
-      <li><a href="#checklist">12. 6월 30일 재고 실사 체크리스트</a></li>
-      <li><a href="#traps">13. 가장 많이 틀리는 7가지</a></li>
-      <li><a href="#bill">14. 기준 2억원 개정안 — 심사 중입니다</a></li>
-      <li><a href="#todo">15. 12월·1월·6월에 할 일</a></li>
-      <li><a href="#free">16. 오늘 10분 — 무료 도구와 유료 세팅</a></li>
-      <li><a href="#faq">17. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#three">1 숫자 셋</a></li>
+      <li><a href="#criteria">2 전환 기준</a></li>
+      <li><a href="#now">3 2026년 12월 판단</a></li>
+      <li><a href="#invoice">4 세금계산서 4,800만</a></li>
+      <li><a href="#wholesale">5 도매·B2B</a></li>
+      <li><a href="#calendar">6 전환 달력</a></li>
+      <li><a href="#inventory">7 재고매입세액</a></li>
+      <li><a href="#reverse">8 간이로 내려갈 때</a></li>
+      <li><a href="#breakeven">9 손익분기 11.64%</a></li>
+      <li><a href="#example1">10 실전 계산 64,000원</a></li>
+      <li><a href="#example2">11 전환 첫해 두 번 신고</a></li>
+      <li><a href="#checklist">12 재고 실사 체크리스트</a></li>
+      <li><a href="#traps">13 많이 틀리는 7가지</a></li>
+      <li><a href="#bill">14 2억원 개정안</a></li>
+      <li><a href="#todo">15 12월·1월·6월 할 일</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#source">근거 자료</a></li>
     </ul>
 
-    <h2 id="three">1. 판단에 쓰는 숫자는 셋입니다</h2>
-    <p>
-      간이과세 문제는 숫자가 많아 보이지만, 실제로 판단에 쓰는 값은 세 개입니다.
-      <b>1억 400만원</b>(간이과세 기준), <b>4,800만원</b>(세금계산서 발급 의무와 납부면제), <b>7월 1일</b>(전환일)입니다.
-      여기에 <b>통지 20일 전</b>이 붙습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>숫자</th><th>무엇을 정하나</th><th>언제 기준인가</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>1억 400만원</b></td>
-            <td>간이과세자로 남을지, 일반과세자로 바뀔지</td>
-            <td><b>직전 연도</b> 1.1.~12.31. 공급대가 합계<br><span class="small">부가세 포함 · 채널·사업장 합산</span></td>
-          </tr>
-          <tr>
-            <td><b>4,800만원</b></td>
-            <td>① 세금계산서 발급 의무 ② 납부의무 면제</td>
-            <td>① <b>직전 연도</b> 공급대가 ② <b>해당 과세기간</b> 공급대가<br><span class="small">두 기준이 서로 다릅니다</span></td>
-          </tr>
-          <tr>
-            <td><b>7월 1일</b></td>
-            <td>과세유형이 실제로 바뀌는 날</td>
-            <td>1.1.~12.31. 실적이 확정된 <b>다음 해 7월 1일</b>~그다음 해 6월 30일 적용</td>
-          </tr>
-          <tr>
-            <td><b>20일</b></td>
-            <td>세무서가 전환 사실을 통지하는 기한</td>
-            <td>과세기간 개시 20일 전 → 7월 1일 전환이면 <b>6월 11일까지</b></td>
-          </tr>
-        </tbody>
-      </table>
+    <h2 id="three">1. 판단에 쓰는 숫자는 셋입니다 — 1억 400만원·4,800만원·7월 1일</h2>
+    <p>간이과세 문제는 숫자가 많아 보이지만, 판단에 쓰는 값은 <b>1억 400만원</b>(간이과세 기준), <b>4,800만원</b>(세금계산서 발급 의무와 납부면제), <b>7월 1일</b>(전환일) 셋입니다. 여기에 통지 20일 전이 붙습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 판단에 쓰는 숫자 셋 + 통지 20일 전</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:18%"><col style="width:37%"><col style="width:45%"></colgroup>
+          <thead><tr><th>숫자</th><th>무엇을 정하나</th><th>언제 기준인가</th></tr></thead>
+          <tbody>
+            <tr><td><b>1억 400만원</b></td><td>간이과세자로 남을지, 일반과세자로 바뀔지</td><td><b>직전 연도</b> 1.1.~12.31. 공급대가 합계 · 부가세 포함 · 채널·사업장 합산</td></tr>
+            <tr><td><b>4,800만원</b></td><td>① 세금계산서 발급 의무 ② 납부의무 면제</td><td>① <b>직전 연도</b> 공급대가 ② <b>해당 과세기간</b> 공급대가 — 두 기준이 서로 다릅니다</td></tr>
+            <tr><td><b>7월 1일</b></td><td>과세유형이 실제로 바뀌는 날</td><td>1.1.~12.31. 실적이 확정된 <b>다음 해 7월 1일</b>~그다음 해 6월 30일 적용</td></tr>
+            <tr><td><b>20일</b></td><td>세무서가 전환 사실을 통지하는 기한</td><td>과세기간 개시 20일 전 → 7월 1일 전환이면 <b>6월 11일까지</b></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="note">
-      <b>8,000만원은 옛 기준입니다</b>
-      2024.2.29. 시행령 개정(대통령령 제34270호)으로 기준이 8,000만원에서 <b>1억 400만원</b>으로 올라,
-      <b>2024.1.1. 이후 개시하는 과세기간</b>부터 적용됐습니다(국세청 Q&amp;A·보도참고자료 2024.6.18.).
-      지금 검색에 8,000만원이 섞여 나오면 그 전 기준을 담은 글입니다. 부동산임대업·과세유흥장소만 종전처럼 <b>4,800만원</b>입니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 8,000만원은 옛 기준입니다</div>
+      <div class="note">
+        <b>8,000만원은 옛 기준입니다</b>
+        2024.2.29. 시행령 개정(대통령령 제34270호)으로 기준이 8,000만원에서 <b>1억 400만원</b>으로 올랐습니다.
+        국세청 Q&amp;A는 2024.1.1. 이후 개시하는 과세기간부터 적용된 것으로 안내하고, 실제 적용은 부칙(제10조)에 따라 <b>2023년도 공급대가를 기준으로 2024.7.1.~2025.6.30. 기간의 판정</b>부터입니다(국세청 보도참고자료 2024.6.18.).
+        지금 검색에 8,000만원이 섞여 나오면 그 전 기준을 담은 글입니다. 부동산임대업·과세유흥장소만 종전처럼 <b>4,800만원</b>입니다.
+      </div>
     </div>
 
     <h2 id="criteria">2. 전환 기준 한 표 — 요건·결과·시기</h2>
-    <p>
-      금액 하나만 보면 놓치는 줄이 있습니다. 업종, 사업장 수, 신규 개업 여부가 같은 표에서 함께 움직입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>내 상황</th><th>결과</th><th>언제부터</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>직전 연도 공급대가 1억 400만원 미만</b><br><span class="small">소매·전자상거래, 배제 업종 아님</span></td>
-            <td>간이과세자</td>
-            <td>7월 1일~그다음 해 6월 30일</td>
-          </tr>
-          <tr>
-            <td><b>1억 400만원 이상</b></td>
-            <td>일반과세자로 전환</td>
-            <td>그 다음 해 7월 1일</td>
-          </tr>
-          <tr>
-            <td><b>일반과세자인데 1억 400만원 미만</b></td>
-            <td>간이과세자로 전환 <span class="tag">자동</span><br><span class="small">신청하는 것이 아닙니다</span></td>
-            <td>그 다음 해 7월 1일</td>
-          </tr>
-          <tr>
-            <td><b>도매업·상품중개업을 겸영</b><br><span class="small">소매업을 함께 해도 포함</span></td>
-            <td>금액과 무관하게 간이과세 배제</td>
-            <td>겸영 사업 개시일이 속한 과세기간의 <b>다음 과세기간</b>(1월 1일)</td>
-          </tr>
-          <tr>
-            <td><b>부동산임대업·과세유흥장소</b></td>
-            <td>그 업종 공급대가 4,800만원 이상이면 간이과세 배제</td>
-            <td>그 다음 해 7월 1일</td>
-          </tr>
-          <tr>
-            <td><b>2026년에 개업</b></td>
-            <td>개업일~12월 31일 공급대가를 <b>12개월 환산</b>해 판단</td>
-            <td>최초 사업개시한 해의 다음 해 7월 1일</td>
-          </tr>
-          <tr>
-            <td><b>직전 연도 4,800만원 이상</b></td>
-            <td>간이과세자도 <b>세금계산서 발급 의무</b></td>
-            <td>미달·이상이 된 해의 다음 해 7월 1일~그다음 해 6월 30일</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>금액 하나만 보면 놓치는 줄이 있습니다. 업종, 사업장 수, 신규 개업 여부가 같은 표에서 함께 움직입니다. 왼쪽에서 내 상황을 찾고 결과와 시점을 한 줄로 읽으세요.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 전환 기준 한 표 — 요건·결과·시기</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:38%"><col style="width:34%"><col style="width:28%"></colgroup>
+          <thead><tr><th>내 상황</th><th>결과</th><th>언제부터</th></tr></thead>
+          <tbody>
+            <tr><td><b>직전 연도 공급대가 1억 400만원 미만</b><br><span class="small">소매·전자상거래, 배제 업종 아님</span></td><td>간이과세자</td><td>7월 1일~그다음 해 6월 30일</td></tr>
+            <tr><td><b>1억 400만원 이상</b></td><td>일반과세자로 전환</td><td>그 다음 해 7월 1일</td></tr>
+            <tr><td><b>일반과세자인데 1억 400만원 미만</b></td><td>간이과세자로 전환 <span class="tag">자동</span><br><span class="small">신청하는 것이 아닙니다</span></td><td>그 다음 해 7월 1일</td></tr>
+            <tr><td><b>도매업·상품중개업을 겸영</b><br><span class="small">소매업을 함께 해도 포함</span></td><td>금액과 무관하게 간이과세 배제</td><td>겸영 사업 개시일이 속한 과세기간의 <b>다음 과세기간</b>(1월 1일)</td></tr>
+            <tr><td><b>부동산임대업·과세유흥장소</b></td><td>그 업종 공급대가 4,800만원 이상이면 간이과세 배제</td><td>그 다음 해 7월 1일</td></tr>
+            <tr><td><b>2026년에 개업</b></td><td>개업일~12월 31일 공급대가를 <b>12개월 환산</b>해 판단</td><td>최초 사업개시한 해의 다음 해 7월 1일</td></tr>
+            <tr><td><b>직전 연도 4,800만원 이상</b></td><td>간이과세자도 <b>세금계산서 발급 의무</b></td><td>미달·이상이 된 해의 다음 해 7월 1일~그다음 해 6월 30일</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="small">
-      근거: 법 §61①·②, §62①·②, §36의2①, 시행령 §109①·②, §110④. 배제 업종은 시행령 §109②에 광업·제조업(직판 제외)·도매업·상품중개업·부동산매매업·일정
-      부동산임대업·사업서비스업·전기·가스·수도·건설업(직판 제외)·전문서비스업 등이 열거돼 있고, 지역·규모 기준은 국세청장 고시를 따릅니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 근거와 배제 업종</div>
+      <div class="note">
+        <b>근거와 배제 업종</b>
+        근거: 법 §61①·②, §62①·②, §36의2①, 시행령 §109①·②, §110④.
+        배제 업종은 시행령 §109②에 광업·제조업(직판 제외)·도매업·상품중개업·부동산매매업·일정 부동산임대업·사업서비스업·전기·가스·수도·건설업(직판 제외)·전문서비스업 등이 열거돼 있고,
+        지역·규모 기준은 국세청장 고시를 따릅니다.
+      </div>
+    </div>
 
     <h2 id="now">3. 2026년 12월, 내 매출은 어느 쪽인가</h2>
-    <p>
-      지금이 판단의 마지막 달입니다. 2027년 7월 1일 과세유형은 <b>2026년 1월 1일부터 12월 31일까지의 공급대가</b>로 정해집니다.
-      12월에 무엇을 더 팔았느냐보다, <b>올해 판매가 어떤 금액으로 잡히느냐</b>가 결과를 바꿉니다.
-    </p>
-    <p>
-      가장 흔한 착각이 <b>정산금</b>입니다. 스마트스토어·쿠팡은 수수료를 떼고 입금하지만, 간이과세 판단에 쓰는 공급대가는
-      <b>고객이 결제한 판매금액(부가세 포함)</b>입니다. 정산금으로 보면 기준선 아래로 내려가 보이는 경우가 생깁니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>같은 2026년</th><th>금액</th><th>1억 400만원과 비교</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>판매 공급대가<br><span class="small">고객 결제금액, 부가세 포함</span></td>
-            <td><b>108,000,000</b></td>
-            <td><b>넘음</b> → 2027.7.1. 일반과세</td>
-          </tr>
-          <tr>
-            <td>플랫폼 수수료<br><span class="small">부가세 포함, 매입으로 잡히는 돈</span></td>
-            <td>−13,000,000</td>
-            <td>판단에는 빼지 않음</td>
-          </tr>
-          <tr>
-            <td>통장에 들어온 정산금</td>
-            <td>95,000,000</td>
-            <td>기준 미만처럼 보이지만 <b>기준이 아님</b></td>
-          </tr>
-        </tbody>
-      </table>
+    <p>2027년 7월 1일 과세유형은 <b>2026년 1월 1일부터 12월 31일까지의 공급대가</b>로 정해집니다. 12월에 무엇을 더 팔았느냐보다 올해 판매가 어떤 금액으로 잡히느냐가 결과를 바꿉니다. 가장 흔한 착각이 정산금입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 같은 2026년, 판매 공급대가 vs 정산금</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:44%"><col style="width:26%"><col style="width:30%"></colgroup>
+          <thead><tr><th>같은 2026년</th><th>금액</th><th>1억 400만원과 비교</th></tr></thead>
+          <tbody>
+            <tr><td>판매 공급대가<br><span class="small">고객 결제금액, 부가세 포함</span></td><td><b>108,000,000</b></td><td><b>넘음</b> → 2027.7.1. 일반과세</td></tr>
+            <tr><td>플랫폼 수수료<br><span class="small">부가세 포함, 매입으로 잡히는 돈</span></td><td>−13,000,000</td><td>판단에는 빼지 않음</td></tr>
+            <tr><td><span class="small">통장에 들어온 정산금</span></td><td>95,000,000</td><td>기준 미만처럼 보이지만 <b>기준이 아님</b></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      채널이 둘 이상이면 <b>모두 더합니다</b>. 스마트스토어·쿠팡·자사몰·오늘의집을 함께 하면 채널별 판매금액을 합치고,
-      사업장이 둘이면 사업장 합계로 판단합니다(법 §61①4, 국세청 Q&amp;A). 12개월을 채우지 못한 해(개업·휴업)는
-      실제 영업기간 공급대가를 12개월로 환산하고, 1개월 미만 끝수는 1개월로 봅니다(시행령 §109③).
-    </p>
-    <p class="small">
-      반품·취소는 공급이 취소된 만큼 매출에서 빠집니다. 1월 25일 신고서에 적는 과세표준(공급대가)과 같은 기준으로 연간 합계를 보면 됩니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 채널·사업장 합산, 12개월 환산</div>
+      <div class="fix">
+        <div class="row"><b>합산</b><span>채널이 둘 이상이면 모두 더합니다. 스마트스토어·쿠팡·자사몰·오늘의집을 함께 하면 채널별 판매금액을 합치고, 사업장이 둘이면 사업장 합계로 판단합니다(법 §61①4, 국세청 Q&amp;A).</span></div>
+        <div class="row"><b>환산</b><span>12개월을 채우지 못한 해(개업·휴업)는 실제 영업기간 공급대가를 12개월로 환산하고, 1개월 미만 끝수는 1개월로 봅니다(시행령 §109③).</span></div>
+        <div class="row"><b>반품·취소</b><span>공급이 취소된 만큼 매출에서 빠집니다. 1월 25일 신고서에 적는 과세표준(공급대가)과 같은 기준으로 연간 합계를 보면 됩니다.</span></div>
+      </div>
+    </div>
 
     <h2 id="invoice">4. 세금계산서 4,800만원 — 문서 10%, 신고 1.5%</h2>
-    <p>
-      간이과세자라고 세금계산서를 못 끊는 것은 아닙니다. <b>직전 연도 공급대가 4,800만원 이상</b>이면 오히려 <b>발급 의무</b>가 생깁니다.
-      적용기간은 4,800만원에 미달하거나 이상이 된 해의 <b>다음 해 7월 1일부터 그다음 해 6월 30일까지</b>입니다(법 §36①2·§36의2①).
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>직전 연도 공급대가</th><th>발급하는 것</th><th>세금계산서가 필요하면</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>4,800만원 미만</b></td>
-            <td>영수증</td>
-            <td>발급할 수 없습니다 → <b>간이과세 포기</b> 후 일반과세로 전환</td>
-          </tr>
-          <tr>
-            <td><b>4,800만원 이상</b><br><span class="small">1억 400만원 미만</span></td>
-            <td><b>세금계산서</b> (거래처 요구와 무관하게 의무)</td>
-            <td>그대로 발급 — 다만 신고 세액은 1.5%</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>간이과세자도 <b>직전 연도 공급대가 4,800만원 이상</b>이면 세금계산서 발급 의무가 생깁니다(법 §36①2·§36의2①). 적용기간은 4,800만원에 미달하거나 이상이 된 해의 <b>다음 해 7월 1일부터 그다음 해 6월 30일까지</b>입니다. 4,800만원 미만이면 영수증만 발급할 수 있고, 세금계산서가 필요하면 간이과세를 포기해 일반과세로 전환합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 직전 연도 공급대가 4,800만원 — 무엇을 발급하나</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:27%"><col style="width:33%"><col style="width:40%"></colgroup>
+          <thead><tr><th>직전 연도 공급대가</th><th>발급하는 것</th><th>세금계산서가 필요하면</th></tr></thead>
+          <tbody>
+            <tr><td><b>4,800만원 미만</b></td><td>영수증</td><td>발급할 수 없습니다 → <b>간이과세 포기</b> 후 일반과세로 전환</td></tr>
+            <tr><td><b>4,800만원 이상</b><br><span class="small">1억 400만원 미만</span></td><td><b>세금계산서</b> <span class="plat">의무</span> (거래처 요구와 무관하게 의무)</td><td>그대로 발급 — 다만 신고 세액은 1.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      여기서 가장 많이 오해하는 지점입니다. 세금계산서에는 <b>공급대가의 100/110을 공급가액</b>, 그 <b>10%를 세액</b>으로 적습니다.
-      하지만 신고할 때는 <b>세금계산서 발급 여부와 상관없이</b> 공급대가 × 업종별 부가가치율(소매업 15%) × 10%로 계산합니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>1,100,000원 한 건</th><th>금액</th><th>비고</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>세금계산서 공급가액</td>
-            <td>1,000,000</td>
-            <td>1,100,000 × 100/110</td>
-          </tr>
-          <tr>
-            <td>세금계산서 세액</td>
-            <td>100,000</td>
-            <td>공급가액 × 10% — <b>문서상 숫자</b></td>
-          </tr>
-          <tr>
-            <td>신고에 반영되는 매출세액</td>
-            <td><b>16,500</b></td>
-            <td>1,100,000 × 15% × 10% — <b>실제 납부</b></td>
-          </tr>
-          <tr>
-            <td>거래처(일반과세자)의 매입세액 공제</td>
-            <td>100,000</td>
-            <td>받는 쪽은 10% 전액 공제</td>
-          </tr>
-        </tbody>
-      </table>
+
+    <p>세금계산서에는 공급대가의 <b>100/110을 공급가액</b>, 그 <b>10%를 세액</b>으로 적습니다. 하지만 신고는 <b>세금계산서 발급 여부와 상관없이</b> 공급대가 × 업종별 부가가치율(소매업 15%) × 10%로 합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 1,100,000원 한 건 — 문서상 세액 vs 실제 신고</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:40%"><col style="width:22%"><col style="width:38%"></colgroup>
+          <thead><tr><th>1,100,000원 한 건</th><th>금액</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>세금계산서 공급가액</td><td>1,000,000</td><td>1,100,000 × 100/110</td></tr>
+            <tr><td>세금계산서 세액</td><td>100,000</td><td>공급가액 × 10% — <b>문서상 숫자</b></td></tr>
+            <tr><td><b>신고에 반영되는 매출세액</b></td><td><b>16,500</b></td><td>1,100,000 × 15% × 10% — <b>실제 납부</b></td></tr>
+            <tr><td>거래처(일반과세자)의 매입세액 공제</td><td>100,000</td><td>받는 쪽은 10% 전액 공제</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="small">
-      근거: 국세청 「부가가치세 신고안내 매뉴얼」 Q9(세금계산서 작성 — 공급대가 1,100천원이면 공급가액 1,000천원·세액 100천원),
-      Q18(세금계산서 발급 여부와 무관하게 공급대가 × 업종별 부가가치율 × 10%로 신고), 법 §63②·시행령 §111②.
-      세금계산서를 늦게 끊거나 끊지 않으면 가산세가 붙습니다(지연발급 1%·미발급 2%, 법 §60②·§68의2①).
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 근거와 가산세</div>
+      <div class="note">
+        <b>근거와 가산세</b>
+        근거: 국세청 「부가가치세 신고안내 매뉴얼」 Q9(세금계산서 작성 — 공급대가 1,100천원이면 공급가액 1,000천원·세액 100천원),
+        Q18(세금계산서 발급 여부와 무관하게 공급대가 × 업종별 부가가치율 × 10%로 신고), 법 §63②·시행령 §111②.
+        세금계산서를 늦게 끊거나 끊지 않으면 가산세가 붙습니다(지연발급 1%·미발급 2%, 법 §60②·§68의2①).
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 간이과세 포기와 재적용 (원문 FAQ Q7)</div>
+      <div class="note">
+        <b>간이과세 포기와 재적용</b>
+        원칙적으로 3년이 지나야 다시 간이과세자가 됩니다. 일반과세를 적용받으려는 달의 1일부터 3년이 되는 날이 속하는 과세기간까지 간이과세를 적용받지 못합니다(법 제70조제3항).
+        다만 직전 연도 공급대가가 4,800만원 이상 1억 400만원 미만이면 적용받으려는 과세기간 개시 10일 전까지 신고해 다시 간이과세를 적용받을 수 있습니다(같은 조 제4항·제5항).
+      </div>
+    </div>
 
     <h2 id="wholesale">5. 도매·B2B를 시작하면 금액과 무관합니다</h2>
-    <p>
-      매출이 4,000만원이어도 <b>도매업</b>을 하면 간이과세자가 될 수 없습니다. 시행령 §109②3은
-      <b>도매업(소매업을 겸영하는 경우를 포함)</b>과 상품중개업을 배제 업종으로 둡니다.
-      소매를 하던 간이과세자가 거래처 납품(B2B)을 시작하는 순간이 여기에 걸립니다.
-    </p>
-    <p>
-      시점은 <b>겸영 사업 개시일이 속하는 과세기간의 다음 과세기간</b>부터입니다(시행령 §110④). 간이과세자의 과세기간은 1월 1일~12월 31일이라,
-      <b>2026년 5월에 B2B를 시작하면 2027년 1월 1일부터</b> 일반과세입니다. 7월 1일을 기다리지 않습니다.
-    </p>
-    <div class="note">
-      <b>업종 판정이 먼저입니다</b>
-      국세청 업종코드상 온라인 판매는 <b>525101 전자상거래 소매업</b>(오픈마켓 판매자 포함)으로 소매업 15% 부가가치율이 적용됩니다.
-      자기 제품을 만들어 주로 소비자에게 직접 팔면 제조업이지만, 이 직판은 배제에서 빠져 간이과세가 가능합니다(시행령 §109②2 단서).
-      도매와 소매를 같이 하면 도매업 겸영으로 봅니다. 내 사업장이 어느 쪽인지는 홈택스 업종코드와 세무대리인 확인이 정확합니다.
+    <p>매출이 4,000만원이어도 <b>도매업</b>을 하면 간이과세자가 될 수 없습니다(시행령 §109②3). 소매를 하던 간이과세자가 거래처 납품(B2B)을 시작하는 순간이 여기에 걸립니다. 시점은 <b>겸영 사업 개시일이 속하는 과세기간의 다음 과세기간</b>부터이고(시행령 §110④), 2026년 5월에 시작하면 <b>2027년 1월 1일</b>부터 일반과세입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 도매·B2B를 시작하는 시점 (원문 FAQ Q8)</div>
+      <div class="fix">
+        <div class="row"><b>배제 업종</b><span>시행령 §109②3(시행령 제109조제2항제3호)은 <b>도매업(소매업을 겸영하는 경우를 포함)</b>과 상품중개업을 배제 업종으로 둡니다.</span></div>
+        <div class="row"><b>적용 시점</b><span>겸영 사업 개시일이 속하는 과세기간의 다음 과세기간부터입니다(시행령 §110④, 시행령 제110조제4항). 간이과세자의 과세기간은 1월 1일~12월 31일이라, <b>2026년 5월에 B2B를 시작하면 2027년 1월 1일부터 일반과세</b>입니다. 7월 1일을 기다리지 않습니다.</span></div>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 업종 판정이 먼저입니다</div>
+      <div class="note">
+        <b>업종 판정이 먼저입니다</b>
+        국세청 업종코드상 온라인 판매는 <b>525101 전자상거래 소매업</b>(오픈마켓 판매자 포함)으로 소매업 15% 부가가치율이 적용됩니다.
+        자기 제품을 만들어 주로 소비자에게 직접 팔면 제조업이지만, 이 직판은 배제에서 빠져 간이과세가 가능합니다(시행령 §109②2 단서).
+        도매와 소매를 같이 하면 도매업 겸영으로 봅니다. 내 사업장이 어느 쪽인지는 홈택스 업종코드와 세무대리인 확인이 정확합니다.
+      </div>
     </div>
 
     <h2 id="calendar">6. 전환 달력 — 2027년 7월 1일 기준</h2>
-    <p>
-      2026년 공급대가가 1억 400만원을 넘었다면, 2027년은 <b>두 개의 과세기간</b>으로 나뉩니다.
-      1~6월은 간이과세자, 7~12월은 일반과세자입니다(법 §5④2).
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>날짜</th><th>무슨 일이 있나</th><th>내가 할 일</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>2026.12.31.</b></td>
-            <td>2026년 공급대가 확정</td>
-            <td>채널별 판매금액(부가세 포함) 합계 확정 — 정산금 아님</td>
-          </tr>
-          <tr>
-            <td><b>2027.1.25.</b></td>
-            <td>2026년 귀속 신고 (간이과세자)</td>
-            <td>연간 신고·납부. 4,800만원 미만이면 납부만 면제, 신고는 해야 함</td>
-          </tr>
-          <tr>
-            <td><b>2027.6.11.</b></td>
-            <td>전환 통지 기한 (과세기간 개시 20일 전)</td>
-            <td>홈택스·우편 통지 확인, 사업자등록증 정정 확인</td>
-          </tr>
-          <tr>
-            <td><b>2027.6.30.</b></td>
-            <td>간이과세 마지막 날</td>
-            <td><b>재고 실사</b> — 품목·수량·매입단가, 세금계산서·카드전표 짝</td>
-          </tr>
-          <tr>
-            <td><b>2027.7.1.</b></td>
-            <td>일반과세 시작 / 사업자등록증 정정 발급</td>
-            <td>이날부터 매입세액 전액 공제, 세금계산서 발급</td>
-          </tr>
-          <tr>
-            <td><b>2027.7.25.</b></td>
-            <td>1~6월 간이과세 확정신고</td>
-            <td><b>재고품등 신고서</b>를 이 신고와 함께 제출</td>
-          </tr>
-          <tr>
-            <td>2027.8월 말</td>
-            <td>세무서 재고 승인·통지 (기한 후 1개월 내)</td>
-            <td>통지가 없으면 신고한 금액이 승인된 것으로 봄</td>
-          </tr>
-          <tr>
-            <td><b>2028.1.25.</b></td>
-            <td>7~12월 일반과세 확정신고</td>
-            <td>승인된 재고매입세액을 매출세액에서 공제</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>2026년 공급대가가 1억 400만원을 넘었다면 2027년은 <b>1~6월 간이과세자, 7~12월 일반과세자</b>로 두 과세기간으로 나뉩니다(법 §5④2). <b>6월 30일 재고 실사</b>와 <b>7월 25일 재고품등 신고서</b>가 가장 중요한 두 날입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 2027년 7월 1일 전환 달력</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+          <thead><tr><th>날짜</th><th>무슨 일이 있나</th><th>내가 할 일</th></tr></thead>
+          <tbody>
+            <tr><td><b>2026.12.31.</b></td><td>2026년 공급대가 확정</td><td>채널별 판매금액(부가세 포함) 합계 확정 — 정산금 아님</td></tr>
+            <tr><td><b>2027.1.25.(월)</b></td><td>2026년 귀속 신고 (간이과세자)</td><td>연간 신고·납부. 4,800만원 미만이면 납부만 면제, 신고는 해야 함</td></tr>
+            <tr><td><b>2027.6.11.(금)</b></td><td>전환 통지 기한 (과세기간 개시 20일 전)</td><td>홈택스·우편 통지 확인, 사업자등록증 정정 확인</td></tr>
+            <tr><td><b>2027.6.30.(수)</b></td><td>간이과세 마지막 날</td><td><b>재고 실사</b> — 품목·수량·매입단가, 세금계산서·카드전표 짝</td></tr>
+            <tr><td><b>2027.7.1.(목)</b></td><td>일반과세 시작 / 사업자등록증 정정 발급</td><td>이날부터 매입세액 전액 공제, 세금계산서 발급</td></tr>
+            <tr><td><b>2027.7.25.(일) → 7.26.(월)</b></td><td>1~6월 간이과세 확정신고 <span class="small">(기한 특례, 국세기본법 §5)</span></td><td><b>재고품등 신고서</b>를 이 신고와 함께 제출</td></tr>
+            <tr><td>2027.8월 말</td><td>세무서 재고 승인·통지 (기한 후 1개월 내)</td><td>통지가 없으면 신고한 금액이 승인된 것으로 봄</td></tr>
+            <tr><td><b>2028.1.25.(화)</b></td><td>7~12월 일반과세 확정신고</td><td>승인된 재고매입세액을 매출세액에서 공제</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">2027년 7월 25일은 일요일이라 국세기본법 §5(기한의 특례)에 따라 확정신고·재고품등 신고 기한이 다음 날인 7월 26일(월)까지입니다.</div>
     </div>
-    <p class="small">
-      전환된 해의 1~6월 과세기간은 <b>예정부과 대상이 아닙니다</b>(법 §66①2). 7월 25일 확정신고 한 번으로 상반기가 끝납니다.
-      통지가 늦으면 간이과세가 통지받은 날이 속하는 과세기간까지 이어지지만(시행령 §110③), 재고 공제 신고 기한은 관할 세무서에 확인해야 합니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 예정부과 없음·통지 지연</div>
+      <div class="note">
+        <b>예정부과 없음·통지 지연</b>
+        전환된 해의 1~6월 과세기간은 <b>예정부과 대상이 아닙니다</b>(법 §66①2). 7월 25일 확정신고 한 번으로 상반기가 끝납니다.
+        통지가 늦으면 간이과세가 통지받은 날이 속하는 과세기간까지 이어지지만(시행령 §110③), 재고 공제 신고 기한은 관할 세무서에 확인해야 합니다.
+      </div>
+    </div>
 
     <h2 id="inventory">7. 재고매입세액 — 94.5%를 찾는 계산</h2>
-    <p>
-      간이과세자는 물건을 살 때 낸 부가세를 0.5%만 공제받습니다. 그 재고를 일반과세자가 되어 팔면 매출세액은 10%로 계산됩니다.
-      이 어긋남을 메우는 장치가 <b>재고매입세액</b>입니다(법 §44①, 시행령 §86).
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>대상</th><th>범위</th><th>계산</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>재고품</b></td>
-            <td>상품·제품(반제품·재공품 포함)·재료(부재료 포함)</td>
-            <td>재고금액 × <b>10/110</b> × <b>0.945</b></td>
-          </tr>
-          <tr>
-            <td>건설 중인 자산</td>
-            <td>전환일 현재 공사 중인 자산</td>
-            <td>관련 공제대상 매입세액 × 0.945</td>
-          </tr>
-          <tr>
-            <td>감가상각자산<br><span class="small">매입한 것</span></td>
-            <td>건물·구축물은 취득 후 <b>10년 이내</b>, 그 밖의 자산은 <b>2년 이내</b></td>
-            <td>취득가액 × (1 − 10% 또는 50% × 경과 과세기간 수) × 10/110 × 0.945</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>간이과세자는 물건을 살 때 낸 부가세를 0.5%만 공제받습니다. 그 재고를 일반과세자가 되어 팔면 매출세액은 10%로 계산됩니다. 이 어긋남을 메우는 장치가 <b>재고매입세액</b>입니다(법 §44①, 시행령 §86). <b>신고서 한 장</b>이 재고 3,300만원당 <b>2,835,000원</b>을 바꿉니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 재고매입세액 대상·범위·계산</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:36%"><col style="width:40%"></colgroup>
+          <thead><tr><th>대상</th><th>범위</th><th>계산</th></tr></thead>
+          <tbody>
+            <tr><td><b>재고품</b></td><td>상품·제품(반제품·재공품 포함)·재료(부재료 포함)</td><td>재고금액 × <b>10/110</b> × <b>0.945</b></td></tr>
+            <tr><td>건설 중인 자산</td><td>전환일 현재 공사 중인 자산</td><td>관련 공제대상 매입세액 × 0.945</td></tr>
+            <tr><td>감가상각자산<br><span class="small">매입한 것</span></td><td>건물·구축물은 취득 후 <b>10년 이내</b>, 그 밖의 자산은 <b>2년 이내</b></td><td>취득가액 × (1 − 10% 또는 50% × 경과 과세기간 수) × 10/110 × 0.945</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      <b>0.945</b>는 1 − 0.5% × 110/10, 즉 간이과세자로 이미 0.5% 공제받은 몫을 빼는 조정입니다.
-      결국 <b>재고에 든 부가세의 94.5%</b>를 매입세액으로 돌려받는 구조입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>전환일 재고 (부가세 포함)</th><th>재고에 든 부가세</th><th>재고매입세액</th></tr></thead>
-        <tbody>
-          <tr><td>11,000,000</td><td>1,000,000</td><td><b>945,000</b></td></tr>
-          <tr><td>33,000,000</td><td>3,000,000</td><td><b>2,835,000</b></td></tr>
-          <tr><td>55,000,000</td><td>5,000,000</td><td><b>4,725,000</b></td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 0.945가 뜻하는 것</div>
+      <div class="mono">0.945 = 1 − 0.5% × 110/10</div>
+      <div class="cap">간이과세자로 이미 0.5% 공제받은 몫을 빼는 조정입니다. 결국 <b>재고에 든 부가세의 94.5%</b>를 매입세액으로 돌려받는 구조입니다.</div>
     </div>
-    <p>
-      절차는 <b>신고 → 세무서 승인 → 매출세액에서 공제</b> 순서입니다. 신고는 전환일 직전 과세기간 신고(7월 1일 전환이면 7/25)와 함께
-      「일반과세 전환 시의 재고품등 신고서」(시행규칙 별지 제18호서식)로 하고, 승인된 금액은 <b>승인일이 속하는 과세기간</b>의 매출세액에서 뺍니다.
-      <b>신고하지 않으면 공제도 없습니다</b>(시행령 §86③).
-    </p>
-    <div class="tip">
-      <b>재고로 인정되는 것과 안 되는 것</b>
-      세금계산서를 받은 사입, 사업용 카드로 결제해 부가세가 구분된 매출전표, 세관 수입세금계산서는 <b>됩니다</b>.
-      간이영수증만 있는 사입, 현금으로 넘긴 동대문 사입, 개인 카드로 결제해 사업용임을 증명할 수 없는 매입은 <b>금액이 커도 빠집니다</b>.
-      재고금액은 판매가가 아니라 <b>장부·세금계산서로 확인되는 취득가액</b>입니다(시행령 §86②).
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 전환일 재고별 재고매입세액</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:40%"><col style="width:30%"><col style="width:30%"></colgroup>
+          <thead><tr><th>전환일 재고 (부가세 포함)</th><th>재고에 든 부가세</th><th>재고매입세액</th></tr></thead>
+          <tbody>
+            <tr><td>11,000,000</td><td>1,000,000</td><td><b>945,000</b></td></tr>
+            <tr><td><b>33,000,000</b></td><td>3,000,000</td><td><b>2,835,000</b></td></tr>
+            <tr><td>55,000,000</td><td>5,000,000</td><td><b>4,725,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 신고 → 세무서 승인 → 매출세액에서 공제</div>
+      <div class="fix">
+        <div class="row"><b>신고</b><span>전환일 직전 과세기간 신고(7월 1일 전환이면 7/25, 2027년은 7/25가 일요일이라 7/26(월))와 함께 「일반과세 전환 시의 재고품등 신고서」(시행규칙 별지 제18호서식)로 합니다.</span></div>
+        <div class="row"><b>승인·공제</b><span>승인된 금액은 <b>승인일이 속하는 과세기간</b>의 매출세액에서 뺍니다.</span></div>
+        <div class="row"><b>주의</b><span><b>신고하지 않으면 공제도 없습니다</b>(시행령 §86③).</span></div>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 재고로 인정되는 것과 안 되는 것</div>
+      <div class="tip">
+        <b>재고로 인정되는 것과 안 되는 것</b>
+        <b>됩니다</b> — 세금계산서를 받은 사입, 사업용 카드로 결제해 부가세가 구분된 매출전표, 세관 수입세금계산서.
+        <b>빠집니다</b> — 간이영수증만 있는 사입, 현금으로 넘긴 동대문 사입, 개인 카드로 결제해 사업용임을 증명할 수 없는 매입은 <b>금액이 커도 빠집니다</b>.
+        <b>기준</b> — 재고금액은 판매가가 아니라 <b>장부·세금계산서로 확인되는 취득가액</b>입니다(시행령 §86②).
+      </div>
     </div>
 
     <h2 id="reverse">8. 반대 방향 — 간이로 내려갈 때는 토해냅니다</h2>
-    <p>
-      매출이 줄어 일반과세자에서 간이과세자로 내려가는 해에는 반대로 <b>재고납부세액</b>을 냅니다.
-      일반과세자로 재고를 사면서 매입세액 전액을 공제받았는데, 간이과세자가 되면 그 재고를 팔 때 1.5%만 내기 때문입니다(법 §64, 시행령 §112).
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>계산</th><th>예 (재고 20,000,000)</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>재고품</b></td>
-            <td>재고금액(<b>부가세 제외</b>) × 10% × 0.945</td>
-            <td><b>1,890,000</b></td>
-          </tr>
-          <tr>
-            <td>감가상각자산(매입)</td>
-            <td>취득가액 × (1 − 5% 또는 25% × 경과 과세기간 수) × 10% × 0.945</td>
-            <td>경과 기간만큼 줄어듦</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>매출이 줄어 일반과세자에서 간이과세자로 내려가는 해에는 반대로 <b>재고납부세액</b>을 냅니다(법 §64, 시행령 §112). 일반과세자로 재고를 사면서 매입세액 전액을 공제받았는데, 간이과세자가 되면 그 재고를 팔 때 1.5%만 내기 때문입니다. 내려가는 판단을 할 때 이 한 번의 납부를 빼먹으면 계산이 뒤집힙니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 재고납부세액 계산 (예: 재고 20,000,000)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:46%"><col style="width:30%"></colgroup>
+          <thead><tr><th>구분</th><th>계산</th><th>예 (재고 20,000,000)</th></tr></thead>
+          <tbody>
+            <tr><td><b>재고품</b></td><td>재고금액(<b>부가세 제외</b>) × 10% × 0.945</td><td><b>1,890,000</b></td></tr>
+            <tr><td>감가상각자산(매입)</td><td>취득가액 × (1 − 5% 또는 25% × 경과 과세기간 수) × 10% × 0.945</td><td>경과 기간만큼 줄어듦</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      세무서가 간이과세자로 바뀐 날부터 <b>90일 이내</b> 재고납부세액을 통지하고(시행령 §112⑤),
-      <b>바뀐 날이 속하는 과세기간 확정신고</b> 때 납부세액에 더해 냅니다(§112⑦). 간이과세로 내려가는 판단을 할 때
-      이 한 번의 납부를 빼먹으면 계산이 뒤집힙니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 90일 이내 통지 · 확정신고 때 납부</div>
+      <div class="note">
+        <b>90일 이내 통지 · 확정신고 때 납부</b>
+        세무서가 간이과세자로 바뀐 날부터 <b>90일 이내</b> 재고납부세액을 통지하고(시행령 §112⑤), <b>바뀐 날이 속하는 과세기간 확정신고</b> 때 납부세액에 더해 냅니다(§112⑦).
+        간이과세로 내려가는 판단을 할 때 이 한 번의 납부를 빼먹으면 계산이 뒤집힙니다.
+      </div>
+    </div>
 
     <h2 id="breakeven">9. 마진율 11.64%가 손익분기입니다</h2>
-    <p>
-      어느 쪽이 유리한지는 <b>매입이 매출의 몇 %인지</b>로 갈립니다. 두 제도를 같은 매출·매입에 놓고 식을 세우면 이렇게 됩니다.
-    </p>
-    <pre>간이과세자  = 매출 × 15% × 10% − 매입 × 0.5%   = 매출의 1.5% − 매입의 0.5%
+    <p>어느 쪽이 유리한지는 <b>매입이 매출의 몇 %인지</b>로 갈립니다. 두 제도를 같은 매출·매입에 놓으면 식이 두 줄로 정리됩니다. 마진이 두툼하면 간이과세, 얇으면 일반과세가 유리합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> 두 제도의 납부세액</div>
+      <pre class="mono">간이과세자  = 매출 × 15% × 10% − 매입 × 0.5%   = 매출의 1.5% − 매입의 0.5%
 일반과세자  = 매출 × 10/110 − 매입 × 10/110      = (매출 − 매입)의 9.0909%</pre>
-    <p>
-      두 식이 같아지는 지점은 <b>매입률 88.36%</b>(마진율 11.64%)입니다. 매출 1억원 기준으로 표에 놓으면 이렇게 됩니다.
-      카드·현금영수증 발행공제 1.3%는 양쪽에 똑같이 적용되므로 여기서는 빼고 비교했습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>매입률</th><th>매입액</th><th>간이 / 일반 납부</th><th>차이</th></tr></thead>
-        <tbody>
-          <tr><td>60%</td><td>60,000,000</td><td>1,200,000 / 3,636,364</td><td>간이가 −2,436,364</td></tr>
-          <tr><td>75%</td><td>75,000,000</td><td>1,125,000 / 2,272,728</td><td>간이가 −1,147,728</td></tr>
-          <tr><td>85%</td><td>85,000,000</td><td>1,075,000 / 1,363,637</td><td>간이가 −288,637</td></tr>
-          <tr><td><b>88.36%</b></td><td>88,359,788</td><td>1,058,202 / 1,058,201</td><td><b>같음(1원 차)</b></td></tr>
-          <tr><td>90%</td><td>90,000,000</td><td>1,050,000 / 909,091</td><td>일반이 −140,909</td></tr>
-          <tr><td>95%</td><td>95,000,000</td><td>1,025,000 / 454,546</td><td>일반이 −570,454</td></tr>
-        </tbody>
-      </table>
+      <div class="cap">두 식이 같아지는 지점은 <b>매입률 88.36%</b>(마진율 11.64%)입니다. 카드·현금영수증 발행공제 1.3%는 양쪽에 똑같이 적용되므로 여기서는 빼고 비교했습니다.</div>
     </div>
-    <p>
-      <b>매입률 88.36%</b>는 원가율 88%대, 마진 11~12%의 셀러입니다. 온라인 셀러의 매입에는 상품 원가만이 아니라
-      <b>플랫폼 수수료·배송비·광고비·포장재</b>가 함께 들어갑니다. 이걸 다 더했을 때 매출의 88%를 넘는다면,
-      일반과세자의 매입세액 10% 공제가 간이과세자의 0.5%보다 커집니다.
-    </p>
-    <p class="small">
-      반대로 마진이 두툼하면 간이과세가 압도적으로 유리합니다. 매입률 60%면 1억원 매출에서 2,436,364원 차이입니다.
-      다만 카드 발행공제는 <b>공제 전 납부세액을 넘는 부분이 사라지므로</b>(법 §46②) 납부세액이 작은 간이과세자 쪽에서 더 많이 버려질 수 있습니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 25</span> 매출 1억원 기준 — 매입률별 간이 vs 일반</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:15%"><col style="width:23%"><col style="width:34%"><col style="width:28%"></colgroup>
+          <thead><tr><th>매입률</th><th>매입액</th><th>간이 / 일반 납부</th><th>차이</th></tr></thead>
+          <tbody>
+            <tr><td>60%</td><td>60,000,000</td><td>1,200,000 / 3,636,364</td><td>간이가 −2,436,364</td></tr>
+            <tr><td>75%</td><td>75,000,000</td><td>1,125,000 / 2,272,728</td><td>간이가 −1,147,728</td></tr>
+            <tr><td>85%</td><td>85,000,000</td><td>1,075,000 / 1,363,637</td><td>간이가 −288,637</td></tr>
+            <tr><td><b>88.36%</b></td><td>88,359,788</td><td>1,058,202 / 1,058,201</td><td><b>같음(1원 차)</b></td></tr>
+            <tr><td>90%</td><td>90,000,000</td><td>1,050,000 / 909,091</td><td>일반이 −140,909</td></tr>
+            <tr><td>95%</td><td>95,000,000</td><td>1,025,000 / 454,546</td><td>일반이 −570,454</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">가상 계산. 간이는 매출의 1.5%에서 매입의 0.5%를 빼고, 일반은 (매출 − 매입)의 10/110을 냅니다. 반올림 차이로 1원이 어긋날 수 있습니다.</div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 26</span> 매입률 88.36%의 의미 (원문 FAQ Q9)</div>
+      <div class="note">
+        <b>매입률 88.36%의 의미</b>
+        매입률 88.36%는 원가율 88%대, 마진 11~12%의 셀러입니다. 온라인 셀러의 매입에는 상품 원가만이 아니라 <b>플랫폼 수수료·배송비·광고비·포장재</b>가 함께 들어갑니다.
+        이걸 다 더했을 때 매출의 88%를 넘는다면, 일반과세자의 매입세액 10% 공제가 간이과세자의 0.5%보다 커집니다. 반대로 마진이 두툼하면 간이과세가 압도적으로 유리합니다. 매입률 60%면 1억원 매출에서 2,436,364원 차이입니다.
+        다만 카드 발행공제는 <b>공제 전 납부세액을 넘는 부분이 사라지므로</b>(법 §46②) 납부세액이 작은 간이과세자 쪽에서 더 많이 버려질 수 있습니다.
+        <span class="small">1.3%·연간 1,000만원 우대공제는 현행 부가가치세법 §46①(시행 2026-01-02, 법률 제21065호)상 2026-12-31.까지이고, 1년 연장안(의안 2223411)은 2026-12-02 본회의 통과·정부이송 2026-12-11.·공포 전입니다(시행일 2027-01-01). 공포 전에는 2027년 적용을 확정하지 말고 관보·국세청 안내를 확인하세요.</span>
+      </div>
+    </div>
 
     <h2 id="example1">10. 실전 계산 — 1억 500만원이면 64,000원</h2>
-    <p>
-      2026년 소매업, 공급대가 <b>105,000,000원</b>(1억 400만원 미만이라 간이과세 유지), 카드·현금영수증 매출 92,000,000원,
-      매입 공급대가 63,000,000원(상품 49,000,000 + 플랫폼 수수료 11,000,000 + 배송비 3,000,000)이라고 가정합니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>단계</th><th>간이과세자 (실제)</th><th>일반과세자 (같은 조건 가정)</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>① 매출세액</td>
-            <td>105,000,000 × 15% × 10% = <b>1,575,000</b></td>
-            <td>105,000,000 × 10/110 = <b>9,545,454</b></td>
-          </tr>
-          <tr>
-            <td>② 매입 공제</td>
-            <td>63,000,000 × 0.5% = <b>315,000</b></td>
-            <td>63,000,000 × 10/110 = <b>5,727,272</b></td>
-          </tr>
-          <tr>
-            <td>③ ①−②</td>
-            <td>1,260,000</td>
-            <td>3,818,182</td>
-          </tr>
-          <tr>
-            <td>④ 카드·현금영수증 발행공제</td>
-            <td>92,000,000 × 1.3% = <b>1,196,000</b></td>
-            <td><b>1,196,000</b></td>
-          </tr>
-          <tr>
-            <td><b>납부세액 (③−④)</b></td>
-            <td><b>64,000</b></td>
-            <td><b>2,622,182</b></td>
-          </tr>
-        </tbody>
-      </table>
+    <p>2026년 소매업, 공급대가 <b>105,000,000원</b>(1억 400만원 미만이라 간이과세 유지), 카드·현금영수증 매출 92,000,000원, 매입 공급대가 63,000,000원(상품 49,000,000 + 플랫폼 수수료 11,000,000 + 배송비 3,000,000)이라고 가정합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 27</span> 같은 조건 — 간이과세자 vs 일반과세자 (공급대가 105,000,000원)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:26%"><col style="width:37%"><col style="width:37%"></colgroup>
+          <thead><tr><th>단계</th><th>간이과세자 (실제)</th><th>일반과세자 (같은 조건 가정)</th></tr></thead>
+          <tbody>
+            <tr><td>① 매출세액</td><td>105,000,000 × 15% × 10% = <b>1,575,000</b></td><td>105,000,000 × 10/110 = <b>9,545,454</b></td></tr>
+            <tr><td>② 매입 공제</td><td>63,000,000 × 0.5% = <b>315,000</b></td><td>63,000,000 × 10/110 = <b>5,727,272</b></td></tr>
+            <tr><td>③ ①−②</td><td>1,260,000</td><td>3,818,182</td></tr>
+            <tr><td>④ 카드·현금영수증 발행공제</td><td>92,000,000 × 1.3% = <b>1,196,000</b></td><td><b>1,196,000</b></td></tr>
+            <tr><td><b>납부세액 (③−④)</b></td><td><b>64,000</b></td><td><b>2,622,182</b></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      차이는 <b>2,558,182원</b>입니다. 매출 1억 500만원에 마진이 두툼한 구조라 간이과세자가 유리합니다.
-      같은 계산을 마진이 얇은 셀러에 적용하면 9번 표처럼 결론이 뒤집힙니다. <b>내 매입률부터</b> 확인하세요.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 28</span> 차이 2,558,182원</div>
+      <div class="tip">
+        <b>차이 2,558,182원</b>
+        차이는 <b>2,558,182원</b>입니다. 매출 1억 500만원에 마진이 두툼한 구조라 간이과세자가 유리합니다.
+        같은 계산을 마진이 얇은 셀러에 적용하면 9번 표처럼 결론이 뒤집힙니다. <b>내 매입률부터</b> 확인하세요.
+      </div>
+    </div>
 
     <h2 id="example2">11. 전환 첫해 — 신고를 두 번 합니다</h2>
-    <p>
-      2026년 공급대가가 <b>118,000,000원</b>이었다면 2027년 7월 1일부터 일반과세자입니다.
-      2027년 1~6월은 간이과세자로 한 번, 7~12월은 일반과세자로 한 번 신고합니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>2027년</th><th>계산</th><th>금액</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>1~6월 (간이)</b><br><span class="small">매출 57,000,000 · 매입 34,000,000</span></td>
-            <td>매출세액 855,000 − 매입 170,000 − 카드 637,000</td>
-            <td><b>납부 48,000</b><br><span class="small">7/25 신고, 예정부과 없음</span></td>
-          </tr>
-          <tr>
-            <td><b>6/30 재고</b><br><span class="small">부가세 포함 33,000,000</span></td>
-            <td>33,000,000 × 10/110 × 0.945</td>
-            <td><b>공제 2,835,000</b><br><span class="small">7/25 재고품등 신고서</span></td>
-          </tr>
-          <tr>
-            <td><b>7~12월 (일반)</b><br><span class="small">매출 78,000,000 · 매입 33,000,000</span></td>
-            <td>매출세액 7,090,909 − 매입 3,000,000 − 재고 2,835,000 − 카드 910,000</td>
-            <td><b>납부 345,909</b><br><span class="small">2028.1.25 신고</span></td>
-          </tr>
-        </tbody>
-      </table>
+    <p>2026년 공급대가가 <b>118,000,000원</b>이었다면 2027년 7월 1일부터 일반과세자입니다. 2027년 1~6월은 간이과세자로 한 번, 7~12월은 일반과세자로 한 번 신고합니다. <b>6월 30일 재고 공제</b>가 7~12월 납부를 <b>2,835,000원</b> 줄입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 29</span> 2027년 전환 첫해 — 신고 두 번</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:28%"><col style="width:48%"><col style="width:24%"></colgroup>
+          <thead><tr><th>2027년</th><th>계산</th><th>금액</th></tr></thead>
+          <tbody>
+            <tr><td><b>1~6월 (간이)</b><br><span class="small">매출 57,000,000(카드 49,000,000) · 매입 34,000,000</span></td><td>매출세액 855,000 − 매입 170,000 − 카드 637,000</td><td><b>납부 48,000</b><br><span class="small">7/26(월) 신고, 예정부과 없음</span></td></tr>
+            <tr><td><b>6/30 재고</b><br><span class="small">부가세 포함 33,000,000</span></td><td>33,000,000 × 10/110 × 0.945</td><td><b>공제 2,835,000</b><br><span class="small">7/26(월) 재고품등 신고서</span></td></tr>
+            <tr><td><b>7~12월 (일반)</b><br><span class="small">매출 78,000,000(카드 70,000,000) · 매입 33,000,000</span></td><td>매출세액 7,090,909 − 매입 3,000,000 − 재고 2,835,000 − 카드 910,000</td><td><b>납부 345,909</b><br><span class="small">2028.1.25 신고</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">카드 637,000 = 49,000,000 × 1.3%, 카드 910,000 = 70,000,000 × 1.3%. 2027년 7월 25일은 일요일이라 신고 기한은 7월 26일(월)입니다(국세기본법 §5).</div>
     </div>
-    <p>
-      재고 공제가 없었다면 7~12월 납부는 <b>3,180,909원</b>입니다. 신고서 한 장이 <b>2,835,000원</b>을 바꿉니다.
-      2027년 전체 납부는 48,000 + 345,909 = <b>393,909원</b>입니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 30</span> 재고 공제 2,835,000원의 효과</div>
+      <div class="note">
+        <b>재고 공제 2,835,000원의 효과</b>
+        재고 공제가 없었다면 7~12월 납부는 <b>3,180,909원</b>입니다. 신고서 한 장이 <b>2,835,000원</b>을 바꿉니다.
+        2027년 전체 납부는 48,000 + 345,909 = <b>393,909원</b>입니다.
+      </div>
+    </div>
 
     <h2 id="checklist">12. 6월 30일 재고 실사 체크리스트</h2>
-    <p>
-      재고매입세액은 <b>전환일 현재 사업장에 있는 것</b>만 대상입니다. 6월 30일에 세어 둔 품목·수량·매입단가가 그대로 신고서가 됩니다.
-    </p>
-    <p>
-      체크리스트는 여덟 개입니다.
-      ① 6월 30일 기준 <b>품목·수량·매입단가</b>로 재고 명세를 만들었는가,
-      ② 재고를 산 <b>세금계산서·사업용 카드전표</b>를 품목별로 짝지었는가,
-      ③ 부가세가 구분된 전표인가(간이영수증·현금 사입은 빠짐),
-      ④ <b>포장재·부자재</b>처럼 재료로 잡히는 것도 넣었는가,
-      ⑤ 반품 대기·미판매 샘플처럼 아직 내 물건인 재고를 빠뜨리지 않았는가,
-      ⑥ 2년(건물 10년) 넘은 감가상각자산을 대상에 넣지 않았는가,
-      ⑦ <b>재고금액은 판매가가 아니라 취득가액</b>인가,
-      ⑧ 7월 25일 신고에 재고품등 신고서를 함께 넣을 준비가 됐는가.
-    </p>
-    <p class="small">
-      전환 통지를 받은 뒤에 사입처에 세금계산서 발행을 요청해도, <b>전환 전 공급분</b>이어야 재고로 잡힙니다.
-      세금계산서를 안 끊어 주던 곳이 있다면 6월 전에 정리해 두는 편이 좋습니다.
-    </p>
+    <p>재고매입세액은 <b>전환일 현재 사업장에 있는 것</b>만 대상입니다. 6월 30일에 세어 둔 품목·수량·매입단가가 그대로 신고서가 됩니다. 체크리스트는 여덟 개입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 31</span> 6월 30일 재고 실사 8가지</div>
+      <div class="vgrid v2">
+        <div class="vcard"><span class="badge">①</span>6월 30일 기준 <b>품목·수량·매입단가</b>로 재고 명세를 만들었는가</div>
+        <div class="vcard"><span class="badge">②</span>재고를 산 <b>세금계산서·사업용 카드전표</b>를 품목별로 짝지었는가</div>
+        <div class="vcard"><span class="badge">③</span>부가세가 구분된 전표인가(간이영수증·현금 사입은 빠짐)</div>
+        <div class="vcard"><span class="badge">④</span><b>포장재·부자재</b>처럼 재료로 잡히는 것도 넣었는가</div>
+        <div class="vcard"><span class="badge">⑤</span>반품 대기·미판매 샘플처럼 아직 내 물건인 재고를 빠뜨리지 않았는가</div>
+        <div class="vcard"><span class="badge">⑥</span>2년(건물 10년) 넘은 감가상각자산을 대상에 넣지 않았는가</div>
+        <div class="vcard"><span class="badge">⑦</span><b>재고금액은 판매가가 아니라 취득가액</b>인가</div>
+        <div class="vcard"><span class="badge">⑧</span>7월 25일(2027년은 7/26 월) 신고에 재고품등 신고서를 함께 넣을 준비가 됐는가</div>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 32</span> 전환 통지 뒤 세금계산서</div>
+      <div class="note">
+        <b>전환 통지 뒤 세금계산서</b>
+        전환 통지를 받은 뒤에 사입처에 세금계산서 발행을 요청해도, <b>전환 전 공급분</b>이어야 재고로 잡힙니다.
+        세금계산서를 안 끊어 주던 곳이 있다면 6월 전에 정리해 두는 편이 좋습니다.
+      </div>
+    </div>
 
     <h2 id="traps">13. 가장 많이 틀리는 7가지</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>틀리는 생각</th><th>실제</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>정산금이 1억 400만원 미만이라 간이과세 유지</td>
-            <td>기준은 <b>부가세 포함 판매금액</b>. 수수료를 떼기 전 금액으로 봅니다</td>
-          </tr>
-          <tr>
-            <td>기준이 8,000만원이다</td>
-            <td>2024.7.1.부터 <b>1억 400만원</b>. 8,000만원은 옛 기준입니다</td>
-          </tr>
-          <tr>
-            <td>1억 400만원이면 간이과세자다</td>
-            <td><b>미만</b>이어야 간이과세자. 정확히 1억 400만원이면 일반과세자입니다</td>
-          </tr>
-          <tr>
-            <td>세금계산서를 끊으면 10%를 낸다</td>
-            <td>문서상 10%, 신고는 <b>공급대가 × 15% × 10% = 1.5%</b>(소매업)</td>
-          </tr>
-          <tr>
-            <td>간이과세자도 매입세액을 전액 공제받는다</td>
-            <td><b>0.5%</b>만, 그것도 매입처별 합계표·카드전표 명세서를 낼 때만</td>
-          </tr>
-          <tr>
-            <td>간이과세를 포기해도 다음 해에 되돌릴 수 있다</td>
-            <td>원칙적으로 <b>3년</b>. 예외 요건(4,800만~1억 400만)에만 재적용 신고가 됩니다</td>
-          </tr>
-          <tr>
-            <td>7월 1일 전환되면 1월부터 일반과세다</td>
-            <td>1~6월은 <b>간이과세 과세기간</b>. 7월 25일까지 간이로 신고합니다</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>일곱 가지는 숫자 하나와 명칭 하나씩에서 갈립니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 33</span> 가장 많이 틀리는 7가지</div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>① 정산금이 1억 400만원 미만이라 간이과세 유지</div><div class="o"><span class="mk">✓</span>기준은 <b>부가세 포함 판매금액</b>. 수수료를 떼기 전 금액으로 봅니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>② 기준이 8,000만원이다</div><div class="o"><span class="mk">✓</span>2024.7.1.부터 <b>1억 400만원</b>. 8,000만원은 옛 기준입니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>③ 1억 400만원이면 간이과세자다</div><div class="o"><span class="mk">✓</span><b>미만</b>이어야 간이과세자. 정확히 1억 400만원이면 일반과세자입니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>④ 세금계산서를 끊으면 10%를 낸다</div><div class="o"><span class="mk">✓</span>문서상 10%, 신고는 <b>공급대가 × 15% × 10% = 1.5%</b>(소매업)</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑤ 간이과세자도 매입세액을 전액 공제받는다</div><div class="o"><span class="mk">✓</span><b>0.5%</b>만, 그것도 매입처별 합계표·카드전표 명세서를 낼 때만</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑥ 간이과세를 포기해도 다음 해에 되돌릴 수 있다</div><div class="o"><span class="mk">✓</span>원칙적으로 <b>3년</b>. 예외 요건(4,800만~1억 400만)에만 재적용 신고가 됩니다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑦ 7월 1일 전환되면 1월부터 일반과세다</div><div class="o"><span class="mk">✓</span>1~6월은 <b>간이과세 과세기간</b>. 7월 25일(일요일이면 다음 영업일)까지 간이로 신고합니다</div></div>
     </div>
 
     <h2 id="bill">14. 기준 2억원 개정안 — 심사 중입니다</h2>
-    <p>
-      2026년 10월 21일, 간이과세 기준금액을 법률에 <b>2억원</b>으로 직접 적는 부가가치세법 개정안(의안 2222009)이 발의됐습니다.
-      시행일은 2027년 1월 1일, 적용례는 <b>시행 후 개시하는 과세기간에 간이과세를 적용하는 분부터</b>입니다.
-      2026년 12월 18일 기준 <b>소관 위원회 심사 단계</b>이고 공포되지 않았습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>현행 (2026년)</th><th>개정안</th></tr></thead>
-        <tbody>
-          <tr><td>간이과세 기준</td><td>직전 연도 공급대가 <b>1억 400만원</b> 미만</td><td>2억원 미만</td></tr>
-          <tr><td>근거</td><td>시행령 §109① (법 §61① 위임)</td><td>법 §61①에 직접 규정</td></tr>
-          <tr><td>상태</td><td>시행 중</td><td><b>심사 중 — 확정 전</b></td></tr>
-        </tbody>
-      </table>
+    <p>2026년 10월 21일, 간이과세 기준금액을 법률에 <b>2억원</b>으로 직접 적는 부가가치세법 개정안(<b>의안 2222009</b>)이 발의됐습니다. <b>2026년 12월 20일 기준 소관 위원회 심사 단계</b>(소위 2026-11-24·25·30 상정)이고 공포되지 않았습니다. 2027년 7월 1일 과세유형은 2026년 매출과 현행 기준으로 이미 정해집니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 34</span> 현행 1억 400만원 vs 개정안 2억원</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+          <thead><tr><th>구분</th><th>현행 (2026년)</th><th>개정안</th></tr></thead>
+          <tbody>
+            <tr><td>간이과세 기준</td><td>직전 연도 공급대가 <b>1억 400만원</b> 미만</td><td>2억원 미만</td></tr>
+            <tr><td>근거</td><td>시행령 §109① (법 §61① 위임)</td><td>법 §61①에 직접 규정</td></tr>
+            <tr><td>상태</td><td>시행 중</td><td><b>심사 중 — 확정 전</b></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      지금 준비할 때는 <b>현행 1억 400만원</b>이 기준입니다. 2027년 7월 1일 과세유형은 2026년 매출과 현행 기준으로 이미 정해집니다.
-      개정안이 통과되면 2026년 매출이 1억 400만~2억원 구간인 사업자의 2027년 7월 1일 판정이 달라질 수 있으므로,
-      통과·공포 뒤에는 국세청 안내를 다시 확인하세요.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 35</span> 조건부 표기 — 심사 중</div>
+      <div class="note">
+        <b>조건부 표기 — 심사 중</b>
+        시행일은 2027년 1월 1일, 적용례는 시행 후 개시하는 과세기간에 간이과세를 적용하는 분부터입니다. 지금 준비할 때는 현행 1억 400만원이 기준입니다.
+        개정안이 통과되면 2026년 매출이 1억 400만~2억원 구간인 사업자의 2027년 7월 1일 판정이 달라질 수 있으므로, 통과·공포 뒤에는 국세청 안내를 다시 확인하세요.
+      </div>
+    </div>
 
     <h2 id="todo">15. 12월·1월·6월에 할 일</h2>
-    <p>
-      ① <b>12월</b> — 채널별 2026년 판매금액(부가세 포함)을 합쳐 1억 400만원과 비교합니다. 정산금이 아니라 판매금액입니다.
-      반품·취소를 뺀 순액으로, 12월 31일까지 마감합니다.<br>
-      ② <b>1월 25일</b> — 2026년 귀속 신고. 4,800만원 미만이면 납부는 면제되지만 신고는 해야 하고, 4,800만원 이상이면
-      7월 1일부터 세금계산서 발급 의무가 시작됩니다.<br>
-      ③ <b>6월</b> — 전환 통지를 확인하고(6월 11일까지), 6월 30일 재고를 실사합니다. 세금계산서·카드전표를 품목별로 짝지어 두면
-      7월 25일 신고서가 그대로 나옵니다.<br>
-      ④ <b>7월 25일</b> — 1~6월 간이과세 신고와 <b>재고품등 신고서</b>를 함께 제출합니다. 이 한 장이 3,300만원당 2,835,000원입니다.
-    </p>
+    <p>네 날짜만 기억하면 됩니다.</p>
 
-    <h2 id="free">16. 오늘 10분 — 무료 도구와 유료 세팅</h2>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 36</span> 12월·1월 25일·6월·7월 25일</div>
+      <ol class="flow">
+        <li><b>12월</b> — 채널별 2026년 판매금액(부가세 포함)을 합쳐 1억 400만원과 비교합니다. 정산금이 아니라 판매금액입니다. 반품·취소를 뺀 순액으로, 12월 31일까지 마감합니다.</li>
+        <li><b>1월 25일(월)</b> — 2026년 귀속 신고. 4,800만원 미만이면 납부는 면제되지만 신고는 해야 하고, 4,800만원 이상이면 7월 1일부터 세금계산서 발급 의무가 시작됩니다.</li>
+        <li><b>6월</b> — 전환 통지를 확인하고(6월 11일까지), 6월 30일 재고를 실사합니다. 세금계산서·카드전표를 품목별로 짝지어 두면 7월 25일 신고서가 그대로 나옵니다.</li>
+        <li><b>7월 25일</b>(2027년은 일요일이라 7월 26일(월)) — 1~6월 간이과세 신고와 <b>재고품등 신고서</b>를 함께 제출합니다. 이 한 장이 3,300만원당 2,835,000원입니다.</li>
+      </ol>
+    </div>
+
+    <p class="small" style="margin-top:14px">이 글은 법률·세무·행정 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-18에 확인한 공개 안내·법령을 정리한 것이고, 모든 금액·예시는 가상입니다. 신고 전 세무대리인·관할 세무서에 확인하세요.</p>
+
+<h2 id="free">16. 오늘 10분 — 무료 도구와 유료 세팅</h2>
     <p>
       아래 도구는 <b>파일을 서버로 보내지 않고</b> 브라우저 안에서만 계산하는 무료 체험과,
       파일 앞 10줄로 결과 1쪽을 받아 보는 무료 대조입니다.
@@ -869,62 +901,47 @@ pre{white-space:pre-wrap;word-break:break-word}
         플랫폼 로그인 정보는 받지 않고 내려받은 파일만 다룹니다. 신고서 작성을 대신하지 않습니다.
       </p>
     </div>
-
     <h2 id="faq">17. 자주 묻는 질문</h2>
     <details>
       <summary>2026년 매출이 1억 400만원을 넘으면 언제 일반과세자가 되나요?</summary>
-      <p>2027년 7월 1일부터입니다. 2026년 1월 1일부터 12월 31일까지 공급대가 합계가 기준 이상이면 그 다음 해 7월 1일부터 그다음 해 6월 30일까지 일반과세가 적용됩니다(부가가치세법 제62조제1항). 세무서 통지는 6월 11일까지 오고 사업자등록증은 7월 1일까지 정정됩니다.</p>
+      <p>2027년 7월 1일부터입니다. 2026년 1월 1일부터 12월 31일까지 공급대가 합계가 기준 이상이면 그 다음 해 7월 1일부터 그다음 해 6월 30일까지 일반과세가 적용됩니다(부가가치세법 제62조제1항). 세무서 통지는 6월 11일까지 오고 사업자등록증은 7월 1일까지 정정됩니다. <a href="#criteria">→ 2·6절</a></p>
     </details>
     <details>
       <summary>1억 400만원은 부가세를 포함한 금액인가요?</summary>
-      <p>포함한 금액입니다. 공급대가는 부가가치세가 포함된 대가이고(법 제2조제4호), 플랫폼 수수료를 뺀 정산금이 아니라 고객이 결제한 판매금액을 채널·사업장별로 합친 값입니다. 스마트스토어·쿠팡·자사몰을 함께 하면 전부 더합니다.</p>
-    </details>
-    <details>
-      <summary>간이과세자인데 세금계산서를 발급할 수 있나요?</summary>
-      <p>직전 연도 공급대가가 4,800만원 이상이면 발급해야 합니다. 적용기간은 4,800만원에 미달하거나 이상이 된 해의 다음 해 7월 1일부터 그다음 해 6월 30일까지입니다. 4,800만원 미만이면 영수증만 발급할 수 있고, 세금계산서가 필요하면 간이과세를 포기해야 합니다.</p>
+      <p>포함한 금액입니다. 공급대가는 부가가치세가 포함된 대가이고(법 제2조제4호), 플랫폼 수수료를 뺀 정산금이 아니라 고객이 결제한 판매금액을 채널·사업장별로 합친 값입니다. 스마트스토어·쿠팡·자사몰을 함께 하면 전부 더합니다. <a href="#now">→ 3절</a></p>
     </details>
     <details>
       <summary>세금계산서에 10%를 적으면 부가세도 10% 내나요?</summary>
-      <p>아닙니다. 세금계산서에는 공급가액과 그 10%를 적지만, 신고할 때는 세금계산서 발급 여부와 상관없이 공급대가 × 업종별 부가가치율(소매업 15%) × 10%로 계산합니다(법 제63조, 국세청 신고안내). 1,100,000원 한 건이면 문서상 세액은 100,000원, 실제 신고에 반영되는 금액은 16,500원입니다.</p>
+      <p>아닙니다. 세금계산서에는 공급가액과 그 10%를 적지만, 신고할 때는 세금계산서 발급 여부와 상관없이 공급대가 × 업종별 부가가치율(소매업 15%) × 10%로 계산합니다(법 제63조, 국세청 신고안내). 1,100,000원 한 건이면 문서상 세액은 100,000원, 실제 신고에 반영되는 금액은 16,500원입니다. <a href="#invoice">→ 4절</a></p>
     </details>
     <details>
       <summary>재고매입세액은 얼마나 돌려받나요?</summary>
-      <p>전환일 재고금액(부가세 포함) × 10/110 × 0.945입니다. 재고 3,300만원이면 3,000,000원 × 0.945 = 2,835,000원, 1,100만원이면 945,000원입니다. 재고에 든 부가세의 94.5%를 매입세액으로 공제받는 구조입니다.</p>
+      <p>전환일 재고금액(부가세 포함) × 10/110 × 0.945입니다. 재고 3,300만원이면 3,000,000원 × 0.945 = 2,835,000원, 1,100만원이면 945,000원입니다. 재고에 든 부가세의 94.5%를 매입세액으로 공제받는 구조입니다. <a href="#inventory">→ 7절</a></p>
     </details>
     <details>
       <summary>재고품등 신고서를 안 내면 어떻게 되나요?</summary>
-      <p>공제받을 수 없습니다. 시행령 제86조제3항은 신고한 자에 대해서만 재고매입세액을 공제합니다. 전환일 직전 과세기간 신고(7월 1일 전환이면 7월 25일)와 함께 내야 하고, 기한이 지나면 공제액이 그대로 사라집니다.</p>
-    </details>
-    <details>
-      <summary>간이과세를 포기했다가 다시 간이과세자가 될 수 있나요?</summary>
-      <p>원칙적으로 3년이 지나야 합니다. 일반과세를 적용받으려는 달의 1일부터 3년이 되는 날이 속하는 과세기간까지 간이과세를 적용받지 못합니다(법 제70조제3항). 다만 직전 연도 공급대가가 4,800만원 이상 1억 400만원 미만이면 적용받으려는 과세기간 개시 10일 전까지 신고해 다시 간이과세를 적용받을 수 있습니다(같은 조 제4항·제5항).</p>
-    </details>
-    <details>
-      <summary>도매 납품을 시작하면 매출과 관계없이 일반과세자가 되나요?</summary>
-      <p>도매업은 소매업을 겸영하는 경우까지 간이과세 배제 업종입니다(시행령 제109조제2항제3호). 간이과세자가 도매업을 새로 겸영하면 그 사업 개시일이 속하는 과세기간의 다음 과세기간부터 간이과세가 적용되지 않습니다(시행령 제110조제4항). 2026년 5월에 시작하면 2027년 1월 1일부터 일반과세입니다.</p>
-    </details>
-    <details>
-      <summary>마진이 얇으면 일반과세자가 유리한가요?</summary>
-      <p>매입률이 88.36%(마진율 11.64%)를 넘으면 일반과세가 유리합니다. 간이는 매출의 1.5%에서 매입의 0.5%만 빼고, 일반은 매출과 매입 차액의 10/110을 냅니다. 원가·수수료·배송비를 모두 매입으로 잡았을 때 그 비율을 넘는지로 판단합니다.</p>
+      <p>공제받을 수 없습니다. 시행령 제86조제3항은 신고한 자에 대해서만 재고매입세액을 공제합니다. 전환일 직전 과세기간 신고(7월 1일 전환이면 7월 25일, 2027년은 그날이 일요일이라 7월 26일)와 함께 내야 하고, 기한이 지나면 공제액이 그대로 사라집니다. <a href="#inventory">→ 7절</a></p>
     </details>
     <details>
       <summary>2027년부터 간이과세 기준이 2억원으로 오르나요?</summary>
-      <p>2026년 12월 18일 기준으로 확정되지 않았습니다. 기준금액을 2억원으로 올리는 부가가치세법 개정안이 2026년 10월 발의돼 위원회 심사 중입니다. 공포 전에는 현행 1억 400만원 기준으로 판단하고, 2027년 7월 1일 과세유형도 2026년 매출과 현행 기준으로 이미 정해집니다.</p>
+      <p>2026년 12월 20일 기준으로 확정되지 않았습니다. 기준금액을 2억원으로 올리는 부가가치세법 개정안(의안 2222009)이 2026년 10월 발의돼 위원회 심사 중이고 공포되지 않았습니다. 공포 전에는 현행 1억 400만원 기준으로 판단하고, 2027년 7월 1일 과세유형도 2026년 매출과 현행 기준으로 이미 정해집니다. <a href="#bill">→ 14절</a></p>
     </details>
+    <p class="small" style="margin-top:14px">이 글은 법률·세무·행정 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-18에 확인한 공개 안내·법령을 정리한 것이고, 모든 금액·예시는 가상입니다. 신고 전 세무대리인·관할 세무서에 확인하세요.</p>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
-      <li>법령 — 간이과세의 적용 범위(기준금액·배제 업종)·과세유형 적용기간: <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joLnkStr=%EC%A0%9C62%EC%A1%B0&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">부가가치세법 §61·§62</a></li>
-      <li>법령 — 간이과세자의 과세표준·세액(부가가치율 15%·매입 0.5%), 일반과세 전환 시 재고매입세액(§44), 재고납부세액(§64), 납부면제(§69), 포기·재적용(§70): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">부가가치세법</a></li>
-      <li>법령 — 시행령 §86(일반과세 전환 시 재고품등 매입세액 공제 특례·계산식), §109(적용 범위·1억 400만원), §110(적용시기·통지), §111(부가가치율), §112(재고납부세액): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joLnkStr=%EC%A0%9C109%EC%A1%B0&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" rel="nofollow noopener" target="_blank">부가가치세법 시행령</a></li>
+    <details class="srcbox"><summary>근거 자료·공개 안내 보기 (2026-12-18 확인)</summary>
+<ul class="small">
+      <li>법령 — 부가가치세법(시행 2026-01-02, 법률 제21065호) 간이과세의 적용 범위(기준금액·배제 업종)·과세유형 적용기간: <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joLnkStr=%EC%A0%9C62%EC%A1%B0&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">부가가치세법 §61·§62</a></li>
+      <li>법령 — 부가가치세법(시행 2026-01-02, 법률 제21065호) 간이과세자의 과세표준·세액(부가가치율 15%·매입 0.5%), 일반과세 전환 시 재고매입세액(§44), 재고납부세액(§64), 납부면제(§69), 포기·재적용(§70), 신용카드 등의 사용에 따른 세액공제(§46): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">부가가치세법</a></li>
+      <li>법령 — 부가가치세법 시행령(시행 2026-04-01, 대통령령 제36133호) §86(일반과세 전환 시 재고품등 매입세액 공제 특례·계산식), §109(적용 범위·1억 400만원), §110(적용시기·통지), §111(부가가치율), §112(재고납부세액): <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joLnkStr=%EC%A0%9C109%EC%A1%B0&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" rel="nofollow noopener" target="_blank">부가가치세법 시행령</a></li>
       <li>법령 — 시행규칙 별지 제18호서식 (일반·간이)과세전환 시의 재고품등 신고서: <a href="https://law.go.kr/flDownload.do?flSeq=59180103&amp;gubun=" rel="nofollow noopener" target="_blank">서식</a></li>
       <li>국세청 — 「자주묻는 Q&amp;A · 간이과세」: 기준금액 1억 400만원(2024.1.1. 이후 개시 과세기간), 신규사업자 12개월 환산, 일반→간이 자동 전환, 다사업장 합산, 전환 통지 필요성: <a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11937&amp;mi=1329" rel="nofollow noopener" target="_blank">call.nts.go.kr</a></li>
       <li>국세청 — 「부가가치세 제도, 7월부터 이렇게 바뀝니다!」 보도참고자료(2024.6.18.): 기준금액 8,000만원 → 1억 400만원, 일반·간이과세자 비교표: <a href="https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=38c5dcfe4450df755293a0fc38bc9d5e" rel="nofollow noopener" target="_blank">보도참고자료</a></li>
       <li>국세청 — 「부가가치세 신고안내 매뉴얼」(2025년 2기 확정): 간이과세자 세액계산 흐름(매출금액 × 업종별 부가가치율 × 10/100), 세금계산서 발급의무 4,800만원·적용기간, Q9(세금계산서 작성), Q18(발급 여부와 무관하게 부가가치율로 신고): <a href="https://www.taxnet.co.kr/upload-file-domain/20264/01c9c16b-3fa9-4340-a81f-d9ccfa604b7f.pdf" rel="nofollow noopener" target="_blank">매뉴얼 PDF</a></li>
       <li>국세청 — 세율·세액계산(간이과세자 가~마 구조, 매입세금계산서등 수취세액공제 0.5%): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7695&amp;mi=2275" rel="nofollow noopener" target="_blank">cntntsId=7695</a></li>
       <li>국세청 — 업종코드 적용범위(525101 전자상거래 소매업, 오픈마켓 판매자 포함): <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239004&amp;mi=2278" rel="nofollow noopener" target="_blank">cntntsId=239004</a></li>
-      <li>국회 — 간이과세 기준금액 2억원 개정안(의안 2222009, 2026.10.21. 발의, 위원회 심사 중): <a href="https://lawtrack.kr/bill/2222009" rel="nofollow noopener" target="_blank">의안 기록</a> · <a href="https://pal.assembly.go.kr/napal/lgsltpa/lgsltpaOngoing/view.do?lgsltPaId=PRC_L2M6K0L9J1R8S1Q1Q2P5Q3O1O6K5J8" rel="nofollow noopener" target="_blank">국회 입법예고</a></li>
-      <li>재정경제부 — 2026년 세제개편 국회 본회의 의결 보도참고자료(2026.12.3.): 신용카드 등 우대 세액공제(1.3%·연 1,000만원) 2027.12.31.까지 1년 연장: <a href="https://www.mofe.go.kr/com/cmm/fms/FileDown.do?atchFileId=ATCH_000000000033279&amp;fileSn=1" rel="nofollow noopener" target="_blank">보도참고자료</a></li>
+      <li>국회 — 간이과세 기준금액 2억원 개정안(의안 2222009, 2026.10.21. 발의, 2026.12.20. 기준 소관 위원회 심사·공포 전, 시행일 2027.1.1.): <a href="https://lawtrack.kr/bill/2222009" rel="nofollow noopener" target="_blank">의안 기록</a> · <a href="https://pal.assembly.go.kr/napal/lgsltpa/lgsltpaOngoing/view.do?lgsltPaId=PRC_L2M6K0L9J1R8S1Q1Q2P5Q3O1O6K5J8" rel="nofollow noopener" target="_blank">국회 입법예고</a></li>
+      <li>재정경제부 — 2026년 세제개편 국회 본회의 의결 보도참고자료(2026.12.3.): 신용카드 등 우대 세액공제(1.3%·연 1,000만원) 2027.12.31.까지 1년 연장(의안 2223411, 2026.12.2. 본회의 의결·정부이송 12.11.·공포 전, 부칙 시행일 2027.1.1.): <a href="https://www.mofe.go.kr/com/cmm/fms/FileDown.do?atchFileId=ATCH_000000000033279&amp;fileSn=1" rel="nofollow noopener" target="_blank">보도참고자료</a></li>
       <li>참고(2차) — 재고매입세액 공제 대상·계산식(재고금액 × 10/110 × 0.945)·신고 절차: <a href="https://www.taxnet.co.kr/contents/taxnetpost/post-detail?gubunCode=TP0030&amp;id=5253" rel="nofollow noopener" target="_blank">택스넷 2026-10-07</a></li>
       <li>참고(2차) — 전환 통지와 재고매입세액 신고 시점(7월 1일 전환 → 7월 25일 신고), 통지 지연 시 세무서 확인: <a href="https://peanutt.co.kr/ganui-ilban-jeonhwan-tongji/" rel="nofollow noopener" target="_blank">피넛세무회계 2026-09-07</a></li>
       <li>참고(2차) — 재고가 되는 매입·안 되는 매입(세금계산서·사업용카드·수입세금계산서 vs 간이영수증·현금 사입·개인카드): <a href="https://pandasemusa.com/guide/inventory-input-tax-credit-on-general-conversion/" rel="nofollow noopener" target="_blank">판다세무사 2026-11-09</a></li>
@@ -932,6 +949,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       <li>참고(2차) — 일반→간이 재고납부세액 계산(재고금액 × 10% × 0.945): <a href="https://www.watax.kr/vat/vat-type-change-inventory-tax" rel="nofollow noopener" target="_blank">세무법인청년들 2026-05-18</a></li>
       <li>참고(2차) — 과세유형 전환 판단(2026년 공급대가 → 2027년 7월 1일)과 포기·재적용 요건: <a href="https://www.damyeontax.com/blog/simple-to-general-taxpayer-transition" rel="nofollow noopener" target="_blank">담연 세무회계 2026-07-25</a> · <a href="https://incomeflow.co.kr/%ea%b0%84%ec%9d%b4%ea%b3%bc%ec%84%b8-%ed%8f%ac%ea%b8%b0/" rel="nofollow noopener" target="_blank">incomeflow 2026-10-18</a></li>
     </ul>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -955,7 +973,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">

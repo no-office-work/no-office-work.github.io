@@ -36,17 +36,133 @@ br.m{display:none}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
 table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
-/* 예시 표 — 16자리 주문번호가 중간에서 끊기지 않게 표 안에서만 가로 스크롤 */
-.tablewrap.wide table{min-width:600px}
-.tablewrap.wide th,.tablewrap.wide td{white-space:nowrap}
-/* 5단계 카드 — 증상 / 원인 / 해결을 눈으로 나눠 본다 */
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 41편에서만: 조건 카드(.fix) — 원문 CSS 유지 */
 .fix{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft)}
-.fix .row{display:grid;grid-template-columns:64px 1fr;gap:6px 10px;font-size:14px;line-height:1.6;margin:4px 0}
-.fix .row b{color:#111}
+.fix .row{display:grid;grid-template-columns:112px 1fr;gap:6px 10px;font-size:14px;line-height:1.6;margin:4px 0}
+.fix .row b{color:var(--ink)}
 @media(max-width:640px){.fix .row{grid-template-columns:1fr;gap:2px}.fix .row b{font-size:12px;opacity:.7}}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;word-break:break-all}
+.tablewrap table.fit{table-layout:fixed}
+.tablewrap table.fit th,.tablewrap table.fit td{padding:7px 6px}
+.tablewrap table.compact th,.tablewrap table.compact td{word-break:keep-all;overflow-wrap:anywhere}
+@media screen and (max-width:640px){
+  .tablewrap table.fit{font-size:11px}
+  .tablewrap table.fit th,.tablewrap table.fit td{padding:5px 4px}
+}
+.note > b:not(:first-of-type),.warn > b:not(:first-of-type),.tip > b:not(:first-of-type){display:inline;margin:0;font-size:inherit;letter-spacing:0}
+.vcard .vs b{color:var(--ink)}
+.vcard a{font-weight:700}
+article h2[id],article h3[id]{scroll-margin-top:70px}
+article h2#free,#free{scroll-margin-top:70px}
+@media screen{.fix{background:var(--card2,#11161b);border-color:var(--line)}}
+@media screen and (max-width:640px){
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -59,7 +175,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "keywords": "정산 엑셀 안 열림, 스마트스토어 주문 엑셀 비밀번호, 엑셀 암호 해제, 쿠팡 정산 엑셀 한글 깨짐, CSV UTF-8 BOM, 텍스트 CSV에서 가져오기 65001, CP949 949, 주문번호 4.12E+15, 엑셀 15자리 정밀도, 긴 숫자 텍스트 변환, SUM 안 됨 텍스트 숫자, 텍스트로 저장된 날짜, DATEVALUE, 병합 셀 정렬 안 됨, 피벗 원본 병합 셀, VLOOKUP 오류, 1월 25일 부가세 신고 준비",
       "articleSection": "정산·주문",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -85,31 +201,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "스마트스토어 주문 엑셀에 비밀번호가 걸려 있는데 무슨 암호인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "내려받을 때 직접 정한 4~16자 암호입니다. 스마트스토어는 주문 정보에 구매자 이름·전화·주소가 들어 있어 암호 설정을 필수로 받고, 암호를 정하지 않으면 엑셀 다운로드 버튼이 활성화되지 않습니다. 정한 암호는 네이버에 저장되지 않아 찾기 기능이 없으므로, 기억이 안 나면 같은 조건으로 다시 내려받아 새 암호를 정하는 것이 유일한 방법입니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "정산내역 엑셀도 비밀번호가 있나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "대개 없습니다. 네이버 커머스API 담당 답변(2026년 10월)은 판매관리 주문 엑셀은 판매자가 정한 비밀번호가 필수이고, 정산내역 엑셀 파일은 비밀번호 없이 다운로드할 수 있다고 안내했습니다. 그래도 화면이 개편되면 잠금이 붙을 수 있으니, 열 때 암호를 물으면 그 파일을 받을 때 입력한 암호를 넣으면 됩니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "비밀번호를 푼 사본을 그대로 두면 왜 위험한가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "암호를 풀면 받는 분 이름·전화번호·주소가 그대로 들어 있는 파일이 됩니다. 누구나 열 수 있는 상태로 메일·메신저·공용 폴더에 두면 고객 정보가 그대로 노출되고, 매일 새로 받는 파일이 쌓이면 위험한 사본이 계속 늘어납니다. 스마트스토어 공식 안내도 활용 후에는 다시 암호를 걸거나 파기하라고 권고합니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "쿠팡 정산 파일을 열면 한글이 깨집니다. 파일이 잘못된 건가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "파일은 멀쩡하고 읽는 쪽 설정이 다른 경우가 대부분입니다. CSV는 글자를 어떤 규칙으로 저장했는지(UTF-8 또는 CP949)를 엑셀이 물어보지 않고 현재 기본 설정으로 읽기 때문에, 규칙이 다르면 한글만 깨집니다. 다시 받아도 그대로이므로 데이터 탭의 텍스트/CSV에서 가져오기로 열고 파일 원본을 65001(UTF-8) 또는 949(한국어)로 바꿔 미리보기에서 확인하세요."
+            "text": "내려받을 때 직접 정한 4~16자 암호입니다. 스마트스토어는 구매자 이름·전화·주소 때문에 암호 설정이 필수이고, 정하지 않으면 엑셀 다운로드 버튼이 활성화되지 않습니다. 네이버에 저장되지 않아 찾기 기능이 없으므로, 잊으면 같은 조건으로 다시 내려받아 새 암호를 정하는 것이 유일한 방법입니다."
           }
         },
         {
@@ -146,18 +238,10 @@ pre{white-space:pre-wrap;word-break:break-word}
         },
         {
           "@type": "Question",
-          "name": "정산 파일 위쪽에 요약이 붙어 있는데 그대로 쓰면 안 되나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "그대로 쓰면 합계가 두 번 잡히거나 열 이름이 인식되지 않습니다. 인쇄용으로 만든 파일은 제목·기간·요약이 표 위에 있고 머리글이 1행이 아닌 경우가 많아, 피벗과 VLOOKUP이 요약 행을 데이터로 읽습니다. 사본을 만들어 요약과 빈 행을 지우고 머리글 한 줄만 남긴 표로 바꾼 뒤 계산하세요."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "이걸 다 고치면 부가세 신고가 끝나나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아닙니다. 이 글은 신고 자료가 되는 파일을 제대로 열고 계산되게 만드는 앞단입니다. 매출 귀속(구매확정일 기준)과 홈택스 자료 대조, 신고서 작성은 별도이고 2027년 1월 25일이 2026년 2기 신고기한입니다. 파일이 깨진 채로 합계를 내면 신고 숫자 자체가 틀어지므로, 신고 전에 파일부터 확인하라는 순서입니다."
+            "text": "아닙니다. 이 글은 신고 자료가 되는 파일을 제대로 열고 계산되게 만드는 앞단입니다. 매출 귀속(구매확정일 기준)과 홈택스 자료 대조, 신고서 작성은 별도이고 2027년 1월 25일이 2026년 2기 신고기한입니다. 파일이 깨진 채로 합계를 내면 신고 숫자 자체가 틀어지므로, 신고 전에 파일부터 확인하세요."
           }
         }
       ]
@@ -165,9 +249,23 @@ pre{white-space:pre-wrap;word-break:break-word}
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://no-office-work.github.io/"},
-        {"@type": "ListItem", "position": 2, "name": "실전 가이드", "item": "https://no-office-work.github.io/guides/"},
-        {"@type": "ListItem", "position": 3, "name": "정산 엑셀 오류(41편)"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://no-office-work.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 가이드",
+          "item": "https://no-office-work.github.io/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "정산 엑셀 오류(41편)"
+        }
       ]
     }
   ]
@@ -195,16 +293,13 @@ pre{white-space:pre-wrap;word-break:break-word}
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 정산 파일 점검</div>
     <h1>파일이 안 열리고,<br class="m"> 합계가 안 맞을 때<br class="m"> 먼저 보는 5가지</h1>
     <p class="lead">
-      신고 전에 정산 엑셀을 열면 다섯 곳에서 막힙니다. <b>비밀번호</b>가 걸려 있고, <b>한글이 깨지고</b>,
-      주문번호가 <b>4.12E+15</b>로 바뀌고, <b>합계가 실제보다 작고</b>, 날짜가 <b>글자</b>로 들어옵니다.
+      신고 전에 정산 엑셀을 열면 다섯 곳에서 막힙니다. <b>비밀번호</b>가 걸려 있고, <b>한글</b>이 깨지고, 주문번호가 <b>4.12E+15</b>로 바뀌고, <b>합계</b>가 실제보다 작고, <b>날짜</b>가 글자로 들어옵니다.
       원인은 대부분 엑셀의 자동 변환과 인코딩이고, 파일을 다시 받아도 고쳐지지 않습니다.
-      가상 주문 5건 <b>268,000원</b>으로 <b>SUM 누락 184,500원</b>과 주문번호 충돌 <b>6,500원</b>까지 검산했습니다.
+      가상 주문 5건 <b>268,000원</b>으로 SUM 누락 <b>184,500원</b>과 주문번호 충돌 <b>6,500원</b>까지 검산했습니다.
     </p>
     <div class="meta">
-      <span>✓ 스마트스토어 고객센터·Microsoft 공식 문서 2026-12-18 확인</span>
-      <span>✓ 비밀번호 4~16자·1만 건 한도·해제 방법</span>
-      <span>✓ 가상 5건 검산 0원 오차</span>
-      <span>✓ 읽는 데 약 14분</span>
+      <span>✓ 스마트스토어 고객센터·Microsoft 공식 문서 2026-12-18 확인 · 비밀번호 4~16자·1만 건 한도·해제 방법</span>
+      <span>✓ 가상 5건 검산 0원 오차 · 읽는 데 약 5분</span>
     </div>
   </div>
 </header>
@@ -223,382 +318,437 @@ pre{white-space:pre-wrap;word-break:break-word}
       기준은 2026-12-18에 직접 열어 확인한 <b>스마트스토어 고객센터 도움말</b>(주문내역 엑셀 다운로드 방법·엑셀 다운로드 관련 주요 FAQ·암호화된 엑셀 해제 방법),
       <b>네이버 커머스API 답변</b>(주문 엑셀 암호 필수·정산내역 엑셀 암호 없음),
       <b>Microsoft 지원 문서</b>(CSV UTF-8 BOM·텍스트/CSV에서 가져오기·15자리 정밀도·텍스트로 저장된 숫자와 날짜·병합 셀)입니다.
-      화면과 메뉴 이름은 버전과 시점에 따라 다를 수 있고, 파일 구조는 채널·계정마다 다릅니다.
-      아래 숫자는 설명을 위한 <b>가상 값</b>이고, 이 글은 세무·회계 자문이 아닙니다.
+      화면과 메뉴 이름은 버전·시점에 따라 다르고, 파일 구조는 채널·계정마다 다릅니다. 아래 숫자는 설명을 위한 가상 값이고, 이 글은 세무·회계 자문이 아닙니다.
     </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 정산 엑셀, 먼저 확인할 숫자 4개</div>
+      <div class="vgrid v4">
+        <div class="vcard"><span class="badge">① 주문 엑셀 암호</span><div class="vv">4~16자</div><div class="vs">정하지 않으면 다운로드 버튼 비활성</div></div>
+        <div class="vcard"><span class="badge">② 엑셀 정밀도</span><div class="vv">15자리</div><div class="vs">16자리 주문번호는 끝자리가 0</div></div>
+        <div class="vcard bad"><span class="badge">③ SUM 누락(5건 예시)</span><div class="vv">184,500원</div><div class="vs">268,000원 중 83,500원만 계산</div></div>
+        <div class="vcard"><span class="badge">④ 2026년 2기 신고기한</span><div class="vv">2027.1.25</div><div class="vs">월요일 · 일반 2기·간이과세자</div></div>
+      </div>
+    </div>
 
     <div class="tip">
       <b>결론 3줄</b>
-      ① 다섯 증상은 원인이 둘입니다 — <strong>인코딩</strong>(한글 깨짐)과 <strong>엑셀의 자동 변환</strong>(긴 숫자→지수, 숫자→텍스트, 날짜→글자).
-      다시 받아도 그대로이므로 <strong>여는 방법</strong>을 바꿔야 합니다.<br>
-      ② 가장 위험한 것은 눈에 보이는 오류가 아니라 <strong>조용히 틀리는 숫자</strong>입니다. SUM이 184,500원을 건너뛰고,
-      VLOOKUP이 다른 주문의 금액을 붙여도 화면에는 아무 표시가 없습니다.<br>
-      ③ 신고 전 순서는 <strong>① 파일이 제대로 열리는가 → ② 주문번호가 16자리 그대로인가 → ③ 합계가 판매자센터 숫자와 같은가</strong>입니다.
-      이 셋만 통과하면 나머지는 대조의 문제입니다.
+      <ul class="three">
+        <li>① 다섯 증상은 원인이 둘입니다 — <strong>인코딩</strong>(한글 깨짐)과 <strong>엑셀의 자동 변환</strong>(긴 숫자→지수, 숫자→텍스트, 날짜→글자). 다시 받아도 그대로이므로 여는 방법을 바꿔야 합니다.</li>
+        <li>② 가장 위험한 것은 눈에 보이는 오류가 아니라 <strong>조용히 틀리는 숫자</strong>입니다. SUM이 184,500원을 건너뛰고, VLOOKUP이 다른 주문의 금액을 붙여도 화면에는 아무 표시가 없습니다.</li>
+        <li>③ 신고 전 순서는 ① 파일이 제대로 열리는가 → ② 주문번호가 16자리 그대로인가 → ③ 합계가 판매자센터 숫자와 같은가 입니다. 이 셋만 통과하면 나머지는 대조의 문제입니다.</li>
+      </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#five">1. 정산 엑셀에서 막히는 5곳 — 증상 한 표</a></li>
-      <li><a href="#password">2. ① 비밀번호 — 4~16자, 잊으면 찾기가 없다</a></li>
-      <li><a href="#encoding">3. ② 한글 깨짐 — UTF-8·CP949와 BOM</a></li>
-      <li><a href="#orderid">4. ③ 4.12E+15 — 15자리가 끝인 이유</a></li>
-      <li><a href="#numtext">5. ④ 합계가 작다 — 텍스트로 들어온 금액</a></li>
-      <li><a href="#date">6. ⑤ 날짜가 글자 — 2026.12.18 vs 2026-12-18</a></li>
-      <li><a href="#merged">7. ⑥ 병합 셀·상단 요약 행 — 정렬·피벗이 깨지는 자리</a></li>
-      <li><a href="#example">8. 가상 5건 — 268,000원이 83,500원이 되는 과정</a></li>
-      <li><a href="#reconcile">9. 숫자 4개 검산 — 268,000 · 83,500 · 184,500 · 16,773</a></li>
-      <li><a href="#check3">10. 신고 전 3분 점검 — 이 순서로만</a></li>
-      <li><a href="#traps">11. 가장 많이 틀리는 7가지</a></li>
-      <li><a href="#jan">12. 1월 25일까지 남은 할 일</a></li>
-      <li><a href="#free">13. 오늘 10분 — 무료 도구와 유료 세팅</a></li>
-      <li><a href="#faq">14. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#five">1 막히는 5곳</a></li>
+      <li><a href="#password">2 비밀번호 4~16자</a></li>
+      <li><a href="#encoding">3 한글 깨짐 UTF-8·CP949</a></li>
+      <li><a href="#orderid">4 4.12E+15 정밀도 15자리</a></li>
+      <li><a href="#numtext">5 SUM이 작다</a></li>
+      <li><a href="#date">6 날짜가 글자</a></li>
+      <li><a href="#merged">7 병합 셀·요약 행</a></li>
+      <li><a href="#example">8 가상 5건 268,000원</a></li>
+      <li><a href="#reconcile">9 숫자 4개 검산</a></li>
+      <li><a href="#check3">10 신고 전 3분 점검</a></li>
+      <li><a href="#traps">11 많이 틀리는 7가지</a></li>
+      <li><a href="#jan">12 1월 25일까지 할 일</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#source">근거 자료</a></li>
     </ul>
 
     <h2 id="five">1. 정산 엑셀에서 막히는 5곳 — 증상 한 표</h2>
-    <p>
-      다섯 증상은 서로 다른 문제처럼 보이지만, 원인은 <b>두 가지</b>로 모입니다.
-      파일을 저장한 <b>인코딩</b>과, 엑셀이 값을 읽으면서 <b>자동으로 바꾸는 규칙</b>입니다.
-      그래서 해결책도 "파일을 다시 받는다"가 아니라 "여는 방법을 바꾼다"가 됩니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>증상</th><th>원인</th><th>한 줄 해결</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>① 파일을 열 수 없다</b><br><span class="small">암호 입력 창이 뜬다</span></td>
-            <td>스마트스토어 주문 엑셀은 구매자 개인정보 때문에 <b>암호 설정이 필수</b>(4~16자)</td>
-            <td>받을 때 정한 암호를 넣는다. 잊었으면 다시 받아 새로 정한다</td>
-          </tr>
-          <tr>
-            <td><b>② 한글이 깨진다</b><br><span class="small">정산금액 → 엉뚱한 글자</span></td>
-            <td>CSV의 인코딩(UTF-8/CP949)과 엑셀 기본 설정이 다름. <b>다시 받아도 그대로</b></td>
-            <td>데이터 &gt; 텍스트/CSV에서 가져오기 → 파일 원본 <b>65001</b> 또는 <b>949</b></td>
-          </tr>
-          <tr>
-            <td><b>③ 주문번호가 4.12E+15</b></td>
-            <td>엑셀 정밀도가 <b>15자리</b> — 16자리 이상은 뒤가 0으로 저장</td>
-            <td>가져올 때 그 열을 <b>텍스트</b>로 지정. 이미 바뀌었으면 원본 재다운로드</td>
-          </tr>
-          <tr>
-            <td><b>④ 합계가 실제보다 작다</b></td>
-            <td>금액 일부가 <b>텍스트</b>(공백·₩·쉼표·"원")로 들어와 SUM이 건너뜀</td>
-            <td>초록 삼각형 → 숫자로 변환, 또는 <b>1 곱하기</b>로 붙여넣기</td>
-          </tr>
-          <tr>
-            <td><b>⑤ 날짜 순서가 뒤섞인다</b></td>
-            <td>날짜가 <b>글자</b>로 저장돼 문자 코드로 정렬</td>
-            <td>`DATEVALUE` + 날짜 서식, 또는 가져올 때 날짜 형식 지정</td>
-          </tr>
-          <tr>
-            <td><b>⑥ 정렬·피벗이 안 된다</b></td>
-            <td>표 위 <b>요약 행</b>과 <b>병합 셀</b> — 엑셀은 병합된 열을 정렬하지 않음</td>
-            <td>병합 모두 찾아 해제 → 라벨 채우기 → 머리글 한 줄만 남기고 표로</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>다섯 증상은 서로 다른 문제처럼 보이지만, 원인은 파일을 저장한 <b>인코딩</b>과 엑셀이 값을 읽으면서 자동으로 바꾸는 <b>규칙</b> 두 가지로 모입니다. 그래서 해결책도 "파일을 다시 받는다"가 아니라 <b>"여는 방법을 바꾼다"</b>가 됩니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 정산 엑셀에서 막히는 5곳 — 증상·원인·한 줄 해결</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:26%"><col style="width:39%"><col style="width:35%"></colgroup>
+          <thead><tr><th>증상</th><th>원인</th><th>한 줄 해결</th></tr></thead>
+          <tbody>
+            <tr><td><b>① 파일을 열 수 없다</b><br><span class="small">(암호 입력 창이 뜬다)</span></td><td>스마트스토어 주문 엑셀은 구매자 개인정보 때문에 암호 설정이 필수 (4~16자)</td><td>받을 때 정한 암호를 넣는다. 잊었으면 다시 받아 새로 정한다</td></tr>
+            <tr><td><b>② 한글이 깨진다</b><br><span class="small">(정산금액 → 엉뚱한 글자)</span></td><td>CSV의 인코딩(UTF-8/CP949)과 엑셀 기본 설정이 다름. 다시 받아도 그대로</td><td>데이터 &gt; 텍스트/CSV에서 가져오기 → 파일 원본 65001 또는 949</td></tr>
+            <tr><td><b>③ 주문번호가 4.12E+15</b></td><td>엑셀 정밀도가 15자리 — 16자리 이상은 뒤가 0으로 저장</td><td>가져올 때 그 열을 텍스트로 지정. 이미 바뀌었으면 원본 재다운로드</td></tr>
+            <tr><td><b>④ 합계가 실제보다 작다</b></td><td>금액 일부가 텍스트(공백·₩·쉼표·"원")로 들어와 SUM이 건너뜀</td><td>초록 삼각형 → 숫자로 변환, 또는 1 곱하기로 붙여넣기</td></tr>
+            <tr><td><b>⑤ 날짜 순서가 뒤섞인다</b></td><td>날짜가 글자로 저장돼 문자 코드로 정렬</td><td>DATEVALUE + 날짜 서식, 또는 가져올 때 날짜 형식 지정</td></tr>
+            <tr><td><b>⑥ 정렬·피벗이 안 된다</b></td><td>표 위 요약 행과 병합 셀 — 엑셀은 병합된 열을 정렬하지 않음</td><td>병합 모두 찾아 해제 → 라벨 채우기 → 머리글 한 줄만 남기고 표로</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="note">
-      <b>순서를 지켜야 하는 이유</b>
-      ②(한글)를 고치기 전에 ③④⑤를 손대면, 어떤 열이 무슨 값인지 모르는 상태에서 계산식을 만들게 됩니다.
-      반대로 ③④를 고치지 않고 ②만 고치면 <b>읽히지만 틀린 표</b>가 완성됩니다. 이 글은 ②→③→④→⑤ 순서로 읽으시면 됩니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 순서를 지켜야 하는 이유</div>
+      <div class="note">
+        <b>순서를 지켜야 하는 이유</b>
+        ②(한글)를 고치기 전에 ③④⑤를 손대면, 어떤 열이 무슨 값인지 모르는 상태에서 계산식을 만들게 됩니다.
+        반대로 ③④를 고치지 않고 ②만 고치면 읽히지만 틀린 표가 완성됩니다. 이 글은 ②→③→④→⑤ 순서로 읽으시면 됩니다.
+      </div>
     </div>
 
     <h2 id="password">2. ① 비밀번호 — 4~16자, 잊으면 찾기가 없다</h2>
-    <p>
-      스마트스토어에서 <b>주문 내역</b>을 엑셀로 받을 때는 암호를 반드시 정해야 합니다.
-      받는 분 이름·전화번호·주소가 들어 있기 때문이고, 암호를 입력하지 않으면 <b>다운로드 버튼 자체가 활성화되지 않습니다</b>.
-      공식 도움말이 안내하는 규칙은 이렇습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목</th><th>공식 안내</th><th>실무에서 생기는 일</th></tr></thead>
-        <tbody>
-          <tr><td><b>경로</b></td><td>판매관리 &gt; 발주(주문)확인/발송관리 → 주문 선택 → 우측 <b>엑셀 다운</b></td><td>정산관리 &gt; 정산내역과 메뉴가 다르다. 암호는 주문 쪽에 붙는다</td></tr>
-          <tr><td><b>길이</b></td><td><b>4~16자</b>, 공백 불가</td><td>16자를 넘겨 쓰면 저장이 안 된다</td></tr>
-          <tr><td><b>한도</b></td><td>1회 <b>1만 건 이하</b></td><td>넘으면 기간을 나눠 여러 번 받는다</td></tr>
-          <tr><td><b>저장 여부</b></td><td>네이버에 <b>저장되지 않음</b>. 찾기 기능 없음</td><td>다음 날 같은 암호를 못 넣으면 파일을 다시 받아야 한다</td></tr>
-          <tr><td><b>엑셀 버전</b></td><td>엑셀 <b>2007 이하</b>에서는 열리지 않거나 해제되지 않을 수 있음</td><td>회사 PC 구버전에서 "암호가 틀렸다"가 뜨면 버전을 먼저 본다</td></tr>
-          <tr><td><b>사용 후</b></td><td>활용 후 <b>다시 암호화하거나 파기</b> 권고</td><td>푼 사본이 폴더에 쌓이면 고객 정보가 그대로 남는다</td></tr>
-        </tbody>
-      </table>
+    <p>스마트스토어 주문 내역 엑셀은 받는 분 이름·전화번호·주소가 들어 있어 <b>암호를 반드시 정해야 하고</b>, 암호를 입력하지 않으면 다운로드 버튼 자체가 활성화되지 않습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 주문 엑셀 암호 — 공식 안내와 실무</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:16%"><col style="width:42%"><col style="width:42%"></colgroup>
+          <thead><tr><th>항목</th><th>공식 안내</th><th>실무에서 생기는 일</th></tr></thead>
+          <tbody>
+            <tr><td><b>경로</b></td><td>판매관리 &gt; 발주(주문)확인/발송관리 → 주문 선택 → 우측 엑셀 다운</td><td>정산관리 &gt; 정산내역과 메뉴가 다르다. 암호는 주문 쪽에 붙는다</td></tr>
+            <tr><td><b>길이</b></td><td><b>4~16자</b>, 공백 불가</td><td>16자를 넘겨 쓰면 저장이 안 된다</td></tr>
+            <tr><td><b>한도</b></td><td>1회 <b>1만 건 이하</b></td><td>넘으면 기간을 나눠 여러 번 받는다</td></tr>
+            <tr><td><b>저장 여부</b></td><td><b>네이버에 저장되지 않음</b>. 찾기 기능 없음</td><td>다음 날 같은 암호를 못 넣으면 파일을 다시 받아야 한다</td></tr>
+            <tr><td><b>엑셀 버전</b></td><td>엑셀 2007 이하에서는 열리지 않거나 해제되지 않을 수 있음</td><td>회사 PC 구버전에서 "암호가 틀렸다"가 뜨면 버전을 먼저 본다</td></tr>
+            <tr><td><b>사용 후</b></td><td>활용 후 다시 암호화하거나 파기 권고</td><td>푼 사본이 폴더에 쌓이면 고객 정보가 그대로 남는다</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <div class="fix">
-      <div class="row"><b>암호 풀기</b><span>파일 열기 → <b>파일 &gt; 다른 이름으로 저장</b> → 저장 창 오른쪽 아래 <b>도구 &gt; 일반 옵션</b> → 적힌 암호를 지우고 확인 → 저장. 또는 <b>파일 &gt; 정보 &gt; 통합 문서 보호 &gt; 암호 설정</b>에서 암호를 비우고 저장.</span></div>
-      <div class="row"><b>주의</b><span>푼 사본에는 이름·전화·주소가 <b>그대로</b> 남습니다. 메일·메신저로 보내지 말고, 공용 폴더에 두지 마세요. 구글 드라이브에 올려도 <b>암호 걸린 엑셀은 열리지 않습니다</b> — 시트로 쓰려면 푼 사본이 생긴다는 뜻입니다.</span></div>
-      <div class="row"><b>정산내역</b><span>정산내역 엑셀은 <b>암호 없이</b> 받는 경우가 대부분입니다(네이버 커머스API 담당 답변, 2026-10-12: "정산내역 엑셀 파일은 비밀번호 없이 다운로드할 수 있습니다"). 열 때 암호를 물으면 그 파일을 받을 때 입력한 암호입니다.</span></div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 암호 풀기 · 주의 · 정산내역</div>
+      <div class="fix">
+        <div class="row"><b>암호 풀기</b><span>파일 열기 → 파일 &gt; 다른 이름으로 저장 → 저장 창 오른쪽 아래 도구 &gt; 일반 옵션 → 적힌 암호를 지우고 확인 → 저장. 또는 파일 &gt; 정보 &gt; 통합 문서 보호 &gt; 암호 설정에서 암호를 비우고 저장.</span></div>
+        <div class="row"><b>주의</b><span>푼 사본에는 <b>이름·전화·주소가 그대로 남습니다</b>. 메일·메신저로 보내지 말고, 공용 폴더에 두지 마세요. 구글 드라이브에 올려도 암호 걸린 엑셀은 열리지 않습니다 — 시트로 쓰려면 푼 사본이 생긴다는 뜻입니다.</span></div>
+        <div class="row"><b>정산내역</b><span>정산내역 엑셀은 <b>암호 없이 받는 경우가 대부분</b>입니다(네이버 커머스API 담당 답변, 2026-10-12: "정산내역 엑셀 파일은 비밀번호 없이 다운로드할 수 있습니다"). 열 때 암호를 물으면 그 파일을 받을 때 입력한 암호입니다.</span></div>
+      </div>
     </div>
 
-    <p>
-      한 가지 더 — 다운로드 중 <b>"그리드에 임시저장된 데이터가 있습니다. 해당 데이터를 포함하여 엑셀다운로드를 하시겠습니까?"</b>라는 창이 뜰 수 있습니다.
-      발송 처리를 하지 않았어도 그리드에 배송방법·택배사·송장번호를 입력해 둔 상태면 뜨는 안내입니다(공식 FAQ).
-      포함해서 받으면 <b>발송이 끝난 것처럼 보이는 파일</b>이 되므로, 발송 전이라면 포함하지 않는 쪽이 안전합니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 그리드 임시저장 데이터 팝업</div>
+      <div class="note">
+        <b>그리드 임시저장 데이터 팝업</b>
+        다운로드 중 "그리드에 임시저장된 데이터가 있습니다. 해당 데이터를 포함하여 엑셀다운로드를 하시겠습니까?"라는 창이 뜰 수 있습니다.
+        발송 처리를 하지 않았어도 그리드에 배송방법·택배사·송장번호를 입력해 둔 상태면 뜨는 안내입니다(공식 FAQ).
+        포함해서 받으면 발송이 끝난 것처럼 보이는 파일이 되므로, 발송 전이라면 <b>포함하지 않는 쪽이 안전</b>합니다.
+      </div>
+    </div>
 
     <h2 id="encoding">3. ② 한글 깨짐 — UTF-8·CP949와 BOM</h2>
-    <p>
-      파일을 두 번 클릭했을 때 상품명이 <code>ì •ì‚°</code>처럼 보이거나 엉뚱한 한글로 바뀌었다면, 파일이 망가진 것이 아닙니다.
-      <b>글자를 저장한 규칙(인코딩)</b>과 <b>엑셀이 읽는 규칙</b>이 다른 것입니다.
-      Microsoft 문서도 "Excel에서 .csv 파일을 열면 현재 기본 데이터 형식 설정을 사용해 각 열을 해석한다"고 안내합니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>보이는 증상</th><th>무엇이 일어났나</th><th>할 일</th></tr></thead>
-        <tbody>
-          <tr><td><code>ì •ì‚°</code> 같은 라틴 문자</td><td>UTF-8 바이트를 서유럽 문자로 읽음</td><td>가져오기에서 <b>65001(UTF-8)</b></td></tr>
-          <tr><td>한글인데 전혀 다른 글자</td><td>UTF-8 바이트를 CP949로 읽음</td><td>가져오기에서 <b>65001</b>로 바꿔 미리보기 확인</td></tr>
-          <tr><td>모두 <code>□</code>·<code>?</code></td><td>바이트가 이미 대체 문자로 바뀜</td><td>원본을 <b>다시 받는 것</b> 외에 방법이 없다</td></tr>
-          <tr><td>한 행이 한 칸에 몰림</td><td>인코딩이 아니라 <b>구분 기호</b> 문제</td><td>가져오기에서 쉼표·탭을 직접 고른다</td></tr>
-        </tbody>
-      </table>
+    <p>파일을 두 번 클릭했을 때 상품명이 <code>ì •ì‚°</code>처럼 보이거나 엉뚱한 한글로 바뀌었다면, 파일이 망가진 것이 아닙니다. 글자를 저장한 규칙(<b>인코딩</b>)과 엑셀이 읽는 규칙이 다른 것입니다. Microsoft 문서도 "Excel에서 .csv 파일을 열면 현재 기본 데이터 형식 설정을 사용해 각 열을 해석한다"고 안내합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 한글 깨짐 증상 — 원인과 할 일</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:30%"><col style="width:40%"><col style="width:30%"></colgroup>
+          <thead><tr><th>보이는 증상</th><th>무엇이 일어났나</th><th>할 일</th></tr></thead>
+          <tbody>
+            <tr><td><b>ì •ì‚° 같은 라틴 문자</b></td><td>UTF-8 바이트를 서유럽 문자로 읽음</td><td>가져오기에서 65001(UTF-8)</td></tr>
+            <tr><td><b>한글인데 전혀 다른 글자</b></td><td>UTF-8 바이트를 CP949로 읽음</td><td>가져오기에서 65001로 바꿔 미리보기 확인</td></tr>
+            <tr><td><b>모두 □ · ?</b></td><td>바이트가 이미 대체 문자로 바뀜</td><td>원본을 다시 받는 것 외에 방법이 없다</td></tr>
+            <tr><td><b>한 행이 한 칸에 몰림</b></td><td>인코딩이 아니라 구분 기호 문제</td><td>가져오기에서 쉼표·탭을 직접 고른다</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      해결은 한 가지입니다. <b>더블클릭하지 말고</b> 빈 통합 문서에서 <b>데이터 &gt; 데이터 가져오기 &gt; 파일에서 &gt; 텍스트/CSV에서</b>를 열고,
-      미리보기 위쪽의 <b>파일 원본(인코딩)</b>을 <b>65001: 유니코드(UTF-8)</b> 또는 <b>949: 한국어(CP949)</b>로 바꿔 보세요.
-      한글이 제대로 보이는 쪽이 정답이고, 미리보기에서 바로 확인되므로 시행착오가 없습니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>BOM</b><span>UTF-8 파일 앞에 붙는 3바이트(<code>EF BB BF</code>) 표식. Microsoft는 <b>BOM이 있으면 엑셀이 UTF-8 CSV를 정상적으로 연다</b>고 안내합니다. BOM이 없으면 위 가져오기 경로를 써야 합니다.</span></div>
-      <div class="row"><b>같은 글자, 다른 크기</b><span><code>정산금액</code>은 UTF-8로 <b>12바이트</b>, CP949로 <b>8바이트</b>입니다. 한글이 많으면 UTF-8 파일이 눈에 띄게 커집니다. 파일 크기로 어느 쪽인지 짐작할 수 있습니다.</span></div>
-      <div class="row"><b>이모지</b><span>CP949로는 <code>✅</code> 같은 문자를 저장할 수 없습니다. 상품명에 이모지·특수문자가 있으면 <b>그 글자만</b> 깨지는 이유입니다.</span></div>
+
+    <p>해결은 하나입니다. 더블클릭하지 말고 빈 통합 문서에서 <b>데이터 &gt; 데이터 가져오기 &gt; 파일에서 &gt; 텍스트/CSV에서</b>를 열어, 미리보기 위쪽의 <b>파일 원본(인코딩)</b>을 <b>65001: 유니코드(UTF-8)</b> 또는 <b>949: 한국어(CP949)</b>로 바꿉니다. 미리보기에서 한글이 제대로 보이는 쪽이 정답입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> BOM · 같은 글자 다른 크기 · 이모지</div>
+      <div class="fix">
+        <div class="row"><b>BOM</b><span>UTF-8 파일 앞에 붙는 3바이트(<code>EF BB BF</code>) 표식. Microsoft는 BOM이 있으면 엑셀이 UTF-8 CSV를 정상적으로 연다고 안내합니다. BOM이 없으면 위 가져오기 경로를 써야 합니다.</span></div>
+        <div class="row"><b>같은 글자, 다른 크기</b><span>"정산금액"은 UTF-8로 12바이트, CP949로 8바이트입니다. 한글이 많으면 UTF-8 파일이 눈에 띄게 커집니다. 파일 크기로 어느 쪽인지 짐작할 수 있습니다.</span></div>
+        <div class="row"><b>이모지</b><span>CP949로는 ✅ 같은 문자를 저장할 수 없습니다. 상품명에 이모지·특수문자가 있으면 그 글자만 깨지는 이유입니다.</span></div>
+      </div>
     </div>
-    <p>
-      그리고 가장 위험한 부분 — 한글이 깨진 채로 계산해도 <b>금액은 숫자라 멀쩡합니다</b>.
-      그래서 합계는 정상으로 나오고, <code>SUMIF(상품명)</code>만 조용히 <b>0</b>이 됩니다.
-      오류 메시지가 아니라 0이라 "이번 달엔 안 팔렸나 보다"로 넘어가기 쉽습니다.
-      상품별 집계를 쓰는 파일이라면 인코딩을 먼저 확인하세요.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 가장 위험한 부분 — 깨진 채로 계산</div>
+      <div class="fix">
+        <div class="row"><b>깨진 채로 계산</b><span>한글이 깨진 채로 계산해도 금액은 숫자라 멀쩡합니다. 그래서 합계는 정상으로 나오고, <b>SUMIF(상품명)만 조용히 0</b>이 됩니다. 오류 메시지가 아니라 0이라 "이번 달엔 안 팔렸나 보다"로 넘어가기 쉽습니다. 상품별 집계를 쓰는 파일이라면 인코딩을 먼저 확인하세요.</span></div>
+      </div>
+    </div>
 
     <h2 id="orderid">4. ③ 4.12E+15 — 15자리가 끝인 이유</h2>
-    <p>
-      주문번호·송장번호가 <b>4.12E+15</b>처럼 보이거나 끝자리가 <b>0</b>으로 바뀌었다면, 엑셀이 그 값을 숫자로 받아들인 결과입니다.
-      Microsoft 문서는 "Excel의 정밀도는 최대 <b>15자리</b>이고 15번째 자리 뒤에 오는 모든 숫자는 0으로 반올림된다"고 설명합니다.
-      문서의 예시도 <code>12345678901234567890</code> → <code>12345678901234500000</code>입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>원본</th><th>엑셀이 남기는 값</th><th>무슨 일이 생기나</th></tr></thead>
-        <tbody>
-          <tr><td><code>2026121800012345</code></td><td><code>2026121800012340</code></td><td>끝자리 <b>5</b>가 사라짐</td></tr>
-          <tr><td><code>2026121800012347</code></td><td><code>2026121800012340</code></td><td>위 주문과 <b>같은 번호</b>가 됨(충돌)</td></tr>
-          <tr><td><code>2026121800012350</code></td><td><code>2026121800012350</code></td><td>끝이 0이라 <b>바뀐 줄 모른다</b></td></tr>
-          <tr><td><code>4123456789012345</code></td><td><code>4.12346E+15</code></td><td>읽을 수 없는 표기가 된다</td></tr>
-        </tbody>
-      </table>
+    <p>주문번호·송장번호가 <b>4.12E+15</b>처럼 보이거나 끝자리가 0으로 바뀌었다면, 엑셀이 그 값을 숫자로 받아들인 결과입니다. Microsoft 문서는 "Excel의 정밀도는 최대 15자리이고 15번째 자리 뒤에 오는 모든 숫자는 0으로 반올림된다"고 설명합니다. 문서의 예시도 <code>12345678901234567890 → 12345678901234500000</code>입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 16자리 주문번호 — 원본 vs 엑셀이 남기는 값</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:38%"><col style="width:38%"><col style="width:24%"></colgroup>
+          <thead><tr><th>원본</th><th>엑셀이 남기는 값</th><th>무슨 일이 생기나</th></tr></thead>
+          <tbody>
+            <tr><td class="num">2026121800012345</td><td class="num"><b>2026121800012340</b></td><td>끝자리 5가 사라짐</td></tr>
+            <tr><td class="num">2026121800012347</td><td class="num"><b>2026121800012340</b></td><td>위 주문과 같은 번호가 됨(충돌)</td></tr>
+            <tr><td class="num">2026121800012350</td><td class="num">2026121800012350</td><td>끝이 0이라 바뀐 줄 모른다</td></tr>
+            <tr><td class="num">4123456789012345</td><td class="num"><b>4.12346E+15</b></td><td>읽을 수 없는 표기가 된다</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      문제는 표시가 아니라 <b>값</b>입니다. 서로 다른 두 주문이 한 번호가 되면, 그 상태로 <code>VLOOKUP</code>을 걸었을 때
-      <b>먼저 나온 행의 금액</b>이 붙습니다. 이 글의 예시에서는 38,500원 자리에 45,000원이 들어와 <b>6,500원</b> 차이가 났습니다.
-      중복 제거를 하면 한 주문이 통째로 사라지고, 그 주문의 매출이 신고에서 빠집니다.
-      화면에는 아무 오류도 뜨지 않습니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>예방</b><span>가져올 때 <b>텍스트/CSV에서</b> → 미리보기의 <b>데이터 변환</b> → 해당 열 머리글 클릭 → <b>데이터 형식 &gt; 텍스트</b> → 닫기 및 로드. 엑셀 2024·Microsoft 365라면 <b>파일 &gt; 옵션 &gt; 고급 &gt; 자동 데이터 변환</b>에서 "긴 숫자의 처음 15자리를 유지하고 과학적 표기법으로 표시"를 끌 수 있습니다.</span></div>
-      <div class="row"><b>입력할 때</b><span>빈 셀을 <b>텍스트</b>로 서식 지정한 뒤 입력하거나, 숫자 앞에 아포스트로피(<code>'</code>)를 붙입니다.</span></div>
-      <div class="row"><b>이미 늦었다면</b><span>표시 형식만 바꿔도 <b>사라진 자리는 돌아오지 않습니다</b>. 원본 파일을 다시 받아 가져오기 단계부터 다시 하세요. 사라진 앞자리 0도 마찬가지입니다.</span></div>
+
+    <p>문제는 표시가 아니라 값입니다. 서로 다른 두 주문이 한 번호가 되면, 그 상태로 VLOOKUP을 걸었을 때 먼저 나온 행의 금액이 붙습니다. 이 글의 예시에서는 <b>38,500원 자리에 45,000원</b>이 들어와 <b>6,500원</b> 차이가 났습니다. 중복 제거를 하면 한 주문이 통째로 사라지고, 그 주문의 매출이 신고에서 빠집니다. 화면에는 아무 오류도 뜨지 않습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 예방 · 입력할 때 · 이미 늦었다면</div>
+      <div class="fix">
+        <div class="row"><b>예방</b><span>가져올 때 텍스트/CSV에서 → 미리보기의 데이터 변환 → 해당 열 머리글 클릭 → 데이터 형식 &gt; 텍스트 → 닫기 및 로드. 엑셀 2024·Microsoft 365라면 파일 &gt; 옵션 &gt; 고급 &gt; 자동 데이터 변환에서 "긴 숫자의 처음 15자리를 유지하고 과학적 표기법으로 표시"를 끌 수 있습니다.</span></div>
+        <div class="row"><b>입력할 때</b><span>빈 셀을 텍스트로 서식 지정한 뒤 입력하거나, 숫자 앞에 아포스트로피(<code>'</code>)를 붙입니다.</span></div>
+        <div class="row"><b>이미 늦었다면</b><span>표시 형식만 바꿔도 사라진 자리는 돌아오지 않습니다. 원본 파일을 다시 받아 가져오기 단계부터 다시 하세요. 사라진 앞자리 0도 마찬가지입니다.</span></div>
+      </div>
     </div>
-    <p class="small">
-      같은 이유로 사업자등록번호·계좌번호·휴대폰번호(하이픈 없이 저장된 경우)도 맨 앞 0이 사라집니다.
-      계산에 쓰지 않는 번호는 <b>전부 텍스트</b>로 두는 것이 원칙입니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 번호는 전부 텍스트</div>
+      <div class="note">
+        <b>번호는 전부 텍스트</b>
+        같은 이유로 사업자등록번호·계좌번호·휴대폰번호(하이픈 없이 저장된 경우)도 맨 앞 0이 사라집니다. 계산에 쓰지 않는 번호는 전부 텍스트로 두는 것이 원칙입니다.
+      </div>
+    </div>
 
     <h2 id="numtext">5. ④ 합계가 작다 — 텍스트로 들어온 금액</h2>
-    <p>
-      <code>SUM</code>을 걸었는데 판매자센터 합계보다 작게 나온다면, 그 열의 값 일부가 <b>텍스트</b>입니다.
-      엑셀은 텍스트를 합계에서 <b>조용히 건너뜁니다</b>. 오류도, 경고도 없습니다.
-    </p>
-    <p>텍스트가 되는 이유는 대개 네 가지입니다.</p>
-    <ul>
-      <li>앞이나 뒤에 <b>공백</b>이 붙어 있다(복사·붙여넣기에서 흔함)</li>
-      <li><b>원화 기호(₩)</b>, <b>쉼표</b>, <b>"원"</b> 글자가 값에 포함되어 있다</li>
-      <li>가져올 때 그 열이 <b>텍스트 형식</b>으로 들어왔다</li>
-      <li>인쇄되지 않는 문자(줄바꿈·탭)가 섞여 있다</li>
-    </ul>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>고치는 방법</th><th>어떻게</th><th>언제 쓰나</th></tr></thead>
-        <tbody>
-          <tr><td><b>초록 삼각형</b></td><td>셀 왼쪽 위 오류 표시기 클릭 → <b>숫자로 변환</b></td><td>가장 빠름. 여러 셀 한 번에</td></tr>
-          <tr><td><b>1 곱하기</b></td><td>빈 셀에 <code>1</code> 입력 → 복사 → 대상 선택 → 선택하여 붙여넣기 → 연산 <b>곱하기</b></td><td>삼각형이 안 뜰 때</td></tr>
-          <tr><td><b>VALUE 함수</b></td><td>옆 열에 <code>=VALUE(A2)</code> → 값만 원래 열에 붙여넣기</td><td>수식으로 감사 흔적을 남길 때</td></tr>
-          <tr><td><b>TRIM·CLEAN</b></td><td>공백·비인쇄 문자를 먼저 제거한 뒤 위 방법</td><td>공백이 원인일 때</td></tr>
-        </tbody>
-      </table>
+    <p>SUM을 걸었는데 판매자센터 합계보다 작게 나온다면, 그 열의 값 일부가 <b>텍스트</b>입니다. 엑셀은 텍스트를 합계에서 조용히 건너뜁니다. 오류도, 경고도 없습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 텍스트가 되는 이유 네 가지</div>
+      <div class="note">
+        <b>텍스트가 되는 이유 네 가지</b>
+        ① 앞이나 뒤에 공백이 붙어 있다(복사·붙여넣기에서 흔함)
+        ② 원화 기호(₩), 쉼표, "원" 글자가 값에 포함되어 있다
+        ③ 가져올 때 그 열이 텍스트 형식으로 들어왔다
+        ④ 인쇄되지 않는 문자(줄바꿈·탭)가 섞여 있다
+      </div>
     </div>
-    <div class="note">
-      <b>표시 형식을 "숫자"로 바꾸는 것으로는 안 됩니다</b>
-      서식은 겉모습만 바꿉니다. 값이 글자면 여전히 글자라 합계에서 빠집니다. 위 4가지처럼 <b>값 자체</b>를 바꿔야 합니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 고치는 방법 네 가지</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:50%"><col style="width:30%"></colgroup>
+          <thead><tr><th>고치는 방법</th><th>어떻게</th><th>언제 쓰나</th></tr></thead>
+          <tbody>
+            <tr><td><b>초록 삼각형</b></td><td>셀 왼쪽 위 오류 표시기 클릭 → 숫자로 변환</td><td>가장 빠름. 여러 셀 한 번에</td></tr>
+            <tr><td><b>1 곱하기</b></td><td>빈 셀에 1 입력 → 복사 → 대상 선택 → 선택하여 붙여넣기 → 연산 곱하기</td><td>삼각형이 안 뜰 때</td></tr>
+            <tr><td><b>VALUE 함수</b></td><td>옆 열에 <code>=VALUE(A2)</code> → 값만 원래 열에 붙여넣기</td><td>수식으로 감사 흔적을 남길 때</td></tr>
+            <tr><td><b>TRIM·CLEAN</b></td><td>공백·비인쇄 문자를 먼저 제거한 뒤 위 방법</td><td>공백이 원인일 때</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 표시 형식을 "숫자"로 바꾸는 것으로는 안 됩니다</div>
+      <div class="note">
+        <b>표시 형식을 "숫자"로 바꾸는 것으로는 안 됩니다</b>
+        서식은 겉모습만 바꿉니다. 값이 글자면 여전히 글자라 합계에서 빠집니다. 위 4가지처럼 값 자체를 바꿔야 합니다.
+      </div>
     </div>
 
     <h2 id="date">6. ⑤ 날짜가 글자 — 2026.12.18 vs 2026-12-18</h2>
-    <p>
-      날짜를 정렬했는데 순서가 이상하면, 그 열이 날짜가 아니라 <b>글자</b>입니다.
-      글자로 저장된 날짜는 왼쪽 정렬되고, 두 자리 연도면 초록 삼각형이 뜨기도 합니다.
-      엑셀이 글자를 날짜로 바꿀 때도 있고 아닐 때도 있어서, 같은 파일에서 <b>어떤 행은 날짜, 어떤 행은 글자</b>가 되는 일이 생깁니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>값</th><th>글자로 정렬하면</th><th>실제 날짜 순서</th></tr></thead>
-        <tbody>
-          <tr><td><code>2026.11.30</code> · <code>2026.12.18</code> · <code>2026.12.5</code> · <code>2026.1.9</code></td>
-            <td><b>2026.1.9 → 2026.11.30 → 2026.12.18 → 2026.12.5</b></td>
-            <td><b>01-09 → 11-30 → 12-05 → 12-18</b></td></tr>
-        </tbody>
-      </table>
+    <p>날짜를 정렬했는데 순서가 이상하면, 그 열이 날짜가 아니라 <b>글자</b>입니다. 글자로 저장된 날짜는 왼쪽 정렬되고, 두 자리 연도면 초록 삼각형이 뜨기도 합니다. 엑셀이 글자를 날짜로 바꿀 때도 있고 아닐 때도 있어서, 같은 파일에서 어떤 행은 날짜, 어떤 행은 글자가 되는 일이 생깁니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 날짜를 글자로 정렬하면 생기는 순서</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:50%"><col style="width:25%"><col style="width:25%"></colgroup>
+          <thead><tr><th>값</th><th>글자로 정렬하면</th><th>실제 날짜 순서</th></tr></thead>
+          <tbody>
+            <tr><td>2026.11.30 · 2026.12.18 · 2026.12.5 · 2026.1.9</td><td><b>2026.1.9 → 2026.11.30 → 2026.12.18 → 2026.12.5</b></td><td>01-09 → 11-30 → 12-05 → 12-18</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      왜 이런 일이 생기나면, 글자끼리 비교할 때 <b>한 글자씩 코드 순서</b>로 보기 때문입니다.
-      <code>2026.1</code>까지 같고 그다음이 <code>9</code>와 <code>1</code>이라 <code>2026.1.9</code>가 <code>2026.11.30</code>보다 <b>뒤</b>로 갑니다.
-      이 상태로 기간 필터를 걸면 12월 자료에 1월 건이 섞이고, 월별 합계가 조용히 틀어집니다.
-    </p>
-    <div class="fix">
-      <div class="row"><b>가져올 때</b><span>텍스트/CSV에서 → 데이터 변환 → 그 열을 <b>날짜</b>로 지정. 한 번만 해 두면 다음 달부터 그냥 됩니다.</span></div>
-      <div class="row"><b>이미 들어왔을 때</b><span>옆 열에 <code>=DATEVALUE(A2)</code>로 일련번호를 만들고, 값만 붙여넣은 뒤 <b>날짜 서식</b>을 적용합니다.</span></div>
-      <div class="row"><b>예방</b><span>점(.)·슬래시(/)·하이픈(-) 표기를 <b>한 파일에서 섞지 않기</b>. 채널별 파일을 합칠 때 가장 많이 어긋나는 자리입니다.</span></div>
+
+    <p>왜 이런 일이 생기나면, 글자끼리 비교할 때 한 글자씩 코드 순서로 보기 때문입니다. 2026.1까지 같고 그다음이 9와 1이라 2026.1.9가 2026.11.30보다 뒤로 갑니다. 이 상태로 기간 필터를 걸면 12월 자료에 1월 건이 섞이고, 월별 합계가 조용히 틀어집니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 가져올 때 · 이미 들어왔을 때 · 예방</div>
+      <div class="fix">
+        <div class="row"><b>가져올 때</b><span>텍스트/CSV에서 → 데이터 변환 → 그 열을 <b>날짜</b>로 지정. 한 번만 해 두면 다음 달부터 그냥 됩니다.</span></div>
+        <div class="row"><b>이미 들어왔을 때</b><span>옆 열에 <code>=DATEVALUE(A2)</code>로 일련번호를 만들고, 값만 붙여넣은 뒤 날짜 서식을 적용합니다.</span></div>
+        <div class="row"><b>예방</b><span>점(.)·슬래시(/)·하이픈(-) 표기를 한 파일에서 섞지 않기. 채널별 파일을 합칠 때 가장 많이 어긋나는 자리입니다.</span></div>
+      </div>
     </div>
-    <p class="small">
-      참고로 부가세 신고에서 중요한 날짜는 <b>구매확정일(세금신고기준일)</b>입니다.
-      결제일·정산 입금일과 섞이면 금액이 달라지는데, 그 내용은 <a href="/guides/seller-year-end-order-vat-cutoff.html">12월 주문·1월 정산 부가세 귀속시기 총정리</a>에서 다뤘습니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 부가세 신고에서 중요한 날짜 — 구매확정일</div>
+      <div class="note">
+        <b>부가세 신고에서 중요한 날짜 — 구매확정일</b>
+        참고로 부가세 신고에서 중요한 날짜는 <b>구매확정일(세금신고기준일)</b>입니다. 결제일·정산 입금일과 섞이면 금액이 달라지는데, 그 내용은 <a href="/guides/seller-year-end-order-vat-cutoff.html">12월 주문·1월 정산 부가세 귀속시기 총정리</a>에서 다뤘습니다.
+      </div>
+    </div>
 
     <h2 id="merged">7. ⑥ 병합 셀·상단 요약 행 — 정렬·피벗이 깨지는 자리</h2>
-    <p>
-      정산 파일을 받으면 맨 위에 제목·기간·요약이 붙어 있고 그 아래에 표가 시작되는 경우가 있습니다.
-      화면으로 보기엔 좋지만, <b>계산하려고 만든 파일이 아닙니다</b>. 세 가지가 한꺼번에 깨집니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>깨지는 것</th><th>이유</th><th>증상</th></tr></thead>
-        <tbody>
-          <tr><td><b>정렬</b></td><td>엑셀은 <b>병합된 셀이 포함된 열을 정렬하지 않는다</b></td><td>"병합된 셀의 크기가 동일해야 합니다" 오류 또는 반응 없음</td></tr>
-          <tr><td><b>피벗</b></td><td>머리글이 1행이 아니고 요약 행이 데이터로 섞임</td><td>합계가 두 번 잡히거나 열 이름이 "열1"이 됨</td></tr>
-          <tr><td><b>VLOOKUP</b></td><td>요약 행·빈 행 때문에 범위가 어긋남</td><td>#N/A가 뜨거나 다른 행의 값이 붙음</td></tr>
-        </tbody>
-      </table>
+    <p>정산 파일을 받으면 맨 위에 제목·기간·요약이 붙어 있고 그 아래에 표가 시작되는 경우가 있습니다. 화면으로 보기엔 좋지만, 계산하려고 만든 파일이 아닙니다. 세 가지가 한꺼번에 깨집니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 병합 셀·요약 행 — 깨지는 것</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:18%"><col style="width:46%"><col style="width:36%"></colgroup>
+          <thead><tr><th>깨지는 것</th><th>이유</th><th>증상</th></tr></thead>
+          <tbody>
+            <tr><td><b>정렬</b></td><td>엑셀은 병합된 셀이 포함된 열을 정렬하지 않는다</td><td>"병합된 셀의 크기가 동일해야 합니다" 오류 또는 반응 없음</td></tr>
+            <tr><td><b>피벗</b></td><td>머리글이 1행이 아니고 요약 행이 데이터로 섞임</td><td>합계가 두 번 잡히거나 열 이름이 "열1"이 됨</td></tr>
+            <tr><td><b>VLOOKUP</b></td><td>요약 행·빈 행 때문에 범위가 어긋남</td><td>#N/A가 뜨거나 다른 행의 값이 붙음</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="fix">
-      <div class="row"><b>1</b><span><b>사본을 만든다.</b> 병합을 풀면 데이터는 왼쪽 위 셀에만 남고 나머지는 사라질 수 있습니다(Microsoft 안내). 원본은 그대로 두세요.</span></div>
-      <div class="row"><b>2</b><span><b>병합 셀을 전부 찾는다.</b> 홈 &gt; 찾기 및 선택 &gt; 찾기 &gt; 옵션 &gt; 서식 &gt; 맞춤 탭 &gt; <b>셀 병합</b> 체크 &gt; 모두 찾기.</span></div>
-      <div class="row"><b>3</b><span><b>병합을 해제하고 라벨을 채운다.</b> 그룹 라벨이 병합으로 덮고 있던 행까지 값이 내려가도록 채웁니다(선택 영역으로 붙여넣기).</span></div>
-      <div class="row"><b>4</b><span><b>머리글 위를 지운다.</b> 제목·기간·요약 행과 빈 행을 삭제해 <b>머리글이 1행</b>이 되게 합니다.</span></div>
-      <div class="row"><b>5</b><span><b>표로 만든다.</b> <code>Ctrl+T</code>로 표 서식을 지정하면 이후 새 행도 계산에 들어가고, 피벗이 이 표를 원본으로 삼습니다.</span></div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 사본 만들기 → 병합 찾기 → 해제·채우기 → 머리글 위 지우기 → 표로</div>
+      <ol class="flow">
+        <li><b>사본을 만든다.</b> 병합을 풀면 데이터는 왼쪽 위 셀에만 남고 나머지는 사라질 수 있습니다(Microsoft 안내). 원본은 그대로 두세요.</li>
+        <li><b>병합 셀을 전부 찾는다.</b> 홈 &gt; 찾기 및 선택 &gt; 찾기 &gt; 옵션 &gt; 서식 &gt; 맞춤 탭 &gt; 셀 병합 체크 &gt; 모두 찾기.</li>
+        <li><b>병합을 해제하고 라벨을 채운다.</b> 그룹 라벨이 병합으로 덮고 있던 행까지 값이 내려가도록 채웁니다(선택 영역으로 붙여넣기).</li>
+        <li><b>머리글 위를 지운다.</b> 제목·기간·요약 행과 빈 행을 삭제해 머리글이 1행이 되게 합니다.</li>
+        <li><b>표로 만든다.</b> Ctrl+T로 표 서식을 지정하면 이후 새 행도 계산에 들어가고, 피벗이 이 표를 원본으로 삼습니다.</li>
+      </ol>
+      <div class="cap">이 작업은 파일을 받을 때마다 반복됩니다. 채널이 둘 이상이면 <a href="/guides/multi-channel-settlement-ledger.html">채널 3곳 정산을 한 시트로 합치는 법</a>처럼 미리 공통 열 구조를 정해 두는 것이 근본 대책입니다.</div>
     </div>
-    <p>
-      이 작업은 파일을 받을 때마다 반복됩니다. 채널이 둘 이상이면 <a href="/guides/multi-channel-settlement-ledger.html">채널 3곳 정산을 한 시트로 합치는 법</a>처럼
-      <b>미리 공통 열 구조를 정해 두는 것</b>이 근본 대책입니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 근본 대책 — 공통 열 구조</div>
+      <div class="note">
+        <b>근본 대책 — 공통 열 구조</b>
+        사본을 만들어 요약과 빈 행을 지우고 머리글 한 줄만 남긴 표로 바꾼 뒤 계산하세요. 이 작업은 파일을 받을 때마다 반복됩니다.
+        채널이 둘 이상이면 <a href="/guides/multi-channel-settlement-ledger.html">채널 3곳 정산을 한 시트로 합치는 법</a>처럼 미리 공통 열 구조를 정해 두는 것이 근본 대책입니다.
+      </div>
+    </div>
 
     <h2 id="example">8. 가상 5건 — 268,000원이 83,500원이 되는 과정</h2>
-    <p>
-      2026년 12월 정산 5건을 가정했습니다. 파일은 정상으로 받았는데 <b>주문번호가 숫자로, 금액 3건이 텍스트로</b> 들어온 상태입니다.
-    </p>
-    <div class="tablewrap wide">
-      <table>
-        <thead><tr><th>건</th><th>상품주문번호(원본)</th><th class="num">정산금액</th><th>들어온 모양</th><th>엑셀이 보이는 번호</th></tr></thead>
-        <tbody>
-          <tr><td>O-1</td><td><code>2026121800012345</code></td><td class="num">45,000원</td><td>숫자</td><td><code>2026121800012340</code></td></tr>
-          <tr><td>O-2</td><td><code>2026121800012347</code></td><td class="num">38,500원</td><td>숫자</td><td><code>2026121800012340</code> <span class="small">(O-1과 같음)</span></td></tr>
-          <tr><td>O-3</td><td><code>2026121800012350</code></td><td class="num">52,000원</td><td>텍스트(앞 공백)</td><td><code>2026121800012350</code></td></tr>
-          <tr><td>O-4</td><td><code>4123456789012345</code></td><td class="num">84,000원</td><td>텍스트(₩)</td><td><code>4.12346E+15</code></td></tr>
-          <tr><td>O-5</td><td><code>2026121800012361</code></td><td class="num">48,500원</td><td>텍스트("원")</td><td><code>2026121800012360</code></td></tr>
-          <tr><td colspan="2"><b>합계</b></td><td class="num"><b>268,000원</b></td><td colspan="2">엑셀 <code>SUM</code> 결과는 <b>83,500원</b></td></tr>
-        </tbody>
-      </table>
+    <p>2026년 12월 정산 5건을 가정했습니다. 파일은 정상으로 받았는데 주문번호가 숫자로, 금액 3건이 텍스트로 들어온 상태입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 가상 5건 — 원본·정산금액·들어온 모양·엑셀이 보이는 번호</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:9%"><col style="width:25%"><col style="width:16%"><col style="width:22%"><col style="width:28%"></colgroup>
+          <thead><tr><th>건</th><th>상품주문번호(원본)</th><th>정산금액</th><th>들어온 모양</th><th>엑셀이 보이는 번호</th></tr></thead>
+          <tbody>
+            <tr><td><b>O-1</b></td><td class="num">2026121800012345</td><td>45,000원</td><td>숫자</td><td class="num">2026121800012340</td></tr>
+            <tr><td><b>O-2</b></td><td class="num">2026121800012347</td><td>38,500원</td><td>숫자</td><td>2026121800012340 <span class="small">(O-1과 같음)</span></td></tr>
+            <tr><td><b>O-3</b></td><td class="num">2026121800012350</td><td>52,000원</td><td>텍스트(앞 공백)</td><td class="num">2026121800012350</td></tr>
+            <tr><td><b>O-4</b></td><td class="num">4123456789012345</td><td>84,000원</td><td>텍스트(₩)</td><td class="num">4.12346E+15</td></tr>
+            <tr><td><b>O-5</b></td><td class="num">2026121800012361</td><td>48,500원</td><td>텍스트("원")</td><td class="num">2026121800012360</td></tr>
+            <tr><td><b>합계</b></td><td>—</td><td><b>268,000원</b></td><td colspan="2"><b>엑셀 SUM 결과는 83,500원</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">가상 거래. O-1·O-2는 엑셀이 숫자로 받아 15자리 뒤를 0으로 바꾼 값이고, O-3·O-4·O-5는 글자로 들어와 SUM에서 빠집니다.</div>
     </div>
-    <p>
-      ① <b>합계</b>: 숫자로 들어온 O-1·O-2만 더해 <b>83,500원</b>. 실제 268,000원과 <b>184,500원</b> 차이.
-      ② <b>주문번호</b>: O-1과 O-2가 같은 번호가 되어 <b>5건이 4개 번호</b>로 줄고, VLOOKUP에서 O-2가 O-1의 45,000원을 받아 <b>6,500원</b>이 어긋납니다.
-      ③ <b>날짜</b>: 정산완료일이 글자로 들어오면 12월 건과 1월 건의 순서가 뒤집혀 월별 합계가 틀어집니다.
-    </p>
-    <div class="note">
-      <b>이 5건에서 실제로 신고가 틀어지는 크기</b>
-      합계가 83,500원으로 잡히면 부가세 신고 매출이 184,500원 적게 들어갑니다.
-      부가세 포함 금액이므로 공급가액 기준 <b>16,773원</b>(184,500÷11)이 빠지는 셈입니다.
-      금액이 작아 보여도, 이 구조가 100건·1,000건으로 늘면 그대로 비율만큼 커집니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> ① 합계 · ② 주문번호 · ③ 날짜</div>
+      <div class="note">
+        <b>① 합계 · ② 주문번호 · ③ 날짜</b>
+        <b>① 합계</b>: 숫자로 들어온 O-1·O-2만 더해 <b>83,500원</b>. 실제 268,000원과 <b>184,500원 차이</b>.<br>
+        <b>② 주문번호</b>: O-1과 O-2가 같은 번호가 되어 5건이 4개 번호로 줄고, VLOOKUP에서 O-2가 O-1의 45,000원을 받아 <b>6,500원</b>이 어긋납니다.<br>
+        <b>③ 날짜</b>: 정산완료일이 글자로 들어오면 12월 건과 1월 건의 순서가 뒤집혀 월별 합계가 틀어집니다.
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> 이 5건에서 실제로 신고가 틀어지는 크기</div>
+      <div class="fix">
+        <div class="row"><b>신고 영향</b><span>합계가 83,500원으로 잡히면 부가세 신고 매출이 <b>184,500원</b> 적게 들어갑니다. 부가세 포함 금액이므로 공급가액 기준 <b>16,773원</b>(184,500÷11)이 빠지는 셈입니다. 금액이 작아 보여도, 이 구조가 100건·1,000건으로 늘면 그대로 비율만큼 커집니다.</span></div>
+      </div>
     </div>
 
     <h2 id="reconcile">9. 숫자 4개 검산 — 268,000 · 83,500 · 184,500 · 16,773</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>확인</th><th class="num">값</th><th>계산</th></tr></thead>
-        <tbody>
-          <tr><td>정상 합계</td><td class="num"><b>268,000원</b></td><td>45,000 + 38,500 + 52,000 + 84,000 + 48,500</td></tr>
-          <tr><td>SUM이 계산한 값</td><td class="num"><b>83,500원</b></td><td>숫자로 들어온 45,000 + 38,500</td></tr>
-          <tr><td>누락</td><td class="num"><b>184,500원</b></td><td>52,000 + 84,000 + 48,500</td></tr>
-          <tr><td>누락의 부가세 상당</td><td class="num"><b>16,773원</b></td><td>184,500 ÷ 11 (반올림)</td></tr>
-          <tr><td>부가세 포함 268,000원 분해</td><td class="num"><b>243,636 + 24,364</b></td><td>공급가액 268,000×10/11, 세액 = 차액</td></tr>
-          <tr><td>주문번호 충돌 손실</td><td class="num"><b>6,500원</b></td><td>O-2 자리에 O-1 금액 45,000 − 실제 38,500</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 25</span> 가상 5건 숫자 검산</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:26%"><col style="width:20%"><col style="width:54%"></colgroup>
+          <thead><tr><th>확인</th><th>값</th><th>계산</th></tr></thead>
+          <tbody>
+            <tr><td><b>정상 합계</b></td><td><b>268,000원</b></td><td>45,000 + 38,500 + 52,000 + 84,000 + 48,500</td></tr>
+            <tr><td><b>SUM이 계산한 값</b></td><td><b>83,500원</b></td><td>숫자로 들어온 45,000 + 38,500</td></tr>
+            <tr><td><b>누락</b></td><td><b>184,500원</b></td><td>52,000 + 84,000 + 48,500</td></tr>
+            <tr><td>누락의 부가세 상당</td><td>16,773원</td><td>184,500 ÷ 11 (반올림)</td></tr>
+            <tr><td>부가세 포함 268,000원 분해</td><td>243,636 + 24,364</td><td>공급가액 268,000×10/11, 세액 = 차액</td></tr>
+            <tr><td>주문번호 충돌 손실</td><td>6,500원</td><td>O-2 자리에 O-1 금액 45,000 − 실제 38,500</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="small">
-      표의 값은 설명을 위한 가상 거래이고, 실제 신고 금액이 아닙니다. 계산은 <code>_src/verify_settlement_excel_errors_1218.py</code>로
-      15자리 규칙·바이트 수·정렬까지 함께 검산했습니다(FAIL 0건).
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 26</span> 가상 거래 · 검산 스크립트</div>
+      <div class="note">
+        <b>가상 거래 · 검산 스크립트</b>
+        표의 값은 설명을 위한 가상 거래이고, 실제 신고 금액이 아닙니다. 계산은 <code>_src/verify_settlement_excel_errors_1218.py</code>로 15자리 규칙·바이트 수·정렬까지 함께 검산했습니다(FAIL 0건).
+      </div>
+    </div>
 
     <h2 id="check3">10. 신고 전 3분 점검 — 이 순서로만</h2>
-    <p>
-      다섯 가지를 다 이해할 필요는 없습니다. 신고 전에 파일에서 <b>세 가지만</b> 확인하면 됩니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>순서</th><th>확인</th><th>통과 기준</th></tr></thead>
-        <tbody>
-          <tr><td><b>1</b></td><td>파일이 열리고 한글이 보이는가</td><td>상품명·구분 열이 읽힌다. 깨졌으면 <b>텍스트/CSV에서</b>로 다시 연다</td></tr>
-          <tr><td><b>2</b></td><td>주문번호가 16자리 그대로인가</td><td>끝자리가 <b>0</b>이 아니고 <code>E+</code>가 없다. 아니면 원본 재다운로드 후 <b>텍스트</b>로 가져오기</td></tr>
-          <tr><td><b>3</b></td><td>합계가 판매자센터 숫자와 같은가</td><td>같은 기간·같은 기준일로 뽑아 <b>원 단위까지</b> 일치. 다르면 텍스트 숫자·누락 행부터</td></tr>
-        </tbody>
-      </table>
+    <p>다섯 가지를 다 이해할 필요는 없습니다. 신고 전에 파일에서 세 가지만 확인하면 됩니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 27</span> 신고 전 3분 점검 — 순서·확인·통과 기준</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:10%"><col style="width:38%"><col style="width:52%"></colgroup>
+          <thead><tr><th>순서</th><th>확인</th><th>통과 기준</th></tr></thead>
+          <tbody>
+            <tr><td><b>1</b></td><td>파일이 열리고 한글이 보이는가</td><td>상품명·구분 열이 읽힌다. 깨졌으면 텍스트/CSV에서 다시 연다</td></tr>
+            <tr><td><b>2</b></td><td>주문번호가 16자리 그대로인가</td><td>끝자리가 0이 아니고 E+가 없다. 아니면 원본 재다운로드 후 텍스트로 가져오기</td></tr>
+            <tr><td><b>3</b></td><td>합계가 판매자센터 숫자와 같은가</td><td>같은 기간·같은 기준일로 뽑아 원 단위까지 일치. 다르면 텍스트 숫자·누락 행부터</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      셋을 통과하면 남은 것은 <b>대조</b>입니다. 어떤 기준일로 뽑았는지(결제일·정산완료일·세금신고기준일)와
-      홈택스 자료를 어떻게 맞추는지는 아래 글에서 이어집니다.
-    </p>
-    <ul>
-      <li>기준일별 숫자 차이 — <a href="/guides/smartstore-settlement-date-gap.html">스마트스토어 정산일, 정산예정금과 입금액이 다른 이유 5가지</a></li>
-      <li>정산서에서 무엇이 틀렸는지 — <a href="/guides/excel-settlement.html">주문·정산 엑셀 3가지 실수와 자동 점검법</a></li>
-      <li>15자리 주문번호로 대조하기 — <a href="/guides/smartstore-settlement-reconcile.html">정산내역 대조 — 열 맞추기와 차액 수식</a></li>
-      <li>쿠팡 파일만 따로 — <a href="/guides/coupang-settlement-check.html">쿠팡 정산서·주문내역서 대조</a></li>
-      <li>매일 자동으로 받기 — <a href="/guides/sheet-automation-first-step.html">구글시트로 매일 아침 정산표 받기</a></li>
-      <li>신고 표 3장 만들기 — <a href="/guides/vat-filing-prep.html">부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표</a></li>
-    </ul>
+
+    <p>셋을 통과하면 남은 것은 대조입니다. 어떤 기준일로 뽑았는지(결제일·정산완료일·세금신고기준일)와 홈택스 자료를 어떻게 맞추는지는 아래 글에서 이어집니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 28</span> 이어지는 글</div>
+      <div class="vgrid v2">
+        <div class="vcard"><span class="badge">① 기준일별 숫자 차이</span><a href="/guides/smartstore-settlement-date-gap.html">스마트스토어 정산일, 정산예정금과 입금액이 다른 이유 5가지</a></div>
+        <div class="vcard"><span class="badge">② 정산서에서 무엇이 틀렸는지</span><a href="/guides/excel-settlement.html">주문·정산 엑셀 3가지 실수와 자동 점검법</a></div>
+        <div class="vcard"><span class="badge">③ 15자리 주문번호로 대조하기</span><a href="/guides/smartstore-settlement-reconcile.html">정산내역 대조 — 열 맞추기와 차액 수식</a></div>
+        <div class="vcard"><span class="badge">④ 쿠팡 파일만 따로</span><a href="/guides/coupang-settlement-check.html">쿠팡 정산서·주문내역서 대조</a></div>
+        <div class="vcard"><span class="badge">⑤ 매일 자동으로 받기</span><a href="/guides/sheet-automation-first-step.html">구글시트로 매일 아침 정산표 받기</a></div>
+        <div class="vcard"><span class="badge">⑥ 신고 표 3장 만들기</span><a href="/guides/vat-filing-prep.html">부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표</a></div>
+      </div>
+    </div>
 
     <h2 id="traps">11. 가장 많이 틀리는 7가지</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>틀리는 자리</th><th>왜 위험한가</th><th>이렇게</th></tr></thead>
-        <tbody>
-          <tr><td>파일을 다시 받아 본다</td><td>인코딩·자동 변환 문제는 <b>다시 받아도 같다</b></td><td>여는 방법(가져오기)을 바꾼다</td></tr>
-          <tr><td>표시 형식만 숫자로 바꾼다</td><td>값이 글자면 합계에서 계속 빠진다</td><td>초록 삼각형·1 곱하기로 <b>값</b>을 바꾼다</td></tr>
-          <tr><td>주문번호를 숫자로 둔다</td><td>15자리 뒤가 0이 되고 두 주문이 겹친다</td><td>가져올 때 <b>텍스트</b></td></tr>
-          <tr><td>깨진 채로 상품별 SUMIF</td><td>오류가 아니라 <b>0</b>으로 나와 넘어간다</td><td>인코딩 먼저, 그다음 집계</td></tr>
-          <tr><td>병합을 풀면 돌아온다</td><td>병합 시 나머지 셀 값은 <b>이미 삭제</b>됨</td><td>사본에서 작업, 라벨 다시 채우기</td></tr>
-          <tr><td>요약 행을 남긴 채 피벗</td><td>합계가 두 번 잡힌다</td><td>머리글 1행만 남기고 표로</td></tr>
-          <tr><td>암호 푼 사본을 공유</td><td>이름·전화·주소가 그대로 노출</td><td>쓰고 나면 다시 암호 또는 파기</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 29</span> 가장 많이 틀리는 7가지</div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>① 파일을 다시 받아 본다</div><div class="o"><span class="mk">✓</span>인코딩·자동 변환 문제는 다시 받아도 같다 → 여는 방법(가져오기)을 바꾼다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>② 표시 형식만 숫자로 바꾼다</div><div class="o"><span class="mk">✓</span>값이 글자면 합계에서 계속 빠진다 → 초록 삼각형·1 곱하기로 값을 바꾼다</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>③ 주문번호를 숫자로 둔다</div><div class="o"><span class="mk">✓</span>15자리 뒤가 0이 되고 두 주문이 겹친다 → 가져올 때 텍스트</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>④ 깨진 채로 상품별 SUMIF</div><div class="o"><span class="mk">✓</span>오류가 아니라 0으로 나와 넘어간다 → 인코딩 먼저, 그다음 집계</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑤ 병합을 풀면 돌아온다</div><div class="o"><span class="mk">✓</span>병합 시 나머지 셀 값은 이미 삭제됨 → 사본에서 작업, 라벨 다시 채우기</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑥ 요약 행을 남긴 채 피벗</div><div class="o"><span class="mk">✓</span>합계가 두 번 잡힌다 → 머리글 1행만 남기고 표로</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑦ 암호 푼 사본을 공유</div><div class="o"><span class="mk">✓</span>이름·전화·주소가 그대로 노출 → 쓰고 나면 다시 암호 또는 파기</div></div>
     </div>
 
     <h2 id="jan">12. 1월 25일까지 남은 할 일</h2>
-    <p>
-      2027년 1월 25일(월)이 <b>2026년 2기 확정신고</b>(개인 일반과세자 7~12월, 간이과세자 1~12월) 기한입니다.
-      파일이 깨진 채로 합계를 내면 그 숫자가 그대로 신고서에 들어가므로, <b>파일 점검이 신고 준비의 첫 단계</b>입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>시기</th><th>할 일</th></tr></thead>
-        <tbody>
-          <tr><td><b>지금</b></td><td>12월 정산 파일을 받아 <b>3분 점검</b>(열림·주문번호·합계) 통과시키기. 실패하면 가져오기부터 다시</td></tr>
-          <tr><td><b>1월 초</b></td><td>12월분 구매확정 기준으로 매출 확정 — 결제일 기준과 섞지 않기(<a href="/guides/seller-year-end-order-vat-cutoff.html">귀속시기 정리</a>)</td></tr>
-          <tr><td><b>1월 15일 전후</b></td><td>홈택스 신용카드·현금영수증·판매대행 자료 확인 — 판매자센터 숫자와 대조(<a href="/guides/open-market-hometax-sales-reconciliation.html">중복 막는 대조법</a>)</td></tr>
-          <tr><td><b>1월 25일</b></td><td>확정신고·납부. 매입 세금계산서(수수료분) 빠뜨리지 않기(<a href="/guides/seller-vat-purchase-records.html">매입자료 5단계</a>)</td></tr>
-        </tbody>
-      </table>
+    <p><b>2027년 1월 25일(월)</b>이 <b>2026년 2기 확정신고</b>(개인 일반과세자 7~12월, 간이과세자 1~12월) 기한입니다. 파일이 깨진 채로 합계를 내면 그 숫자가 그대로 신고서에 들어갑니다. 파일 점검이 신고 준비의 첫 단계입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 30</span> 1월 25일까지 할 일</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:80%"></colgroup>
+          <thead><tr><th>시기</th><th>할 일</th></tr></thead>
+          <tbody>
+            <tr><td><b>지금</b></td><td>12월 정산 파일을 받아 <b>3분 점검</b>(열림·주문번호·합계) 통과시키기. 실패하면 가져오기부터 다시</td></tr>
+            <tr><td><b>1월 초</b></td><td>12월분 구매확정 기준으로 매출 확정 — 결제일 기준과 섞지 않기(<a href="/guides/seller-year-end-order-vat-cutoff.html">귀속시기 정리</a>)</td></tr>
+            <tr><td><b>1월 15일 전후</b></td><td>홈택스 신용카드·현금영수증·판매대행 자료 확인 — 판매자센터 숫자와 대조(<a href="/guides/open-market-hometax-sales-reconciliation.html">중복 막는 대조법</a>)</td></tr>
+            <tr><td><b>1월 25일</b></td><td>확정신고·납부. 매입 세금계산서(수수료분) 빠뜨리지 않기(<a href="/guides/seller-vat-purchase-records.html">매입자료 5단계</a>)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <div class="cta" id="free">
+    <p class="small" style="margin-top:14px">이 글은 법률·세무·행정 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-18에 확인한 공개 안내를 정리한 것이고, 모든 금액·예시는 가상입니다. 신고 전 세무대리인·관할 세무서에 확인하세요.</p>
+
+<div class="cta" id="free">
       <div class="eyebrow">무료 대조 · 엑셀 상품 · 세팅</div>
       <h3>깨진 파일을 붙잡는 대신, 10줄만 보내 주세요</h3>
       <p>
@@ -650,51 +800,36 @@ pre{white-space:pre-wrap;word-break:break-word}
         플랫폼 로그인 정보는 받지 않고 내려받은 파일만 다룹니다. 신고서 작성을 대신하지 않습니다.
       </p>
     </div>
-
     <h2 id="faq">14. 자주 묻는 질문</h2>
     <details>
       <summary>스마트스토어 주문 엑셀에 비밀번호가 걸려 있는데 무슨 암호인가요?</summary>
-      <p>내려받을 때 직접 정한 4~16자 암호입니다. 스마트스토어는 주문 정보에 구매자 이름·전화·주소가 들어 있어 암호 설정을 필수로 받고, 암호를 정하지 않으면 엑셀 다운로드 버튼이 활성화되지 않습니다. 정한 암호는 네이버에 저장되지 않아 찾기 기능이 없으므로, 기억이 안 나면 같은 조건으로 다시 내려받아 새 암호를 정하는 것이 유일한 방법입니다.</p>
-    </details>
-    <details>
-      <summary>정산내역 엑셀도 비밀번호가 있나요?</summary>
-      <p>대개 없습니다. 네이버 커머스API 담당 답변(2026년 10월)은 판매관리 주문 엑셀은 판매자가 정한 비밀번호가 필수이고, 정산내역 엑셀 파일은 비밀번호 없이 다운로드할 수 있다고 안내했습니다. 그래도 화면이 개편되면 잠금이 붙을 수 있으니, 열 때 암호를 물으면 그 파일을 받을 때 입력한 암호를 넣으면 됩니다.</p>
-    </details>
-    <details>
-      <summary>비밀번호를 푼 사본을 그대로 두면 왜 위험한가요?</summary>
-      <p>암호를 풀면 받는 분 이름·전화번호·주소가 그대로 들어 있는 파일이 됩니다. 누구나 열 수 있는 상태로 메일·메신저·공용 폴더에 두면 고객 정보가 그대로 노출되고, 매일 새로 받는 파일이 쌓이면 위험한 사본이 계속 늘어납니다. 스마트스토어 공식 안내도 활용 후에는 다시 암호를 걸거나 파기하라고 권고합니다.</p>
-    </details>
-    <details>
-      <summary>쿠팡 정산 파일을 열면 한글이 깨집니다. 파일이 잘못된 건가요?</summary>
-      <p>파일은 멀쩡하고 읽는 쪽 설정이 다른 경우가 대부분입니다. CSV는 글자를 어떤 규칙으로 저장했는지(UTF-8 또는 CP949)를 엑셀이 물어보지 않고 현재 기본 설정으로 읽기 때문에, 규칙이 다르면 한글만 깨집니다. 다시 받아도 그대로이므로 데이터 탭의 텍스트/CSV에서 가져오기로 열고 파일 원본을 65001(UTF-8) 또는 949(한국어)로 바꿔 미리보기에서 확인하세요.</p>
+      <p>내려받을 때 직접 정한 4~16자 암호입니다. 스마트스토어는 구매자 이름·전화·주소 때문에 암호 설정이 필수이고, 정하지 않으면 엑셀 다운로드 버튼이 활성화되지 않습니다. 네이버에 저장되지 않아 찾기 기능이 없으므로, 잊으면 같은 조건으로 다시 내려받아 새 암호를 정하는 것이 유일한 방법입니다. <a href="#password">→ 2절</a></p>
     </details>
     <details>
       <summary>주문번호가 4.12E+15로 바뀌었습니다. 되돌릴 수 있나요?</summary>
-      <p>이미 숫자로 저장됐다면 되돌릴 수 없습니다. 엑셀은 정밀도가 15자리라 16자리 이상 숫자는 15자리까지만 남기고 뒤를 0으로 저장합니다. 표시 형식을 텍스트로 바꿔도 사라진 자리는 돌아오지 않으므로, 원본 파일을 다시 받아 가져오는 단계에서 그 열을 텍스트로 지정해야 합니다.</p>
+      <p>이미 숫자로 저장됐다면 되돌릴 수 없습니다. 엑셀은 정밀도가 15자리라 16자리 이상 숫자는 15자리까지만 남기고 뒤를 0으로 저장합니다. 표시 형식을 텍스트로 바꿔도 사라진 자리는 돌아오지 않으므로, 원본 파일을 다시 받아 가져오는 단계에서 그 열을 텍스트로 지정해야 합니다. <a href="#orderid">→ 4절</a></p>
     </details>
     <details>
       <summary>정산금액 합계가 실제보다 작게 나옵니다. 왜죠?</summary>
-      <p>그 열의 값 일부가 숫자가 아니라 텍스트로 들어와 SUM이 건너뛰기 때문입니다. 앞뒤 공백, 원화 기호, 쉼표, '원' 글자가 붙으면 엑셀은 글자로 봅니다. 셀 왼쪽 위 초록 삼각형을 눌러 숫자로 변환하거나, 빈 셀에 1을 입력해 복사한 뒤 선택하여 붙여넣기에서 곱하기를 하면 값 자체가 숫자로 바뀝니다.</p>
+      <p>그 열의 값 일부가 숫자가 아니라 텍스트로 들어와 SUM이 건너뛰기 때문입니다. 앞뒤 공백, 원화 기호, 쉼표, '원' 글자가 붙으면 엑셀은 글자로 봅니다. 셀 왼쪽 위 초록 삼각형을 눌러 숫자로 변환하거나, 빈 셀에 1을 입력해 복사한 뒤 선택하여 붙여넣기에서 곱하기를 하면 값 자체가 숫자로 바뀝니다. <a href="#numtext">→ 5절</a></p>
     </details>
     <details>
       <summary>날짜를 정렬했는데 순서가 이상합니다.</summary>
-      <p>날짜가 글자로 저장돼 있으면 엑셀은 날짜가 아니라 문자 코드로 줄을 세웁니다. 그래서 2026.1.9가 2026.11.30보다 앞에 오는 식으로 순서가 뒤섞입니다. DATEVALUE로 날짜 일련번호를 만든 뒤 날짜 서식을 적용하거나, 가져올 때 그 열을 날짜 형식으로 지정하면 기간 필터와 월별 합계가 맞아집니다.</p>
+      <p>날짜가 글자로 저장돼 있으면 엑셀은 날짜가 아니라 문자 코드로 줄을 세웁니다. 그래서 2026.1.9가 2026.11.30보다 앞에 오는 식으로 순서가 뒤섞입니다. DATEVALUE로 날짜 일련번호를 만든 뒤 날짜 서식을 적용하거나, 가져올 때 그 열을 날짜 형식으로 지정하면 기간 필터와 월별 합계가 맞아집니다. <a href="#date">→ 6절</a></p>
     </details>
     <details>
       <summary>병합된 셀이 있으면 왜 정렬이 안 되나요?</summary>
-      <p>엑셀은 병합된 셀이 포함된 열을 정렬하지 않습니다. 정렬 범위의 병합 크기가 서로 다르면 병합된 셀의 크기가 동일해야 한다는 오류가 납니다. 홈의 찾기 및 선택에서 서식으로 병합 셀을 모두 찾아 병합을 해제하고, 라벨을 아래 행에 채운 뒤 머리글 위의 요약 행을 지우고 표로 다시 만들어 정렬하세요.</p>
-    </details>
-    <details>
-      <summary>정산 파일 위쪽에 요약이 붙어 있는데 그대로 쓰면 안 되나요?</summary>
-      <p>그대로 쓰면 합계가 두 번 잡히거나 열 이름이 인식되지 않습니다. 인쇄용으로 만든 파일은 제목·기간·요약이 표 위에 있고 머리글이 1행이 아닌 경우가 많아, 피벗과 VLOOKUP이 요약 행을 데이터로 읽습니다. 사본을 만들어 요약과 빈 행을 지우고 머리글 한 줄만 남긴 표로 바꾼 뒤 계산하세요.</p>
+      <p>엑셀은 병합된 셀이 포함된 열을 정렬하지 않습니다. 정렬 범위의 병합 크기가 서로 다르면 병합된 셀의 크기가 동일해야 한다는 오류가 납니다. 홈의 찾기 및 선택에서 서식으로 병합 셀을 모두 찾아 병합을 해제하고, 라벨을 아래 행에 채운 뒤 머리글 위의 요약 행을 지우고 표로 다시 만들어 정렬하세요. <a href="#merged">→ 7절</a></p>
     </details>
     <details>
       <summary>이걸 다 고치면 부가세 신고가 끝나나요?</summary>
-      <p>아닙니다. 이 글은 신고 자료가 되는 파일을 제대로 열고 계산되게 만드는 앞단입니다. 매출 귀속(구매확정일 기준)과 홈택스 자료 대조, 신고서 작성은 별도이고 2027년 1월 25일이 2026년 2기 신고기한입니다. 파일이 깨진 채로 합계를 내면 신고 숫자 자체가 틀어지므로, 신고 전에 파일부터 확인하라는 순서입니다.</p>
+      <p>아닙니다. 이 글은 신고 자료가 되는 파일을 제대로 열고 계산되게 만드는 앞단입니다. 매출 귀속(구매확정일 기준)과 홈택스 자료 대조, 신고서 작성은 별도이고 2027년 1월 25일이 2026년 2기 신고기한입니다. 파일이 깨진 채로 합계를 내면 신고 숫자 자체가 틀어지므로, 신고 전에 파일부터 확인하세요. <a href="#check3">→ 10·12절</a></p>
     </details>
+    <p class="small" style="margin-top:14px">이 글은 법률·세무·행정 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-18에 확인한 공개 안내를 정리한 것이고, 모든 금액·예시는 가상입니다. 신고 전 세무대리인·관할 세무서에 확인하세요.</p>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
+    <details class="srcbox"><summary>근거 자료·공개 안내 보기 (2026-12-18 확인)</summary>
+<ul class="small">
       <li>스마트스토어 고객센터 — 발주(주문)확인/발송관리 카테고리(주문내역 '엑셀' 다운로드 방법 · '엑셀 다운로드' 관련 주요 FAQ · 암호화 되어있는 엑셀 파일 해제 방법 · 암호화된 엑셀 파일로 일괄발송): <a href="https://help.sell.smartstore.naver.com/faq/list.help?categoryId=527" rel="nofollow noopener" target="_blank">도움말 목록</a></li>
       <li>네이버 커머스API — Discussion #3886(2026-10-12, 담당자 답변: 판매관리 주문 엑셀은 판매자 지정 비밀번호 필수·비밀번호 없이 다운로드 불가, <b>정산내역 엑셀 파일은 비밀번호 없이 다운로드 가능</b>): <a href="https://github.com/commerce-api-naver/commerce-api/discussions/3886" rel="nofollow noopener" target="_blank">github.com/commerce-api-naver</a></li>
       <li>Microsoft — Excel에서 CSV UTF-8 파일을 올바르게 열기(BOM이 있으면 정상, 없으면 파워 쿼리·텍스트 가져오기): <a href="https://support.microsoft.com/ko-kr/excel/opening-csv-utf-8-files-correctly-in-excel" rel="nofollow noopener" target="_blank">support.microsoft.com</a></li>
@@ -715,7 +850,9 @@ pre{white-space:pre-wrap;word-break:break-word}
       <li>참고(2차) — 윙 정산명세서·주문상세 다운로드 경로와 파일 형식(.xlsx 중심, 항목명 변동): <a href="https://sajangbu.com/blog/coupang-settlement-statement" rel="nofollow noopener" target="_blank">사장부 2026-06-27</a></li>
       <li>참고(2차) — 스마트스토어 주문 엑셀 암호 4~16자·1만 건 한도·해제 절차 정리: <a href="https://lalalab.kr/ship/guide/" rel="nofollow noopener" target="_blank">스마트스토어 송장 변환기 안내</a></li>
       <li>참고(2차) — 부가세 신고용 매출내역 조회 경로(쿠팡 윙 정산 &gt; 부가세 신고내역): <a href="https://bigmindtax.com/bigmindtax-customer-guide/salesdetails-vat-reporting-2/" rel="nofollow noopener" target="_blank">큰마음세무회계 2025-11-06</a></li>
+      <li>기준일 — 2026년 2기 확정신고 기한 <b>2027-01-25(월)</b>: 국세청 세무일정(2026.2기 부가가치세 확정신고 납부, 2026.7~12월분) · 부가가치세법(시행 2026-01-02, 법률 제21065호) §49 확정신고. 스마트스토어 고객센터·Microsoft 지원 문서는 2026-12-18 확인본 기준.</li>
     </ul>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -732,7 +869,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
