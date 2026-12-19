@@ -36,9 +36,126 @@ br.m{display:none}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
 table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 38편에서만: 플랫폼 이름표(.plat) — 원문 CSS 유지 */
+.plat{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:#111;color:#fff;vertical-align:2px;white-space:nowrap}
+.plat.f{background:#b45309}
+.plat.n{background:#4b5563}
+.tablewrap table.fit{table-layout:fixed}
+.tablewrap table.fit th,.tablewrap table.fit td{padding:7px 6px}
+.tablewrap table.compact th,.tablewrap table.compact td{word-break:keep-all;overflow-wrap:anywhere}
+@media screen and (max-width:640px){
+  .tablewrap table.fit{font-size:11px}
+  .tablewrap table.fit th,.tablewrap table.fit td{padding:5px 4px}
+}
+.note > b:not(:first-of-type),.warn > b:not(:first-of-type),.tip > b:not(:first-of-type){display:inline;margin:0;font-size:inherit;letter-spacing:0}
+@media screen and (max-width:640px){
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -51,7 +168,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "keywords": "오픈마켓 부가세, 홈택스 판매대행 매출자료, 판매(결제)대행 매출자료 조회, 신용카드 현금영수증 중복 신고, 스마트스토어 부가세신고 내역, 쿠팡 윙 부가세 신고내역, 기타 정규영수증 외 매출분, 홈택스 카드매출 조회, 현금영수증 매출 조회, 부가세 매출자료 중복, 매출인식일, 세금신고기준일, 네이버 할인지원금, 스토어 장바구니 쿠폰",
       "articleSection": "부가세",
       "datePublished": "2026-12-17",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -77,7 +194,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "홈택스 판매(결제)대행 매출자료와 스마트스토어 부가세신고 내역을 더해야 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아니요. 같은 판매가 양쪽에 잡힙니다. 신고 기준은 판매자센터의 부가세신고 내역(스마트스토어)과 윙 부가세 신고내역(쿠팡)이고, 홈택스 판매(결제)대행 매출자료는 대조용으로만 씁니다."
+            "text": "아니요. 같은 판매가 양쪽에 잡힙니다. 신고 기준은 판매자센터 부가세신고 내역(스마트스토어)과 윙 부가세 신고내역(쿠팡)이고, 홈택스 판매(결제)대행 매출자료는 대조용으로만 씁니다."
           }
         },
         {
@@ -85,15 +202,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "홈택스 신용카드 매출이 0원인데 카드 판매가 없나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아닙니다. 스마트스토어·쿠팡 같은 온라인 플랫폼의 카드 결제는 신용카드·제로페이 매출자료가 아니라 판매(결제)대행 매출자료에 잡힙니다. 카드사와 직접 가맹한 매장 POS가 있을 때만 신용카드·제로페이 매출자료에 따로 보입니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "홈택스 현금영수증 매출과 스마트스토어 현금영수증 칸은 같은 금액인가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "같은 거래입니다. 스마트스토어는 현금성 결제를 현금영수증 신청 여부와 상관없이 국세청으로 전송합니다. 둘을 더하지 말고 기준일 차이만 비교합니다."
+            "text": "아닙니다. 온라인 플랫폼의 카드 결제는 판매(결제)대행 매출자료에 잡힙니다. 카드사와 직접 가맹한 매장 POS가 있을 때만 신용카드·제로페이 매출자료에 따로 보입니다."
           }
         },
         {
@@ -101,7 +210,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "홈택스에 판매대행 자료가 아직 보이지 않습니다. 어떻게 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "부가가치세법 제75조에 따라 분기 다음 달 15일까지 제출되고, 국세청 안내상 1~3월분은 4월 17일경, 10~12월분은 1월 17일경 제공됩니다. 1월 17일경에 다시 조회하고, 그 전에는 판매자센터 자료로 신고 초안을 만드세요."
+            "text": "부가가치세법 제75조에 따라 분기 다음 달 15일까지 제출되고, 1~3월분은 4월 17일경, 10~12월분은 1월 17일경 제공됩니다. 그 전에는 판매자센터 자료로 신고 초안을 만드세요."
           }
         },
         {
@@ -109,15 +218,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "판매자센터 금액과 홈택스 금액의 차이를 없애야 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "없앨 필요는 없습니다. 판매자센터는 구매확정·매출인식일 기준이고 홈택스는 결제월 기준이라 원래 다릅니다. 차이를 기간 경계와 할인지원금 같은 원인별로 표에 적어 남기면 됩니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "홈택스 기타(정규영수증 외) 매출분에는 어떤 금액을 넣나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "부가가치세를 뺀 공급가액입니다. 판매자센터의 기타 금액은 부가세가 포함된 금액이므로 1.1로 나눠 공급가액으로 넣습니다."
+            "text": "없앨 필요는 없습니다. 판매자센터는 구매확정·매출인식일, 홈택스는 결제월 기준이라 원래 다릅니다. 차이를 원인별로 표에 적어 남기면 됩니다."
           }
         },
         {
@@ -133,23 +234,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "스토어 장바구니 쿠폰은 어떻게 처리하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "스마트스토어 안내에 따라 혜택 정산의 스토어할인 금액을 조회기간 세금신고기준일로 확인해 기타 매출에서 차감합니다. 조회 기간은 최대 3개월이라 기간을 나눠 확인합니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "네이버 할인지원금은 홈택스 판매대행 자료에 있나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "스마트스토어 부가세신고 내역의 기타에는 들어 있고, 국세청으로 제출되는 판매대행자료에는 포함되지 않을 수 있습니다. 홈택스에 없다고 빼지 말고 판매자센터의 기타 매출로 신고합니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "쿠팡 윙 부가세 신고내역은 어떻게 읽나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "매출인식일(구매확정일 또는 배송완료 후 7일) 기준의 결제수단별 신고내역을 씁니다. 판매금액과 환불금액이 별도 열로 내려오면 판매에서 환불을 뺀 순액으로 봅니다."
+            "text": "혜택 정산의 스토어할인을 조회기간 세금신고기준일로 확인해 기타 매출에서 차감합니다. 조회 기간은 최대 3개월이라 기간을 나눠 확인합니다."
           }
         }
       ]
@@ -157,9 +242,23 @@ pre{white-space:pre-wrap;word-break:break-word}
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://no-office-work.github.io/"},
-        {"@type": "ListItem", "position": 2, "name": "실전 가이드", "item": "https://no-office-work.github.io/guides/"},
-        {"@type": "ListItem", "position": 3, "name": "오픈마켓·홈택스 대조(38편)"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://no-office-work.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 가이드",
+          "item": "https://no-office-work.github.io/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "오픈마켓·홈택스 대조(38편)"
+        }
       ]
     }
   ]
@@ -187,17 +286,14 @@ pre{white-space:pre-wrap;word-break:break-word}
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 부가세 대조</div>
     <h1>홈택스 카드·현금영수증 자료,<br class="m"> 판매자센터와<br class="m"> 더하면 두 번 잡힙니다</h1>
     <p class="lead">
-      스마트스토어·쿠팡의 <b>부가세신고 내역</b>과 홈택스의 <b>신용카드·판매(결제)대행·현금영수증 자료</b>는
-      같은 판매를 서로 다른 날짜에, 다른 제출자가 낸 것입니다.
-      2026년 12월 가상 예시에서 신고 기준 금액은 <b>8,404,000원</b>, 홈택스 자료는 <b>7,810,000원</b>입니다.
-      둘을 그냥 더하면 <b>16,214,000원</b> — 실제의 <b>1.93배</b>가 됩니다.
+      스마트스토어·쿠팡의 <b>부가세신고 내역</b>과 홈택스의 <b>세 자료</b>는 같은 판매를 다른 날짜에, 다른 제출자가 낸 것입니다.
+      2026년 12월 가상 예시에서 신고 기준은 <b>8,404,000원</b>, 홈택스 자료는 <b>7,810,000원</b>.
+      둘을 더하면 <b>16,214,000원</b> — 실제의 <b>1.93배</b>입니다.
       기준은 판매자센터 하나, 홈택스는 대조표로만 씁니다.
     </p>
     <div class="meta">
-      <span>✓ 국세청 신고안내 매뉴얼·고시 2026-12-17 확인</span>
-      <span>✓ 중복 5곳 · 대조표 3장</span>
-      <span>✓ 12월 가상 예시 검산</span>
-      <span>✓ 읽는 데 약 15분</span>
+      <span>✓ 국세청 신고안내 매뉴얼·고시 2026-12-17 확인 · 중복 5곳 · 대조표 3장 · 가상 예시 검산</span>
+      <span>✓ 기준은 판매자센터 · 홈택스는 대조표로만 · 읽는 데 약 6분</span>
     </div>
   </div>
 </header>
@@ -213,577 +309,512 @@ pre{white-space:pre-wrap;word-break:break-word}
     </div>
 
     <p class="lead-in">
-      기준은 2026-12-17에 다시 확인한 <b>부가가치세법 §75(자료제출)</b>, <b>국세청 「전자상거래 등 관련 자료제출에 관한 고시」</b>(국세청고시 제2025-20호),
-      <b>국세청 「2026년 제1기 확정 부가가치세 신고안내 매뉴얼」</b>(2026.7),
-      <b>스마트스토어 판매자센터 도움말</b>(부가세신고 내역·기타 항목·국세청 금액 차이),
+      기준은 2026-12-17에 다시 확인한 <b>부가가치세법 §75</b>, <b>국세청 고시(국세청고시 제2025-20호)</b>,
+      <b>국세청 「2026년 제1기 확정 부가가치세 신고안내 매뉴얼」</b>(2026.7), <b>스마트스토어 판매자센터 도움말</b>,
       <b>쿠팡 Open API 「매출내역 조회」 문서</b>입니다.
-      내 거래 구조·과세유형·증빙에 따라 결과가 달라지고, 확정 금액은 항상 <b>판매자센터 신고자료와 홈택스</b>가 기준입니다.
-      아래 숫자는 설명을 위한 가상 값이고, 이 글은 세무·회계 자문이 아닙니다.
+      확정 금액은 판매자센터 신고자료와 홈택스가 기준이고, 아래 숫자는 가상 값이며 이 글은 세무·회계 자문이 아닙니다.
     </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 오픈마켓 부가세, 먼저 확인할 숫자 4개</div>
+      <div class="vgrid v4">
+        <div class="vcard"><span class="badge">① 판매자센터 신고 기준</span><div class="vv">8,404,000</div><div class="vs">스마트스토어+쿠팡+직거래 카드</div></div>
+        <div class="vcard"><span class="badge">② 홈택스 자료 합계</span><div class="vv">7,810,000</div><div class="vs">카드+판매대행+현금영수증</div></div>
+        <div class="vcard warnc"><span class="badge">③ 둘을 더하면</span><div class="vv">16,214,000</div><div class="vs">실제의 1.93배</div></div>
+        <div class="vcard ok"><span class="badge">④ 차이 594,000</span><div class="vv">0</div><div class="vs">기간 경계·할인지원금으로 닫음</div></div>
+      </div>
+    </div>
 
     <div class="tip">
       <b>결론 3줄</b>
-      ① 홈택스의 <strong>신용카드 매출</strong>(카드사) · <strong>판매(결제)대행 매출자료</strong>(플랫폼·PG) · <strong>현금영수증 매출</strong>(국세청 가맹점)은
-      따로 낸 세 개의 자료입니다. 같은 판매가 두 곳에 보일 수 있으니 <strong>더하지 않습니다</strong>.<br>
-      ② 신고 기준은 <strong>판매자센터의 부가세신고 내역</strong>(스마트스토어=구매확정, 쿠팡=매출인식일)입니다. 홈택스 자료는
-      차이를 설명하는 <strong>대조표</strong>로만 씁니다.<br>
-      ③ 홈택스 자료가 비어 있으면 <strong>제공 시점 전(분기 다음 달 15일 제출 → 17일경 제공)</strong>일 수 있습니다.
-      자료가 없다고 매출이 0인 것은 아니고, <strong>신고 의무는 판매자</strong>에게 있습니다.
+      <ul class="three">
+        <li>① 홈택스의 <strong>신용카드 매출</strong>·<strong>판매(결제)대행 매출자료</strong>·<strong>현금영수증 매출</strong>은 따로 낸 세 자료입니다. 같은 판매가 두 곳에 보일 수 있으니 <strong>더하지 않습니다</strong>.</li>
+        <li>② 신고 기준은 <strong>판매자센터 부가세신고 내역</strong>(스마트스토어=구매확정, 쿠팡=매출인식일)입니다. 홈택스는 <strong>대조표</strong>로만 씁니다.</li>
+        <li>③ 홈택스 자료가 비면 제공 시점 전(<strong>분기 다음 달 15일 제출 → 17일경 제공</strong>)일 수 있습니다. 자료가 없다고 매출이 0은 아니고, <strong>신고 의무는 판매자</strong>에게 있습니다.</li>
+      </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#three">1. 홈택스 화면에 있는 자료가 셋입니다</a></li>
-      <li><a href="#who">2. 누가 언제 내나 — 제출자·기준일·제공 시점</a></li>
-      <li><a href="#compare">3. 판매자센터와 무엇이 같고 다른가</a></li>
-      <li><a href="#dup">4. 중복이 생기는 5곳</a></li>
-      <li><a href="#smartstore">5. 스마트스토어 부가세신고 내역 읽는 법</a></li>
-      <li><a href="#coupang">6. 쿠팡 윙 부가세 신고내역 읽는 법</a></li>
-      <li><a href="#matrix">7. 결제수단별로 어느 자료에 잡히나</a></li>
-      <li><a href="#form">8. 홈택스 신고서 어느 칸에 넣나</a></li>
-      <li><a href="#example1">9. 12월 예시 ① — 판매자센터 신고액 8,404,000</a></li>
-      <li><a href="#example2">10. 12월 예시 ② — 홈택스 자료 7,810,000</a></li>
-      <li><a href="#example3">11. 12월 예시 ③ — 차이 594,000을 세 갈래로 닫기</a></li>
-      <li><a href="#double">12. 통째로 더하면 16,214,000 — 중복 금액 계산</a></li>
-      <li><a href="#missing">13. 홈택스에 자료가 안 보일 때</a></li>
-      <li><a href="#traps">14. 가장 많이 틀리는 7가지</a></li>
-      <li><a href="#checklist">15. 1월 25일 전 체크리스트와 대조표 3장</a></li>
-      <li><a href="#free">16. 오늘 10분 — 무료 도구와 유료 세팅</a></li>
-      <li><a href="#faq">17. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#three">1 자료 셋</a></li>
+      <li><a href="#who">2 제출자·시점</a></li>
+      <li><a href="#compare">3 기준일 비교</a></li>
+      <li><a href="#dup">4 중복 5곳</a></li>
+      <li><a href="#smartstore">5 스마트스토어</a></li>
+      <li><a href="#coupang">6 쿠팡 윙</a></li>
+      <li><a href="#matrix">7 결제수단</a></li>
+      <li><a href="#form">8 신고서 칸</a></li>
+      <li><a href="#example1">9 예시 ①</a></li>
+      <li><a href="#example2">10 예시 ②</a></li>
+      <li><a href="#example3">11 예시 ③</a></li>
+      <li><a href="#double">12 중복 계산</a></li>
+      <li><a href="#missing">13 자료 없음</a></li>
+      <li><a href="#traps">14 실수 7</a></li>
+      <li><a href="#checklist">15 체크리스트</a></li>
+      <li><a href="#free">오늘 10분</a></li>
+      <li><a href="#faq">FAQ</a></li>
     </ul>
 
     <h2 id="three">1. 홈택스 화면에 있는 자료가 셋입니다</h2>
-    <p>
-      홈택스에서 「신용카드 매출」을 열면 숫자가 한 줄로 나오지 않습니다. 화면은 크게 두 블록으로 나뉘고,
-      현금영수증은 아예 다른 메뉴에 있습니다. 셀러가 보는 “홈택스 카드 매출”은 대개 이 중
-      <b>신용카드·제로페이 매출자료</b>와 <b>판매(결제)대행 매출자료</b>를 합친 값인데, 이 둘은 <b>제출하는 사람도, 기준일도 다릅니다</b>.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>홈택스 자료</th><th>누가 제출하나</th><th>무엇이 들어가나</th><th>홈택스 메뉴</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>① 신용카드·제로페이 매출자료</b></td>
-            <td>카드사·제로페이 (직가맹)</td>
-            <td>매장 POS 카드, 카드사와 직접 가맹한 결제. <b>부가세 포함, 현금영수증 발행금액 제외</b></td>
-            <td rowspan="2">조회/발급 → 계산서·영수증·카드 → 신용카드 매출 → <b>신용카드·판매(결제)대행 매출자료 조회</b></td>
-          </tr>
-          <tr>
-            <td><b>② 판매(결제)대행 매출자료</b></td>
-            <td>통신판매중개업자·결제대행업체·전자금융업자<br><span class="small">예: 네이버파이낸셜, 쿠팡 주식회사</span></td>
-            <td>스마트스토어·쿠팡 등 오픈마켓과 PG 결제. 업체 상호별로 표시. <b>부가세 포함, 현금영수증 발행금액 제외</b></td>
-          </tr>
-          <tr>
-            <td><b>③ 현금영수증 매출</b></td>
-            <td>국세청 현금영수증 (가맹점)</td>
-            <td>사업자번호로 발급된 현금영수증 전부. 현금성 결제는 신청 여부와 무관하게 전송</td>
-            <td>계산서·영수증·카드 → 현금영수증(가맹점) → 가맹점 매출 조회 → <b>현금영수증 매출내역 조회</b></td>
-          </tr>
-        </tbody>
-      </table>
+    <p>홈택스 「신용카드 매출」은 ①신용카드·제로페이 매출자료와 ②판매(결제)대행 매출자료로 나뉘고, 현금영수증은 다른 메뉴에 있습니다. 제출자도 기준일도 다릅니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 홈택스 화면의 자료 셋 — 누가 내고 무엇이 들어가나</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:21%"><col style="width:20%"><col style="width:32%"><col style="width:27%"></colgroup>
+          <thead><tr><th>홈택스 자료</th><th>누가 제출하나</th><th>무엇이 들어가나</th><th>홈택스 메뉴</th></tr></thead>
+          <tbody>
+            <tr><td><b>① 신용카드·제로페이 매출자료</b></td><td>카드사·제로페이 (직가맹)</td><td>매장 POS 카드, 카드사와 직접 가맹한 결제. 부가세 포함, 현금영수증 발행금액 제외</td><td>조회/발급 → 계산서·영수증·카드 → 신용카드 매출 → 신용카드·판매(결제)대행 매출자료 조회</td></tr>
+            <tr><td><b>② 판매(결제)대행 매출자료</b></td><td>통신판매중개업자·결제대행업체·전자금융업자<br><span class="small">예: 네이버파이낸셜, 쿠팡 주식회사</span></td><td>스마트스토어·쿠팡 등 오픈마켓과 PG 결제. 업체 상호별로 표시. 부가세 포함, 현금영수증 발행금액 제외</td><td>같은 메뉴(신용카드·판매(결제)대행 매출자료 조회)에서 블록별로 조회</td></tr>
+            <tr><td><b>③ 현금영수증 매출</b></td><td>국세청 현금영수증 (가맹점)</td><td>사업자번호로 발급된 현금영수증 전부. 현금성 결제는 신청 여부와 무관하게 전송</td><td>계산서·영수증·카드 → 현금영수증(가맹점) → 가맹점 매출 조회 → 현금영수증 매출내역 조회</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="small">
-      위 경로는 국세청 「2026년 제1기 확정 부가가치세 신고안내 매뉴얼」의 문답(신용카드·현금영수증 매출금액 확인 방법)에 나오는 그대로입니다.
-      화면 위쪽의 「매출자료 총 합계」는 아래 두 블록(신용카드·제로페이 + 판매(결제)대행)을 합친 숫자이고, 현금영수증은 빠져 있습니다.
-      화면 구성·라벨은 개편될 수 있으니 조회 화면의 안내를 함께 확인하세요.
-    </p>
-    <div class="note">
-      <b>온라인 셀러의 카드 결제는 ①이 아니라 ②에 뜹니다</b>
-      스마트스토어·쿠팡에서 카드로 결제된 금액은 카드사가 아니라 <b>네이버파이낸셜·쿠팡 주식회사</b>가 판매대행 자료로 제출합니다.
-      그래서 「신용카드·제로페이 매출자료」가 0원이거나 매장 매출만 보여도 카드 판매가 없는 것이 아닙니다.
-      매장 POS 카드가 함께 있으면 ①에는 그 매장 카드만 잡히고, 플랫폼 카드는 ②에 따로 잡힙니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 조회 경로 출처·매출자료 총 합계</div>
+      <div class="note"><b>조회 경로 출처·매출자료 총 합계</b>위 경로는 국세청 「2026년 제1기 확정 부가가치세 신고안내 매뉴얼」의 문답(신용카드·현금영수증 매출금액 확인 방법)에 나오는 그대로입니다. 화면 위쪽의 「매출자료 총 합계」는 아래 두 블록(신용카드·제로페이 + 판매(결제)대행)을 합친 숫자이고, 현금영수증은 빠져 있습니다. 화면 구성·라벨은 개편될 수 있으니 조회 화면의 안내를 함께 확인하세요.</div>
     </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 온라인 셀러의 카드 결제는 ①이 아니라 ②에 뜹니다</div>
+      <div class="note"><b>온라인 셀러의 카드 결제는 ①이 아니라 ②에 뜹니다</b>스마트스토어·쿠팡에서 카드로 결제된 금액은 카드사가 아니라 <b>네이버파이낸셜·쿠팡 주식회사</b>가 판매대행 자료로 제출합니다. 그래서 「신용카드·제로페이 매출자료」가 0원이거나 매장 매출만 보여도 카드 판매가 없는 것이 아닙니다. 매장 POS 카드가 함께 있으면 ①에는 그 매장 카드만 잡히고, 플랫폼 카드는 ②에 따로 잡힙니다.</div>
+    </div>
+    <p>온라인 셀러의 카드 결제는 ①이 아니라 ②에 뜹니다 — 네이버파이낸셜·쿠팡 주식회사가 판매대행 자료로 제출하기 때문입니다. ①이 0원이어도 카드 판매가 없는 것이 아닙니다.</p>
 
     <h2 id="who">2. 누가 언제 내나 — 제출자·기준일·제공 시점</h2>
-    <p>
-      세 자료의 차이는 <b>누가 제출하느냐</b>에서 시작합니다. 부가가치세법 제75조는 판매를 대행·중개하거나 결제를 대행하는 사업자에게
-      관련 명세를 <b>매 분기 말일의 다음 달 15일까지</b> 국세청장에게 제출하도록 정하고 있습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>자료</th><th>제출자</th><th>근거</th><th>제출·제공 시점</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>판매(결제)대행</b></td>
-            <td>통신판매중개업자·결제대행업체·전자금융업자 등</td>
-            <td>부가가치세법 §75①</td>
-            <td>분기 말일 다음 달 <b>15일까지 제출</b> → 국세청 안내상 <b>17일경 제공</b><br>(1~3월 4월 17일경 · 4~6월 7월 17일경 · 7~9월 10월 17일경 · 10~12월 1월 17일경)</td>
-          </tr>
-          <tr>
-            <td><b>신용카드·제로페이</b></td>
-            <td>카드사·제로페이 사업자</td>
-            <td>카드사 제출 자료</td>
-            <td>분기 다음 달 <b>10일 이후</b> 조회 <span class="tag">2차 정리</span> · 월별로는 다음 달 중순 이후</td>
-          </tr>
-          <tr>
-            <td><b>현금영수증</b></td>
-            <td>국세청 현금영수증 (가맹점)</td>
-            <td>현금영수증 발급분</td>
-            <td>발급·전송 시점에 국세청 집계</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>부가가치세법 제75조는 판매를 대행·중개하거나 결제를 대행하는 사업자에게 관련 명세를 매 분기 말일의 다음 달 15일까지 제출하도록 정합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 누가 언제 내나 — 제출자·근거·제공 시점</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:15%"><col style="width:25%"><col style="width:17%"><col style="width:43%"></colgroup>
+          <thead><tr><th>자료</th><th>제출자</th><th>근거</th><th>제출·제공 시점</th></tr></thead>
+          <tbody>
+            <tr><td><b>판매(결제)대행</b></td><td>통신판매중개업자·결제대행업체·전자금융업자 등</td><td>부가가치세법 §75①</td><td>분기 말일 다음 달 15일까지 제출 → 국세청 안내상 17일경 제공 (1~3월 4월 17일경 · 4~6월 7월 17일경 · 7~9월 10월 17일경 · 10~12월 1월 17일경)</td></tr>
+            <tr><td><b>신용카드·제로페이</b></td><td>카드사·제로페이 사업자</td><td>카드사 제출 자료</td><td>분기 다음 달 10일 이후 조회 <span class="tag g">2차 정리</span> · 월별로는 다음 달 중순 이후</td></tr>
+            <tr><td><b>현금영수증</b></td><td>국세청 현금영수증 (가맹점)</td><td>현금영수증 발급분</td><td>발급·전송 시점에 국세청 집계</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      국세청 고시는 자료를 어떻게 적는지도 정합니다. <b>판매대행금액·결제대행금액은 부가가치세 세액을 포함</b>해 적고(고시 제16조③),
-      <b>취소거래를 포함</b>해 거래일이 속하는 달을 판매대행월·결제월로 구분합니다(제16조①).
-      그리고 같은 거래가 두 자료로 겹치지 않게 이렇게 정해 두었습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>고시 조문</th><th>내용</th><th>글에 미치는 영향</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>제18조①</td>
-            <td>판매대행·중개 사업자가 통신판매업자의 <b>결제를 대행하는 경우에는 판매대행자료만</b> 제출</td>
-            <td>판매대행자료와 결제대행자료에 같은 거래가 두 번 올라오지 않음</td>
-          </tr>
-          <tr>
-            <td>제4조③</td>
-            <td>판매대행자가 통신판매업자 <b>명의로 현금영수증을 발급한 경우</b> 그 건은 <b>판매대행자료 제출대상에서 제외</b></td>
-            <td>판매(결제)대행 매출자료에 “현금영수증 발행금액 제외”라고 붙는 이유</td>
-          </tr>
-          <tr>
-            <td>제16조①③</td>
-            <td>취소거래 포함, 거래월 기준, <b>부가가치세 세액 포함</b></td>
-            <td>홈택스 판매대행 자료 금액은 부가세 포함 금액 — 신고서 기타 칸에 넣을 때 ÷1.1</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>국세청 고시는 세액 포함(제16조③)·거래월 기준(제16조①)을 정하고, 같은 거래가 두 자료로 겹치지 않게 제18조①·제4조③을 두었습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 국세청 고시가 정한 자료 작성 방식</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:18%"><col style="width:46%"><col style="width:36%"></colgroup>
+          <thead><tr><th>고시 조문</th><th>내용</th><th>글에 미치는 영향</th></tr></thead>
+          <tbody>
+            <tr><td><b>제18조①</b></td><td>판매대행·중개 사업자가 통신판매업자의 결제를 대행하는 경우에는 판매대행자료만 제출</td><td>판매대행자료와 결제대행자료에 같은 거래가 두 번 올라오지 않음</td></tr>
+            <tr><td><b>제4조③</b></td><td>판매대행자가 통신판매업자 명의로 현금영수증을 발급한 경우 그 건은 판매대행자료 제출대상에서 제외</td><td>판매(결제)대행 매출자료에 “현금영수증 발행금액 제외”라고 붙는 이유</td></tr>
+            <tr><td><b>제16조①③</b></td><td>취소거래 포함, 거래월 기준, 부가가치세 세액 포함</td><td>홈택스 판매대행 자료 금액은 부가세 포함 금액 — 신고서 기타 칸에 넣을 때 ÷1.1</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="small">
-      자료 제공 시점은 해마다 조금씩 다를 수 있습니다. 2026년 1월(2025년 2기) 국세청 미리채움 일정은 현금영수증 1월 1일, 신용카드 매출 1월 14일,
-      판매·결제대행자료 1월 16일이었습니다. 2027년 1월 일정도 홈택스 안내를 확인하세요.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 자료 제공 시점은 해마다 조금씩 다릅니다</div>
+      <div class="note"><b>자료 제공 시점은 해마다 조금씩 다릅니다</b>2026년 1월(2025년 2기) 국세청 미리채움 일정은 현금영수증 1월 1일, 신용카드 매출 1월 14일, 판매·결제대행자료 1월 16일이었습니다. 2027년 1월 일정도 홈택스 안내를 확인하세요.</div>
+    </div>
 
     <h2 id="compare">3. 판매자센터와 무엇이 같고 다른가</h2>
-    <p>
-      판매자센터의 <b>부가세신고 내역</b>과 홈택스의 <b>판매(결제)대행 매출자료</b>는 같은 판매를 담지만
-      <b>자르는 날</b>이 다릅니다. 판매자센터는 주문이 끝난 날(구매확정·매출인식일)을, 홈택스 판매대행 자료는 고객이 결제한 달을 기준으로 합니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>스마트스토어 부가세신고 내역</th><th>쿠팡 윙 부가세 신고내역</th><th>홈택스 판매(결제)대행</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>기준일</b></td>
-            <td><b>세금신고기준일</b> = 구매확정·반품완료·교환완료일</td>
-            <td><b>매출인식일</b> = 구매확정일 또는 배송완료 + 7일</td>
-            <td><b>결제월</b> (거래일이 속하는 달)</td>
-          </tr>
-          <tr>
-            <td><b>금액 성격</b></td>
-            <td>부가세·수수료 모두 포함</td>
-            <td>부가세 포함 결제금액 · 판매−환불 별도 열</td>
-            <td>부가가치세 포함</td>
-          </tr>
-          <tr>
-            <td><b>현금영수증</b></td>
-            <td>현금영수증 칸에 포함</td>
-            <td>현금영수증 칸에 포함</td>
-            <td><b>제외</b> (현금영수증 매출 메뉴에 따로)</td>
-          </tr>
-          <tr>
-            <td><b>제공·조회</b></td>
-            <td>매월 1일~말일 구매확정 기준, 다음 달 3일 이내, PC만</td>
-            <td>정산 → 부가세 신고내역에서 기간·월별 조회</td>
-            <td>분기 다음 달 17일경</td>
-          </tr>
-          <tr>
-            <td><b>쓰는 자리</b></td>
-            <td colspan="2"><b>신고 기준</b> — 신고서에 넣을 금액</td>
-            <td><b>대조용</b> — 차이 원인 확인</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>판매자센터 부가세신고 내역과 홈택스 판매(결제)대행 매출자료는 자르는 날이 다릅니다. 판매자센터는 주문이 끝난 날(구매확정·매출인식일), 홈택스는 결제한 달이 기준입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 판매자센터 vs 홈택스 — 기준일·금액 성격·쓰는 자리</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:14%"><col style="width:27%"><col style="width:27%"><col style="width:32%"></colgroup>
+          <thead><tr><th>구분</th><th><span class="plat n">스마트스토어</span> 부가세신고 내역</th><th><span class="plat f">쿠팡</span> 윙 부가세 신고내역</th><th>홈택스 판매(결제)대행</th></tr></thead>
+          <tbody>
+            <tr><td><b>기준일</b></td><td><b>세금신고기준일</b> = 구매확정·반품완료·교환완료일</td><td><b>매출인식일</b> = 구매확정일 또는 배송완료 + 7일</td><td><b>결제월</b> (거래일이 속하는 달)</td></tr>
+            <tr><td><b>금액 성격</b></td><td>부가세·수수료 모두 포함</td><td>부가세 포함 결제금액 · 판매−환불 별도 열</td><td>부가가치세 포함</td></tr>
+            <tr><td><b>현금영수증</b></td><td>현금영수증 칸에 포함</td><td>현금영수증 칸에 포함</td><td><b>제외</b> (현금영수증 매출 메뉴에 따로)</td></tr>
+            <tr><td><b>제공·조회</b></td><td>매월 1일~말일 구매확정 기준, 다음 달 3일 이내, PC만</td><td>정산 → 부가세 신고내역에서 기간·월별 조회</td><td>분기 다음 달 17일경</td></tr>
+            <tr><td><b>쓰는 자리</b></td><td colspan="2"><b>신고 기준</b> — 신고서에 넣을 금액</td><td><b>대조용</b> — 차이 원인 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      스마트스토어 도움말은 부가세신고 내역을 <b>참고용 자료</b>라고 밝히면서, “부가세/수수료 모두 포함”되어 있으니
-      <b>수수료가 포함된 매출금액</b>으로 신고하고, 발행된 세금계산서는 <b>매입 세금계산서</b>로 쓰라고 안내합니다.
-      조회 기준을 결제일·정산예정일로 잡으면 금액이 달라지므로 <b>세금신고기준일</b>로 조회해야 합니다.
-    </p>
-    <p class="small">
-      쿠팡 윙 화면에도 “현금영수증 발행내역은 매출인식 기준으로 국세청 전송자료(결제기준)과는 다릅니다”라는 안내가 붙어 있습니다(화면을 인용한 2차 정리).
-      두 표를 같은 기준일로 맞추려고 하면 숫자가 틀어집니다. <b>각자의 기준일을 그대로 두고 차이를 설명</b>하는 것이 맞습니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 스마트스토어·쿠팡 안내 문구 그대로</div>
+      <div class="note"><b>스마트스토어·쿠팡 안내 문구 그대로</b>스마트스토어 도움말은 부가세신고 내역을 <b>참고용 자료</b>라고 밝히면서, “부가세/수수료 모두 포함”되어 있으니 <b>수수료가 포함된 매출금액</b>으로 신고하고, 발행된 세금계산서는 <b>매입 세금계산서</b>로 쓰라고 안내합니다. 조회 기준을 결제일·정산예정일로 잡으면 금액이 달라지므로 <b>세금신고기준일</b>로 조회해야 합니다. 쿠팡 윙 화면에는 “현금영수증 발행내역은 매출인식 기준으로 국세청 전송자료(결제기준)와는 다릅니다”라는 안내가 붙어 있습니다(화면을 인용한 2차 정리).</div>
+    </div>
+    <p>기준일을 억지로 맞추면 숫자가 틀어집니다. 각자의 기준일을 두고 차이를 설명하는 것이 맞습니다.</p>
 
     <h2 id="dup">4. 중복이 생기는 5곳</h2>
-    <p>
-      홈택스 자료를 잘못 읽는 가장 흔한 방식은 <b>같은 거래를 두 자료에서 각각 가져와 더하는 것</b>입니다.
-      자료의 성격을 모르면 “홈택스에도 있고 판매자센터에도 있으니 둘 다 적어야 하나?”라고 생각하기 쉬운데, 반대입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>중복 자리</th><th>왜 두 번이 되나</th><th>막는 법</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>① 판매(결제)대행 자료 + 판매자센터 신고액</b></td>
-            <td>스마트스토어·쿠팡의 카드·기타 결제가 판매대행 자료에 이미 들어 있음. 둘 다 합치면 판매가 2배</td>
-            <td>신고 기준은 판매자센터 하나. 홈택스는 차이를 볼 때만</td>
-          </tr>
-          <tr>
-            <td><b>② 홈택스 현금영수증 + 판매자센터 현금영수증 칸</b></td>
-            <td>현금성 결제는 현금영수증 신청 여부와 무관하게 국세청으로 전송됨</td>
-            <td>같은 거래이므로 비교만 하고 더하지 않음</td>
-          </tr>
-          <tr>
-            <td><b>③ 화면 맨 위 「매출자료 총 합계」 + 아래 블록별 금액</b></td>
-            <td>총 합계는 신용카드·제로페이와 판매(결제)대행을 합친 값</td>
-            <td>블록별로만 보고, 총 합계는 넣지 않음</td>
-          </tr>
-          <tr>
-            <td><b>④ 채널별 합계 + 판매대행 자료(업체별)</b></td>
-            <td>판매대행 자료에 네이버파이낸셜·쿠팡 주식회사가 상호별로 이미 나뉘어 있음</td>
-            <td>판매대행 자료는 <b>업체별로</b> 판매자센터 채널과 짝지어 대조</td>
-          </tr>
-          <tr>
-            <td><b>⑤ 기타‘로 넣은 배송비 변동·쿠폰을 카드·현금영수증으로 한 번 더</b></td>
-            <td>배송비 변동은 기타로 보이지만 증빙은 원결제수단(카드·현금)으로 발급됨</td>
-            <td>기타로 신고하면 원결제수단 칸에 <b>또 넣지 않음</b>. 나누려면 건별 정산내역에서 원결제수단 기준으로 한 번만</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>같은 거래를 두 자료에서 각각 가져와 더하는 것이 가장 흔한 실수입니다. “둘 다 적어야 하나?”라고 생각하기 쉬운데 반대입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 중복이 생기는 5곳 — 왜 두 번이 되나·막는 법</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:23%"><col style="width:37%"><col style="width:40%"></colgroup>
+          <thead><tr><th>중복 자리</th><th>왜 두 번이 되나</th><th>막는 법</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag r">①</span> <b>판매(결제)대행 자료 + 판매자센터 신고액</b></td><td>스마트스토어·쿠팡의 카드·기타 결제가 판매대행 자료에 이미 들어 있음. 둘 다 합치면 판매가 2배</td><td><b>신고 기준은 판매자센터 하나.</b> 홈택스는 차이를 볼 때만</td></tr>
+            <tr><td><span class="tag r">②</span> <b>홈택스 현금영수증 + 판매자센터 현금영수증 칸</b></td><td>현금성 결제는 현금영수증 신청 여부와 무관하게 국세청으로 전송됨</td><td>같은 거래이므로 <b>비교만 하고 더하지 않음</b></td></tr>
+            <tr><td><span class="tag r">③</span> <b>화면 맨 위 「매출자료 총 합계」 + 아래 블록별 금액</b></td><td>총 합계는 신용카드·제로페이와 판매(결제)대행을 합친 값</td><td><b>블록별로만 보고, 총 합계는 넣지 않음</b></td></tr>
+            <tr><td><span class="tag r">④</span> <b>채널별 합계 + 판매대행 자료(업체별)</b></td><td>판매대행 자료에 네이버파이낸셜·쿠팡 주식회사가 상호별로 이미 나뉘어 있음</td><td>판매대행 자료는 업체별로 판매자센터 채널과 <b>짝지어 대조</b></td></tr>
+            <tr><td><span class="tag r">⑤</span> <b>기타로 넣은 배송비 변동·쿠폰을 카드·현금영수증으로 한 번 더</b></td><td>배송비 변동은 기타로 보이지만 증빙은 원결제수단(카드·현금)으로 발급됨</td><td>기타로 신고하면 원결제수단 칸에 또 넣지 않음. 나누려면 건별 정산내역에서 <b>원결제수단 기준으로 한 번만</b></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="warn">
-      <b>“이중으로 잡히지 않도록”이라는 국세청 안내</b>
-      국세청은 신용카드 매출전표 등 발행금액 중 <b>세금계산서·계산서 발급 내역이 있는 경우</b> 해당 란에 따로 기재해
-      매출액이 이중으로 잡히지 않도록 하라고 안내합니다(국세청 「일반과세자 손택스 미리채움 신고안내」).
-      홈택스 안에도 같은 자리가 있으니, 화면에서 자동으로 불러온 금액도 <b>그대로 믿지 말고 무엇이 들어 있는지</b> 봐야 합니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> “이중으로 잡히지 않도록”이라는 국세청 안내</div>
+      <div class="warn"><b>“이중으로 잡히지 않도록”이라는 국세청 안내</b>국세청은 신용카드 매출전표 등 발행금액 중 세금계산서·계산서 발급 내역이 있는 경우 해당 란에 따로 기재해 <b>매출액이 이중으로 잡히지 않도록</b> 하라고 안내합니다(국세청 「일반과세자 손택스 미리채움 신고안내」). 홈택스 안에도 같은 자리가 있으니, 화면에서 자동으로 불러온 금액도 그대로 믿지 말고 <b>무엇이 들어 있는지</b> 봐야 합니다.</div>
     </div>
+    <p>국세청은 세금계산서·계산서 발급 내역이 있으면 해당 란에 따로 적어 이중 집계를 막으라고 안내합니다. 자동으로 불러온 금액도 그대로 믿지 말고 확인해야 합니다.</p>
 
     <h2 id="smartstore">5. 스마트스토어 부가세신고 내역 읽는 법</h2>
-    <p>
-      스마트스토어센터 <b>[정산관리 &gt; 부가세신고 내역]</b>에서 신고기간을 조회합니다. 이 메뉴는 <b>PC에서만</b> 보입니다(모바일·앱 미노출).
-      자료는 매월 1일~말일의 <b>구매확정 기준</b>으로 만들어지고, <b>기준 다음 달 3일 이내</b>에 올라옵니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>스마트스토어 칸</th><th>들어 있는 것</th><th>홈택스 신고서 칸</th></tr></thead>
-        <tbody>
-          <tr><td><b>신용카드 매출전표</b></td><td>신용카드 결제(신용카드 일반, 카드 간편결제)</td><td>신용카드·현금영수증 발행분</td></tr>
-          <tr><td><b>현금영수증</b></td><td>무통장입금·실시간 계좌이체·계좌 간편결제 + Npay 머니</td><td>신용카드·현금영수증 발행분(현금영수증)</td></tr>
-          <tr><td><b>기타</b></td><td>휴대폰 결제 · Npay 포인트 · <b>네이버 할인지원금</b> · 부분취소·반품 <b>배송비 변동</b> · <b>스토어 장바구니 쿠폰</b></td><td>기타(정규영수증 외) 매출분</td></tr>
-          <tr><td><b>면세</b></td><td>면세 상품. 개인판매자·간이과세자는 전부 면세로 표시</td><td>면세 수입금액</td></tr>
-        </tbody>
-      </table>
+    <p>스마트스토어센터 <b>[정산관리 &gt; 부가세신고 내역]</b>에서 조회합니다. PC만(모바일·앱 미노출), 매월 1일~말일 구매확정 기준, 다음 달 3일 이내입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 스마트스토어 부가세신고 내역의 칸 — 어디로 옮기나</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:15%"><col style="width:48%"><col style="width:37%"></colgroup>
+          <thead><tr><th>스마트스토어 칸</th><th>들어 있는 것</th><th>홈택스 신고서 칸</th></tr></thead>
+          <tbody>
+            <tr><td><b>신용카드 매출전표</b></td><td>신용카드 결제(신용카드 일반, 카드 간편결제)</td><td>신용카드·현금영수증 발행분</td></tr>
+            <tr><td><b>현금영수증</b></td><td>무통장입금·실시간 계좌이체·계좌 간편결제 + Npay 머니</td><td>신용카드·현금영수증 발행분(현금영수증)</td></tr>
+            <tr><td><b>기타</b></td><td>휴대폰 결제 · Npay 포인트 · 네이버 할인지원금 · 부분취소·반품 배송비 변동 · 스토어 장바구니 쿠폰</td><td>기타(정규영수증 외) 매출분</td></tr>
+            <tr><td><b>면세</b></td><td>면세 상품. 개인판매자·간이과세자는 전부 면세로 표시</td><td>면세 수입금액</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      기타 칸은 그대로 쓰면 안 됩니다. <b>스토어 장바구니 할인쿠폰</b>이 들어 있으면
-      <b>[정산관리 &gt; 항목별 정산 내역 &gt; 혜택 정산]</b>에서 조회기간을 <b>세금신고기준일</b>로 고르고(최대 3개월)
-      <b>스토어할인 금액을 확인해 기타 매출에서 차감</b>한 뒤 신고합니다.
-      조회 기간이 3개월이라 반기 조회는 두 번에 나눠 봐야 합니다.
-    </p>
-    <div class="note">
-      <b>배송비 변동은 기타로 보이지만 증빙은 원결제수단</b>
-      2026-06-24까지 발생 건은 [항목별 정산 내역 &gt; 일별공제/환급], 2026-06-25 이후 발생 건은 [정산 내역 &gt; 건별 정산내역]의
-      <b>주문후 변동금액</b>에서 봅니다. 기타로 신고하고 싶지 않으면 건별 정산내역에서 원결제수단을 확인해 카드·현금으로 나눠 신고합니다.
-      어느 쪽이든 <b>한 번만</b> 넣습니다.
+    <p>기타 칸에 스토어 장바구니 할인쿠폰이 있으면 <b>[정산관리 &gt; 항목별 정산 내역 &gt; 혜택 정산]</b>에서 세금신고기준일로(최대 3개월) 스토어할인을 확인해 차감합니다. 반기 조회는 두 번에 나눠 봅니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 배송비 변동은 기타로 보이지만 증빙은 원결제수단</div>
+      <div class="note"><b>배송비 변동은 기타로 보이지만 증빙은 원결제수단</b>2026-06-24까지 발생 건은 [항목별 정산 내역 &gt; 일별공제/환급], 2026-06-25 이후 발생 건은 [정산 내역 &gt; 건별 정산내역]의 주문후 변동금액에서 봅니다. 기타로 신고하고 싶지 않으면 건별 정산내역에서 원결제수단을 확인해 카드·현금으로 나눠 신고합니다. 어느 쪽이든 <b>한 번만</b> 넣습니다.</div>
     </div>
+    <p>배송비 변동은 기타로 보이지만 증빙은 원결제수단으로 발급됩니다. 시점별 조회 경로와 한 번만 넣는 원칙은 시각자료 13에 정리했습니다.</p>
 
     <h2 id="coupang">6. 쿠팡 윙 부가세 신고내역 읽는 법</h2>
-    <p>
-      쿠팡 윙은 <b>[정산 &gt; 부가세 신고내역]</b>에서 기간을 잡아 조회합니다. 기준은 <b>매출인식일</b> —
-      구매확정일 또는 배송완료 후 7일 중 먼저 오는 날입니다(쿠팡 Open API 「매출내역 조회」 문서의 `recognitionDate`).
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>쿠팡 윙 자료</th><th>내용</th><th>주의</th></tr></thead>
-        <tbody>
-          <tr><td><b>결제수단 구분</b></td><td>신용카드 매출전표 · 현금영수증 · 기타(휴대폰·캐시·쿠폰 등)</td><td>홈택스 신고서의 같은 칸으로 옮김</td></tr>
-          <tr><td><b>판매·환불 열</b></td><td>결제수단별 판매금액과 환불금액이 별도 열</td><td><b>판매 − 환불 = 순액</b>으로 봄</td></tr>
-          <tr><td><b>매출금액</b></td><td>매출금액 = 판매액 − 쿠팡지원할인 <span class="tag">API 정의</span></td><td>정산금액 = 매출금액 − (서비스이용료 + 이용 부가세)</td></tr>
-          <tr><td><b>현금영수증 안내</b></td><td>매출인식 기준이라 국세청 전송자료(결제기준)와 다름</td><td>차이는 기간 경계로 설명</td></tr>
-        </tbody>
-      </table>
+    <p>쿠팡 윙은 <b>[정산 &gt; 부가세 신고내역]</b>에서 조회합니다. 기준은 매출인식일 — 구매확정일 또는 배송완료 후 7일 중 먼저 오는 날입니다(쿠팡 Open API <code>recognitionDate</code>).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 쿠팡 윙 부가세 신고내역 — 자료별 내용과 주의</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:42%"><col style="width:38%"></colgroup>
+          <thead><tr><th>쿠팡 윙 자료<br><span class="small">기준일: 매출인식일 <code>recognitionDate</code> = 구매확정일 또는 배송완료 후 7일 중 먼저 오는 날</span></th><th>내용</th><th>주의</th></tr></thead>
+          <tbody>
+            <tr><td><b>결제수단 구분</b></td><td>신용카드 매출전표 · 현금영수증 · 기타(휴대폰·캐시·쿠폰 등)</td><td>홈택스 신고서의 같은 칸으로 옮김</td></tr>
+            <tr><td><b>판매·환불 열</b></td><td>결제수단별 판매금액과 환불금액이 별도 열</td><td>판매 − 환불 = 순액으로 봄</td></tr>
+            <tr><td><b>매출금액</b></td><td>매출금액 = 판매액 − 쿠팡지원할인 (API 정의)</td><td>정산금액 = 매출금액 − (서비스이용료 + 이용 부가세)</td></tr>
+            <tr><td><b>현금영수증 안내</b></td><td>매출인식 기준이라 국세청 전송자료(결제기준)와 다름</td><td>차이는 기간 경계로 설명</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      윙의 부가세 신고내역과 통장 정산금은 애초에 다른 숫자입니다. 정산은 주 단위 70% 지급·30% 유보, 판매수수료·판매자서비스이용료 차감 뒤에 이뤄지고,
-      매출은 차감 전 결제금액입니다. 정산 구조와 차이 4가지는
-      <a href="/guides/coupang-vat-sales-vs-settlement.html" data-goatcounter-click="guide-openmarket-hometax/coupang-vat" data-goatcounter-title="쿠팡 부가세 신고·수수료 세금계산서 대조 — 윙 매출자료와 정산금 차이 4가지">쿠팡 부가세 대조 4가지</a>에 정리해 두었습니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 윙 부가세 신고내역과 통장 정산금은 애초에 다른 숫자입니다</div>
+      <div class="note"><b>윙 부가세 신고내역과 통장 정산금은 애초에 다른 숫자입니다</b>정산은 주 단위 70% 지급·30% 유보, 판매수수료·판매자서비스이용료 차감 뒤에 이뤄지고, 매출은 차감 전 결제금액입니다. 정산 구조와 차이 4가지는 <a href="/guides/coupang-vat-sales-vs-settlement.html" data-goatcounter-click="guide-openmarket-hometax/coupang-vat" data-goatcounter-title="쿠팡 부가세 신고·수수료 세금계산서 대조 — 윙 매출자료와 정산금 차이 4가지">쿠팡 부가세 대조 4가지</a>에 정리해 두었습니다.</div>
+    </div>
+    <p>윙 부가세 신고내역과 통장 정산금은 애초에 다른 숫자입니다. 매출은 차감 전 결제금액, 정산은 주 단위 70% 지급·30% 유보 뒤 금액입니다.</p>
 
     <h2 id="matrix">7. 결제수단별로 어느 자료에 잡히나</h2>
-    <p>
-      결제수단마다 <b>어느 자료에, 어떤 이름으로</b> 잡히는지가 다릅니다. 아래 표가 이 글의 지도입니다.
-      “스마트”는 스마트스토어 부가세신고 내역, “쿠팡”은 윙 부가세 신고내역, “홈택스”는 홈택스의 세 자료를 뜻합니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>결제수단</th><th>스마트스토어</th><th>쿠팡</th><th>홈택스</th></tr></thead>
-        <tbody>
-          <tr><td><b>신용·체크카드</b> (일반·간편결제)</td><td>신용카드 매출전표</td><td>신용카드 매출전표</td><td>판매(결제)대행 · 신용카드</td></tr>
-          <tr><td><b>무통장·계좌이체·Npay 머니</b></td><td>현금영수증</td><td>현금영수증</td><td>현금영수증 매출</td></tr>
-          <tr><td><b>휴대폰 결제</b></td><td>기타</td><td>기타</td><td>판매대행 · 기타 결제수단 <span class="tag">2차</span></td></tr>
-          <tr><td><b>Npay 포인트</b></td><td>기타</td><td>기타</td><td>판매대행 · 기타 결제수단 <span class="tag">2차</span></td></tr>
-          <tr><td><b>네이버 할인지원금</b></td><td>기타</td><td>—</td><td><b>판매대행 자료에 없을 수 있음</b></td></tr>
-          <tr><td><b>부분취소·반품 배송비 변동</b></td><td>기타</td><td>—</td><td>기타 또는 원결제수단(카드·현금) 중 한 곳</td></tr>
-          <tr><td><b>스토어 장바구니 쿠폰</b></td><td>기타 → 혜택 정산 스토어할인 차감</td><td>—</td><td>차감 후 기타로</td></tr>
-          <tr><td><b>쿠팡 지원할인</b></td><td>—</td><td>매출금액 = 판매액 − 쿠팡지원할인</td><td>화면값 그대로 <span class="tag">확인할 자리</span></td></tr>
-        </tbody>
-      </table>
+    <p>결제수단마다 어느 자료에, 어떤 이름으로 잡히는지가 다릅니다. 아래 표가 이 글의 지도입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 결제수단별로 어느 자료에 잡히나 — 스마트스토어·쿠팡·홈택스</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:25%"><col style="width:22%"><col style="width:22%"><col style="width:31%"></colgroup>
+          <thead><tr><th>결제수단</th><th>스마트스토어</th><th>쿠팡</th><th>홈택스</th></tr></thead>
+          <tbody>
+            <tr><td><b>신용·체크카드</b> (일반·간편결제)</td><td>신용카드 매출전표</td><td>신용카드 매출전표</td><td>판매(결제)대행 · 신용카드</td></tr>
+            <tr><td><b>무통장·계좌이체·Npay 머니</b></td><td>현금영수증</td><td>현금영수증</td><td>현금영수증 매출</td></tr>
+            <tr><td><b>휴대폰 결제</b></td><td>기타</td><td>기타</td><td>판매대행 · 기타 결제수단 <span class="tag">2차</span></td></tr>
+            <tr><td><b>Npay 포인트</b></td><td>기타</td><td>기타</td><td>판매대행 · 기타 결제수단 <span class="tag">2차</span></td></tr>
+            <tr><td><b>네이버 할인지원금</b></td><td>기타</td><td>—</td><td><b>판매대행 자료에 없을 수 있음</b></td></tr>
+            <tr><td><b>부분취소·반품 배송비 변동</b></td><td>기타</td><td>—</td><td>기타 또는 원결제수단(카드·현금) 중 한 곳</td></tr>
+            <tr><td><b>스토어 장바구니 쿠폰</b></td><td>기타 → 혜택 정산 스토어할인 차감</td><td>—</td><td>차감 후 기타로</td></tr>
+            <tr><td><b>쿠팡 지원할인</b></td><td>—</td><td>매출금액 = 판매액 − 쿠팡지원할인</td><td>화면값 그대로 <span class="tag">확인할 자리</span></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      <b>왜 현금영수증만 따로 보나.</b> 스마트스토어는 “현금성 결제 건은 <b>현금영수증 신청 여부와 상관없이 국세청으로 전송</b>”된다고 안내합니다.
-      즉 판매자센터의 현금영수증 칸은 국세청 현금영수증 매출에 이미 잡히는(또는 잡힐) 금액입니다.
-      그리고 고시 제4조③이 판매대행자가 판매자 명의로 발급한 현금영수증을 판매대행자료에서 빼기 때문에,
-      판매(결제)대행 매출자료 화면에는 “현금영수증 발행금액 제외”라고 적혀 있습니다.
-      그래서 홈택스에서 <b>판매대행 자료와 현금영수증 매출을 합치면</b> 판매자센터의 카드+기타+현금영수증에 가까워집니다.
-    </p>
-    <p class="small">
-      홈택스 판매(결제)대행 매출자료는 2026년 1월 이후 신용카드와 기타 결제수단을 나눠 보여 주기 시작했습니다(세무대리인 조회 화면 기준 업체 공지).
-      사업자 본인 화면에서는 구분이 안 보일 수 있으니, 그때는 <b>업체별 합계</b>로만 판매자센터와 맞춰 봅니다.
-    </p>
+    <p>현금영수증 칸은 이미 국세청 현금영수증 매출에 잡히는 금액입니다. 고시 제4조③이 판매대행자료에서 현금영수증 발급분을 빼기 때문에 “현금영수증 발행금액 제외”가 붙습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 왜 현금영수증만 따로 보나 — 고시 제4조③</div>
+      <div class="note"><b>왜 현금영수증만 따로 보나 — 고시 제4조③</b>스마트스토어는 “현금성 결제 건은 현금영수증 신청 여부와 상관없이 국세청으로 전송”된다고 안내합니다. 판매자센터의 현금영수증 칸은 국세청 현금영수증 매출에 이미 잡히는(또는 잡힐) 금액입니다. 고시 제4조③이 판매대행자가 판매자 명의로 발급한 현금영수증을 판매대행자료에서 빼기 때문에 판매(결제)대행 매출자료 화면에 “현금영수증 발행금액 제외”라고 적혀 있습니다. 판매대행 자료와 현금영수증 매출을 합치면 판매자센터의 카드+기타+현금영수증에 가까워집니다.</div>
+    </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 2026년 1월 이후 판매대행 자료의 결제수단 구분</div>
+      <div class="note"><b>2026년 1월 이후 판매대행 자료의 결제수단 구분</b>홈택스 판매(결제)대행 매출자료는 2026년 1월 이후 신용카드와 기타 결제수단을 나눠 보여 주기 시작했습니다(세무대리인 조회 화면 기준 업체 공지). 사업자 본인 화면에서는 구분이 안 보일 수 있으니, 그때는 업체별 합계로만 판매자센터와 맞춰 봅니다.</div>
+    </div>
+    <p>2026년 1월 이후 판매대행 자료는 신용카드와 기타 결제수단을 나눠 보여 줍니다. 본인 화면에 안 보이면 업체별 합계로 맞춰 봅니다.</p>
 
     <h2 id="form">8. 홈택스 신고서 어느 칸에 넣나</h2>
-    <p>
-      일반과세자 부가가치세 신고서의 「과세표준 및 매출세액」에서 <b>과세 매출을 적는 칸은 네 개</b>입니다.
-      세금계산서 발급분 · 매입자발행세금계산서 · <b>신용카드·현금영수증 발행분</b> · <b>기타(정규영수증 외) 매출분</b>.
-      이 글에서 다루는 오픈마켓 매출은 뒤의 두 칸에 들어갑니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>판매자센터 항목</th><th>금액 성격</th><th>신고서 칸</th><th>넣는 값</th></tr></thead>
-        <tbody>
-          <tr><td>신용카드 매출전표</td><td>부가세 포함</td><td>신용카드·현금영수증 발행분</td><td><b>부가세 포함 금액 그대로</b></td></tr>
-          <tr><td>현금영수증</td><td>부가세 포함</td><td>신용카드·현금영수증 발행분</td><td><b>부가세 포함 금액 그대로</b></td></tr>
-          <tr><td>기타(쿠폰 차감 후)</td><td>부가세 포함</td><td>기타(정규영수증 외) 매출분</td><td><b>공급가액 = 금액 ÷ 1.1</b></td></tr>
-        </tbody>
-      </table>
+    <p>일반과세자 부가가치세 신고서 「과세표준 및 매출세액」의 과세 매출 칸은 네 개입니다. 오픈마켓 매출은 신용카드·현금영수증 발행분과 기타(정규영수증 외) 매출분, 뒤의 두 칸에 들어갑니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 판매자센터 항목 → 신고서 칸 → 넣는 값</div>
+      <p class="small" style="margin:-4px 0 10px">신고서 「과세표준 및 매출세액」 과세 매출 네 칸: 세금계산서 발급분 · 매입자발행세금계산서 · 신용카드·현금영수증 발행분 · 기타(정규영수증 외) 매출분</p>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:23%"><col style="width:16%"><col style="width:30%"><col style="width:31%"></colgroup>
+          <thead><tr><th>판매자센터 항목</th><th>금액 성격</th><th>신고서 칸</th><th>넣는 값</th></tr></thead>
+          <tbody>
+            <tr><td>신용카드 매출전표</td><td>부가세 포함</td><td>신용카드·현금영수증 발행분</td><td><b>부가세 포함 금액 그대로</b></td></tr>
+            <tr><td>현금영수증</td><td>부가세 포함</td><td>신용카드·현금영수증 발행분</td><td><b>부가세 포함 금액 그대로</b></td></tr>
+            <tr><td>기타(쿠폰 차감 후)</td><td>부가세 포함</td><td>기타(정규영수증 외) 매출분</td><td><b>공급가액 = 금액 ÷ 1.1</b></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      국세청 신고서 작성요령은 (3) 신용카드매출전표 등 발행분과 (4) 세금계산서 발급의무가 없는 부분 등 그 밖의 매출을 나눠 적도록 합니다.
-      홈택스 화면에서 카드·현금영수증 칸은 <b>부가세가 포함된 결제 금액</b>을 넣으면 공급가액과 세액을 자동으로 나누고,
-      기타 칸은 <b>공급가액</b>을 직접 넣어야 세액(10%)이 붙습니다. 이 차이를 모르면 세액이 10% 어긋납니다.
-    </p>
-    <p class="small">
-      ※ 신고서에 적힌 각 칸의 합계는 아래 <b>과세표준명세</b>의 업종별 합계와 같아야 합니다. 홈택스는 매출세액을 먼저 쓰면
-      과세표준명세를 반드시 작성하라고 안내하며, 신고서 합계와 명세 합계가 다르면 “과세표준 금액 오류”가 납니다.
-      간이과세자는 공급대가로 적습니다.
-    </p>
+    <p>작성요령은 (3) 신용카드매출전표 등 발행분과 (4) 그 밖의 매출을 나눠 적습니다. 카드·현금영수증 칸은 부가세 포함 금액, 기타 칸은 공급가액(세액 10%)을 직접 넣습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 과세표준명세 합계와 같아야 합니다</div>
+      <div class="note"><b>과세표준명세 합계와 같아야 합니다</b>신고서에 적힌 각 칸의 합계는 과세표준명세의 업종별 합계와 같아야 합니다. 홈택스는 매출세액을 먼저 쓰면 과세표준명세를 반드시 작성하라고 안내하며, 신고서 합계와 명세 합계가 다르면 “과세표준 금액 오류”가 납니다. 간이과세자는 공급대가로 적습니다.</div>
+    </div>
+    <p>각 칸 합계는 과세표준명세의 업종별 합계와 같아야 합니다. 다르면 “과세표준 금액 오류”가 납니다. 간이과세자는 공급대가로 적습니다.</p>
 
     <h2 id="example1">9. 12월 예시 ① — 판매자센터 신고액 8,404,000</h2>
-    <p>
-      이제 숫자로 닫아 봅니다. 가정은 <b>일반과세자, 과세 상품만, 2026년 12월 귀속(2026년 2기 확정신고)</b>,
-      채널은 <b>스마트스토어 + 쿠팡(마켓플레이스, 판매자배송)</b>, 매장에서 받은 <b>직거래 카드</b>가 조금 있는 셀러입니다.
-      금액은 전부 가상입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>12월 판매자센터 자료</th><th class="num">스마트스토어</th><th class="num">쿠팡</th><th class="num">계</th></tr></thead>
-        <tbody>
-          <tr><td>신용카드 매출전표</td><td class="num">3,300,000</td><td class="num">2,200,000</td><td class="num"><b>5,500,000</b></td></tr>
-          <tr><td>현금영수증</td><td class="num">1,100,000</td><td class="num">550,000</td><td class="num"><b>1,650,000</b></td></tr>
-          <tr><td>기타</td><td class="num">550,000</td><td class="num">330,000</td><td class="num">880,000</td></tr>
-          <tr><td><b>부가세신고 내역 합계</b></td><td class="num"><b>4,950,000</b></td><td class="num"><b>3,080,000</b></td><td class="num"><b>8,030,000</b></td></tr>
-          <tr><td>− 스토어 장바구니 쿠폰 차감</td><td class="num">−176,000</td><td class="num">—</td><td class="num">−176,000</td></tr>
-          <tr><td><b>기타(조정 후)</b></td><td class="num"><b>374,000</b></td><td class="num"><b>330,000</b></td><td class="num"><b>704,000</b></td></tr>
-          <tr><td><b>신고 매출</b></td><td class="num"><b>4,774,000</b></td><td class="num"><b>3,080,000</b></td><td class="num"><b>7,854,000</b></td></tr>
-        </tbody>
-      </table>
+    <p>이제 숫자로 닫아 봅니다. 일반과세자, 과세 상품만, 2026년 12월 귀속(2026년 2기 확정신고), 스마트스토어+쿠팡(판매자배송), 매장 직거래 카드가 있는 셀러. 전부 가상입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 12월 판매자센터 자료 — 스마트스토어·쿠팡·계</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:37%"><col style="width:21%"><col style="width:21%"><col style="width:21%"></colgroup>
+          <thead><tr><th>12월 판매자센터 자료</th><th class="num">스마트스토어</th><th class="num">쿠팡</th><th class="num">계</th></tr></thead>
+          <tbody>
+            <tr><td>신용카드 매출전표</td><td class="num">3,300,000</td><td class="num">2,200,000</td><td class="num"><b>5,500,000</b></td></tr>
+            <tr><td>현금영수증</td><td class="num">1,100,000</td><td class="num">550,000</td><td class="num"><b>1,650,000</b></td></tr>
+            <tr><td>기타</td><td class="num">550,000</td><td class="num">330,000</td><td class="num"><b>880,000</b></td></tr>
+            <tr><td><b>부가세신고 내역 합계</b></td><td class="num"><b>4,950,000</b></td><td class="num"><b>3,080,000</b></td><td class="num"><b>8,030,000</b></td></tr>
+            <tr><td>− 스토어 장바구니 쿠폰 차감</td><td class="num">−176,000</td><td class="num">—</td><td class="num">−176,000</td></tr>
+            <tr><td><b>기타(조정 후)</b></td><td class="num"><b>374,000</b></td><td class="num"><b>330,000</b></td><td class="num"><b>704,000</b></td></tr>
+            <tr><td><b>신고 매출</b></td><td class="num"><b>4,774,000</b></td><td class="num"><b>3,080,000</b></td><td class="num"><b>7,854,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">가상 값</p>
     </div>
-    <p class="small">
-      스마트스토어 기타 550,000의 속내: 휴대폰 결제 110,000 + Npay 포인트 55,000 + <b>네이버 할인지원금 165,000</b> + 배송비 변동 44,000 + <b>스토어 장바구니 쿠폰 176,000</b>.
-      여기서 스토어 쿠폰 176,000을 빼면 374,000입니다. 쿠팡 기타 330,000은 휴대폰·캐시·쿠폰 등입니다.
-    </p>
-    <p>
-      여기에 매장 <b>직거래 카드 550,000</b>(12월 결제분, 결제일 = 매출)을 더하면 신고 기준 합계가 됩니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>신고 기준(12월)</th><th class="num">금액</th><th>공급가액</th><th class="num">매출세액</th></tr></thead>
-        <tbody>
-          <tr><td>신용카드(플랫폼)</td><td class="num">5,500,000</td><td>5,000,000</td><td class="num">500,000</td></tr>
-          <tr><td>현금영수증</td><td class="num">1,650,000</td><td>1,500,000</td><td class="num">150,000</td></tr>
-          <tr><td>기타(조정 후)</td><td class="num">704,000</td><td>640,000</td><td class="num">64,000</td></tr>
-          <tr><td>직거래 카드</td><td class="num">550,000</td><td>500,000</td><td class="num">50,000</td></tr>
-          <tr><td><b>합계</b></td><td class="num"><b>8,404,000</b></td><td><b>7,640,000</b></td><td class="num"><b>764,000</b></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 스마트스토어 기타 550,000의 속내</div>
+      <div class="note"><b>스마트스토어 기타 550,000의 속내</b>휴대폰 결제 110,000 + Npay 포인트 55,000 + 네이버 할인지원금 165,000 + 배송비 변동 44,000 + 스토어 장바구니 쿠폰 176,000. 여기서 스토어 쿠폰 176,000을 빼면 374,000입니다. 쿠팡 기타 330,000은 휴대폰·캐시·쿠폰 등입니다.</div>
     </div>
-    <p class="small">
-      모두 부가세 포함 금액이므로 공급가액은 ÷1.1, 매출세액은 ÷11입니다(8,404,000 ÷ 11 = 764,000).
-      신고서에는 <b>(3) 신용카드·현금영수증 발행분 7,700,000</b>(= 카드 5,500,000 + 현금 1,650,000 + 직거래 카드 550,000)과
-      <b>(4) 기타 640,000</b>으로 나눠 들어갑니다. 7,700,000 ÷ 11 = 700,000, 640,000 × 10% = 64,000.
-    </p>
+    <p>스토어 쿠폰 176,000원을 기타에서 빼면 스마트스토어 신고 매출은 4,774,000원, 합계는 7,854,000원입니다. 매장 직거래 카드 550,000원(12월 결제분, 결제일=매출)을 더하면 신고 기준이 됩니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 신고 기준(12월) — 금액·공급가액·매출세액</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:34%"><col style="width:22%"><col style="width:22%"><col style="width:22%"></colgroup>
+          <thead><tr><th>신고 기준(12월)</th><th class="num">금액</th><th class="num">공급가액</th><th class="num">매출세액</th></tr></thead>
+          <tbody>
+            <tr><td>신용카드(플랫폼)</td><td class="num">5,500,000</td><td class="num">5,000,000</td><td class="num">500,000</td></tr>
+            <tr><td>현금영수증</td><td class="num">1,650,000</td><td class="num">1,500,000</td><td class="num">150,000</td></tr>
+            <tr><td>기타(조정 후)</td><td class="num">704,000</td><td class="num">640,000</td><td class="num">64,000</td></tr>
+            <tr><td>직거래 카드</td><td class="num">550,000</td><td class="num">500,000</td><td class="num">50,000</td></tr>
+            <tr><td><b>합계</b></td><td class="num"><b>8,404,000</b></td><td class="num"><b>7,640,000</b></td><td class="num"><b>764,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">가상 값</p>
+    </div>
+    <p>모두 부가세 포함 금액이라 공급가액은 ÷1.1, 매출세액은 ÷11입니다. 신고서에는 (3) 신용카드·현금영수증 발행분 7,700,000원과 (4) 기타 640,000원으로 나눠 들어갑니다.</p>
 
     <h2 id="example2">10. 12월 예시 ② — 홈택스 자료 7,810,000</h2>
-    <p>
-      같은 12월에 홈택스에서 내려받은 자료입니다. <b>결제월 기준</b>이고, 판매(결제)대행 자료에는 <b>현금영수증이 빠져</b> 있습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>홈택스 12월 자료</th><th class="num">신용카드</th><th class="num">기타</th><th class="num">합계</th></tr></thead>
-        <tbody>
-          <tr><td><b>신용카드·제로페이 매출자료</b> (매장 직거래)</td><td class="num">550,000</td><td class="num">—</td><td class="num"><b>550,000</b></td></tr>
-          <tr><td>판매(결제)대행 · <b>네이버파이낸셜</b></td><td class="num">3,190,000</td><td class="num">187,000</td><td class="num">3,377,000</td></tr>
-          <tr><td>판매(결제)대행 · <b>쿠팡 주식회사</b></td><td class="num">2,090,000</td><td class="num">253,000</td><td class="num">2,343,000</td></tr>
-          <tr><td><b>판매(결제)대행 합계</b></td><td class="num"><b>5,280,000</b></td><td class="num"><b>440,000</b></td><td class="num"><b>5,720,000</b></td></tr>
-          <tr><td><b>현금영수증 매출</b> (국세청 가맹점)</td><td class="num">—</td><td class="num">—</td><td class="num"><b>1,540,000</b></td></tr>
-          <tr><td><b>홈택스 자료 합계</b></td><td class="num"></td><td class="num"></td><td class="num"><b>7,810,000</b></td></tr>
-        </tbody>
-      </table>
+    <p>같은 12월에 홈택스에서 내려받은 자료입니다. 결제월 기준이고, 판매(결제)대행 자료에는 현금영수증이 빠져 있습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> 홈택스 12월 자료 — 신용카드·기타·합계</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:40%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup>
+          <thead><tr><th>홈택스 12월 자료</th><th class="num">신용카드</th><th class="num">기타</th><th class="num">합계</th></tr></thead>
+          <tbody>
+            <tr><td><b>신용카드·제로페이 매출자료</b> (매장 직거래)</td><td class="num">550,000</td><td class="num">—</td><td class="num"><b>550,000</b></td></tr>
+            <tr><td>판매(결제)대행 · <b>네이버파이낸셜</b></td><td class="num">3,190,000</td><td class="num">187,000</td><td class="num">3,377,000</td></tr>
+            <tr><td>판매(결제)대행 · <b>쿠팡 주식회사</b></td><td class="num">2,090,000</td><td class="num">253,000</td><td class="num">2,343,000</td></tr>
+            <tr><td><b>판매(결제)대행 합계</b></td><td class="num"><b>5,280,000</b></td><td class="num"><b>440,000</b></td><td class="num"><b>5,720,000</b></td></tr>
+            <tr><td><b>현금영수증 매출</b> (국세청 가맹점)</td><td class="num">—</td><td class="num">—</td><td class="num"><b>1,540,000</b></td></tr>
+            <tr><td><b>홈택스 자료 합계</b></td><td class="num"></td><td class="num"></td><td class="num"><b>7,810,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">가상 값</p>
     </div>
-    <p>
-      화면 맨 위의 「매출자료 총 합계」는 550,000 + 5,720,000 = <b>6,270,000</b>입니다. 현금영수증 1,540,000은 다른 메뉴에 있어 이 합계에 들어가지 않습니다.
-      신용카드·제로페이가 550,000으로 작은 것은 <b>온라인 카드 결제가 판매대행 자료 쪽에 잡히기 때문</b>입니다.
-    </p>
+    <p>「매출자료 총 합계」 6,270,000원에는 현금영수증 1,540,000원이 빠져 있습니다. 신용카드·제로페이 550,000원은 매장 직거래분입니다.</p>
 
     <h2 id="example3">11. 12월 예시 ③ — 차이 594,000을 세 갈래로 닫기</h2>
-    <p>
-      판매자센터 신고액 8,404,000과 홈택스 자료 7,810,000의 차이는 <b>594,000</b>입니다.
-      이 차이는 오류가 아니라 <b>기준일 차이</b>와 <b>판매대행 자료에 없는 항목</b>으로 설명됩니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>대조 줄</th><th class="num">판매자센터<br>→ 홈택스</th><th class="num">차이</th><th>원인</th></tr></thead>
-        <tbody>
-          <tr><td>신용카드<br>(플랫폼)</td><td class="num">5,500,000<br>→ 5,280,000</td><td class="num">220,000</td><td>11월 결제·12월 확정 330,000 − 12월 결제·1월 확정 110,000</td></tr>
-          <tr><td>현금영수증</td><td class="num">1,650,000<br>→ 1,540,000</td><td class="num">110,000</td><td>11월 결제·12월 확정 220,000 − 12월 결제·1월 확정 110,000</td></tr>
-          <tr><td>기타</td><td class="num">704,000<br>→ 440,000</td><td class="num">264,000</td><td>할인지원금 165,000 + 경계 99,000(121,000 − 22,000)</td></tr>
-          <tr><td>직거래 카드</td><td class="num">550,000<br>→ 550,000</td><td class="num">0</td><td>결제일 = 매출</td></tr>
-          <tr><td><b>합계</b></td><td class="num"><b>8,404,000<br>→ 7,810,000</b></td><td class="num"><b>594,000</b></td><td><b>경계 429,000 + 할인지원금 165,000</b></td></tr>
-        </tbody>
-      </table>
+    <p>판매자센터 신고액 8,404,000과 홈택스 자료 7,810,000의 차이 594,000은 오류가 아니라 기준일 차이와 판매대행 자료에 없는 항목입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 25</span> 차이 594,000을 세 갈래로 닫기 — 대조 줄</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:16%"><col style="width:24%"><col style="width:12%"><col style="width:48%"></colgroup>
+          <thead><tr><th>대조 줄</th><th class="num">판매자센터 → 홈택스</th><th class="num">차이</th><th>원인</th></tr></thead>
+          <tbody>
+            <tr><td>신용카드 (플랫폼)</td><td class="num">5,500,000 → 5,280,000</td><td class="num"><b>220,000</b></td><td>11월 결제·12월 확정 330,000 − 12월 결제·1월 확정 110,000</td></tr>
+            <tr><td>현금영수증</td><td class="num">1,650,000 → 1,540,000</td><td class="num"><b>110,000</b></td><td>11월 결제·12월 확정 220,000 − 12월 결제·1월 확정 110,000</td></tr>
+            <tr><td>기타</td><td class="num">704,000 → 440,000</td><td class="num"><b>264,000</b></td><td>할인지원금 165,000 + 경계 99,000(121,000 − 22,000)</td></tr>
+            <tr><td>직거래 카드</td><td class="num">550,000 → 550,000</td><td class="num">0</td><td>결제일 = 매출</td></tr>
+            <tr><td><b>합계</b></td><td class="num"><b>8,404,000 → 7,810,000</b></td><td class="num"><b>594,000</b></td><td><b>경계 429,000 + 할인지원금 165,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">가상 값</p>
     </div>
-    <p>
-      숫자로 확인하면 이렇습니다.
-    </p>
-    <pre>홈택스 카드      = 판매자센터 5,500,000 − 330,000 + 110,000 = 5,280,000
-홈택스 현금      = 판매자센터 1,650,000 − 220,000 + 110,000 = 1,540,000
-홈택스 기타      = 판매자센터   704,000 − 165,000 − 121,000 + 22,000 = 440,000
-홈택스 합계      = 8,404,000 − 594,000 = 7,810,000
-차이 594,000     = 기간 경계 429,000(카드 220,000 + 현금 110,000 + 기타 99,000) + 할인지원금 165,000
-차이의 매출세액   = 594,000 ÷ 11 = 54,000</pre>
-    <p>
-      채널별로 나눠 보면 스마트스토어가 <b>352,000</b>(할인지원금 165,000 + 기간 경계 187,000),
-      쿠팡이 <b>242,000</b>(기간 경계), 직거래 카드가 0입니다. 두 차이의 합이 594,000입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>채널</th><th class="num">판매자센터<br>→ 홈택스</th><th class="num">차이</th><th>구성</th></tr></thead>
-        <tbody>
-          <tr><td>스마트<br>스토어</td><td class="num">4,774,000<br>→ 4,422,000</td><td class="num">352,000</td><td>할인지원금 165,000 + 경계 187,000(카드 110,000·현금 55,000·기타 22,000)</td></tr>
-          <tr><td>쿠팡</td><td class="num">3,080,000<br>→ 2,838,000</td><td class="num">242,000</td><td>경계 242,000(카드 110,000·현금 55,000·기타 77,000)</td></tr>
-          <tr><td>직거래 카드</td><td class="num">550,000<br>→ 550,000</td><td class="num">0</td><td>—</td></tr>
-          <tr><td><b>합계</b></td><td class="num"><b>8,404,000<br>→ 7,810,000</b></td><td class="num"><b>594,000</b></td><td></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 26</span> 숫자로 확인하는 594,000</div>
+      <pre><code>홈택스 카드 = 판매자센터 5,500,000 − 330,000 + 110,000 = 5,280,000
+홈택스 현금 = 판매자센터 1,650,000 − 220,000 + 110,000 = 1,540,000
+홈택스 기타 = 판매자센터 704,000 − 165,000 − 121,000 + 22,000 = 440,000
+홈택스 합계 = 8,404,000 − 594,000 = 7,810,000
+차이 594,000 = 기간 경계 429,000(카드 220,000 + 현금 110,000 + 기타 99,000) + 할인지원금 165,000
+차이의 매출세액 = 594,000 ÷ 11 = 54,000</code></pre>
     </div>
-    <div class="tip">
-      <b>차이를 줄이려고 애쓰지 마세요 — 설명하면 됩니다</b>
-      홈택스 자료는 <b>결제월</b>, 판매자센터는 <b>구매확정·매출인식일</b> 기준이라 경계가 항상 생깁니다.
-      차액을 0으로 맞추려고 기간을 옮기거나 금액을 고치면 그게 과소·과대 신고가 됩니다.
-      대신 <b>“11월 결제·12월 확정 330,000”처럼 경계 금액을 적어 두면</b> 다음 신고에서 반대 방향으로 나타나 서로 상계됩니다.
+    <p>채널별로 나눠 보면 스마트스토어 352,000(할인지원금 165,000 + 경계 187,000), 쿠팡 242,000(경계), 직거래 카드 0입니다. 합이 594,000입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 27</span> 채널별 차이 — 스마트스토어 352,000·쿠팡 242,000·직거래 카드 0</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:14%"><col style="width:25%"><col style="width:12%"><col style="width:49%"></colgroup>
+          <thead><tr><th>채널</th><th class="num">판매자센터 → 홈택스</th><th class="num">차이</th><th>구성</th></tr></thead>
+          <tbody>
+            <tr><td>스마트 스토어</td><td class="num">4,774,000 → 4,422,000</td><td class="num"><b>352,000</b></td><td>할인지원금 165,000 + 경계 187,000(카드 110,000·현금 55,000·기타 22,000)</td></tr>
+            <tr><td>쿠팡</td><td class="num">3,080,000 → 2,838,000</td><td class="num"><b>242,000</b></td><td>경계 242,000(카드 110,000·현금 55,000·기타 77,000)</td></tr>
+            <tr><td>직거래 카드</td><td class="num">550,000 → 550,000</td><td class="num">0</td><td>—</td></tr>
+            <tr><td><b>합계</b></td><td class="num"><b>8,404,000 → 7,810,000</b></td><td class="num"><b>594,000</b></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">가상 값</p>
+    </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 28</span> 차이를 줄이려고 애쓰지 마세요 — 설명하면 됩니다</div>
+      <div class="tip"><b>차이를 줄이려고 애쓰지 마세요 — 설명하면 됩니다</b>홈택스 자료는 결제월, 판매자센터는 구매확정·매출인식일 기준이라 경계가 항상 생깁니다. 차액을 0으로 맞추려고 기간을 옮기거나 금액을 고치면 그게 과소·과대 신고가 됩니다. 대신 “11월 결제·12월 확정 330,000”처럼 경계 금액을 적어 두면 다음 신고에서 반대 방향으로 나타나 서로 상계됩니다.</div>
     </div>
 
     <h2 id="double">12. 통째로 더하면 16,214,000 — 중복 금액 계산</h2>
-    <p>
-      이제 “홈택스에서 본 카드·현금영수증 숫자도 있으니 같이 적자”고 하면 어떻게 되는지 보겠습니다. 공급가액과 세액이 함께 뛰어 오릅니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>잘못 더한 방식</th><th class="num">금액</th><th class="num">매출세액(÷11)</th><th class="num">바른 금액 대비</th></tr></thead>
-        <tbody>
-          <tr><td><b>바른 신고 대상</b> (판매자센터 기준)</td><td class="num">8,404,000</td><td class="num">764,000</td><td class="num">—</td></tr>
-          <tr><td>+ 홈택스 판매(결제)대행 5,720,000</td><td class="num">14,124,000</td><td class="num">1,284,000</td><td class="num">세액 +520,000</td></tr>
-          <tr><td>+ 홈택스 현금영수증 1,540,000</td><td class="num">15,664,000</td><td class="num">1,424,000</td><td class="num">세액 +660,000</td></tr>
-          <tr><td>+ 홈택스 신용카드·제로페이 550,000</td><td class="num"><b>16,214,000</b></td><td class="num"><b>1,474,000</b></td><td class="num"><b>세액 +710,000</b></td></tr>
-          <tr><td>반대로 홈택스 자료만 신고 (594,000 누락)</td><td class="num">7,810,000</td><td class="num">710,000</td><td class="num">세액 −54,000</td></tr>
-        </tbody>
-      </table>
+    <p>“홈택스 숫자도 있으니 같이 적자”고 하면 공급가액과 세액이 함께 뛰어 오릅니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 29</span> 잘못 더한 방식 — 금액·매출세액·바른 금액 대비</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:40%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup>
+          <thead><tr><th>잘못 더한 방식</th><th class="num">금액</th><th class="num">매출세액(÷11)</th><th class="num">바른 금액 대비</th></tr></thead>
+          <tbody>
+            <tr><td><b>바른 신고 대상</b> (판매자센터 기준)</td><td class="num">8,404,000</td><td class="num">764,000</td><td class="num">—</td></tr>
+            <tr><td>+ 홈택스 판매(결제)대행 5,720,000</td><td class="num">14,124,000</td><td class="num">1,284,000</td><td class="num">세액 +520,000</td></tr>
+            <tr><td>+ 홈택스 현금영수증 1,540,000</td><td class="num">15,664,000</td><td class="num">1,424,000</td><td class="num">세액 +660,000</td></tr>
+            <tr><td>+ 홈택스 신용카드·제로페이 550,000</td><td class="num"><b>16,214,000</b></td><td class="num"><b>1,474,000</b></td><td class="num"><b>세액 +710,000</b></td></tr>
+            <tr><td>반대로 홈택스 자료만 신고 (594,000 누락)</td><td class="num">7,810,000</td><td class="num">710,000</td><td class="num">세액 −54,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">가상 값</p>
     </div>
-    <p>
-      홈택스 자료 전체를 판매자센터 신고액에 더하면 <b>16,214,000원 — 실제의 1.93배</b>입니다.
-      매출세액도 764,000원에서 1,474,000원으로 <b>710,000원</b> 늘어납니다.
-      한 줄만 더해도 문제입니다. 카드 칸에 판매대행 신용카드 5,280,000을 함께 넣으면 카드 합계가 10,780,000이 되어
-      카드 세액만 500,000 → 980,000원(<b>+480,000</b>)이 됩니다.
-    </p>
-    <div class="warn">
-      <b>홈택스 숫자만 넣으면 54,000원 적게 냅니다</b>
-      반대로 홈택스 자료 7,810,000만 신고하면 차이 594,000이 빠져 매출세액이 54,000원 부족합니다.
-      홈택스 자료는 <b>대조표</b>이고, <b>신고서에 들어가는 숫자는 판매자센터에서 나와야</b> 합니다.
+    <p>홈택스 자료를 전부 더하면 16,214,000원 — 실제의 1.93배, 매출세액은 710,000원 늘어납니다. 판매대행 신용카드 5,280,000원만 카드 칸에 넣어도 카드 합계 10,780,000원, 세액 500,000 → 980,000원(+480,000)입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 30</span> 홈택스 숫자만 넣으면 54,000원 적게 냅니다</div>
+      <div class="warn"><b>홈택스 숫자만 넣으면 54,000원 적게 냅니다</b>반대로 홈택스 자료 7,810,000만 신고하면 차이 594,000이 빠져 매출세액이 54,000원 부족합니다. 홈택스 자료는 <b>대조표</b>이고, 신고서에 들어가는 숫자는 판매자센터에서 나와야 합니다.</div>
     </div>
+    <p>반대로 홈택스 자료 7,810,000원만 신고하면 매출세액이 54,000원 부족합니다. 신고 숫자는 판매자센터에서 나와야 합니다.</p>
 
     <h2 id="missing">13. 홈택스에 자료가 안 보일 때</h2>
-    <p>
-      1월 초에 홈택스에 들어가면 판매(결제)대행 매출자료가 비어 있거나 금액이 작아 보일 수 있습니다. 원인은 대개 네 가지입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>증상</th><th>이유</th><th>할 일</th></tr></thead>
-        <tbody>
-          <tr><td>판매대행 자료가 아예 안 보임</td><td>분기 다음 달 15일 제출 → <b>17일경 제공</b>. 1월 초에는 아직 전 분기 자료가 없음</td><td>1월 17일경 다시 조회. 그 전에는 판매자센터 자료로 신고 초안</td></tr>
-          <tr><td>자료가 일부만 보임</td><td>제출 지연·오류, 사업자번호와 판매 계정 불일치(비사업자→사업자 전환, 공동사업자 등)</td><td>정산에 쓰는 사업자번호와 홈택스 사업자번호를 맞춰 확인</td></tr>
-          <tr><td>업체가 목록에 없음</td><td>미등록 PG(이른바 절세 단말기)는 자료를 제출하지 않음</td><td>자료 유무와 무관하게 <b>매출 신고 의무는 사업자</b>에게 있음</td></tr>
-          <tr><td>업체 합계만 보임</td><td>신용카드·기타 결제수단 구분은 세무대리인 조회에서 먼저 제공됨</td><td>업체별 총액으로 대조하고, 판매자센터 결제수단별 금액과 비교</td></tr>
-        </tbody>
-      </table>
+    <p>1월 초 홈택스에서 판매(결제)대행 매출자료가 비거나 작아 보일 수 있습니다. 원인은 네 가지입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 31</span> 홈택스에 자료가 안 보일 때 — 증상·이유·할 일</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:43%"><col style="width:35%"></colgroup>
+          <thead><tr><th>증상</th><th>이유</th><th>할 일</th></tr></thead>
+          <tbody>
+            <tr><td><b>판매대행 자료가 아예 안 보임</b></td><td>분기 다음 달 15일 제출 → 17일경 제공. 1월 초에는 아직 전 분기 자료가 없음</td><td>1월 17일경 다시 조회. 그 전에는 판매자센터 자료로 신고 초안</td></tr>
+            <tr><td><b>자료가 일부만 보임</b></td><td>제출 지연·오류, 사업자번호와 판매 계정 불일치(비사업자→사업자 전환, 공동사업자 등)</td><td>정산에 쓰는 사업자번호와 홈택스 사업자번호를 맞춰 확인</td></tr>
+            <tr><td><b>업체가 목록에 없음</b></td><td>미등록 PG(이른바 절세 단말기)는 자료를 제출하지 않음</td><td>자료 유무와 무관하게 매출 신고 의무는 <b>사업자</b>에게 있음</td></tr>
+            <tr><td><b>업체 합계만 보임</b></td><td>신용카드·기타 결제수단 구분은 세무대리인 조회에서 먼저 제공됨</td><td>업체별 총액으로 대조하고, 판매자센터 결제수단별 금액과 비교</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="small">
-      “홈택스에 자료가 조회되지 않는 것이 곧 무실적을 뜻하지는 않습니다” — 제출 시점과 집계 단위가 다르기 때문입니다(택스넷 실무 기고).
-      네이버파이낸셜도 “분기별 판매대행자료를 익월 15일까지 국세청으로 제출하고 있으며, 부가세 신고는 대행하지 않습니다”라고 안내합니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 32</span> 자료가 없다고 무실적이 아닙니다</div>
+      <div class="note"><b>자료가 없다고 무실적이 아닙니다</b>“홈택스에 자료가 조회되지 않는 것이 곧 무실적을 뜻하지는 않습니다” — 제출 시점과 집계 단위가 다르기 때문입니다(택스넷 실무 기고). 네이버파이낸셜도 “분기별 판매대행자료를 익월 15일까지 국세청으로 제출하고 있으며, 부가세 신고는 대행하지 않습니다”라고 안내합니다.</div>
+    </div>
+    <p>“자료가 조회되지 않는 것이 곧 무실적을 뜻하지는 않습니다.” 제출 시점과 집계 단위가 다르기 때문입니다.</p>
 
     <h2 id="traps">14. 가장 많이 틀리는 7가지</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>틀리는 자리</th><th>무슨 일이 생기나</th><th>바로잡는 법</th></tr></thead>
-        <tbody>
-          <tr><td><b>① 판매대행 자료 + 판매자센터 신고액</b></td><td>같은 판매가 두 번 → 매출 2배(예: +5,720,000)</td><td>신고 기준은 판매자센터 하나. 홈택스는 대조만</td></tr>
-          <tr><td><b>② 홈택스 현금영수증 + 판매자센터 현금영수증</b></td><td>현금 매출이 두 번(+1,540,000)</td><td>현금성 결제는 국세청 전송분과 같은 거래 — 비교만</td></tr>
-          <tr><td><b>③ 「매출자료 총 합계」와 블록별 금액을 함께</b></td><td>신용카드+판매대행을 이중으로</td><td>블록별로만 대조. 총 합계는 넣지 않음</td></tr>
-          <tr><td><b>④ 기타를 부가세 포함 금액으로 입력</b></td><td>세액이 10% 더 붙음(704,000을 그대로 넣으면 70,400)</td><td>기타 칸은 <b>공급가액 640,000</b></td></tr>
-          <tr><td><b>⑤ 카드·현금영수증 칸에 공급가액 입력</b></td><td>세액이 10% 부족(7,700,000을 7,000,000으로 넣으면 700,000 → 636,363)</td><td>부가세 포함 금액 그대로</td></tr>
-          <tr><td><b>⑥ 스토어 쿠폰을 기타에서 차감하지 않음</b></td><td>기타 매출 과대(176,000)</td><td>혜택 정산의 스토어할인을 세금신고기준일로 조회해 차감</td></tr>
-          <tr><td><b>⑦ 네이버 할인지원금을 홈택스에만 기대고 누락</b></td><td>판매대행 자료에 없을 수 있어 기타 과소(165,000)</td><td>판매자센터 기타 매출로 신고</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      가산세는 무신고 20%(부정 40%), 과소신고 10%(부정 40%)에 납부·환급불성실 가산세가 더해집니다.
-      매출 과대 신고는 세금을 더 내는 쪽이지만, 간이과세 판정·소득세 신고에도 영향을 주므로 “많이 내면 안전”하지도 않습니다.
-      반대로 홈택스 자료만 넣어 54,000원 부족하면 그 자체가 과소신고입니다.
-    </p>
+    <p>가장 많이 틀리는 일곱 가지입니다.</p>
 
-        <p class="small">
-      12월 결제·1월 구매확정 이월과 12월 구매확정·1월 반품 차감, 기준일·판매대행 자료 시점·연말 이월 세 가지 이유를 주문 6건으로 검산한 글은 <a href="/guides/seller-year-end-order-vat-cutoff.html" data-goatcounter-click="guide-openmarket-hometax/year-end-vat" data-goatcounter-title="12월 주문·1월 정산 부가세 귀속시기 총정리 — 스마트스토어·쿠팡·배달앱 1월 25일 신고 기준">12월 주문·1월 정산 부가세 귀속시기 총정리</a>에 정리해 두었습니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 33</span> 가장 많이 틀리는 7가지</div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>① 판매대행 자료 + 판매자센터 신고액 → 같은 판매가 두 번, 매출 2배(예: +5,720,000)</div><div class="o"><span class="mk">✓</span>신고 기준은 판매자센터 하나, 홈택스는 대조만</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>② 홈택스 현금영수증 + 판매자센터 현금영수증 → 현금 매출이 두 번(+1,540,000)</div><div class="o"><span class="mk">✓</span>현금성 결제는 국세청 전송분과 같은 거래 — 비교만</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>③ 「매출자료 총 합계」와 블록별 금액을 함께 → 신용카드+판매대행을 이중으로</div><div class="o"><span class="mk">✓</span>블록별로만 대조, 총 합계는 넣지 않음</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>④ 기타를 부가세 포함 금액으로 입력 → 세액이 10% 더 붙음(704,000을 그대로 넣으면 70,400)</div><div class="o"><span class="mk">✓</span>기타 칸은 공급가액 640,000</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑤ 카드·현금영수증 칸에 공급가액 입력 → 세액이 10% 부족(7,700,000을 7,000,000으로 넣으면 700,000 → 636,363)</div><div class="o"><span class="mk">✓</span>부가세 포함 금액 그대로</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑥ 스토어 쿠폰을 기타에서 차감하지 않음 → 기타 매출 과대(176,000)</div><div class="o"><span class="mk">✓</span>혜택 정산의 스토어할인을 세금신고기준일로 조회해 차감</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑦ 네이버 할인지원금을 홈택스에만 기대고 누락 → 판매대행 자료에 없을 수 있어 기타 과소(165,000)</div><div class="o"><span class="mk">✓</span>판매자센터 기타 매출로 신고</div></div>
+    </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 34</span> 가산세와 “많이 내면 안전”하지도 않은 이유</div>
+      <div class="warn"><b>가산세와 “많이 내면 안전”하지도 않은 이유</b>가산세는 무신고 20%(부정 40%), 과소신고 10%(부정 40%)에 납부지연가산세가 더해집니다. 매출 과대 신고는 세금을 더 내는 쪽이지만, 간이과세 판정·소득세 신고에도 영향을 주므로 “많이 내면 안전”하지도 않습니다. 반대로 홈택스 자료만 넣어 54,000원 부족하면 그 자체가 과소신고입니다.</div>
+    </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 35</span> 12월 결제·1월 구매확정 이월은 따로 정리</div>
+      <div class="note"><b>12월 결제·1월 구매확정 이월은 따로 정리</b>12월 결제·1월 구매확정 이월과 12월 구매확정·1월 반품 차감, 기준일·판매대행 자료 시점·연말 이월 세 가지 이유를 주문 6건으로 검산한 글은 <a href="/guides/seller-year-end-order-vat-cutoff.html" data-goatcounter-click="guide-openmarket-hometax/year-end-vat" data-goatcounter-title="12월 주문·1월 정산 부가세 귀속시기 총정리 — 스마트스토어·쿠팡·배달앱 1월 25일 신고 기준">12월 주문·1월 정산 부가세 귀속시기 총정리</a>에 정리해 두었습니다.</div>
+    </div>
+    <p>가산세는 무신고 20%(부정 40%), 과소신고 10%(부정 40%)에 납부지연가산세가 더해집니다. 과대 신고도 간이과세 판정·소득세에 영향을 줍니다.</p>
 
     <h2 id="checklist">15. 1월 25일 전 체크리스트와 대조표 3장</h2>
-    <p>
-      새 파일을 만들지 말고, 이미 내려받은 판매자센터 자료와 홈택스 조회 화면에 <b>표 세 장</b>만 붙이세요.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>시트</th><th>열</th><th>무엇을 확인하나</th></tr></thead>
-        <tbody>
-          <tr><td><b>① 판매자센터 신고표</b></td><td>채널 · 기준일 · 신용카드 · 현금영수증 · 기타 · 조정(쿠폰 차감) · 신고 매출</td><td>신고서에 들어갈 금액</td></tr>
-          <tr><td><b>② 홈택스 자료표</b></td><td>자료 종류 · 업체 상호 · 신용카드 · 기타 · 현금영수증 · 합계 · 조회일</td><td>대조용 금액. 더하지 않음</td></tr>
-          <tr><td><b>③ 차이 대조표</b></td><td>대조 줄 · 판매자센터 · 홈택스 · 차이 · 원인(기간 경계·할인지원금·쿠폰·누락)</td><td>차이를 설명할 수 있는지</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      체크리스트는 여덟 개입니다.
-      ① 판매자센터 자료를 <b>세금신고기준일(스마트스토어)·매출인식일(쿠팡)</b>로 내려받았는가,
-      ② 스토어 쿠폰(혜택 정산 스토어할인)을 기타에서 차감했는가,
-      ③ 홈택스 판매대행 자료를 <b>업체별로</b> 판매자센터 채널과 짝지어 대조했는가,
-      ④ 홈택스 현금영수증을 판매자센터 현금영수증과 비교만 했는가(더하지 않았는가),
-      ⑤ 1월 17일경 판매대행 자료가 모두 올라왔는가,
-      ⑥ 차이를 기간 경계·할인지원금·기타 조정으로 설명했는가,
-      ⑦ 신고서 (3)에는 부가세 포함, (4)에는 공급가액으로 넣었는가,
-      ⑧ 매출세액 합계와 과세표준명세 합계가 일치하는가.
-    </p>
-    <p class="small">
-      채널이 셋 이상이면 판매자센터 신고표를 채널별로 한 줄씩 두고 합칩니다.
-      채널별 기준일과 수수료 포함 여부를 맞추는 공통 12열은
-      <a href="/guides/multi-channel-settlement-ledger.html" data-goatcounter-click="guide-openmarket-hometax/ledger" data-goatcounter-title="스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 — 한 시트로 합치기">정산 통합 엑셀 장부</a>에,
-      매입자료(수수료 계산서)는
-      <a href="/guides/seller-vat-purchase-records.html" data-goatcounter-click="guide-openmarket-hometax/purchase-records" data-goatcounter-title="셀러 부가세 매입자료 정리 — 세금계산서·사업용카드·현금영수증 누락 막는 5단계">셀러 부가세 매입자료 5단계</a>에 정리해 두었습니다.
-    </p>
+    <p>새 파일을 만들지 말고, 이미 내려받은 판매자센터 자료와 홈택스 조회 화면에 표 세 장만 붙이세요.</p>
 
-    <h2 id="free">16. 오늘 10분 — 무료 도구와 유료 세팅</h2>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 36</span> 대조표 3장 — 시트·열·무엇을 확인하나</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:19%"><col style="width:46%"><col style="width:35%"></colgroup>
+          <thead><tr><th>시트</th><th>열</th><th>무엇을 확인하나</th></tr></thead>
+          <tbody>
+            <tr><td><b>① 판매자센터 신고표</b></td><td>채널 · 기준일 · 신용카드 · 현금영수증 · 기타 · 조정(쿠폰 차감) · 신고 매출</td><td>신고서에 들어갈 금액</td></tr>
+            <tr><td><b>② 홈택스 자료표</b></td><td>자료 종류 · 업체 상호 · 신용카드 · 기타 · 현금영수증 · 합계 · 조회일</td><td>대조용 금액. 더하지 않음</td></tr>
+            <tr><td><b>③ 차이 대조표</b></td><td>대조 줄 · 판매자센터 · 홈택스 · 차이 · 원인(기간 경계·할인지원금·쿠폰·누락)</td><td>차이를 설명할 수 있는지</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 37</span> 1월 25일 전 체크리스트 8개</div>
+      <div class="vgrid v2">
+        <div class="vcard"><span class="badge">①</span><div class="vs">판매자센터 자료를 세금신고기준일(스마트스토어)·매출인식일(쿠팡)로 내려받았는가</div></div>
+        <div class="vcard"><span class="badge">②</span><div class="vs">스토어 쿠폰(혜택 정산 스토어할인)을 기타에서 차감했는가</div></div>
+        <div class="vcard"><span class="badge">③</span><div class="vs">홈택스 판매대행 자료를 업체별로 판매자센터 채널과 짝지어 대조했는가</div></div>
+        <div class="vcard"><span class="badge">④</span><div class="vs">홈택스 현금영수증을 판매자센터 현금영수증과 비교만 했는가(더하지 않았는가)</div></div>
+        <div class="vcard"><span class="badge">⑤</span><div class="vs">1월 17일경 판매대행 자료가 모두 올라왔는가</div></div>
+        <div class="vcard"><span class="badge">⑥</span><div class="vs">차이를 기간 경계·할인지원금·기타 조정으로 설명했는가</div></div>
+        <div class="vcard"><span class="badge">⑦</span><div class="vs">신고서 (3)에는 부가세 포함, (4)에는 공급가액으로 넣었는가</div></div>
+        <div class="vcard"><span class="badge">⑧</span><div class="vs">매출세액 합계와 과세표준명세 합계가 일치하는가</div></div>
+      </div>
+    </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 38</span> 채널이 셋 이상이면 — 공통 12열 장부·매입자료 5단계</div>
+      <div class="note"><b>채널이 셋 이상이면 — 공통 12열 장부·매입자료 5단계</b>채널이 셋 이상이면 판매자센터 신고표를 채널별로 한 줄씩 두고 합칩니다. 채널별 기준일과 수수료 포함 여부를 맞추는 공통 12열은 <a href="/guides/multi-channel-settlement-ledger.html" data-goatcounter-click="guide-openmarket-hometax/ledger" data-goatcounter-title="스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 — 한 시트로 합치기">정산 통합 엑셀 장부</a>에, 매입자료(수수료 계산서)는 <a href="/guides/seller-vat-purchase-records.html" data-goatcounter-click="guide-openmarket-hometax/purchase-records" data-goatcounter-title="셀러 부가세 매입자료 정리 — 세금계산서·사업용카드·현금영수증 누락 막는 5단계">셀러 부가세 매입자료 5단계</a>에 정리해 두었습니다.</div>
+    </div>
+    <p>체크리스트는 여덟 개입니다. 판매자센터 기준일부터 과세표준명세 합계까지, 항목은 시각자료 37에 그대로 담았습니다. 채널이 셋 이상이면 신고표를 채널별로 한 줄씩 더합니다.</p>
+
+
+<h2 id="free">16. 오늘 10분 — 무료 도구와 유료 세팅</h2>
     <p>
       아래 도구는 <b>파일을 서버로 보내지 않고</b> 브라우저 안에서만 계산하는 무료 체험과,
       파일 앞 10줄로 결과 1쪽을 받아 보는 무료 대조입니다.
@@ -854,48 +885,32 @@ pre{white-space:pre-wrap;word-break:break-word}
         플랫폼 로그인 정보는 받지 않고 내려받은 파일만 다룹니다. 신고서 작성을 대신하지 않습니다.
       </p>
     </div>
-
-    <h2 id="faq">17. 자주 묻는 질문</h2>
+    <h2 id="faq">자주 묻는 질문</h2>
     <details>
       <summary>홈택스 판매(결제)대행 매출자료와 스마트스토어 부가세신고 내역을 더해야 하나요?</summary>
-      <p>아니요. 같은 판매가 양쪽에 잡힙니다. 신고 기준은 판매자센터의 부가세신고 내역(스마트스토어)과 윙 부가세 신고내역(쿠팡)이고, 홈택스 판매(결제)대행 매출자료는 대조용으로만 씁니다.</p>
+      <p>아니요. 같은 판매가 양쪽에 잡힙니다. 신고 기준은 판매자센터 부가세신고 내역(스마트스토어)과 윙 부가세 신고내역(쿠팡)이고, 홈택스 판매(결제)대행 매출자료는 대조용으로만 씁니다. <a href="#three">→ 1·4·8절</a></p>
     </details>
     <details>
       <summary>홈택스 신용카드 매출이 0원인데 카드 판매가 없나요?</summary>
-      <p>아닙니다. 스마트스토어·쿠팡 같은 온라인 플랫폼의 카드 결제는 신용카드·제로페이 매출자료가 아니라 판매(결제)대행 매출자료에 잡힙니다. 카드사와 직접 가맹한 매장 POS가 있을 때만 신용카드·제로페이 매출자료에 따로 보입니다.</p>
-    </details>
-    <details>
-      <summary>홈택스 현금영수증 매출과 스마트스토어 현금영수증 칸은 같은 금액인가요?</summary>
-      <p>같은 거래입니다. 스마트스토어는 현금성 결제를 현금영수증 신청 여부와 상관없이 국세청으로 전송합니다. 둘을 더하지 말고 기준일 차이만 비교합니다.</p>
+      <p>아닙니다. 온라인 플랫폼의 카드 결제는 판매(결제)대행 매출자료에 잡힙니다. 카드사와 직접 가맹한 매장 POS가 있을 때만 신용카드·제로페이 매출자료에 따로 보입니다. <a href="#three">→ 1절</a></p>
     </details>
     <details>
       <summary>홈택스에 판매대행 자료가 아직 보이지 않습니다. 어떻게 하나요?</summary>
-      <p>부가가치세법 제75조에 따라 분기 다음 달 15일까지 제출되고, 국세청 안내상 1~3월분은 4월 17일경, 10~12월분은 1월 17일경 제공됩니다. 1월 17일경에 다시 조회하고, 그 전에는 판매자센터 자료로 신고 초안을 만드세요.</p>
+      <p>부가가치세법 제75조에 따라 분기 다음 달 15일까지 제출되고, 1~3월분은 4월 17일경, 10~12월분은 1월 17일경 제공됩니다. 그 전에는 판매자센터 자료로 신고 초안을 만드세요. <a href="#who">→ 2·13절</a></p>
     </details>
     <details>
       <summary>판매자센터 금액과 홈택스 금액의 차이를 없애야 하나요?</summary>
-      <p>없앨 필요는 없습니다. 판매자센터는 구매확정·매출인식일 기준이고 홈택스는 결제월 기준이라 원래 다릅니다. 차이를 기간 경계와 할인지원금 같은 원인별로 표에 적어 남기면 됩니다.</p>
-    </details>
-    <details>
-      <summary>홈택스 기타(정규영수증 외) 매출분에는 어떤 금액을 넣나요?</summary>
-      <p>부가가치세를 뺀 공급가액입니다. 판매자센터의 기타 금액은 부가세가 포함된 금액이므로 1.1로 나눠 공급가액으로 넣습니다.</p>
+      <p>없앨 필요는 없습니다. 판매자센터는 구매확정·매출인식일, 홈택스는 결제월 기준이라 원래 다릅니다. 차이를 원인별로 표에 적어 남기면 됩니다. <a href="#example3">→ 3·11절</a></p>
     </details>
     <details>
       <summary>신용카드·현금영수증 발행분에는 부가세 포함 금액을 넣나요?</summary>
-      <p>네. 신용카드·현금영수증 발행분 칸에는 부가가치세가 포함된 결제 금액 그대로 넣고, 홈택스가 공급가액과 세액을 자동으로 나눕니다.</p>
+      <p>네. 신용카드·현금영수증 발행분 칸에는 부가가치세가 포함된 결제 금액 그대로 넣고, 홈택스가 공급가액과 세액을 자동으로 나눕니다. <a href="#form">→ 8절</a></p>
     </details>
     <details>
       <summary>스토어 장바구니 쿠폰은 어떻게 처리하나요?</summary>
-      <p>스마트스토어 안내에 따라 혜택 정산의 스토어할인 금액을 조회기간 세금신고기준일로 확인해 기타 매출에서 차감합니다. 조회 기간은 최대 3개월이라 기간을 나눠 확인합니다.</p>
+      <p>혜택 정산의 스토어할인을 조회기간 세금신고기준일로 확인해 기타 매출에서 차감합니다. 조회 기간은 최대 3개월이라 기간을 나눠 확인합니다. <a href="#smartstore">→ 5절</a></p>
     </details>
-    <details>
-      <summary>네이버 할인지원금은 홈택스 판매대행 자료에 있나요?</summary>
-      <p>스마트스토어 부가세신고 내역의 기타에는 들어 있고, 국세청으로 제출되는 판매대행자료에는 포함되지 않을 수 있습니다. 홈택스에 없다고 빼지 말고 판매자센터의 기타 매출로 신고합니다.</p>
-    </details>
-    <details>
-      <summary>쿠팡 윙 부가세 신고내역은 어떻게 읽나요?</summary>
-      <p>매출인식일(구매확정일 또는 배송완료 후 7일) 기준의 결제수단별 신고내역을 씁니다. 판매금액과 환불금액이 별도 열로 내려오면 판매에서 환불을 뺀 순액으로 봅니다.</p>
-    </details>
+    <p class="small" style="margin-top:14px">이 글은 세무·회계 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-17 확인 공개 안내·법령 정리이고, 모든 금액·예시는 가상입니다. 신고 전 세무대리인·관할 세무서에 확인하세요.</p>
 
     <p class="small">
       과세유형이 바뀌는 해를 앞두고 있다면, 직전 연도 공급대가 1억 400만원과 다음 해 7월 1일 전환, 4,800만원 세금계산서 발급 의무,
@@ -903,9 +918,10 @@ pre{white-space:pre-wrap;word-break:break-word}
     </p>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
-      <li>법령 — 자료제출(판매·결제 대행·중개 명세, 분기 다음 달 15일까지): <a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1021857931" rel="nofollow noopener" target="_blank">부가가치세법 §75</a></li>
-      <li>법령 — 과세표준(공급가액 범위): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">부가가치세법</a></li>
+    <details class="srcbox"><summary>근거 자료·공개 안내 보기 (2026-12-17 확인)</summary>
+<ul class="small">
+      <li>법령 — 자료제출(부가가치세법 시행 2026-01-02, 법률 제21065호 — 판매·결제 대행·중개 명세, 분기 다음 달 15일까지): <a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1021857931" rel="nofollow noopener" target="_blank">부가가치세법 §75</a></li>
+      <li>법령 — 과세표준(공급가액 범위, 시행 2026-01-02, 법률 제21065호): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">부가가치세법</a></li>
       <li>국세청 — 「전자상거래 등 관련 자료제출에 관한 고시」(국세청고시 제2025-20호, 2025.8.25.) 제4조③(현금영수증 발급 시 판매대행자료 제외)·제16조①③(취소거래 포함·부가가치세 포함)·제18조①(판매대행자료만 제출): <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=155865287" rel="nofollow noopener" target="_blank">고시 전문</a></li>
       <li>국세청 — 「2026년 제1기 확정 부가가치세 신고안내 매뉴얼」(2026.7): 신용카드·현금영수증 매출금액 조회 경로·판매(결제)대행 자료 제공 시점(분기 다음 달 17일경)·신고서 작성 순서: <a href="https://www.taxnet.co.kr/upload-file-domain/20267/2026%EB%85%84_1%EA%B8%B0_%ED%99%95%EC%A0%95_%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8_%EC%8B%A0%EA%B3%A0%EC%95%88%EB%82%B4_%EB%A7%A4%EB%89%B4%EC%96%BC_9df3ade0.pdf" rel="nofollow noopener" target="_blank">매뉴얼 PDF</a></li>
       <li>국세청 — 「2025년 제2기 부가가치세 확정신고 납부는 1월 26일(월)까지」 보도참고자료(미리채움 제공 일정: 현금영수증 1.1 · 신용카드 1.14 · 판매·결제대행 1.16): <a href="https://g.nts.go.kr/comm/nttFileDownload.do?fileKey=78fef0fed57a3d2c5300b91caf8b0e71" rel="nofollow noopener" target="_blank">보도참고자료</a></li>
@@ -926,6 +942,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       <li>참고(2차) — 스마트스토어 부가세신고 내역과 국세청 금액의 차이 안내(현금 부분취소·카드·기타 합산·익월 15일 전송): <a href="https://www.esellers.co.kr/cms/notice/detail/23348?sub_channel=shopping_mall" rel="nofollow noopener" target="_blank">스마트스토어 공지</a> · <a href="https://rgleetax.co.kr/online-seller" rel="nofollow noopener" target="_blank">이룡권 세무사</a></li>
       <li>참고(2차) — 홈택스 숫자와 스마트스토어 숫자가 다른 원인·동일 기준 유지: <a href="https://pandasemusa.com/guide/multi-platform-sales-vat-filing/" rel="nofollow noopener" target="_blank">판다세무사</a> · <a href="https://nohtax.com/smartstore-vat/" rel="nofollow noopener" target="_blank">노택스</a></li>
     </ul>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -947,7 +964,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">

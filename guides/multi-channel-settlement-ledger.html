@@ -36,9 +36,127 @@ br.m{display:none}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
-#collide-t th,#columns-t th,#files-t th,#mapss th,#mapcp th,#mapda th,#formulas th,#example-t th,#gap-t th,#boundary-t th,#mistake-t th,#free-t th{word-break:keep-all}
+table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 18편에서만: 플랫폼 이름표(.plat) — 원문 CSS 유지 */
+.plat{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:#111;color:#fff;vertical-align:2px;white-space:nowrap}
+.plat.f{background:#b45309}
+.plat.l{background:#2563eb}
+.plat.n{background:#4b5563}
+.tablewrap table.fit{table-layout:fixed}
+.tablewrap table.fit th,.tablewrap table.fit td{padding:7px 6px}
+.tablewrap table.compact th,.tablewrap table.compact td{word-break:keep-all;overflow-wrap:anywhere}
+@media screen and (max-width:640px){
+  .tablewrap table.fit{font-size:11px}
+  .tablewrap table.fit th,.tablewrap table.fit td{padding:5px 4px}
+}
+.note > b:not(:first-of-type),.warn > b:not(:first-of-type),.tip > b:not(:first-of-type){display:inline;margin:0;font-size:inherit;letter-spacing:0}
+@media screen and (max-width:640px){
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -51,7 +169,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "keywords": "정산 통합 장부, 채널별 정산 합치기, 스마트스토어 쿠팡 배달앱 정산 엑셀, 부가세 신고 정산 장부, 정산기준일, 매출인식일, 구매확정일, 유보금 30%, 미정산 이월, XLOOKUP SUMIFS COUNTIFS, 정산 열 맞추기, 배민 정산명세서 주문번호, 요기요 정산내역 상세, 쿠팡이츠 매출내역서",
       "articleSection": "정산·엑셀",
       "datePublished": "2026-12-17",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -69,98 +187,58 @@ pre{white-space:pre-wrap;word-break:break-word}
         "@id": "https://no-office-work.github.io/guides/multi-channel-settlement-ledger.html"
       }
     },
-{
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "채널이 두 개뿐인데 통합 장부가 필요한가요?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "두 채널만 되어도 필요합니다. 기준일이 다르고 수수료 표기가 다르기 때문에, 합계를 더하면 현장결제와 카드매출이 두 번 잡히고 유보금이 빠집니다. 채널이 하나라면 기존 정산서 한 장으로 충분하지만, 둘 이상이면 공통 열 장부가 매달 반복되는 대조 시간을 줄여 줍니다."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "채널별 파일을 그냥 더하면 왜 안 맞나요?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "세 파일이 서로 다른 자리에서 잘린 값이기 때문입니다. 스마트스토어는 구매확정일, 쿠팡은 매출인식일, 배달앱은 주문·배달일 기준이고, 수수료는 어떤 파일은 포함이고 어떤 파일은 VAT 별도 표기입니다. 여기에 쿠팡 30% 유보와 배달앱 영업일 정산이 겹쳐, 같은 달 매출이라도 통장에는 일부만 들어옵니다."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "정산기준일은 무엇으로 맞추나요?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "채널의 기준일을 그대로 쓰고, 하나로 통일하지 않습니다. 스마트스토어는 구매확정일, 쿠팡은 매출인식일, 배달앱은 주문·배달일, 통장은 입금일입니다. 결제일로 통일하면 구매확정 전 취소와 배송완료 후 확정이 다른 달로 밀려 매달 같은 차액이 생깁니다."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "수수료는 VAT 포함으로 넣나요, 별도로 넣나요?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "VAT 포함 한 열로 통일합니다. 쿠팡 요율은 VAT 별도로 표기되므로 수수료와 수수료 부가세를 더해 넣고, 스마트스토어와 배민도 VAT 포함 금액으로 맞춥니다. 섞어서 넣으면 채널마다 10%씩 어긋난 채 합계가 맞는 것처럼 보입니다."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "플랫폼이 부담한 할인은 매출에 넣나요?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "장부에서는 참고 열로만 두고 정산예정액 계산에 넣지 않습니다. 채널마다 처리 방식이 달라서, 네이버 할인지원금은 기타 항목으로 잡히고 쿠팡 매출금액은 이미 쿠팡지원할인이 빠진 값이며 배민부담금액은 자료에서 차감 제외됩니다. 어느 하나로 통일하면 다른 채널이 어긋납니다."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "쿠팡 30% 유보금은 어느 달 장부에 넣나요?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "매출이 발생한 달에 정산예정액으로 넣고, 입금되지 않은 금액을 이월로 표시합니다. 주정산 70%와 월정산 30%를 두 줄로 나눠 적고 지급비율을 비고에 남기면, 다음 달 30%가 들어올 때 같은 매출을 두 번 세지 않습니다. 유보는 사라진 돈이 아니라 지급 시점이 다른 돈입니다."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "배민 정산명세서에는 주문번호가 없습니다.",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "배민 정산명세서는 정산 대상일과 주문유형별 합계라서 주문번호와 주문시각이 없습니다. 그래서 배민 줄은 일자와 주문유형을 합친 키로 두고, 주문 단위 대조가 필요하면 배민셀프서비스의 주문내역과 부가세신고내역을 따로 봅니다. 요기요와 쿠팡이츠는 주문별 상세 파일이 있어 주문번호로 붙일 수 있습니다."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "만나서결제·현장결제 매출은 어디에 넣나요?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "현장에서 받은 돈은 통장에 들어오지 않으므로 총판매가와 별도로 현장수령 열에 넣습니다. 배민은 정산 제외 항목으로, 요기요는 현장에서 받은 금액으로 표시되고, 그 주문의 중개이용료만 정산에서 차감됩니다. 쿠팡이츠는 만나서결제가 없어 이 열이 필요하지 않습니다."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "XLOOKUP이 없는 엑셀 버전이면 어떻게 하나요?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "INDEX와 MATCH 조합으로 바꿔 쓰면 됩니다. 예를 들어 정산예정액을 붙이는 수식은 IFERROR와 INDEX, MATCH로 같은 결과를 냅니다. SUMIFS와 COUNTIFS는 예전 버전에서도 동작하므로 집계와 중복 검사는 그대로 쓸 수 있습니다."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "이 장부로 부가세 신고서를 바로 만들 수 있나요?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "신고서를 바로 만들 수는 없고, 신고 준비의 재료가 됩니다. 장부의 총매출과 수수료 열이 매출장과 매입장의 씨앗이 되지만, 신고 금액은 각 채널의 부가세 신고자료를 기준으로 잡고 홈택스 자료와 중복을 확인해야 합니다. 이 글은 세무 판단과 신고서 작성을 대신하지 않습니다."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "숫자가 0원으로 안 닫히면 어디부터 보나요?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "원인코드 순서대로 지우면 됩니다. 먼저 현장수령이 장부에 있는지, 다음으로 수수료가 VAT 포함으로 통일됐는지, 그다음 유보와 월말 이월이 이월 열에 있는지 봅니다. 이 셋이 맞으면 남는 차액은 대개 할인 처리나 환급·조정이라 정산서 상세에서 확인할 수 있습니다."
-                }
-            }
-        ]
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "채널이 두 개뿐인데 통합 장부가 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "두 채널만 되어도 필요합니다. 기준일이 다르고 수수료 표기가 다르기 때문에, 합계를 더하면 현장결제와 카드매출이 두 번 잡히고 유보금이 빠집니다. 채널이 하나라면 기존 정산서 한 장으로 충분하지만, 둘 이상이면 공통 열 장부가 매달 반복되는 대조 시간을 줄여 줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "채널별 파일을 그냥 더하면 왜 안 맞나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "세 파일이 서로 다른 자리에서 잘린 값이기 때문입니다. 스마트스토어는 구매확정일, 쿠팡은 매출인식일, 배달앱은 주문·배달일 기준이고, 수수료는 어떤 파일은 포함이고 어떤 파일은 VAT 별도 표기입니다. 여기에 쿠팡 30% 유보와 배달앱 영업일 정산이 겹쳐, 같은 달 매출이라도 통장에는 일부만 들어옵니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수수료는 VAT 포함으로 넣나요, 별도로 넣나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VAT 포함 한 열로 통일합니다. 쿠팡 요율은 VAT 별도로 표기되므로 수수료와 수수료 부가세를 더해 넣고, 스마트스토어와 배민도 VAT 포함 금액으로 맞춥니다. 섞어서 넣으면 채널마다 10%씩 어긋난 채 합계가 맞는 것처럼 보입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "쿠팡 30% 유보금은 어느 달 장부에 넣나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "매출이 발생한 달에 정산예정액으로 넣고, 입금되지 않은 금액을 이월로 표시합니다. 주정산 70%와 월정산 30%를 두 줄로 나눠 적고 지급비율을 비고에 남기면, 다음 달 30%가 들어올 때 같은 매출을 두 번 세지 않습니다. 유보는 사라진 돈이 아니라 지급 시점이 다른 돈입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "만나서결제·현장결제 매출은 어디에 넣나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "현장에서 받은 돈은 통장에 들어오지 않으므로 총판매가와 별도로 현장수령 열에 넣습니다. 배민은 정산 제외 항목으로, 요기요는 현장에서 받은 금액으로 표시되고, 그 주문의 중개이용료만 정산에서 차감됩니다. 쿠팡이츠는 만나서결제가 없어 이 열이 필요하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "숫자가 0원으로 안 닫히면 어디부터 보나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원인코드 순서대로 지우면 됩니다. 먼저 현장수령이 장부에 있는지, 다음으로 수수료가 VAT 포함으로 통일됐는지, 그다음 유보와 월말 이월이 이월 열에 있는지 봅니다. 이 셋이 맞으면 남는 차액은 대개 할인 처리나 환급·조정이라 정산서 상세에서 확인할 수 있습니다."
+          }
+        }
+      ]
     }
   ]
 }
@@ -212,19 +290,17 @@ pre{white-space:pre-wrap;word-break:break-word}
   <div class="wrap">
     <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>정산 통합 장부</div>
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 정산·엑셀</div>
-    <h1>채널 셋, 장부 하나 —<br class="m"> 정산을 <br class="m">한 시트로 합치는 법</h1>
+    <h1>채널 셋, 장부 하나 —<br class="m"> 정산을<br class="m"> 한 시트로 합치는 법</h1>
     <p class="lead">
       스마트스토어 3,290,000원, 쿠팡 8,800,000원, 배민 4,360,000원. 세 채널을 한 장부에 놓으면
-      <b>총매출 17,050,000원</b>인데 <b>통장에는 12,350,000원</b>이 찍혀 있습니다. 차이 <b>4,700,000원</b>은
-      계산 실수가 아니라 <b>현장결제 600,000 + 수수료 1,386,000 + 이월 2,714,000</b>으로 정확히 닫힙니다.
-      이 글은 <b>네 가지 충돌 → 공통 12열 → 채널별 열 매핑 → 수식 5개 → 0원 검산</b> 순서로,
-      1월 25일 신고 전에 <b>설명할 수 있는 장부</b> 한 장을 만드는 방법을 정리했습니다.
+      <b>총매출 17,050,000원</b>인데 <b>통장에는 12,350,000원</b>이 찍혀 있습니다.
+      차이 <b>4,700,000원</b>은 계산 실수가 아니라 <b>현장결제 600,000 + 수수료 1,386,000 + 이월 2,714,000</b>으로 정확히 닫힙니다.
+      네 가지 충돌 → 공통 12열 → 채널별 열 매핑 → 수식 5개 → 0원 검산 순서로, 1월 25일 신고 전에 <b>설명할 수 있는 장부</b> 한 장을 만드는 방법입니다.
       각 채널 공개 안내로 확인했고, 예시 금액은 전부 가상입니다.
     </p>
     <div class="meta">
-      <span>✓ 스마트스토어·쿠팡·배민·요기요·쿠팡이츠 공개 안내 확인 (2026-12-17)</span>
-      <span>✓ 다섯 번의 검산이 0원으로 닫히는 예시</span>
-      <span>✓ 읽는 데 약 13분</span>
+      <span>✓ 스마트스토어·쿠팡·배민·요기요·쿠팡이츠 공개 안내 확인 (2026-12-17) · 다섯 번의 검산이 0원으로 닫히는 예시</span>
+      <span>✓ 총매출 17,050,000 − 통장 12,350,000 = 4,700,000(현장 600,000 + 수수료 1,386,000 + 이월 2,714,000) · 읽는 데 약 6분</span>
     </div>
   </div>
 </header>
@@ -241,458 +317,466 @@ pre{white-space:pre-wrap;word-break:break-word}
 
     <p class="lead-in">
       이 글의 근거는 ① 네이버 스마트스토어 판매자 도움말·쿠팡 정보센터와 Open API 문서·배민외식업광장·요기요 사장님포털·쿠팡이츠 사장님 포털에 공개된 안내
-      ② 그 안내와 화면을 인용한 2차 정리(어디까지가 인용인지 본문에 표시) ③ 부가가치세법 조문과 국세청 기한입니다.
-      화면 이름과 메뉴 위치는 개편으로 바뀔 수 있으니 실제로는 <b>내 판매자센터·내 사장님 사이트</b>를 기준으로 읽어 주세요.
-      이 글은 <b>세무·회계·법률 자문이 아니고, 신고서를 대신 써 드리는 글도 아닙니다.</b>
-      금액·날짜 예시는 설명을 위한 가상 값입니다.
+      ② 그 안내와 화면을 인용한 2차 정리 ③ 부가가치세법 조문과 국세청 기한입니다.
+      화면 이름과 메뉴 위치는 개편으로 바뀔 수 있으니 내 판매자센터·내 사장님 사이트를 기준으로 읽어 주세요.
+      이 글은 세무·회계·법률 자문이 아니고, 금액·날짜 예시는 설명을 위한 가상 값입니다.
     </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 다채널 정산 장부, 먼저 확인할 숫자 4개</div>
+      <div class="vgrid v4">
+        <div class="vcard"><span class="badge">① 합치는 채널</span><div class="vv">3개</div><div class="vs">스마트스토어 · 쿠팡 · 배달앱(배민)</div></div>
+        <div class="vcard"><span class="badge">② 공통 열</span><div class="vv">12개</div><div class="vs">현장결제가 있으면 13번째 한 열 추가</div></div>
+        <div class="vcard"><span class="badge">③ 검산</span><div class="vv">5줄</div><div class="vs">총매출 · 수수료 · 정산예정 · 실입금 · 이월</div></div>
+        <div class="vcard"><span class="badge">④ 원인 코드</span><div class="vv">6개</div><div class="vs">안 닫히는 줄에 이유를 붙인다</div></div>
+      </div>
+    </div>
 
     <div class="tip">
       <b>결론 3줄</b>
-      ① 채널별 파일의 <strong>합계를 더하지 마세요.</strong> 한 줄씩 옮겨 <strong>공통 열</strong>로 다시 쓰고, 기간은 <strong>채널의 기준일</strong>(구매확정일·매출인식일·주문·배달일)로 자릅니다.<br>
-      ② 수수료는 <strong>VAT 포함 한 열</strong>, 할인은 <strong>플랫폼할인·판매자할인 두 열</strong>(정산예정액 계산에 넣지 않음), 유보·이월은 <strong>원인코드</strong>로 남깁니다.<br>
-      ③ 검산은 합계 일치가 아니라 <strong>다섯 줄이 서로 닫히는지</strong>입니다 — 총매출 − 수수료 = 정산예정, 정산예정 − 실입금 = 이월, 수수료 = 매입 세금계산서.
+      <ul class="three">
+        <li>① 채널별 파일의 합계를 <strong>더하지 마세요</strong>. 한 줄씩 옮겨 <strong>공통 열</strong>로 다시 쓰고, 기간은 <strong>채널의 기준일</strong>(구매확정일·매출인식일·주문·배달일)로 자릅니다.</li>
+        <li>② 수수료는 <strong>VAT 포함 한 열</strong>, 할인은 <strong>플랫폼할인·판매자할인 두 열</strong>(정산예정액 계산에 넣지 않음), 유보·이월은 <strong>원인코드</strong>로 남깁니다.</li>
+        <li>③ 검산은 합계 일치가 아니라 <strong>다섯 줄이 서로 닫히는지</strong>입니다 — 총매출 − 수수료 = 정산예정, 정산예정 − 실입금 = 이월, 수수료 = 매입 세금계산서.</li>
+      </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#collide">1. 채널 파일을 그대로 더하면 틀리는 이유 — 네 가지 충돌</a></li>
-      <li><a href="#columns">2. 한 장부의 설계 — 공통 12열과 조건부 1열</a></li>
-      <li><a href="#files">3. 원본 다섯 종 — 무엇을 내려받고, 단위가 무엇인가</a></li>
-      <li><a href="#map">4. 채널별 원본 열 → 공통 열 매핑 (스마트스토어 · 쿠팡 · 배달앱)</a></li>
-      <li><a href="#order">5. 합치는 순서 6단계 — 순서를 바꾸면 뒤에서 다 틀어진다</a></li>
-      <li><a href="#formulas">6. 실전 수식 5개 — 미정산 · 이중집계 · 수수료 이상</a></li>
-      <li><a href="#example">7. 가상 예시 — 12월 한 달, 3채널 5줄이 0원으로 닫히는 표</a></li>
-      <li><a href="#gap">8. 0원이 안 닫힐 때 — 원인코드 6개로 좁히는 순서</a></li>
-      <li><a href="#boundary">9. 12월 결산·1월 신고 경계 7곳</a></li>
-      <li><a href="#mistake">10. 자주 하는 실수 6가지</a></li>
-      <li><a href="#free">11. 오늘 30분 — 무료로 확인하는 순서</a></li>
-      <li><a href="#faq">12. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#collide">1 네 가지 충돌</a></li>
+      <li><a href="#columns">2 공통 12열</a></li>
+      <li><a href="#files">3 원본 다섯 종</a></li>
+      <li><a href="#map">4 열 매핑</a></li>
+      <li><a href="#order">5 합치는 순서</a></li>
+      <li><a href="#formulas">6 수식 5개</a></li>
+      <li><a href="#example">7 가상 예시</a></li>
+      <li><a href="#gap">8 원인코드 6개</a></li>
+      <li><a href="#boundary">9 12월 경계</a></li>
+      <li><a href="#mistake">10 실수 6가지</a></li>
+      <li><a href="#free">오늘 30분</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#source">근거 자료</a></li>
     </ul>
 
     <h2 id="collide">1. 채널 파일을 그대로 더하면 틀리는 이유 — 네 가지 충돌</h2>
-    <p>
-      두 채널만 되어도 첫 달에 바로 막힙니다. 스마트스토어 정산예정금 3,158,000원, 쿠팡 주정산 5,544,000원,
-      배민 입금 3,860,000원을 통장에서 더하면 12,350,000원인데, 신고 준비 서랍의 매출은 17,050,000원입니다.
-      이 차이는 <b>합계를 잘못 더해서</b>가 아니라, <b>세 파일이 서로 다른 자리에서 잘린 값</b>이기 때문입니다.
-      충돌은 네 가지뿐이고, 하나씩 장부의 열로 흡수합니다.
-    </p>
-    <div class="tablewrap" id="collide-t">
-      <table>
-        <thead><tr><th>충돌</th><th>채널마다 다른 것</th><th>장부에서의 해결</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>① 기준일</b></td>
-            <td>스마트스토어 <b>구매확정일</b>(세금신고기준일, 빠른정산은 집화일) · 쿠팡 <b>매출인식일</b>(구매확정 또는 배송완료+7일) · 배민 <b>주문·배달일</b> · 통장 <b>입금일</b></td>
-            <td><b>정산기준일</b> 열에 채널 기준일을 그대로. 결제일로 통일하지 않는다</td>
-          </tr>
-          <tr>
-            <td><b>② 수수료 표기</b></td>
-            <td>스마트스토어 결제금액은 <b>수수료 포함</b> · 쿠팡 요율은 <b>VAT 별도</b>표기 · 배민은 <b>부가세를 마지막 차감 항목</b>으로 · 요기요 이용료는 <b>VAT 포함</b></td>
-            <td><b>수수료(VAT 포함)</b> 한 열. 별도 표기 파일은 ×1.1 해서 넣는다</td>
-          </tr>
-          <tr>
-            <td><b>③ 할인 주체</b></td>
-            <td>네이버 <b>할인지원금·스토어쿠폰</b> · 쿠팡 <b>지원할인·판매자 할인쿠폰</b> · 배민 <b>배민부담금액·고객할인비용</b> · 요기요 <b>부담할인·사장님 부담</b> · 쿠팡이츠 <b>쿠팡부담·상점부담</b></td>
-            <td><b>플랫폼할인 · 판매자할인</b> 두 열. <b>정산예정액 계산에는 넣지 않는다</b></td>
-          </tr>
-          <tr>
-            <td><b>④ 유보·이월</b></td>
-            <td>쿠팡 <b>주 70% + 월 30%</b> · 스마트스토어 정산기준일 <b>+1영업일</b> · 배민 <b>3영업일</b> · 요기요 <b>5영업일</b> · 쿠팡이츠 <b>4영업일 + 출금 신청</b></td>
-            <td><b>이월</b>과 <b>원인코드</b>. 다음 달에 반대 부호로 사라지는지 확인</td>
-          </tr>
-        </tbody>
-      </table>
+    <p>두 채널만 되어도 첫 달에 바로 막힙니다. 스마트스토어 정산예정금 3,158,000원, 쿠팡 주정산 5,544,000원, 배민 입금 3,860,000원을 통장에서 더하면 12,350,000원인데, 신고 준비 서랍의 매출은 17,050,000원입니다. 세 파일이 서로 다른 자리에서 잘린 값이라서 생기는 차이입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 네 가지 충돌 — 채널마다 다른 것과 장부에서의 해결</div>
+      <div class="tablewrap" id="collide-t">
+        <table class="compact fit">
+          <colgroup><col style="width:13%"><col style="width:52%"><col style="width:35%"></colgroup>
+          <thead><tr><th>충돌</th><th>채널마다 다른 것</th><th>장부에서의 해결</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag r">①</span> <b>기준일</b></td><td>스마트스토어 구매확정일 (세금신고기준일, 빠른정산은 집화일) · 쿠팡 매출인식일 (구매확정 또는 배송완료+7일) · 배민 주문·배달일 · 통장 입금일</td><td>정산기준일 열에 채널 기준일을 그대로. 결제일로 통일하지 않는다</td></tr>
+            <tr><td><span class="tag r">②</span> <b>수수료 표기</b></td><td>스마트스토어 결제금액은 수수료 포함 · 쿠팡 요율은 VAT 별도 표기 · 배민은 부가세를 마지막 차감 항목으로 · 요기요 이용료는 VAT 포함</td><td>수수료(VAT 포함) 한 열. 별도 표기 파일은 ×1.1 해서 넣는다</td></tr>
+            <tr><td><span class="tag r">③</span> <b>할인 주체</b></td><td>네이버 할인지원금·스토어쿠폰 · 쿠팡 지원할인·판매자 할인쿠폰 · 배민 배민부담금액·고객할인비용 · 요기요 부담할인·사장님 부담 · 쿠팡이츠 쿠팡부담·상점부담</td><td>플랫폼할인 · 판매자할인 두 열. 정산예정액 계산에는 넣지 않는다</td></tr>
+            <tr><td><span class="tag r">④</span> <b>유보·이월</b></td><td>쿠팡 주 70% + 월 30% · 스마트스토어 정산기준일 +1영업일 · 배민 3영업일 · 요기요 5영업일 · 쿠팡이츠 4영업일 + 출금 신청</td><td>이월과 원인코드. 다음 달에 반대 부호로 사라지는지 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      네 충돌을 장부에서 흡수하면, 총매출과 통장의 차이는 <b>설명 가능한 세 덩어리</b>로 남습니다.
-      아래는 이 글의 예시(7절)에서 실제로 나오는 숫자입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>차이의 구성</th><th class="num">금액</th><th>왜 생기나</th></tr></thead>
-        <tbody>
-          <tr><td>현장·직접수령(통장 밖)</td><td class="num">+600,000</td><td>만나서결제·현장결제는 고객이 가게에서 냈다. 매출에는 있고 통장에는 없다</td></tr>
-          <tr><td>수수료(VAT 포함)</td><td class="num">+1,386,000</td><td>매출은 총액, 수수료는 플랫폼이 따로 가져간다. 매입 세금계산서로 돌아온다</td></tr>
-          <tr><td>기말 이월(유보 30%·월말)</td><td class="num">+2,714,000</td><td>12월 매출인데 1월에 입금된다. 사라진 돈이 아니라 다음 달 통장</td></tr>
-          <tr><td><b>합계</b></td><td class="num"><b>+4,700,000</b></td><td>17,050,000 − 12,350,000 = 4,700,000 (오차 0원)</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 총매출과 통장의 차이 — 설명 가능한 세 덩어리</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:28%"><col style="width:15%"><col style="width:57%"></colgroup>
+          <thead><tr><th>차이의 구성</th><th class="num">금액</th><th>왜 생기나</th></tr></thead>
+          <tbody>
+            <tr><td><b>현장·직접수령</b>(통장 밖)</td><td class="num">+600,000</td><td>만나서결제·현장결제는 고객이 가게에서 냈다. 매출에는 있고 통장에는 없다</td></tr>
+            <tr><td><b>수수료</b>(VAT 포함)</td><td class="num">+1,386,000</td><td>매출은 총액, 수수료는 플랫폼이 따로 가져간다. 매입 세금계산서로 돌아온다</td></tr>
+            <tr><td><b>기말 이월</b>(유보 30%·월말)</td><td class="num">+2,714,000</td><td>12월 매출인데 1월에 입금된다. 사라진 돈이 아니라 다음 달 통장</td></tr>
+            <tr><td><b>합계</b></td><td class="num"><b>+4,700,000</b></td><td><b>17,050,000 − 12,350,000 = 4,700,000 (오차 0원)</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">가상 값</p>
     </div>
-    <div class="warn">
-      <b>할인은 이 차이에 나타나지 않습니다 — 그래서 더 위험합니다</b>
-      플랫폼이 부담한 할인은 이미 고객 결제액에서 빠져 있고, 내가 부담한 할인도 마찬가지입니다.
-      총매출과 통장 양쪽에서 <strong>같이 작아지므로 차액이 0원</strong>이 됩니다. 그래서 할인은
-      “안 맞는 숫자”로 잡히지 않고 <strong>매출이 작아진 채로 조용히 지나갑니다.</strong>
-      어느 채널이 할인을 어디에 넣었는지는 4절 매핑표에서 확인하세요.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 할인은 이 차이에 나타나지 않습니다 — 그래서 더 위험합니다</div>
+      <div class="warn"><b>할인은 이 차이에 나타나지 않습니다 — 그래서 더 위험합니다</b>플랫폼이 부담한 할인은 이미 고객 결제액에서 빠져 있고, 내가 부담한 할인도 마찬가지입니다. 총매출과 통장 양쪽에서 같이 작아지므로 차액이 0원이 됩니다. 그래서 할인은 “안 맞는 숫자”로 잡히지 않고 매출이 작아진 채로 조용히 지나갑니다. 어느 채널이 할인을 어디에 넣었는지는 4절 매핑표에서 확인하세요.</div>
     </div>
+    <p>충돌은 네 가지뿐이고, 하나씩 장부의 열로 흡수합니다. 기준일·수수료 표기·할인 주체·유보와 이월이 다르면 같은 12월 매출이라도 통장에는 일부만 들어옵니다. 네 충돌을 장부에서 흡수하면 총매출과 통장의 차이는 설명 가능한 세 덩어리로 남습니다. 할인은 양쪽에서 같이 빠져 차액이 0원이 되므로, 매핑표에서 채널별 위치를 확인해야 합니다.</p>
 
     <h2 id="columns">2. 한 장부의 설계 — 공통 12열과 조건부 1열</h2>
-    <p>
-      장부는 “주문 1줄”이 아니라 <b>정산 라인 1줄</b>입니다. 스마트스토어는 상품주문 줄과 배송비 줄이 따로 내려오고,
-      쿠팡은 주정산 70%와 월정산 30%가 다른 회차에 들어오며, 배민은 <b>주문번호 없이 일자×주문유형 합계</b>로 옵니다.
-      이 셋을 억지로 “주문 1줄”로 맞추려 하면 매달 손으로 풀어야 합니다.
-    </p>
-    <div class="tablewrap" id="columns-t">
-      <table>
-        <thead><tr><th>열</th><th>넣는 값</th><th>왜 이 열인가</th></tr></thead>
-        <tbody>
-          <tr><td><b>1 채널</b></td><td>스마트스토어 / 쿠팡 / 배민 / 요기요 / 쿠팡이츠</td><td>합계를 다시 채널별로 쪼개고, 채널별 검산식이 다르기 때문</td></tr>
-          <tr><td><b>2 정산기준일</b></td><td>채널의 기준일 그대로(구매확정일·매출인식일·주문·배달일)</td><td>결제일로 바꾸면 경계 주문이 통째로 다른 달로 간다</td></tr>
-          <tr><td><b>3 주문번호</b></td><td>스마트스토어 상품주문번호 / 쿠팡 주문번호 / 요기요·쿠팡이츠 주문번호 / 배민은 <b>일자×주문유형 키</b></td><td>중복·미정산을 찾는 유일한 키. <b>텍스트 서식</b>으로</td></tr>
-          <tr><td><b>4 결제수단</b></td><td>카드 / 현금영수증 / 기타 / 만나서(현장)</td><td>홈택스 칸과 현장 수령을 가르는 열</td></tr>
-          <tr><td><b>5 총판매가</b></td><td>고객이 결제한 금액(할인 반영 후, 부가세 포함)</td><td>매출의 기준. 배송비가 포함된 금액이다</td></tr>
-          <tr><td><b>6 플랫폼할인</b></td><td>플랫폼이 부담한 할인·지원금</td><td>채널마다 매출 포함 여부가 달라 <b>참고 열</b>로만</td></tr>
-          <tr><td><b>7 판매자할인</b></td><td>내가 부담한 할인·쿠폰</td><td>이미 총판매가에 반영. 한 번 더 빼면 매출 과소</td></tr>
-          <tr><td><b>8 수수료(VAT 포함)</b></td><td>중개·결제·배달비·광고 등 플랫폼에 낸 수수료 합계</td><td>매입세액과 마진의 기준. VAT 포함으로 통일</td></tr>
-          <tr><td><b>9 배송비/배달비</b></td><td>총판매가 안에 든 배송비, 또는 별도 줄로 정산된 배송비</td><td>배송비가 정산에서 빠졌는지 보는 열</td></tr>
-          <tr><td><b>10 정산예정액</b></td><td>원본 파일의 정산(예정)금액 <b>그대로</b></td><td>요율로 다시 계산하지 않는다. 원본이 정답</td></tr>
-          <tr><td><b>11 실제입금액</b></td><td>통장에 찍힌 금액</td><td>미정산·이월 판정. 입금 회차 줄에 채운다</td></tr>
-          <tr><td><b>12 비고/원인코드</b></td><td>①~⑥ (8절)</td><td>0원이 안 닫히는 이유를 코드로 남긴다</td></tr>
-          <tr><td><b>+13 현장·직접수령</b><br><span class="tag">조건부</span></td><td>배달앱 만나서결제, 요기요 ‘현장에서 받은 금액’</td><td>통장 밖 매출. 없으면 열을 만들지 않아도 된다</td></tr>
-        </tbody>
-      </table>
+    <p>장부는 “주문 1줄”이 아니라 정산 라인 1줄입니다. 스마트스토어는 상품주문 줄과 배송비 줄이 따로 내려오고, 쿠팡은 주정산 70%와 월정산 30%가 다른 회차에 들어오며, 배민은 주문번호 없이 일자×주문유형 합계로 옵니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 한 장부의 설계 — 공통 12열과 조건부 +13열</div>
+      <div class="tablewrap" id="columns-t">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+          <thead><tr><th>열</th><th>넣는 값</th><th>왜 이 열인가</th></tr></thead>
+          <tbody>
+            <tr><td><b>1 채널</b></td><td>스마트스토어 / 쿠팡 / 배민 / 요기요 / 쿠팡이츠</td><td>합계를 다시 채널별로 쪼개고, 채널별 검산식이 다르기 때문</td></tr>
+            <tr><td><b>2 정산기준일</b></td><td>채널의 기준일 그대로(구매확정일·매출인식일·주문·배달일)</td><td>결제일로 바꾸면 경계 주문이 통째로 다른 달로 간다</td></tr>
+            <tr><td><b>3 주문번호</b></td><td>스마트스토어 상품주문번호 / 쿠팡 주문번호 / 요기요·쿠팡이츠 주문번호 / 배민은 일자×주문유형 키</td><td>중복·미정산을 찾는 유일한 키. 텍스트 서식으로</td></tr>
+            <tr><td><b>4 결제수단</b></td><td>카드 / 현금영수증 / 기타 / 만나서(현장)</td><td>홈택스 칸과 현장 수령을 가르는 열</td></tr>
+            <tr><td><b>5 총판매가</b></td><td>고객이 결제한 금액(할인 반영 후, 부가세 포함)</td><td>매출의 기준. 배송비가 포함된 금액이다</td></tr>
+            <tr><td><b>6 플랫폼할인</b></td><td>플랫폼이 부담한 할인·지원금</td><td>채널마다 매출 포함 여부가 달라 참고 열로만</td></tr>
+            <tr><td><b>7 판매자할인</b></td><td>내가 부담한 할인·쿠폰</td><td>이미 총판매가에 반영. 한 번 더 빼면 매출 과소</td></tr>
+            <tr><td><b>8 수수료(VAT 포함)</b></td><td>중개·결제·배달비·광고 등 플랫폼에 낸 수수료 합계</td><td>매입세액과 마진의 기준. VAT 포함으로 통일</td></tr>
+            <tr><td><b>9 배송비/배달비</b></td><td>총판매가 안에 든 배송비, 또는 별도 줄로 정산된 배송비</td><td>배송비가 정산에서 빠졌는지 보는 열</td></tr>
+            <tr><td><b>10 정산예정액</b></td><td>원본 파일의 정산(예정)금액 그대로</td><td>요율로 다시 계산하지 않는다. 원본이 정답</td></tr>
+            <tr><td><b>11 실제입금액</b></td><td>통장에 찍힌 금액</td><td>미정산·이월 판정. 입금 회차 줄에 채운다</td></tr>
+            <tr><td><b>12 비고/원인코드</b></td><td>①~⑥ (8절)</td><td>0원이 안 닫히는 이유를 코드로 남긴다</td></tr>
+            <tr><td><b>+13 현장·직접수령</b> <span class="tag g">조건부</span></td><td>배달앱 만나서결제, 요기요 ‘현장에서 받은 금액’</td><td>통장 밖 매출. 없으면 열을 만들지 않아도 된다</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="note">
-      <b>불변식 두 줄만 외우면 됩니다</b>
-      <code>정산예정액 = 총판매가 − 수수료(VAT 포함)</code> (현장수령은 정산예정액에 들어가지 않습니다)<br>
-      <code>이월 = 정산예정액 − 실제입금액</code> — 이월이 남은 줄은 다음 달에 반대 부호로 사라져야 정상입니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 불변식 두 줄만 외우면 됩니다</div>
+      <div class="note"><b>불변식 두 줄만 외우면 됩니다</b><code>정산예정액 = 총판매가 − 수수료(VAT 포함)</code> (현장수령은 정산예정액에 들어가지 않습니다)<br><code>이월 = 정산예정액 − 실제입금액</code> — 이월이 남은 줄은 다음 달에 반대 부호로 사라져야 정상입니다.</div>
     </div>
-    <div class="warn">
-      <b>정산예정액을 요율로 다시 계산하지 마세요</b>
-      채널 요율은 등급·카테고리·구간·프로모션으로 매달 달라지고, 배송비·광고비·환급이 섞입니다.
-      요율을 추정해 계산하면 <strong>차액이 “없는 것처럼” 사라집니다.</strong> 가장 위험한 결과입니다.
-      정산예정액은 원본 값을 넣고, 요율은 <strong>6절 수식 ④</strong>처럼 “이상한 줄을 찾는 용도”로만 씁니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 정산예정액을 요율로 다시 계산하지 마세요</div>
+      <div class="warn"><b>정산예정액을 요율로 다시 계산하지 마세요</b>채널 요율은 등급·카테고리·구간·프로모션으로 매달 달라지고, 배송비·광고비·환급이 섞입니다. 요율을 추정해 계산하면 차액이 “없는 것처럼” 사라집니다. 가장 위험한 결과입니다. 정산예정액은 원본 값을 넣고, 요율은 6절 수식 ④처럼 “이상한 줄을 찾는 용도”로만 씁니다.</div>
     </div>
+    <p>장부의 1~4열은 거래를 식별하고, 5~9열은 금액을 나누며, 10~12열은 정산이 닫혔는지를 봅니다. 3 주문번호 열은 텍스트 서식으로 둬야 앞자리 0이 사라지지 않습니다. 정산예정액은 원본 값을 넣고, 요율은 이상한 줄을 찾는 용도로만 씁니다. 요율을 추정해 계산하면 차액이 “없는 것처럼” 사라집니다.</p>
 
     <h2 id="files">3. 원본 다섯 종 — 무엇을 내려받고, 단위가 무엇인가</h2>
-    <p>
-      합치기 전에 파일부터 확인합니다. 같은 “정산내역”이라도 <b>기준일</b>과 <b>한 줄의 단위</b>가 다릅니다.
-    </p>
-    <div class="tablewrap" id="files-t">
-      <table>
-        <thead><tr><th>채널</th><th>파일 · 경로</th><th>기준일 · 한 줄의 단위</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>스마트스토어</b></td>
-            <td>판매자센터 → <b>정산관리 → 정산 내역 → 건별 정산내역</b> 다운로드</td>
-            <td><b>구매확정일</b>(세금신고기준일). 상품주문번호 1줄 + <b>배송비 별도 줄</b></td>
-          </tr>
-          <tr>
-            <td><b>쿠팡</b></td>
-            <td>윙 → <b>정산 → 매출내역</b>(구매확정) · 정산현황 → 회차 상세(정산내역서)</td>
-            <td><b>매출인식일</b>(구매확정 또는 배송완료+7일). 주문번호 1줄, 회차는 70%·30%로 갈림</td>
-          </tr>
-          <tr>
-            <td><b>배민</b></td>
-            <td>배민셀프서비스 → <b>정산내역 → 정산명세서</b>(이메일 xlsx) · 부가세신고내역</td>
-            <td><b>주문·배달일</b>. <b>일자 × 주문유형 합계</b> — 주문번호·주문시각 없음 <span class="tag">2차</span></td>
-          </tr>
-          <tr>
-            <td><b>요기요</b></td>
-            <td>사장님사이트 → 셀프서비스 → <b>정산/세금 → 정산내역</b> → 상호별·주문별 상세 다운로드</td>
-            <td><b>매출일</b>. 주문별 1줄, 입금일 기준 조회도 가능</td>
-          </tr>
-          <tr>
-            <td><b>쿠팡이츠</b></td>
-            <td>사장님 포털 → <b>매출 관리 → 매출내역서 다운로드</b> (<b>다음 달 5일부터</b>)</td>
-            <td><b>매출일</b>. 주문별 1줄, 정산금액·환급액 열 포함 <span class="tag">2차</span></td>
-          </tr>
-        </tbody>
-      </table>
+    <p>합치기 전에 파일부터 확인합니다. 같은 “정산내역”이라도 기준일과 한 줄의 단위가 다릅니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 원본 다섯 종 — 파일·경로·기준일과 한 줄의 단위</div>
+      <div class="tablewrap" id="files-t">
+        <table class="compact fit">
+          <colgroup><col style="width:14%"><col style="width:44%"><col style="width:42%"></colgroup>
+          <thead><tr><th>채널</th><th>파일 · 경로</th><th>기준일 · 한 줄의 단위</th></tr></thead>
+          <tbody>
+            <tr><td><span class="plat n">스마트스토어</span></td><td>판매자센터 → 정산관리 → 정산 내역 → 건별 정산내역 다운로드</td><td>구매확정일 (세금신고기준일). 상품주문번호 1줄 + 배송비 별도 줄</td></tr>
+            <tr><td><span class="plat f">쿠팡</span></td><td>윙 → 정산 → 매출내역 (구매확정) · 정산현황 → 회차 상세(정산내역서)</td><td>매출인식일 (구매확정 또는 배송완료+7일). 주문번호 1줄, 회차는 70%·30%로 갈림</td></tr>
+            <tr><td><span class="plat l">배민</span></td><td>배민셀프서비스 → 정산내역 → 정산명세서 (이메일 xlsx) · 부가세신고내역</td><td>주문·배달일. 일자 × 주문유형 합계 — 주문번호·주문시각 없음 <span class="tag g">2차</span></td></tr>
+            <tr><td><span class="plat">요기요</span></td><td>사장님사이트 → 셀프서비스 → 정산/세금 → 정산내역 → 상호별·주문별 상세 다운로드</td><td>매출일. 주문별 1줄, 입금일 기준 조회도 가능</td></tr>
+            <tr><td><span class="plat">쿠팡이츠</span></td><td>사장님 포털 → 매출 관리 → 매출내역서 다운로드 (다음 달 5일부터)</td><td>매출일. 주문별 1줄, 정산금액·환급액 열 포함 <span class="tag g">2차</span></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="small">
-      배민은 2025년 4월 1일 이후 내역부터 개편된 정산내역 화면에서 조회되고, 그 이전 내역은 정산명세서를 이메일로 받습니다(공식 안내).
-      정산명세서 파일은 암호가 걸려 있고, 열리는 비밀번호는 사업자(대표자) 생년월일 6자리입니다.
-    </p>
-    <div class="note">
-      <b>배민만 주문번호가 없습니다</b>
-      배민 정산명세서는 <strong>정산 대상일 × 주문유형</strong>(알뜰·한집배달, 가게배달, 포장)별 합계입니다.
-      그래서 배민 줄은 <strong>일자×주문유형 키</strong>로 두고, 주문 단위 대조가 필요하면 배민셀프서비스의 주문내역과
-      부가세신고내역(<a href="/guides/delivery-app-vat-sales-vs-settlement.html" data-goatcounter-click="guide-multi-ledger/delivery-vat" data-goatcounter-title="배달앱 부가세 신고 — 총매출과 정산 입금액 차이">배달앱 부가세 글</a>)을 따로 봅니다. 없는 주문번호를 억지로 만들면 그 열이 매달 빈칸이 됩니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 배민 정산명세서 — 2025-04-01 이후와 파일 암호</div>
+      <div class="note"><b>배민 정산명세서 — 2025-04-01 이후와 파일 암호</b>배민은 2025년 4월 1일 이후 내역부터 개편된 정산내역 화면에서 조회되고, 그 이전 내역은 정산명세서를 이메일로 받습니다(공식 안내). 정산명세서 파일은 암호가 걸려 있고, 열리는 비밀번호는 사업자(대표자) 생년월일 6자리입니다.</div>
     </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 배민만 주문번호가 없습니다</div>
+      <div class="note"><b>배민만 주문번호가 없습니다</b>배민 정산명세서는 정산 대상일 × 주문유형 (알뜰·한집배달, 가게배달, 포장)별 합계입니다. 그래서 배민 줄은 일자×주문유형 키로 두고, 주문 단위 대조가 필요하면 배민셀프서비스의 주문내역과 <a href="/guides/delivery-app-vat-sales-vs-settlement.html" data-goatcounter-click="guide-multi-ledger/delivery-vat" data-goatcounter-title="배달앱 부가세 신고 — 총매출과 정산 입금액 차이">부가세신고내역(배달앱 부가세 글)</a>을 따로 봅니다. 없는 주문번호를 억지로 만들면 그 열이 매달 빈칸이 됩니다.</div>
+    </div>
+    <p>배민은 2025년 4월 1일 이후 내역부터 개편된 화면에서 조회됩니다. 정산명세서 파일 암호는 사업자(대표자) 생년월일 6자리입니다. 요기요와 쿠팡이츠는 주문별 상세 파일이 있어 주문번호로 붙일 수 있습니다.</p>
 
     <h2 id="map">4. 채널별 원본 열 → 공통 열 매핑</h2>
-    <p>
-      매핑표는 세 장입니다. 표에 없는 열은 장부에 넣지 않습니다 — 넣는 순간 “이게 무슨 돈인지” 매달 다시 고민하게 됩니다.
-    </p>
+    <p>매핑표는 세 장입니다. 표에 없는 열은 장부에 넣지 않습니다 — 넣는 순간 “이게 무슨 돈인지” 매달 다시 고민하게 됩니다. 스마트스토어는 결제금액에 수수료가 이미 포함되어 있으니 여기서 수수료를 또 빼면 두 번 뺍니다.</p>
 
-    <h3>4-1. 스마트스토어 — 상품주문 줄과 배송비 줄이 따로 온다</h3>
-    <div class="tablewrap" id="mapss">
-      <table>
-        <thead><tr><th>원본 열 · 구분</th><th>공통 열</th><th>주의</th></tr></thead>
-        <tbody>
-          <tr><td>상품주문번호</td><td>주문번호</td><td>텍스트 서식. 숫자로 바뀌면 앞자리가 사라져 다른 주문과 붙는다</td></tr>
-          <tr><td>정산기준일</td><td>정산기준일</td><td>결제일이 아니라 <b>구매확정일</b>(빠른정산은 집화일)</td></tr>
-          <tr><td>결제금액</td><td>총판매가</td><td><b>수수료 포함</b> 금액. 여기서 수수료를 또 빼면 두 번 뺀다</td></tr>
-          <tr><td>구분 = 배송비 줄 / 배송비</td><td>배송비/배달비</td><td>주문의 모든 상품이 끝나야 배송비가 정산된다</td></tr>
-          <tr><td>결제수수료 + 매출연동수수료</td><td>수수료(VAT 포함)</td><td>두 줄을 더해 한 열. 줄별 합계는 수수료 상세내역에서 확인</td></tr>
-          <tr><td>정산예정금액</td><td>정산예정액</td><td>그대로. 정산 미확정건은 금액이 비어 있다</td></tr>
-          <tr><td>정산상태</td><td>비고/원인코드</td><td>정산 미확정·정산 전 취소는 차액이 아니라 ④·⑥</td></tr>
-          <tr><td>스토어 쿠폰 · 네이버 할인지원금 · Npay 포인트</td><td>판매자할인 · 플랫폼할인</td><td>‘기타’에 섞여 있다. 스토어 쿠폰은 혜택 정산에서 확인해 기타 매출에서 차감(공식 안내)</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 4-1 스마트스토어 — 상품주문 줄과 배송비 줄이 따로 온다</div>
+      <div class="tablewrap" id="mapss">
+        <table class="compact fit">
+          <colgroup><col style="width:33%"><col style="width:22%"><col style="width:45%"></colgroup>
+          <thead><tr><th>원본 열 · 구분</th><th>공통 열</th><th>주의</th></tr></thead>
+          <tbody>
+            <tr><td><b>상품주문번호</b></td><td>주문번호</td><td>텍스트 서식. 숫자로 바뀌면 앞자리가 사라져 다른 주문과 붙는다</td></tr>
+            <tr><td><b>정산기준일</b></td><td>정산기준일</td><td>결제일이 아니라 구매확정일 (빠른정산은 집화일)</td></tr>
+            <tr><td><b>결제금액</b></td><td>총판매가</td><td>수수료 포함 금액. 여기서 수수료를 또 빼면 두 번 뺀다</td></tr>
+            <tr><td><b>구분 = 배송비 줄</b></td><td>배송비/배달비</td><td>주문의 모든 상품이 끝나야 배송비가 정산된다</td></tr>
+            <tr><td><b>결제수수료 + 매출연동수수료</b></td><td>수수료(VAT 포함)</td><td>두 줄을 더해 한 열. 줄별 합계는 수수료 상세내역에서 확인</td></tr>
+            <tr><td><b>정산예정금액</b></td><td>정산예정액</td><td>그대로. 정산 미확정건은 금액이 비어 있다</td></tr>
+            <tr><td><b>정산상태</b></td><td>비고/원인코드</td><td>정산 미확정·정산 전 취소는 차액이 아니라 ④·⑥</td></tr>
+            <tr><td><b>스토어 쿠폰 · 네이버 할인지원금 · Npay 포인트</b></td><td>판매자할인 · 플랫폼할인</td><td>‘기타’에 섞여 있다. 스토어 쿠폰은 혜택 정산에서 확인해 기타 매출에서 차감(공식 안내)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <h3>4-2. 쿠팡 — 매출금액(A)부터 최종지급예정액까지</h3>
-    <div class="tablewrap" id="mapcp">
-      <table>
-        <thead><tr><th>원본 열</th><th>공통 열</th><th>주의</th></tr></thead>
-        <tbody>
-          <tr><td>주문번호</td><td>주문번호</td><td>정산서는 주문 단위, 회차는 주 단위. 두 키를 섞지 않는다</td></tr>
-          <tr><td>매출인식일(recognitionDate)</td><td>정산기준일</td><td>결제완료일(saleDate)을 넣으면 30편의 차이가 그대로 재현된다</td></tr>
-          <tr><td>매출금액(A) = 판매액 − 쿠팡지원할인</td><td>총판매가</td><td>이미 쿠팡 지원 할인이 빠진 값</td></tr>
-          <tr><td>쿠팡지원할인</td><td>플랫폼할인</td><td>총판매가에 넣지 않는다(이미 빠져 있음)</td></tr>
-          <tr><td>판매자 할인쿠폰(B)</td><td>판매자할인</td><td>매출금액에서 따로 빠지는 칸이 있다</td></tr>
-          <tr><td>판매수수료(C) + 수수료 부가세</td><td>수수료(VAT 포함)</td><td>요율은 <b>VAT 별도</b> 표기. 두 값을 더해 넣는다</td></tr>
-          <tr><td>배송비 정산(총 배송비 − 수수료 − VAT)</td><td>배송비/배달비</td><td>배송비 수수료 3%(VAT 별도) <span class="tag">2차</span>는 수수료 쪽</td></tr>
-          <tr><td>정산대상액(E) · 최종지급예정액</td><td>정산예정액</td><td><b>주정산 70%·월정산 30% 두 줄</b>로 쪼개 넣는다</td></tr>
-          <tr><td>정산차감(F)</td><td>비고/원인코드</td><td>고객 보상·취소 등. ⑥으로 남기고 다음 회차에 반영 확인</td></tr>
-          <tr><td>정산유형 · 지급비율</td><td>비고/원인코드</td><td>70/100을 안 적으면 다음 달 유보금을 두 번 센다</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 4-2 쿠팡 — 매출금액(A)부터 최종지급예정액까지</div>
+      <div class="tablewrap" id="mapcp">
+        <table class="compact fit">
+          <colgroup><col style="width:33%"><col style="width:22%"><col style="width:45%"></colgroup>
+          <thead><tr><th>원본 열</th><th>공통 열</th><th>주의</th></tr></thead>
+          <tbody>
+            <tr><td><b>주문번호</b></td><td>주문번호</td><td>정산서는 주문 단위, 회차는 주 단위. 두 키를 섞지 않는다</td></tr>
+            <tr><td><b>매출인식일(recognitionDate)</b></td><td>정산기준일</td><td>결제완료일(saleDate)을 넣으면 30편의 차이가 그대로 재현된다</td></tr>
+            <tr><td><b>매출금액(A) = 판매액 − 쿠팡지원할인</b></td><td>총판매가</td><td>이미 쿠팡 지원 할인이 빠진 값</td></tr>
+            <tr><td><b>쿠팡지원할인</b></td><td>플랫폼할인</td><td>총판매가에 넣지 않는다(이미 빠져 있음)</td></tr>
+            <tr><td><b>판매자 할인쿠폰(B)</b></td><td>판매자할인</td><td>매출금액에서 따로 빠지는 칸이 있다</td></tr>
+            <tr><td><b>판매수수료(C) + 수수료 부가세</b></td><td>수수료(VAT 포함)</td><td>요율은 VAT 별도 표기. 두 값을 더해 넣는다</td></tr>
+            <tr><td><b>배송비 정산(총 배송비 − 수수료 − VAT)</b></td><td>배송비/배달비</td><td>배송비 수수료 3%(VAT 별도) <span class="tag g">2차</span>는 수수료 쪽</td></tr>
+            <tr><td><b>정산대상액(E) · 최종지급예정액</b></td><td>정산예정액</td><td>주정산 70%·월정산 30% 두 줄로 쪼개 넣는다</td></tr>
+            <tr><td><b>정산차감(F)</b></td><td>비고/원인코드</td><td>고객 보상·취소 등. ⑥으로 남기고 다음 회차에 반영 확인</td></tr>
+            <tr><td><b>정산유형 · 지급비율</b></td><td>비고/원인코드</td><td>70/100을 안 적으면 다음 달 유보금을 두 번 센다</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <h3>4-3. 배달앱 — 이름은 다르고 성격은 같다</h3>
-    <div class="tablewrap" id="mapda">
-      <table>
-        <thead><tr><th>성격</th><th>배민 · 요기요 · 쿠팡이츠</th><th>공통 열</th></tr></thead>
-        <tbody>
-          <tr><td><b>판매</b></td><td>배민 <b>주문금액</b>(바로결제/만나서결제) · 요기요 <b>주문금액(A)</b> · 쿠팡이츠 <b>주문금액</b>(총금액·결제금액과 다름)</td><td>총판매가</td></tr>
-          <tr><td><b>현장 결제</b></td><td>배민 <b>정산 제외(만나서결제금액)</b> · 요기요 <b>현장에서 받은 금액(E)</b> · 쿠팡이츠 없음</td><td>+13 현장·직접수령</td></tr>
-          <tr><td><b>플랫폼 부담 할인</b></td><td>배민 <b>배민부담금액</b> · 요기요 <b>요기요 부담할인</b>(정산금액 영향 없음) · 쿠팡이츠 <b>쿠팡부담 쿠폰</b></td><td>플랫폼할인</td></tr>
-          <tr><td><b>내 부담 할인</b></td><td>배민 <b>할인·마케팅 비용</b> · 요기요 <b>사장님 부담 할인</b> · 쿠팡이츠 <b>쿠폰(상점부담)</b></td><td>판매자할인</td></tr>
-          <tr><td><b>앱 수수료</b></td><td>배민 <b>중개이용료·결제정산수수료·배민배달비·우리가게클릭</b>+부가세 · 요기요 <b>주문중개·외부결제·배달대행·광고 이용료</b>(VAT 포함) · 쿠팡이츠 <b>서비스이용료</b>(공급가+VAT)</td><td>수수료(VAT 포함)</td></tr>
-          <tr><td><b>배달비</b></td><td>배민 <b>가게배달팁</b>(내 매출) / <b>배민배달비</b>(내 비용) · 요기요 <b>가게배달 배달요금</b>(내 매출) / <b>배달대행 이용료</b> · 쿠팡이츠 <b>배달비</b>(내 비용, 고객 부담 배달비는 내 매출 아님)</td><td>배송비/배달비 · 수수료</td></tr>
-          <tr><td><b>정산·입금</b></td><td>배민 <b>입금금액</b> · 요기요 <b>정산금액(D)</b>와 <b>입금받으실 금액(F)</b> · 쿠팡이츠 <b>정산금액·환급액</b></td><td>정산예정액 · 실제입금액</td></tr>
-          <tr><td><b>출금 전</b></td><td>쿠팡이츠 <b>출금 가능 금액</b>(신청 전이면 통장 0원)</td><td>원인코드 ⑤</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 4-3 배달앱 — 이름은 다르고 성격은 같다</div>
+      <div class="tablewrap" id="mapda">
+        <table class="compact fit">
+          <colgroup><col style="width:16%"><col style="width:56%"><col style="width:28%"></colgroup>
+          <thead><tr><th>성격</th><th>배민 · 요기요 · 쿠팡이츠</th><th>공통 열</th></tr></thead>
+          <tbody>
+            <tr><td><b>판매</b></td><td>배민 주문금액 (바로결제/만나서결제) · 요기요 주문금액(A) · 쿠팡이츠 주문금액 (총금액·결제금액과 다름)</td><td>총판매가</td></tr>
+            <tr><td><b>현장 결제</b></td><td>배민 정산 제외(만나서결제금액) · 요기요 현장에서 받은 금액(E) · 쿠팡이츠 없음</td><td>+13 현장·직접수령</td></tr>
+            <tr><td><b>플랫폼 부담 할인</b></td><td>배민 배민부담금액 · 요기요 요기요 부담할인 (정산금액 영향 없음) · 쿠팡이츠 쿠팡부담 쿠폰</td><td>플랫폼할인</td></tr>
+            <tr><td><b>내 부담 할인</b></td><td>배민 할인·마케팅 비용 · 요기요 사장님 부담 할인 · 쿠팡이츠 쿠폰(상점부담)</td><td>판매자할인</td></tr>
+            <tr><td><b>앱 수수료</b></td><td>배민 중개이용료·결제정산수수료·배민배달비·우리가게클릭 +부가세 · 요기요 주문중개·외부결제·배달대행·광고 이용료 (VAT 포함) · 쿠팡이츠 서비스이용료 (공급가+VAT)</td><td>수수료(VAT 포함)</td></tr>
+            <tr><td><b>배달비</b></td><td>배민 가게배달팁 (내 매출) / 배민배달비 (내 비용) · 요기요 가게배달 배달요금 (내 매출) / 배달대행 이용료 · 쿠팡이츠 배달비 (내 비용, 고객 부담 배달비는 내 매출 아님)</td><td>배송비/배달비 · 수수료</td></tr>
+            <tr><td><b>정산·입금</b></td><td>배민 입금금액 · 요기요 정산금액(D) 와 입금받으실 금액(F) · 쿠팡이츠 정산금액·환급액</td><td>정산예정액 · 실제입금액</td></tr>
+            <tr><td><b>출금 전</b></td><td>쿠팡이츠 출금 가능 금액 (신청 전이면 통장 0원)</td><td>원인코드 ⑤</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="warn">
-      <b>요기요는 정산금액과 입금액이 다릅니다</b>
-      파일의 계산식은 <strong>정산금액(D) = 주문금액(A) + 일회용컵보증금(B) − 차감금액(C)</strong>이고,
-      실제 입금은 <strong>입금받으실 금액(F) = D − 현장에서 받은 금액(E)</strong>입니다(파일 안내 기준 <span class="tag">2차</span>).
-      D를 실제입금액 열에 넣으면 현장결제가 있는 달마다 “덜 들어왔다”가 됩니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 요기요는 정산금액과 입금액이 다릅니다</div>
+      <div class="warn"><b>요기요는 정산금액과 입금액이 다릅니다</b>파일의 계산식은 <b>정산금액(D) = 주문금액(A) + 일회용컵보증금(B) − 차감금액(C)</b> 이고, 실제 입금은 <b>입금받으실 금액(F) = D − 현장에서 받은 금액(E)</b> 입니다(파일 안내 기준 <span class="tag g">2차</span>). D를 실제입금액 열에 넣으면 현장결제가 있는 달마다 “덜 들어왔다”가 됩니다.</div>
     </div>
 
     <h2 id="order">5. 합치는 순서 6단계 — 순서를 바꾸면 뒤에서 다 틀어진다</h2>
-    <ol class="flow">
-      <li><b>원본은 읽기 전용으로 둔다</b> 내려받은 파일은 그대로 두고, 작업은 사본에서 합니다. 원본을 고치면 다음 달에 무엇이 달라졌는지 비교할 수 없습니다.</li>
-      <li><b>정산기준일을 채널 기준으로 채운다</b> 스마트스토어는 구매확정일, 쿠팡은 매출인식일, 배달앱은 주문·배달일. <b>결제일로 통일하지 않습니다.</b></li>
-      <li><b>키를 텍스트로 맞춘다</b> 주문번호는 전부 텍스트 서식. 하이픈·앞자리 0이 사라지면 서로 다른 주문이 같은 키가 됩니다.</li>
-      <li><b>금액을 세 덩어리로 자른다</b> 총판매가(수수료 포함·부가세 포함) / 수수료(VAT 포함) / 배송비. 여기서 VAT를 빼고 넣으면 채널마다 10%씩 어긋납니다.</li>
-      <li><b>정산예정액은 원본, 실제입금액은 통장</b> 정산예정액은 파일에 적힌 값, 실제입금액은 통장에 찍힌 값. 둘을 섞으면 미정산을 영원히 못 찾습니다.</li>
-      <li><b>원인코드로 안 닫히는 줄을 표시한다</b> ①~⑥ 중 하나를 붙입니다. 코드가 안 붙는 줄만 사람이 보면 됩니다.</li>
-    </ol>
-    <div class="note">
-      <b>입금은 주문 줄이 아니라 회차 줄에 붙입니다</b>
-      통장에는 “쿠팡 5,544,000원” 한 줄로 들어오는데, 그 안에 주문이 수백 건입니다.
-      주문 줄마다 통장 금액을 1:1로 붙이려 하면 반드시 실패합니다.
-      장부는 <strong>정산 라인</strong> 단위로 두고, <strong>입금 회차 줄</strong>에서 통장과 만나게 하세요.
-      이 예시의 5줄이 그렇게 만들어진 장부입니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 합치는 순서 6단계</div>
+      <ol class="flow">
+        <li><b>원본은 읽기 전용으로 둔다</b> 내려받은 파일은 그대로 두고, 작업은 사본에서 합니다. 원본을 고치면 다음 달에 무엇이 달라졌는지 비교할 수 없습니다.</li>
+        <li><b>정산기준일을 채널 기준으로 채운다</b> 스마트스토어는 구매확정일, 쿠팡은 매출인식일, 배달앱은 주문·배달일. 결제일로 통일하지 않습니다.</li>
+        <li><b>키를 텍스트로 맞춘다</b> 주문번호는 전부 텍스트 서식. 하이픈·앞자리 0이 사라지면 서로 다른 주문이 같은 키가 됩니다.</li>
+        <li><b>금액을 세 덩어리로 자른다</b> 총판매가(수수료 포함·부가세 포함) / 수수료(VAT 포함) / 배송비. 여기서 VAT를 빼고 넣으면 채널마다 10%씩 어긋납니다.</li>
+        <li><b>정산예정액은 원본, 실제입금액은 통장</b> 정산예정액은 파일에 적힌 값, 실제입금액은 통장에 찍힌 값. 둘을 섞으면 미정산을 영원히 못 찾습니다.</li>
+        <li><b>원인코드로 안 닫히는 줄을 표시한다</b> ①~⑥ 중 하나를 붙입니다. 코드가 안 붙는 줄만 사람이 보면 됩니다.</li>
+      </ol>
     </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 입금은 주문 줄이 아니라 회차 줄에 붙입니다</div>
+      <div class="note"><b>입금은 주문 줄이 아니라 회차 줄에 붙입니다</b>통장에는 “쿠팡 5,544,000원” 한 줄로 들어오는데, 그 안에 주문이 수백 건입니다. 주문 줄마다 통장 금액을 1:1로 붙이려 하면 반드시 실패합니다. 장부는 정산 라인 단위로 두고, 입금 회차 줄에서 통장과 만나게 하세요. 이 예시의 5줄이 그렇게 만들어진 장부입니다.</div>
+    </div>
+    <p>순서를 바꾸면 뒤에서 다 틀어집니다. 예를 들어 금액을 VAT 별도로 먼저 더해 버리면 채널마다 10%씩 어긋난 채 합계가 맞는 것처럼 보입니다. ① 원본은 사본에서 작업하고, ② 정산기준일은 채널 기준으로 채우며, ③ 주문번호는 텍스트 서식으로 맞춥니다. ④ 금액은 세 덩어리로 자르고, ⑤ 정산예정액은 원본·실제입금액은 통장, ⑥ 원인코드로 안 닫히는 줄만 표시합니다. 입금은 주문 줄이 아니라 회차 줄에 붙입니다.</p>
 
     <h2 id="formulas">6. 실전 수식 5개 — 미정산 · 이중집계 · 수수료 이상</h2>
-    <p>
-      아래는 장부 시트의 열 순서(2절)를 그대로 쓴 수식입니다. 값은 2행부터, 요율표·통장·원본 시트가 같은 파일에 있다고 가정합니다.
-      <b>XLOOKUP은 Microsoft 365·Excel 2021 이상</b>에서 동작하고, 그 이하 버전은 <code>INDEX</code>+<code>MATCH</code>로 바꿔 씁니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>시트</th><th>열 순서</th></tr></thead>
-        <tbody>
-          <tr><td><b>장부</b></td><td>A 채널 · B 정산기준일 · C 주문번호 · D 결제수단 · E 총판매가 · F 플랫폼할인 · G 판매자할인 · H 수수료 · I 배송비 · J 정산예정 · K 실제입금 · L 원인코드 · M 현장수령</td></tr>
-          <tr><td><b>요율표</b></td><td>A 채널 · B 기준 요율(VAT 포함) · C 메모</td></tr>
-          <tr><td><b>통장</b></td><td>A 입금일 · B 금액 · C 적요 · D 채널</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h3>① 정산예정액 붙이기 — 원본 파일에서 장부로</h3>
-    <pre><code>=IFERROR(XLOOKUP($C2, 쿠팡정산!$A:$A, 쿠팡정산!$H:$H), "")</code></pre>
-    <p class="small">주문번호로 원본의 정산금액을 그대로 가져옵니다. <b>요율로 다시 계산하지 않습니다.</b> 원본에 없는 주문은 빈칸으로 남겨 “확인 대상”이 되게 합니다.</p>
+    <p>아래는 장부 시트의 열 순서(2절)를 그대로 쓴 수식입니다. 값은 2행부터, 요율표·통장·원본 시트가 같은 파일에 있다고 가정합니다. XLOOKUP은 Microsoft 365·Excel 2021 이상에서 동작하고, 그 이하 버전은 INDEX + MATCH로 바꿔 씁니다. 수식이 잡은 줄만 정산서 상세에서 확인하면 됩니다. 원본에 없는 주문은 빈칸으로 남겨 “확인 대상”이 되게 합니다.</p>
 
-    <h3>② 미정산·차액 판정 — 이월은 차액이 아니다</h3>
-    <pre><code>=IF($K2="","미입금",
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 수식이 참조하는 시트별 열 순서</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:16%"><col style="width:84%"></colgroup>
+          <thead><tr><th>시트</th><th>열 순서</th></tr></thead>
+          <tbody>
+            <tr><td><b>장부</b></td><td>A 채널 · B 정산기준일 · C 주문번호 · D 결제수단 · E 총판매가 · F 플랫폼할인 · G 판매자할인 · H 수수료 · I 배송비 · J 정산예정 · K 실제입금 · L 원인코드 · M 현장수령</td></tr>
+            <tr><td><b>요율표</b></td><td>A 채널 · B 기준 요율(VAT 포함) · C 메모</td></tr>
+            <tr><td><b>통장</b></td><td>A 입금일 · B 금액 · C 적요 · D 채널</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> ① 정산예정액 붙이기 — 원본 파일에서 장부로</div>
+      <pre><code>=IFERROR(XLOOKUP($C2, 쿠팡정산!$A:$A, 쿠팡정산!$H:$H), "")</code></pre>
+      <p class="small">주문번호로 원본의 정산금액을 그대로 가져옵니다. 요율로 다시 계산하지 않습니다. 원본에 없는 주문은 빈칸으로 남겨 “확인 대상”이 되게 합니다.</p>
+    </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> ② 미정산·차액 판정 — 이월은 차액이 아니다</div>
+      <pre><code>=IF($K2="","미입금",
    IF(ABS($J2-$K2)&lt;=10,"",
    IF($L2&lt;&gt;"","이월 "&amp;TEXT($J2-$K2,"#,##0"),
    "차액 "&amp;TEXT($J2-$K2,"#,##0"))))</code></pre>
-    <p class="small">10원 이하는 반올림으로 통과시킵니다. <b>원인코드가 적힌 줄은 차액이 아니라 이월</b>로 표시되므로, 사람이 볼 줄이 “차액”과 “미입금”만 남습니다.</p>
-
-    <h3>③ 이중집계 검출 — 같은 파일을 두 번 붙였을 때</h3>
-    <pre><code>=IF(COUNTIFS($A:$A,$A2,$C:$C,$C2,$E:$E,$E2)&gt;1,"중복","")</code></pre>
-    <p class="small">채널·주문번호·총판매가가 모두 같은 줄이 2개 이상이면 중복입니다. 재다운로드, 복사·붙여넣기, 파일 2개를 겹쳐 올린 경우가 여기서 걸립니다.</p>
-
-    <h3>④ 수수료 요율 이상 — 과다·과소 청구 찾기</h3>
-    <pre><code>=IFERROR(IF(ABS($H2/($E2+$I2)
+      <p class="small">10원 이하는 반올림으로 통과시킵니다. 원인코드가 적힌 줄은 차액이 아니라 이월로 표시되므로, 사람이 볼 줄이 “차액”과 “미입금”만 남습니다.</p>
+    </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> ③ 이중집계 검출 — 같은 파일을 두 번 붙였을 때</div>
+      <pre><code>=IF(COUNTIFS($A:$A,$A2,$C:$C,$C2,$E:$E,$E2)&gt;1,"중복","")</code></pre>
+      <p class="small">채널·주문번호·총판매가가 모두 같은 줄이 2개 이상이면 중복입니다. 재다운로드, 복사·붙여넣기, 파일 2개를 겹쳐 올린 경우가 여기서 걸립니다.</p>
+    </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> ④ 수수료 요율 이상 — 과다·과소 청구 찾기</div>
+      <pre><code>=IFERROR(IF(ABS($H2/($E2+$I2)
   -XLOOKUP($A2,요율표!$A:$A,요율표!$B:$B))&gt;0.005,"요율 확인",""),"요율 없음")</code></pre>
-    <p class="small">수수료 ÷ (총판매가+배송비)를 요율표의 <b>VAT 포함 요율</b>과 비교합니다. 0.5%p 넘게 벌어지면 그 줄만 정산서 상세를 봅니다.</p>
-
-    <h3>⑤ 채널·월 3줄 합계 — 정산예정 · 실입금 · 이월</h3>
-    <pre><code>정산예정 =SUMIFS($J:$J,$A:$A,$A10,$B:$B,"&gt;="&amp;$B$8,$B:$B,"&lt;="&amp;EOMONTH($B$8,0))
+      <p class="small">수수료 ÷ (총판매가+배송비)를 요율표의 VAT 포함 요율과 비교합니다. 0.5%p 넘게 벌어지면 그 줄만 정산서 상세를 봅니다.</p>
+    </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> ⑤ 채널·월 3줄 합계 — 정산예정 · 실입금 · 이월</div>
+      <pre><code>정산예정 =SUMIFS($J:$J,$A:$A,$A10,$B:$B,"&gt;="&amp;$B$8,$B:$B,"&lt;="&amp;EOMONTH($B$8,0))
 실입금   =SUMIFS($K:$K,$A:$A,$A10,$B:$B,"&gt;="&amp;$B$8,$B:$B,"&lt;="&amp;EOMONTH($B$8,0))
 이월     = 정산예정 - 실입금</code></pre>
-    <p class="small"><b>B8에 그 달 1일</b>을 넣으면 그 달만 집계됩니다. 이월은 0이어야 하고, 남으면 ②의 원인코드와 대조합니다.</p>
-
-    <p class="small">
-      보조로 원인코드별 건수를 셉니다 — <code>=COUNTIFS($A:$A,"쿠팡",$L:$L,"④*")</code>.
-      채널별 ④(이월) 건수가 지난달과 비슷해야 정상이고, 갑자기 늘면 그 달에 정산이 밀린 것입니다.
-    </p>
-    <div class="warn">
-      <b>④번 수식은 “요율이 이상하다”까지만 말해 줍니다</b>
-      수수료 열에는 중개이용료·결제수수료·배달비·광고비가 다 들어 있습니다. 광고비를 많이 쓴 달은
-      요율이 정상이어도 역산값이 올라갑니다. 그래서 ④가 잡은 줄은 <strong>정산서 상세에서 항목을 나눠</strong> 보고,
-      <strong>수수료율 자체를 판단하지는 않습니다.</strong> 계약·등급·구간은 내 계정 화면이 기준입니다.
+      <p class="small">B8에 그 달 1일을 넣으면 그 달만 집계됩니다. 이월은 0이어야 하고, 남으면 ②의 원인코드와 대조합니다.</p>
+    </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 보조 — 원인코드별 건수 세기</div>
+      <div class="note"><b>보조 — 원인코드별 건수 세기</b><code>=COUNTIFS($A:$A,"쿠팡",$L:$L,"④*")</code> — 채널별 ④(이월) 건수가 지난달과 비슷해야 정상이고, 갑자기 늘면 그 달에 정산이 밀린 것입니다.</div>
+    </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> ④번 수식은 “요율이 이상하다”까지만 말해 줍니다</div>
+      <div class="warn"><b>④번 수식은 “요율이 이상하다”까지만 말해 줍니다</b>수수료 열에는 중개이용료·결제수수료·배달비·광고비가 다 들어 있습니다. 광고비를 많이 쓴 달은 요율이 정상이어도 역산값이 올라갑니다. 그래서 ④가 잡은 줄은 정산서 상세에서 항목을 나눠 보고, 수수료율 자체를 판단하지는 않습니다. 계약·등급·구간은 내 계정 화면이 기준입니다.</div>
     </div>
 
     <h2 id="example">7. 가상 예시 — 12월 한 달, 3채널 5줄이 0원으로 닫히는 표</h2>
-    <p>
-      아래는 <b>전부 가상</b>입니다. 일반과세자, 2026년 12월 귀속(1월 25일 신고 대상),
-      스마트스토어·쿠팡(마켓플레이스·판매자배송)·배민 3채널, 수수료율·금액은 설명을 위한 <b>가정값</b>입니다.
-      실제 요율은 채널·등급·카테고리·구간에 따라 다릅니다.
-    </p>
+    <p>아래는 전부 가상입니다. 일반과세자, 2026년 12월 귀속(1월 25일 신고 대상), 스마트스토어·쿠팡(마켓플레이스·판매자배송)·배민 3채널, 수수료율·금액은 설명을 위한 가정값입니다. 실제 요율은 채널·등급·카테고리·구간에 따라 다릅니다. ①~③ 표가 서로 닫히는지 보면 됩니다.</p>
 
-    <h3>① 판매와 수수료 — 5줄</h3>
-    <div class="tablewrap" id="example-t">
-      <table>
-        <thead><tr><th>줄</th><th>채널 · 결제수단</th><th class="num">총판매가</th><th class="num">수수료</th><th class="num">배송비</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>스마트스토어 <span class="small">구매확정 12월 · 카드/현금</span></td><td class="num">3,290,000</td><td class="num">132,000</td><td class="num">120,000</td></tr>
-          <tr><td>2</td><td>쿠팡 주정산 70% <span class="small">매출인식 12월</span></td><td class="num">6,160,000</td><td class="num">616,000</td><td class="num">0</td></tr>
-          <tr><td>3</td><td>쿠팡 유보 30% <span class="small">같은 매출, 1월 지급</span></td><td class="num">2,640,000</td><td class="num">264,000</td><td class="num">0</td></tr>
-          <tr><td>4</td><td>배민 바로결제 <span class="small">주문·배달일 12월</span></td><td class="num">4,360,000</td><td class="num">330,000</td><td class="num">0</td></tr>
-          <tr><td>5</td><td>배민 만나서결제 <span class="small">현장 수령 600,000</span></td><td class="num">0</td><td class="num">44,000</td><td class="num">0</td></tr>
-          <tr><td colspan="2"><b>합계</b></td><td class="num"><b>16,450,000</b></td><td class="num"><b>1,386,000</b></td><td class="num"><b>120,000</b></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 25</span> ① 판매와 수수료 — 5줄</div>
+      <div class="tablewrap" id="example-t">
+        <table class="compact fit">
+          <colgroup><col style="width:7%"><col style="width:31%"><col style="width:21%"><col style="width:21%"><col style="width:20%"></colgroup>
+          <thead><tr><th>줄</th><th>채널 · 결제수단</th><th class="num">총판매가</th><th class="num">수수료</th><th class="num">배송비</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>스마트스토어 구매확정 12월 · 카드/현금</td><td class="num">3,290,000</td><td class="num">132,000</td><td class="num">120,000</td></tr>
+            <tr><td>2</td><td>쿠팡 주정산 70% 매출인식 12월</td><td class="num">6,160,000</td><td class="num">616,000</td><td class="num">0</td></tr>
+            <tr><td>3</td><td>쿠팡 유보 30% 같은 매출, 1월 지급</td><td class="num">2,640,000</td><td class="num">264,000</td><td class="num">0</td></tr>
+            <tr><td>4</td><td>배민 바로결제 주문·배달일 12월</td><td class="num">4,360,000</td><td class="num">330,000</td><td class="num">0</td></tr>
+            <tr><td>5</td><td>배민 만나서결제 현장 수령 600,000</td><td class="num">0</td><td class="num">44,000</td><td class="num">0</td></tr>
+            <tr><td><b>합계</b></td><td></td><td class="num"><b>16,450,000</b></td><td class="num"><b>1,386,000</b></td><td class="num"><b>120,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">가상 값</p>
     </div>
-    <p class="small">
-      스마트스토어 3,290,000 = 상품 3,170,000 + 배송비 120,000. 수수료 132,000 = 결제수수료 99,000 + 매출연동수수료 33,000(모두 VAT 포함).
-      쿠팡은 판매수수료 880,000(VAT 포함)을 70%·30%로 나눠 두 줄에 넣었습니다. 배민 만나서결제 줄은 총판매가 0인 이유가 있습니다 —
-      돈은 이미 가게에서 받았고, 플랫폼에는 그 주문의 중개이용료 44,000만 냅니다(현장 수령 600,000은 13번째 열).
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 26</span> ①표의 속내 — 수수료와 만나서결제 줄</div>
+      <div class="note"><b>①표의 속내 — 수수료와 만나서결제 줄</b>스마트스토어 3,290,000 = 상품 3,170,000 + 배송비 120,000. 수수료 132,000 = 결제수수료 99,000 + 매출연동수수료 33,000(모두 VAT 포함). 쿠팡은 판매수수료 880,000(VAT 포함)을 70%·30%로 나눠 두 줄에 넣었습니다. 배민 만나서결제 줄은 총판매가 0인 이유가 있습니다 — 돈은 이미 가게에서 받았고, 플랫폼에는 그 주문의 중개이용료 44,000만 냅니다(현장 수령 600,000은 13번째 열).</div>
+    </div>
 
-    <h3>② 정산과 입금 — 같은 5줄</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>채널</th><th class="num">정산예정</th><th class="num">실입금</th><th class="num">이월</th></tr></thead>
-        <tbody>
-          <tr><td>스마트스토어</td><td class="num">3,158,000</td><td class="num">2,990,000</td><td class="num">168,000</td></tr>
-          <tr><td>쿠팡 70%</td><td class="num">5,544,000</td><td class="num">5,544,000</td><td class="num">0</td></tr>
-          <tr><td>쿠팡 30%</td><td class="num">2,376,000</td><td class="num">0</td><td class="num">2,376,000</td></tr>
-          <tr><td>배민 바로결제</td><td class="num">4,030,000</td><td class="num">3,860,000</td><td class="num">170,000</td></tr>
-          <tr><td>배민 만나서</td><td class="num">−44,000</td><td class="num">−44,000</td><td class="num">0</td></tr>
-          <tr><td><b>합계</b></td><td class="num"><b>15,064,000</b></td><td class="num"><b>12,350,000</b></td><td class="num"><b>2,714,000</b></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 27</span> ② 정산과 입금 — 같은 5줄</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:31%"><col style="width:23%"><col style="width:23%"><col style="width:23%"></colgroup>
+          <thead><tr><th>채널</th><th class="num">정산예정</th><th class="num">실입금</th><th class="num">이월</th></tr></thead>
+          <tbody>
+            <tr><td>스마트스토어</td><td class="num">3,158,000</td><td class="num">2,990,000</td><td class="num">168,000</td></tr>
+            <tr><td>쿠팡 70%</td><td class="num">5,544,000</td><td class="num">5,544,000</td><td class="num">0</td></tr>
+            <tr><td>쿠팡 30%</td><td class="num">2,376,000</td><td class="num">0</td><td class="num">2,376,000</td></tr>
+            <tr><td>배민 바로결제</td><td class="num">4,030,000</td><td class="num">3,860,000</td><td class="num">170,000</td></tr>
+            <tr><td>배민 만나서</td><td class="num">−44,000</td><td class="num">−44,000</td><td class="num">0</td></tr>
+            <tr><td><b>합계</b></td><td class="num"><b>15,064,000</b></td><td class="num"><b>12,350,000</b></td><td class="num"><b>2,714,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">가상 값</p>
     </div>
-    <p class="small">
-      원인 코드 ④는 <b>정산 주기·이월</b>입니다 — 스마트스토어는 12/31 확정분 168,000원이 1월 입금, 쿠팡은 월 단위 유보 2,376,000원,
-      배민은 12/29~31 주문 170,000원이 1월 입금입니다. ①은 현장 수령 600,000원이 통장 밖이라는 표시입니다.
-    </p>
-
-    <h3>③ 다섯 번의 검산 — 전부 0원</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>검산</th><th>계산</th><th class="num">결과</th></tr></thead>
-        <tbody>
-          <tr><td>총매출과 통장의 차이</td><td>17,050,000 − 12,350,000 = 600,000(현장) + 1,386,000(수수료) + 2,714,000(이월)</td><td class="num"><b>4,700,000</b></td></tr>
-          <tr><td>불변식</td><td>16,450,000(총판매가) − 1,386,000(수수료) = 정산예정</td><td class="num"><b>15,064,000</b></td></tr>
-          <tr><td>이월</td><td>15,064,000 − 12,350,000 = 168,000 + 2,376,000 + 170,000</td><td class="num"><b>2,714,000</b></td></tr>
-          <tr><td>수수료 계산서</td><td>1,386,000 = 공급가액 1,260,000 + 매입세액 126,000</td><td class="num"><b>1,386,000</b></td></tr>
-          <tr><td>매출세액(참고)</td><td>17,050,000 ÷ 11 = 공급가액 15,500,000 + 세액 1,550,000</td><td class="num"><b>1,550,000</b></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 28</span> ②표의 속내 — 원인 코드 ④와 ①</div>
+      <div class="note"><b>②표의 속내 — 원인 코드 ④와 ①</b>원인 코드 ④는 정산 주기·이월입니다 — 스마트스토어는 12/31 확정분 168,000원이 1월 입금, 쿠팡은 월 단위 유보 2,376,000원, 배민은 12/29~31 주문 170,000원이 1월 입금입니다. ①은 현장 수령 600,000원이 통장 밖이라는 표시입니다.</div>
     </div>
-    <p class="small">
-      총매출 17,050,000 = 총판매가 16,450,000 + 현장수령 600,000. 아래 표의 수수료 계산서는 채널별로 이렇게 나뉩니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>공급자</th><th class="num">공급가액</th><th class="num">부가세</th><th class="num">합계</th></tr></thead>
-        <tbody>
-          <tr><td>스마트스토어(네이버파이낸셜)</td><td class="num">120,000</td><td class="num">12,000</td><td class="num">132,000</td></tr>
-          <tr><td>쿠팡(판매수수료)</td><td class="num">800,000</td><td class="num">80,000</td><td class="num">880,000</td></tr>
-          <tr><td>배민(중개 + 결제정산)</td><td class="num">340,000</td><td class="num">34,000</td><td class="num">374,000</td></tr>
-          <tr><td><b>합계</b></td><td class="num"><b>1,260,000</b></td><td class="num"><b>126,000</b></td><td class="num"><b>1,386,000</b></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 29</span> ③ 다섯 번의 검산 — 전부 0원</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:18%"><col style="width:64%"><col style="width:18%"></colgroup>
+          <thead><tr><th>검산</th><th>계산</th><th class="num">결과</th></tr></thead>
+          <tbody>
+            <tr><td><b>총매출과 통장의 차이</b></td><td>17,050,000 − 12,350,000 = 600,000(현장) + 1,386,000(수수료) + 2,714,000(이월)</td><td class="num"><b>4,700,000</b></td></tr>
+            <tr><td><b>불변식</b></td><td>16,450,000(총판매가) − 1,386,000(수수료) = 정산예정</td><td class="num"><b>15,064,000</b></td></tr>
+            <tr><td><b>이월</b></td><td>15,064,000 − 12,350,000 = 168,000 + 2,376,000 + 170,000</td><td class="num"><b>2,714,000</b></td></tr>
+            <tr><td><b>수수료 계산서</b></td><td>1,386,000 = 공급가액 1,260,000 + 매입세액 126,000</td><td class="num"><b>1,386,000</b></td></tr>
+            <tr><td><b>매출세액(참고)</b></td><td>17,050,000 ÷ 11 = 공급가액 15,500,000 + 세액 1,550,000</td><td class="num"><b>1,550,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">가상 값</p>
     </div>
-    <div class="tip">
-      <b>이 예시에서 배우는 것</b>
-      다섯 줄이 모두 닫힙니다. <strong>총매출에서 통장까지 4,700,000원</strong>이 남는데, 그 구성이
-      현장 600,000 + 수수료 1,386,000 + 이월 2,714,000으로 정확히 설명됩니다.
-      수수료 1,386,000은 <strong>매입 세금계산서 합계</strong>와 같고, 이월 2,714,000은
-      <strong>1월 통장에 반대 부호로 나타나야 하는 돈</strong>입니다.
-      설명이 안 되는 잔액이 남으면 그게 진짜 찾아야 할 차액입니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 30</span> 총매출 17,050,000의 구성</div>
+      <div class="note"><b>총매출 17,050,000의 구성</b>총매출 17,050,000 = 총판매가 16,450,000 + 현장수령 600,000. 아래 표의 수수료 계산서는 채널별로 나뉩니다.</div>
+    </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 31</span> 수수료 계산서 — 채널별 공급가액·부가세·합계</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:37%"><col style="width:21%"><col style="width:21%"><col style="width:21%"></colgroup>
+          <thead><tr><th>공급자</th><th class="num">공급가액</th><th class="num">부가세</th><th class="num">합계</th></tr></thead>
+          <tbody>
+            <tr><td>스마트스토어(네이버파이낸셜)</td><td class="num">120,000</td><td class="num">12,000</td><td class="num">132,000</td></tr>
+            <tr><td>쿠팡(판매수수료)</td><td class="num">800,000</td><td class="num">80,000</td><td class="num">880,000</td></tr>
+            <tr><td>배민(중개 + 결제정산)</td><td class="num">340,000</td><td class="num">34,000</td><td class="num">374,000</td></tr>
+            <tr><td><b>합계</b></td><td class="num"><b>1,260,000</b></td><td class="num"><b>126,000</b></td><td class="num"><b>1,386,000</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">가상 값</p>
+    </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 32</span> 이 예시에서 배우는 것 — 다섯 줄이 모두 닫힙니다</div>
+      <div class="tip"><b>이 예시에서 배우는 것 — 다섯 줄이 모두 닫힙니다</b>총매출에서 통장까지 4,700,000원이 남는데, 그 구성이 현장 600,000 + 수수료 1,386,000 + 이월 2,714,000으로 정확히 설명됩니다. 수수료 1,386,000은 매입 세금계산서 합계와 같고, 이월 2,714,000은 1월 통장에 반대 부호로 나타나야 하는 돈입니다. 설명이 안 되는 잔액이 남으면 그게 진짜 찾아야 할 차액입니다.</div>
     </div>
 
     <h2 id="gap">8. 0원이 안 닫힐 때 — 원인코드 6개로 좁히는 순서</h2>
-    <p>
-      검산이 안 맞을 때 표 전체를 다시 보지 않습니다. 원인코드 하나씩 지우면 남는 것은 대개 한두 줄입니다.
-    </p>
-    <div class="tablewrap" id="gap-t">
-      <table>
-        <thead><tr><th>코드</th><th>뜻</th><th>먼저 볼 화면</th></tr></thead>
-        <tbody>
-          <tr><td><b>① 현장·직접수령</b></td><td>만나서결제·현장결제로 통장에 안 들어온 돈</td><td>배민 정산내역의 <b>정산 제외</b>, 요기요 <b>현장에서 받은 금액</b></td></tr>
-          <tr><td><b>② 수수료·배달비·광고비</b></td><td>매출은 총액인데 통장에서 빠진 돈</td><td>정산서의 비용·차감 항목, 매입 세금계산서</td></tr>
-          <tr><td><b>③ 할인·쿠폰</b></td><td>누가 부담했는지에 따라 매출이 달라지는 항목</td><td>혜택 정산(스마트스토어), 쿠폰(상점부담)(쿠팡이츠), 고객할인비용(배민)</td></tr>
-          <tr><td><b>④ 정산 주기·이월</b></td><td>12월 매출이 1월에 들어오는 돈(쿠팡 유보 30% 포함)</td><td>정산 캘린더, 정산예정일, 다음 달 통장</td></tr>
-          <tr><td><b>⑤ 출금 신청 전</b></td><td>정산은 끝났는데 통장에 없는 돈</td><td>쿠팡이츠 <b>정산 관리 → 출금 가능 금액</b>, 고객확인(KYC) 승인</td></tr>
-          <tr><td><b>⑥ 환급·조정</b></td><td>상생 요금제 차액 환급, 마이너스 계산서, 보정금액</td><td>쿠팡이츠 환급액, 요기요 마이너스 줄, 배민 보정금액·손실 환급</td></tr>
-        </tbody>
-      </table>
+    <p>검산이 안 맞을 때 표 전체를 다시 보지 않습니다. 원인코드 하나씩 지우면 남는 것은 대개 한두 줄입니다. 이번 달 장부를 닫을 때 “다음 달 확인 목록”에 줄과 금액만 옮겨 두면 다음 달에 5분으로 끝납니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 33</span> 원인코드 6개 — 뜻과 먼저 볼 화면</div>
+      <div class="tablewrap" id="gap-t">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:38%"><col style="width:42%"></colgroup>
+          <thead><tr><th>코드</th><th>뜻</th><th>먼저 볼 화면</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag">①</span> <b>현장·직접수령</b></td><td>만나서결제·현장결제로 통장에 안 들어온 돈</td><td>배민 정산내역의 정산 제외, 요기요 현장에서 받은 금액</td></tr>
+            <tr><td><span class="tag">②</span> <b>수수료·배달비·광고비</b></td><td>매출은 총액인데 통장에서 빠진 돈</td><td>정산서의 비용·차감 항목, 매입 세금계산서</td></tr>
+            <tr><td><span class="tag">③</span> <b>할인·쿠폰</b></td><td>누가 부담했는지에 따라 매출이 달라지는 항목</td><td>혜택 정산(스마트스토어), 쿠폰(상점부담)(쿠팡이츠), 고객할인비용(배민)</td></tr>
+            <tr><td><span class="tag">④</span> <b>정산 주기·이월</b></td><td>12월 매출이 1월에 들어오는 돈(쿠팡 유보 30% 포함)</td><td>정산 캘린더, 정산예정일, 다음 달 통장</td></tr>
+            <tr><td><span class="tag">⑤</span> <b>출금 신청 전</b></td><td>정산은 끝났는데 통장에 없는 돈</td><td>쿠팡이츠 정산 관리 → 출금 가능 금액, 고객확인(KYC) 승인</td></tr>
+            <tr><td><span class="tag">⑥</span> <b>환급·조정</b></td><td>상생 요금제 차액 환급, 마이너스 계산서, 보정금액</td><td>쿠팡이츠 환급액, 요기요 마이너스 줄, 배민 보정금액·손실 환급</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="note">
-      <b>다음 달에 확인하는 것이 가장 빠른 검사입니다</b>
-      ④·⑤·⑥은 <strong>다음 달에 반대 부호나 같은 금액으로 나타나야</strong> 정상입니다.
-      이번 달 장부를 닫을 때 “다음 달 확인 목록”에 줄과 금액만 옮겨 두면, 다음 달에 5분으로 끝납니다.
-      반대로 다음 달에도 안 나타나면 그때가 진짜 미정산·과다 청구입니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 34</span> 다음 달에 확인하는 것이 가장 빠른 검사입니다</div>
+      <div class="note"><b>다음 달에 확인하는 것이 가장 빠른 검사입니다</b>④·⑤·⑥은 다음 달에 반대 부호나 같은 금액으로 나타나야 정상입니다. 이번 달 장부를 닫을 때 “다음 달 확인 목록”에 줄과 금액만 옮겨 두면, 다음 달에 5분으로 끝납니다. 반대로 다음 달에도 안 나타나면 그때가 진짜 미정산·과다 청구입니다.</div>
     </div>
 
     <h2 id="boundary">9. 12월 결산·1월 신고 경계 7곳</h2>
-    <div class="tablewrap" id="boundary-t">
-      <table>
-        <thead><tr><th>자리</th><th>무엇이 어긋나나</th><th>확인</th></tr></thead>
-        <tbody>
-          <tr><td>12월 29~31일 주문</td><td>매출은 12월, 입금은 1월(배민 3·쿠팡이츠 4·요기요 5영업일)</td><td>주문번호 목록으로 이월분 남기기</td></tr>
-          <tr><td>쿠팡 마지막 주 구매확정</td><td>70%는 12월, 30% 유보는 1월 → 12월 통장이 작아 보임</td><td>정산유형·지급비율을 장부에 적었는지</td></tr>
-          <tr><td>스마트스토어 12/31 구매확정</td><td>정산기준일 +1영업일이라 1월 초 지급</td><td>정산예정일 열, 건별 정산내역의 지급일</td></tr>
-          <tr><td>쿠팡이츠 12월 매출</td><td>출금 신청 전이면 통장 0원</td><td>출금 가능 금액·출금 신청 이력</td></tr>
-          <tr><td>12월분 수수료 계산서</td><td>스마트스토어 다음 달 3영업일, 쿠팡 다음 달 5영업일, 요기요 10일 발행·11일 전송</td><td>매입 세금계산서·홈택스 매입 조회</td></tr>
-          <tr><td>쿠팡이츠 상생 요금제 12월 차액</td><td>월 마감 후 다음 달 5영업일 이내 환급 → 1월 입금</td><td>환급액은 매출이 아니라 <b>수수료 조정</b></td></tr>
-          <tr><td>구매확정 후 취소</td><td>다음 달 수수료 계산서에 마이너스로 붙음</td><td>스마트스토어 공식 안내(취소 처리일 기준 월 계산서)</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 35</span> 12월 결산·1월 신고 경계 7곳</div>
+      <div class="tablewrap" id="boundary-t">
+        <table class="compact fit">
+          <colgroup><col style="width:28%"><col style="width:40%"><col style="width:32%"></colgroup>
+          <thead><tr><th>자리</th><th>무엇이 어긋나나</th><th>확인</th></tr></thead>
+          <tbody>
+            <tr><td><b>12월 29~31일 주문</b></td><td>매출은 12월, 입금은 1월(배민 3·쿠팡이츠 4·요기요 5영업일)</td><td>주문번호 목록으로 이월분 남기기</td></tr>
+            <tr><td><b>쿠팡 마지막 주 구매확정</b></td><td>70%는 12월, 30% 유보는 1월 → 12월 통장이 작아 보임</td><td>정산유형·지급비율을 장부에 적었는지</td></tr>
+            <tr><td><b>스마트스토어 12/31 구매확정</b></td><td>정산기준일 +1영업일이라 1월 초 지급</td><td>정산예정일 열, 건별 정산내역의 지급일</td></tr>
+            <tr><td><b>쿠팡이츠 12월 매출</b></td><td>출금 신청 전이면 통장 0원</td><td>출금 가능 금액·출금 신청 이력</td></tr>
+            <tr><td><b>12월분 수수료 계산서</b></td><td>스마트스토어 다음 달 3영업일, 쿠팡 다음 달 5영업일, 요기요 10일 발행·11일 전송</td><td>매입 세금계산서·홈택스 매입 조회</td></tr>
+            <tr><td><b>쿠팡이츠 상생 요금제 12월 차액</b></td><td>월 마감 후 다음 달 5영업일 이내 환급 → 1월 입금</td><td>환급액은 매출이 아니라 수수료 조정</td></tr>
+            <tr><td><b>구매확정 후 취소</b></td><td>다음 달 수수료 계산서에 마이너스로 붙음</td><td>스마트스토어 공식 안내(취소 처리일 기준 월 계산서)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="small">
-      배민은 정산내역 상태값에 <b>이월</b>(소액 기준 미만)이 따로 있고, <b>정산보류</b>는 계좌 오류 등으로 입금이 멈춘 상태입니다.
-      둘 다 “안 들어온 돈”이지만 원인이 달라서, ④와 ⑤로 나눠 적어야 다음 달에 헷갈리지 않습니다.
-    </p>
-
-    <p class="small">
-      반품·취소를 어느 과세기간에서 빼야 하는지는
-      <a href="/guides/seller-return-refund-settlement-vat.html" data-goatcounter-click="guide-ledger/return-vat" data-goatcounter-title="반품·취소 정산 차감과 부가세 — 구매확정 전후 4가지">반품·취소 정산 차감과 부가세</a>에서 구매확정 전후 4가지 경우로 나눠 정리했습니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 36</span> 배민 이월과 정산보류 — 둘 다 ④·⑤로 나눠 적기</div>
+      <div class="note"><b>배민 이월과 정산보류 — 둘 다 ④·⑤로 나눠 적기</b>배민은 정산내역 상태값에 이월(소액 기준 미만)이 따로 있고, 정산보류는 계좌 오류 등으로 입금이 멈춘 상태입니다. 둘 다 “안 들어온 돈”이지만 원인이 달라서, ④와 ⑤로 나눠 적어야 다음 달에 헷갈리지 않습니다.</div>
+    </div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 37</span> 반품·취소는 어느 과세기간에서 빼나</div>
+      <div class="note"><b>반품·취소는 어느 과세기간에서 빼나</b>반품·취소를 어느 과세기간에서 빼야 하는지는 <a href="/guides/seller-return-refund-settlement-vat.html" data-goatcounter-click="guide-ledger/return-vat" data-goatcounter-title="반품·취소 정산 차감과 부가세 — 구매확정 전후 4가지">반품·취소 정산 차감과 부가세</a>에서 구매확정 전후 4가지 경우로 나눠 정리했습니다.</div>
+    </div>
+    <p>12월은 다른 달보다 어긋나는 자리가 많습니다. 12월 29~31일 주문은 매출은 12월, 입금은 1월입니다. 쿠팡 30% 유보와 스마트스토어 12/31 구매확정도 1월 지급이고, 쿠팡이츠는 출금 신청 전이면 통장이 0원입니다. 12월분 수수료 계산서는 스마트스토어 다음 달 3영업일, 쿠팡 다음 달 5영업일, 요기요 10일 발행·11일 전송입니다.</p>
 
     <h2 id="mistake">10. 자주 하는 실수 6가지</h2>
-    <div class="tablewrap" id="mistake-t">
-      <table>
-        <thead><tr><th>실수</th><th>결과</th><th>바로잡는 법</th></tr></thead>
-        <tbody>
-          <tr><td>채널 파일 합계를 그대로 더함</td><td>현장결제·카드매출이 두 번 잡혀 매출 과다</td><td>한 줄씩 공통 열로 옮기고, 신고 기준은 채널별 신고자료 한 곳으로</td></tr>
-          <tr><td>결제일로 기간을 자름</td><td>구매확정·매출인식과 어긋나 매달 차액</td><td>정산기준일 열에 채널 기준일 그대로</td></tr>
-          <tr><td>수수료 VAT를 빼고 넣음</td><td>채널마다 10%씩 어긋난 채 합계가 “맞는 것처럼” 보임</td><td>수수료(VAT 포함) 한 열, 별도 표기는 ×1.1</td></tr>
-          <tr><td>할인을 한 번 더 뺌</td><td>매출 과소</td><td>할인은 두 참고 열에서만. 정산예정액 계산에 넣지 않기</td></tr>
-          <tr><td>70% 입금만 보고 차액이라 판단</td><td>없는 차액을 쫓으며 시간을 씀</td><td>정산유형·지급비율을 먼저 확인하고 30%를 이월로</td></tr>
-          <tr><td>요율을 추정해 정산예정액을 계산</td><td>차액이 사라진 것처럼 보임</td><td>정산예정액은 원본 값. 요율은 이상 검출에만</td></tr>
-        </tbody>
-      </table>
+    <p>여섯 가지는 대부분 합계를 그대로 더했기 때문에 생깁니다. 첫째, 채널 합계를 그대로 더하지 않기. 둘째, 결제일로 기간을 자르지 않기. 셋째, 수수료를 VAT 포함으로 통일하기.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 38</span> 자주 하는 실수 6가지</div>
+      <div id="mistake-t">
+        <div class="ox"><div class="x"><span class="mk">✗</span>① 채널 파일 합계를 그대로 더함 → 현장결제·카드매출이 두 번 잡혀 매출 과다</div><div class="o"><span class="mk">✓</span>한 줄씩 공통 열로 옮기고, 신고 기준은 채널별 신고자료 한 곳으로</div></div>
+        <div class="ox"><div class="x"><span class="mk">✗</span>② 결제일로 기간을 자름 → 구매확정·매출인식과 어긋나 매달 차액</div><div class="o"><span class="mk">✓</span>정산기준일 열에 채널 기준일 그대로</div></div>
+        <div class="ox"><div class="x"><span class="mk">✗</span>③ 수수료 VAT를 빼고 넣음 → 채널마다 10%씩 어긋난 채 합계가 “맞는 것처럼” 보임</div><div class="o"><span class="mk">✓</span>수수료(VAT 포함) 한 열, 별도 표기는 ×1.1</div></div>
+        <div class="ox"><div class="x"><span class="mk">✗</span>④ 할인을 한 번 더 뺌 → 매출 과소</div><div class="o"><span class="mk">✓</span>할인은 두 참고 열에서만. 정산예정액 계산에 넣지 않기</div></div>
+        <div class="ox"><div class="x"><span class="mk">✗</span>⑤ 70% 입금만 보고 차액이라 판단 → 없는 차액을 쫓으며 시간을 씀</div><div class="o"><span class="mk">✓</span>정산유형·지급비율을 먼저 확인하고 30%를 이월로</div></div>
+        <div class="ox"><div class="x"><span class="mk">✗</span>⑥ 요율을 추정해 정산예정액을 계산 → 차액이 사라진 것처럼 보임</div><div class="o"><span class="mk">✓</span>정산예정액은 원본 값. 요율은 이상 검출에만</div></div>
+      </div>
     </div>
 
-    <h2 id="free">11. 오늘 30분 — 무료로 확인하는 순서</h2>
+
+<h2 id="free">11. 오늘 30분 — 무료로 확인하는 순서</h2>
     <p>
       아래 도구는 <b>파일을 서버로 보내지 않고</b> 브라우저 안에서만 계산하는 무료 체험과,
       파일 앞 10줄로 결과 1쪽을 받아 보는 무료 대조입니다. 신고서 작성·세무 판단은 하지 않습니다.
@@ -765,64 +849,48 @@ pre{white-space:pre-wrap;word-break:break-word}
         <b>부가세 신고서 작성·세무 판단을 대신하지 않습니다.</b> 신고서 작성과 공제 판단은 세무대리인·관할 세무서에 확인하세요.
       </p>
     </div>
-
-    <h2 id="faq">12. 자주 묻는 질문</h2>
+    <h2 id="faq">자주 묻는 질문</h2>
     <details>
       <summary>채널이 두 개뿐인데 통합 장부가 필요한가요?</summary>
-      <p>두 채널만 되어도 필요합니다. 기준일이 다르고 수수료 표기가 다르기 때문에, 합계를 더하면 현장결제와 카드매출이 두 번 잡히고 유보금이 빠집니다. 채널이 하나라면 기존 정산서 한 장으로 충분하지만, 둘 이상이면 공통 열 장부가 매달 반복되는 대조 시간을 줄여 줍니다.</p>
+      <p>두 채널만 되어도 필요합니다. 기준일이 다르고 수수료 표기가 다르기 때문에, 합계를 더하면 현장결제와 카드매출이 두 번 잡히고 유보금이 빠집니다. 채널이 하나라면 기존 정산서 한 장으로 충분하지만, 둘 이상이면 공통 열 장부가 매달 반복되는 대조 시간을 줄여 줍니다. <a href="#collide">→ 1·2절</a></p>
     </details>
     <details>
       <summary>채널별 파일을 그냥 더하면 왜 안 맞나요?</summary>
-      <p>세 파일이 서로 다른 자리에서 잘린 값이기 때문입니다. 스마트스토어는 구매확정일, 쿠팡은 매출인식일, 배달앱은 주문·배달일 기준이고, 수수료는 어떤 파일은 포함이고 어떤 파일은 VAT 별도 표기입니다. 여기에 쿠팡 30% 유보와 배달앱 영업일 정산이 겹쳐, 같은 달 매출이라도 통장에는 일부만 들어옵니다.</p>
-    </details>
-    <details>
-      <summary>정산기준일은 무엇으로 맞추나요?</summary>
-      <p>채널의 기준일을 그대로 쓰고, 하나로 통일하지 않습니다. 스마트스토어는 구매확정일, 쿠팡은 매출인식일, 배달앱은 주문·배달일, 통장은 입금일입니다. 결제일로 통일하면 구매확정 전 취소와 배송완료 후 확정이 다른 달로 밀려 매달 같은 차액이 생깁니다.</p>
+      <p>세 파일이 서로 다른 자리에서 잘린 값이기 때문입니다. 스마트스토어는 구매확정일, 쿠팡은 매출인식일, 배달앱은 주문·배달일 기준이고, 수수료는 어떤 파일은 포함이고 어떤 파일은 VAT 별도 표기입니다. 여기에 쿠팡 30% 유보와 배달앱 영업일 정산이 겹쳐, 같은 달 매출이라도 통장에는 일부만 들어옵니다. <a href="#collide">→ 1절</a></p>
     </details>
     <details>
       <summary>수수료는 VAT 포함으로 넣나요, 별도로 넣나요?</summary>
-      <p>VAT 포함 한 열로 통일합니다. 쿠팡 요율은 VAT 별도로 표기되므로 수수료와 수수료 부가세를 더해 넣고, 스마트스토어와 배민도 VAT 포함 금액으로 맞춥니다. 섞어서 넣으면 채널마다 10%씩 어긋난 채 합계가 맞는 것처럼 보입니다.</p>
-    </details>
-    <details>
-      <summary>플랫폼이 부담한 할인은 매출에 넣나요?</summary>
-      <p>장부에서는 참고 열로만 두고 정산예정액 계산에 넣지 않습니다. 채널마다 처리 방식이 달라서, 네이버 할인지원금은 기타 항목으로 잡히고 쿠팡 매출금액은 이미 쿠팡지원할인이 빠진 값이며 배민부담금액은 자료에서 차감 제외됩니다. 어느 하나로 통일하면 다른 채널이 어긋납니다.</p>
+      <p>VAT 포함 한 열로 통일합니다. 쿠팡 요율은 VAT 별도로 표기되므로 수수료와 수수료 부가세를 더해 넣고, 스마트스토어와 배민도 VAT 포함 금액으로 맞춥니다. 섞어서 넣으면 채널마다 10%씩 어긋난 채 합계가 맞는 것처럼 보입니다. <a href="#columns">→ 2·6절</a></p>
     </details>
     <details>
       <summary>쿠팡 30% 유보금은 어느 달 장부에 넣나요?</summary>
-      <p>매출이 발생한 달에 정산예정액으로 넣고, 입금되지 않은 금액을 이월로 표시합니다. 주정산 70%와 월정산 30%를 두 줄로 나눠 적고 지급비율을 비고에 남기면, 다음 달 30%가 들어올 때 같은 매출을 두 번 세지 않습니다. 유보는 사라진 돈이 아니라 지급 시점이 다른 돈입니다.</p>
-    </details>
-    <details>
-      <summary>배민 정산명세서에는 주문번호가 없습니다.</summary>
-      <p>배민 정산명세서는 정산 대상일과 주문유형별 합계라서 주문번호와 주문시각이 없습니다. 그래서 배민 줄은 일자와 주문유형을 합친 키로 두고, 주문 단위 대조가 필요하면 배민셀프서비스의 주문내역과 부가세신고내역을 따로 봅니다. 요기요와 쿠팡이츠는 주문별 상세 파일이 있어 주문번호로 붙일 수 있습니다.</p>
+      <p>매출이 발생한 달에 정산예정액으로 넣고, 입금되지 않은 금액을 이월로 표시합니다. 주정산 70%와 월정산 30%를 두 줄로 나눠 적고 지급비율을 비고에 남기면, 다음 달 30%가 들어올 때 같은 매출을 두 번 세지 않습니다. 유보는 사라진 돈이 아니라 지급 시점이 다른 돈입니다. <a href="#columns">→ 2·7절</a></p>
     </details>
     <details>
       <summary>만나서결제·현장결제 매출은 어디에 넣나요?</summary>
-      <p>현장에서 받은 돈은 통장에 들어오지 않으므로 총판매가와 별도로 현장수령 열에 넣습니다. 배민은 정산 제외 항목으로, 요기요는 현장에서 받은 금액으로 표시되고, 그 주문의 중개이용료만 정산에서 차감됩니다. 쿠팡이츠는 만나서결제가 없어 이 열이 필요하지 않습니다.</p>
-    </details>
-    <details>
-      <summary>XLOOKUP이 없는 엑셀 버전이면 어떻게 하나요?</summary>
-      <p>INDEX와 MATCH 조합으로 바꿔 쓰면 됩니다. 예를 들어 정산예정액을 붙이는 수식은 IFERROR와 INDEX, MATCH로 같은 결과를 냅니다. SUMIFS와 COUNTIFS는 예전 버전에서도 동작하므로 집계와 중복 검사는 그대로 쓸 수 있습니다.</p>
-    </details>
-    <details>
-      <summary>이 장부로 부가세 신고서를 바로 만들 수 있나요?</summary>
-      <p>신고서를 바로 만들 수는 없고, 신고 준비의 재료가 됩니다. 장부의 총매출과 수수료 열이 매출장과 매입장의 씨앗이 되지만, 신고 금액은 각 채널의 부가세 신고자료를 기준으로 잡고 홈택스 자료와 중복을 확인해야 합니다. 이 글은 세무 판단과 신고서 작성을 대신하지 않습니다. 홈택스 자료와의 중복을 막는 대조표 3장은 <a href="/guides/open-market-hometax-sales-reconciliation.html" data-goatcounter-click="guide-multi-ledger/openmarket-hometax" data-goatcounter-title="스마트스토어·쿠팡 부가세 매출과 홈택스 카드·현금영수증 자료 중복 막는 대조법">오픈마켓·홈택스 자료 중복 막는 대조 가이드</a>에 있습니다.</p>
+      <p>현장에서 받은 돈은 통장에 들어오지 않으므로 총판매가와 별도로 현장수령 열에 넣습니다. 배민은 정산 제외 항목으로, 요기요는 현장에서 받은 금액으로 표시되고, 그 주문의 중개이용료만 정산에서 차감됩니다. 쿠팡이츠는 만나서결제가 없어 이 열이 필요하지 않습니다. <a href="#map">→ 2·4절</a></p>
     </details>
     <details>
       <summary>숫자가 0원으로 안 닫히면 어디부터 보나요?</summary>
-      <p>원인코드 순서대로 지우면 됩니다. 먼저 현장수령이 장부에 있는지, 다음으로 수수료가 VAT 포함으로 통일됐는지, 그다음 유보와 월말 이월이 이월 열에 있는지 봅니다. 이 셋이 맞으면 남는 차액은 대개 할인 처리나 환급·조정이라 정산서 상세에서 확인할 수 있습니다.</p>
+      <p>원인코드 순서대로 지우면 됩니다. 먼저 현장수령이 장부에 있는지, 다음으로 수수료가 VAT 포함으로 통일됐는지, 그다음 유보와 월말 이월이 이월 열에 있는지 봅니다. 이 셋이 맞으면 남는 차액은 대개 할인 처리나 환급·조정이라 정산서 상세에서 확인할 수 있습니다. <a href="#gap">→ 8절</a></p>
     </details>
+    <p class="small" style="margin-top:14px">이 글은 세무·회계·법률 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-17에 확인한 공개 안내·법령을 정리한 것이고, 모든 금액·예시는 가상입니다. 신고 전 세무대리인·관할 세무서에 확인하세요.</p>
+
+    <p class="small">홈택스 자료와의 중복을 막는 대조표 3장은 <a href="/guides/open-market-hometax-sales-reconciliation.html" data-goatcounter-click="guide-multi-ledger/openmarket-hometax" data-goatcounter-title="스마트스토어·쿠팡 부가세 매출과 홈택스 카드·현금영수증 자료 중복 막는 대조법">오픈마켓·홈택스 자료 중복 막는 대조 가이드</a>에 있습니다.</p>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
+    <details class="srcbox"><summary>근거 자료·공개 안내 보기 (2026-12-17 확인)</summary>
+<ul class="small">
       <li>네이버 스마트스토어 판매자 도움말 — 「부가세신고 내역」(수수료 포함·익월 3일 이내): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3788" rel="nofollow noopener" target="_blank">faqId=3788</a> · 「세금신고기준일·정산기준일·정산예정일」: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=4503" rel="nofollow noopener" target="_blank">faqId=4503</a> · 「기타 항목·결제수단 3분류·스토어 쿠폰 차감」: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3772" rel="nofollow noopener" target="_blank">faqId=3772</a> · 「부가세신고 내역은 구매확정·주문종료일 기준」: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=5213" rel="nofollow noopener" target="_blank">faqId=5213</a> · 「수수료 세금계산서」: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3687" rel="nofollow noopener" target="_blank">faqId=3687</a></li>
       <li>쿠팡 Open API — 「매출내역 조회」(매출인식일·salePrice·coupangDiscountCoupon·saleAmount·serviceFee·serviceFeeVat·settlementAmount·deliveryFee): <a href="https://developers.coupang.com/ko/api/settlement/sales-detail-query" rel="nofollow noopener" target="_blank">developers.coupang.com</a></li>
       <li>쿠팡 마켓플레이스 정보센터 — 「쿠팡 정산 완전 정복」(주정산 70%·월정산 30%): <a href="https://marketplace.coupang.com/information-center/salesnews4-20250729" rel="nofollow noopener" target="_blank">marketplace.coupang.com</a></li>
       <li>배민외식업광장 — 「정산내역 조회」(매출·배민지원금·비용 및 차감·정산 제외 및 조정·부가세·입금금액, 이월·정산보류): <a href="https://ceo.baemin.com/guide/6284" rel="nofollow noopener" target="_blank">ceo.baemin.com/guide/6284</a> · 「정산의 이해」(영업일 3일·정산식): <a href="https://ceo.baemin.com/guide/12702" rel="nofollow noopener" target="_blank">guide/12702</a> · 「부가세 신고자료 조회」: <a href="https://ceo.baemin.com/guide/6285" rel="nofollow noopener" target="_blank">guide/6285</a> · 「부가세 신고 FAQ」(바로결제 명의·배민부담금액·고객할인비용): <a href="https://ceo.baemin.com/guide/6249" rel="nofollow noopener" target="_blank">guide/6249</a></li>
       <li>요기요 사장님포털 — 「셀프 정산내역 확인법」(정산/세금 → 정산내역, 상호별·주문별 상세 다운로드, +5영업일): <a href="https://partner.yogiyo.co.kr/content/view/%EB%A7%A4%EC%B6%9C%EB%82%B4%EC%97%AD-%ED%99%95%EC%9D%B8-%EC%A0%95%EC%82%B0%EB%82%B4%EC%97%AD-%EB%A7%A4%EC%B6%9C%EA%B4%80%EB%A6%AC-%EC%A0%95%EC%82%B0%EC%A1%B0%ED%9A%8C-%ED%99%98%EA%B8%89" rel="nofollow noopener" target="_blank">요기요 정산내역</a> · 「부가가치세 신고자료 확인」(매출 다음 달 1일·매입 5영업일, One ID): <a href="https://partner.yogiyo.co.kr/content/view/%EC%9A%94%EA%B8%B0%EC%9A%94-%EB%B6%80%EA%B0%80%EC%84%B8%EC%8B%A0%EA%B3%A0-%EB%B6%80%EA%B0%80%EC%84%B8%EC%9E%90%EB%A3%8C" rel="nofollow noopener" target="_blank">요기요 부가세 자료</a></li>
       <li>쿠팡이츠 — 「정산 확인하기·출금하기」(D+4 영업일·출금 신청·KYC): <a href="https://partners.coupangeats.com/start-guide/step-4/5324/" rel="nofollow noopener" target="_blank">partners.coupangeats.com</a> · 요금제 정책(고객 부담 배달비는 매출 아님·할인 전 판매가 기준): <a href="https://partners.coupangeats.com/wp-content/uploads/2026/02/250401_%EC%8B%9C%ED%96%89%EC%BF%A0%ED%8C%A1%EC%9D%B4%EC%B8%A0-%EC%82%AC%EC%9E%A5%EB%8B%98-%EC%9A%94%EA%B8%88%EC%A0%9C-%EC%A0%95%EC%B1%85.pdf" rel="nofollow noopener" target="_blank">사장님 요금제 정책 PDF</a></li>
-      <li>국가법령정보센터 — 부가가치세법(제29조 공급가액·에누리, 제46조 신용카드 세액공제, 제75조 판매·결제 대행 명세): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">law.go.kr 부가가치세법</a> · 국세청 신고납부기한(2027-01-25): <a href="https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7694&amp;mi=2273" rel="nofollow noopener" target="_blank">nts.go.kr</a></li>
+      <li>국가법령정보센터 — 부가가치세법(시행 2026-01-02, 법률 제21065호 — 제29조 공급가액·에누리, 제46조 신용카드 세액공제, 제75조 판매·결제 대행 명세): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">law.go.kr 부가가치세법</a> · 국세청 신고납부기한(2027-01-25): <a href="https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7694&amp;mi=2273" rel="nofollow noopener" target="_blank">nts.go.kr</a></li>
       <li>참고(공식 화면·파일을 인용한 2차 정리) — 배민 정산명세서 단위·암호: <a href="https://margincheck.store/learn/baemin-statement/" rel="nofollow noopener" target="_blank">마진체크 배민</a> · 요기요 정산금액·입금금액 계산식(파일 안내): <a href="https://margincheck.store/learn/yogiyo-ddangyo-statement/" rel="nofollow noopener" target="_blank">마진체크 요기요</a> · 쿠팡이츠 매출내역서 다운로드·다음 달 5일(공식 안내): <a href="https://partners.coupangeats.com/start-guide/step-4/3385/" rel="nofollow noopener" target="_blank">쿠팡이츠 사장님 캠퍼스</a> · 쿠팡 배송비 수수료 3%: <a href="https://classhub.kr/" rel="nofollow noopener" target="_blank">클래스허브 화면 실측</a></li>
     </ul>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -842,7 +910,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">

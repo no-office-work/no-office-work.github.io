@@ -36,22 +36,123 @@ br.m{display:none}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
 table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
-/* 판정 카드 — 조건과 결과를 눈으로 나눠 본다 */
-.fix{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft)}
-.fix .row{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:14px;line-height:1.6;margin:4px 0}
-.fix .row b{color:var(--ink)}
-@media(max-width:640px){.fix .row{grid-template-columns:1fr;gap:2px}.fix .row b{font-size:12px;opacity:.7}}
 /* 결론 상자 안의 줄 */
 .three{margin:0;padding-left:18px}
 .three li{margin:6px 0}
-/* 좁은 화면에서 7열·6열 표가 컨테이너를 넘지 않게 — 이 표만 글자·여백을 줄인다 */
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
 @media screen and (max-width:640px){
   .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
   .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
   .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+.tablewrap table.fit{table-layout:fixed}
+.tablewrap table.fit th,.tablewrap table.fit td{padding:7px 6px}
+.tablewrap table.compact th,.tablewrap table.compact td{word-break:keep-all;overflow-wrap:anywhere}
+@media screen and (max-width:640px){
+  .tablewrap table.fit{font-size:11px}
+  .tablewrap table.fit th,.tablewrap table.fit td{padding:5px 4px}
+}
+.note > b:not(:first-of-type),.warn > b:not(:first-of-type),.tip > b:not(:first-of-type){display:inline;margin:0;font-size:inherit;letter-spacing:0}
+.vcard .vs b{color:var(--ink)}
+article .cta#free{scroll-margin-top:70px}
+@media screen and (max-width:640px){
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
 }
 </style>
 <script type="application/ld+json">
@@ -65,7 +166,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "keywords": "수입세금계산서, 수입 부가가치세, 수입 부가세 공제, 해외 인보이스 부가세, 수입세금계산서 발급, 수입세금계산서 조회, UNI-PASS 수입세금계산서, 수입신고 수리일, 수입신고필증, 수입세금계산서 수정, 수정수입세금계산서, 구매대행 부가세, 수입대행 명의, 사업자 통관고유부호, 목록통관 150달러, 미국발 200달러, 해외 광고 대리납부, 해외 SaaS 부가세",
       "articleSection": "정산·주문",
       "datePublished": "2026-12-19",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -91,7 +192,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "수입세금계산서란 무엇인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "세관장이 수입되는 재화에 대하여 부가가치세를 징수할 때 수입하는 자에게 발급하는 세금계산서입니다(부가가치세법 제35조 제1항). 공급자는 세관, 공급받는 자는 수입자입니다. 이 수입세금계산서로 수입 부가세를 매입세액으로 공제합니다."
+            "text": "세관장이 수입되는 재화의 부가가치세를 징수할 때 수입하는 자에게 발급하는 세금계산서입니다(부가가치세법 제35조 제1항). 공급자는 세관, 공급받는 자는 수입자입니다."
           }
         },
         {
@@ -104,26 +205,10 @@ pre{white-space:pre-wrap;word-break:break-word}
         },
         {
           "@type": "Question",
-          "name": "수입 부가세는 어떻게 계산하나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "과세표준 = 관세 과세가격(CIF) + 관세 + 개별소비세·주세·교육세·농어촌특별세·교통·에너지·환경세이고, 여기에 10%를 곱합니다(부가가치세법 제29조 제2항). 예: 과세가격 1,105,000원 + 관세 88,400원(8% 가정) = 1,193,400원 × 10% = 119,340원."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "수입세금계산서는 어디서 받나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "관세청 UNI-PASS에서 직접 조회·출력합니다. '전자신고 > 통관서식출력 > 세금계산서(개별)' 또는 '세금계산서(일괄)', '세금계산서(월별납부)' 메뉴입니다. 수입신고 수리와 부가세 납부가 끝난 뒤 조회됩니다."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "매입세액 공제는 어느 과세기간에 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "원칙적으로 재화의 수입시기(관세법에 따른 수입신고 수리일)가 속하는 과세기간입니다(부가가치세법 제18조·제38조 제3항). 수입일이 속한 과세기간이 지난 뒤 수입세금계산서를 받았다면 받은 날이 속하는 과세기간에 공제할 수 있습니다(기본통칙 38-0-7). 수정수입세금계산서는 작성일 속 과세기간입니다."
+            "text": "원칙적으로 수입시기(관세법에 따른 수입신고 수리일)가 속하는 과세기간입니다(부가가치세법 제18조·제38조 제3항). 수입일이 속한 과세기간이 지난 뒤 받았다면 받은 날이 속하는 과세기간에 공제할 수 있습니다(기본통칙 38-0-7)."
           }
         },
         {
@@ -131,15 +216,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "구매대행을 썼는데 수입세금계산서가 대행사 명의입니다. 공제받을 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아닙니다. 수입신고 명의와 수입세금계산서 공급받는 자가 내 사업자가 아니면 매입세액 공제가 막힙니다. 수입대행자가 자기 명의로 받은 수입세금계산서는 대행자의 매입세액으로도 공제받을 수 없습니다. 다음 수입부터는 수입신고 명의를 내 사업자로 정하세요."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "수입세금계산서 공급가액이 인보이스 금액과 다른데요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "정상입니다. 수입세금계산서의 공급가액은 인보이스 금액이 아니라 관세 과세가격(CIF)에 관세 등을 더한 부가세 과세표준입니다. 장부에는 상품 원가(인보이스 + 운임 + 관세 + 수수료)와 부가세대급금을 나눠 적습니다."
+            "text": "아닙니다. 수입신고 명의와 수입세금계산서 공급받는 자가 내 사업자가 아니면 공제가 막힙니다. 대행자가 자기 명의로 받은 계산서는 대행자도 공제받을 수 없습니다. 다음 수입부터는 명의를 내 사업자로 정하세요."
           }
         },
         {
@@ -147,7 +224,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "판매용 물품을 $150 이하로 들여오면 관세·부가세가 없나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아닙니다. 150달러(미국발 200달러) 이하 목록통관·소액물품 면세는 자가사용 물품 기준입니다. 판매용 재고는 금액과 상관없이 사업자 통관고유부호로 일반 수입신고하고 관세·부가세를 내야 합니다. 다만 수입자문용 면세 상업용 견본품(과세가격 250달러 이하 등)은 실제 견본으로 인정되는 경우 사업자 명의로도 목록통관이 가능합니다."
+            "text": "아닙니다. 150달러(미국발 200달러) 이하 면세는 자가사용 물품 기준입니다. 판매용 재고는 금액과 상관없이 사업자 통관고유부호로 일반 수입신고하고 관세·부가세를 내야 합니다. 다만 수입자문용 면세 상업용 견본품(과세가격 250달러 이하 등)은 실제 견본으로 인정되면 사업자 명의로도 목록통관이 가능합니다."
           }
         },
         {
@@ -155,23 +232,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "해외 광고비·SaaS 구독료는 부가세를 어떻게 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "과세사업에 쓰는 해외 용역은 대리납부 의무가 원칙적으로 없고, 해외 인보이스로 국내 부가세 매입세액 공제도 받을 수 없습니다. 종합소득세 필요경비로만 씁니다. 면세사업용이거나 §39 불공제 용도라면 대리납부 대상이 될 수 있으니 세무대리인에게 확인하세요."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "세관이 추징한 부가세는 어떻게 공제하나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "세관장이 발급하는 수정수입세금계산서를 받아야 공제할 수 있고, 작성일이 속하는 과세기간에 반영합니다. 관세포탈 등으로 고발·통고처분을 받거나 부정한 행위·중대한 잘못이 있으면 발급되지 않아 공제받지 못합니다. 2026-01-01부터 관세청 「수정수입세금계산서 발급 지침」이 시행 중입니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "이 글은 세무·관세 자문인가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "아닙니다. 2026-12-19에 확인한 공개 법령·관세청·국세청 안내를 정리한 것이고, 금액·관세율은 전부 가상입니다. 실제 수입 건은 관세사·세무대리인과 세무서(126)·관세청(125)에 확인하세요."
+            "text": "과세사업에 쓰는 해외 용역은 대리납부 의무가 원칙적으로 없고, 인보이스로 국내 부가세 매입세액 공제도 받을 수 없습니다. 종합소득세 필요경비로만 씁니다. 면세사업용이거나 §39 불공제 용도라면 대리납부 대상일 수 있으니 세무대리인에게 확인하세요."
           }
         }
       ]
@@ -179,9 +240,23 @@ pre{white-space:pre-wrap;word-break:break-word}
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://no-office-work.github.io/"},
-        {"@type": "ListItem", "position": 2, "name": "실전 가이드", "item": "https://no-office-work.github.io/guides/"},
-        {"@type": "ListItem", "position": 3, "name": "수입세금계산서·해외 인보이스(52편)"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://no-office-work.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실전 가이드",
+          "item": "https://no-office-work.github.io/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "수입세금계산서·해외 인보이스(52편)"
+        }
       ]
     }
   ]
@@ -209,16 +284,15 @@ pre{white-space:pre-wrap;word-break:break-word}
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 셀러 수입·부가세</div>
     <h1>해외 인보이스로는 부가세를 못 뺍니다 —<br class="m"> 세관장이 발급한 수입세금계산서만</h1>
     <p class="lead">
-      해외에서 상품을 사 와 팔거나 사업용 장비를 들여오면, 수입할 때 세관에 <b>관세와 함께 부가가치세</b>를 냅니다. 이 부가세를 매입세액으로 빼려면 <b>세관장이 발급하는 수입세금계산서</b>가 있어야 합니다.
-      해외 판매자가 보내 준 <b>인보이스·영수증·카드 매출전표는 국내 세금계산서가 아니어서 부가세 매입세액 공제 대상이 아닙니다.</b>
+      해외에서 상품을 사 와 팔거나 사업용 장비를 들여오면 수입할 때 세관에 <b>관세와 함께 부가가치세</b>를 냅니다.
+      이 부가세를 매입세액으로 빼려면 <b>세관장이 발급하는 수입세금계산서</b>가 있어야 합니다.
+      해외 판매자의 인보이스·영수증·카드 매출전표는 국내 세금계산서가 아니라 공제 대상이 아닙니다.
       수입 부가세는 <b>(관세 과세가격 + 관세 + 개소세·주세·교육세·농특세·교특세) × 10%</b>이고, 공제 시기는 원칙적으로 <b>수입신고 수리일이 속한 과세기간</b>입니다.
-      반대로 <b>종합소득세 필요경비</b>는 인보이스·카드명세서·송금내역으로 인정받을 수 있습니다 — 부가세와 종소세를 나눠서 봐야 합니다.
+      반대로 <b>종합소득세 필요경비</b>는 인보이스·카드명세서·송금내역으로 인정받습니다.
     </p>
     <div class="meta">
-      <span>✓ 부가가치세법 §18·§29②·§35·§38·§39·§54, 시행령 §72, 관세법 §94④·§241, 소득세법 시행령 §208조의2 2026-12-19 확인</span>
-      <span>✓ 수입 부가세 과세표준 = 관세 과세가격(CIF) + 관세 + 개소세·주세·교육세·농특세·교특세 → × 10%</span>
-      <span>✓ 공제 원칙: 수입신고 수리일이 속한 과세기간 · 늦게 받으면 받은 날 속 과세기간도 가능(통칙)</span>
-      <span>✓ 수입신고필증 보관 5년 · 읽는 데 약 14분</span>
+      <span>✓ 부가가치세법 §18·§29②·§35·§38·§39·§54, 시행령 §72, 관세법 §94④·§241, 소득세법 시행령 §208조의2 2026-12-19 확인 · 수입신고필증 보관 5년</span>
+      <span>✓ 과세표준 = 관세 과세가격(CIF) + 관세 + 개소세·주세·교육세·농특세·교특세 → × 10% · 공제 원칙: 수리일 속 과세기간(늦게 받으면 받은 날, 통칙) · 읽는 데 약 6분</span>
     </div>
   </div>
 </header>
@@ -237,276 +311,371 @@ pre{white-space:pre-wrap;word-break:break-word}
       기준은 2026-12-19에 직접 열어 확인한 <b>부가가치세법</b>(제18조·제29조·제35조·제38조·제39조·제52조·제53조의2·제54조)과 <b>시행령</b>(제72조·제95조), <b>관세법</b>(제12조·제30조·제94조·제241조·제248조)과 <b>시행령</b>(제3조), <b>소득세법 시행령</b>(제208조의2)·<b>시행규칙</b>(제95조의3), 관세청 <b>UNI-PASS</b>·「해외직구(전자상거래) Q&amp;A」·「수정수입세금계산서 발급 지침」 보도자료(2026-01-02), 국세청 유권해석·기본통칙입니다. 아래 금액·관세율·환율은 설명을 위한 <b>가상 값</b>입니다. 이 글은 법률·세무·관세 자문이 아니고, 신고서 작성을 대신하지 않습니다.
     </p>
 
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 수입 부가세, 먼저 확인할 숫자 4개</div>
+      <div class="vgrid v4">
+        <div class="vcard"><span class="badge">① 부가세율</span><div class="vv">10%</div><div class="vs">관세 과세가격 + 관세 + 내국세등</div></div>
+        <div class="vcard"><span class="badge">② 부가세 공제 증빙</span><div class="vv">수입세금계산서</div><div class="vs">세관장 발급 · 내 사업자 명의</div></div>
+        <div class="vcard warnc"><span class="badge">③ 해외 인보이스</span><div class="vv">부가세 0원</div><div class="vs">매입세액 공제 불가 · 종소세 경비는 가능</div></div>
+        <div class="vcard"><span class="badge">④ 보관</span><div class="vv">5년</div><div class="vs">수입신고필증(관세법 §12) · 종소세 증빙(소득세법 §160의2)</div></div>
+      </div>
+    </div>
+
     <div class="tip">
       <b>결론 3줄</b>
       <ul class="three">
-        <li>① <strong>부가세 매입세액 공제는 세관장 발급 수입세금계산서로만</strong> 합니다. 해외 판매자의 인보이스·카드 매출전표는 국내 세금계산서가 아니라 공제 대상이 아닙니다. 자기 사업을 위해 수입한 재화의 부가세는 수입세금계산서로 공제합니다(부가가치세법 §38①2호·§35①).</li>
-        <li>② <strong>수입 부가세 = (관세 과세가격 + 관세 + 개소세·주세·교육세·농특세·교특세) × 10%</strong>이고, 수입세금계산서는 UNI-PASS <strong>전자신고 &gt; 통관서식출력 &gt; 세금계산서(개별·일괄·월별납부)</strong>에서 조회·출력합니다. 공제 시기는 원칙적으로 <strong>수입신고 수리일이 속한 과세기간</strong>(§38③)이고, 명의가 내 사업자가 아니면 공제되지 않습니다.</li>
-        <li>③ <strong>종합소득세 필요경비는 다릅니다.</strong> 국외 공급자 거래는 인보이스·카드명세서·송금내역으로 필요경비를 인정받을 수 있습니다(소득세법 시행령 §208조의2①4호). 다만 판매용 재고를 <strong>$150 이하 자가사용 목록통관·개인통관고유부호</strong>로 들여오면 자가사용 면세와 수입세금계산서를 모두 잃습니다 — <strong>사업자 통관고유부호로 일반 수입신고</strong>하세요(면세 상업용 견본은 예외).</li>
+        <li>① 부가세 매입세액 공제는 <strong>세관장 발급 수입세금계산서로만</strong> 합니다. 해외 판매자의 인보이스·카드 매출전표는 국내 세금계산서가 아니라 공제 대상이 아닙니다(부가가치세법 §38①2호·§35①).</li>
+        <li>② 수입 부가세 = <strong>(관세 과세가격 + 관세 + 개소세·주세·교육세·농특세·교특세) × 10%</strong>. 수입세금계산서는 UNI-PASS에서 조회·출력하고, 공제 시기는 원칙적으로 <strong>수입신고 수리일이 속한 과세기간</strong>(§38③)입니다. 명의가 내 사업자가 아니면 공제되지 않습니다.</li>
+        <li>③ <strong>종합소득세 필요경비는 다릅니다.</strong> 국외 공급자 거래는 인보이스·카드명세서·송금내역으로 인정받습니다(소득세법 시행령 §208조의2①4호). 다만 판매용 재고를 <strong>$150 이하 자가사용 목록통관·개인통관고유부호</strong>로 들여오면 면세와 수입세금계산서를 모두 잃습니다 — <strong>사업자 통관고유부호로 일반 수입신고</strong> 하세요(면세 상업용 견본 예외).</li>
       </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#three">1. 증빙 4종 한눈에 — 세금계산서·계산서·인보이스·수입세금계산서</a></li>
-      <li><a href="#why">2. 왜 해외 인보이스로는 부가세 공제가 안 되나</a></li>
-      <li><a href="#calc">3. 수입 부가세 계산 — 과세가격(CIF)+관세…×10%</a></li>
-      <li><a href="#issue">4. 수입세금계산서 발급과 확인 — UNI-PASS 경로</a></li>
-      <li><a href="#when">5. 매입세액 공제 시기 — 수리일이 기준</a></li>
-      <li><a href="#name">6. 명의가 전부 — 구매대행·수입대행·관세사</a></li>
-      <li><a href="#nondeduct">7. 불공제 5가지 — 면세사업용·무관·승용차·접대</a></li>
-      <li><a href="#compare">8. 수입신고필증과 수입세금계산서 — 금액이 다른 이유</a></li>
-      <li><a href="#income">9. 해외 인보이스와 종합소득세 — 필요경비는 인정</a></li>
-      <li><a href="#ecommerce">10. 해외 광고·SaaS 구독 — 부가세 대리납부와 인보이스</a></li>
-      <li><a href="#de-minimis">11. $150·$200 목록통관과 사업자 통관고유부호</a></li>
-      <li><a href="#amend">12. 수정수입세금계산서 — 추가로 낸 부가세는 언제 공제되나</a></li>
-      <li><a href="#case">13. 가상 검산 — 인보이스 1,000,000원 수입 한 건</a></li>
-      <li><a href="#mistakes">14. 가장 많이 틀리는 7가지</a></li>
-      <li><a href="#checklist">15. 수입 전·신고 전 체크리스트 10</a></li>
-      <li><a href="#free">16. 오늘 10분 — 무료 도구와 유료 세팅</a></li>
-      <li><a href="#faq">17. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#three">1 증빙 4종</a></li>
+      <li><a href="#why">2 인보이스 불가</a></li>
+      <li><a href="#calc">3 부가세 계산</a></li>
+      <li><a href="#issue">4 발급·UNI-PASS</a></li>
+      <li><a href="#when">5 공제 시기</a></li>
+      <li><a href="#name">6 명의</a></li>
+      <li><a href="#nondeduct">7 불공제</a></li>
+      <li><a href="#compare">8 필증 vs 계산서</a></li>
+      <li><a href="#income">9 종소세</a></li>
+      <li><a href="#ecommerce">10 해외 광고·SaaS</a></li>
+      <li><a href="#de-minimis">11 $150·$200</a></li>
+      <li><a href="#amend">12 수정계산서</a></li>
+      <li><a href="#case">13 가상 검산</a></li>
+      <li><a href="#mistakes">14 실수 7</a></li>
+      <li><a href="#checklist">15 체크리스트</a></li>
+      <li><a href="#free">오늘 10분</a></li>
+      <li><a href="#faq">FAQ</a></li>
     </ul>
 
     <h2 id="three">1. 증빙 4종 한눈에 — 세금계산서·계산서·인보이스·수입세금계산서</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>증빙</th><th>누가 발급</th><th>어디에 쓰나</th><th>부가세 매입세액 공제</th><th>종합소득세 필요경비</th></tr></thead>
-        <tbody>
-          <tr><td><b>세금계산서</b></td><td>국내 과세사업자</td><td>국내 과세 매입</td><td>○ (적격 수취 시)</td><td>○</td></tr>
-          <tr><td><b>계산서</b></td><td>국내 면세사업자</td><td>국내 면세 매입</td><td>×</td><td>○</td></tr>
-          <tr><td><b>해외 인보이스·영수증</b></td><td>해외 공급자</td><td>해외 재화·용역</td><td><b>×</b></td><td>○ (거래사실 증빙 보관)</td></tr>
-          <tr><td><b>수입세금계산서</b></td><td><b>세관장</b></td><td>수입 재화의 부가세</td><td><b>○</b> (자기 사업용·명의 일치 등)</td><td>부가세는 공제·부가세대급금 처리, 재화 원가는 별도</td></tr>
-          <tr><td><b>수입신고필증</b></td><td>세관</td><td>수입 사실·과세가격·관세 확인</td><td>× (공제 증빙 아님)</td><td>취득원가·증빙(수리일부터 5년 보관)</td></tr>
-        </tbody>
-      </table>
+    <p>증빙은 종류마다 쓰임이 다릅니다. 한 줄로, 수입신고필증은 '통관 확인서', 수입세금계산서는 '부가세 영수증'입니다. 둘은 다른 서류이고, 부가세 공제는 수입세금계산서로만 받습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 증빙 4종(+수입신고필증) — 발급자·쓰임·부가세 공제·종소세 경비</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:17%"><col style="width:15%"><col style="width:22%"><col style="width:22%"><col style="width:24%"></colgroup>
+          <thead><tr><th>증빙</th><th>누가 발급</th><th>어디에 쓰나</th><th>부가세 매입세액 공제</th><th>종합소득세 필요경비</th></tr></thead>
+          <tbody>
+            <tr><td><b>세금계산서</b></td><td>국내 과세사업자</td><td>국내 과세 매입</td><td><b>○</b> (적격 수취 시)</td><td><b>○</b></td></tr>
+            <tr><td><b>계산서</b></td><td>국내 면세사업자</td><td>국내 면세 매입</td><td><b>×</b></td><td><b>○</b></td></tr>
+            <tr><td><b>해외 인보이스·영수증</b></td><td>해외 공급자</td><td>해외 재화·용역</td><td><b>×</b></td><td><b>○</b> (거래사실 증빙 보관)</td></tr>
+            <tr><td><b>수입세금계산서</b></td><td>세관장</td><td>수입 재화의 부가세</td><td><b>○</b> (자기 사업용·명의 일치 등)</td><td>부가세는 공제·부가세대급금 처리, 재화 원가는 별도</td></tr>
+            <tr><td><b>수입신고필증</b></td><td>세관</td><td>수입 사실·과세가격·관세 확인</td><td><b>×</b> (공제 증빙 아님)</td><td>취득원가·증빙(수리일부터 5년 보관)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>한 줄로: <b>수입신고필증은 '통관 확인서', 수입세금계산서는 '부가세 영수증'</b>입니다. 둘은 다른 서류이고, 부가세 공제는 수입세금계산서로만 받습니다.</p>
 
     <h2 id="why">2. 왜 해외 인보이스로는 부가세 공제가 안 되나</h2>
-    <p>
-      부가가치세는 국내 거래 단계마다 <b>매출세액 − 매입세액</b>으로 계산합니다. 매입세액으로 빼려면 공급자가 국내에서 부가가치세를 신고·납부한 세금이어야 합니다. 해외 사업자는 국내 부가가치세를 신고·납부하지 않으므로, 해외 인보이스에는 뺄 매입세액 자체가 없습니다.
-    </p>
-    <p>
-      대신 물건이 국내로 들어올 때 세관장이 <b>수입 부가가치세를 징수</b>하고(부가가치세법 §50), 그때 <b>세관장이 수입하는 자에게 수입세금계산서를 발급</b>합니다(§35①). 세관장이 해외 공급자를 대신해 국내 세금계산서를 끊어 주는 구조입니다.
-    </p>
-    <ul>
-      <li><b>해외에서 받은 용역(광고·SaaS·수수료)</b> — 재화처럼 세관을 통과하지 않으므로 수입세금계산서도 없습니다. 인보이스로 부가세 매입세액 공제를 받을 수 없고, <b>종합소득세 필요경비로만</b> 씁니다(10절 대리납부 주의).</li>
-      <li><b>인보이스에 사업자등록번호가 적혀 있거나 판매자 주소가 국내</b>라면 해외 결제대행사를 썼더라도 국내 거래일 수 있습니다. 이때는 판매자에게 세금계산서를 요청해 부가세 공제를 받아야 합니다.</li>
-    </ul>
+    <p>부가가치세는 국내 거래 단계마다 매출세액 − 매입세액으로 계산합니다. 해외 사업자는 국내 부가세를 신고·납부하지 않으므로 인보이스에는 뺄 매입세액이 없습니다. 대신 물건이 들어올 때 세관장이 수입 부가가치세를 징수하고(§50) 수입하는 자에게 수입세금계산서를 발급합니다(§35①).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 왜 해외 인보이스로는 부가세 공제가 안 되나</div>
+      <div class="stepsx s3">
+        <div class="stepx"><b><span class="no">1</span>부가가치세 = 매출세액 − 매입세액</b>매입세액으로 빼려면 공급자가 국내에서 부가가치세를 신고·납부한 세금이어야 합니다.</div>
+        <div class="stepx"><b><span class="no">2</span>해외 사업자</b>국내 부가가치세를 신고·납부하지 않으므로 해외 인보이스에는 뺄 매입세액 자체가 없습니다.</div>
+        <div class="stepx"><b><span class="no">3</span>대신 물건이 국내로 들어올 때</b>세관장이 수입 부가가치세를 징수(부가가치세법 §50)하고 수입하는 자에게 수입세금계산서를 발급(§35①). 세관장이 해외 공급자를 대신해 국내 세금계산서를 끊어 주는 구조입니다.</div>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 해외 용역과 국내 거래 구분</div>
+      <div class="note"><b>해외 용역과 국내 거래 구분</b>■ <b>해외에서 받은 용역(광고·SaaS·수수료)</b> — 재화처럼 세관을 통과하지 않으므로 수입세금계산서도 없습니다. 인보이스로 부가세 매입세액 공제를 받을 수 없고, 종합소득세 필요경비로만 씁니다(10절 대리납부 주의).<br>■ <b>인보이스에 사업자등록번호가 적혀 있거나 판매자 주소가 국내라면</b> 해외 결제대행사를 썼더라도 국내 거래일 수 있습니다. 이때는 판매자에게 세금계산서를 요청해 부가세 공제를 받아야 합니다.</div>
+    </div>
 
     <h2 id="calc">3. 수입 부가세 계산 — 과세가격(CIF)+관세…×10%</h2>
-    <pre>수입 부가가치세 과세표준 = 관세 과세가격 + 관세 + 개별소비세 + 주세 + 교육세 + 농어촌특별세 + 교통·에너지·환경세
-수입 부가가치세 = 과세표준 × 10%          (부가가치세법 §29②)</pre>
-    <ul>
-      <li><b>관세 과세가격</b>은 물품가격에 <b>수입항까지의 운임·보험료</b>를 더한 가격(CIF)을 기초로 한 거래가격이 원칙입니다(관세법 §30).</li>
-      <li>개별소비세·주세·교육세 등은 술·담배·자동차 등 해당 품목에만 붙습니다. 일반 잡화·의류 등은 사실상 <b>과세가격 + 관세</b>가 부가세 과세표준입니다.</li>
-      <li><b>관세율은 품목(HS코드)·원산지·FTA 적용 여부에 따라 다릅니다.</b> 아래 예시의 8%는 가상 값입니다.</li>
-    </ul>
-    <h3>인보이스 1,000,000원 수입 한 건 (가상)</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>단계</th><th>계산</th><th class="num">금액</th></tr></thead>
-        <tbody>
-          <tr><td>물품가격(인보이스)</td><td>—</td><td class="num">1,000,000원</td></tr>
-          <tr><td>국제운임</td><td>—</td><td class="num">100,000원</td></tr>
-          <tr><td>보험료</td><td>—</td><td class="num">5,000원</td></tr>
-          <tr><td><b>관세 과세가격(CIF)</b></td><td>1,000,000 + 100,000 + 5,000</td><td class="num"><b>1,105,000원</b></td></tr>
-          <tr><td>관세(8% 가정)</td><td>1,105,000 × 8%</td><td class="num">88,400원</td></tr>
-          <tr><td><b>부가세 과세표준</b></td><td>1,105,000 + 88,400</td><td class="num"><b>1,193,400원</b></td></tr>
-          <tr><td><b>수입 부가세</b></td><td>1,193,400 × 10%</td><td class="num"><b>119,340원</b></td></tr>
-          <tr><td>관세 + 부가세</td><td>88,400 + 119,340</td><td class="num">207,740원</td></tr>
-        </tbody>
-      </table>
+    <p>수입 부가가치세는 관세 과세가격(CIF)에 관세와 내국세 등을 더한 과세표준의 10%입니다. 과세가격은 물품가격에 수입항까지의 운임·보험료를 더한 가격이 원칙입니다(관세법 §30). 관세율은 품목(HS코드)·원산지·FTA에 따라 다르며, 아래 8%는 가상 값입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 수입 부가가치세 과세표준과 세율</div>
+      <pre><code>수입 부가가치세 과세표준 = 관세 과세가격 + 관세 + 개별소비세 + 주세 + 교육세 + 농어촌특별세 + 교통·에너지·환경세
+수입 부가가치세 = 과세표준 × 10%          (부가가치세법 §29②·제29조 제2항)</code></pre>
     </div>
-    <ul>
-      <li><b>수입세금계산서의 공급가액은 인보이스 금액(1,000,000원)이 아니라 부가세 과세표준(1,193,400원)</b>입니다. 인보이스·결제금액과 다르다고 오류가 아닙니다. 장부에는 <b>상품 원가</b>(인보이스 + 운임 + 관세 + 통관수수료 등)와 <b>부가세대급금</b>(119,340원)을 나눠 적습니다.</li>
-      <li>수입 부가세는 일반과세자는 납부한 세액을 매입세액으로 공제하지만, <b>간이과세자는 공급대가의 0.5%만 공제</b>하는 구조라 계산이 다릅니다(부가가치세법 §63③). 간이과세자의 수입세금계산서 공제 적용은 세무대리인에게 내 건의 공제액을 확인하세요.</li>
-    </ul>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 과세가격·내국세·관세율</div>
+      <div class="note"><b>과세가격·내국세·관세율</b>■ 관세 과세가격은 물품가격에 수입항까지의 운임·보험료를 더한 가격(CIF)을 기초로 한 거래가격이 원칙입니다(관세법 §30).<br>■ 개별소비세·주세·교육세 등은 술·담배·자동차 등 해당 품목에만 붙습니다. 일반 잡화·의류 등은 사실상 과세가격 + 관세가 부가세 과세표준입니다.<br>■ 관세율은 품목(HS코드)·원산지·FTA 적용 여부에 따라 다릅니다. 아래 예시의 8%는 가상 값입니다.</div>
+    </div>
+
+    <h3>인보이스 1,000,000원 수입 한 건 (가상)</h3>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 인보이스 1,000,000원 수입 한 건 — 단계별 계산</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:34%"><col style="width:36%"><col style="width:30%"></colgroup>
+          <thead><tr><th>단계</th><th>계산</th><th class="num">금액</th></tr></thead>
+          <tbody>
+            <tr><td>물품가격(인보이스)</td><td>—</td><td class="num">1,000,000원</td></tr>
+            <tr><td>국제운임</td><td>—</td><td class="num">100,000원</td></tr>
+            <tr><td>보험료</td><td>—</td><td class="num">5,000원</td></tr>
+            <tr><td><b>관세 과세가격(CIF)</b></td><td>1,000,000 + 100,000 + 5,000</td><td class="num"><b>1,105,000원</b></td></tr>
+            <tr><td>관세(8% 가정)</td><td>1,105,000 × 8%</td><td class="num">88,400원</td></tr>
+            <tr><td><b>부가세 과세표준</b></td><td>1,105,000 + 88,400</td><td class="num"><b>1,193,400원</b></td></tr>
+            <tr><td><b>수입 부가세</b></td><td>1,193,400 × 10%</td><td class="num"><b>119,340원</b></td></tr>
+            <tr><td><b>관세 + 부가세</b></td><td>88,400 + 119,340</td><td class="num"><b>207,740원</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">가상 값</p>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 공급가액이 인보이스와 다른 이유·간이과세자</div>
+      <div class="note"><b>공급가액이 인보이스와 다른 이유·간이과세자</b>■ 수입세금계산서의 공급가액은 인보이스 금액(1,000,000원)이 아니라 부가세 과세표준(1,193,400원)입니다. 인보이스·결제금액과 다르다고 오류가 아닙니다. 장부에는 상품 원가(인보이스 + 운임 + 관세 + 통관수수료 등)와 부가세대급금(119,340원)을 나눠 적습니다.<br>■ 수입 부가세는 일반과세자는 납부한 세액을 매입세액으로 공제하지만, 간이과세자는 공급대가의 0.5%만 공제하는 구조라 계산이 다릅니다(부가가치세법 §63③). 간이과세자의 수입세금계산서 공제 적용은 세무대리인에게 내 건의 공제액을 확인하세요.</div>
+    </div>
 
     <h2 id="issue">4. 수입세금계산서 발급과 확인 — UNI-PASS 경로</h2>
-    <ul>
-      <li><b>발급 주체</b>: 세관장. 수입되는 재화에 대하여 부가가치세를 징수할 때(납부유예 때 포함) <b>수입하는 자</b>에게 발급합니다(부가가치세법 §35①, 시행령 §72①). 납부유예 때는 수입세금계산서에 '부가가치세 납부유예' 표시가 붙습니다.</li>
-      <li><b>발급 시점</b>: 수입신고 수리와 <b>부가세 납부가 끝난 뒤</b> UNI-PASS에서 조회·출력할 수 있습니다. 관세사가 대행해도 수입신고 명의와 수입세금계산서의 공급받는 자는 <b>내 사업자</b>여야 합니다.</li>
-      <li><b>UNI-PASS 경로</b>(2026-12-07 화면 기준, 2026-12-19 확인):
-        <ul>
-          <li><code>전자신고 &gt; 통관서식출력 &gt; 세금계산서(개별)</code> / <code>세금계산서(일괄)</code> / <code>세금계산서(월별납부)</code></li>
-          <li><code>전자신고 &gt; 통보서 &gt; 제세/담보/관세법환급 &gt; 세금계산서 개별 수신</code> 등</li>
-        </ul>
-      </li>
-      <li><b>필요적 기재사항</b>(일반 세금계산서 규정 준용, 시행령 §72①): 공급자(세관) 등록번호·명칭, 공급받는 자(수입자) 등록번호, 공급가액·세액, 작성연월일. 일반 세금계산서의 '작성연월일'에 대응하는 항목이 <b>'납부연월일'</b>입니다.</li>
-      <li><b>3가지 확인</b>: ① 공급받는 자가 내 사업자등록번호인가 ② 수입신고번호·수입신고 수리일 ③ 공급가액·세액이 신고서의 과세표준·부가세와 같은가.</li>
-    </ul>
+    <p>수입세금계산서는 수입신고 수리와 부가세 납부가 끝난 뒤 UNI-PASS에서 조회·출력합니다. 관세사가 대행해도 수입신고 명의와 공급받는 자는 내 사업자여야 합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 수입세금계산서 발급 주체·시점·경로·기재사항·확인 3가지</div>
+      <div class="vgrid v2">
+        <div class="vcard"><span class="badge">① 발급 주체</span><div class="vs"><b>세관장.</b> 수입되는 재화에 대하여 부가가치세를 징수할 때(납부유예 때 포함) 수입하는 자에게 발급합니다(부가가치세법 §35①, 시행령 §72①). 납부유예 때는 수입세금계산서에 '부가가치세 납부유예' 표시가 붙습니다.</div></div>
+        <div class="vcard"><span class="badge">② 발급 시점</span><div class="vs">수입신고 수리와 부가세 납부가 끝난 뒤 UNI-PASS에서 조회·출력할 수 있습니다. 관세사가 대행해도 수입신고 명의와 수입세금계산서의 공급받는 자는 <b>내 사업자</b>여야 합니다.</div></div>
+        <div class="vcard"><span class="badge">③ UNI-PASS 경로</span><div class="vs">(2026-12-07 화면 기준, 2026-12-19 확인) <code>전자신고 &gt; 통관서식출력 &gt; 세금계산서(개별) / 세금계산서(일괄) / 세금계산서(월별납부)</code>, <code>전자신고 &gt; 통보서 &gt; 제세/담보/관세법환급 &gt; 세금계산서 개별 수신</code> 등.</div></div>
+        <div class="vcard"><span class="badge">④ 필요적 기재사항</span><div class="vs">(일반 세금계산서 규정 준용, 시행령 §72①) 공급자(세관) 등록번호·명칭, 공급받는 자(수입자) 등록번호, 공급가액·세액, 작성연월일. 일반 세금계산서의 '작성연월일'에 대응하는 항목이 <b>'납부연월일'</b>입니다.</div></div>
+        <div class="vcard"><span class="badge">⑤ 3가지 확인</span><div class="vs">① 공급받는 자가 내 사업자등록번호인가 ② 수입신고번호·수입신고 수리일 ③ 공급가액·세액이 신고서의 과세표준·부가세와 같은가.</div></div>
+      </div>
+    </div>
 
     <h2 id="when">5. 매입세액 공제 시기 — 수리일이 기준</h2>
-    <ul>
-      <li><b>재화의 수입시기</b>는 「관세법」에 따른 <b>수입신고가 수리된 때</b>입니다(부가가치세법 §18).</li>
-      <li><b>원칙</b>: 수입하는 재화의 매입세액은 <b>수입시기가 속하는 과세기간</b>의 매출세액에서 공제합니다(§38③).</li>
-      <li><b>늦게 받은 경우</b>: 수입일이 속하는 과세기간이 지난 뒤에 수입세금계산서를 받았다면 <b>발급받은 날이 속하는 과세기간</b>의 매출세액에서 공제할 수 있습니다(부가가치세법 기본통칙 38-0-7; 서면-2015-부가-0699).</li>
-      <li><b>수정수입세금계산서</b>는 그 <b>작성일이 속하는 과세기간</b>에 반영합니다(서면-2020-부가-1166).</li>
-      <li><b>신고서 반영</b>: 부가가치세 신고서의 매입세액에 반영하고, <b>매입처별 세금계산서합계표</b>에 수입세금계산서를 적어 제출합니다(부가가치세법 §54① — "세금계산서 또는 수입세금계산서를 발급받은 경우").</li>
-    </ul>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>상황</th><th>공제 과세기간</th></tr></thead>
-        <tbody>
-          <tr><td>2026년 3분기(7~9월)에 수입신고 수리, 같은 기간에 수입세금계산서 수취</td><td>2026년 2기 예정신고(2026-10-26까지)</td></tr>
-          <tr><td>수리일과 수입세금계산서 납부연월일이 같은 과세기간</td><td>그 과세기간</td></tr>
-          <tr><td>수리 후 과세기간이 지나 받음</td><td>받은 날(발급일)이 속하는 과세기간도 가능(통칙 38-0-7)</td></tr>
-          <tr><td>세관 경정·수정신고로 추가 납부 → 수정수입세금계산서</td><td>작성일이 속하는 과세기간</td></tr>
-        </tbody>
-      </table>
+    <p>재화의 수입시기는 관세법에 따른 수입신고가 수리된 때입니다(부가가치세법 §18). 매입세액은 원칙적으로 수입시기가 속하는 과세기간의 매출세액에서 공제합니다(§38③).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 수입시기와 공제 시기 — 원칙·늦게 받은 경우·수정분·신고서 반영</div>
+      <div class="vgrid v2">
+        <div class="vcard"><span class="badge">① 수입시기</span><div class="vs">재화의 수입시기는 「관세법」에 따른 수입신고가 수리된 때입니다(부가가치세법 §18).</div></div>
+        <div class="vcard"><span class="badge">② 원칙</span><div class="vs">수입하는 재화의 매입세액은 수입시기가 속하는 과세기간의 매출세액에서 공제합니다(§38③).</div></div>
+        <div class="vcard"><span class="badge">③ 늦게 받은 경우</span><div class="vs">수입일이 속하는 과세기간이 지난 뒤에 수입세금계산서를 받았다면 발급받은 날이 속하는 과세기간의 매출세액에서 공제할 수 있습니다(부가가치세법 기본통칙 38-0-7; 서면-2015-부가-0699).</div></div>
+        <div class="vcard"><span class="badge">④ 수정분</span><div class="vs">수정수입세금계산서는 그 작성일이 속하는 과세기간에 반영합니다(서면-2020-부가-1166).</div></div>
+        <div class="vcard"><span class="badge">⑤ 신고서 반영</span><div class="vs">부가가치세 신고서의 매입세액에 반영하고, 매입처별 세금계산서합계표에 수입세금계산서를 적어 제출합니다(부가가치세법 §54① — “세금계산서 또는 수입세금계산서를 발급받은 경우”).</div></div>
+      </div>
     </div>
-    <div class="warn">
-      <b>분기 말 수입은 납부 시점을 먼저 확인합니다</b>
-      대법원은 수입세금계산서의 <b>납부연월일이 수입신고 수리일과 같은 과세기간에 속하지 않으면</b> 특별한 사정이 없는 한 사실과 다른 세금계산서로 보아 매입세액을 공제할 수 없다고 판시했습니다(대법원 2016. 10. 13. 선고 2016두39849 — 명의대여 수입 사안). 분기 말에 수리되는 수입은 납부 시점을 미리 확인해 같은 과세기간 안에 끝내는 것이 안전합니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 상황별 공제 과세기간</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:55%"><col style="width:45%"></colgroup>
+          <thead><tr><th>상황</th><th>공제 과세기간</th></tr></thead>
+          <tbody>
+            <tr><td>2026년 3분기(7~9월)에 수입신고 수리, 같은 기간에 수입세금계산서 수취</td><td><b>2026년 2기 예정신고(2026-10-26까지)</b></td></tr>
+            <tr><td>수리일과 수입세금계산서 납부연월일이 같은 과세기간</td><td>그 과세기간</td></tr>
+            <tr><td>수리 후 과세기간이 지나 받음</td><td>받은 날(발급일)이 속하는 과세기간도 가능(통칙 38-0-7)</td></tr>
+            <tr><td>세관 경정·수정신고로 추가 납부 → 수정수입세금계산서</td><td>작성일이 속하는 과세기간</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 분기 말 수입은 납부 시점을 먼저 확인합니다</div>
+      <div class="warn"><b>분기 말 수입은 납부 시점을 먼저 확인합니다</b>대법원은 수입세금계산서의 납부연월일이 수입신고 수리일과 같은 과세기간에 속하지 않으면 특별한 사정이 없는 한 사실과 다른 세금계산서로 보아 매입세액을 공제할 수 없다고 판시했습니다(대법원 2016. 10. 13. 선고 2016두39849 — 명의대여 수입 사안). 분기 말에 수리되는 수입은 납부 시점을 미리 확인해 같은 과세기간 안에 끝내는 것이 안전합니다.</div>
     </div>
 
     <h2 id="name">6. 명의가 전부 — 구매대행·수입대행·관세사</h2>
-    <ul>
-      <li>매입세액 공제는 <b>사업자가 자기 사업을 위하여 사용하였거나 사용할 재화의 수입</b>에 대한 것입니다(부가가치세법 §38①2호). 수입세금계산서는 <b>수입하는 자</b>에게 발급됩니다(§35①).</li>
-      <li><b>명의가 다르면 공제가 막힙니다.</b> 형식상 수입신고 명의인일 뿐인 자에게 발급된 수입세금계산서는 사실과 다른 세금계산서로 매입세액을 공제할 수 없다는 것이 대법원 판례이고(대법원 2011. 4. 28. 선고 2009두11539 등), 자신의 사업을 위한 것이 아닌 수입은 명의가 같아도 부정됩니다(대법원 2026. 9. 23. 선고 2026두30644). 국세청도 수입대행자가 자기 명의로 받은 수입세금계산서는 대행자의 매입세액으로 공제받을 수 없다고 회신했습니다(서면-2016-부가-3353).</li>
-      <li><b>구매대행·수입대행을 쓴다면</b> 계약 전에 ① <b>수입신고 명의</b>가 누구인지 ② 수입세금계산서의 공급받는 자가 누구인지 ③ 내가 받는 세금계산서가 무엇인지(물품·수수료 구분)를 확인하세요.</li>
-      <li><b>관세사·포워더</b>는 통관을 대행할 뿐, 수입신고 명의는 화주(내 사업자)입니다. 관세사 수수료는 국내 세금계산서(10% 부가세 별도)를 받으면 매입세액으로 공제합니다.</li>
-      <li><b>명의대여·차명 수입</b>은 공제를 못 받을 뿐 아니라 가산세·추징 위험이 있습니다.</li>
-    </ul>
+    <p>매입세액 공제는 자기 사업을 위해 수입한 재화의 부가세에 대한 것입니다(부가가치세법 §38①2호). 수입세금계산서는 수입하는 자에게 발급되므로(§35①), 명의가 다르면 공제가 막힙니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 명의가 전부 — 판례·계약 전 확인 3가지·관세사</div>
+      <div class="vgrid v2">
+        <div class="vcard"><span class="badge">① 공제 요건</span><div class="vs">매입세액 공제는 사업자가 자기 사업을 위하여 사용하였거나 사용할 재화의 수입에 대한 것입니다(부가가치세법 §38①2호). 수입세금계산서는 수입하는 자에게 발급됩니다(§35①).</div></div>
+        <div class="vcard"><span class="badge">② 명의 불일치</span><div class="vs">명의가 다르면 공제가 막힙니다. 형식상 수입신고 명의인일 뿐인 자에게 발급된 수입세금계산서는 사실과 다른 세금계산서로 매입세액을 공제할 수 없다는 것이 대법원 판례이고(대법원 2011. 4. 28. 선고 2009두11539 등), 자신의 사업을 위한 것이 아닌 수입은 명의가 같아도 부정됩니다(대법원 2026. 9. 23. 선고 2026두30644). 국세청도 수입대행자가 자기 명의로 받은 수입세금계산서는 대행자의 매입세액으로 공제받을 수 없다고 회신했습니다(서면-2016-부가-3353).</div></div>
+        <div class="vcard"><span class="badge">③ 계약 전 확인 3가지</span><div class="vs">구매대행·수입대행을 쓴다면 계약 전에 ① 수입신고 명의가 누구인지 ② 수입세금계산서의 공급받는 자가 누구인지 ③ 내가 받는 세금계산서가 무엇인지(물품·수수료 구분)를 확인하세요.</div></div>
+        <div class="vcard"><span class="badge">④ 관세사·포워더</span><div class="vs">관세사·포워더는 통관을 대행할 뿐, 수입신고 명의는 화주(내 사업자)입니다. 관세사 수수료는 국내 세금계산서(10% 부가세 별도)를 받으면 매입세액으로 공제합니다.</div></div>
+        <div class="vcard bad"><span class="badge">⑤ 명의대여·차명</span><div class="vs">명의대여·차명 수입은 공제를 못 받을 뿐 아니라 가산세·추징 위험이 있습니다.</div></div>
+      </div>
+    </div>
 
     <h2 id="nondeduct">7. 불공제 5가지 — 면세사업용·무관·승용차·접대</h2>
-    <p>부가가치세법 §39①은 세금계산서·수입세금계산서에 모두 적용됩니다.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>불공제 사유</th><th>수입 건에서 예</th></tr></thead>
-        <tbody>
-          <tr><td><b>합계표 미제출·부실기재</b> (§39①1호)</td><td>매입처별 세금계산서합계표에 수입세금계산서를 빠뜨리거나 공급가액을 틀리게 적음</td></tr>
-          <tr><td><b>수입세금계산서 미발급·필요적 기재사항 누락·거짓</b> (§39①2호)</td><td>명의가 다르거나, 수입세금계산서를 받지 못함</td></tr>
-          <tr><td><b>사업과 직접 관련 없는 지출</b> (§39①4호)</td><td>개인용 물품·취미 용품</td></tr>
-          <tr><td><b>비영업용 승용차</b> (§39①5호)</td><td>개별소비세 과세 대상 자동차(8인승 이하 승용차)의 구입·임차·유지. 경차(1,000cc 이하)·9인승 이상 승합차·화물차는 해당하지 않음</td></tr>
-          <tr><td><b>기업업무추진비·접대</b> (§39①6호)</td><td>거래처 선물·식사</td></tr>
-          <tr><td><b>면세사업용·토지 관련</b> (§39①7호)</td><td>면세 매출용 물품, 토지 조성</td></tr>
-          <tr><td><b>사업자등록 전 매입</b> (§39①8호)</td><td>등록 전 수입(공급시기가 속한 과세기간 종료 후 20일 이내 등록 신청한 경우의 역산 기간은 예외)</td></tr>
-        </tbody>
-      </table>
+    <p>부가가치세법 §39①은 세금계산서·수입세금계산서에 모두 적용됩니다. 불공제 사유에 해당하면 수입 부가세도 매입세액에서 뺍니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 불공제 사유 — 수입 건에서의 예</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:42%"><col style="width:58%"></colgroup>
+          <thead><tr><th>불공제 사유</th><th>수입 건에서 예</th></tr></thead>
+          <tbody>
+            <tr><td><b>합계표 미제출·부실기재</b> (§39①1호)</td><td>매입처별 세금계산서합계표에 수입세금계산서를 빠뜨리거나 공급가액을 틀리게 적음</td></tr>
+            <tr><td><b>수입세금계산서 미발급·필요적 기재사항 누락·거짓</b> (§39①2호)</td><td>명의가 다르거나, 수입세금계산서를 받지 못함</td></tr>
+            <tr><td><b>사업과 직접 관련 없는 지출</b> (§39①4호)</td><td>개인용 물품·취미 용품</td></tr>
+            <tr><td><b>비영업용 승용차</b> (§39①5호)</td><td>개별소비세 과세 대상 자동차(8인승 이하 승용차)의 구입·임차·유지. 경차(1,000cc 이하)·9인승 이상 승합차·화물차는 해당하지 않음</td></tr>
+            <tr><td><b>기업업무추진비·접대</b> (§39①6호)</td><td>거래처 선물·식사</td></tr>
+            <tr><td><b>면세사업용·토지 관련</b> (§39①7호)</td><td>면세 매출용 물품, 토지 조성</td></tr>
+            <tr><td><b>사업자등록 전 매입</b> (§39①8호)</td><td>등록 전 수입(공급시기가 속한 과세기간 종료 후 20일 이내 등록 신청한 경우의 역산 기간은 예외)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <ul>
-      <li>불공제된 수입 부가세는 매입세액에서 빼고, 장부 처리(취득원가·필요경비 산입 여부)는 세무대리인에게 확인하세요.</li>
-      <li>과세·면세 겸업 사업자는 면세 비율만큼 공통매입세액을 안분합니다(§40).</li>
-    </ul>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 불공제된 수입 부가세 처리·공통매입세액 안분</div>
+      <div class="note"><b>불공제된 수입 부가세 처리·공통매입세액 안분</b>불공제된 수입 부가세는 매입세액에서 빼고, 장부 처리(취득원가·필요경비 산입 여부)는 세무대리인에게 확인하세요. 과세·면세 겸업 사업자는 면세 비율만큼 공통매입세액을 안분합니다(§40).</div>
+    </div>
 
     <h2 id="compare">8. 수입신고필증과 수입세금계산서 — 금액이 다른 이유</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>수입신고필증</th><th>수입세금계산서</th></tr></thead>
-        <tbody>
-          <tr><td>발급</td><td>세관(수입신고 수리 확인)</td><td>세관장(부가세 징수)</td></tr>
-          <tr><td>핵심 금액</td><td>결제금액, 과세가격, 관세</td><td><b>공급가액(부가세 과세표준), 부가세</b></td></tr>
-          <tr><td>용도</td><td>통관 확인, 취득원가·증빙</td><td><b>부가세 매입세액 공제</b></td></tr>
-          <tr><td>보관</td><td>수리일부터 <b>5년</b>(관세법 §12, 시행령 §3①1호)</td><td>종소세·부가세 증빙 5년</td></tr>
-        </tbody>
-      </table>
+    <p>수입신고필증의 과세가격은 CIF(운임·보험 포함)이고, 수입세금계산서의 공급가액은 여기에 관세 등을 더한 부가세 과세표준입니다. 그래서 두 금액은 다릅니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 수입신고필증 vs 수입세금계산서 — 발급·금액·용도·보관</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:16%"><col style="width:42%"><col style="width:42%"></colgroup>
+          <thead><tr><th>구분</th><th>수입신고필증</th><th>수입세금계산서</th></tr></thead>
+          <tbody>
+            <tr><td><b>발급</b></td><td>세관(수입신고 수리 확인)</td><td>세관장(부가세 징수)</td></tr>
+            <tr><td><b>핵심 금액</b></td><td>결제금액, 과세가격, 관세</td><td>공급가액(부가세 과세표준), 부가세</td></tr>
+            <tr><td><b>용도</b></td><td>통관 확인, 취득원가·증빙</td><td>부가세 매입세액 공제</td></tr>
+            <tr><td><b>보관</b></td><td>수리일부터 5년 (관세법 §12, 시행령 §3①1호)</td><td>종소세·부가세 증빙 5년</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <ul>
-      <li><b>금액 차이의 이유</b>: 수입신고필증의 과세가격은 CIF(운임·보험 포함)이고, 수입세금계산서의 공급가액은 <b>과세가격에 관세 등을 더한 부가세 과세표준</b>입니다. 환율도 관세청 과세환율을 씁니다.</li>
-      <li><b>취득원가</b> = 관세 과세가격 + 관세 + 통관수수료·관세사 수수료·하역비 등 부대비용. <b>수입 부가세는 취득원가가 아니라 부가세대급금</b>으로 잡고 공제 여부를 먼저 판단합니다.</li>
-    </ul>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 금액 차이의 이유와 취득원가</div>
+      <div class="note"><b>금액 차이의 이유와 취득원가</b>■ <b>금액 차이의 이유</b> — 수입신고필증의 과세가격은 CIF(운임·보험 포함)이고, 수입세금계산서의 공급가액은 과세가격에 관세 등을 더한 부가세 과세표준입니다. 환율도 관세청 과세환율을 씁니다.<br>■ <b>취득원가</b> = 관세 과세가격 + 관세 + 통관수수료·관세사 수수료·하역비 등 부대비용. 수입 부가세는 취득원가가 아니라 부가세대급금으로 잡고 공제 여부를 먼저 판단합니다.</div>
+    </div>
 
     <h2 id="income">9. 해외 인보이스와 종합소득세 — 필요경비는 인정</h2>
-    <ul>
-      <li><b>국외 공급자와 거래한 경우</b>는 국내 세금계산서·계산서·카드전표 같은 적격증빙을 받지 않아도 됩니다(소득세법 시행령 §208조의2①4호 — 국내사업장이 없는 비거주자·외국법인과 거래, 시행규칙 §95조의3 4호 — 국외에서 재화·용역을 공급받은 경우, <b>세관장이 세금계산서·계산서를 교부한 경우는 제외</b>).</li>
-      <li>대신 <b>거래 사실을 입증할 수 있는 서류</b>를 보관해야 합니다. 해외 인보이스, 카드 명세서, 송금 내역, 계약서, 주문 내역, 수입신고필증 등입니다(국세청 법규소득 2013-449).</li>
-      <li><b>해외 SaaS 연 1,200,000원 결제</b>(가상): 부가세 매입세액 공제 0원, 종합소득세 필요경비 1,200,000원 인정(사업 관련성·증빙 보관 시).</li>
-      <li><b>수입 재화</b>: 인보이스 + 결제내역 + 수입신고필증 + 운송서류 + 수입세금계산서를 <b>한 거래 단위로 묶어</b> 보관합니다. 판매된 분은 매출원가, 남은 재고는 기말 재고자산으로 나눕니다.</li>
-      <li>수입세금계산서를 받은 재화는 국외 거래 예외의 괄호 단서처럼 <b>수입세금계산서·수입신고필증</b>이 증빙입니다. 인보이스만으로는 부족합니다.</li>
-    </ul>
+    <p>국외 공급자와 거래한 경우 국내 세금계산서·계산서·카드전표 같은 적격증빙을 받지 않아도 됩니다(소득세법 시행령 §208조의2①4호). 대신 거래 사실을 입증할 서류를 보관해야 합니다. 해외 인보이스·카드 명세서·송금 내역 등입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 해외 인보이스와 종합소득세 — 필요경비 인정과 증빙</div>
+      <div class="vgrid v2">
+        <div class="vcard"><span class="badge">① 적격증빙 예외</span><div class="vs">국외 공급자와 거래한 경우는 국내 세금계산서·계산서·카드전표 같은 적격증빙을 받지 않아도 됩니다(소득세법 시행령 §208조의2①4호 — 국내사업장이 없는 비거주자·외국법인과 거래, 시행규칙 §95조의3 4호 — 국외에서 재화·용역을 공급받은 경우, 세관장이 세금계산서·계산서를 교부한 경우는 제외).</div></div>
+        <div class="vcard"><span class="badge">② 거래사실 증빙 보관</span><div class="vs">대신 거래 사실을 입증할 수 있는 서류를 보관해야 합니다. 해외 인보이스, 카드 명세서, 송금 내역, 계약서, 주문 내역, 수입신고필증 등입니다(국세청 법규소득 2013-449).</div></div>
+        <div class="vcard"><span class="badge">③ 해외 SaaS 예시</span><div class="vs">해외 SaaS 연 1,200,000원 결제 (가상): 부가세 매입세액 공제 <b>0원</b>, 종합소득세 필요경비 <b>1,200,000원</b> 인정(사업 관련성·증빙 보관 시).</div></div>
+        <div class="vcard"><span class="badge">④ 수입 재화 증빙 묶음</span><div class="vs">인보이스 + 결제내역 + 수입신고필증 + 운송서류 + 수입세금계산서를 한 거래 단위로 묶어 보관합니다. 판매된 분은 매출원가, 남은 재고는 기말 재고자산으로 나눕니다.</div></div>
+        <div class="vcard"><span class="badge">⑤ 수입세금계산서 수취분</span><div class="vs">수입세금계산서를 받은 재화는 국외 거래 예외의 괄호 단서처럼 수입세금계산서·수입신고필증이 증빙입니다. 인보이스만으로는 부족합니다.</div></div>
+      </div>
+    </div>
 
     <h2 id="ecommerce">10. 해외 광고·SaaS 구독 — 부가세 대리납부와 인보이스</h2>
-    <ul>
-      <li>국내사업장이 없는 국외사업자로부터 국내에서 용역·권리를 공급받으면, 공급받은 자가 대가 지급 시 부가세를 징수해 대리납부합니다(부가가치세법 §52①). <b>다만 공급받은 용역을 과세사업에 제공하는 경우는 제외</b>하고, §39에 따라 매입세액이 공제되지 않는 용역은 포함합니다.</li>
-      <li><b>과세사업 셀러가 해외 광고·SaaS를 사업용으로 쓰는 경우</b> — 대리납부 의무는 원칙적으로 없고, 인보이스도 부가세 매입세액 공제 대상은 아닙니다. 종합소득세 필요경비로만 씁니다.</li>
-      <li><b>면세사업자(또는 면세 겸업)</b> — 해외 전자적 용역(광고·클라우드·소프트웨어 등)을 면세사업에 쓰면 대리납부 대상이 됩니다. 대가는 지급일 환율로 환산한 공급가액 × 10%, 지급일이 속한 과세기간에 대리납부신고서 제출·납부(시행령 §95).</li>
-      <li>전자적 용역을 공급하는 국외사업자의 <b>간편사업자등록 특례</b>(§53조의2)는 국내 등록사업자의 과세·면세사업에 공급하는 경우 제외됩니다. 해외 사업자가 사업자등록번호를 받아 소비자용 부가세 10%를 빼고 결제해 주더라도, <b>그 부가세를 국내 매입세액으로 공제할 수는 없습니다</b>.</li>
-      <li>정리: 해외 광고비·구독료 인보이스에 부가세 10%가 붙어 있더라도 <b>부가세 공제 대상으로 넣지 말고</b>, 종소세 필요경비로만 처리하세요. 면세사업·불공제 용도라면 대리납부 여부를 세무대리인에게 확인합니다.</li>
-    </ul>
+    <p>국내사업장이 없는 국외사업자로부터 국내에서 용역·권리를 공급받으면 공급받은 자가 대리납부합니다(부가가치세법 §52①). 다만 과세사업에 제공하는 용역은 제외입니다. 과세사업 셀러의 해외 광고·SaaS는 인보이스도 부가세 공제 대상이 아니고 종소세 필요경비로만 씁니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 해외 광고·SaaS 구독 — 대리납부 대상과 인보이스 처리</div>
+      <div class="vgrid v2">
+        <div class="vcard"><span class="badge">① 대리납부 원칙</span><div class="vs">국내사업장이 없는 국외사업자로부터 국내에서 용역·권리를 공급받으면, 공급받은 자가 대가 지급 시 부가세를 징수해 대리납부합니다(부가가치세법 §52①). 다만 공급받은 용역을 과세사업에 제공하는 경우는 제외하고, §39에 따라 매입세액이 공제되지 않는 용역은 포함합니다.</div></div>
+        <div class="vcard"><span class="badge">② 과세사업 셀러</span><div class="vs">과세사업 셀러가 해외 광고·SaaS를 사업용으로 쓰는 경우 — 대리납부 의무는 원칙적으로 없고, 인보이스도 부가세 매입세액 공제 대상은 아닙니다. 종합소득세 필요경비로만 씁니다.</div></div>
+        <div class="vcard"><span class="badge">③ 면세사업자·면세 겸업</span><div class="vs">해외 전자적 용역(광고·클라우드·소프트웨어 등)을 면세사업에 쓰면 대리납부 대상이 됩니다. 대가는 지급일 환율로 환산한 공급가액 × 10%, 지급일이 속한 과세기간에 대리납부신고서 제출·납부(시행령 §95).</div></div>
+        <div class="vcard"><span class="badge">④ 간편사업자등록 특례</span><div class="vs">전자적 용역을 공급하는 국외사업자의 간편사업자등록 특례(§53조의2)는 국내 등록사업자의 과세·면세사업에 공급하는 경우 제외됩니다. 해외 사업자가 사업자등록번호를 받아 소비자용 부가세 10%를 빼고 결제해 주더라도, 그 부가세를 국내 매입세액으로 공제할 수는 없습니다.</div></div>
+        <div class="vcard ok"><span class="badge">⑤ 정리</span><div class="vs">해외 광고비·구독료 인보이스에 부가세 10%가 붙어 있더라도 부가세 공제 대상으로 넣지 말고, 종소세 필요경비로만 처리하세요. 면세사업·불공제 용도라면 대리납부 여부를 세무대리인에게 확인합니다.</div></div>
+      </div>
+    </div>
 
     <h2 id="de-minimis">11. $150·$200 목록통관과 사업자 통관고유부호</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>물품가격</th><th>대상</th><th>세금</th></tr></thead>
-        <tbody>
-          <tr><td><b>목록통관</b></td><td>미화 150달러 이하(미국발 200달러 이하)</td><td>국내 거주자가 수취하는 <b>자가사용 물품</b> 또는 면세되는 상업용 견본(배제 품목 제외)</td><td>자가사용 소액물품은 관세·부가세 없음</td></tr>
-          <tr><td><b>간이수입신고</b></td><td>150달러(미국발 200달러) 초과 ~ 2,000달러 이하</td><td>자가사용 등</td><td>관세·부가세</td></tr>
-          <tr><td><b>일반 수입신고</b></td><td>2,000달러 초과, 목록통관·간이신고 배제 물품</td><td>—</td><td>관세·부가세</td></tr>
-        </tbody>
-      </table>
+    <p>물품가격 150달러 이하(미국발 200달러 이하) 목록통관·소액물품 면세는 자가사용 기준입니다. 판매용 재고는 금액과 상관없이 사업자 통관고유부호로 일반 수입신고합니다. 면세되는 상업용 견본은 예외입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 목록통관·간이수입신고·일반 수입신고 — 물품가격 기준</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:16%"><col style="width:26%"><col style="width:32%"><col style="width:26%"></colgroup>
+          <thead><tr><th>구분</th><th>물품가격</th><th>대상</th><th>세금</th></tr></thead>
+          <tbody>
+            <tr><td><b>목록통관</b></td><td>미화 150달러 이하(미국발 200달러 이하)</td><td>국내 거주자가 수취하는 자가사용 물품 또는 면세되는 상업용 견본(배제 품목 제외)</td><td>자가사용 소액물품은 관세·부가세 없음</td></tr>
+            <tr><td><b>간이수입신고</b></td><td>150달러(미국발 200달러) 초과 ~ 2,000달러 이하</td><td>자가사용 등</td><td>관세·부가세</td></tr>
+            <tr><td><b>일반 수입신고</b></td><td>2,000달러 초과, 목록통관·간이신고 배제 물품</td><td>—</td><td>관세·부가세</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <ul>
-      <li><b>자가사용 면세의 근거</b>는 관세법 §94④·시행규칙 §45②1호(물품가격 150달러 이하 소액물품)이고, 목록통관은 관세법 §241②·특송물품 통관 고시에 따른 것입니다. <b>미국발 200달러</b>는 한미 FTA 특례법 §29·시행령 §35·시행규칙 §29에 따른 <b>미국에서 발송되는 특송물품</b>의 목록통관 기준입니다. 이 200달러는 목록통관 한도이지 소액물품 면세 한도(150달러)가 아닙니다.</li>
-      <li><b>판매용 재고</b>는 자가사용 물품이 아니어서 <b>금액과 상관없이 일반 수입신고</b>(150달러 이하 판매용 물품은 간이수입신고 구간에도 들지 않습니다)를 하고 사업자 통관고유부호로 수입해야 합니다. 다만 수입자문용 <b>면세 상업용 견본품</b>(관세법 §94③, 시행규칙 §45① — 과세가격 250달러 이하 등)은 사업자 명의로도 목록통관 대상이 될 수 있으나, 실제 견본으로 인정되는 경우에 한합니다(관세청 「해외직구(전자상거래) Q&amp;A」).</li>
-      <li><b>사업자 통관고유부호</b>는 각 본부세관 또는 UNI-PASS에서 발급받습니다.</li>
-      <li>판매용 물품을 개인통관고유부호·목록통관으로 나눠 들여오면 ① 관세·부가세를 내지 않아 관세법상 문제가 될 수 있고 ② <b>수입세금계산서를 받지 못해 부가세 매입세액 공제(119,340원)를 잃습니다</b>.</li>
-      <li><b>2026-08-28</b>부터 전자상거래 통관포털 시범운영과 함께 개인통관고유부호 <b>일회용 인증번호 제도</b>가 시행됐습니다(관세청 공지 2026-08-27). 이날 이후 <b>새로 발급받거나 정보를 변경한 개인</b>부터 적용되고, 기존 발급자는 <b>2027년 발급자 생일 전후 30일 갱신 시점</b>부터 적용됩니다. 개인 명의 통관은 소비자용으로만 씁니다.</li>
-    </ul>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 자가사용 면세 근거·판매용 재고·통관고유부호</div>
+      <div class="vgrid v2">
+        <div class="vcard"><span class="badge">① 자가사용 면세 근거</span><div class="vs">자가사용 면세의 근거는 관세법 §94④·시행규칙 §45②1호(물품가격 150달러 이하 소액물품)이고, 목록통관은 관세법 §241②·특송물품 통관 고시에 따른 것입니다. 미국발 200달러는 FTA 관세특례법(자유무역협정의 이행을 위한 관세법의 특례에 관한 법률) §29·시행령 §35·시행규칙 §29에 따른 미국에서 발송되는 특송물품의 목록통관 기준입니다. <b>이 200달러는 목록통관 한도이지 소액물품 면세 한도(150달러)가 아닙니다.</b></div></div>
+        <div class="vcard"><span class="badge">② 판매용 재고</span><div class="vs">판매용 재고는 자가사용 물품이 아니어서 금액과 상관없이 일반 수입신고(150달러 이하 판매용 물품은 간이수입신고 구간에도 들지 않습니다)를 하고 사업자 통관고유부호로 수입해야 합니다. 다만 수입자문용 면세 상업용 견본품(관세법 §94③, 시행규칙 §45① — 과세가격 250달러 이하 등)은 사업자 명의로도 목록통관 대상이 될 수 있으나, 실제 견본으로 인정되는 경우에 한합니다(관세청 「해외직구(전자상거래) Q&amp;A」).</div></div>
+        <div class="vcard"><span class="badge">③ 사업자 통관고유부호</span><div class="vs">사업자 통관고유부호는 각 본부세관 또는 UNI-PASS에서 발급받습니다.</div></div>
+        <div class="vcard bad"><span class="badge">④ 개인통관고유부호로 들여오면</span><div class="vs">판매용 물품을 개인통관고유부호·목록통관으로 나눠 들여오면 ① 관세·부가세를 내지 않아 관세법상 문제가 될 수 있고 ② 수입세금계산서를 받지 못해 부가세 매입세액 공제(119,340원)를 잃습니다.</div></div>
+        <div class="vcard"><span class="badge">⑤ 일회용 인증번호 제도</span><div class="vs">2026-08-28부터 전자상거래 통관포털 시범운영과 함께 개인통관고유부호 일회용 인증번호 제도가 시행됐습니다(관세청 공지 2026-08-27). 이날 이후 새로 발급받거나 정보를 변경한 개인부터 적용되고, 기존 발급자는 2027년 발급자 생일 전후 30일 갱신 시점부터 적용됩니다. 개인 명의 통관은 소비자용으로만 씁니다.</div></div>
+      </div>
+    </div>
 
     <h2 id="amend">12. 수정수입세금계산서 — 추가로 낸 부가세는 언제 공제되나</h2>
-    <ul>
-      <li>세관장이 관세법에 따라 과세표준·세액을 <b>결정·경정</b>하거나, 수입자가 결정·경정될 것을 미리 알고 <b>수정신고</b>하는 경우 세관장은 <b>수정수입세금계산서</b>를 발급합니다(부가가치세법 §35②, 시행령 §72②③).</li>
-      <li><b>2023-01-01 이후 결정·경정·수정신고분</b>은 원칙적으로 발급됩니다(법률 제19194호, 2022-12-31 공포·2023-01-01 시행 부칙 제5조 경과조치). 다만 ① 관세포탈 등으로 고발·통고처분 ② 부정한 행위로 과소신고 ③ 관세조사에서 통지받은 오류를 반복하는 등 <b>중대한 잘못</b>(시행령 §72④)이면 발급하지 않습니다.</li>
-      <li><b>2026-01-01부터</b> 관세청 「수정수입세금계산서 발급 지침」이 시행 중이며(관세청 보도자료 2026-01-02), 미발급 기준을 세부적으로 정했습니다.</li>
-      <li>세관장이 발급하지 않으면 수입자가 국세기본법 §26의2 기간 내에 발급을 신청할 수 있고, 세관장은 신청일부터 <b>2개월 이내</b>에 발급하거나 발급 이유가 없다고 통지합니다(§35⑤, 시행령 §72⑥⑦).</li>
-      <li><b>공제 시기</b>는 수정수입세금계산서의 <b>작성일이 속하는 과세기간</b>(서면-2020-부가-1166). 추가로 낸 부가세는 수정수입세금계산서가 있어야 공제받습니다 — 없으면 그대로 비용 부담입니다.</li>
-    </ul>
+    <p>세관장이 과세표준·세액을 결정·경정하거나 수입자가 미리 알고 수정신고하면 세관장은 수정수입세금계산서를 발급합니다(부가가치세법 §35②). 추가로 낸 부가세는 수정수입세금계산서가 있어야 공제받습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 수정수입세금계산서 — 발급 사유·미발급·신청·공제 시기</div>
+      <div class="vgrid v2">
+        <div class="vcard"><span class="badge">① 발급 사유</span><div class="vs">세관장이 관세법에 따라 과세표준·세액을 결정·경정하거나, 수입자가 결정·경정될 것을 미리 알고 수정신고 하는 경우 세관장은 수정수입세금계산서를 발급합니다(부가가치세법 §35②, 시행령 §72②③).</div></div>
+        <div class="vcard"><span class="badge">② 원칙 발급·미발급</span><div class="vs">2023-01-01 이후 결정·경정·수정신고분은 원칙적으로 발급됩니다(법률 제19194호, 2022-12-31 공포·2023-01-01 시행 부칙 제5조 경과조치). 다만 ① 관세포탈 등으로 고발·통고처분 ② 부정한 행위로 과소신고 ③ 관세조사에서 통지받은 오류를 반복하는 등 중대한 잘못(시행령 §72④)이면 발급하지 않습니다.</div></div>
+        <div class="vcard"><span class="badge">③ 발급 지침</span><div class="vs">2026-01-01부터 관세청 「수정수입세금계산서 발급 지침」이 시행 중이며(관세청 보도자료 2026-01-02), 미발급 기준을 세부적으로 정했습니다.</div></div>
+        <div class="vcard"><span class="badge">④ 발급 신청</span><div class="vs">세관장이 발급하지 않으면 수입자가 국세기본법 §26의2 기간 내에 발급을 신청할 수 있고, 세관장은 신청일부터 2개월 이내에 발급하거나 발급 이유가 없다고 통지합니다(§35⑤, 시행령 §72⑥⑦).</div></div>
+        <div class="vcard warnc"><span class="badge">⑤ 공제 시기</span><div class="vs">공제 시기는 수정수입세금계산서의 작성일이 속하는 과세기간(서면-2020-부가-1166). 추가로 낸 부가세는 수정수입세금계산서가 있어야 공제받습니다 — 없으면 그대로 비용 부담입니다.</div></div>
+      </div>
+    </div>
 
     <h2 id="case">13. 가상 검산 — 인보이스 1,000,000원 수입 한 건</h2>
-    <p><b>가정</b>: 일반과세자, 물품 1,000,000원 + 국제운임 100,000원 + 보험료 5,000원, 관세율 8%(가정), 개별소비세 등 없음, 관세사 수수료 150,000원(부가세 15,000원 별도, 국내 세금계산서 수취). <b>전부 가상</b>.</p>
-    <div class="tablewrap">
-      <table class="compact">
-        <thead><tr><th>항목</th><th class="num">부가세 매입세액 공제</th><th class="num">종합소득세 취득원가·필요경비</th></tr></thead>
-        <tbody>
-          <tr><td>상품·운임·보험료</td><td class="num">—</td><td class="num">1,105,000원</td></tr>
-          <tr><td>관세 88,400원</td><td class="num">—</td><td class="num">88,400원</td></tr>
-          <tr><td>관세사 수수료 150,000원</td><td class="num">—</td><td class="num">150,000원</td></tr>
-          <tr><td>수입 부가세 119,340원</td><td class="num"><b>119,340원</b> (수입세금계산서)</td><td class="num">부가세대급금 — 원가 아님</td></tr>
-          <tr><td>관세사 수수료 부가세 15,000원</td><td class="num"><b>15,000원</b> (국내 세금계산서)</td><td class="num">—</td></tr>
-          <tr><td><b>합계</b></td><td class="num"><b>134,340원</b></td><td class="num"><b>1,343,400원</b></td></tr>
-        </tbody>
-      </table>
+    <p>인보이스 1,000,000원 수입 한 건을 가상으로 검산합니다. 일반과세자, 국제운임 100,000원, 보험료 5,000원, 관세율 8%(가정), 개별소비세 등 없음, 관세사 수수료 150,000원(부가세 15,000원 별도, 국내 세금계산서 수취)입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 가상 검산 — 부가세 매입세액 공제 vs 종합소득세 취득원가·필요경비</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup>
+          <thead><tr><th>항목</th><th class="num">부가세 매입세액 공제</th><th class="num">종합소득세 취득원가·필요경비</th></tr></thead>
+          <tbody>
+            <tr><td>상품·운임·보험료</td><td class="num">—</td><td class="num">1,105,000원</td></tr>
+            <tr><td>관세 88,400원</td><td class="num">—</td><td class="num">88,400원</td></tr>
+            <tr><td>관세사 수수료 150,000원</td><td class="num">—</td><td class="num">150,000원</td></tr>
+            <tr><td>수입 부가세 119,340원</td><td class="num"><b>119,340원</b> (수입세금계산서)</td><td class="num">부가세대급금 — 원가 아님</td></tr>
+            <tr><td>관세사 수수료 부가세 15,000원</td><td class="num"><b>15,000원</b> (국내 세금계산서)</td><td class="num">—</td></tr>
+            <tr><td><b>합계</b></td><td class="num"><b>134,340원</b></td><td class="num"><b>1,343,400원</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">가상 값</p>
     </div>
-    <ul>
-      <li>검산: 과세가격 1,105,000 × 8% = 88,400 / 부가세 과세표준 1,193,400 × 10% = 119,340 / 119,340 + 15,000 = 134,340 / 1,105,000 + 88,400 + 150,000 = 1,343,400.</li>
-      <li>같은 물건을 <b>개인통관고유부호·목록통관(자가사용)</b>으로 들여오면: 물품가격 150달러 이하라면 관세·부가세 0원이지만 판매용으로는 부적법이고, <b>수입세금계산서가 없어 공제 0원</b>. 150달러 초과라면 세금은 내면서 수입세금계산서를 못 받아 공제만 잃습니다.</li>
-      <li>같은 물건을 <b>해외 인보이스만</b>으로 처리하면 부가세 공제 0원, 종소세 필요경비(원가·부대비용)만 인정.</li>
-    </ul>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> 검산과 세 가지 대안</div>
+      <div class="note"><b>검산과 세 가지 대안</b>■ 검산: 과세가격 1,105,000 × 8% = 88,400 / 부가세 과세표준 1,193,400 × 10% = 119,340 / 119,340 + 15,000 = 134,340 / 1,105,000 + 88,400 + 150,000 = 1,343,400.<br>■ 같은 물건을 개인통관고유부호·목록통관(자가사용)으로 들여오면: 물품가격 150달러 이하라면 관세·부가세 0원이지만 판매용으로는 부적법이고, 수입세금계산서가 없어 공제 0원. 150달러 초과라면 세금은 내면서 수입세금계산서를 못 받아 공제만 잃습니다.<br>■ 같은 물건을 해외 인보이스만으로 처리하면 부가세 공제 0원, 종소세 필요경비(원가·부대비용)만 인정.</div>
+    </div>
 
     <h2 id="mistakes">14. 가장 많이 틀리는 7가지</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>자주 하는 생각</th><th>사실</th></tr></thead>
-        <tbody>
-          <tr><td>"해외 인보이스나 수입신고필증이 있으면 부가세를 공제받는다"</td><td>인보이스는 공제 대상이 아니고, 필증은 통관 확인서입니다. 공제는 세관장이 발급한 <b>수입세금계산서</b>로만 받습니다.</td></tr>
-          <tr><td>"구매대행사 명의로 수입신고해도 내 매입세액이다"</td><td>수입신고 명의와 <b>수입세금계산서 공급받는 자</b>가 내 사업자여야 합니다(대법원 2009두11539 등).</td></tr>
-          <tr><td>"수입세금계산서 공급가액이 인보이스와 달라 오류다"</td><td>공급가액은 관세 과세가격(CIF) + 관세 등에 대한 <b>부가세 과세표준</b>입니다(부가가치세법 §29②).</td></tr>
-          <tr><td>"판매용 물품도 $150 이하면 목록통관·면세고 수입세금계산서도 나온다"</td><td>목록통관·소액물품 면세는 <b>자가사용</b> 기준입니다. 판매용 재고는 금액과 무관하게 일반 수입신고·<b>사업자 통관고유부호</b>입니다(면세 상업용 견본은 예외).</td></tr>
-          <tr><td>"수입신고한 분기와 수입세금계산서 납부 분기가 달라도 상관없다"</td><td>원칙은 <b>수입신고 수리일 속 과세기간</b>입니다. 분기 말 수입은 납부 시점을 확인합니다(대법원 2016두39849).</td></tr>
-          <tr><td>"해외 광고비 인보이스에 붙은 한국 VAT는 매입세액으로 쓰고, 면세사업용 해외 용역은 그냥 비용이다"</td><td>과세사업용은 대리납부 없음·부가세 공제 없음. <b>면세·불공제 용도는 대리납부 대상</b>입니다(부가가치세법 §52①).</td></tr>
-          <tr><td>"수입했으면 부가세는 다 공제된다"</td><td>개인용·접대·비영업용 승용차·면세사업용·명의 불일치 등 <b>§39 불공제</b>가 수입세금계산서에도 그대로 적용됩니다.</td></tr>
-        </tbody>
-      </table>
+    <p>가장 많이 틀리는 일곱 가지입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 25</span> 가장 많이 틀리는 7가지 — 자주 하는 생각과 사실</div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>① “해외 인보이스나 수입신고필증이 있으면 부가세를 공제받는다”</div><div class="o"><span class="mk">✓</span>인보이스는 공제 대상이 아니고, 필증은 통관 확인서입니다. 공제는 세관장이 발급한 수입세금계산서로만 받습니다.</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>② “구매대행사 명의로 수입신고해도 내 매입세액이다”</div><div class="o"><span class="mk">✓</span>수입신고 명의와 수입세금계산서 공급받는 자가 내 사업자여야 합니다(대법원 2009두11539 등).</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>③ “수입세금계산서 공급가액이 인보이스와 달라 오류다”</div><div class="o"><span class="mk">✓</span>공급가액은 관세 과세가격(CIF) + 관세 등에 대한 부가세 과세표준입니다(부가가치세법 §29②).</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>④ “판매용 물품도 $150 이하면 목록통관·면세고 수입세금계산서도 나온다”</div><div class="o"><span class="mk">✓</span>목록통관·소액물품 면세는 자가사용 기준입니다. 판매용 재고는 금액과 무관하게 일반 수입신고·사업자 통관고유부호입니다(면세 상업용 견본은 예외).</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑤ “수입신고한 분기와 수입세금계산서 납부 분기가 달라도 상관없다”</div><div class="o"><span class="mk">✓</span>원칙은 수입신고 수리일 속 과세기간입니다. 분기 말 수입은 납부 시점을 확인합니다(대법원 2016두39849).</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑥ “해외 광고비 인보이스에 붙은 한국 VAT는 매입세액으로 쓰고, 면세사업용 해외 용역은 그냥 비용이다”</div><div class="o"><span class="mk">✓</span>과세사업용은 대리납부 없음·부가세 공제 없음. 면세·불공제 용도는 대리납부 대상입니다(부가가치세법 §52①).</div></div>
+      <div class="ox"><div class="x"><span class="mk">✗</span>⑦ “수입했으면 부가세는 다 공제된다”</div><div class="o"><span class="mk">✓</span>개인용·접대·비영업용 승용차·면세사업용·명의 불일치 등 §39 불공제가 수입세금계산서에도 그대로 적용됩니다.</div></div>
     </div>
 
     <h2 id="checklist">15. 수입 전·신고 전 체크리스트 10</h2>
-    <ol class="flow">
-      <li><b>수입 전</b> — 사업자등록번호·사업자 통관고유부호를 확인하고, 대행사를 쓰면 <b>수입신고 명의</b>를 내 사업자로 정한다.</li>
-      <li><b>인보이스·계약서·운임·보험료</b>를 받아 둔다(물품가격·국제운임·보험료를 구분).</li>
-      <li><b>HS코드·관세율</b>을 확인한다(품목·원산지·FTA).</li>
-      <li><b>수입신고 수리일·수입신고번호</b>를 기록한다.</li>
-      <li><b>부가세 납부 후 UNI-PASS</b>에서 수입세금계산서를 조회·출력한다(공급받는 자·금액·납부연월일).</li>
-      <li><b>수입 부가세 검산</b> — (과세가격 + 관세 + 내국세등) × 10% = 수입세금계산서 세액.</li>
-      <li><b>불공제 여부</b> — 사업용인지, 면세·접대·승용차에 해당하지 않는지 확인.</li>
-      <li><b>신고서 반영</b> — 부가가치세 신고서 매입세액 + <b>매입처별 세금계산서합계표</b>에 수입세금계산서를 적는다.</li>
-      <li><b>증빙 세트 보관(5년)</b> — 인보이스·카드명세서·송금내역·수입신고필증·운송서류·수입세금계산서·관세사 청구서.</li>
-      <li><b>장부</b> — 판매분은 매출원가, 남은 재화는 기말 재고자산. 수입 부가세는 부가세대급금. 관세사 수수료의 부가세는 국내 세금계산서로 공제.</li>
-    </ol>
+    <p>수입 전·신고 전 체크리스트 10개입니다.</p>
 
-    <div class="cta" id="free">
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 26</span> 수입 전·신고 전 체크리스트 10</div>
+      <ol class="flow">
+        <li><b>수입 전</b> — 사업자등록번호·사업자 통관고유부호를 확인하고, 대행사를 쓰면 수입신고 명의를 내 사업자로 정한다.</li>
+        <li><b>인보이스·계약서·운임·보험료</b>를 받아 둔다(물품가격·국제운임·보험료를 구분).</li>
+        <li><b>HS코드·관세율</b>을 확인한다(품목·원산지·FTA).</li>
+        <li><b>수입신고 수리일·수입신고번호</b>를 기록한다.</li>
+        <li><b>부가세 납부 후 UNI-PASS</b>에서 수입세금계산서를 조회·출력한다(공급받는 자·금액·납부연월일).</li>
+        <li><b>수입 부가세 검산</b> — (과세가격 + 관세 + 내국세등) × 10% = 수입세금계산서 세액.</li>
+        <li><b>불공제 여부</b> — 사업용인지, 면세·접대·승용차에 해당하지 않는지 확인.</li>
+        <li><b>신고서 반영</b> — 부가가치세 신고서 매입세액 + 매입처별 세금계산서합계표에 수입세금계산서를 적는다.</li>
+        <li><b>증빙 세트 보관(5년)</b> — 인보이스·카드명세서·송금내역·수입신고필증·운송서류·수입세금계산서·관세사 청구서.</li>
+        <li><b>장부</b> — 판매분은 매출원가, 남은 재화는 기말 재고자산. 수입 부가세는 부가세대급금. 관세사 수수료의 부가세는 국내 세금계산서로 공제.</li>
+      </ol>
+    </div>
+
+
+<div class="cta" id="free">
       <div class="eyebrow">무료 대조 · 누락 찾기 · 세팅</div>
       <h3>수입 부가세와 매입세액, 빠진 줄부터 찾아보세요</h3>
       <p>
@@ -561,61 +730,42 @@ pre{white-space:pre-wrap;word-break:break-word}
         플랫폼 로그인 정보는 받지 않고 내려받은 파일만 다룹니다. 신고서 작성·세액 계산을 대신하지 않습니다. 수입 부가세 공제·대리납부는 관세사·세무대리인과 세무서(126)에 확인하세요.
       </p>
     </div>
-
-    <h2 id="faq">17. 자주 묻는 질문</h2>
+    <h2 id="faq">자주 묻는 질문</h2>
     <details>
       <summary>수입세금계산서란 무엇인가요?</summary>
-      <p>세관장이 수입되는 재화에 대하여 부가가치세를 징수할 때 수입하는 자에게 발급하는 세금계산서입니다(부가가치세법 제35조 제1항). 공급자는 세관, 공급받는 자는 수입자입니다. 이 수입세금계산서로 수입 부가세를 매입세액으로 공제합니다.</p>
+      <p>세관장이 수입되는 재화의 부가가치세를 징수할 때 수입하는 자에게 발급하는 세금계산서입니다(부가가치세법 제35조 제1항). 공급자는 세관, 공급받는 자는 수입자입니다. <a href="#issue">→ 4절</a></p>
     </details>
     <details>
       <summary>해외 인보이스로 부가세 공제를 받을 수 있나요?</summary>
-      <p>아닙니다. 해외 판매자의 인보이스·영수증·카드 매출전표는 국내 세금계산서가 아니어서 부가세 매입세액 공제 대상이 아닙니다. 수입 재화는 세관장이 발급하는 수입세금계산서로만 공제합니다. 대신 종합소득세 필요경비로는 인정받을 수 있습니다.</p>
-    </details>
-    <details>
-      <summary>수입 부가세는 어떻게 계산하나요?</summary>
-      <p>과세표준 = 관세 과세가격(CIF) + 관세 + 개별소비세·주세·교육세·농어촌특별세·교통·에너지·환경세이고, 여기에 10%를 곱합니다(부가가치세법 제29조 제2항). 예: 과세가격 1,105,000원 + 관세 88,400원(8% 가정) = 1,193,400원 × 10% = 119,340원.</p>
-    </details>
-    <details>
-      <summary>수입세금계산서는 어디서 받나요?</summary>
-      <p>관세청 UNI-PASS에서 직접 조회·출력합니다. '전자신고 &gt; 통관서식출력 &gt; 세금계산서(개별)' 또는 '세금계산서(일괄)', '세금계산서(월별납부)' 메뉴입니다. 수입신고 수리와 부가세 납부가 끝난 뒤 조회됩니다.</p>
+      <p>아닙니다. 해외 판매자의 인보이스·영수증·카드 매출전표는 국내 세금계산서가 아니어서 부가세 매입세액 공제 대상이 아닙니다. 수입 재화는 세관장이 발급하는 수입세금계산서로만 공제합니다. 대신 종합소득세 필요경비로는 인정받을 수 있습니다. <a href="#why">→ 2·9절</a></p>
     </details>
     <details>
       <summary>매입세액 공제는 어느 과세기간에 하나요?</summary>
-      <p>원칙적으로 재화의 수입시기(관세법에 따른 수입신고 수리일)가 속하는 과세기간입니다(부가가치세법 제18조·제38조 제3항). 수입일이 속한 과세기간이 지난 뒤 수입세금계산서를 받았다면 받은 날이 속하는 과세기간에 공제할 수 있습니다(기본통칙 38-0-7). 수정수입세금계산서는 작성일 속 과세기간입니다.</p>
+      <p>원칙적으로 수입시기(관세법에 따른 수입신고 수리일)가 속하는 과세기간입니다(부가가치세법 제18조·제38조 제3항). 수입일이 속한 과세기간이 지난 뒤 받았다면 받은 날이 속하는 과세기간에 공제할 수 있습니다(기본통칙 38-0-7). <a href="#when">→ 5절</a></p>
     </details>
     <details>
       <summary>구매대행을 썼는데 수입세금계산서가 대행사 명의입니다. 공제받을 수 있나요?</summary>
-      <p>아닙니다. 수입신고 명의와 수입세금계산서 공급받는 자가 내 사업자가 아니면 매입세액 공제가 막힙니다. 수입대행자가 자기 명의로 받은 수입세금계산서는 대행자의 매입세액으로도 공제받을 수 없습니다. 다음 수입부터는 수입신고 명의를 내 사업자로 정하세요.</p>
-    </details>
-    <details>
-      <summary>수입세금계산서 공급가액이 인보이스 금액과 다른데요?</summary>
-      <p>정상입니다. 수입세금계산서의 공급가액은 인보이스 금액이 아니라 관세 과세가격(CIF)에 관세 등을 더한 부가세 과세표준입니다. 장부에는 상품 원가(인보이스 + 운임 + 관세 + 수수료)와 부가세대급금을 나눠 적습니다.</p>
+      <p>아닙니다. 수입신고 명의와 수입세금계산서 공급받는 자가 내 사업자가 아니면 공제가 막힙니다. 대행자가 자기 명의로 받은 계산서는 대행자도 공제받을 수 없습니다. 다음 수입부터는 명의를 내 사업자로 정하세요. <a href="#name">→ 6절</a></p>
     </details>
     <details>
       <summary>판매용 물품을 $150 이하로 들여오면 관세·부가세가 없나요?</summary>
-      <p>아닙니다. 150달러(미국발 200달러) 이하 목록통관·소액물품 면세는 자가사용 물품 기준입니다. 판매용 재고는 금액과 상관없이 사업자 통관고유부호로 일반 수입신고하고 관세·부가세를 내야 합니다. 다만 수입자문용 면세 상업용 견본품(과세가격 250달러 이하 등)은 실제 견본으로 인정되는 경우 사업자 명의로도 목록통관이 가능합니다.</p>
+      <p>아닙니다. 150달러(미국발 200달러) 이하 면세는 자가사용 물품 기준입니다. 판매용 재고는 금액과 상관없이 사업자 통관고유부호로 일반 수입신고하고 관세·부가세를 내야 합니다. 다만 수입자문용 면세 상업용 견본품(과세가격 250달러 이하 등)은 실제 견본으로 인정되면 사업자 명의로도 목록통관이 가능합니다. <a href="#de-minimis">→ 11절</a></p>
     </details>
     <details>
       <summary>해외 광고비·SaaS 구독료는 부가세를 어떻게 하나요?</summary>
-      <p>과세사업에 쓰는 해외 용역은 대리납부 의무가 원칙적으로 없고, 해외 인보이스로 국내 부가세 매입세액 공제도 받을 수 없습니다. 종합소득세 필요경비로만 씁니다. 면세사업용이거나 §39 불공제 용도라면 대리납부 대상이 될 수 있으니 세무대리인에게 확인하세요.</p>
+      <p>과세사업에 쓰는 해외 용역은 대리납부 의무가 원칙적으로 없고, 인보이스로 국내 부가세 매입세액 공제도 받을 수 없습니다. 종합소득세 필요경비로만 씁니다. 면세사업용이거나 §39 불공제 용도라면 대리납부 대상일 수 있으니 세무대리인에게 확인하세요. <a href="#ecommerce">→ 10절</a></p>
     </details>
-    <details>
-      <summary>세관이 추징한 부가세는 어떻게 공제하나요?</summary>
-      <p>세관장이 발급하는 수정수입세금계산서를 받아야 공제할 수 있고, 작성일이 속하는 과세기간에 반영합니다. 관세포탈 등으로 고발·통고처분을 받거나 부정한 행위·중대한 잘못이 있으면 발급되지 않아 공제받지 못합니다. 2026-01-01부터 관세청 「수정수입세금계산서 발급 지침」이 시행 중입니다.</p>
-    </details>
-    <details>
-      <summary>이 글은 세무·관세 자문인가요?</summary>
-      <p>아닙니다. 2026-12-19에 확인한 공개 법령·관세청·국세청 안내를 정리한 것이고, 금액·관세율은 전부 가상입니다. 실제 수입 건은 관세사·세무대리인과 세무서(126)·관세청(125)에 확인하세요.</p>
-    </details>
+    <p class="small" style="margin-top:14px">이 글은 법률·세무·관세 자문이 아니고, 신고서 작성을 대신하지 않습니다. 2026-12-19에 확인한 공개 법령·관세청·국세청 안내를 정리한 것이고, 금액·관세율은 전부 가상입니다. 실제 수입 건은 관세사·세무대리인과 세무서(126)·관세청(125)에 확인하세요.</p>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
-      <li>부가가치세법 제18조(재화의 수입시기), 제29조②(수입 과세표준), 제35조(수입세금계산서·수정수입세금계산서), 제38조(매입세액 공제), 제39조(불공제), 제52조(대리납부), 제53조의2(전자적 용역 국외사업자 특례), 제54조(세금계산서합계표), 제63조③(간이과세자 공제): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">부가가치세법</a> (2026-12-19 확인)</li>
-      <li>부가가치세법 시행령 제72조(수입세금계산서 — 발급·수정·미발급 기준·2개월 내 발급), 제95조(대리납부 과세표준·환율): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9" rel="nofollow noopener" target="_blank">부가가치세법 시행령</a> (2026-12-19 확인)</li>
+    <details class="srcbox"><summary>근거 자료·공개 안내 보기 (2026-12-19 확인)</summary>
+<ul class="small">
+      <li>부가가치세법(시행 2026-01-02, 법률 제21065호) 제18조(재화의 수입시기), 제29조②(수입 과세표준), 제35조(수입세금계산서·수정수입세금계산서), 제38조(매입세액 공제), 제39조(불공제), 제52조(대리납부), 제53조의2(전자적 용역 국외사업자 특례), 제54조(세금계산서합계표), 제63조③(간이과세자 공제): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">부가가치세법</a> (2026-12-19 확인)</li>
+      <li>부가가치세법 시행령(시행 2026-04-01, 대통령령 제36133호) 제72조(수입세금계산서 — 발급·수정·미발급 기준·2개월 내 발급), 제95조(대리납부 과세표준·환율): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9" rel="nofollow noopener" target="_blank">부가가치세법 시행령</a> (2026-12-19 확인)</li>
       <li>부가가치세법 기본통칙 38-0-7(수입일 속 과세기간 경과 후 받은 수입세금계산서 → 받은 날 속 과세기간 공제), 서면-2015-부가-0699: 유권해석 검색(albup.co.kr) · 택스캔버스에서 확인 (2026-12-19 확인)</li>
-      <li>관세법 제12조·시행령 제3조①1호(수입신고필증 등 5년 보관), 제30조(과세가격), 제94조③·④(소액물품 면세·면세 상업용 견본), 제241조(수입신고·목록통관), 제248조(수입신고필증): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B4%80%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">관세법</a> (2026-12-19 확인)</li>
-      <li>관세법 시행규칙 제45조①(면세 상업용 견본 — 과세가격 250달러 이하 등), 제45조②1호(자가사용 소액물품 150달러): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B4%80%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99" rel="nofollow noopener" target="_blank">관세법 시행규칙</a> (2026-12-19 확인)</li>
-      <li>한미 자유무역협정 체결에 따른 협력 및 이행에 관한 특별법 제29조·같은 법 시행령 제35조·시행규칙 제29조(미국에서 발송되는 특송물품 목록통관 200달러): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%ED%95%9C%EB%AF%B8%20%EC%9E%90%EC%9C%A0%EB%AC%B4%EC%97%AD%ED%98%91%EC%A0%95%20%EC%B2%B4%EA%B2%B0%EC%97%90%20%EB%94%B0%EB%A5%B8%20%ED%98%91%EB%A0%A5%20%EB%B0%8F%20%EC%9D%B4%ED%96%89%EC%97%90%20%EA%B4%80%ED%95%9C%20%ED%8A%B9%EB%B3%84%EB%B2%95" rel="nofollow noopener" target="_blank">한미 FTA 특례법</a> (2026-12-19 확인)</li>
+      <li>관세법(시행 2026-10-02, 법률 제21490호) 제12조·시행령 제3조①1호(수입신고필증 등 5년 보관), 제30조(과세가격), 제94조③·④(소액물품 면세·면세 상업용 견본), 제241조(수입신고·목록통관), 제248조(수입신고필증): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B4%80%EC%84%B8%EB%B2%95" rel="nofollow noopener" target="_blank">관세법</a> (2026-12-19 확인)</li>
+      <li>관세법 시행규칙(시행 2026-07-31, 재정경제부령 제42호) 제45조①(면세 상업용 견본 — 과세가격 250달러 이하 등), 제45조②1호(자가사용 소액물품 150달러): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B4%80%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99" rel="nofollow noopener" target="_blank">관세법 시행규칙</a> (2026-12-19 확인)</li>
+      <li>자유무역협정의 이행을 위한 관세법의 특례에 관한 법률(FTA 관세특례법) 제29조·같은 법 시행령 제35조·시행규칙 제29조(미국에서 발송되는 특송물품 목록통관 200달러): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%ED%95%9C%EB%AF%B8%20%EC%9E%90%EC%9C%A0%EB%AC%B4%EC%97%AD%ED%98%91%EC%A0%95%20%EC%B2%B4%EA%B2%B0%EC%97%90%20%EB%94%B0%EB%A5%B8%20%ED%98%91%EB%A0%A5%20%EB%B0%8F%20%EC%9D%B4%ED%96%89%EC%97%90%20%EA%B4%80%ED%95%9C%20%ED%8A%B9%EB%B3%84%EB%B2%95" rel="nofollow noopener" target="_blank">한미 FTA 특례법</a> (2026-12-19 확인)</li>
       <li>관세청 UNI-PASS (전자신고 &gt; 통관서식출력 &gt; 세금계산서(개별·일괄·월별납부)): <a href="https://unipass.customs.go.kr" rel="nofollow noopener" target="_blank">unipass.customs.go.kr</a> (2026-12-19 확인)</li>
       <li>관세청 「해외직구(전자상거래) Q&amp;A」(목록통관 150/200달러, 자가사용 기준, 사업자 통관고유부호, 판매용 재고 일반 수입신고, 면세 상업용 견본): <a href="https://www.customs.go.kr" rel="nofollow noopener" target="_blank">customs.go.kr</a> (2026-12-19 확인)</li>
       <li>관세청 전자상거래 통관포털 공지 「'전자상거래 통관포털' 개설 안내(8월 28일)」(2026-08-27 — 일회용 인증번호 제도 시행일 2026-08-28, 신규 발급자·정보변경자부터 적용, 기존 발급자는 2027년 발급자 생일 전후 30일 갱신 시점부터): <a href="https://ecos.customs.go.kr/ecp/usersppt/retrieveNtcnDtlQry.do?ntarId=202608270004" rel="nofollow noopener" target="_blank">ecos.customs.go.kr</a> · 기획재정부 브리핑(2026-08-24): <a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156775283" rel="nofollow noopener" target="_blank">korea.kr</a> (2026-12-19 확인)</li>
@@ -628,6 +778,8 @@ pre{white-space:pre-wrap;word-break:break-word}
       <li>택스넷 「수입세금계산서와 신고필증, 금액이 왜 다를까?」(수입세금계산서 공급가액 = 부가세 과세표준, 취득원가=CIF+관세): <a href="https://www.taxnet.co.kr/contents/taxnetpost/post-detail?id=4203" rel="nofollow noopener" target="_blank">taxnet.co.kr</a> (2026-12-19 확인)</li>
       <li>포트에이블 「수입세금계산서란」·「수입신고필증 발급」(UNI-PASS 메뉴 2026-12-07 기준, 5년 보관): <a href="https://portable.portlogics.com/guides/import-vat-tax-invoice" rel="nofollow noopener" target="_blank">portable.portlogics.com</a> (2026-12-19 확인)</li>
     </ul>
+    </details>
+
     <p class="small">
       기준은 2026-12-19에 확인한 부가가치세법·시행령, 관세법·시행령·시행규칙, 한미 FTA 특례법, 소득세법 시행령·시행규칙, 관세청 UNI-PASS·Q&amp;A·보도자료, 국세청 유권해석입니다. 관세율·운임·환율·금액은 전부 가상 예시이고 법률·세무·관세 자문이 아닙니다.
     </p>
@@ -645,7 +797,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
