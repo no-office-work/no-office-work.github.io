@@ -199,7 +199,6 @@ Two workbooks for sellers whose dashboard and bank never quite agree: match ever
 - 노코드 구글시트 3종(리틀리·크티): 1-A 키워드 새 글 알림 29,000 · 1-B 환율·시장지표 일일 기록 19,000 · 2종 세트 39,000. 웹수집 스타터 키트 49,000원(파이썬 템플릿)은 https://no-office-work.github.io/webdata.html
 
 셀러 전용 안내: https://no-office-work.github.io/seller.html
-소개서(PDF, A4 3쪽): https://no-office-work.github.io/portfolio.pdf
 
 ## 결제·증빙
 
