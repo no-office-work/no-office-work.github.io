@@ -27,10 +27,137 @@
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <link rel="stylesheet" href="guide.css">
 <style>
+/* 제목 줄바꿈을 고르게 — 390px에서 마지막 줄에 한 단어만 남는 것을 막는다 */
+header.hero h1{text-wrap:balance}
+br.m{display:none}
+@media(max-width:640px){br.m{display:inline}}
+/* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
 .toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
-.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
+/* 표 머리글이 글자 중간에서 끊기지 않게 */
+table th{word-break:keep-all}
+pre{white-space:pre-wrap;word-break:break-word}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 36편에서만: fig 안 상자·모바일 표·CTA 표 */
+.fig .note,.fig .warn,.fig .tip{margin:0}
+.fig pre{margin:0}
+.fig ol.flow{margin:0}
+.fig h3{margin:0 0 10px;font-size:15.5px;line-height:1.45}
+.fig .tablewrap{margin:0}
+.fig .rgrid{margin-bottom:0}
+.fig > p:last-child{margin-bottom:0}
+.fig .note + .cap{margin-top:10px}
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.2px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:5px 3px;word-break:keep-all;overflow-wrap:anywhere}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:nowrap;word-break:keep-all}
+  .tablewrap .tag{white-space:normal;word-break:keep-all;font-size:10.5px;padding:1px 5px}
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
+article div#free,article h2[id]{scroll-margin-top:70px}
 </style>
 <script type="application/ld+json">
 {
@@ -41,7 +168,7 @@
       "headline": "택배 단가 재계약 전 정리할 5가지 지표 — 월 출고 500~3,000건 셀러",
       "description": "실효 단가, 규격 분포, 권역 분포, 반품·회수, 물량 추이·편차를 정리해 재계약 자리에 가져가는 방법. 공개 자료로 확인되는 기준선과 견적 비교표 양식.",
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -164,15 +291,14 @@
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 물류·택배비</div>
     <h1>단가를 다시 물어보기 전에,<br>내 숫자 다섯 개</h1>
     <p class="lead">
-      택배 계약 단가는 본사가 고시하는 요율표가 없습니다. 대리점과 화주가 물량·규격·권역을 놓고 개별로 정합니다.
-      그래서 “요즘 시세가 얼마냐”는 질문에는 정답이 없고, <b>“우리 물량에서 건당 얼마가 나가고 있나”</b>만 답이 됩니다.
-      이 글은 월 출고 500~3,000건 구간에서 재계약을 앞둔 셀러가 <b>먼저 만들어야 할 지표 5개</b>와,
+      택배 계약 단가는 본사가 고시하는 요율표가 없습니다. 대리점과 화주가 물량·규격·권역을 개별로 정합니다.
+      그래서 “요즘 시세가 얼마냐”에는 정답이 없고, <b>“우리 물량에서 건당 얼마가 나가고 있나”</b>만 답이 됩니다.
+      월 출고 500~3,000건 구간 재계약을 앞둔 셀러가 <b>먼저 만들어야 할 지표 5개</b>와
       그 지표를 어떤 표·문장으로 들고 가는지를 다룹니다. <b>단가를 얼마로 깎는다는 보장은 없습니다.</b>
     </p>
     <div class="meta">
-      <span>✓ 2026-12-11 공개 자료 확인</span>
-      <span>✓ 계산 예시·표 양식 포함</span>
-      <span>✓ 읽는 데 약 10분</span>
+      <span>✓ 2026-12-11 공개 자료 확인 · 계산 예시·표 양식 포함</span>
+      <span>✓ 읽는 데 약 5분</span>
     </div>
   </div>
 </header>
@@ -188,300 +314,391 @@
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#five">1. 다섯 지표 한눈에</a></li>
-      <li><a href="#effective">2. 지표 ① 실효 단가 — 기본 단가가 아닙니다</a></li>
-      <li><a href="#spec">3. 지표 ② 규격 분포</a></li>
-      <li><a href="#region">4. 지표 ③ 권역 분포</a></li>
-      <li><a href="#return">5. 지표 ④ 반품·회수</a></li>
-      <li><a href="#volume">6. 지표 ⑤ 물량 추이와 편차</a></li>
-      <li><a href="#anchor">7. 공개 자료로 확인되는 기준선 3개</a></li>
-      <li><a href="#contract">8. 견적서·계약서에서 함께 볼 6항목</a></li>
-      <li><a href="#compare">9. 비교표 만드는 법</a></li>
-      <li><a href="#ask">10. 문의 문구와 재계약 타이밍</a></li>
-      <li><a href="#after">11. 계약 후 첫 청구서에서 볼 것</a></li>
-      <li><a href="#free">12. 무료 도구</a></li>
-      <li><a href="#faq">13. 자주 묻는 질문</a></li>
+    <ul class="toc chips">
+      <li><a href="#five">1 다섯 지표 한눈에</a></li>
+      <li><a href="#effective">2 실효 단가</a></li>
+      <li><a href="#spec">3 규격 분포</a></li>
+      <li><a href="#region">4 권역 분포</a></li>
+      <li><a href="#return">5 반품·회수</a></li>
+      <li><a href="#volume">6 물량 추이</a></li>
+      <li><a href="#anchor">7 기준선 3개</a></li>
+      <li><a href="#contract">8 견적서 6항목</a></li>
+      <li><a href="#compare">9 비교표</a></li>
+      <li><a href="#ask">10 문의 문구·타이밍</a></li>
+      <li><a href="#after">11 첫 청구서</a></li>
+      <li><a href="#free">12 무료 도구</a></li>
+      <li><a href="#faq">13 자주 묻는 질문</a></li>
       <li><a href="#source">출처</a></li>
     </ul>
 
     <h2 id="five">1. 다섯 지표 한눈에</h2>
     <p>
-      재계약 상담에서 담당자가 실제로 보는 것은 “월 몇 건” 하나가 아닙니다.
-      같은 1,000건이라도 상자 크기가 다른지, 섬으로 가는 비중이 높은지, 반품이 많은지에 따라 처리 부담과 원가가 달라집니다.
-      아래 다섯 개를 한 장으로 만들면 상담이 짧아지고, 비교가 같은 기준 위에서 됩니다.
+      재계약 상담에서 담당자가 보는 것은 “월 몇 건” 하나가 아닙니다.
+      같은 1,000건이라도 상자 크기·섬 비중·반품에 따라 원가가 달라집니다.
+      다섯 개를 한 장으로 만들면 비교가 같은 기준 위에서 됩니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>지표</th><th>무엇을 세나</th><th>어디서 뽑나</th><th>협상에서 쓰이는 자리</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>① 실효 단가</b></td>
-            <td>건당 실제 지출(반품·추가운임·부자재 포함)</td>
-            <td>월 청구서 총액 ÷ 출고 건수</td>
-            <td>“단가 2,400원”이 실제로 얼마인지 맞추는 기준</td>
-          </tr>
-          <tr>
-            <td><b>② 규격 분포</b></td>
-            <td>구간별 건수·비중, 경계에 붙은 비중</td>
-            <td>SKU별 포장 후 실측값</td>
-            <td>기본 단가가 적용되는 규격이 우리 물량의 몇 %인지</td>
-          </tr>
-          <tr>
-            <td><b>③ 권역 분포</b></td>
-            <td>제주·도서·산간 비중과 건당 추가비</td>
-            <td>주문 배송지 우편번호</td>
-            <td>추가운임이 싼 곳이 기본 단가 싼 곳을 이기는 경우</td>
-          </tr>
-          <tr>
-            <td><b>④ 반품·회수</b></td>
-            <td>반품률, 회수 단가, 재출고 건수</td>
-            <td>반품 접수 기록·회수 운송장</td>
-            <td>발송 단가와 따로 움직이는 비용</td>
-          </tr>
-          <tr>
-            <td><b>⑤ 물량 추이·편차</b></td>
-            <td>월별 건수, 최대일, 성수기, 최소 달</td>
-            <td>최근 3~12개월 송장</td>
-            <td>물량 구간 협의와 최소 보장 조항 확인</td>
-          </tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 다섯 지표 한눈에 — 무엇을 세나·어디서 뽑나·협상에서 쓰이는 자리</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:15%"><col style="width:28%"><col style="width:23%"><col style="width:34%"></colgroup>
+          <thead><tr><th>지표</th><th>무엇을 세나</th><th>어디서 뽑나</th><th>협상에서 쓰이는 자리</th></tr></thead>
+          <tbody>
+            <tr><td><b>① 실효 단가</b></td><td>건당 실제 지출(반품·추가운임·부자재 포함)</td><td>월 청구서 총액 ÷ 출고 건수</td><td>“단가 2,400원”이 실제로 얼마인지 맞추는 기준</td></tr>
+            <tr><td><b>② 규격 분포</b></td><td>구간별 건수·비중, 경계에 붙은 비중</td><td>SKU별 포장 후 실측값</td><td>기본 단가가 적용되는 규격이 우리 물량의 몇 %인지</td></tr>
+            <tr><td><b>③ 권역 분포</b></td><td>제주·도서·산간 비중과 건당 추가비</td><td>주문 배송지 우편번호</td><td>추가운임이 싼 곳이 기본 단가 싼 곳을 이기는 경우</td></tr>
+            <tr><td><b>④ 반품·회수</b></td><td>반품률, 회수 단가, 재출고 건수</td><td>반품 접수 기록·회수 운송장</td><td>발송 단가와 따로 움직이는 비용</td></tr>
+            <tr><td><b>⑤ 물량 추이·편차</b></td><td>월별 건수, 최대일, 성수기, 최소 달</td><td>최근 3~12개월 송장</td><td>물량 구간 협의와 최소 보장 조항 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">“단가 2,400원”은 예시 값입니다. 실제 숫자는 내 청구서·송장으로 채웁니다.</p>
     </div>
-    <div class="note">
-      <b>왜 “단가표”가 아니라 “지표”인가</b>
-      견적서에 적힌 단가는 대개 <strong>특정 규격·일반 권역·발송 기준</strong>의 숫자입니다.
-      내 물량의 절반이 그 규격 밖이라면 그 단가는 내 단가가 아닙니다.
-      재계약에서 흔들리는 것은 단가 숫자보다 <strong>그 숫자가 적용되는 범위</strong>입니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 왜 “단가표”가 아니라 “지표”인가</div>
+      <div class="note">
+        <b>왜 “단가표”가 아니라 “지표”인가</b>
+        견적서에 적힌 단가는 대개 <strong>특정 규격·일반 권역·발송 기준</strong>의 숫자입니다.
+        내 물량의 절반이 그 규격 밖이라면 그 단가는 내 단가가 아닙니다.
+        재계약에서 흔들리는 것은 단가 숫자보다 <strong>그 숫자가 적용되는 범위</strong>입니다.
+      </div>
     </div>
 
     <h2 id="effective">2. 지표 ① 실효 단가 — 기본 단가가 아닙니다</h2>
     <p>
-      청구서 총액을 출고 건수로 나누면 끝이 아닙니다. 반품 회수, 도서산간 추가비, 부자재가 섞여 있기 때문입니다.
-      네 항목을 나눠 더해야 “우리 건당 얼마”가 나옵니다.
+      청구서 총액을 출고 건수로 나누면 끝이 아닙니다. 반품 회수·도서산간 추가비·부자재가 섞여 있어
+      네 항목을 나눠 더해야 합니다.
     </p>
-    <pre><code>실효 단가 = (발송 기본운임 × 1.1)          ← 부가세 별도 견적이면
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 실효 단가 계산식</div>
+      <h3>실효 단가 계산식</h3>
+      <pre><code>실효 단가 = (발송 기본운임 × 1.1)          ← 부가세 별도 견적이면
           + (반품 회수 운임 × 반품률)
           + (도서·산간 추가운임 × 해당 비중)
           + 포장·부자재 건당 비용</code></pre>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목</th><th>예시 값(가상)</th><th>건당 반영</th></tr></thead>
-        <tbody>
-          <tr><td>발송 기본운임(부가세 별도)</td><td>2,400원</td><td>2,640원</td></tr>
-          <tr><td>반품 회수 운임 × 반품률</td><td>2,400원 × 8%</td><td>192원</td></tr>
-          <tr><td>도서·산간 추가운임 × 비중</td><td>3,000원 × 3%</td><td>90원</td></tr>
-          <tr><td>포장·부자재</td><td>박스·완충재·테이프</td><td>120원</td></tr>
-          <tr><td><b>실효 단가</b></td><td>—</td><td><b>3,042원</b></td></tr>
-        </tbody>
-      </table>
+      <p class="cap">부가세 별도 견적이면 기본운임에 1.1을 곱해 기준을 통일합니다.</p>
     </div>
-    <p class="small">위 숫자는 계산 구조를 보여 주는 가상 값입니다. 실제 값은 청구서·반품 기록·부자재 단가로 채웁니다.</p>
-    <p>
-      이렇게 만들어 두면 두 가지가 보입니다.
-      첫째, <b>기본 단가를 100원 내리면 실효 단가는 110원 내려갑니다</b>(부가세 포함 기준).
-      둘째, 반품률이나 도서 비중이 높은 상품은 기본 단가를 아무리 깎아도 실효 단가가 잘 안 내려갑니다.
-      어느 쪽을 손대야 하는지가 여기서 갈립니다.
-    </p>
-    <div class="warn">
-      <b>부가세 표기를 먼저 통일하세요</b>
-      “2,500원(VAT 별도)”와 “2,750원(VAT 포함)”은 같은 금액입니다.
-      견적을 나란히 놓을 때 하나는 별도, 하나는 포함이면 <strong>있는 차이를 만들거나 없는 차이를 지웁니다</strong>.
-      비교표 맨 위에 “모두 부가세 포함으로 환산”이라고 적어 두고 시작하세요.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 실효 단가 예시 값(가상)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:36%"><col style="width:32%"><col style="width:32%"></colgroup>
+          <thead><tr><th>항목</th><th>예시 값(가상)</th><th class="num">건당 반영</th></tr></thead>
+          <tbody>
+            <tr><td>발송 기본운임(부가세 별도)</td><td>2,400원</td><td class="num">2,640원</td></tr>
+            <tr><td>반품 회수 운임 × 반품률</td><td>2,400원 × 8%</td><td class="num">192원</td></tr>
+            <tr><td>도서·산간 추가운임 × 비중</td><td>3,000원 × 3%</td><td class="num">90원</td></tr>
+            <tr><td>포장·부자재</td><td>박스·완충재·테이프</td><td class="num">120원</td></tr>
+            <tr><td><b>실효 단가</b></td><td>—</td><td class="num"><b>3,042원</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">위 숫자는 계산 구조를 보여 주는 가상 값입니다. 실제 값은 청구서·반품 기록·부자재 단가로 채웁니다.</p>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 이렇게 만들어 두면 두 가지가 보입니다</div>
+      <h3>이렇게 만들어 두면 두 가지가 보입니다</h3>
+      <p>
+        첫째, <b>기본 단가를 100원 내리면 실효 단가는 110원 내려갑니다</b>(부가세 포함 기준).
+        둘째, 반품률이나 도서 비중이 높은 상품은 기본 단가를 아무리 깎아도 실효 단가가 잘 안 내려갑니다.
+        어느 쪽을 손대야 하는지가 여기서 갈립니다.
+      </p>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 부가세 표기를 먼저 통일하세요</div>
+      <div class="warn">
+        <b>부가세 표기를 먼저 통일하세요</b>
+        “2,500원(VAT 별도)”와 “2,750원(VAT 포함)”은 같은 금액입니다.
+        견적을 나란히 놓을 때 하나는 별도, 하나는 포함이면 <strong>있는 차이를 만들거나 없는 차이를 지웁니다</strong>.
+        비교표 맨 위에 “모두 부가세 포함으로 환산”이라고 적어 두고 시작하세요.
+      </div>
     </div>
 
     <h2 id="spec">3. 지표 ② 규격 분포</h2>
     <p>
       기본 단가가 어느 규격까지인지, 우리 물량이 그 안에 얼마나 들어가는지가 핵심입니다.
-      상품 자체 크기가 아니라 <b>포장을 끝낸 상태</b>의 가로·세로·높이, 세 변 합, 최장변, 중량으로 셉니다.
+      상품 크기가 아니라 <b>포장을 끝낸 상태</b>의 가로·세로·높이, 세 변 합, 최장변, 중량으로 셉니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구간(예시)</th><th>건수</th><th>비중</th><th>경계까지 여유</th></tr></thead>
-        <tbody>
-          <tr><td>세 변 합 80cm 이하 · 3kg 이하</td><td>210</td><td>21%</td><td>경계 근접 18건</td></tr>
-          <tr><td>100cm 이하 · 5kg 이하</td><td>430</td><td>43%</td><td>경계 근접 41건</td></tr>
-          <tr><td>120cm 이하 · 10~15kg 이하</td><td>260</td><td>26%</td><td>경계 근접 22건</td></tr>
-          <tr><td>160cm 이하 · 20kg 이하</td><td>100</td><td>10%</td><td>경계 근접 9건</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 규격 분포 예시(가상)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:40%"><col style="width:15%"><col style="width:15%"><col style="width:30%"></colgroup>
+          <thead><tr><th>구간(예시)</th><th class="num">건수</th><th class="num">비중</th><th>경계까지 여유</th></tr></thead>
+          <tbody>
+            <tr><td>세 변 합 80cm 이하 · 3kg 이하</td><td class="num">210</td><td class="num">21%</td><td>경계 근접 18건</td></tr>
+            <tr><td>100cm 이하 · 5kg 이하</td><td class="num">430</td><td class="num">43%</td><td>경계 근접 41건</td></tr>
+            <tr><td>120cm 이하 · 10~15kg 이하</td><td class="num">260</td><td class="num">26%</td><td>경계 근접 22건</td></tr>
+            <tr><td>160cm 이하 · 20kg 이하</td><td class="num">100</td><td class="num">10%</td><td>경계 근접 9건</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">건수·비중은 구조 설명을 위한 가상 값입니다(원문 footer 고지). 내 요율표의 구간 경계로 다시 세세요.</p>
     </div>
-    <p class="small">
-      구간 경계는 택배사·계약마다 다릅니다. CJ대한통운 표준운임은 극소형 80cm·2kg, 소형 100cm·5kg, 중형 120cm·10kg,
-      대형 140cm·15kg, 특대형 160cm·20kg이고, 한진 일반택배는 초소형 80cm·3kg, 소형 100cm·5kg, 중형 120cm·15kg, 대형 160cm·20kg입니다.
-      내 요율표의 경계로 다시 세세요.
-    </p>
-    <p>
-      이 표를 들고 가면 두 가지 이야기가 가능해집니다.
-      ① “물량의 64%가 첫 두 구간에 있습니다” — 기본 단가 협의의 근거.
-      ② “경계에서 5cm 안쪽인 건이 41건입니다” — 이건 단가가 아니라 <b>포장</b>으로 줄일 수 있는 부분입니다.
-      실제로 상자를 한 치수 줄여 구간이 내려가면, 단가 협상보다 빠르게 반영됩니다.
-    </p>
-    <div class="tip">
-      <b>경계 근접을 세는 기준</b>
-      세 변 합이 경계까지 10cm 이내, 중량이 0.5kg 이내인 건을 “경계 근접”으로 잡아 두면 판단이 쉽습니다.
-      포장 편차·완충재 두께 때문에 실제 접수에서 넘어가는 건이 대개 이 구간에서 나옵니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 구간 경계는 택배사·계약마다 다릅니다</div>
+      <div class="note">
+        <b>구간 경계는 택배사·계약마다 다릅니다</b>
+        <b class="inl">CJ대한통운</b> 표준운임은 극소형 80cm·2kg, 소형 100cm·5kg, 중형 120cm·10kg, 대형 140cm·15kg, 특대형 160cm·20kg이고,
+        <b class="inl">한진</b> 일반택배는 초소형 80cm·3kg, 소형 100cm·5kg, 중형 120cm·15kg, 대형 160cm·20kg입니다.
+        내 요율표의 경계로 다시 세세요. (2026-12-20 재확인)
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 이 표를 들고 가면 두 가지 이야기</div>
+      <h3>이 표를 들고 가면 두 가지 이야기</h3>
+      <p>
+        ① “물량의 64%가 첫 두 구간에 있습니다” — 기본 단가 협의의 근거.<br>
+        ② “경계에서 5cm 안쪽인 건이 41건입니다” — 이건 단가가 아니라 <b>포장</b>으로 줄일 수 있는 부분입니다.
+        실제로 상자를 한 치수 줄여 구간이 내려가면, 단가 협상보다 빠르게 반영됩니다.
+      </p>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 경계 근접을 세는 기준</div>
+      <div class="tip">
+        <b>경계 근접을 세는 기준</b>
+        세 변 합이 경계까지 10cm 이내, 중량이 0.5kg 이내인 건을 “경계 근접”으로 잡아 두면 판단이 쉽습니다.
+        포장 편차·완충재 두께 때문에 실제 접수에서 넘어가는 건이 대개 이 구간에서 나옵니다.
+      </div>
     </div>
 
     <h2 id="region">4. 지표 ③ 권역 분포</h2>
     <p>
-      기본 단가가 같아도 섬으로 가는 주문 비중이 다르면 실제 지출이 달라집니다.
-      주문 데이터의 우편번호로 제주 본섬, 제주 내 도서(추자도·우도 등), 그 밖의 도서·산간을 나눠 세세요.
+      기본 단가가 같아도 섬 주문 비중이 다르면 실제 지출이 달라집니다.
+      우편번호로 제주 본섬, 제주 내 도서(추자도·우도 등), 그 밖의 도서·산간을 나눠 셉니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>공개 요금 안내(예)</th><th>우리 건수·비중</th></tr></thead>
-        <tbody>
-          <tr><td>제주 본섬</td><td>CJ대한통운은 표준운임에 도선료 3,000원을 더한 제주 금액을 안내(극소형 8,000원~대형 12,000원). 한진 일반택배는 제주권 8,000·9,000·10,000원</td><td>—</td></tr>
-          <tr><td>제주 내 도서</td><td>한진은 제주권 내 도서지역(추자도·우도 등)에 도선료가 더해져 총 8,000원 추가</td><td>—</td></tr>
-          <tr><td>육지 도서</td><td>한진 당일 방문택배 기준 박스당 도선료 5,000원</td><td>—</td></tr>
-          <tr><td>산간·연륙</td><td>제주·도서·연륙·산간 지역은 중량·부피에 따라 추가요금이 발생할 수 있다고 안내</td><td>—</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 권역 분포 — 공개 요금 안내(예)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:18%"><col style="width:60%"><col style="width:22%"></colgroup>
+          <thead><tr><th>구분</th><th>공개 요금 안내(예)</th><th>우리 건수·비중</th></tr></thead>
+          <tbody>
+            <tr><td>제주 본섬</td><td>CJ대한통운은 표준운임에 도선료 3,000원을 더한 제주 금액을 안내(극소형 8,000원~대형 12,000원). 한진 일반택배는 제주권 8,000·9,000·10,000원</td><td>—</td></tr>
+            <tr><td>제주 내 도서</td><td>한진은 제주권 내 도서지역(추자도·우도 등)에 도선료가 더해져 총 8,000원 추가</td><td>—</td></tr>
+            <tr><td>육지 도서</td><td>한진 당일 방문택배 기준 박스당 도선료 5,000원</td><td>—</td></tr>
+            <tr><td>산간·연륙</td><td>제주·도서·연륙·산간 지역은 중량·부피에 따라 추가요금이 발생할 수 있다고 안내</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">공개 요금 안내는 예시이며 실제 계약 요금과 다릅니다. “우리 건수·비중”은 주문 우편번호로 채웁니다. (2026-12-20 재확인)</p>
     </div>
-    <p>
-      이 지표가 협상에서 중요한 이유는, <b>권역 추가비는 기본 단가 협상과 별개로 움직이기</b> 때문입니다.
-      기본 단가를 100원 깎아도 제주 추가비가 1,000원 비싸면 섬 주문에서는 손해가 날 수 있습니다.
-      비교표에 “제주·도서 추가비”를 따로 한 줄 두는 이유입니다.
-    </p>
-    <p>
-      고객에게 받는 추가배송비와 택배사에 내는 추가비도 따로 봐야 합니다.
-      판매자가 설정한 제주 추가배송비가 실제 청구보다 낮으면, 그 차액은 매 주문마다 판매자 몫이 됩니다.
-      이건 단가 문제가 아니라 <b>배송비 설정</b>의 문제이므로, 협상 자리에서 꺼낼 카드가 아닙니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 권역 추가비는 기본 단가 협상과 별개로 움직입니다</div>
+      <div class="tip">
+        <b>권역 추가비는 기본 단가 협상과 별개로 움직입니다</b>
+        기본 단가를 100원 깎아도 제주 추가비가 1,000원 비싸면 섬 주문에서는 손해가 날 수 있습니다.
+        비교표에 “제주·도서 추가비”를 따로 한 줄 두는 이유입니다.
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 고객에게 받는 추가배송비와 택배사에 내는 추가비</div>
+      <div class="note">
+        <b>고객에게 받는 추가배송비와 택배사에 내는 추가비</b>
+        고객에게 받는 추가배송비와 택배사에 내는 추가비도 따로 봐야 합니다.
+        판매자가 설정한 제주 추가배송비가 실제 청구보다 낮으면, 그 차액은 매 주문마다 판매자 몫이 됩니다.
+        이건 단가 문제가 아니라 <strong>배송비 설정</strong>의 문제이므로, 협상 자리에서 꺼낼 카드가 아닙니다.
+      </div>
+    </div>
 
     <h2 id="return">5. 지표 ④ 반품·회수</h2>
     <p>
-      발송 건수만 세고 돌아오는 건수를 빼먹는 경우가 많습니다. 반품은 <b>회수 운임이 따로 붙고</b>,
-      교환이면 재출고 운임이 한 번 더 붙습니다. 게다가 회수 단가는 발송 단가와 다른 경우가 많습니다.
+      발송 건수만 세고 돌아오는 건수를 빼먹기 쉽습니다. 반품은 <b>회수 운임이 따로 붙고</b>,
+      교환이면 재출고 운임이 한 번 더 붙습니다. 회수 단가는 발송 단가와 다른 경우가 많습니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>세는 것</th><th>왜 필요한가</th></tr></thead>
-        <tbody>
-          <tr><td>월 반품 회수 건수·반품률</td><td>실효 단가에 곱해지는 값</td></tr>
-          <tr><td>회수 운임(계약서에 적힌 값)</td><td>공개 요금표에 없는 항목이라 계약에서 따로 확인</td></tr>
-          <tr><td>교환 재출고 건수</td><td>한 번의 교환이 왕복 두 건으로 계산되는지 확인</td></tr>
-          <tr><td>판매자 부담 비중</td><td>누가 내는 비용인지에 따라 실제 지출이 달라짐</td></tr>
-          <tr><td>회수 도착지</td><td>창고와 사무실이 다르면 회수지 지정 조건이 붙음</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 반품·회수에서 세는 것</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
+          <thead><tr><th>세는 것</th><th>왜 필요한가</th></tr></thead>
+          <tbody>
+            <tr><td>월 반품 회수 건수·반품률</td><td>실효 단가에 곱해지는 값</td></tr>
+            <tr><td>회수 운임(계약서에 적힌 값)</td><td>공개 요금표에 없는 항목이라 계약에서 따로 확인</td></tr>
+            <tr><td>교환 재출고 건수</td><td>한 번의 교환이 왕복 두 건으로 계산되는지 확인</td></tr>
+            <tr><td>판매자 부담 비중</td><td>누가 내는 비용인지에 따라 실제 지출이 달라짐</td></tr>
+            <tr><td>회수 도착지</td><td>창고와 사무실이 다르면 회수지 지정 조건이 붙음</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      반품률이 높은 품목(의류·신발처럼 사이즈가 걸리는 상품)이라면, 재계약에서 기본 단가 50원보다
-      <b>회수 단가와 회수 방식</b>이 더 큰 차이를 만듭니다.
-      반품 회수 단가는 공개 요금표에 숫자로 없는 경우가 많으니, 견적 요청 때 반드시 항목으로 넣으세요.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 반품률이 높은 품목은 회수 단가가 더 큽니다</div>
+      <div class="tip">
+        <b>반품률이 높은 품목은 회수 단가가 더 큽니다</b>
+        의류·신발처럼 사이즈가 걸리는 상품이라면, 재계약에서 기본 단가 50원보다 <strong>회수 단가와 회수 방식</strong>이 더 큰 차이를 만듭니다.
+        반품 회수 단가는 공개 요금표에 숫자로 없는 경우가 많으니, 견적 요청 때 반드시 항목으로 넣으세요.
+      </div>
+    </div>
 
     <h2 id="volume">6. 지표 ⑤ 물량 추이와 편차</h2>
     <p>
       “월 평균 1,200건”은 시작값입니다. 담당자가 실제로 궁금해하는 것은 <b>몰리는 날</b>과 <b>비수기</b>입니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>세는 것</th><th>기간</th><th>쓰는 자리</th></tr></thead>
-        <tbody>
-          <tr><td>월별 출고 박스 수</td><td>최근 3~12개월</td><td>물량 구간 판정</td></tr>
-          <tr><td>요일별 평균·최대</td><td>최근 4주</td><td>집하 차량·상차 공간</td></tr>
-          <tr><td>행사·예약판매 증량</td><td>예정 기간 포함</td><td>성수기 처리 조건</td></tr>
-          <tr><td>가장 적은 달</td><td>최근 12개월</td><td>최소 보장 물량 조항과 비교</td></tr>
-          <tr><td>단포장·합포장 비율</td><td>최근 4주</td><td>송장 수와 박스 수 차이 설명</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 물량 추이와 편차 — 세는 것·기간·쓰는 자리</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:34%"><col style="width:26%"><col style="width:40%"></colgroup>
+          <thead><tr><th>세는 것</th><th>기간</th><th>쓰는 자리</th></tr></thead>
+          <tbody>
+            <tr><td>월별 출고 박스 수</td><td>최근 3~12개월</td><td>물량 구간 판정</td></tr>
+            <tr><td>요일별 평균·최대</td><td>최근 4주</td><td>집하 차량·상차 공간</td></tr>
+            <tr><td>행사·예약판매 증량</td><td>예정 기간 포함</td><td>성수기 처리 조건</td></tr>
+            <tr><td>가장 적은 달</td><td>최근 12개월</td><td>최소 보장 물량 조항과 비교</td></tr>
+            <tr><td>단포장·합포장 비율</td><td>최근 4주</td><td>송장 수와 박스 수 차이 설명</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      최소 보장 물량 조항이 있는 계약이라면, 비수기 물량이 그 아래로 내려갈 때 어떻게 되는지를 계약서에서 확인해야 합니다.
-      물량이 줄어드는 국면에서는 단가 인하보다 <b>최소 물량·위약 조건</b>이 더 큰 위험입니다.
-      반대로 물량이 늘어난 직후는 재협의 명분이 가장 큰 시점입니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 최소 보장 물량 조항</div>
+      <div class="warn">
+        <b>최소 보장 물량 조항</b>
+        최소 보장 물량 조항이 있는 계약이라면, 비수기 물량이 그 아래로 내려갈 때 어떻게 되는지를 계약서에서 확인해야 합니다.
+        물량이 줄어드는 국면에서는 단가 인하보다 <strong>최소 물량·위약 조건</strong>이 더 큰 위험입니다.
+        반대로 물량이 늘어난 직후는 재협의 명분이 가장 큰 시점입니다.
+      </div>
+    </div>
 
     <h2 id="anchor">7. 공개 자료로 확인되는 기준선 3개</h2>
     <p>
-      계약 단가는 공표되지 않지만, “우리 숫자가 어느 위치인지” 감을 잡을 공개 자료는 있습니다.
+      계약 단가는 공표되지 않지만, 위치를 가늠할 공개 자료는 있습니다.
       다만 셋 다 <b>내 계약 단가와 직접 비교할 값은 아닙니다</b>. 기준선으로만 쓰세요.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>자료</th><th>공개된 값</th><th>어떻게 쓰나</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>시장 전체 평균 택배단가</td>
-            <td>2021년 2,366원(전년 대비 145원·6.5% 상승) — 한국통합물류협회 집계, 국가물류통합정보센터 게시</td>
-            <td>시장 규모를 보는 값. 특정 화주 계약 요율이 아님</td>
-          </tr>
-          <tr>
-            <td>계약 없이 쓰는 소량 요금제</td>
-            <td>한진 원클릭: 별도 계약 없이 건당 최저 2,500원/Box, 월 5백 Box 이하 고객 대상(원클릭 PRO는 월 5백 Box 이상)</td>
-            <td>500건 미만에서 비교할 수 있는 공개 기준선</td>
-          </tr>
-          <tr>
-            <td>우체국 계약소포 요건</td>
-            <td>월평균 100통 이상 발송이 기본 대상. 연합체발송은 전체 1,000통 이상·계약자별 100통 이상, 다수지발송은 전체 1,000통 이상·발송지별 300통 이상, 반품 회수는 월평균 1,000통 이상</td>
-            <td>대안 경로의 자격 요건 확인</td>
-          </tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 공개 자료로 확인되는 기준선 3개</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:17%"><col style="width:53%"><col style="width:30%"></colgroup>
+          <thead><tr><th>자료</th><th>공개된 값</th><th>어떻게 쓰나</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>시장 전체 평균 택배단가</td>
+              <td>2021년 2,366원(전년 대비 145원·6.5% 상승) — 한국통합물류협회 집계, 국가물류통합정보센터 게시</td>
+              <td>시장 규모를 보는 값. 특정 화주 계약 요율이 아님</td>
+            </tr>
+            <tr>
+              <td>계약 없이 쓰는 소량 요금제</td>
+              <td>한진 원클릭: 별도 계약 없이 건당 최저 2,500원/Box, 월 5백 Box 이하 고객 대상(원클릭 PRO는 월 5백 Box 이상)</td>
+              <td>500건 미만에서 비교할 수 있는 공개 기준선</td>
+            </tr>
+            <tr>
+              <td>우체국 계약소포 요건</td>
+              <td>월평균 100통 이상 발송이 기본 대상. 연합체발송은 전체 1,000통 이상·계약자별 100통 이상, 다수지발송은 전체 1,000통 이상·발송지별 300통 이상, 반품 회수는 월평균 1,000통 이상</td>
+              <td>대안 경로의 자격 요건 확인</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">한국통합물류협회 2021년 실적·국가물류통합정보센터 게시, 한진 원클릭, 우정사업본부 고시 제2026-19호(2026-04-15 시행) 기준 — 2026-12-11 확인 · 2026-12-20 재확인.</p>
     </div>
-    <p>
-      셀러 커뮤니티에는 “월 1,000건이면 2,100~2,300원” 같은 사례가 자주 돌아다닙니다.
-      지역·대리점·상품 규격이 다르면 같은 건수에서도 금액이 갈리므로, 그 숫자를 목표로 삼기보다
-      <b>같은 조건으로 받은 두 곳 이상의 견적</b>을 근거로 쓰는 편이 안전합니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 셀러 커뮤니티 사례 “월 1,000건이면 2,100~2,300원”</div>
+      <div class="note">
+        <b>셀러 커뮤니티 사례 “월 1,000건이면 2,100~2,300원”</b>
+        셀러 커뮤니티에는 “월 1,000건이면 2,100~2,300원” 같은 사례가 자주 돌아다닙니다.
+        지역·대리점·상품 규격이 다르면 같은 건수에서도 금액이 갈리므로, 그 숫자를 목표로 삼기보다
+        <strong>같은 조건으로 받은 두 곳 이상의 견적</strong>을 근거로 쓰는 편이 안전합니다.
+      </div>
+    </div>
 
     <h2 id="contract">8. 견적서·계약서에서 함께 볼 6항목</h2>
     <p>
       단가 숫자만 받으면 청구서에서 어긋납니다. 아래 여섯 개를 같은 양식으로 받아 두면 비교가 됩니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목</th><th>확인할 것</th><th>질문 예시</th></tr></thead>
-        <tbody>
-          <tr><td>부가세</td><td>포함인지 별도인지</td><td>“이 단가는 VAT 포함인가요?”</td></tr>
-          <tr><td>기본 단가 적용 규격</td><td>어느 세 변 합·중량까지인지, 초과 시 추가 요금표</td><td>“기본 단가가 적용되는 규격과 초과 요금표를 받을 수 있을까요?”</td></tr>
-          <tr><td>물량 구간·최소 보장</td><td>구간 경계, 미달 시 조건</td><td>“구간 기준은 전월 실적인가요, 약정인가요?”</td></tr>
-          <tr><td>제주·도서 추가비</td><td>지역 목록과 금액, 중복 여부</td><td>“제주 금액에 도선료가 포함인가요?”</td></tr>
-          <tr><td>반품 회수</td><td>회수 단가, 회수지, 부담 기준</td><td>“반품 회수 단가와 회수 도착지를 정할 수 있나요?”</td></tr>
-          <tr><td>집하 시각·마감</td><td>몇 시까지 내놓아야 당일 출고인지</td><td>“집하 시각과 성수기 마감 변경 여부를 알려 주세요.”</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 견적서·계약서에서 함께 볼 6항목 — 확인할 것·질문 예시</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:34%"><col style="width:46%"></colgroup>
+          <thead><tr><th>항목</th><th>확인할 것</th><th>질문 예시</th></tr></thead>
+          <tbody>
+            <tr><td>부가세</td><td>포함인지 별도인지</td><td>“이 단가는 VAT 포함인가요?”</td></tr>
+            <tr><td>기본 단가 적용 규격</td><td>어느 세 변 합·중량까지인지, 초과 시 추가 요금표</td><td>“기본 단가가 적용되는 규격과 초과 요금표를 받을 수 있을까요?”</td></tr>
+            <tr><td>물량 구간·최소 보장</td><td>구간 경계, 미달 시 조건</td><td>“구간 기준은 전월 실적인가요, 약정인가요?”</td></tr>
+            <tr><td>제주·도서 추가비</td><td>지역 목록과 금액, 중복 여부</td><td>“제주 금액에 도선료가 포함인가요?”</td></tr>
+            <tr><td>반품 회수</td><td>회수 단가, 회수지, 부담 기준</td><td>“반품 회수 단가와 회수 도착지를 정할 수 있나요?”</td></tr>
+            <tr><td>집하 시각·마감</td><td>몇 시까지 내놓아야 당일 출고인지</td><td>“집하 시각과 성수기 마감 변경 여부를 알려 주세요.”</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      여기에 한 가지를 더 붙이면 좋습니다. <b>사고 처리 조건</b>입니다.
-      택배 표준약관은 사업자가 기본운임과 품목별 할증운임을 설명하도록 정하고 있고,
-      운송장에 가액을 적지 않으면 손해배상 한도가 낮아집니다.
-      단가 100원 차이보다 파손 한 건의 처리 방식이 클 때가 있습니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 여기에 한 가지를 더 붙이면 좋습니다 — 사고 처리 조건</div>
+      <div class="note">
+        <b>여기에 한 가지를 더 붙이면 좋습니다 — 사고 처리 조건</b>
+        택배 표준약관(공정거래위원회 표준약관 제10026호, 2020-06-05 시행)은 사업자가 기본운임과 품목별 할증운임을 설명하도록 정하고 있고(제3조 제2항 제3호),
+        운송장에 가액을 적지 않으면 손해배상 한도가 <strong>50만 원</strong>으로 낮아집니다(제22조 제3항).
+        단가 100원 차이보다 파손 한 건의 처리 방식이 클 때가 있습니다.
+      </div>
+    </div>
 
     <h2 id="compare">9. 비교표 만드는 법</h2>
     <p>
       같은 조건표로 두 곳 이상 견적을 받고, 아래 형태로 한 장에 놓습니다. 조건이 다르면 숫자 옆에 조건을 적어 둡니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>비교 항목</th><th>현재 계약</th><th>A사(견적)</th><th>B사(견적)</th></tr></thead>
-        <tbody>
-          <tr><td>기본 단가(규격·VAT 기준)</td><td>—</td><td>—</td><td>—</td></tr>
-          <tr><td>구간 초과 시 단가</td><td>—</td><td>—</td><td>—</td></tr>
-          <tr><td>제주 추가 / 도서 추가</td><td>—</td><td>—</td><td>—</td></tr>
-          <tr><td>반품 회수 단가</td><td>—</td><td>—</td><td>—</td></tr>
-          <tr><td>물량 구간 기준(전월/약정)</td><td>—</td><td>—</td><td>—</td></tr>
-          <tr><td>집하 시각·마감</td><td>—</td><td>—</td><td>—</td></tr>
-          <tr><td>최소 물량·위약 조건</td><td>—</td><td>—</td><td>—</td></tr>
-          <tr><td><b>우리 다섯 지표로 계산한 월 지출</b></td><td>—</td><td>—</td><td>—</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 비교표 양식 — 현재 계약·A사(견적)·B사(견적)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:40%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup>
+          <thead><tr><th>비교 항목</th><th>현재 계약</th><th>A사(견적)</th><th>B사(견적)</th></tr></thead>
+          <tbody>
+            <tr><td>기본 단가(규격·VAT 기준)</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>구간 초과 시 단가</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>제주 추가 / 도서 추가</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>반품 회수 단가</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>물량 구간 기준(전월/약정)</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>집하 시각·마감</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>최소 물량·위약 조건</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td><b>우리 다섯 지표로 계산한 월 지출</b></td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">빈칸은 작성용 양식(가상 예시)입니다. 조건이 다르면 숫자 옆에 조건을 적습니다.</p>
     </div>
-    <p>
-      마지막 줄이 핵심입니다. 기본 단가가 가장 낮은 곳이 우리 구성에서는 가장 비쌀 수 있습니다.
-      내 규격 분포·권역 비중·반품률을 각 견적에 그대로 넣어 월 지출을 계산하면 순위가 뒤집히는 경우가 흔합니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 마지막 줄이 핵심입니다</div>
+      <div class="tip">
+        <b>마지막 줄이 핵심입니다</b>
+        기본 단가가 가장 낮은 곳이 우리 구성에서는 가장 비쌀 수 있습니다.
+        내 규격 분포·권역 비중·반품률을 각 견적에 그대로 넣어 월 지출을 계산하면 순위가 뒤집히는 경우가 흔합니다.
+      </div>
+    </div>
 
     <h2 id="ask">10. 문의 문구와 재계약 타이밍</h2>
     <p>
-      “단가 얼마예요?”로 시작하면 담당자가 먼저 조건을 물어보고, 답이 애매하면 보수적인 숫자가 나옵니다.
-      아래처럼 숫자를 먼저 제시하는 편이 짧습니다.
+      “단가 얼마예요?”로 시작하면 답이 애매할 때 보수적인 숫자가 나옵니다. 숫자를 먼저 제시하는 편이 짧습니다.
     </p>
-    <pre><code>안녕하세요. 온라인 판매로 월 평균 출고 [__]건 나가고 있습니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> 문의 문구 예시</div>
+      <h3>문의 문구 예시</h3>
+      <pre><code>안녕하세요. 온라인 판매로 월 평균 출고 [__]건 나가고 있습니다.
 
 최근 3개월 월별 출고: [__] / [__] / [__]건
 가장 많이 나가는 규격 두 가지: 세 변 합 [__]cm·[__]kg, 세 변 합 [__]cm·[__]kg
@@ -497,43 +714,67 @@
 5. 집하 시각과 성수기 마감 변경 여부를 알려 주세요.
 
 같은 내용으로 두 곳에 문의드리고 있어, 같은 기준으로 비교하려고 합니다.</code></pre>
-    <p>
-      마지막 문장은 실제로 힘이 있습니다. 대안을 검토하고 있다는 사실 자체가 조건을 다시 보게 만듭니다.
-      다만 <b>대안이 손에 없으면 이 문장은 쓰지 마세요</b>. 확인하지 못한 경쟁 조건을 언급하면 다음 대화에서 신뢰를 잃습니다.
-    </p>
-    <h3>언제 꺼내나</h3>
-    <ol class="flow">
-      <li><b>물량 구조가 바뀐 직후</b> — 월 건수가 구간을 넘어섰을 때, 포장 규격을 개선해 구간이 내려갔을 때, 반품률이 눈에 띄게 떨어졌을 때.</li>
-      <li><b>만료 3개월 전</b> — 대안 견적을 받고 집하 가능 지역·시스템 연동까지 확인할 시간을 남깁니다. 만료 한 달 전은 대안을 검토할 시간이 없어 협상력이 가장 약합니다.</li>
-      <li><b>다음 시즌 직전</b> — 성수기 물량을 근거로 제시할 수 있을 때.</li>
-    </ol>
+      <p class="cap">빈칸 <code>[__]</code>만 내 숫자로 채워 그대로 보냅니다.</p>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 25</span> 마지막 문장은 실제로 힘이 있습니다</div>
+      <div class="warn">
+        <b>마지막 문장은 실제로 힘이 있습니다</b>
+        대안을 검토하고 있다는 사실 자체가 조건을 다시 보게 만듭니다.
+        다만 <strong>대안이 손에 없으면 이 문장은 쓰지 마세요</strong>.
+        확인하지 못한 경쟁 조건을 언급하면 다음 대화에서 신뢰를 잃습니다.
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 26</span> 언제 꺼내나</div>
+      <h3>언제 꺼내나</h3>
+      <ol class="flow">
+        <li><b>물량 구조가 바뀐 직후</b> — 월 건수가 구간을 넘어섰을 때, 포장 규격을 개선해 구간이 내려갔을 때, 반품률이 눈에 띄게 떨어졌을 때.</li>
+        <li><b>만료 3개월 전</b> — 대안 견적을 받고 집하 가능 지역·시스템 연동까지 확인할 시간을 남깁니다. 만료 한 달 전은 대안을 검토할 시간이 없어 협상력이 가장 약합니다.</li>
+        <li><b>다음 시즌 직전</b> — 성수기 물량을 근거로 제시할 수 있을 때.</li>
+      </ol>
+    </div>
 
     <h2 id="after">11. 계약 후 첫 청구서에서 볼 것</h2>
     <p>
       계약은 시작이고, 맞는지는 첫 청구서에서 드러납니다. 첫 달에 네 가지만 대조하세요.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>확인</th><th>어긋났을 때 볼 것</th></tr></thead>
-        <tbody>
-          <tr><td>청구 건수 = 실제 발송 건수</td><td>반품 회수가 섞였는지, 취소 건이 들어갔는지</td></tr>
-          <tr><td>구간별 청구 건수 = 우리 규격 분포</td><td>기본 단가 적용 규격이 계약과 같은지</td></tr>
-          <tr><td>제주·도서 추가비 = 권역 건수 × 금액</td><td>이중 가산이 있는지</td></tr>
-          <tr><td>반품 회수 청구 = 반품 건수</td><td>회수 단가가 계약서와 같은지</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      이 대조표를 매달 남겨 두면 다음 재계약의 근거가 됩니다.
-      단가를 한 번 깎는 것보다, 청구서와 출고 기록을 대사하는 습관이 오래 남는 경우가 많습니다.
-      청구서에서 항목별 차이를 찾는 방법은 <a href="/guides/parcel-surcharge-audit.html" data-goatcounter-click="guide-parcel-rate/surcharge-mid" data-goatcounter-title="추가운임 점검 가이드">추가운임 점검 가이드</a>에 따로 정리했습니다.
-    </p>
 
-    <div class="tip">
-      <b>재계약한 단가가 정산까지 이어지는지</b>
-      단가를 다시 정해도 <strong>정산서에 반영되는 금액</strong>이 같이 움직이지 않으면 체감되지 않습니다.
-      주문·정산 파일의 <strong>앞 10줄</strong>로 미정산·차액 줄을 먼저 확인해 볼 수 있습니다 —
-      <a href="/#free10" data-goatcounter-click="guide-parcel-rate/free10-mid" data-goatcounter-title="앞 10줄 무료 대조">무료로 대조 받기 →</a>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 27</span> 계약 후 첫 청구서에서 볼 것 — 확인·어긋났을 때 볼 것</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:44%"><col style="width:56%"></colgroup>
+          <thead><tr><th>확인</th><th>어긋났을 때 볼 것</th></tr></thead>
+          <tbody>
+            <tr><td>청구 건수 = 실제 발송 건수</td><td>반품 회수가 섞였는지, 취소 건이 들어갔는지</td></tr>
+            <tr><td>구간별 청구 건수 = 우리 규격 분포</td><td>기본 단가 적용 규격이 계약과 같은지</td></tr>
+            <tr><td>제주·도서 추가비 = 권역 건수 × 금액</td><td>이중 가산이 있는지</td></tr>
+            <tr><td>반품 회수 청구 = 반품 건수</td><td>회수 단가가 계약서와 같은지</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 28</span> 대조표를 매달 남겨 두면 다음 재계약의 근거가 됩니다</div>
+      <div class="note">
+        <b>대조표를 매달 남겨 두면 다음 재계약의 근거가 됩니다</b>
+        단가를 한 번 깎는 것보다, 청구서와 출고 기록을 대사하는 습관이 오래 남는 경우가 많습니다.
+        청구서에서 항목별 차이를 찾는 방법은 <a href="/guides/parcel-surcharge-audit.html" data-goatcounter-click="guide-parcel-rate/surcharge-mid" data-goatcounter-title="추가운임 점검 가이드">추가운임 점검 가이드</a>에 따로 정리했습니다.
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 29</span> 재계약한 단가가 정산까지 이어지는지</div>
+      <div class="tip">
+        <b>재계약한 단가가 정산까지 이어지는지</b>
+        단가를 다시 정해도 <strong>정산서에 반영되는 금액</strong>이 같이 움직이지 않으면 체감되지 않습니다.
+        주문·정산 파일의 <strong>앞 10줄</strong>로 미정산·차액 줄을 먼저 확인해 볼 수 있습니다 —
+        <a href="/#free10" data-goatcounter-click="guide-parcel-rate/free10-mid" data-goatcounter-title="앞 10줄 무료 대조">무료로 대조 받기 →</a>
+      </div>
     </div>
 
     <h2 id="free">무료 도구</h2>
@@ -541,17 +782,20 @@
       아래 무료 도구로 내 숫자를 직접 넣어 계산해 볼 수 있습니다.
       파일을 서버로 보내지 않고 브라우저 안에서만 계산하며, 결과를 보장하지 않습니다.
     </p>
-    <div class="rgrid" style="margin-bottom:18px">
-      <a class="rcard" href="/guides/parcel-surcharge-audit.html" data-goatcounter-click="guide-parcel-rate/surcharge-guide" data-goatcounter-title="추가운임·부피무게·도서산간 청구서 검증법"><div class="k">할증</div><div class="t">추가운임·부피무게·도서산간 청구서 검증법</div></a>
-      <a class="rcard" href="/guides/parcel-invoice-check.html" data-goatcounter-click="guide-parcel-rate/invoice-guide" data-goatcounter-title="택배 청구서에서 먼저 볼 3가지"><div class="k">청구서</div><div class="t">택배 청구서에서 먼저 볼 3가지</div></a>
-      <a class="rcard" href="/#free10" data-goatcounter-click="guide-parcel-rate/free10" data-goatcounter-title="앞 10줄 무료 대조 — 주문·정산서"><div class="k">무료 대조</div><div class="t">주문·정산서 앞 10줄 맞춰 보기</div></a>
-    </div>
 
-        <div class="note">
-      <b>택배비·물류 진단 상품은 운영하지 않습니다.</b> 이 글은 청구서 구조를 이해하기 위한 무료 자료입니다.
-      지금은 쿠팡·스마트스토어 정산서에서 안 들어온 돈을 찾는 일만 합니다.
-      <a href="/" data-goatcounter-click="guide-parcel-rate/home-settlement" data-goatcounter-title="정산 대조 안내">정산 대조 안내 보기 →</a><br>
-      <a href="/#free10" data-goatcounter-click="guide-parcel-rate/free10-cta" data-goatcounter-title="앞 10줄 무료 대조 신청">앞 10줄 무료 대조 신청 →</a>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 30</span> 무료 도구 3가지와 상품 운영 안내</div>
+      <div class="rgrid">
+        <a class="rcard" href="/guides/parcel-surcharge-audit.html" data-goatcounter-click="guide-parcel-rate/surcharge-guide" data-goatcounter-title="추가운임·부피무게·도서산간 청구서 검증법"><div class="k">할증</div><div class="t">추가운임·부피무게·도서산간 청구서 검증법</div></a>
+        <a class="rcard" href="/guides/parcel-invoice-check.html" data-goatcounter-click="guide-parcel-rate/invoice-guide" data-goatcounter-title="택배 청구서에서 먼저 볼 3가지"><div class="k">청구서</div><div class="t">택배 청구서에서 먼저 볼 3가지</div></a>
+        <a class="rcard" href="/#free10" data-goatcounter-click="guide-parcel-rate/free10" data-goatcounter-title="앞 10줄 무료 대조 — 주문·정산서"><div class="k">무료 대조</div><div class="t">주문·정산서 앞 10줄 맞춰 보기</div></a>
+      </div>
+      <div class="note" style="margin-top:12px">
+        <b>택배비·물류 진단 상품은 운영하지 않습니다.</b> 이 글은 청구서 구조를 이해하기 위한 무료 자료입니다.
+        지금은 쿠팡·스마트스토어 정산서에서 안 들어온 돈을 찾는 일만 합니다.
+        <a href="/" data-goatcounter-click="guide-parcel-rate/home-settlement" data-goatcounter-title="정산 대조 안내">정산 대조 안내 보기 →</a><br>
+        <a href="/#free10" data-goatcounter-click="guide-parcel-rate/free10-cta" data-goatcounter-title="앞 10줄 무료 대조 신청">앞 10줄 무료 대조 신청 →</a>
+      </div>
     </div>
 
     <h2 id="faq">13. 자주 묻는 질문</h2>
@@ -580,20 +824,75 @@
       <p>안 됩니다. 글의 금액은 공개된 표준요금·공개 요율제이고 실제 원가는 계약 단가입니다. 구조를 이해하고 내 지표를 만드는 기준으로만 쓰세요.</p>
     </details>
 
+    <div class="cta">
+      <div class="eyebrow">무료 대조 · 오픈 특가 · 파일 상품</div>
+      <h3>단가 이야기 전에, 내 청구서부터 파일로 대조한다면</h3>
+      <p>
+        택배비·물류 진단 상품은 운영하지 않습니다. 대신 쿠팡·스마트스토어 정산서·주문 내역 <b>앞 10줄</b>만 보내주시면
+        안 맞는 줄과 차액을 결과표 1쪽으로 보내 드립니다(무료·1인 1회·영업일 하루).
+        재계약 뒤 첫 청구서에서 잡은 차이가 정산서에서도 반복되는지 아래 상품·도구로 확인해 보세요.
+      </p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>상품</th><th class="num">가격</th><th>무엇을 받나</th><th>결제</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>정산 대조 시트</b> <span class="tag">단품</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 9,900원 · 선착순 5명</small></td>
+              <td>엑셀 1개(주문 60건·정산 80줄 대조) + 1쪽 사용설명. 매크로·설치 없음</td>
+              <td><a href="https://ctee.kr/item/store/125387" target="_blank" rel="noopener" data-goatcounter-click="guide-parcel-rate/mini-ctee" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/iZoRGdg" target="_blank" rel="noopener" data-goatcounter-click="guide-parcel-rate/mini-littly" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>마진·정산 완성본 키트</b> <span class="tag">엑셀 2종 + PDF</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 19,000원 · 선착순 5명</small></td>
+              <td>완성 엑셀 2종(주문·정산 대조 7시트·수식 500행 / 마진·ROAS 7시트·상품 80개) + 세팅 가이드 PDF 5쪽 + 체크리스트 12항목</td>
+              <td><a href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="guide-parcel-rate/kit-ctee" data-goatcounter-title="마진·정산 완성본 키트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/jdN8zW6" target="_blank" rel="noopener" data-goatcounter-click="guide-parcel-rate/kit-littly" data-goatcounter-title="마진·정산 완성본 키트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>주문·정산 자동 취합</b> <span class="tag g">세팅</span></td>
+              <td class="num">49,000원</td>
+              <td>채널 2곳 주문 파일과 정산서 1개를 한 표로 취합·대조, 차액·누락만 추출. 결과 엑셀 7시트 + 리포트 1장. 결제 확인 후 3영업일 · 범위 안 수정 1회</td>
+              <td><a href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="guide-parcel-rate/kmong-905853-row" data-goatcounter-title="크몽 — 주문·정산 자동 취합 49,000원">크몽</a></td>
+            </tr>
+            <tr>
+              <td><b>쿠팡 정산 대조</b> <span class="tag g">세팅</span></td>
+              <td class="num">49,000원</td>
+              <td>쿠팡 정산서 한 곳만 보고 미정산·차액·수수료 과다를 뽑음. 결제 확인 후 영업일 2일 · 범위 안 수정 1회</td>
+              <td><a href="https://kmong.com/gig/908254" target="_blank" rel="noopener" data-goatcounter-click="guide-parcel-rate/kmong-908254-row" data-goatcounter-title="크몽 — 쿠팡 정산 대조 49,000원">크몽</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btns">
+        <a class="btn p" href="/#free10" data-goatcounter-click="guide-parcel-rate/cta-free10" data-goatcounter-title="하단 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a>
+        <a class="btn s" href="/try.html#orders" data-goatcounter-click="guide-parcel-rate/cta-try" data-goatcounter-title="하단 — 내 파일로 무료 체험">내 파일로 무료 체험</a>
+        <a class="btn s" href="/diagnose.html" data-goatcounter-click="guide-parcel-rate/cta-diagnose" data-goatcounter-title="하단 — 무료 진단 시작">무료 진단 시작</a>
+        <a class="btn s" href="/checklist.html" data-goatcounter-click="guide-parcel-rate/cta-checklist" data-goatcounter-title="하단 — 무료 6항목 체크리스트">무료 체크리스트</a>
+        <a class="btn s" href="/guides/parcel-invoice-check.html" data-goatcounter-click="guide-parcel-rate/cta-invoice" data-goatcounter-title="하단 — 택배 청구서 가이드">청구서 가이드 보기</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        위 금액은 모두 부가세 포함입니다. 오픈 특가 5,000원 파일 상품은 크티·리틀리에서 카드 결제 후 바로 내려받고,
+        크몽 49,000원 상품은 결제 확인 후 영업일 2~3일·범위 안 수정 1회입니다.
+        택배비·물류 진단 상품은 운영하지 않습니다 — 이 글의 요금은 2026-12-11 확인 표준요금입니다.
+      </p>
+    </div>
+
     <h2 id="source">출처</h2>
-    <ul class="small">
-      <li>한국통합물류협회 2021년 국내 택배시장 실적(평균 단가 2,366원) — 국가물류통합정보센터 생활물류통계 게시 https://www.nlic.go.kr (2026-12-11 열람)</li>
-      <li>한진 원클릭(계약 없이 이용, 건당 최저 2,500원/Box, 월 5백 Box 이하 대상, PRO는 월 5백 Box 이상) https://hanjinoneclick.co.kr (2026-12-11 열람)</li>
-      <li>한진 요금안내(일반택배 규격·권역별 요금, 제주권·도서 도선료 5,000원·항공료 3,000원) https://www.hanjin.com/kor/CMS/Contents/Contents.do?mCode=MN130 (2026-12-11 열람)</li>
-      <li>CJ대한통운 배송운임검색·FAQ(규격 구간, 크기와 중량 중 큰 값, 제주 도선료 3,000원, 품목 할증) https://www.cjlogistics.com/ko/utility/parcel-price · https://cjlogistics.com/ko/support/faq (2026-12-11 열람)</li>
-      <li>우정사업본부 「계약소포우편물의 우편요금 및 이용요건 등에 관한 고시」(고시 제2026-19호, 2026-04-14 발령·2026-04-15 시행) — 계약대상우편물 요건 https://www.law.go.kr (2026-12-11 열람)</li>
-      <li>우체국 소포 요금안내(방문접수 요금표, 중량·크기 중 큰 값 적용) https://parcel.epost.go.kr/parcel/use_guide/charge_1.jsp (2026-12-11 열람)</li>
-      <li>공정거래위원회 택배 표준약관(제10026호, 2020-06-05 시행) — 기본운임·품목별 할증운임 설명 의무, 가액 미기재 시 배상 한도 https://www.ftc.go.kr (2026-12-11 열람)</li>
+    <details class="srcbox"><summary>확인한 공개 자료 보기 (2026-12-11 열람 · 2026-12-20 재확인)</summary>
+<ul class="small">
+      <li>한국통합물류협회 2021년 국내 택배시장 실적(평균 단가 2,366원) — 국가물류통합정보센터 생활물류통계 게시 https://www.nlic.go.kr (2026-12-11 열람 · 2026-12-20 재확인)</li>
+      <li>한진 원클릭(계약 없이 이용, 건당 최저 2,500원/Box, 월 5백 Box 이하 대상, PRO는 월 5백 Box 이상) https://hanjinoneclick.co.kr (2026-12-11 열람 · 2026-12-20 재확인)</li>
+      <li>한진 요금안내(일반택배 규격·권역별 요금, 제주권·도서 도선료 5,000원·항공료 3,000원) https://www.hanjin.com/kor/CMS/Contents/Contents.do?mCode=MN130 (2026-12-11 열람 · 2026-12-20 재확인)</li>
+      <li>CJ대한통운 배송운임검색·FAQ(규격 구간, 크기와 중량 중 큰 값, 제주 도선료 3,000원, 품목 할증) https://www.cjlogistics.com/ko/utility/parcel-price · https://cjlogistics.com/ko/support/faq (2026-12-11 열람 · 2026-12-20 재확인)</li>
+      <li>우정사업본부 「계약소포우편물의 우편요금 및 이용요건 등에 관한 고시」(고시 제2026-19호, 2026-04-14 발령·2026-04-15 시행) — 계약대상우편물 요건 https://www.law.go.kr (2026-12-11 열람 · 2026-12-20 재확인)</li>
+      <li>우체국 소포 요금안내(방문접수 요금표, 중량·크기 중 큰 값 적용) https://parcel.epost.go.kr/parcel/use_guide/charge_1.jsp (2026-12-11 열람 · 2026-12-20 재확인)</li>
+      <li>공정거래위원회 택배 표준약관(제10026호, 2020-06-05 시행) — 제3조 제2항 제3호 기본운임·품목별 할증운임 설명 의무, 제22조 제3항 가액 미기재 시 손해배상한도액 50만 원 https://www.ftc.go.kr (2026-12-11 열람 · 2026-12-20 재확인)</li>
     </ul>
     <p class="small">
-      요금·고시는 예고 없이 바뀝니다. 위 값은 2026-12-11에 공개 페이지에서 확인한 내용이며,
+      요금·고시는 예고 없이 바뀝니다. 위 값은 2026-12-11에 공개 페이지에서 확인하고 2026-12-20에 다시 확인한 내용이며,
       실제 계약 조건과 다를 수 있습니다. 이 글은 특정 단가나 절감 효과를 보장하지 않습니다.
     </p>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -605,7 +904,7 @@
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
