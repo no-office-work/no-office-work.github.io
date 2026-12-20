@@ -27,11 +27,122 @@
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <link rel="stylesheet" href="guide.css">
 <style>
+/* 제목 줄바꿈을 고르게 — 390px에서 마지막 줄에 한 단어만 남는 것을 막는다 */
+header.hero h1{text-wrap:balance}
+br.m{display:none}
+@media(max-width:640px){br.m{display:inline}}
+/* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
 .toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
-.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
-/* 2026-12-13 무료 10줄 — 받으시는 결과표 미리보기 (#free10) */
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
+/* 표 머리글이 글자 중간에서 끊기지 않게 */
+table th{word-break:keep-all}
+pre{white-space:pre-wrap;word-break:break-word}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 39편에서만: fig 안 상자·f10prev·코드 카드·모바일 표·CTA 표 */
+.fig .note,.fig .warn,.fig .tip{margin:0}
+
+/* 무료 10줄 — 받으시는 결과표 미리보기 (#free10) */
 .f10prev{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:center;
   margin:0 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px 22px}
 .f10prev-k{margin:0;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--brand)}
@@ -65,6 +176,24 @@
   .f10prev ul{margin-top:9px}
 }
 @media print{.f10prev{display:none!important}}
+.fig .f10prev{margin:0;border:0;padding:0;background:none}
+.fig .f10prev-shot{border:1px solid var(--line)}
+.fig .f10prev ul{font-size:12.5px}
+.fig pre{margin:0}
+.fig h3{margin:0 0 10px;font-size:15.5px;line-height:1.45}
+.fig ul:not(.three){margin:0;padding-left:18px;font-size:13px;line-height:1.65}
+.fig ul:not(.three) li{margin:5px 0}
+.fig .rgrid{margin:0}
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.2px}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:5px 3px}
+  .tablewrap table.compact td.num{white-space:nowrap;word-break:keep-all}
+  .tablewrap .tag{white-space:normal;word-break:keep-all;font-size:10.5px;padding:1px 5px}
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
+article h2[id],article h3[id]{scroll-margin-top:70px}
 </style>
 <script type="application/ld+json">
 {
@@ -75,7 +204,7 @@
       "headline": "병원·학원·매장 예약 명단 엑셀 정리 — 리마인드 대상 자동 추출법",
       "description": "여러 창구의 예약을 엑셀 한 표로 모으고, 중복 표시와 오늘~모레 안내 대상 추출, 문자 문구 초안까지 만드는 절차와 수식.",
       "datePublished": "2026-12-10",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -125,7 +254,7 @@
           "name": "환자·학생 이름을 그대로 넣어도 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "이름은 김○○처럼 가리고, 연락처는 가운데·뒷자리를 가린 사본으로 받는 것을 권합니다. 진료기록·병력·주민번호·계좌번호는 표에 넣지 않습니다. 개인정보 보호법 제16조는 처리 목적에 필요한 최소한의 개인정보만 수집하도록 정하고 있습니다."
+            "text": "이름은 김○○처럼 가리고, 연락처는 가운데·뒷자리를 가린 사본을 권합니다. 진료기록·병력·주민번호·계좌번호는 표에 넣지 않습니다. 개인정보 보호법 제16조는 목적에 필요한 최소한의 개인정보만 수집하도록 정하고 있습니다."
           }
         },
         {
@@ -190,16 +319,11 @@
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 사무·예약</div>
     <h1>예약이 새는 곳은 표가 아니라 창구입니다<br>전화·카톡·네이버·DM을 한 장으로</h1>
     <p class="lead">
-      전화 메모, 카톡, 네이버 예약, 인스타 DM, 데스크에서 받은 예약이 각각 다른 곳에 쌓이면
-      같은 손님이 두 번 잡히고, 안내를 보낼 사람은 매번 눈으로 찾아야 합니다.
-      이 글은 <b>엑셀 한 장(열 10개 + 계산 4열)</b>으로 모으고, 보낼 사람만 뽑는 방법을 순서대로 다룹니다.
-      새 예약을 받는 창구는 지금 쓰는 것을 그대로 두고, <b>결과만 한 표로 모읍니다.</b>
+      전화 메모, 카톡, 네이버 예약, 인스타 DM, 데스크 예약이 각각 다른 곳에 쌓이면 같은 손님이 두 번 잡히고, 안내할 사람은 매번 눈으로 찾아야 합니다.
+      <b>엑셀 한 장(열 10개 + 계산 4열)</b>으로 모으고, 보낼 사람만 뽑는 방법을 순서대로 다룹니다. 새 예약을 받는 창구는 그대로 두고, 결과만 한 표로 모읍니다.
     </p>
     <div class="meta">
-      <span>✓ 수식 6개 그대로 사용</span>
-      <span>✓ 무료 샘플 파일 있음</span>
-      <span>✓ 2026-12-13 예약 12건 실전 예시 추가</span>
-      <span>✓ 읽는 데 약 9분</span>
+      <span>✓ 수식 6개 그대로 사용 · 무료 샘플 파일 있음 · 2026-12-13 예약 12건 실전 예시 추가 · 읽는 데 약 4분</span>
     </div>
   </div>
 </header>
@@ -207,360 +331,485 @@
 <article>
   <div class="wrap">
 
-    <div class="tip">
-      <b>결론 3줄</b>
-      ① 표는 <strong>열 10개 + 계산 4열</strong>이면 충분합니다. 창구는 열 하나(‘창구’)로만 구분합니다.<br>
-      ② <strong>기준일 셀 하나</strong>를 두고, 오늘·내일·모레 중 상태가 ‘확정·변경’이면서 아직 안 보낸 건만 <strong>1</strong>로 표시하면 보낼 사람이 자동으로 줄을 섭니다.<br>
-      ③ 이름·연락처는 <strong>가린 값</strong>으로 넣고, 진료기록·병력·주민번호는 <strong>표에 넣지 않습니다.</strong>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 결론 3줄</div>
+      <div class="tip">
+        <b>결론 3줄</b>
+        <ul class="three">
+          <li>① 표는 <strong>열 10개 + 계산 4열</strong>이면 충분합니다. 창구는 열 하나(‘창구’)로만 구분합니다.</li>
+          <li>② <strong>기준일 셀 하나</strong>를 두고, 오늘·내일·모레 중 상태가 ‘확정·변경’이면서 아직 안 보낸 건만 <strong>1</strong>로 표시하면 보낼 사람이 자동으로 줄을 섭니다.</li>
+          <li>③ 이름·연락처는 <strong>가린 값</strong>으로 넣고, 진료기록·병력·주민번호는 <strong>표에 넣지 않습니다.</strong></li>
+        </ul>
+      </div>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#why">1. 예약이 새는 이유는 표가 아니라 창구입니다</a></li>
-      <li><a href="#design">2. 열 10개 + 계산 4열 설계</a></li>
-      <li><a href="#dup">3. 같은 손님이 두 번 잡히면 표시하기</a></li>
-      <li><a href="#pick">4. 기준일 하나로 오늘~모레 대상 뽑기</a></li>
-      <li><a href="#text">5. 문자 문구 초안까지 표에서 만들기</a></li>
-      <li><a href="#ledger">6. 실전 예시 — 예약 12건에서 안내 대상 5건만 뽑기</a></li>
-      <li><a href="#day">7. 하루 5분 운영 순서</a></li>
-      <li><a href="#privacy">8. 받지 말아야 할 개인정보</a></li>
-      <li><a href="#limit">9. 이 방식이 하지 않는 것</a></li>
-      <li><a href="#free">10. 무료 샘플과 진단</a></li>
-      <li><a href="#faq">11. 자주 묻는 질문</a></li>
+    <ul class="toc chips">
+      <li><a href="#why">1 창구</a></li>
+      <li><a href="#design">2 열 설계</a></li>
+      <li><a href="#dup">3 중복</a></li>
+      <li><a href="#pick">4 대상 추출</a></li>
+      <li><a href="#text">5 문구 초안</a></li>
+      <li><a href="#ledger">6 예약 12건</a></li>
+      <li><a href="#day">7 하루 5분</a></li>
+      <li><a href="#privacy">8 개인정보</a></li>
+      <li><a href="#limit">9 하지 않는 것</a></li>
+      <li><a href="#free">10 무료 샘플</a></li>
+      <li><a href="#faq">11 FAQ</a></li>
       <li><a href="#source">출처</a></li>
     </ul>
 
     <h2 id="why">1. 예약이 새는 이유는 표가 아니라 창구입니다</h2>
     <p>
-      대부분의 매장은 <b>예약을 받는 곳</b>이 이미 여러 개입니다. 전화, 카톡, 네이버 예약, 인스타 DM, 방문 접수, 가끔은 지인을 통한 부탁까지.
+      대부분의 매장은 예약을 받는 곳이 이미 여러 개입니다 — 전화, 카톡, 네이버 예약, 인스타 DM, 방문 접수, 가끔은 지인을 통한 부탁까지.
       문제는 받는 곳이 많다는 것이 아니라, <b>받은 뒤에 한 곳으로 모이지 않는다는 것</b>입니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>지금 생기는 일</th><th>그때 실제로 벌어지는 것</th><th>한 표로 모으면</th></tr></thead>
-        <tbody>
-          <tr><td>카톡 예약을 위로 올려 다시 찾는다</td><td>찾는 동안 전화가 오고, 그 사이 손님이 기다린다</td><td>시간순으로 이미 정렬돼 있다</td></tr>
-          <tr><td>같은 손님이 네이버·전화로 두 번 잡힌다</td><td>한 자리에 두 명이 오거나, 빈자리가 생긴다</td><td>같은 연락처·같은 시간이면 <b>중복</b>으로 표시된다</td></tr>
-          <tr><td>내일 예약자를 한 명씩 찾아 문자를 보낸다</td><td>사람이 많을수록 누락이 생긴다</td><td>보낼 사람과 문구 초안이 한 화면에 나온다</td></tr>
-          <tr><td>마감 보고 숫자를 손으로 센다</td><td>세는 사람마다 숫자가 다르다</td><td>같은 표에서 자동으로 집계된다</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 지금 생기는 일 vs 한 표로 모으면</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:31%"><col style="width:38%"><col style="width:31%"></colgroup>
+          <thead><tr><th>지금 생기는 일</th><th>그때 실제로 벌어지는 것</th><th>한 표로 모으면</th></tr></thead>
+          <tbody>
+            <tr><td>카톡 예약을 위로 올려 다시 찾는다</td><td>찾는 동안 전화가 오고, 그 사이 손님이 기다린다</td><td>시간순으로 이미 정렬돼 있다</td></tr>
+            <tr><td>같은 손님이 네이버·전화로 두 번 잡힌다</td><td>한 자리에 두 명이 오거나, 빈자리가 생긴다</td><td>같은 연락처·같은 시간이면 <b>중복</b>으로 표시된다</td></tr>
+            <tr><td>내일 예약자를 한 명씩 찾아 문자를 보낸다</td><td>사람이 많을수록 누락이 생긴다</td><td>보낼 사람과 문구 초안이 한 화면에 나온다</td></tr>
+            <tr><td>마감 보고 숫자를 손으로 센다</td><td>세는 사람마다 숫자가 다르다</td><td>같은 표에서 자동으로 집계된다</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 표를 먼저 만들면 안 되는 경우</div>
+      <div class="note">
+        <b>표를 먼저 만들면 안 되는 경우</b>
+        하루 예약이 5건 이하이고 창구가 하나뿐이라면, 표를 만드는 시간이 더 큽니다.
+        이 글은 <strong>창구 2개 이상, 하루 예약 10건 이상</strong>인 곳에서 효과가 나는 방식입니다. 그보다 적으면 표 대신 <strong>메모 규칙 하나</strong>를 정하는 편이 낫습니다.
+      </div>
+    </div>
+
     <p>
-      순서를 바꾸는 것이 핵심입니다. 예약을 <b>받는 창구를 하나로 통일</b>하려 하면 손님이 불편해지고, 직원이 다시 예전 방식으로 돌아갑니다.
+      순서를 바꾸는 것이 핵심입니다. 창구를 하나로 통일하려 하면 손님이 불편해하고 직원이 예전 방식으로 돌아갑니다.
       대신 <b>받은 것을 매일 한 표에 옮겨 적는 시간</b>을 정하고, 그 표에서 계산이 이어지게 만듭니다.
     </p>
-    <div class="note">
-      <b>표를 먼저 만들면 안 되는 경우</b>
-      하루 예약이 5건 이하이고 창구가 하나뿐이라면, 표를 만드는 시간이 더 큽니다.
-      이 글은 <strong>창구 2개 이상, 하루 예약 10건 이상</strong>인 곳에서 효과가 나는 방식입니다. 그보다 적으면 표 대신 <strong>메모 규칙 하나</strong>를 정하는 편이 낫습니다.
-    </div>
 
     <h2 id="design">2. 열 10개 + 계산 4열 설계</h2>
     <p>
-      표에 넣을 것은 <b>사람이 직접 적는 10칸</b>과 <b>수식이 채우는 4칸</b>으로 나눕니다.
+      표에 넣을 것은 사람이 직접 적는 <b>10칸</b>과 수식이 채우는 <b>4칸</b>으로 나눕니다.
       직접 적는 칸이 늘어나면 결국 안 적게 되므로, 10칸을 넘기지 않는 것이 오래 쓰는 비결입니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>열</th><th>왜 필요한가</th><th>입력 규칙</th></tr></thead>
-        <tbody>
-          <tr><td rowspan="10"><b>직접 입력</b></td><td>접수일</td><td>언제 들어온 예약인지(주간 집계 기준)</td><td>날짜 형식 <code>2026-12-10</code></td></tr>
-          <tr><td>창구</td><td>전화·카톡·네이버예약·방문·인스타DM</td><td>목록에서 고르기(자유 입력 금지)</td></tr>
-          <tr><td>예약일시</td><td>실제 방문 시간</td><td>날짜+시간 함께. 시간 없이 날짜만 넣으면 추출에서 빠집니다</td></tr>
-          <tr><td>고객(가림)</td><td>누구인지 알아볼 정도만</td><td><code>김○○</code>처럼 가림</td></tr>
-          <tr><td>연락처(가림)</td><td>중복 판정·문자 발송 대상</td><td><code>010-****-1148</code></td></tr>
-          <tr><td>상담항목</td><td>문구 초안에 그대로 들어감</td><td>“초3 수학 상담”처럼 짧게</td></tr>
-          <tr><td>담당</td><td>담당자별 보고</td><td>이름 또는 호칭</td></tr>
-          <tr><td>상태</td><td>확정·변경·대기·방문완료·취소·노쇼</td><td>목록에서만 고르기(뒤에 집계가 걸림)</td></tr>
-          <tr><td>안내발송</td><td>문자를 보냈는지</td><td>미발송 → 발송완료 두 값만</td></tr>
-          <tr><td>메모</td><td>“전화 두 번 연결 안 됨” 같은 사실</td><td>판단이 아니라 사실만</td></tr>
-          <tr><td rowspan="4"><b>수식</b></td><td>중복</td><td>같은 연락처·같은 예약일시가 두 번 이상</td><td>수식</td></tr>
-          <tr><td>안내대상</td><td>오늘~모레 + 확정·변경 + 미발송 + 중복 아님</td><td>수식(1 또는 0)</td></tr>
-          <tr><td>추출순번</td><td>대상 중 몇 번째인지</td><td>수식</td></tr>
-          <tr><td>대상일</td><td>오늘·내일·모레</td><td>수식</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 열 10개 + 계산 4열 설계</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:15%"><col style="width:18%"><col style="width:33%"><col style="width:34%"></colgroup>
+          <thead><tr><th>구분</th><th>열</th><th>왜 필요한가</th><th>입력 규칙</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="10"><b>직접 입력</b></td><td>접수일</td><td>언제 들어온 예약인지(주간 집계 기준)</td><td>날짜 형식 <code>2026-12-10</code></td></tr>
+            <tr><td>창구</td><td>전화·카톡·네이버예약·방문·인스타DM</td><td>목록에서 고르기(자유 입력 금지)</td></tr>
+            <tr><td>예약일시</td><td>실제 방문 시간</td><td>날짜+시간 함께. 시간 없이 날짜만 넣으면 추출에서 빠집니다</td></tr>
+            <tr><td>고객(가림)</td><td>누구인지 알아볼 정도만</td><td><code>김○○</code>처럼 가림</td></tr>
+            <tr><td>연락처(가림)</td><td>중복 판정·문자 발송 대상</td><td><code>010-****-1148</code></td></tr>
+            <tr><td>상담항목</td><td>문구 초안에 그대로 들어감</td><td>“초3 수학 상담”처럼 짧게</td></tr>
+            <tr><td>담당</td><td>담당자별 보고</td><td>이름 또는 호칭</td></tr>
+            <tr><td>상태</td><td>확정·변경·대기·방문완료·취소·노쇼</td><td>목록에서만 고르기(뒤에 집계가 걸림)</td></tr>
+            <tr><td>안내발송</td><td>문자를 보냈는지</td><td>미발송 → 발송완료 두 값만</td></tr>
+            <tr><td>메모</td><td>“전화 두 번 연결 안 됨” 같은 사실</td><td>판단이 아니라 사실만</td></tr>
+            <tr><td rowspan="4"><b>수식</b></td><td>중복</td><td>같은 연락처·같은 예약일시가 두 번 이상</td><td>수식</td></tr>
+            <tr><td>안내대상</td><td>오늘~모레 + 확정·변경 + 미발송 + 중복 아님</td><td>수식(1 또는 0)</td></tr>
+            <tr><td>추출순번</td><td>대상 중 몇 번째인지</td><td>수식</td></tr>
+            <tr><td>대상일</td><td>오늘·내일·모레</td><td>수식</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">무료 샘플 파일은 이 구조 그대로입니다. 2_예약문의_로그 시트에 열 14개(A~N)가 있고, K~N열이 계산 열입니다. 40행까지 수식이 미리 들어가 있어 행을 추가하면 그대로 따라옵니다.</p>
     </div>
-    <div class="warn">
-      <b>상태 칸에 자유롭게 쓰면 집계가 깨집니다</b>
-      “확정”, “확정됨”, “예약확정”, “ㅇㅋ”가 섞이면 같은 상태를 세 개로 셉니다.
-      엑셀의 <strong>데이터 유효성 검사(목록)</strong>로 상태·창구·안내발송 세 칸을 목록으로 고정해 두세요.
-      칸을 고정하는 데 1분, 나중에 숫자가 안 맞아 찾는 데 한 시간이 걸립니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 상태 칸에 자유롭게 쓰면 집계가 깨집니다</div>
+      <div class="warn">
+        <b>상태 칸에 자유롭게 쓰면 집계가 깨집니다</b>
+        “확정”, “확정됨”, “예약확정”, “ㅇㅋ”가 섞이면 같은 상태를 세 개로 셉니다.
+        엑셀의 <strong>데이터 유효성 검사(목록)</strong>로 상태·창구·안내발송 세 칸을 목록으로 고정해 두세요.
+        칸을 고정하는 데 1분, 나중에 숫자가 안 맞아 찾는 데 한 시간이 걸립니다.
+      </div>
     </div>
-    <p class="small">
-      무료 샘플 파일은 이 구조 그대로입니다. <b>2_예약문의_로그</b> 시트에 열 14개(A~N)가 있고,
-      K~N열이 계산 열입니다. 40행까지 수식이 미리 들어가 있어 행을 추가하면 그대로 따라옵니다.
-    </p>
 
     <h2 id="dup">3. 같은 손님이 두 번 잡히면 표시하기</h2>
     <p>
-      중복은 <b>연락처 + 예약일시</b>가 같을 때로 정의합니다. 이름은 가려 두었기 때문에 이름만으로는 같은 사람인지 알 수 없고,
-      예약일시만 보면 같은 시간에 다른 손님이 온 경우를 중복으로 잘못 잡습니다. 두 개를 함께 보는 이유입니다.
+      중복은 <b>연락처 + 예약일시</b>가 같을 때입니다. 이름은 가려 두어 같은 사람인지 알 수 없고, 예약일시만 보면 같은 시간의 다른 손님을 중복으로 잘못 잡습니다.
     </p>
-    <pre><code>K2  중복        =IF($E2="","",IF(COUNTIFS($E$2:$E2,$E2,$C$2:$C2,$C2)&gt;1,"중복",""))</code></pre>
-    <p>
-      이 수식의 핵심은 범위 끝이 <b>$E$2:$E2</b>처럼 <b>위에서 현재 행까지만</b> 늘어난다는 점입니다.
-      그래서 <b>먼저 들어온 행은 비어 있고, 나중에 들어온 행만</b> ‘중복’이 됩니다.
-      전체 범위($E$2:$E41)로 세면 두 행 모두 ‘중복’이 되어, 어느 쪽을 남길지 알 수 없습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>행</th><th>연락처(가림)</th><th>예약일시</th><th>중복 열</th><th>표에서 보이는 것</th></tr></thead>
-        <tbody>
-          <tr><td>2</td><td>010-****-1148</td><td>12-08 10:00</td><td>(빈칸)</td><td>먼저 접수된 건</td></tr>
-          <tr><td>7</td><td>010-****-1148</td><td>12-08 10:00</td><td><span class="tag r">중복</span></td><td>같은 손님이 다른 창구로 다시 접수</td></tr>
-          <tr><td>9</td><td>010-****-1148</td><td>12-09 15:00</td><td>(빈칸)</td><td>같은 손님이 다른 날 예약 — 중복 아님</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 복사용 코드 — K2 중복 수식</div>
+<pre><code>K2  중복        =IF($E2="","",IF(COUNTIFS($E$2:$E2,$E2,$C$2:$C2,$C2)&gt;1,"중복",""))</code></pre>
     </div>
+
     <p>
-      <b>중복을 지우는 것은 사람이 합니다.</b> 두 건을 보고 자동으로 하나를 지우면, 손님이 실제로 두 번 예약한 경우(다른 상담 항목)까지 사라집니다.
+      핵심은 범위 끝이 <code>$E$2:$E2</code>처럼 현재 행까지만 늘어난다는 점입니다. 먼저 들어온 행은 비고 나중 행만 ‘중복’이 됩니다.
+      전체 범위(<code>$E$2:$E41</code>)로 세면 두 행 모두 중복이 됩니다.
+    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 중복 열 표시 예시</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:7%"><col style="width:24%"><col style="width:21%"><col style="width:14%"><col style="width:34%"></colgroup>
+          <thead><tr><th>행</th><th>연락처(가림)</th><th>예약일시</th><th>중복 열</th><th>표에서 보이는 것</th></tr></thead>
+          <tbody>
+            <tr><td>2</td><td>010-****-1148</td><td>12-08 10:00</td><td>(빈칸)</td><td>먼저 접수된 건</td></tr>
+            <tr><td>7</td><td>010-****-1148</td><td>12-08 10:00</td><td><span class="tag r">중복</span></td><td>같은 손님이 다른 창구로 다시 접수</td></tr>
+            <tr><td>9</td><td>010-****-1148</td><td>12-09 15:00</td><td>(빈칸)</td><td>같은 손님이 다른 날 예약 — 중복 아님</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p>
+      중복을 지우는 것은 사람이 합니다. 자동으로 지우면 실제로 두 번 예약한 경우(다른 상담 항목)까지 사라집니다.
       표는 “같은 사람이 두 번 잡혔다”까지만 알려 주고, <b>남길 것과 지울 것</b>은 대표님이 정합니다.
     </p>
 
     <h2 id="pick">4. 기준일 하나로 오늘~모레 대상 뽑기</h2>
     <p>
-      매일 날짜를 고치는 대신, <b>기준일 셀 하나</b>에 오늘 날짜를 둡니다. 샘플은 고정 날짜가 들어 있고,
-      실제로 쓰기 시작하면 그 칸을 <code>=TODAY()</code>로 바꿉니다. 그러면 파일을 열 때마다 오늘 기준으로 다시 계산됩니다.
+      매일 날짜를 고치지 않고, <b>기준일 셀 하나</b>에 오늘 날짜를 둡니다. 샘플은 고정 날짜이고, 쓰기 시작하면 그 칸을 <code>=TODAY()</code>로 바꿉니다. 파일을 열 때마다 오늘 기준으로 다시 계산됩니다.
     </p>
-    <pre><code>기준일 셀 (예: B4)     =TODAY()
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 복사용 코드 — 기준일·안내대상·추출순번·대상일 수식</div>
+<pre><code>기준일 셀 (예: B4)     =TODAY()
 
 L2  안내대상    =IF($C2="","",IF(AND(INT($C2)-$B$4&gt;=0,INT($C2)-$B$4&lt;=2,
                   OR($H2="확정",$H2="변경"),$I2="미발송",$K2=""),1,0))
 M2  추출순번    =IF($L2&lt;&gt;1,"",MAX($M$1:M1)+1)
 N2  대상일      =IF($L2&lt;&gt;1,"",IF(INT($C2)-$B$4=0,"오늘",
                   IF(INT($C2)-$B$4=1,"내일","모레")))</code></pre>
+    </div>
+
     <p>조건은 다섯 개이고, 하나라도 빠지면 엉뚱한 사람이 목록에 들어옵니다.</p>
-    <ol class="flow">
-      <li><b>예약일시가 비어 있지 않은가</b> — 시간 없이 날짜만 적은 행은 여기서 걸러집니다.</li>
-      <li><b>기준일과의 차이가 0~2일인가</b> — 오늘·내일·모레. <code>INT()</code>는 시간을 떼고 날짜만 비교합니다.</li>
-      <li><b>상태가 확정 또는 변경인가</b> — 취소·노쇼·방문완료는 보낼 필요가 없습니다.</li>
-      <li><b>안내발송이 미발송인가</b> — 이미 보낸 사람에게 두 번 보내지 않기 위해서입니다.</li>
-      <li><b>중복이 아닌가</b> — 먼저 접수된 행에서 한 번만 보냅니다.</li>
-    </ol>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 안내대상 5조건</div>
+      <ol class="flow">
+        <li><b>예약일시가 비어 있지 않은가</b> — 시간 없이 날짜만 적은 행은 여기서 걸러집니다.</li>
+        <li><b>기준일과의 차이가 0~2일인가</b> — 오늘·내일·모레. <code>INT()</code>는 시간을 떼고 날짜만 비교합니다.</li>
+        <li><b>상태가 확정 또는 변경인가</b> — 취소·노쇼·방문완료는 보낼 필요가 없습니다.</li>
+        <li><b>안내발송이 미발송인가</b> — 이미 보낸 사람에게 두 번 보내지 않기 위해서입니다.</li>
+        <li><b>중복이 아닌가</b> — 먼저 접수된 행에서 한 번만 보냅니다.</li>
+      </ol>
+    </div>
+
     <p>
-      <code>추출순번</code>은 “대상 중 몇 번째”를 1, 2, 3…으로 매깁니다. 이 번호가 있어야 다른 시트에서
-      <b>N번째 사람</b>을 찾아 올 수 있습니다. 번호가 없으면 빈 행이 생길 때마다 목록이 한 칸씩 밀립니다.
+      <b>추출순번</b>은 “대상 중 몇 번째”를 1, 2, 3…으로 매깁니다. 이 번호가 있어야 다른 시트에서 N번째 사람을 찾아옵니다.
+      없으면 빈 행마다 목록이 한 칸씩 밀립니다.
     </p>
-    <pre><code>추출 시트 A11  =IFERROR(IF(MATCH(1,'2_예약문의_로그'!$M$2:$M$41,0)&gt;0,1,""),"")
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 복사용 코드 — 추출 시트 A11·C11 수식</div>
+<pre><code>추출 시트 A11  =IFERROR(IF(MATCH(1,'2_예약문의_로그'!$M$2:$M$41,0)&gt;0,1,""),"")
 추출 시트 C11  =IFERROR(INDEX('2_예약문의_로그'!$C$2:$C$41,
                   MATCH(1,'2_예약문의_로그'!$M$2:$M$41,0)),"")</code></pre>
+    </div>
+
     <p>
-      <code>INDEX(값 범위, MATCH(순번, 순번 열, 0))</code> 조합은 <b>순번이 일치하는 행의 값을 가져옵니다.</b>
-      값이 없으면 <code>IFERROR</code>가 빈칸으로 돌려주므로, 시트에 #N/A가 쌓이지 않습니다.
+      <code>INDEX(값 범위, MATCH(순번, 순번 열, 0))</code>은 순번이 일치하는 행의 값을 가져옵니다.
+      값이 없으면 <code>IFERROR</code>가 빈칸으로 돌려 <code>#N/A</code>가 쌓이지 않습니다.
     </p>
-    <div class="note">
-      <b>빈 행은 왜 생기나</b>
-      추출 시트를 30줄 만들어 두고 대상이 7명이면 8~30줄은 빈칸입니다. 정상입니다.
-      수식을 지워서 빈칸을 만들면 내일 사람이 늘었을 때 그 줄이 다시 채워지지 않습니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 빈 행은 왜 생기나</div>
+      <div class="note">
+        <b>빈 행은 왜 생기나</b>
+        추출 시트를 30줄 만들어 두고 대상이 7명이면 8~30줄은 빈칸입니다. 정상입니다.
+        수식을 지워서 빈칸을 만들면 내일 사람이 늘었을 때 그 줄이 다시 채워지지 않습니다.
+      </div>
     </div>
 
     <h2 id="text">5. 문자 문구 초안까지 표에서 만들기</h2>
     <p>
-      보낼 사람만 뽑아도, 문구를 매번 새로 쓰면 시간이 다시 듭니다. 문구의 <b>고정된 부분</b>은 표에 넣고,
-      <b>바뀌는 부분</b>만 셀에서 가져오게 합니다.
+      보낼 사람만 뽑아도 문구를 매번 새로 쓰면 시간이 다시 듭니다. <b>고정된 부분은 표에, 바뀌는 부분만 셀에서</b> 가져오게 합니다.
     </p>
-    <pre><code>L11  보낼 문구 =IF($C11="","","안녕하세요 "&amp;$F11&amp;"님, "
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 복사용 코드 — L11 보낼 문구 수식</div>
+<pre><code>L11  보낼 문구 =IF($C11="","","안녕하세요 "&amp;$F11&amp;"님, "
       &amp;MONTH($C11)&amp;"월 "&amp;DAY($C11)&amp;"일("&amp;$D11&amp;") "&amp;$E11&amp;" "&amp;$H11&amp;" 예약 안내드립니다. "
       &amp;"오시는 길이나 준비물 문의는 이 번호로 답장 주세요. — "&amp;$J11)</code></pre>
-    <p>
-      <code>MONTH</code>·<code>DAY</code>는 날짜에서 월·일만 꺼내고, <code>CHOOSE(WEEKDAY(...))</code>는 요일을 한글로 바꿉니다.
-      시간은 <code>TEXT(HOUR($C11),"00")&amp;":"&amp;TEXT(MINUTE($C11),"00")</code>로 만들면 9:05가 09:05로 나옵니다.
-      이렇게 만든 문구는 <b>복사해서 보내는 초안</b>입니다. 표가 문자를 대신 보내지는 않습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>넣는 것</th><th>수식</th><th>결과 예시</th></tr></thead>
-        <tbody>
-          <tr><td>요일</td><td><code>CHOOSE(WEEKDAY($C11),"일","월","화","수","목","금","토")</code></td><td>화</td></tr>
-          <tr><td>시간</td><td><code>TEXT(HOUR($C11),"00")&amp;":"&amp;TEXT(MINUTE($C11),"00")</code></td><td>09:05</td></tr>
-          <tr><td>월·일</td><td><code>MONTH($C11)&amp;"월 "&amp;DAY($C11)&amp;"일"</code></td><td>12월 8일</td></tr>
-          <tr><td>문구 전체</td><td>위 L11 수식</td><td>“안녕하세요 김○○님, 12월 8일(화) 09:05 초3 수학 상담 예약 안내드립니다…”</td></tr>
-        </tbody>
-      </table>
     </div>
-    <div class="warn">
-      <b>문구에 개인정보를 더 넣지 마세요</b>
-      문자 본문에 병명·상담 내용을 자세히 쓰면, 잘못 보낸 한 건이 곧 개인정보 유출입니다.
-      “12월 8일 09:05 상담 예약” 정도로만 쓰고, 자세한 내용은 방문했을 때 확인하는 편이 안전합니다.
-      받는 사람 번호를 잘못 넣는 사고는 <strong>보내기 전에 연락처를 한 번 읽는 것</strong>으로만 막을 수 있습니다.
+
+    <p>
+      <code>MONTH</code>·<code>DAY</code>는 월·일을 꺼내고 <code>CHOOSE(WEEKDAY(...))</code>는 요일을 한글로 바꿉니다.
+      시간은 <code>TEXT(HOUR($C11),"00")&amp;":"&amp;TEXT(MINUTE($C11),"00")</code>로 만들면 9:05가 09:05로 나옵니다.
+      이 문구는 <b>복사해서 보내는 초안</b>입니다. 표가 문자를 대신 보내지는 않습니다.
+    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 문구 조각 수식</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:16%"><col style="width:56%"><col style="width:28%"></colgroup>
+          <thead><tr><th>넣는 것</th><th>수식</th><th>결과 예시</th></tr></thead>
+          <tbody>
+            <tr><td>요일</td><td><code>CHOOSE(WEEKDAY($C11),"일","월","화","수","목","금","토")</code></td><td>화</td></tr>
+            <tr><td>시간</td><td><code>TEXT(HOUR($C11),"00")&amp;":"&amp;TEXT(MINUTE($C11),"00")</code></td><td>09:05</td></tr>
+            <tr><td>월·일</td><td><code>MONTH($C11)&amp;"월 "&amp;DAY($C11)&amp;"일"</code></td><td>12월 8일</td></tr>
+            <tr><td>문구 전체</td><td>위 L11 수식</td><td>“안녕하세요 김○○님, 12월 8일(화) 09:05 초3 수학 상담 예약 안내드립니다…”</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 문구에 개인정보를 더 넣지 마세요</div>
+      <div class="warn">
+        <b>문구에 개인정보를 더 넣지 마세요</b>
+        문자 본문에 병명·상담 내용을 자세히 쓰면, 잘못 보낸 한 건이 곧 개인정보 유출입니다.
+        “12월 8일 09:05 상담 예약” 정도로만 쓰고, 자세한 내용은 방문했을 때 확인하는 편이 안전합니다.
+        받는 사람 번호를 잘못 넣는 사고는 보내기 전에 연락처를 한 번 읽는 것으로만 막을 수 있습니다.
+      </div>
     </div>
 
     <h2 id="ledger">6. 실전 예시 — 예약 12건에서 안내 대상 5건만 뽑기</h2>
     <p>
-      기준일이 <b>12-13(오늘)</b>이라고 할 때, 표에 예약 12건이 이렇게 들어 있다면 추출 시트에는 <b>5명</b>이 서야 합니다.
-      아래는 4장의 수식을 그대로 적용한 <b>가상 예시</b>입니다.
+      기준일이 <b>12-13(오늘)</b>일 때 예약 12건이 이렇게 들어 있다면 추출 시트에는 <b>5명</b>이 서야 합니다. 4장의 수식을 적용한 <b>가상 예시</b>입니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>예약일시</th><th>창구</th><th>고객</th><th>상태 · 안내</th><th>추출</th></tr></thead>
-        <tbody>
-          <tr><td>12-13 09:00</td><td>전화</td><td>김○○</td><td>확정 · 미발송</td><td><span class="tag">오늘</span></td></tr>
-          <tr><td>12-13 10:30</td><td>카톡</td><td>이○○</td><td>확정 · 발송완료</td><td>—</td></tr>
-          <tr><td>12-13 15:00</td><td>네이버</td><td>박○○</td><td>확정 · 미발송</td><td><span class="tag">오늘</span></td></tr>
-          <tr><td>12-13 18:00</td><td>DM</td><td>한○○</td><td>확정 · 발송완료</td><td>—</td></tr>
-          <tr><td>12-14 11:00</td><td>DM</td><td>최○○</td><td>확정 · 미발송</td><td><span class="tag">내일</span></td></tr>
-          <tr><td>12-14 11:00</td><td>전화</td><td>최○○</td><td>확정 · 미발송</td><td><span class="tag r">중복</span></td></tr>
-          <tr><td>12-14 16:00</td><td>방문</td><td>정○○</td><td>변경 · 미발송</td><td><span class="tag">내일</span></td></tr>
-          <tr><td>12-15 09:30</td><td>카톡</td><td>강○○</td><td>확정 · 미발송</td><td><span class="tag">모레</span></td></tr>
-          <tr><td>12-15 14:00</td><td>전화</td><td>조○○</td><td>취소 · 미발송</td><td>—</td></tr>
-          <tr><td>12-16 10:00</td><td>네이버</td><td>윤○○</td><td>확정 · 미발송</td><td>—</td></tr>
-          <tr><td>12-12 09:00</td><td>카톡</td><td>장○○</td><td>방문완료 · 발송완료</td><td>—</td></tr>
-          <tr><td>12-12 16:00</td><td>전화</td><td>임○○</td><td>노쇼 · 미발송</td><td>—</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 예약 12건 — 추출 결과</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:19%"><col style="width:13%"><col style="width:14%"><col style="width:34%"><col style="width:20%"></colgroup>
+          <thead><tr><th>예약일시</th><th>창구</th><th>고객</th><th>상태 · 안내</th><th>추출</th></tr></thead>
+          <tbody>
+            <tr><td>12-13 09:00</td><td>전화</td><td>김○○</td><td>확정 · 미발송</td><td><span class="tag">오늘</span></td></tr>
+            <tr><td>12-13 10:30</td><td>카톡</td><td>이○○</td><td>확정 · 발송완료</td><td>—</td></tr>
+            <tr><td>12-13 15:00</td><td>네이버</td><td>박○○</td><td>확정 · 미발송</td><td><span class="tag">오늘</span></td></tr>
+            <tr><td>12-13 18:00</td><td>DM</td><td>한○○</td><td>확정 · 발송완료</td><td>—</td></tr>
+            <tr><td>12-14 11:00</td><td>DM</td><td>최○○</td><td>확정 · 미발송</td><td><span class="tag">내일</span></td></tr>
+            <tr><td>12-14 11:00</td><td>전화</td><td>최○○</td><td>확정 · 미발송</td><td><span class="tag r">중복</span></td></tr>
+            <tr><td>12-14 16:00</td><td>방문</td><td>정○○</td><td>변경 · 미발송</td><td><span class="tag">내일</span></td></tr>
+            <tr><td>12-15 09:30</td><td>카톡</td><td>강○○</td><td>확정 · 미발송</td><td><span class="tag">모레</span></td></tr>
+            <tr><td>12-15 14:00</td><td>전화</td><td>조○○</td><td>취소 · 미발송</td><td>—</td></tr>
+            <tr><td>12-16 10:00</td><td>네이버</td><td>윤○○</td><td>확정 · 미발송</td><td>—</td></tr>
+            <tr><td>12-12 09:00</td><td>카톡</td><td>장○○</td><td>방문완료 · 발송완료</td><td>—</td></tr>
+            <tr><td>12-12 16:00</td><td>전화</td><td>임○○</td><td>노쇼 · 미발송</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">가상 예시 · ‘추출’ 열의 오늘·내일·모레가 안내 대상으로 서는 줄입니다. 12-16은 모레 밖이라 다음 날 추출로 넘어갑니다.</p>
     </div>
-    <p class="small">‘추출’ 열의 오늘·내일·모레가 안내 대상으로 서는 줄입니다. 12-16은 모레 밖이라 다음 날 추출로 넘어갑니다.</p>
+
     <p>
-      왜 12건 중 5건만 남는지 하나씩 보면, 빠진 7건은 <b>이미 발송 2</b>(이○○·한○○) · <b>중복 1</b>(최○○ 6번 줄) ·
-      <b>취소 1</b>(조○○) · <b>모레 밖 1</b>(윤○○ 12-16) · <b>지난 예약 2</b>(장○○ 방문완료·임○○ 노쇼)입니다.
-      사람이 눈으로 찾으면 빠지거나 더해지는 줄이 생기지만, 수식은 이 다섯 조건만 보므로 <b>같은 표에는 항상 같은 결과</b>가 나옵니다.
+      빠진 7건은 이미 발송 2(이○○·한○○) · 중복 1(최○○ 6번 줄) · 취소 1(조○○) · 모레 밖 1(윤○○ 12-16) · 지난 예약 2(장○○ 방문완료·임○○ 노쇼)입니다.
+      사람이 찾으면 빠지거나 더해지지만, 수식은 다섯 조건만 보므로 같은 표에는 항상 같은 결과가 나옵니다.
     </p>
 
     <h3>안내를 보낸 건과 안내가 빠진 건 — 지난 5일 대조</h3>
-    <p>표를 쓰는 이유는 ‘보낼 사람을 찾기 위해서’만이 아닙니다. <b>빠뜨린 건이 몇 건이었는지 숫자로 남기기 위해서</b>입니다.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>지난 5일(12-08~12-12) 확정 예약</th><th class="num">방문</th><th class="num">노쇼</th><th class="num">합계</th></tr></thead>
-        <tbody>
-          <tr><td>안내 보냄</td><td class="num">5</td><td class="num">1</td><td class="num">6</td></tr>
-          <tr><td>안내 안 보냄</td><td class="num">3</td><td class="num">1</td><td class="num">4</td></tr>
-          <tr><td><b>합계</b></td><td class="num"><b>8</b></td><td class="num"><b>2</b></td><td class="num"><b>10</b></td></tr>
-        </tbody>
-      </table>
+    <p>
+      표를 쓰는 이유는 ‘보낼 사람을 찾기 위해서’만이 아닙니다. 빠뜨린 건이 몇 건이었는지 <b>숫자로 남기기 위해서</b>입니다.
+    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 지난 5일(12-08~12-12) 확정 예약 × 안내 여부</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:40%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup>
+          <thead><tr><th>지난 5일(12-08~12-12) 확정 예약</th><th class="num">방문</th><th class="num">노쇼</th><th class="num">합계</th></tr></thead>
+          <tbody>
+            <tr><td>안내 보냄</td><td class="num">5</td><td class="num">1</td><td class="num">6</td></tr>
+            <tr><td>안내 안 보냄</td><td class="num">3</td><td class="num">1</td><td class="num">4</td></tr>
+            <tr><td><b>합계</b></td><td class="num"><b>8</b></td><td class="num"><b>2</b></td><td class="num"><b>10</b></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="note">
-      <b>이 표로 알 수 있는 것과 없는 것</b>
-      알 수 있는 것은 <strong>안내를 빠뜨린 행이 4건(40%) 있었다</strong>는 사실입니다.
-      알 수 없는 것은 <strong>노쇼 2건이 안내 때문이었는지</strong>입니다 — 안내를 보낸 건에서도 노쇼가 1건 나왔습니다.
-      10건으로는 어느 쪽도 원인이라고 말할 수 없고, 9장에서 말한 대로 <strong>노쇼·매출 개선을 보장하지 않습니다</strong>.
-      표가 바꾸는 것은 결과가 아니라 <strong>기록이 없어서 다시 확인해야 하는 일</strong>입니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 이 표로 알 수 있는 것과 없는 것</div>
+      <div class="note">
+        <b>이 표로 알 수 있는 것과 없는 것</b>
+        알 수 있는 것은 안내를 빠뜨린 행이 4건(40%) 있었다는 사실입니다.
+        알 수 없는 것은 노쇼 2건이 안내 때문이었는지입니다 — 안내를 보낸 건에서도 노쇼가 1건 나왔습니다.
+        10건으로는 어느 쪽도 원인이라고 말할 수 없고, 9장에서 말한 대로 노쇼·매출 개선을 보장하지 않습니다.
+        표가 바꾸는 것은 결과가 아니라 기록이 없어서 다시 확인해야 하는 일입니다.
+      </div>
     </div>
-    <div class="warn">
-      <b>가린 연락처로는 문자를 못 보냅니다</b>
-      표에는 <code>010-****-1148</code>처럼 가린 값만 두었습니다. 실제 발송은 이 표가 아니라 <strong>원본 명단(예약 시스템·휴대폰 연락처)</strong>에서
-      하고, 보낸 뒤 표의 ‘안내발송’만 <strong>발송완료</strong>로 바꿉니다. 표를 누가 열어 봐도 온전한 번호가 나가지 않고,
-      대신 발송하는 순간만은 사람이 원본을 보게 됩니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 가린 연락처로는 문자를 못 보냅니다</div>
+      <div class="warn">
+        <b>가린 연락처로는 문자를 못 보냅니다</b>
+        표에는 <code>010-****-1148</code>처럼 가린 값만 두었습니다. 실제 발송은 이 표가 아니라 원본 명단(예약 시스템·휴대폰 연락처)에서 하고, 보낸 뒤 표의 ‘안내발송’만 발송완료로 바꿉니다.
+        표를 누가 열어 봐도 온전한 번호가 나가지 않고, 대신 발송하는 순간만은 사람이 원본을 보게 됩니다.
+      </div>
     </div>
-    <div class="tip">
-      <b>이 숫자들을 일일보고로 넘기기</b>
-      같은 표의 상태 값(예약·방문완료·취소·노쇼·미발송)을 세면 마감 보고 숫자가 됩니다.
-      보고 양식을 따로 만들지 않고 표에서 바로 집계하는 방법은
-      <a href="/guides/daily-report-automation.html" data-goatcounter-click="guide-clinic-reservation/daily-report" data-goatcounter-title="일일 마감 보고 1장 자동 취합">일일 마감 보고 1장 자동 취합</a>에서 이어서 다룹니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 이 숫자들을 일일보고로 넘기기</div>
+      <div class="tip">
+        <b>이 숫자들을 일일보고로 넘기기</b>
+        같은 표의 상태 값(예약·방문완료·취소·노쇼·미발송)을 세면 마감 보고 숫자가 됩니다.
+        보고 양식을 따로 만들지 않고 표에서 바로 집계하는 방법은 <a href="/guides/daily-report-automation.html" data-goatcounter-click="guide-clinic-reservation/daily-report" data-goatcounter-title="일일 마감 보고 1장 자동 취합">일일 마감 보고 1장 자동 취합</a>에서 이어서 다룹니다.
+      </div>
     </div>
 
     <h2 id="day">7. 하루 5분 운영 순서</h2>
-    <div class="steps">
-      <div class="st"><div class="n">아침</div><div class="t">표 열기</div><div class="d">기준일이 오늘로 바뀌었는지 확인하고, 오늘·내일 대상 인원을 봅니다.</div></div>
-      <div class="st"><div class="n">접수 때</div><div class="t">한 줄 추가</div><div class="d">예약이 들어오면 그 자리에서 한 줄. 나중에 몰아서 적으면 창구·시간을 잊습니다.</div></div>
-      <div class="st"><div class="n">오후</div><div class="t">보내기</div><div class="d">추출 시트의 문구를 복사해 보내고, 보낸 행의 ‘안내발송’을 발송완료로 바꿉니다.</div></div>
-      <div class="st"><div class="n">마감</div><div class="t">상태 정리</div><div class="d">방문·취소·노쇼를 상태 칸에 반영합니다. 이 값이 보고 숫자가 됩니다.</div></div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 하루 5분 운영 순서</div>
+      <div class="stepsx">
+        <div class="stepx"><b><span class="no">1</span>아침 — 표 열기</b>기준일이 오늘로 바뀌었는지 확인하고, 오늘·내일 대상 인원을 봅니다.</div>
+        <div class="stepx"><b><span class="no">2</span>접수 때 — 한 줄 추가</b>예약이 들어오면 그 자리에서 한 줄. 나중에 몰아서 적으면 창구·시간을 잊습니다.</div>
+        <div class="stepx"><b><span class="no">3</span>오후 — 보내기</b>추출 시트의 문구를 복사해 보내고, 보낸 행의 ‘안내발송’을 발송완료로 바꿉니다.</div>
+        <div class="stepx"><b><span class="no">4</span>마감 — 상태 정리</b>방문·취소·노쇼를 상태 칸에 반영합니다. 이 값이 보고 숫자가 됩니다.</div>
+      </div>
     </div>
+
     <p>
-      순서에서 중요한 것은 <b>‘안내발송’을 바꾸는 시점</b>입니다. 문자를 보내고 나서 바꾸지 않으면,
-      다음 날 같은 사람이 목록에 다시 올라와 두 번 보내게 됩니다. 반대로 보내기 전에 바꾸면 그 사람은 목록에서 사라집니다.
-      <b>보낸 직후</b>가 유일하게 맞는 시점입니다.
+      순서에서 중요한 것은 ‘안내발송’을 바꾸는 <b>시점</b>입니다. 문자를 보내고 나서 바꾸지 않으면, 다음 날 같은 사람이 목록에 다시 올라와 두 번 보내게 됩니다.
+      반대로 보내기 전에 바꾸면 그 사람은 목록에서 사라집니다. <b>보낸 직후</b>가 유일하게 맞는 시점입니다.
     </p>
-    <div class="tip">
-      <b>일일보고까지 이어 붙이기</b>
-      같은 표의 상태 값으로 오늘 예약·방문완료·취소·노쇼·대기·미발송 건수를 셀 수 있습니다.
-      보고 양식을 따로 만들지 않고 <strong>표에서 바로 집계</strong>하는 방법은
-      <a href="/guides/daily-report-automation.html">일일 마감 보고 1장 자동 취합</a>에서 이어서 다룹니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 일일보고까지 이어 붙이기</div>
+      <div class="tip">
+        <b>일일보고까지 이어 붙이기</b>
+        같은 표의 상태 값으로 오늘 예약·방문완료·취소·노쇼·대기·미발송 건수를 셀 수 있습니다.
+        보고 양식을 따로 만들지 않고 표에서 바로 집계하는 방법은 <a href="/guides/daily-report-automation.html">일일 마감 보고 1장 자동 취합</a>에서 이어서 다룹니다.
+      </div>
     </div>
 
     <h2 id="privacy">8. 받지 말아야 할 개인정보</h2>
     <p>
-      예약 표는 <b>연락하고 안내하기 위한 표</b>입니다. 그 목적에 필요 없는 정보는 처음부터 받지 않는 것이 가장 안전합니다.
+      예약 표는 연락하고 안내하기 위한 표입니다. 그 목적에 필요 없는 정보는 <b>처음부터 받지 않는 것</b>이 가장 안전합니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>항목</th><th>이유</th></tr></thead>
-        <tbody>
-          <tr><td><span class="tag">받아도 됨</span></td><td>이름(가림), 연락처, 예약일시, 상담 항목, 담당</td><td>예약 확인·안내에 직접 필요</td></tr>
-          <tr><td><span class="tag a">가려서 받기</span></td><td>이름 <code>김○○</code>, 연락처 <code>010-****-1148</code></td><td>동명이인 구분과 중복 판정에는 충분</td></tr>
-          <tr><td><span class="tag r">받지 않기</span></td><td>주민번호, 진료기록·병력, 카드번호, 계좌번호</td><td>예약 안내에 필요 없고, 보관 책임만 커집니다</td></tr>
-          <tr><td><span class="tag r">표에 쓰지 않기</span></td><td>상담 내용의 상세 메모</td><td>표가 유출되면 그대로 노출됩니다</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 받아도 됨 / 가려서 / 받지 않기 / 표에 쓰지 않기</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:19%"><col style="width:43%"><col style="width:38%"></colgroup>
+          <thead><tr><th>구분</th><th>항목</th><th>이유</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag">받아도 됨</span></td><td>이름(가림), 연락처, 예약일시, 상담 항목, 담당</td><td>예약 확인·안내에 직접 필요</td></tr>
+            <tr><td><span class="tag a">가려서 받기</span></td><td>이름 <code>김○○</code>, 연락처 <code>010-****-1148</code></td><td>동명이인 구분과 중복 판정에는 충분</td></tr>
+            <tr><td><span class="tag r">받지 않기</span></td><td>주민번호, 진료기록·병력, 카드번호, 계좌번호</td><td>예약 안내에 필요 없고, 보관 책임만 커집니다</td></tr>
+            <tr><td><span class="tag r">표에 쓰지 않기</span></td><td>상담 내용의 상세 메모</td><td>표가 유출되면 그대로 노출됩니다</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
+
     <p>
-      개인정보 보호법 제16조는 개인정보 처리자가 <b>처리 목적에 필요한 최소한의 개인정보</b>를 수집하도록 정하고 있고,
-      제3조는 목적 외 이용을 금지합니다. 예약 표 하나를 만들 때도 같은 기준이 적용됩니다.
-      이름·연락처를 가린 사본으로도 중복 판정과 안내 대상 추출은 그대로 됩니다.
+      개인정보 보호법 제16조(개인정보의 수집 제한)는 개인정보 처리자가 처리 목적에 필요한 최소한의 개인정보를 수집하도록 정하고 있고(제1항),
+      제3조 제1항은 목적에 필요한 범위에서 최소한의 개인정보만 수집하도록, 제18조 제1항은 목적 외 이용·제공을 제한합니다.
+      예약 표 하나를 만들 때도 같은 기준이 적용됩니다. 이름·연락처를 가린 사본으로도 중복 판정과 안내 대상 추출은 그대로 됩니다.
     </p>
 
     <h2 id="limit">9. 이 방식이 하지 않는 것</h2>
-    <ul>
-      <li><b>예약 사이트를 자동 로그인해 긁어오지 않습니다.</b> 제공되는 내보내기 파일이나 화면 캡처를 넣습니다.</li>
-      <li><b>카카오톡을 자동으로 읽지 않습니다.</b> 복사해 붙여 넣는 방식입니다.</li>
-      <li><b>문자를 자동 발송하지 않습니다.</b> 보낼 목록과 문구까지 만들고, 발송은 사람이 누릅니다.</li>
-      <li><b>노쇼·매출 개선을 보장하지 않습니다.</b> 표는 확인과 안내를 빠뜨리지 않게 도울 뿐입니다.</li>
-      <li><b>PC가 꺼져 있어도 도는 자동 실행은 없습니다.</b> 그건 별도 단계(정해진 시각 실행)가 필요합니다.</li>
-    </ul>
-    <p class="small">
-      알림톡까지 원하시면 발송대행사(카카오 비즈니스 채널) 계약, 템플릿 사전 승인(보통 1~3일), 건당 발송비가 필요합니다.
-      이 비용과 기간은 의뢰인 부담이고, 견적 전에 예상 건수로 계산해 알려드립니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 이 방식이 하지 않는 것</div>
+      <ul>
+        <li><b>예약 사이트를 자동 로그인해 긁어오지 않습니다.</b> 제공되는 내보내기 파일이나 화면 캡처를 넣습니다.</li>
+        <li><b>카카오톡을 자동으로 읽지 않습니다.</b> 복사해 붙여 넣는 방식입니다.</li>
+        <li><b>문자를 자동 발송하지 않습니다.</b> 보낼 목록과 문구까지 만들고, 발송은 사람이 누릅니다.</li>
+        <li><b>노쇼·매출 개선을 보장하지 않습니다.</b> 표는 확인과 안내를 빠뜨리지 않게 도울 뿐입니다.</li>
+        <li><b>PC가 꺼져 있어도 도는 자동 실행은 없습니다.</b> 그건 별도 단계(정해진 시각 실행)가 필요합니다.</li>
+      </ul>
+      <p class="cap">알림톡까지 원하시면 발송대행사(카카오 비즈니스 채널) 계약, 템플릿 사전 승인(보통 1~3일), 건당 발송비가 필요합니다. 이 비용과 기간은 의뢰인 부담이고, 견적 전에 예상 건수로 계산해 알려드립니다.</p>
+    </div>
 
     <h2 id="free">10. 무료 샘플과 진단</h2>
     <p>
-      이 글의 표를 그대로 만든 파일이 있습니다. 가상 <b>24건</b>이 들어 있고, 오늘~모레 안내 대상 <b>7건</b>과
-      일일 마감 보고 숫자가 수식으로 계산됩니다. 매크로는 없고, 표준 함수만 써서 엑셀 2016 이상과 구글시트에서 열립니다.
-    </p>
-    <div class="rgrid" style="margin-bottom:18px">
-      <a class="rcard" href="/try.html#reserve" data-goatcounter-click="guide-clinic-reservation/try" data-goatcounter-title="무료 체험 — 내 예약 명단으로 안내 대상 확인"><div class="k">무료 체험</div><div class="t">내 예약 명단으로 오늘~모레 안내 대상 확인</div></a>
-      <a class="rcard" href="/templates/office-sample.xlsx" download data-goatcounter-click="guide-clinic-reservation/xlsx" data-goatcounter-title="무료 샘플 — 예약·안내·일일보고 엑셀"><div class="k">무료 샘플</div><div class="t">예약·안내·일일보고 엑셀 (xlsx)</div></a>
-      <a class="rcard" href="/demo4-office-report.html" data-goatcounter-click="guide-clinic-reservation/demo4" data-goatcounter-title="결과물 미리보기 — 계산된 값 그대로"><div class="k">결과물 미리보기</div><div class="t">계산된 값 그대로 보기</div></a>
-      <a class="rcard" href="/diagnose.html" data-goatcounter-click="guide-clinic-reservation/diagnose" data-goatcounter-title="무료 진단 — 내 업무 1쪽"><div class="k">무료 진단</div><div class="t">내 업무에 맞는지 1쪽으로 확인</div></a>
-    </div>
-    <p>
-      예약 명단을 표로 옮기는 시간부터 재고 싶으면 무료 체험에 내 예약 10~20줄을 넣어 보세요(가상 샘플도 있습니다).
-      매출·정산이 같이 새는 곳도 궁금하면 <b>앞 10줄 무료 대조</b>가 따로 열려 있습니다 — 이쪽은 정산서 기준이고, 예약 명단은 위 체험에서 봅니다.
-    </p>
-    <div class="f10prev">
-      <div>
-        <p class="f10prev-k">무료 10줄 대조 <span>· 영업일 하루 · 1인 1회</span></p>
-        <h3>받으시는 결과표 1쪽 — 차이 나는 줄만</h3>
-        <ul>
-          <li>맞지 않는 줄만 — 미정산 · 차액 · 수수료 차이</li>
-          <li>줄마다 차이 금액과 이유 한 줄, 확인할 화면 위치까지</li>
-          <li>앞 10줄 전체 표(일치한 줄 포함)와 계산 기준</li>
-        </ul>
-        <p class="f10prev-note">이 무료 창구는 정산서 기준입니다. 예약·안내 대상은 위 무료 체험에서 내 파일로 확인합니다.</p>
-        <p class="f10prev-links">
-          <a class="tlink" href="/#free10" data-goatcounter-click="guide-clinic-reservation/free10" data-goatcounter-title="앞 10줄 무료 대조 신청">앞 10줄 무료 대조 신청하기 →</a>
-          <a class="tlink sub" href="/img/free10/sample-free10-report.webp" target="_blank" rel="noopener" data-goatcounter-click="guide-clinic-reservation/free10-sample-full" data-goatcounter-title="무료 10줄 결과표 — 전체 이미지">결과표 전체 크게 보기</a>
-        </p>
-      </div>
-      <a class="f10prev-shot" href="/img/free10/sample-free10-report.webp" target="_blank" rel="noopener"
-         data-goatcounter-click="guide-clinic-reservation/free10-sample-preview" data-goatcounter-title="무료 10줄 결과표 샘플 — 크게 보기" aria-label="무료 10줄 대조 결과표 샘플 — 원본 크기로 새 창에서 보기">
-        <div class="shotbar"><span class="dot"></span><span class="dot"></span>
-          &nbsp;무료 10줄 대조 결과표 — 1쪽 (가상 데이터)</div>
-        <img src="/img/free10/sample-free10-report-thumb.webp" width="1000" height="871"
-             alt="무료 10줄 대조 결과표 샘플: 구매확정 판매금액 196,500원, 기대 지급액 128,142원, 정산서 지급액 103,471원, 확인 필요 3건(미정산 1·차액 1·수수료 차이 1). 그 아래에 미정산 21,054원·차액 3,000원·수수료 과다 616원 줄이 주문번호·상품명·판매금액·차이·판정과 함께 나옵니다." loading="lazy">
-        <span class="zoom">크게 보기</span>
-      </a>
-    </div>
-    <p class="small">
-      샘플을 받은 뒤 3번 시트(안내대상 자동추출)의 <b>기준일</b> 칸에 <code>=TODAY()</code>를 넣으면 오늘 기준으로 다시 계산됩니다.
-      샘플 데이터는 2026-12-10 기준이라, 날짜가 지나면 대상이 0건으로 보이는 것이 정상입니다.
+      이 글의 표를 그대로 만든 파일이 있습니다. <b>가상 24건</b>이 들어 있고, 오늘~모레 안내 대상 <b>7건</b>과 일일 마감 보고 숫자가 수식으로 계산됩니다.
+      매크로는 없고, 표준 함수만 써서 엑셀 2016 이상과 구글시트에서 열립니다.
     </p>
 
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> 무료 체험·샘플·미리보기·진단</div>
+      <div class="rgrid" style="margin-bottom:0">
+        <a class="rcard" href="/try.html#reserve" data-goatcounter-click="guide-clinic-reservation/try" data-goatcounter-title="무료 체험 — 내 예약 명단으로 안내 대상 확인"><div class="k">무료 체험</div><div class="t">내 예약 명단으로 오늘~모레 안내 대상 확인</div></a>
+        <a class="rcard" href="/templates/office-sample.xlsx" download data-goatcounter-click="guide-clinic-reservation/xlsx" data-goatcounter-title="무료 샘플 — 예약·안내·일일보고 엑셀"><div class="k">무료 샘플</div><div class="t">예약·안내·일일보고 엑셀 (xlsx)</div></a>
+        <a class="rcard" href="/demo4-office-report.html" data-goatcounter-click="guide-clinic-reservation/demo4" data-goatcounter-title="결과물 미리보기 — 계산된 값 그대로"><div class="k">결과물 미리보기</div><div class="t">계산된 값 그대로 보기</div></a>
+        <a class="rcard" href="/diagnose.html" data-goatcounter-click="guide-clinic-reservation/diagnose" data-goatcounter-title="무료 진단 — 내 업무 1쪽"><div class="k">무료 진단</div><div class="t">내 업무에 맞는지 1쪽으로 확인</div></a>
+      </div>
+    </div>
+
+    <p>
+      예약 명단을 표로 옮기는 시간부터 재고 싶으면 무료 체험에 내 예약 10~20줄을 넣어 보세요(가상 샘플도 있습니다).
+      매출·정산이 같이 새는 곳도 궁금하면 앞 10줄 무료 대조가 따로 열려 있습니다 — 이쪽은 정산서 기준이고, 예약 명단은 위 체험에서 봅니다.
+    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 25</span> 무료 10줄 대조 — 받으시는 결과표 1쪽</div>
+      <div class="f10prev">
+        <div>
+          <p class="f10prev-k">무료 10줄 대조 <span>· 영업일 하루 · 1인 1회</span></p>
+          <h3>받으시는 결과표 1쪽 — 차이 나는 줄만</h3>
+          <ul>
+            <li>맞지 않는 줄만 — 미정산 · 차액 · 수수료 차이</li>
+            <li>줄마다 차이 금액과 이유 한 줄, 확인할 화면 위치까지</li>
+            <li>앞 10줄 전체 표(일치한 줄 포함)와 계산 기준</li>
+          </ul>
+          <p class="f10prev-note">이 무료 창구는 정산서 기준입니다. 예약·안내 대상은 위 무료 체험에서 내 파일로 확인합니다.</p>
+          <p class="f10prev-links">
+            <a class="tlink" href="/#free10" data-goatcounter-click="guide-clinic-reservation/free10" data-goatcounter-title="앞 10줄 무료 대조 신청">앞 10줄 무료 대조 신청하기 →</a>
+            <a class="tlink sub" href="/img/free10/sample-free10-report.webp" target="_blank" rel="noopener" data-goatcounter-click="guide-clinic-reservation/free10-sample-full" data-goatcounter-title="무료 10줄 결과표 — 전체 이미지">결과표 전체 크게 보기</a>
+          </p>
+        </div>
+        <a class="f10prev-shot" href="/img/free10/sample-free10-report.webp" target="_blank" rel="noopener"
+           data-goatcounter-click="guide-clinic-reservation/free10-sample-preview" data-goatcounter-title="무료 10줄 결과표 샘플 — 크게 보기" aria-label="무료 10줄 대조 결과표 샘플 — 원본 크기로 새 창에서 보기">
+          <div class="shotbar"><span class="dot"></span><span class="dot"></span>
+            &nbsp;무료 10줄 대조 결과표 — 1쪽 (가상 데이터)</div>
+          <img src="/img/free10/sample-free10-report-thumb.webp" width="1000" height="871"
+               alt="무료 10줄 대조 결과표 샘플: 구매확정 판매금액 196,500원, 기대 지급액 128,142원, 정산서 지급액 103,471원, 확인 필요 3건(미정산 1·차액 1·수수료 차이 1). 그 아래에 미정산 21,054원·차액 3,000원·수수료 과다 616원 줄이 주문번호·상품명·판매금액·차이·판정과 함께 나옵니다." loading="lazy">
+          <span class="zoom">크게 보기</span>
+        </a>
+      </div>
+      <p class="cap">샘플을 받은 뒤 3번 시트(안내대상 자동추출)의 기준일 칸에 <code>=TODAY()</code>를 넣으면 오늘 기준으로 다시 계산됩니다. 샘플 데이터는 2026-12-10 기준이라, 날짜가 지나면 대상이 0건으로 보이는 것이 정상입니다.</p>
+    </div>
+  </div>
+
     <div class="cta">
-      <div class="eyebrow">상품 안내 · 부가세 포함</div>
+      <div class="eyebrow">상품 안내 · 부가세 포함 · 오픈 특가</div>
       <h3>이 표를 우리 매장 항목에 맞춰 만든다면</h3>
       <p>
         예약·문의 취합은 <b>1단계 49,000원</b>(3영업일)부터, 안내 목록·문구와 일일보고까지는 <b>2단계 99,000원</b>,
         정해진 시각 자동 실행은 <b>3단계 190,000원~</b>입니다. 지금 쓰는 네이버 예약·카톡·엑셀은 그대로 두고, 결과만 모읍니다.
+        양식만 먼저 써 보시려면 오픈 특가 5,000원 파일 상품(정산 대조 시트·완성본 키트)부터 시작할 수 있습니다.
       </p>
       <div class="tablewrap">
         <table>
-          <thead><tr><th>단계</th><th class="num">가격</th><th>되는 것</th></tr></thead>
+          <thead><tr><th>상품</th><th class="num">가격</th><th>무엇을 받나</th><th>결제</th></tr></thead>
           <tbody>
-            <tr><td>1단계</td><td class="num">49,000원</td><td>여러 창구의 예약·문의를 한 표로, 형식 통일·중복 표시</td></tr>
-            <tr><td>2단계</td><td class="num">99,000원</td><td>안내·리마인드 대상 목록 + 문자 문구 초안 + 일일보고 양식</td></tr>
-            <tr><td>3단계</td><td class="num">190,000원~</td><td>정해진 시각 자동 실행, 실패 알림·실행 로그(작업 1개 기준)</td></tr>
+            <tr>
+              <td><b>정산 대조 시트</b> <span class="tag">단품</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 9,900원 · 선착순 5명</small></td>
+              <td>엑셀 1개(주문 60건·정산 80줄 대조) + 1쪽 사용설명. 매크로·설치 없음</td>
+              <td><a href="https://ctee.kr/item/store/125387" target="_blank" rel="noopener" data-goatcounter-click="guide-clinic-reservation/mini-ctee" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/iZoRGdg" target="_blank" rel="noopener" data-goatcounter-click="guide-clinic-reservation/mini-littly" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>마진·정산 완성본 키트</b> <span class="tag">엑셀 2종 + PDF</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 19,000원 · 선착순 5명</small></td>
+              <td>완성 엑셀 2종(주문·정산 대조 7시트·수식 500행 / 마진·ROAS 7시트·상품 80개) + 세팅 가이드 PDF 5쪽 + 체크리스트 12항목</td>
+              <td><a href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="guide-clinic-reservation/kit-ctee" data-goatcounter-title="마진·정산 완성본 키트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/jdN8zW6" target="_blank" rel="noopener" data-goatcounter-click="guide-clinic-reservation/kit-littly" data-goatcounter-title="마진·정산 완성본 키트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>예약·일일보고 자동화</b> <span class="tag g">세팅</span></td>
+              <td class="num">1단계 49,000원</td>
+              <td>예약·문의 표(창구 2곳, 최근 1개월 약 100건)를 매일 정리. 3영업일 · 범위 안 수정 1회. 2단계 99,000원·3단계 190,000원~는 상담으로 진행</td>
+              <td><a href="https://kmong.com/gig/908279" target="_blank" rel="noopener" data-goatcounter-click="guide-clinic-reservation/kmong-908279-row" data-goatcounter-title="크몽 — 예약·일일보고 자동화 1단계 49,000원">크몽</a></td>
+            </tr>
+            <tr>
+              <td><b>주문·정산 자동 취합</b> <span class="tag g">세팅</span></td>
+              <td class="num">49,000원</td>
+              <td>채널 2곳 주문 파일과 정산서 1개를 한 표로 취합·대조, 차액·누락만 추출. 결과 엑셀 7시트 + 리포트 1장. 결제 확인 후 3영업일 · 범위 안 수정 1회</td>
+              <td><a href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="guide-clinic-reservation/kmong-905853-row" data-goatcounter-title="크몽 — 주문·정산 자동 취합 49,000원">크몽</a></td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -572,7 +821,7 @@ N2  대상일      =IF($L2&lt;&gt;1,"",IF(INT($C2)-$B$4=0,"오늘",
         <a class="btn s" href="/demo4-office-report.html" data-goatcounter-click="guide-clinic-reservation/demo4-cta" data-goatcounter-title="결과물 미리보기">결과물 미리보기</a>
         <a class="btn s" href="mailto:212000@naver.com?subject=%5B%EC%98%88%EC%95%BD%C2%B7%EC%95%88%EB%82%B4%20%EC%9E%90%EB%8F%99%ED%99%94%5D%20%EB%AC%B8%EC%9D%98" data-goatcounter-click="guide-clinic-reservation/mail" data-goatcounter-title="예약·안내 자동화 메일 문의">메일로 문의</a>
       </div>
-      <p class="small" style="margin-top:12px">없는 후기는 쓰지 않고, 범위·수정·환불 조건을 문서로 먼저 확정합니다.</p>
+      <p class="small" style="margin-top:12px">없는 후기는 쓰지 않고, 범위·수정·환불 조건을 문서로 먼저 확정합니다. 2·3단계는 상담 후 범위를 정합니다.</p>
     </div>
 
     <h2 id="faq">11. 자주 묻는 질문</h2>
@@ -590,20 +839,22 @@ N2  대상일      =IF($L2&lt;&gt;1,"",IF(INT($C2)-$B$4=0,"오늘",
     </details>
     <details>
       <summary>환자·학생 이름을 그대로 넣어도 되나요?</summary>
-      <p>이름은 김○○처럼 가리고, 연락처는 가운데·뒷자리를 가린 사본으로 받는 것을 권합니다. 진료기록·병력·주민번호·계좌번호는 표에 넣지 않습니다. 개인정보 보호법 제16조는 처리 목적에 필요한 최소한의 개인정보만 수집하도록 정하고 있습니다.</p>
+      <p>이름은 김○○처럼 가리고, 연락처는 가운데·뒷자리를 가린 사본을 권합니다. 진료기록·병력·주민번호·계좌번호는 표에 넣지 않습니다. 개인정보 보호법 제16조는 목적에 필요한 최소한의 개인정보만 수집하도록 정하고 있습니다.</p>
     </details>
     <details>
       <summary>구글시트에서도 되나요?</summary>
-      <p>됩니다. COUNTIFS·INDEX·MATCH·IFERROR·TEXT·CHOOSE는 스프레드시트에서도 같은 이름으로 동작합니다. 다만 <code>INT()</code> 대신 날짜 비교가 자동 변환되는 경우가 있어, 기준일 칸과 예약일시 칸의 서식이 모두 ‘날짜’인지 먼저 확인하세요.</p>
+      <p>됩니다. COUNTIFS·INDEX·MATCH·IFERROR·TEXT·CHOOSE는 스프레드시트에서도 같은 이름으로 동작합니다. 다만 INT() 대신 날짜 비교가 자동 변환되는 경우가 있어, 기준일 칸과 예약일시 칸의 서식이 모두 ‘날짜’인지 먼저 확인하세요.</p>
     </details>
 
     <h2 id="source">출처</h2>
-    <ul class="small">
-      <li>Microsoft 지원 — COUNTIFS 함수(조건 여러 개 세기) https://support.microsoft.com/ko-kr/office/countifs-함수-dda3dc6e-f74e-4aee-88bc-aa8c2a866842 (2026-12-10 열람)</li>
-      <li>Microsoft 지원 — INDEX·MATCH 함수(값 찾기) https://support.microsoft.com/ko-kr/office/index-함수-a5dcf0dd-996d-40a4-a822-b56b061328bd (2026-12-10 열람)</li>
-      <li>Microsoft 지원 — IFERROR·WEEKDAY·CHOOSE 함수 https://support.microsoft.com/ko-kr/office/iferror-함수-83ca0c69-1b67-47c6-9d00-0a12a9a2b9d1 (2026-12-10 열람)</li>
-      <li>개인정보 보호법 제3조(개인정보 보호 원칙)·제16조(개인정보의 수집·이용 동의) — 국가법령정보센터 https://www.law.go.kr (2026-12-10 열람)</li>
+    <details class="srcbox"><summary>출처 보기 (2026-12-10 열람 · 2026-12-20 재확인)</summary>
+<ul class="small">
+      <li>Microsoft 지원 — COUNTIFS 함수(조건 여러 개 세기) https://support.microsoft.com/ko-kr/office/countifs-함수-dda3dc6e-f74e-4aee-88bc-aa8c2a866842 (2026-12-10 열람 · 2026-12-20 재확인)</li>
+      <li>Microsoft 지원 — INDEX·MATCH 함수(값 찾기) https://support.microsoft.com/ko-kr/office/index-함수-a5dcf0dd-996d-40a4-a822-b56b061328bd (2026-12-10 열람 · 2026-12-20 재확인)</li>
+      <li>Microsoft 지원 — IFERROR 함수 https://support.microsoft.com/ko-kr/excel/functions/iferror-function · WEEKDAY 함수 https://support.microsoft.com/ko-kr/excel/functions/weekday-function · CHOOSE 함수 https://support.microsoft.com/ko-kr/excel/functions/choose-function (2026-12-20 재확인)</li>
+      <li>개인정보 보호법 제3조(개인정보 보호 원칙)·제16조(개인정보의 수집 제한)·제18조(개인정보의 목적 외 이용·제공 제한) [시행 2026. 9. 11.] [법률 제21445호, 2026. 3. 10., 일부개정] — 국가법령정보센터 https://www.law.go.kr (2026-12-20 재확인)</li>
     </ul>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -617,7 +868,7 @@ N2  대상일      =IF($L2&lt;&gt;1,"",IF(INT($C2)-$B$4=0,"오늘",
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
@@ -636,7 +887,6 @@ N2  대상일      =IF($L2&lt;&gt;1,"",IF(INT($C2)-$B$4=0,"오늘",
       실제 매장의 예약·노쇼·매출 개선을 보장하지 않으며, 세무·법률 자문이 아닙니다.
       화면 이름과 정책은 서비스 개편에 따라 바뀔 수 있으니 쓰시는 서비스의 공지를 확인하세요.
     </div>
-  
     <p class="legal" style="margin:12px 0 0;font-size:12px;opacity:.9">이 글의 엑셀 파일을 바로 쓰시려면 — <a href="https://ctee.kr/place/noofficework" target="_blank" rel="noopener" data-goatcounter-click="foot/ctee" data-goatcounter-title="엑셀 상품 — 크티 오픈 특가 5,000원~ 결제">크티 오픈 특가 5,000원~</a> · <a href="https://litt.ly/noofiice" target="_blank" rel="noopener" data-goatcounter-click="foot/littly" data-goatcounter-title="엑셀 상품 — 리틀리 결제">리틀리</a></p>
   
     <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p><p class="legal" style="margin:4px 0 0;font-size:12px;opacity:.9"><a href="/labor.html" data-goatcounter-click="foot/labor" data-goatcounter-title="근로 계산기 — 연차·주휴·퇴직금">근로 계산기(연차·주휴·퇴직금)</a></p>

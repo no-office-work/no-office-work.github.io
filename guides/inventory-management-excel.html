@@ -27,13 +27,119 @@
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <link rel="stylesheet" href="guide.css">
 <style>
+/* 제목 줄바꿈을 고르게 — 390px에서 마지막 줄에 한 단어만 남는 것을 막는다 */
+header.hero h1{text-wrap:balance}
+br.m{display:none}
+@media(max-width:640px){br.m{display:inline}}
+/* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
 .toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
-/* 본문 코드 — 표 머리글·수식이 모바일에서 잘리지 않게 줄바꿈 허용 (2026-12-14) */
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
+/* 표 머리글이 글자 중간에서 끊기지 않게 */
+table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
-/* 세 갈래 비교 — 넓은 표는 390px에서 글자가 한 자씩 끊겨 카드로 바꿨다 (2026-12-14) */
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 46편에서만: 세 갈래 비교 카드(.cmp)·fig 안 상자·모바일 표·CTA 표 */
 .cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 8px}
 .cmp .c{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
 .cmp .h{font-size:14.5px;font-weight:800;letter-spacing:-.2px;line-height:1.4}
@@ -43,6 +149,24 @@ pre{white-space:pre-wrap;word-break:break-word}
 .cmp dt{color:var(--mut);font-weight:700;white-space:nowrap}
 .cmp dd{margin:0;color:var(--body)}
 @media(max-width:760px){.cmp{grid-template-columns:1fr}}
+.fig .cmp{margin:0}
+.fig .note,.fig .warn,.fig .tip{margin:0}
+.fig h3{margin:0 0 10px;font-size:15.5px;line-height:1.45}
+.fig ul{margin:0;padding-left:18px;font-size:13px;line-height:1.65}
+.fig ul li{margin:5px 0}
+.fig .rgrid{margin:0}
+.fig pre{margin:0}
+.fig .cmp .h .tag{font-size:10.5px}
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.2px}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:5px 3px}
+  .tablewrap table.compact td.num{white-space:nowrap;word-break:keep-all}
+  .tablewrap .tag{white-space:normal;word-break:keep-all;font-size:10.5px;padding:1px 5px}
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
+article div#free,article h2[id]{scroll-margin-top:70px}
 </style>
 <script type="application/ld+json">
 {
@@ -53,7 +177,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "headline": "재고관리 프로그램 — 1만 원 양식과 30만 원 맞춤 사이, 셀러가 막히는 3곳",
       "description": "스마트스토어·쿠팡·카페24가 같은 상품을 부르는 키가 달라 생기는 막힘 세 곳을 공식 도움말로 확인하고, 별칭표로 채널 3개 재고를 한 표로 합치는 4단계와 1만 원 양식·맞춤 제작을 가르는 기준을 정리한다.",
       "datePublished": "2026-12-14",
-      "dateModified": "2026-12-14",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -79,7 +203,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "만 원짜리 엑셀 재고 양식으로 채널 3개를 합칠 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "양식 하나로는 안 됩니다. 판매 중인 1만 원대 양식은 대개 한 창고의 입출고를 적는 구조이고, 스마트스토어·쿠팡·카페24의 서로 다른 이름표를 이어 주는 표가 없습니다. 양식 옆에 별칭표 한 장을 붙이고 XLOOKUP이나 INDEX/MATCH로 이어 붙이면 채널 3개까지 한 표에서 볼 수 있습니다. 양식을 버릴 필요는 없습니다."
+            "text": "양식 하나로는 안 됩니다. 1만 원대 양식은 대개 한 창고의 입출고를 적는 구조이고, 스마트스토어·쿠팡·카페24의 서로 다른 이름표를 이어 주는 표가 없습니다. 양식 옆에 별칭표 한 장을 붙이고 XLOOKUP이나 INDEX/MATCH로 이어 붙이면 채널 3개까지 한 표에서 볼 수 있습니다. 양식을 버릴 필요는 없습니다."
           }
         },
         {
@@ -87,7 +211,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "채널마다 상품명이 달라도 합칠 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "합칠 수 있습니다. 다만 상품명으로 직접 붙이지 말고 내가 정한 자체 SKU를 기준으로 붙여야 합니다. 스마트스토어는 옵션명과 값을 새로 입력하면 옵션번호가 바뀔 수 있고, 카페24의 상품 코드는 내가 정한 코드가 아니라 등록할 때 자동으로 발급되는 코드입니다. 이름이 아니라 자체 SKU로 연결하면 채널이 이름을 바꿔도 표가 흔들리지 않습니다."
+            "text": "합칠 수 있습니다. 다만 상품명으로 직접 붙이지 말고 내가 정한 자체 SKU를 기준으로 붙여야 합니다. 스마트스토어는 옵션명과 값을 새로 입력하면 옵션번호가 바뀔 수 있고, 카페24의 상품 코드는 등록할 때 자동으로 발급되는 코드입니다. 자체 SKU로 연결하면 채널이 이름을 바꿔도 표가 흔들리지 않습니다."
           }
         },
         {
@@ -95,7 +219,7 @@ pre{white-space:pre-wrap;word-break:break-word}
           "name": "XLOOKUP이 안 된다고 뜹니다. 어떻게 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "엑셀 2016과 2019에는 XLOOKUP이 없습니다. 마이크로소프트도 두 버전에서는 사용할 수 없다고 안내합니다. 그때는 IFERROR와 INDEX/MATCH 조합으로 같은 결과를 낼 수 있고, 구글시트를 쓴다면 QUERY로 대신합니다. 회사 PC의 엑셀 버전을 모른다면 처음부터 INDEX/MATCH로 만드는 편이 안전합니다."
+            "text": "엑셀 2016과 2019에는 XLOOKUP이 없습니다. 마이크로소프트도 두 버전에서는 사용할 수 없다고 안내합니다. 그때는 IFERROR와 INDEX/MATCH 조합으로 같은 결과를 낼 수 있고, 구글시트라면 QUERY로 대신합니다. 회사 PC의 엑셀 버전을 모른다면 처음부터 INDEX/MATCH로 만드는 편이 안전합니다."
           }
         },
         {
@@ -169,16 +293,11 @@ pre{white-space:pre-wrap;word-break:break-word}
     <h1>재고관리 프로그램<br>1만 원 양식과 30만 원 맞춤 사이</h1>
     <p class="lead">
       만 원짜리 재고 양식을 사서 잘 쓰다가, 채널이 두 개·세 개가 되는 순간 표가 어긋납니다.
-      프로그램이 부족해서가 아니라 <b>같은 상품을 채널마다 다른 이름으로 부르기</b> 때문입니다.
-      이 글은 그 어긋남이 생기는 곳 세 군데를 <b>세 채널의 공개 도움말로 확인</b>하고,
-      <b>별칭표 하나로 채널 3개 재고를 한 표에 합치는 4단계</b>와,
-      만 원 양식으로 충분한 경우와 아닌 경우를 가르는 기준을 정리했습니다.
+      프로그램이 부족해서가 아니라 <b>같은 상품을 채널마다 다른 이름으로 부르기 때문</b>입니다.
+      이 글은 어긋남이 생기는 세 군데를 세 채널 공개 도움말로 확인하고, <b>별칭표 하나로 채널 3개 재고를 한 표에 합치는 4단계</b>와, 만 원 양식으로 충분한 때와 아닌 때의 기준을 정리했습니다.
     </p>
     <div class="meta">
-      <span>✓ 공개 도움말 11건 확인</span>
-      <span>✓ 크몽 상위 서비스 6곳 관찰(2026-12-14)</span>
-      <span>✓ 오늘 바로 할 일 있음</span>
-      <span>✓ 읽는 데 약 12분</span>
+      <span>✓ 공개 도움말 11건 확인 · 크몽 상위 서비스 6곳 관찰(2026-12-14) · 오늘 바로 할 일 있음 · 읽는 데 약 4분</span>
     </div>
   </div>
 </header>
@@ -186,186 +305,200 @@ pre{white-space:pre-wrap;word-break:break-word}
 <article>
   <div class="wrap">
 
-    <div class="kpis">
-      <div class="kpi"><div class="l">「재고관리 프로그램」 검색지수</div><div class="v">11.1</div><div class="n">네이버 데이터랩 90일 환산 · 최근 30일 28.8 · 12월 32.2</div></div>
-      <div class="kpi"><div class="l">크몽 「재고 관리」 중간가</div><div class="v">10,500<small> 원</small></div><div class="n">표본 40건 · 5만 원 미만 30건</div></div>
-      <div class="kpi"><div class="l">리뷰 100건 넘는 서비스</div><div class="v">0<small> 개</small></div><div class="n">표본 40건 중 최대 67건</div></div>
-      <div class="kpi"><div class="l">크몽 맞춤 제작 시작가</div><div class="v">29만<small> 원</small></div><div class="n">관찰값 · 엑셀·시트 발주·재고 자동화 1단계</div></div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 관찰값 4개</div>
+      <div class="kpis" style="margin:0">
+        <div class="kpi"><div class="l">「재고관리 프로그램」 검색지수</div><div class="v">11.1</div><div class="n">네이버 데이터랩 90일 환산 · 최근 30일 28.8 · 12월 32.2</div></div>
+        <div class="kpi"><div class="l">크몽 「재고 관리」 중간가</div><div class="v">10,500<small> 원</small></div><div class="n">표본 40건 · 5만 원 미만 30건</div></div>
+        <div class="kpi"><div class="l">리뷰 100건 넘는 서비스</div><div class="v">0<small> 개</small></div><div class="n">표본 40건 중 최대 67건</div></div>
+        <div class="kpi"><div class="l">크몽 맞춤 제작 시작가</div><div class="v">29만<small> 원</small></div><div class="n">관찰값 · 엑셀·시트 발주·재고 자동화 1단계</div></div>
+      </div>
     </div>
 
     <p class="lead-in">
-      위 숫자 중 검색지수와 크몽 값은 <b>2026-12-14에 수집한 관찰값</b>입니다(절대 검색량이 아니라 상대지수이고, 크몽의 공식 통계가 아닙니다).
-      크몽에서 「재고 관리」로 검색하면 <b>901건</b>이 잡혔고(06:41 수집, 같은 날 19:52 재확인 시 983건 — 그 사이 화면이 갱신됐습니다),      그중 표본 40건의 중간값이 <b>10,500원</b>이었습니다. 채널 규칙과 함수 제약은 <b>네이버·쿠팡·카페24·마이크로소프트·구글의 공개 도움말</b>에 근거했고, 링크를 글 끝에 모았습니다.
-      이 글에는 실행 결과를 지어낸 수치가 없습니다.
+      위 숫자 중 검색지수와 크몽 값은 2026-12-14에 수집한 <b>관찰값</b>입니다(절대 검색량이 아닌 상대지수, 크몽 공식 통계 아님).
+      크몽 「재고 관리」 검색은 901건(06:41)이었다가 같은 날 19:52 재확인 시 983건으로 바뀌었고, 표본 40건의 중간값이 10,500원이었습니다.
+      채널 규칙과 함수 제약은 네이버·쿠팡·카페24·마이크로소프트·구글 공개 도움말 근거이고, 링크를 글 끝에 모았습니다. 이 글에는 실행 결과를 지어낸 수치가 없습니다.
     </p>
 
-    <ul class="toc">
-      <li><a href="#block">① 1만 원대 양식으로 안 되는 지점 3곳</a></li>
-      <li><a href="#four">② 채널 3개를 한 표로 — 별칭표부터 알림까지 4단계</a></li>
-      <li><a href="#pick">③ 만 원 양식으로 충분한 때 vs 세팅이 필요한 때</a></li>
-      <li><a href="#alarm">④ 안전재고 알림 — 세 방법의 실제 차이</a></li>
-      <li><a href="#scope">⑤ 저희가 하는 것과 하지 않는 것</a></li>
-      <li><a href="#try">⑥ 오늘 10분 — 별칭표 10줄부터</a></li>
+    <ul class="toc chips">
+      <li><a href="#block">① 양식으로 안 되는 3곳</a></li>
+      <li><a href="#four">② 채널 3개 한 표 4단계</a></li>
+      <li><a href="#pick">③ 만 원 양식 vs 세팅</a></li>
+      <li><a href="#alarm">④ 안전재고 알림 3방법</a></li>
+      <li><a href="#scope">⑤ 하는 것·안 하는 것</a></li>
+      <li><a href="#try">⑥ 오늘 10분</a></li>
     </ul>
 
-    <div class="tip">
-      <b>결론 3줄</b>
-      <strong>1.</strong> 1만 원대 양식이 나쁜 게 아니라, <strong>그 양식은 내 창고만 알고 채널의 이름표를 모릅니다</strong>. 세 채널 모두 플랫폼이 발급한 키(옵션번호·옵션ID·상품 코드)로 움직입니다.
-      <strong>2.</strong> 해법은 비싼 프로그램이 아니라 <strong>내 코드(자체 SKU) 하나 + 별칭표 한 장</strong>입니다. 양식은 그대로 두고 옆에 붙입니다.
-      <strong>3.</strong> 안전재고는 <strong>보이게</strong> 하는 것과 <strong>알려주게</strong> 하는 것이 다른 일입니다. 알림이 필요하면 스크립트나 정기 실행이 들어갑니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 결론 3줄</div>
+      <div class="tip">
+        <b>결론 3줄</b>
+        <strong>1.</strong> 1만 원대 양식이 나쁜 게 아니라, <strong>그 양식은 내 창고만 알고 채널의 이름표를 모릅니다</strong>. 세 채널 모두 플랫폼이 발급한 키(옵션번호·옵션ID·상품 코드)로 움직입니다.<br>
+        <strong>2.</strong> 해법은 비싼 프로그램이 아니라 <strong>내 코드(자체 SKU) 하나 + 별칭표 한 장</strong>입니다. 양식은 그대로 두고 옆에 붙입니다.<br>
+        <strong>3.</strong> 안전재고는 <strong>보이게</strong> 하는 것과 <strong>알려주게</strong> 하는 것이 다른 일입니다. 알림이 필요하면 스크립트나 정기 실행이 들어갑니다.
+      </div>
     </div>
 
     <h2 id="block">① 1만 원대 양식으로 안 되는 지점 3곳</h2>
     <p>
-      "재고관리 프로그램"으로 검색해 상위에 뜨는 상품은 대부분 <b>엑셀로 만든 재고 대장</b>입니다.
-      2026-12-14에 공개 화면에서 확인한 상위 세 곳(리뷰 67·58·48건)은 모두 1만~1만 5천 원이었고,
-      세 곳 모두 본문에 <b>주문제작(커스터마이징)은 하지 않는다</b>고 적어 두었습니다.
-      즉 이 가격대에서 "우리 채널에 맞게 조금만 고쳐 주세요"는 애초에 받지 않는 요구입니다.
+      "재고관리 프로그램" 검색 상위 상품은 대부분 <b>엑셀 재고 대장</b>입니다.
+      2026-12-14 공개 화면의 상위 세 곳(리뷰 67·58·48건)은 모두 1만~1만 5천 원이었고, 세 곳 모두 주문제작(커스터마이징)은 하지 않는다고 적어 두었습니다.
     </p>
 
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>공개 표기</th><th>본문에 적힌 조건</th><th>실무에서 뜻하는 것</th></tr></thead>
-        <tbody>
-          <tr><td><b>1만 원 · 리뷰 67</b><br><span class="small">엑셀 재고관리프로그램</span></td><td>주문제작 안 함 · 상업적 이용 불가 · 안전재고 시각화 있음</td><td>여러 채널을 붙이려면 <b>내가 표를 고쳐야</b> 함</td></tr>
-          <tr><td><b>1만 원 · 리뷰 58</b><br><span class="small">엑셀 재고관리 2종</span></td><td>윈도우 엑셀만(맥·구글시트·한셀 불가) · <b>1 PC만</b> · 엑셀 2010 이하 불가</td><td>사무실 PC 한 대에서만 돌아감 · 직원과 같이 못 봄</td></tr>
-          <tr><td><b>1만 5천 원 · 리뷰 48</b><br><span class="small">필수기능만 담은 양식</span></td><td><b>셀 추가·컬럼 변경 불가</b>("바꾸면 고장") · 시트 암호 · 환불 불가</td><td>채널이 열을 하나 더 요구하면 <b>그 자리에서 막힘</b></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 상위 세 곳 — 1만 원대 양식의 조건</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:42%"><col style="width:34%"></colgroup>
+          <thead><tr><th>공개 표기</th><th>본문에 적힌 조건</th><th>실무에서 뜻하는 것</th></tr></thead>
+          <tbody>
+            <tr><td><b>1만 원 · 리뷰 67</b><br><span class="small">엑셀 재고관리프로그램</span></td><td>주문제작 안 함 · 상업적 이용 불가 · 안전재고 시각화 있음</td><td>여러 채널을 붙이려면 <b>내가 표를 고쳐야</b> 함</td></tr>
+            <tr><td><b>1만 원 · 리뷰 58</b><br><span class="small">엑셀 재고관리 2종</span></td><td>윈도우 엑셀만(맥·구글시트·한셀 불가) · <b>1 PC만</b> · 엑셀 2010 이하 불가</td><td>사무실 PC 한 대에서만 돌아감 · 직원과 같이 못 봄</td></tr>
+            <tr><td><b>1만 5천 원 · 리뷰 48</b><br><span class="small">필수기능만 담은 양식</span></td><td><b>셀 추가·컬럼 변경 불가</b>("바꾸면 고장") · 시트 암호 · 환불 불가</td><td>채널이 열을 하나 더 요구하면 <b>그 자리에서 막힘</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">관찰 2026-12-14 19:44~19:50 · 세 상품의 가격·리뷰 수·조건은 공개 페이지를 직접 열어 확인한 값입니다(관찰). 상품 이름은 빼고 조건만 적었습니다.</p>
     </div>
-    <p class="small">
-      세 상품의 가격·리뷰 수·조건은 2026-12-14 19:44~19:50에 공개 페이지를 직접 열어 확인한 값입니다(관찰). 상품 이름은 빼고 조건만 적었습니다.
-    </p>
 
     <h3>1. 이름표가 채널마다 다르다 — 상품명으로 붙이면 반드시 갈라진다</h3>
     <p>
-      세 채널의 도움말을 나란히 놓으면 규칙이 보입니다. <b>내가 정한 코드가 아니라 플랫폼이 발급한 키</b>로 상품이 구분됩니다.
+      세 채널의 도움말을 나란히 놓으면 규칙이 보입니다. 내가 정한 코드가 아니라 <b>플랫폼이 발급한 키</b>로 상품이 구분됩니다.
     </p>
 
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>채널</th><th>공식 문서에 적힌 키</th><th>실제로 걸리는 곳</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>스마트스토어</b></td>
-            <td>옵션번호</td>
-            <td>'옵션입력'에서 이전과 다른 옵션명·값을 넣으면 <b>옵션번호가 바뀔 수 있음</b>. 엑셀에서 옵션번호를 임의로 고치면 <b>"존재하지 않는 옵션번호"</b>로 업로드 실패. 일괄 수정은 1회 500개까지, <b>간편 옵션 상품은 일괄 수정 불가</b></td>
-          </tr>
-          <tr>
-            <td><b>쿠팡</b></td>
-            <td>옵션 ID(vendorItemId)</td>
-            <td>"가장 작은 상품 단위"이고 <b>상품 수정·반품에서 쓰는 단위</b>. 판매자상품코드(externalVendorSku)는 내가 임의로 넣는 별도 코드</td>
-          </tr>
-          <tr>
-            <td><b>카페24</b></td>
-            <td>상품 코드</td>
-            <td>"<b>자체 상품 코드가 아닌</b> 등록 시 자동 발급되는 고유 코드". 옵션 개수를 바꾸면 <b>품목 번호와 재고 수량이 초기화</b>. 재고관리 기능을 쓰는 중이면 엑셀 옵션 수정은 권장하지 않음</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 채널별 공식 키</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:15%"><col style="width:21%"><col style="width:64%"></colgroup>
+          <thead><tr><th>채널</th><th>공식 문서에 적힌 키</th><th>실제로 걸리는 곳</th></tr></thead>
+          <tbody>
+            <tr><td><b>스마트스토어</b></td><td>옵션번호</td><td>‘옵션입력’에서 이전과 다른 옵션명·값을 넣으면 <b>옵션번호가 바뀔 수 있음</b>. 엑셀에서 옵션번호를 임의로 고치면 <b>“존재하지 않는 옵션번호”</b>로 업로드 실패. 일괄 수정은 1회 500개까지, <b>간편 옵션 상품은 일괄 수정 불가</b></td></tr>
+            <tr><td><b>쿠팡</b></td><td>옵션 ID(vendorItemId)</td><td>"가장 작은 상품 단위"이고 <b>상품 수정·반품에서 쓰는 단위</b>. 판매자상품코드(externalVendorSku)는 내가 임의로 넣는 별도 코드</td></tr>
+            <tr><td><b>카페24</b></td><td>상품 코드</td><td>"<b>자체 상품 코드가 아닌</b> 등록 시 자동 발급되는 고유 코드". 옵션 개수를 바꾸면 <b>품목 번호와 재고 수량이 초기화</b>. 재고관리 기능을 쓰는 중이면 엑셀 옵션 수정은 권장하지 않음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">출처는 각 사의 공개 도움말·개발자 문서입니다(글 끝 링크 1~5). 값이 아니라 <b>규칙</b>이라 날짜가 지나도 크게 달라지지 않지만, 화면 구성은 개편될 수 있습니다.</p>
     </div>
-    <p class="small">
-      출처는 각 사의 공개 도움말·개발자 문서입니다(글 끝 링크 1~5). 값이 아니라 <b>규칙</b>이라 날짜가 지나도 크게 달라지지 않지만, 화면 구성은 개편될 수 있습니다.
-    </p>
-    <div class="note">
-      <b>읽는 법 (추정) — 셋 다 "내가 정한 코드"로 상품을 찾지 않습니다</b>
-      세 채널 모두 <strong>플랫폼이 발급한 키</strong>가 상품을 가르는 기준입니다. 쿠팡만 판매자상품코드를 따로 넣을 수 있지만,
-      그 값은 발주서 조회 같은 관리용이고 옵션을 찾는 단위는 여전히 옵션 ID입니다.
-      그래서 상품명으로 파일을 붙이면 이름이 조금만 달라져도 행이 갈라집니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 읽는 법 (추정) — 셋 다 "내가 정한 코드"로 상품을 찾지 않습니다</div>
+      <div class="note">
+        <b>읽는 법 (추정) — 셋 다 "내가 정한 코드"로 상품을 찾지 않습니다</b>
+        세 채널 모두 <strong>플랫폼이 발급한 키</strong>가 상품을 가르는 기준입니다. 쿠팡만 판매자상품코드를 따로 넣을 수 있지만,
+        그 값은 발주서 조회 같은 관리용이고 옵션을 찾는 단위는 여전히 옵션 ID입니다.
+        그래서 상품명으로 파일을 붙이면 이름이 조금만 달라져도 행이 갈라집니다.
+      </div>
     </div>
-    <p>
-      예를 들어 같은 상품이 스마트스토어에서는 <code>실리콘 식기건조매트 / 그레이 / 대형</code>,
-      쿠팡에서는 <code>식기건조매트(그레이,대형)</code>, 카페24에서는 <code>식기건조매트_그레이_L</code>로 들어옵니다.
-      사람 눈에는 같은 상품이지만 표에서는 세 줄입니다. 상품명으로 VLOOKUP을 걸면 <b>세 줄 중 두 줄이 #N/A</b>가 되고,
-      그 두 줄의 재고는 집계에서 조용히 빠집니다. 합계가 틀렸다는 경고는 어디에도 뜨지 않습니다.
-    </p>
-    <div class="warn">
-      <b>여기서 갈립니다 — "이름을 똑같이 맞추면 되지 않나요?"</b>
-      채널에 올릴 상품명은 검색 노출과 모음전 규정 때문에 <strong>채널별로 다르게 두는 것이 정상</strong>입니다.
-      이름을 하나로 통일하는 대신, <strong>표 안에서만 쓰는 내 코드(자체 SKU)</strong>를 따로 두는 쪽이 오래 갑니다.
-      채널이 이름을 바꿔도 내 코드는 그대로이기 때문입니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 같은 상품, 세 줄</div>
+      <div class="vgrid v3">
+        <div class="vcard"><span class="badge">스마트스토어</span><div class="vs"><code>실리콘 식기건조매트 / 그레이 / 대형</code></div></div>
+        <div class="vcard"><span class="badge">쿠팡</span><div class="vs"><code>식기건조매트(그레이,대형)</code></div></div>
+        <div class="vcard"><span class="badge">카페24</span><div class="vs"><code>식기건조매트_그레이_L</code></div></div>
+      </div>
+      <p class="cap">사람 눈에는 같은 상품이지만 표에서는 세 줄입니다. 상품명으로 VLOOKUP을 걸면 세 줄 중 두 줄이 #N/A가 되고, 그 두 줄의 재고는 집계에서 조용히 빠집니다. 합계가 틀렸다는 경고는 어디에도 뜨지 않습니다.</p>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 여기서 갈립니다 — '이름을 똑같이 맞추면 되지 않나요?'</div>
+      <div class="warn">
+        <b>여기서 갈립니다 — "이름을 똑같이 맞추면 되지 않나요?"</b>
+        채널에 올릴 상품명은 검색 노출과 모음전 규정 때문에 채널별로 다르게 두는 것이 정상입니다.
+        이름을 하나로 통일하는 대신, 표 안에서만 쓰는 내 코드(자체 SKU)를 따로 두는 쪽이 오래 갑니다. 채널이 이름을 바꿔도 내 코드는 그대로이기 때문입니다.
+      </div>
     </div>
 
     <h3>2. 취소·반품이 표에서 빠진다</h3>
     <p>
-      재고 수량은 네 항으로 정해집니다. <b>기초 + 입고 − 출고 + 반품입고 − 조정</b>.
-      만 원대 양식은 대개 앞 세 항(기초·입고·출고)만 적습니다.
-      그런데 쿠팡은 반품을 <b>옵션 ID 단위의 별도 사건</b>으로 다루고, 반품 회수·재입고는 <b>비용</b>입니다.
-      로켓그로스 기준으로 보관비는 입고 후 30일까지 무료(의류·신발·악세서리 45일), 반품 회수비는 월 20건까지 무료입니다.
-      넘으면 돈이 나갑니다.
+      재고 수량은 <b>기초 + 입고 − 출고 + 반품입고 − 조정</b>입니다. 만 원대 양식은 대개 앞 세 항(기초·입고·출고)만 적습니다.
+      쿠팡은 반품을 옵션 ID 단위의 별도 사건으로 다루고, 반품 회수·재입고는 비용입니다. 로켓그로스 보관비는 입고 후 30일 무료(의류·신발·악세서리 45일), 반품 회수비는 월 20건까지 무료이고 넘으면 돈이 나갑니다.
     </p>
     <p>
-      그래서 반품 수량이 표에 안 잡히면 두 가지가 동시에 틀립니다.
-      <b>재고는 실제보다 많게</b> 보이고(반품이 창고에 쌓였는데 팔린 상태로 남음),
-      <b>비용은 실제보다 적게</b> 보입니다(회수·재입고 건수가 안 세어짐).
+      반품 수량이 표에 안 잡히면 재고는 실제보다 많게(반품이 창고에 쌓였는데 팔린 상태로 남음), 비용은 실제보다 적게(회수·재입고 건수가 안 세어짐) 보입니다.
     </p>
-    <div class="note">
-      <b>관찰 — 반품 반영은 유료 칸인 경우가 많습니다</b>
-      쿠팡 전용으로 2만 원에 파는 자동화 시트도 기본 단계에는 재고 파악·발주서 생성만 있고,
-      <strong>반품 추적은 상위 단계(2만 6천 원)</strong>에 넣어 두었습니다.
-      반품을 표에 남기는 일이 그만큼 손이 가는 작업이라는 뜻입니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 관찰 — 반품 반영은 유료 칸인 경우가 많습니다</div>
+      <div class="note">
+        <b>관찰 — 반품 반영은 유료 칸인 경우가 많습니다</b>
+        쿠팡 전용으로 2만 원에 파는 자동화 시트도 기본 단계에는 재고 파악·발주서 생성만 있고,
+        <strong>반품 추적은 상위 단계(2만 6천 원)</strong>에 넣어 두었습니다. 반품을 표에 남기는 일이 그만큼 손이 가는 작업이라는 뜻입니다.
+      </div>
     </div>
 
     <h3>3. 안전재고는 보이지만, 알려주지는 않는다</h3>
     <p>
-      상위 세 상품 모두 <b>재고 현황을 차트·대시보드로 보여 주고</b>, 그중에는 <b>안전재고를 세팅</b>하는 칸을 둔 상품도 있습니다.
-      기능이 없는 게 아닙니다. 다만 그건 <b>파일을 열었을 때 보이는 화면</b>입니다. 아침에 파일을 열지 않으면 아무도 모릅니다.
-      실제 구매 리뷰에도 "혹시 재고 이월되는 항목이 있는지 확인이 될까요"처럼 <b>산 뒤에 물어보는</b> 문장이 남아 있습니다.
+      상위 세 상품 모두 재고 현황을 차트·대시보드로 보여 주고, 안전재고를 세팅하는 칸을 둔 상품도 있습니다.
+      다만 그건 <b>파일을 열었을 때 보이는 화면</b>입니다. 아침에 열지 않으면 아무도 모릅니다.
+      실제 구매 리뷰에도 "혹시 재고 이월되는 항목이 있는지 확인이 될까요"처럼 산 뒤에 묻는 문장이 남아 있습니다.
     </p>
     <p>
-      <b>보이게 하는 일</b>과 <b>먼저 알려 주는 일</b>은 다른 공정입니다. 알림은 파일 밖에서 도는 것이 필요하고,
-      그때 쓰는 것이 구글시트의 시간 기반 트리거와 메일 발송입니다. 다만 공짜인 대신 제약이 분명합니다.
+      <b>보이게 하는 일</b>과 <b>먼저 알려 주는 일</b>은 다른 공정입니다. 알림은 파일 밖에서 돌아야 하고, 그때 쓰는 것이 구글시트 시간 기반 트리거와 메일 발송입니다. 공짜인 대신 제약이 분명합니다.
     </p>
-    <ul>
-      <li>트리거 시각은 <b>정확하지 않습니다.</b> 공식 문서도 "오전 9시에 반복되는 트리거를 만들면 오전 9시에서 오전 10시 사이의 시간을 선택"한다고 적습니다.</li>
-      <li>한 번 실행에 <b>6분</b>, 트리거 합계 <b>하루 90분</b>(개인 계정), 메일은 <b>하루 100명</b>까지입니다.</li>
-      <li>트리거는 <b>만든 사람의 계정으로</b> 실행됩니다. 담당자가 바뀌면 그 사람 계정으로 옮겨야 계속 돕니다.</li>
-    </ul>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 구글시트 트리거·메일의 제약</div>
+      <ul>
+        <li><b>트리거 시각은 정확하지 않습니다.</b> 공식 문서도 "오전 9시에 반복되는 트리거를 만들면 오전 9시에서 오전 10시 사이의 시간을 선택"한다고 적습니다.</li>
+        <li>한 번 실행에 <b>6분</b>, 트리거 합계 <b>하루 90분</b>(개인 계정), 메일은 <b>하루 100명</b>까지입니다.</li>
+        <li>트리거는 <b>만든 사람의 계정으로</b> 실행됩니다. 담당자가 바뀌면 그 사람 계정으로 옮겨야 계속 돕니다.</li>
+      </ul>
+    </div>
 
     <h2 id="four">② 채널 3개를 한 표로 — 별칭표부터 알림까지 4단계</h2>
     <p>
       준비물은 새 프로그램이 아니라 <b>시트 한 장과 30분</b>입니다. 엑셀이든 구글시트든 같은 순서로 됩니다.
     </p>
-    <ol class="flow">
-      <li><b>자체 SKU 규칙을 정하고 별칭표를 만든다</b> 상품마다 평생 안 바뀔 코드를 하나 정합니다(예: <code>식건-그대-01</code>). 그 옆에 채널별 이름과 채널이 발급한 코드를 적습니다. 이 표가 이후 모든 계산의 기준입니다.</li>
-      <li><b>채널 파일을 별칭표로 번역한다</b> 채널에서 내려받은 파일의 상품명·옵션명을 그대로 쓰지 않고, 별칭표를 거쳐 <b>자체 SKU로 바꿔</b> 한 표에 쌓습니다. 못 찾은 줄은 0이 아니라 <b>"확인필요"</b>로 남깁니다.</li>
-      <li><b>재고를 계산하고 안전재고를 색으로 표시한다</b> 기초·입고·출고·반품·조정을 더해 현재고를 내고, 안전재고 밑으로 내려간 행만 조건부 서식으로 칠합니다.</li>
-      <li><b>부족한 상품만 매일 메일로 받는다</b> 시트에서 하루 한 번 돌려, 안전재고 미만인 행만 골라 메일로 보냅니다. 컴퓨터를 켜 두기 어렵다면 정기 실행을 맡기는 쪽이 낫습니다.</li>
-    </ol>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 채널 3개를 한 표로 — 4단계</div>
+      <ol class="flow">
+        <li><b>자체 SKU 규칙을 정하고 별칭표를 만든다</b> 상품마다 평생 안 바뀔 코드를 하나 정합니다(예: <code>식건-그대-01</code>). 그 옆에 채널별 이름과 채널이 발급한 코드를 적습니다. 이 표가 이후 모든 계산의 기준입니다.</li>
+        <li><b>채널 파일을 별칭표로 번역한다</b> 채널에서 내려받은 파일의 상품명·옵션명을 그대로 쓰지 않고, 별칭표를 거쳐 자체 SKU로 바꿔 한 표에 쌓습니다. 못 찾은 줄은 0이 아니라 "확인필요"로 남깁니다.</li>
+        <li><b>재고를 계산하고 안전재고를 색으로 표시한다</b> 기초·입고·출고·반품·조정을 더해 현재고를 내고, 안전재고 밑으로 내려간 행만 조건부 서식으로 칠합니다.</li>
+        <li><b>부족한 상품만 매일 메일로 받는다</b> 시트에서 하루 한 번 돌려, 안전재고 미만인 행만 골라 메일로 보냅니다. 컴퓨터를 켜 두기 어렵다면 정기 실행을 맡기는 쪽이 낫습니다.</li>
+      </ol>
+    </div>
 
     <h3>1단계 — 별칭표 (10줄이면 시작됩니다)</h3>
     <p>
-      형식은 세 칸이면 충분합니다. <b>자체 SKU · 채널별 이름 · 채널 코드</b>.
-      채널 코드는 비어 있어도 됩니다. 비어 있는 칸이 곧 "아직 확인 안 한 것" 목록이 됩니다.
+      형식은 세 칸이면 충분합니다 — <b>자체 SKU · 채널별 이름 · 채널 코드</b>. 채널 코드는 비어 있어도 됩니다. 비어 있는 칸이 곧 "아직 확인 안 한 것" 목록이 됩니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>자체 SKU</th><th>채널 · 이름</th><th>채널 코드</th></tr></thead>
-        <tbody>
-          <tr><td>식건-그대-01</td><td>스마트스토어 · 실리콘 식기건조매트 그레이/대형</td><td>옵션번호 (예: 1000…) </td></tr>
-          <tr><td>식건-그대-01</td><td>쿠팡 · 식기건조매트(그레이,대형)</td><td>옵션 ID (예: 9000…) </td></tr>
-          <tr><td>식건-그대-01</td><td>카페24 · 식기건조매트_그레이_L</td><td>상품 코드 (예: P000…) </td></tr>
-          <tr><td>식건-블소-02</td><td>스마트스토어 · 실리콘 식기건조매트 블랙/소형</td><td>옵션번호</td></tr>
-          <tr><td>식건-블소-02</td><td>쿠팡 · 식기건조매트(블랙,소형)</td><td>옵션 ID</td></tr>
-          <tr><td>수세-1P-03</td><td>스마트스토어 · 수세미 1P 3개입</td><td>옵션번호</td></tr>
-          <tr><td>수세-1P-03</td><td>카페24 · 수세미_1P_3ea</td><td>상품 코드</td></tr>
-          <tr><td>수세-세트-04</td><td>쿠팡 · 수세미 세트(3개입×2)</td><td>옵션 ID</td></tr>
-          <tr><td>수세-세트-04</td><td>스마트스토어 · 수세미 3개입 2세트</td><td>옵션번호</td></tr>
-          <tr><td>수세-세트-04</td><td>카페24 · 수세미_세트_3x2</td><td>상품 코드</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 별칭표 예시</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:48%"><col style="width:32%"></colgroup>
+          <thead><tr><th>자체 SKU</th><th>채널 · 이름</th><th>채널 코드</th></tr></thead>
+          <tbody>
+            <tr><td>식건-그대-01</td><td>스마트스토어 · 실리콘 식기건조매트 그레이/대형</td><td>옵션번호 (예: 1000…)</td></tr>
+            <tr><td>식건-그대-01</td><td>쿠팡 · 식기건조매트(그레이,대형)</td><td>옵션 ID (예: 9000…)</td></tr>
+            <tr><td>식건-그대-01</td><td>카페24 · 식기건조매트_그레이_L</td><td>상품 코드 (예: P000…)</td></tr>
+            <tr><td>식건-블소-02</td><td>스마트스토어 · 실리콘 식기건조매트 블랙/소형</td><td>옵션번호</td></tr>
+            <tr><td>식건-블소-02</td><td>쿠팡 · 식기건조매트(블랙,소형)</td><td>옵션 ID</td></tr>
+            <tr><td>수세-1P-03</td><td>스마트스토어 · 수세미 1P 3개입</td><td>옵션번호</td></tr>
+            <tr><td>수세-1P-03</td><td>카페24 · 수세미_1P_3ea</td><td>상품 코드</td></tr>
+            <tr><td>수세-세트-04</td><td>쿠팡 · 수세미 세트(3개입×2)</td><td>옵션 ID</td></tr>
+            <tr><td>수세-세트-04</td><td>스마트스토어 · 수세미 3개입 2세트</td><td>옵션번호</td></tr>
+            <tr><td>수세-세트-04</td><td>카페24 · 수세미_세트_3x2</td><td>상품 코드</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">위 이름과 코드는 형식을 보여 주기 위한 예시입니다. 실제 값은 각 채널 관리자에서 내려받은 파일에 있는 것을 그대로 옮겨 적으세요. 같은 상품의 코드가 채널마다 다른 것이 정상이고, 그래서 자체 SKU가 필요합니다. 보기 좋으라고 표에서는 채널과 이름을 한 칸에 합쳤지만, 실제 시트에서는 채널 칸과 이름 칸을 나눠 두세요. 다음 단계의 키를 만들 때 채널명이 따로 필요합니다.</p>
     </div>
-    <p class="small">
-      위 이름과 코드는 <b>형식을 보여 주기 위한 예시</b>입니다. 실제 값은 각 채널 관리자에서 내려받은 파일에 있는 것을 그대로 옮겨 적으세요.
-      같은 상품의 코드가 채널마다 다른 것이 정상이고, 그래서 자체 SKU가 필요합니다.
-      보기 좋으라고 표에서는 <b>채널과 이름을 한 칸에 합쳤지만</b>, 실제 시트에서는 <b>채널 칸과 이름 칸을 나눠</b> 두세요. 다음 단계의 키를 만들 때 채널명이 따로 필요합니다.
-    </p>
 
     <h3>2단계 — 채널 파일을 자체 SKU로 번역하기</h3>
     <p>
-      별칭표에 <b>키 열</b>을 하나 더 만듭니다. <code>자체SKU &amp; "|" &amp; 채널명</code> 형태의 글자입니다.
-      이렇게 하면 어느 채널 파일이든 "이 줄은 어느 상품인가"를 글자 하나로 찾을 수 있습니다.
+      별칭표에 <b>키 열</b>을 하나 더 만듭니다. <code>자체SKU &amp; "|" &amp; 채널명</code> 형태의 글자입니다. 이렇게 하면 어느 채널 파일이든 "이 줄은 어느 상품인가"를 글자 하나로 찾을 수 있습니다.
     </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 복사용 코드 — 별칭표 키 · XLOOKUP · INDEX/MATCH</div>
 <pre><code>[별칭표 시트]  A=자체 SKU   B=채널   C=채널 이름   D=채널 코드   E=키(수식)
 별칭표!E2 = $A2 &amp; "|" &amp; $B2          ← 키 (예: 식건-그대-01|쿠팡)
 
@@ -375,31 +508,43 @@ pre{white-space:pre-wrap;word-break:break-word}
 
 [엑셀 2016·2019 — XLOOKUP 없음]
 재고표!B2 = IFERROR(INDEX(별칭!$D:$D, MATCH($A2 &amp; "|" &amp; B$1, 별칭!$E:$E, 0)), "확인필요")</code></pre>
-    <div class="note">
-      <b>가장 중요한 건 마지막 인자입니다</b>
-      못 찾았을 때 <strong>0</strong>이 들어가면 재고가 0으로 보이고, 그 상품은 자동으로 '부족'이 됩니다.
-      반대로 <strong>"확인필요"</strong>로 남기면 매일 눈에 띄는 할 일 목록이 됩니다.
-      자동화에서 제일 위험한 건 틀린 값이 아니라 <strong>틀린 값이 정상처럼 보이는 것</strong>입니다.
     </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 가장 중요한 건 마지막 인자입니다</div>
+      <div class="note">
+        <b>가장 중요한 건 마지막 인자입니다</b>
+        못 찾았을 때 <strong>0</strong>이 들어가면 재고가 0으로 보이고, 그 상품은 자동으로 '부족'이 됩니다.
+        반대로 <strong>"확인필요"</strong>로 남기면 매일 눈에 띄는 할 일 목록이 됩니다.
+        자동화에서 제일 위험한 건 틀린 값이 아니라 <strong>틀린 값이 정상처럼 보이는 것</strong>입니다.
+      </div>
+    </div>
+
     <p>
-      구글시트를 쓴다면 <code>QUERY</code>로 합칠 수 있습니다. 다만 한 열에 숫자와 글자가 섞이면
-      공식 문서 기준으로 <b>소수 유형은 null로 간주</b>됩니다. 재고 열에 <code>품절</code>·<code>-</code>·<code>미정</code>이 섞여 있으면
-      그 줄이 결과에서 조용히 빠질 수 있으니, 재고 열은 <b>숫자만</b> 두고 상태는 옆 열로 빼세요.
+      구글시트에서는 <code>QUERY</code>로 합칠 수 있습니다. 다만 한 열에 숫자와 글자가 섞이면 공식 문서 기준으로 소수 유형은 null로 간주됩니다.
+      재고 열에 <code>품절</code>·<code>-</code>·<code>미정</code>이 섞이면 그 줄이 조용히 빠질 수 있으니 <b>재고 열은 숫자만 두고 상태는 옆 열로 빼세요</b>.
     </p>
 
     <h3>3단계 — 재고 계산과 안전재고 색</h3>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 복사용 코드 — 현재고 · 부족량 · 조건부 서식</div>
 <pre><code>[현재고]  =IFERROR(기초 + 입고 - 출고 + 반품 - 조정, "")
 [부족량]  =MAX(0, $E2 - $D2)          ← D=현재고, E=안전재고
 [조건부 서식] 홈 → 조건부 서식 → 새 규칙 → "수식을 사용하여 서식을 지정할 셀 결정"
               =AND($D2&lt;&gt;"", $D2&lt;=$E2)   → 글자 빨강 + 배경 연노랑
               적용 범위: $D$2:$D$2000</code></pre>
+    </div>
+
     <p>
-      조건부 서식의 수식은 <b>TRUE나 FALSE를 돌려줘야</b> 하고, 오류를 내는 수식이 들어 있는 셀에는 서식이 적용되지 않습니다.
-      그래서 위 계산식에 <code>IFERROR</code>를 먼저 감쌌습니다. 마이크로소프트 도움말도 재고 표에서 "10개 미만인 제품을 노란색으로 강조"하는
-      예를 같은 방식으로 설명합니다.
+      조건부 서식 수식은 TRUE·FALSE를 돌려줘야 하고, 오류를 내는 수식이 있는 셀에는 서식이 적용되지 않습니다. 그래서 계산식에 <code>IFERROR</code>를 먼저 감쌌습니다.
+      마이크로소프트 도움말의 "10개 미만인 제품을 노란색으로 강조" 예도 같은 방식입니다.
     </p>
 
     <h3>4단계 — 부족한 상품만 매일 메일로</h3>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 복사용 코드 — Apps Script dailyLowStock()</div>
 <pre><code>function dailyLowStock() {
   const sh = SpreadsheetApp.getActive().getSheetByName('재고');
   const rows = sh.getDataRange().getValues();
@@ -408,128 +553,162 @@ pre{white-space:pre-wrap;word-break:break-word}
   const body = low.map(r =&gt; `${r[0]} · 현재고 ${r[3]} / 안전재고 ${r[4]}`).join('\n');
   MailApp.sendEmail('내주소@example.com', `재고 부족 ${low.length}건`, body);
 }</code></pre>
+    </div>
+
     <p>
-      트리거는 <b>트리거 → 트리거 추가 → 시간 기반 → 일일 타이머</b>로 겁니다.
-      아침 8시로 걸어도 실제 실행은 <b>8시에서 9시 사이</b>가 될 수 있습니다.
-      "8시 정각에 문자"가 꼭 필요하다면 이 방식으로는 안 되고, 정기 실행을 따로 맡겨야 합니다.
+      트리거는 트리거 → 트리거 추가 → 시간 기반 → 일일 타이머로 겁니다. 아침 8시로 걸어도 실제 실행은 <b>8시에서 9시 사이</b>일 수 있습니다. "8시 정각에 문자"가 꼭 필요하면 정기 실행을 따로 맡겨야 합니다.
     </p>
 
     <h2 id="pick">③ 만 원 양식으로 충분한 때 vs 세팅이 필요한 때</h2>
-    <div class="cmp">
-      <div class="c">
-        <div class="h">A. 만 원 양식 그대로 <span class="tag">그냥 씀</span></div>
-        <div class="p"><b>0원</b> · 사면 끝</div>
-        <dl>
-          <dt>맞는 때</dt><dd>창고 한 곳, 채널 1~2, 하루 주문 수십 건</dd>
-          <dt>얻는 것</dt><dd>입출고 기록, 현재고, 안전재고 화면</dd>
-          <dt>막히는 때</dt><dd>채널 3개, 반품, 위탁·3PL, 맥·구글시트</dd>
-        </dl>
-      </div>
-      <div class="c">
-        <div class="h">B. 양식 + 별칭표 <span class="tag">반자동</span></div>
-        <div class="p"><b>0원</b> · 내 시간 30분</div>
-        <dl>
-          <dt>맞는 때</dt><dd>채널 2~3, 파일 형식이 매달 같음</dd>
-          <dt>얻는 것</dt><dd>한 표에서 보는 채널별 재고, 부족 목록</dd>
-          <dt>막히는 때</dt><dd>채널이 열을 바꾸면 내가 고쳐야 함</dd>
-        </dl>
-      </div>
-      <div class="c">
-        <div class="h">C. 세팅 맡기기 <span class="tag">자동 실행</span></div>
-        <div class="p"><b>49,000원~</b> · 납기 3일</div>
-        <dl>
-          <dt>맞는 때</dt><dd>채널 2곳+정산서, 매일 아침 알림, 직원과 공유</dd>
-          <dt>얻는 것</dt><dd>취합·대조 결과표, 정해진 시각 실행과 실패 알림</dd>
-          <dt>막히는 때</dt><dd>실시간 동기화 아님, 하드웨어 연동 없음</dd>
-        </dl>
-      </div>
-    </div>
-    <p class="small">A로 충분한 사람에게 C를 권하지 않습니다. 반대로 채널이 3개인데 A로 버티면 매달 말에 반나절이 사라집니다.</p>
 
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>지금 상황</th><th>고를 것</th><th>이유</th></tr></thead>
-        <tbody>
-          <tr><td>채널 1곳, 재고 50개 이하</td><td><b>A</b></td><td>합칠 것이 없습니다. 양식 하나로 끝납니다</td></tr>
-          <tr><td>채널 2~3곳, 반품 거의 없음</td><td><b>B</b></td><td>별칭표 한 장이면 한 표에서 보입니다</td></tr>
-          <tr><td>채널 3곳 + 반품·취소가 잦음</td><td><b>C</b>(또는 B+C)</td><td>반품을 4번째 항으로 넣는 규칙과 검증이 필요합니다</td></tr>
-          <tr><td>직원 2명 이상이 같은 표를 봄</td><td><b>B 또는 C</b></td><td>로컬 엑셀 1 PC 양식은 같이 못 봅니다</td></tr>
-          <tr><td>위탁·3PL에 맡기고 입고량을 정해야 함</td><td><b>C</b></td><td>보관 기간·회수 비용이 걸려 계산 주기가 필요합니다</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> A·B·C 세 갈래</div>
+      <div class="cmp">
+        <div class="c">
+          <div class="h">A. 만 원 양식 그대로 <span class="tag">그냥 씀</span></div>
+          <div class="p"><b>0원</b> · 사면 끝</div>
+          <dl>
+            <dt>맞는 때</dt><dd>창고 한 곳, 채널 1~2, 하루 주문 수십 건</dd>
+            <dt>얻는 것</dt><dd>입출고 기록, 현재고, 안전재고 화면</dd>
+            <dt>막히는 때</dt><dd>채널 3개, 반품, 위탁·3PL, 맥·구글시트</dd>
+          </dl>
+        </div>
+        <div class="c">
+          <div class="h">B. 양식 + 별칭표 <span class="tag">반자동</span></div>
+          <div class="p"><b>0원</b> · 내 시간 30분</div>
+          <dl>
+            <dt>맞는 때</dt><dd>채널 2~3, 파일 형식이 매달 같음</dd>
+            <dt>얻는 것</dt><dd>한 표에서 보는 채널별 재고, 부족 목록</dd>
+            <dt>막히는 때</dt><dd>채널이 열을 바꾸면 내가 고쳐야 함</dd>
+          </dl>
+        </div>
+        <div class="c">
+          <div class="h">C. 세팅 맡기기 <span class="tag">자동 실행</span></div>
+          <div class="p"><b>49,000원~</b> · 납기 3일</div>
+          <dl>
+            <dt>맞는 때</dt><dd>채널 2곳+정산서, 매일 아침 알림, 직원과 공유</dd>
+            <dt>얻는 것</dt><dd>취합·대조 결과표, 정해진 시각 실행과 실패 알림</dd>
+            <dt>막히는 때</dt><dd>실시간 동기화 아님, 하드웨어 연동 없음</dd>
+          </dl>
+        </div>
+      </div>
+      <p class="cap">A로 충분한 사람에게 C를 권하지 않습니다. 반대로 채널이 3개인데 A로 버티면 매달 말에 반나절이 사라집니다.</p>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 지금 상황 → 고를 것</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:34%"><col style="width:20%"><col style="width:46%"></colgroup>
+          <thead><tr><th>지금 상황</th><th>고를 것</th><th>이유</th></tr></thead>
+          <tbody>
+            <tr><td>채널 1곳, 재고 50개 이하</td><td><b>A</b></td><td>합칠 것이 없습니다. 양식 하나로 끝납니다</td></tr>
+            <tr><td>채널 2~3곳, 반품 거의 없음</td><td><b>B</b></td><td>별칭표 한 장이면 한 표에서 보입니다</td></tr>
+            <tr><td>채널 3곳 + 반품·취소가 잦음</td><td><b>C</b> (또는 B+C)</td><td>반품을 4번째 항으로 넣는 규칙과 검증이 필요합니다</td></tr>
+            <tr><td>직원 2명 이상이 같은 표를 봄</td><td><b>B 또는 C</b></td><td>로컬 엑셀 1 PC 양식은 같이 못 봅니다</td></tr>
+            <tr><td>위탁·3PL에 맡기고 입고량을 정해야 함</td><td><b>C</b></td><td>보관 기간·회수 비용이 걸려 계산 주기가 필요합니다</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <h2 id="alarm">④ 안전재고 알림 — 세 방법의 실제 차이</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>방법</th><th>준비</th><th>한계</th></tr></thead>
-        <tbody>
-          <tr><td><b>엑셀 조건부 서식</b><br><span class="small">파일 안에서 색으로</span></td><td>없음(이미 쓰는 엑셀)</td><td><b>파일을 열어야</b> 보입니다. 아무도 안 알려 줍니다</td></tr>
-          <tr><td><b>구글시트 + Apps Script</b><br><span class="small">매일 메일 1통</span></td><td>구글 계정, 시트 1개, 권한 승인 1회</td><td>시각이 ±1시간 흔들림 · 1회 6분·하루 90분 한도 · <b>만든 계정에 묶임</b></td></tr>
-          <tr><td><b>정기 실행 맡기기</b><br><span class="small">정해진 시각 + 실패 알림</span></td><td>결과표 양식 합의</td><td>규칙이 바뀌면 수정 필요 · <b>문자·카톡은 범위 밖</b>(별도 발송 서비스)</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 안전재고 알림 세 방법</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:28%"><col style="width:48%"></colgroup>
+          <thead><tr><th>방법</th><th>준비</th><th>한계</th></tr></thead>
+          <tbody>
+            <tr><td><b>엑셀 조건부 서식</b><br><span class="small">파일 안에서 색으로</span></td><td>없음(이미 쓰는 엑셀)</td><td><b>파일을 열어야</b> 보입니다. 아무도 안 알려 줍니다</td></tr>
+            <tr><td><b>구글시트 + Apps Script</b><br><span class="small">매일 메일 1통</span></td><td>구글 계정, 시트 1개, 권한 승인 1회</td><td>시각이 ±1시간 흔들림 · 1회 6분·하루 90분 한도 · <b>만든 계정에 묶임</b></td></tr>
+            <tr><td><b>정기 실행 맡기기</b><br><span class="small">정해진 시각 + 실패 알림</span></td><td>결과표 양식 합의</td><td>규칙이 바뀌면 수정 필요 · <b>문자·카톡은 범위 밖</b> (별도 발송 서비스)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
+
     <p>
-      참고로 크몽 상단의 쿠팡 전용 자동화 시트는 <b>계정 연동(API)도 가능하지만 계정 정지 위험 때문에 엑셀을 내려받아 가공하는 방식을 쓴다</b>고
-      판매자가 직접 적어 두었습니다. 실시간 연동이 늘 안전한 선택지는 아니라는 뜻이고, 저희도 그 방식(채널 API 상시 연동)은 하지 않습니다.
+      크몽 상단의 쿠팡 전용 자동화 시트는 계정 연동(API)도 가능하지만 <b>계정 정지 위험 때문에 엑셀을 내려받아 가공한다</b>고 판매자가 직접 적어 두었습니다.
+      실시간 연동이 늘 안전한 선택지는 아니고, 저희도 채널 API 상시 연동은 하지 않습니다.
     </p>
 
     <h2 id="scope">⑤ 저희가 하는 것과 하지 않는 것</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>내용</th></tr></thead>
-        <tbody>
-          <tr><td><b>합니다</b></td><td>채널 2곳의 주문·정산 파일을 한 표로 취합·대조, 별칭표 설계, 안전재고 규칙과 부족 목록 세팅, 정해진 시각 실행과 실패 알림</td></tr>
-          <tr><td><b>하지 않습니다</b></td><td><b>실시간 WMS</b>(창고 관리 시스템) 구축 · <b>바코드 스캐너·라벨 프린터 등 하드웨어 연동</b> · 채널 API 상시 연동 · 재고 수량 자체의 관리 대행 · 문자·카카오톡 자동 발송</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 합니다 / 하지 않습니다</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:18%"><col style="width:82%"></colgroup>
+          <thead><tr><th>구분</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td><b>합니다</b></td><td>채널 2곳의 주문·정산 파일을 한 표로 취합·대조, 별칭표 설계, 안전재고 규칙과 부족 목록 세팅, 정해진 시각 실행과 실패 알림</td></tr>
+            <tr><td><b>하지 않습니다</b></td><td><b>실시간 WMS</b>(창고 관리 시스템) 구축 · <b>바코드 스캐너·라벨 프린터 등 하드웨어 연동</b> · 채널 API 상시 연동 · 재고 수량 자체의 관리 대행 · 문자·카카오톡 자동 발송</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
+
     <p>
       재고 수량의 정본은 고객사에 남습니다. 저희가 만드는 것은 <b>표와 알림</b>이고, 수량을 대신 세어 드리는 서비스가 아닙니다.
-      이 선을 먼저 말씀드리는 이유는, "프로그램을 사면 재고가 알아서 맞는다"고 기대하고 시작하면 반드시 어긋나기 때문입니다.
+      "프로그램을 사면 재고가 알아서 맞는다"고 기대하고 시작하면 반드시 어긋나기 때문입니다.
     </p>
 
     <h2 id="try">⑥ 오늘 10분 — 별칭표 10줄부터</h2>
     <p>결제 없이 오늘 확인할 수 있는 것부터.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>시간</th><th>할 일</th><th>어디서</th></tr></thead>
-        <tbody>
-          <tr><td>5분</td><td>자체 SKU 규칙 한 줄 정하고, 가장 많이 파는 상품 3개를 <b>별칭표 10줄</b>로 적어 보기</td><td>내 엑셀·시트</td></tr>
-          <tr><td>5분</td><td>주문·정산 표를 <b>브라우저에서</b> 돌려 결과 화면 보기(파일이 서버로 가지 않음)</td><td><a href="/try.html#orders" data-goatcounter-click="guide-inventory/try-orders" data-goatcounter-title="본문 — 내 주문 파일로 무료 체험">무료 체험 · 주문·정산 대조</a></td></tr>
-          <tr><td>10분</td><td>재고·정산이 어긋나는 줄이 있다면 <b>앞 10줄만</b> 보내 안 맞는 줄 받아 보기(무료·1인 1회·영업일 하루)</td><td><a href="/#free10" data-goatcounter-click="guide-inventory/free10-mid" data-goatcounter-title="본문 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a></td></tr>
-          <tr><td>3분</td><td>월말 점검 항목 인쇄해서 책상에 붙이기</td><td><a href="/checklist.html" data-goatcounter-click="guide-inventory/checklist" data-goatcounter-title="본문 — 무료 6항목 체크리스트">무료 체크리스트</a></td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 오늘 할 일 (5분·5분·10분·3분)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:8%"><col style="width:56%"><col style="width:36%"></colgroup>
+          <thead><tr><th>시간</th><th>할 일</th><th>어디서</th></tr></thead>
+          <tbody>
+            <tr><td>5분</td><td>자체 SKU 규칙 한 줄 정하고, 가장 많이 파는 상품 3개를 <b>별칭표 10줄</b>로 적어 보기</td><td>내 엑셀·시트</td></tr>
+            <tr><td>5분</td><td>주문·정산 표를 <b>브라우저에서</b> 돌려 결과 화면 보기(파일이 서버로 가지 않음)</td><td><a href="/try.html#orders" data-goatcounter-click="guide-inventory/try-orders" data-goatcounter-title="본문 — 내 주문 파일로 무료 체험">무료 체험 · 주문·정산 대조</a></td></tr>
+            <tr><td>10분</td><td>재고·정산이 어긋나는 줄이 있다면 <b>앞 10줄만</b> 보내 안 맞는 줄 받아 보기(무료·1인 1회·영업일 하루)</td><td><a href="/#free10" data-goatcounter-click="guide-inventory/free10-mid" data-goatcounter-title="본문 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a></td></tr>
+            <tr><td>3분</td><td>월말 점검 항목 인쇄해서 책상에 붙이기</td><td><a href="/checklist.html" data-goatcounter-click="guide-inventory/checklist" data-goatcounter-title="본문 — 무료 6항목 체크리스트">무료 체크리스트</a></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <h3>이미 다른 글에서 더 깊게 다룬 것</h3>
-    <ul>
-      <li>안전재고·재주문점 계산식과 10줄 재고현황 표 — <a href="/guides/inventory-excel.html" data-goatcounter-click="guide-inventory/inventory-excel" data-goatcounter-title="내부 — 재고 관리 엑셀 기준 3개">재고 관리 엑셀, 처음 만들 때 기준 3개</a></li>
-      <li>주문·정산 파일을 합칠 때 틀리는 3가지 — <a href="/guides/excel-settlement.html" data-goatcounter-click="guide-inventory/excel-settlement" data-goatcounter-title="내부 — 주문·정산 엑셀 합치기">주문·정산 엑셀 합치기</a></li>
-      <li>컴퓨터를 꺼 둬도 매일 아침 표가 메일로 오게 하기 — <a href="/guides/apps-script-trigger.html" data-goatcounter-click="guide-inventory/apps-script" data-goatcounter-title="내부 — 구글시트 자동 실행 세팅">구글시트 자동 실행 세팅</a></li>
-      <li>매크로 파일이 막히거나 깨질 때의 대안 — <a href="/guides/no-macro-excel-automation.html" data-goatcounter-click="guide-inventory/no-macro" data-goatcounter-title="내부 — 엑셀 매크로 없이 반복표 자동화">매크로 없이 반복표 자동화</a></li>
-    </ul>
 
-    <div class="rgrid" style="margin-bottom:18px">
-      <a class="rcard" href="/try.html#orders" data-goatcounter-click="guide-inventory/rcard-try" data-goatcounter-title="무료 체험 — 주문·정산 대조"><div class="k">무료 체험</div><div class="t">브라우저에서 주문·정산 표 돌려 보기</div></a>
-      <a class="rcard" href="/#free10" data-goatcounter-click="guide-inventory/rcard-free10" data-goatcounter-title="앞 10줄 무료 대조"><div class="k">무료 10줄</div><div class="t">내 재고·정산 파일 10줄로 결과표 1쪽</div></a>
-      <a class="rcard" href="/guides/" data-goatcounter-click="guide-inventory/rcard-guides" data-goatcounter-title="실전 가이드 목록"><div class="k">가이드</div><div class="t">실전 가이드 57편 한 번에 보기</div></a>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 더 깊게 다룬 글 4개</div>
+      <ul>
+        <li>안전재고·재주문점 계산식과 10줄 재고현황 표 — <a href="/guides/inventory-excel.html" data-goatcounter-click="guide-inventory/inventory-excel" data-goatcounter-title="내부 — 재고 관리 엑셀 기준 3개">재고 관리 엑셀, 처음 만들 때 기준 3개</a></li>
+        <li>주문·정산 파일을 합칠 때 틀리는 3가지 — <a href="/guides/excel-settlement.html" data-goatcounter-click="guide-inventory/excel-settlement" data-goatcounter-title="내부 — 주문·정산 엑셀 합치기">주문·정산 엑셀 합치기</a></li>
+        <li>컴퓨터를 꺼 둬도 매일 아침 표가 메일로 오게 하기 — <a href="/guides/apps-script-trigger.html" data-goatcounter-click="guide-inventory/apps-script" data-goatcounter-title="내부 — 구글시트 자동 실행 세팅">구글시트 자동 실행 세팅</a></li>
+        <li>매크로 파일이 막히거나 깨질 때의 대안 — <a href="/guides/no-macro-excel-automation.html" data-goatcounter-click="guide-inventory/no-macro" data-goatcounter-title="내부 — 엑셀 매크로 없이 반복표 자동화">매크로 없이 반복표 자동화</a></li>
+      </ul>
     </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 무료로 바로 해 볼 수 있는 것</div>
+      <div class="rgrid" style="margin-bottom:0">
+        <a class="rcard" href="/try.html#orders" data-goatcounter-click="guide-inventory/rcard-try" data-goatcounter-title="무료 체험 — 주문·정산 대조"><div class="k">무료 체험</div><div class="t">브라우저에서 주문·정산 표 돌려 보기</div></a>
+        <a class="rcard" href="/#free10" data-goatcounter-click="guide-inventory/rcard-free10" data-goatcounter-title="앞 10줄 무료 대조"><div class="k">무료 10줄</div><div class="t">내 재고·정산 파일 10줄로 결과표 1쪽</div></a>
+        <a class="rcard" href="/guides/" data-goatcounter-click="guide-inventory/rcard-guides" data-goatcounter-title="실전 가이드 목록"><div class="k">가이드</div><div class="t">실전 가이드 57편 한 번에 보기</div></a>
+      </div>
+    </div>
+  </div>
+
 
     <h2 id="faq">자주 묻는 질문</h2>
     <details>
       <summary>만 원짜리 엑셀 재고 양식으로 채널 3개를 합칠 수 있나요?</summary>
-      <p>양식 하나로는 안 됩니다. 판매 중인 1만 원대 양식은 대개 한 창고의 입출고를 적는 구조이고, 스마트스토어·쿠팡·카페24의 서로 다른 이름표를 이어 주는 표가 없습니다. 양식 옆에 별칭표 한 장을 붙이고 XLOOKUP이나 INDEX/MATCH로 이어 붙이면 채널 3개까지 한 표에서 볼 수 있습니다. 양식을 버릴 필요는 없습니다.</p>
+      <p>양식 하나로는 안 됩니다. 1만 원대 양식은 대개 한 창고의 입출고를 적는 구조이고, 스마트스토어·쿠팡·카페24의 서로 다른 이름표를 이어 주는 표가 없습니다. 양식 옆에 별칭표 한 장을 붙이고 XLOOKUP이나 INDEX/MATCH로 이어 붙이면 채널 3개까지 한 표에서 볼 수 있습니다. 양식을 버릴 필요는 없습니다.</p>
     </details>
     <details>
       <summary>채널마다 상품명이 달라도 합칠 수 있나요?</summary>
-      <p>합칠 수 있습니다. 다만 상품명으로 직접 붙이지 말고 내가 정한 자체 SKU를 기준으로 붙여야 합니다. 스마트스토어는 옵션명과 값을 새로 입력하면 옵션번호가 바뀔 수 있고, 카페24의 상품 코드는 내가 정한 코드가 아니라 등록할 때 자동으로 발급되는 코드입니다. 이름이 아니라 자체 SKU로 연결하면 채널이 이름을 바꿔도 표가 흔들리지 않습니다.</p>
+      <p>합칠 수 있습니다. 다만 상품명으로 직접 붙이지 말고 내가 정한 자체 SKU를 기준으로 붙여야 합니다. 스마트스토어는 옵션명과 값을 새로 입력하면 옵션번호가 바뀔 수 있고, 카페24의 상품 코드는 등록할 때 자동으로 발급되는 코드입니다. 자체 SKU로 연결하면 채널이 이름을 바꿔도 표가 흔들리지 않습니다.</p>
     </details>
     <details>
       <summary>XLOOKUP이 안 된다고 뜹니다. 어떻게 하나요?</summary>
-      <p>엑셀 2016과 2019에는 XLOOKUP이 없습니다. 마이크로소프트도 두 버전에서는 사용할 수 없다고 안내합니다. 그때는 IFERROR와 INDEX/MATCH 조합으로 같은 결과를 낼 수 있고, 구글시트를 쓴다면 QUERY로 대신합니다. 회사 PC의 엑셀 버전을 모른다면 처음부터 INDEX/MATCH로 만드는 편이 안전합니다.</p>
+      <p>엑셀 2016과 2019에는 XLOOKUP이 없습니다. 마이크로소프트도 두 버전에서는 사용할 수 없다고 안내합니다. 그때는 IFERROR와 INDEX/MATCH 조합으로 같은 결과를 낼 수 있고, 구글시트라면 QUERY로 대신합니다. 회사 PC의 엑셀 버전을 모른다면 처음부터 INDEX/MATCH로 만드는 편이 안전합니다.</p>
     </details>
     <details>
       <summary>매일 아침 문자나 카카오톡으로 알림을 받을 수 있나요?</summary>
@@ -541,7 +720,8 @@ pre{white-space:pre-wrap;word-break:break-word}
     </details>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
+    <details class="srcbox"><summary>확인한 공개 자료 보기 (공개 도움말 11건 · 2026-12-14 확인 · 2026-12-20 재확인)</summary>
+<ul class="small">
       <li>스마트스토어 고객센터 — 옵션 수정 시 옵션번호가 바뀌는 조건·엑셀 업로드 실패: <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=17687" target="_blank" rel="nofollow noopener">help.sell.smartstore.naver.com</a></li>
       <li>스마트스토어 고객센터 — 상품 일괄 수정(1회 500개·간편 옵션 불가): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=5417" target="_blank" rel="nofollow noopener">help.sell.smartstore.naver.com</a></li>
       <li>Coupang Developer Center — 판매자상품코드·옵션 ID 등 단위 용어: <a href="https://developers.coupang.com/ko/getting-started/coupang-open-api" target="_blank" rel="nofollow noopener">developers.coupang.com</a></li>
@@ -554,14 +734,46 @@ pre{white-space:pre-wrap;word-break:break-word}
       <li>Google for Developers — 설치 가능한 트리거(시각 무작위·만든 계정으로 실행): <a href="https://developers.google.com/apps-script/guides/triggers/installable" target="_blank" rel="nofollow noopener">developers.google.com</a></li>
       <li>Google for Developers — Apps Script 서비스 할당량(6분·90분/일·메일 100명): <a href="https://developers.google.com/apps-script/guides/services/quotas" target="_blank" rel="nofollow noopener">developers.google.com</a></li>
     </ul>
+    </details>
 
-    <div class="cta">
-      <div class="eyebrow">무료 · 회원가입 없음</div>
+    <div class="cta" id="free">
+      <div class="eyebrow">무료 · 회원가입 없음 · 오픈 특가</div>
       <h3>재고가 왜 안 맞는지부터 확인해 보세요 — 파일 앞 10줄</h3>
       <p>
         재고·주문·정산 파일 <b>앞 10줄</b>만 보내주시면 안 맞는 줄과 빠진 항목을 결과표 1쪽으로 보내 드립니다(무료·1인 1회·영업일 하루).
-        파일 전체를 맡기실 거라면 아래 두 상품이 각각 49,000원과 190,000원입니다. 재고 수량을 대신 관리해 드리는 상품은 아닙니다.
+        파일 전체를 맡기실 거라면 아래 상품은 49,000원부터 시작하고, 정기 자동 실행은 190,000원입니다. 재고 수량을 대신 관리해 드리는 상품은 아닙니다.
       </p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>상품</th><th class="num">가격</th><th>무엇을 받나</th><th>결제</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>정산 대조 시트</b> <span class="tag">단품</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 9,900원 · 선착순 5명</small></td>
+              <td>엑셀 1개(주문 60건·정산 80줄 대조) + 1쪽 사용설명. 매크로·설치 없음</td>
+              <td><a href="https://ctee.kr/item/store/125387" target="_blank" rel="noopener" data-goatcounter-click="guide-inventory/mini-ctee" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/iZoRGdg" target="_blank" rel="noopener" data-goatcounter-click="guide-inventory/mini-littly" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>마진·정산 완성본 키트</b> <span class="tag">엑셀 2종 + PDF</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 19,000원 · 선착순 5명</small></td>
+              <td>완성 엑셀 2종(주문·정산 대조 7시트·수식 500행 / 마진·ROAS 7시트·상품 80개) + 세팅 가이드 PDF 5쪽 + 체크리스트 12항목</td>
+              <td><a href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="guide-inventory/kit-ctee" data-goatcounter-title="마진·정산 완성본 키트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/jdN8zW6" target="_blank" rel="noopener" data-goatcounter-click="guide-inventory/kit-littly" data-goatcounter-title="마진·정산 완성본 키트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>주문·정산 자동 취합</b> <span class="tag g">세팅</span></td>
+              <td class="num">49,000원</td>
+              <td>채널 2곳 주문 파일과 정산서 1개를 한 표로 취합·대조, 차액·누락만 추출. 결과 엑셀 7시트 + 리포트 1장. 결제 확인 후 3영업일 · 범위 안 수정 1회</td>
+              <td><a href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="guide-inventory/kmong-905853-row" data-goatcounter-title="크몽 — 주문·정산 자동 취합 49,000원">크몽</a></td>
+            </tr>
+            <tr>
+              <td><b>정기 자동 실행</b> <span class="tag g">세팅</span></td>
+              <td class="num">190,000원</td>
+              <td>정해진 시각에 자동 실행하고 실패하면 알림. 컴퓨터를 켜 두지 않아도 돌아가야 할 때. 결제 확인 후 영업일 5일 · 범위 안 수정 1회</td>
+              <td><a href="https://kmong.com/gig/905887" target="_blank" rel="noopener" data-goatcounter-click="guide-inventory/kmong-905887-row" data-goatcounter-title="크몽 — 정기 자동 실행 190,000원">크몽</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div class="btns">
         <a class="btn p" href="/#free10" data-goatcounter-click="guide-inventory/cta-free10" data-goatcounter-title="하단 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a>
         <a class="btn s" href="/try.html#orders" data-goatcounter-click="guide-inventory/cta-try" data-goatcounter-title="하단 — 내 주문 파일로 무료 체험">내 파일로 무료 체험</a>
@@ -573,7 +785,7 @@ pre{white-space:pre-wrap;word-break:break-word}
         <b>905853 · 주문·정산 자동 취합</b> — 스마트스토어/쿠팡 주문 파일과 정산서를 한 표로 합치고 차액·누락만 뽑습니다. 채널 2곳 + 정산서 1개,
         결제 확인 후 3영업일, 범위 안 수정 1회, 결과 엑셀 7시트 또는 구글시트 + 리포트 1장, 실행 아이콘 또는 시트 메뉴(파이썬 설치 없음).<br>
         <b>905887 · 정기 자동 실행</b> — 정해진 시각에 자동 실행하고 실패하면 알림을 받는 상품입니다. 컴퓨터를 켜 두지 않아도 돌아가야 할 때 씁니다.<br>
-        두 상품 모두 원본은 복사본으로만 다루고, 개인정보는 가린 사본으로 받습니다.
+        두 상품 모두 원본은 복사본으로만 다루고, 개인정보는 가린 사본으로 받습니다. 위 금액은 모두 부가세 포함입니다.
       </p>
     </div>
 
@@ -589,7 +801,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
@@ -610,7 +822,6 @@ pre{white-space:pre-wrap;word-break:break-word}
       플랫폼 개편·계정 설정·엑셀 버전에 따라 달라질 수 있습니다.
       이 글은 특정 상품의 성능이나 절감 시간을 보장하지 않고, 법률·세무 자문도 아닙니다.
     </div>
-  
     <p class="legal" style="margin:12px 0 0;font-size:12px;opacity:.9">이 글의 엑셀 파일을 바로 쓰시려면 — <a href="https://ctee.kr/place/noofficework" target="_blank" rel="noopener" data-goatcounter-click="foot/ctee" data-goatcounter-title="엑셀 상품 — 크티 오픈 특가 5,000원~ 결제">크티 오픈 특가 5,000원~</a> · <a href="https://litt.ly/noofiice" target="_blank" rel="noopener" data-goatcounter-click="foot/littly" data-goatcounter-title="엑셀 상품 — 리틀리 결제">리틀리</a></p>
   
     <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p><p class="legal" style="margin:4px 0 0;font-size:12px;opacity:.9"><a href="/labor.html" data-goatcounter-click="foot/labor" data-goatcounter-title="근로 계산기 — 연차·주휴·퇴직금">근로 계산기(연차·주휴·퇴직금)</a></p>
