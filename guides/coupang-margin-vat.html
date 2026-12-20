@@ -29,9 +29,131 @@
 <style>
 /* 제목 줄바꿈을 고르게 — 390px에서 마지막 줄에 한 단어만 남는 것을 막는다 */
 header.hero h1{text-wrap:balance}
-header.hero h1 .nw{white-space:nowrap}
 br.m{display:none}
 @media(max-width:640px){br.m{display:inline}}
+/* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
+/* 표 머리글이 글자 중간에서 끊기지 않게 */
+table th{word-break:keep-all}
+pre{white-space:pre-wrap;word-break:break-word}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 27편에서만: 표 간격·모바일 숫자 줄바꿈·CTA 표 */
+.fig h3{margin:0 0 10px;font-size:15.5px;line-height:1.45}
+.fig pre{margin:0}
+.fig .tip{margin:0}
+.fig .cap code{font-size:.92em}
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.2px}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:5px 3px}
+  .tablewrap table.compact td.num{white-space:nowrap;word-break:keep-all}
+  .tablewrap .tag{white-space:normal;word-break:keep-all;font-size:10.5px;padding:1px 5px}
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
+article h2#free{scroll-margin-top:70px}
 </style>
 <script type="application/ld+json">
 {
@@ -42,7 +164,7 @@ br.m{display:none}
       "headline": "쿠팡 마진율 계산 — 부가세·반품비·광고비를 빠뜨리지 않는 순서",
       "description": "판매수수료와 부가세, 배송비 수수료, 반품 회수비, 광고비, 서비스 이용료를 넣은 판매자배송·로켓그로스 10줄 마진표와 한 건 계산, 손익분기 ROAS·판매가 역산.",
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -68,7 +190,7 @@ br.m{display:none}
           "name": "쿠팡 판매수수료는 몇 퍼센트인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "쿠팡 마켓플레이스 수수료 안내는 카테고리에 따라 4~10.9%라고 안내합니다. 수수료 기준은 정가가 아니라 고객이 실제로 결제한 최종 가격입니다. 내 상품의 정확한 요율은 판매자센터(WING)의 해당 카테고리에서 확인해야 합니다."
+            "text": "쿠팡 마켓플레이스 수수료 안내는 카테고리에 따라 4~10.9%입니다. 기준은 정가가 아니라 고객이 실제로 결제한 최종 가격입니다. 정확한 요율은 판매자센터(WING)에서 확인하세요."
           }
         },
         {
@@ -76,7 +198,7 @@ br.m{display:none}
           "name": "수수료에 부가세가 붙나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "쿠팡은 판매 수수료와 로켓그로스 물류 처리 비용의 부가세를 별도로 안내합니다. 정산서에 수수료와 그 부가세가 따로 찍히므로, 마진 계산에서는 수수료율에 1.1을 곱한 값을 쓰거나 정산서의 실제 공제액을 넣는 편이 정확합니다."
+            "text": "쿠팡은 판매 수수료와 로켓그로스 물류 처리 비용의 부가세를 별도로 안내합니다. 정산서에 수수료와 부가세가 따로 찍히므로 수수료율에 1.1을 곱하거나 정산서의 실제 공제액을 넣습니다."
           }
         },
         {
@@ -84,7 +206,7 @@ br.m{display:none}
           "name": "마진율은 판매가로 나누나요, 부가세 뺀 금액으로 나누나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "둘 다 쓰이지만 섞으면 안 됩니다. 결제금액으로 나누면 현금 기준 마진율, 부가세를 뺀 공급가액으로 나누면 공급가 기준 마진율입니다. 같은 순이익이라도 분모가 달라 숫자가 10%가량 차이 납니다. 한 가지를 정해 표에 적어 두세요."
+            "text": "둘 다 쓰이지만 섞으면 안 됩니다. 결제금액으로 나누면 현금 기준, 부가세 뺀 공급가액으로 나누면 공급가 기준 마진율입니다. 같은 순이익이라도 분모에 따라 10%가량 차이 납니다. 한 가지를 정해 적어 두세요."
           }
         },
         {
@@ -92,7 +214,7 @@ br.m{display:none}
           "name": "반품비는 마진에 어떻게 넣나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "지난달 반품 내역에서 반품 회수비와 이미 나간 택배비·포장비를 합산해 판매 건수로 나누면 건당 반품 충당금이 됩니다. 예: 월 300건 중 15건 반품, 반품 관련 비용 합계 95,000원이면 건당 약 317원입니다. 판매가의 몇 %로 고정하지 말고 내 실제 숫자로 갱신하세요."
+            "text": "지난달 반품 회수비와 이미 나간 택배비·포장비를 합산해 판매 건수로 나누면 건당 반품 충당금이 됩니다. 예: 월 300건 중 15건 반품, 비용 합계 95,000원이면 건당 약 317원입니다. 판매가의 몇 %로 고정하지 말고 실제 숫자로 갱신하세요."
           }
         },
         {
@@ -100,7 +222,15 @@ br.m{display:none}
           "name": "광고 ROAS가 높으면 마진도 남나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ROAS는 광고 매출 대비 광고비의 비율일 뿐, 원가·배송·반품을 반영한 순이익이 아닙니다. 광고 전 건당 순이익으로 손익분기 ROAS를 먼저 구하고, 광고 화면의 ROAS가 그보다 낮으면 팔수록 손해입니다. 광고비를 마진에 넣을 때는 광고를 거친 주문의 비중도 함께 보세요."
+            "text": "ROAS는 광고 매출 대비 광고비의 비율일 뿐, 원가·배송·반품을 반영한 순이익이 아닙니다. 광고 전 건당 순이익으로 손익분기 ROAS를 먼저 구하세요. 그보다 낮으면 팔수록 손해입니다. 광고비를 넣을 때는 광고 주문 비중도 함께 봅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "서비스 이용료 55,000원은 마진에 어떻게 넣나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "배송비를 뺀 월 매출 100만 원 이상이면 월 55,000원(VAT 포함)이 붙습니다. 가전·컴퓨터·디지털 카테고리는 500만 원 이상이 기준입니다(쿠팡 글로벌셀러 안내). 판매 건수로 나눠 건당으로 넣습니다 — 100건 550원, 300건 183원, 600건 92원입니다. 조건을 넘긴 달만 붙으므로 ‘이용료 반영 전/후’ 두 줄을 두고 후자를 봅니다."
           }
         }
       ]
@@ -158,15 +288,13 @@ br.m{display:none}
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 마진</div>
     <h1>쿠팡 마진율 계산,<br class="m"> <span class="nw">부가세·반품비·광고비를</span><br class="m"> 빠뜨리지 않는 순서</h1>
     <p class="lead">
-      판매가에서 원가만 빼면 마진이 두 배로 보입니다. 수수료에 붙는 부가세, 배송비에 붙는 수수료,
-      반품으로 돌아오지 않는 택배비, 광고비까지 넣어야 <b>한 건 팔면 얼마 남는지</b>가 나옵니다.
-      이 글은 20,000원 한 건을 끝까지 계산하고, 그 숫자로 <b>손익분기 ROAS와 판매가</b>를 뽑는 순서입니다.
-      뒤에 판매자배송·로켓그로스 <b>10줄 마진표</b>와 정산서 열과의 대응까지 붙였습니다.
+      원가만 빼면 마진이 두 배로 보입니다.
+      수수료 부가세·배송비 수수료·반품 택배비·광고비까지 넣어야 <b>한 건 팔면 얼마 남는지</b>가 나옵니다.
+      <b>20,000원 한 건 계산 → 손익분기 ROAS·판매가 역산 → 판매자배송·로켓그로스 10줄 마진표</b> 순서입니다.
     </p>
     <div class="meta">
-      <span>✓ 2026-12-11·12 기준 쿠팡 마켓플레이스 안내 확인</span>
-      <span>✓ 1건 계산 + 10줄 마진표</span>
-      <span>✓ 읽는 데 약 14분</span>
+      <span>✓ 2026-12-11·12 기준 쿠팡 마켓플레이스 안내 확인 · 1건 계산 + 10줄 마진표</span>
+      <span>✓ 읽는 데 약 5분</span>
     </div>
   </div>
 </header>
@@ -174,456 +302,536 @@ br.m{display:none}
 <article>
   <div class="wrap">
 
-    <div class="kpis">
-      <div class="kpi"><div class="l">판매수수료</div><div class="v">4~10.9<small>%</small></div><div class="n">카테고리별, 최종 판매가 기준</div></div>
-      <div class="kpi"><div class="l">배송비 수수료</div><div class="v">3<small>%+VAT</small></div><div class="n">고객이 낸 배송비에 별도</div></div>
-      <div class="kpi"><div class="l">서비스 이용료</div><div class="v">55,000<small>원</small></div><div class="n">배송비 뺀 월 매출 100만 원 이상</div></div>
-      <div class="kpi"><div class="l">손익분기 ROAS</div><div class="v">판매가÷이익</div><div class="n">광고 전 순이익으로 계산</div></div>
-    </div>
-
     <p class="lead-in">
-      이 글의 요율과 조건은 2026-12-11에 확인한 <b>쿠팡 마켓플레이스 공개 안내</b>를 바탕으로 정리했습니다.
-      실제 요율은 카테고리·배송 방식(판매자배송·로켓그로스)·계약에 따라 다르고, 정책은 예고 없이 바뀝니다.
-      확정 숫자는 항상 <b>판매자센터(WING) 정산 화면</b>에서 확인하세요.
-      아래 계산은 설명을 위한 가상 값이고, 세무·회계 자문이 아닙니다.
+      요율·조건은 2026-12-11에 확인한 <b>쿠팡 마켓플레이스 공개 안내</b> 기준입니다.
+      실제 요율은 카테고리·배송 방식(판매자배송·로켓그로스)·계약에 따라 다르고 정책은 바뀝니다.
+      확정 숫자는 <b>판매자센터(WING) 정산 화면</b>에서 확인하세요.
+      계산은 설명을 위한 가상 값이고 세무·회계 자문이 아닙니다.
     </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 먼저 확인할 숫자 4개</div>
+      <div class="kpis" style="margin:0">
+        <div class="kpi"><div class="l">판매수수료</div><div class="v">4~10.9<small>%</small></div><div class="n">카테고리별, 최종 판매가 기준</div></div>
+        <div class="kpi"><div class="l">배송비 수수료</div><div class="v">3<small>%+VAT</small></div><div class="n">고객이 낸 배송비에 별도</div></div>
+        <div class="kpi"><div class="l">서비스 이용료</div><div class="v">55,000<small>원</small></div><div class="n">배송비 뺀 월 매출 100만 원 이상</div></div>
+        <div class="kpi"><div class="l">손익분기 ROAS</div><div class="v">판매가÷이익</div><div class="n">광고 전 순이익으로 계산</div></div>
+      </div>
+    </div>
 
     <div class="tip">
       <b>결론 3줄</b>
-      ① 수수료율에 <strong>부가세 10%</strong>가 따로 붙습니다. 10.9%는 실제로 11.99%입니다.<br>
-      ② 반품은 <strong>매출만 사라지고 택배비·포장비는 남습니다.</strong> 건당 충당금으로 미리 빼야 합니다.<br>
-      ③ 광고는 켜기 전에 <strong>손익분기 ROAS</strong>를 정합니다. 그 아래면 팔수록 손해입니다.
+      <ul class="three">
+        <li>① 수수료율에 <strong>부가세 10%</strong>가 따로 붙습니다. 10.9%는 실제로 11.99%입니다.</li>
+        <li>② 반품은 <strong>매출만 사라지고 택배비·포장비는 남습니다.</strong> 건당 충당금으로 미리 빼야 합니다.</li>
+        <li>③ 광고는 켜기 전에 <strong>손익분기 ROAS</strong>를 정합니다. 그 아래면 팔수록 손해입니다.</li>
+      </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#definition">1. 먼저 ‘마진율’의 분모를 정합니다</a></li>
-      <li><a href="#items">2. 빠뜨리기 쉬운 6가지</a></li>
-      <li><a href="#example">3. 20,000원 한 건 — 끝까지 계산</a></li>
-      <li><a href="#type">4. 판매자배송과 로켓그로스 — 같은 상품, 다른 물류</a></li>
-      <li><a href="#ten">5. 10줄 마진표 — 판매자배송 6줄 + 로켓그로스 4줄 (가상)</a></li>
-      <li><a href="#lap">6. 10줄 합계 — 항목별로 어디서 빠지는지</a></li>
-      <li><a href="#gap">7. 이 10줄에서 걸리는 3가지</a></li>
-      <li><a href="#map">8. 정산서 열과 마진표 열 — 어디서 가져오나</a></li>
-      <li><a href="#monthly">9. 월 단위로 새는 돈 — 이용료를 건당으로</a></li>
-      <li><a href="#reverse">10. 판매가를 거꾸로 구하는 공식</a></li>
-      <li><a href="#returns">11. 반품비 — ‘몇 %’가 아니라 내 숫자로</a></li>
-      <li><a href="#ads">12. 광고비 — 켜기 전에 손익분기 ROAS부터</a></li>
-      <li><a href="#vat">13. 부가세 — 사업자 유형별로 식이 다릅니다</a></li>
-      <li><a href="#channel">14. 스마트스토어와 같이 볼 때 다른 점</a></li>
-      <li><a href="#unknown">15. 공식 자료로 확인되지 않은 값</a></li>
-      <li><a href="#free">16. 무료로 바로 써 볼 수 있는 것</a></li>
-      <li><a href="#check">17. 10분 점검 순서</a></li>
-      <li><a href="#faq">18. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#definition">1 분모 정하기</a></li>
+      <li><a href="#items">2 빠뜨리기 쉬운 6가지</a></li>
+      <li><a href="#example">3 20,000원 1건</a></li>
+      <li><a href="#type">4 판매자배송 vs 로켓그로스</a></li>
+      <li><a href="#ten">5 10줄 마진표</a></li>
+      <li><a href="#lap">6 10줄 합계</a></li>
+      <li><a href="#gap">7 걸리는 3가지</a></li>
+      <li><a href="#map">8 정산서 열 대응</a></li>
+      <li><a href="#monthly">9 이용료 건당으로</a></li>
+      <li><a href="#reverse">10 판매가 역산</a></li>
+      <li><a href="#returns">11 반품비</a></li>
+      <li><a href="#ads">12 광고비·ROAS</a></li>
+      <li><a href="#vat">13 부가세</a></li>
+      <li><a href="#channel">14 스마트스토어 비교</a></li>
+      <li><a href="#unknown">15 확인되지 않은 값</a></li>
+      <li><a href="#free">16 무료 도구</a></li>
+      <li><a href="#check">17 10분 점검</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#source">자료</a></li>
     </ul>
 
-    <h2 id="definition">먼저 ‘마진율’의 분모를 정합니다</h2>
-    <p>
-      같은 순이익 4,238원도 <b>무엇으로 나누느냐</b>에 따라 21.2%도 되고 23.3%도 됩니다.
-      둘 다 틀린 게 아니지만, 섞어 쓰면 다음 달에 “왜 마진이 달라졌지”가 됩니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>기준</th><th>분모</th><th>쓰는 자리</th></tr></thead>
-        <tbody>
-          <tr><td>현금 기준</td><td>고객 결제금액(부가세 포함)</td><td>통장에 들어온 돈과 비교, 생활비 감각</td></tr>
-          <tr><td>공급가 기준</td><td>부가세를 뺀 공급가액</td><td>부가세 신고·장부, 상품 간 비교</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      이 글은 <b>공급가 기준</b>으로 계산하고, 현금 기준도 같이 적습니다.
-      표를 만들 때 맨 위에 “분모 = 공급가액” 한 줄을 써 두면 6개월 뒤에도 헷갈리지 않습니다.
-    </p>
+    <h2 id="definition">1. 먼저 ‘마진율’의 분모를 정합니다</h2>
+    <p>같은 순이익 4,238원도 분모에 따라 21.2%·23.3%로 갈립니다. 둘 다 맞지만 섞어 쓰면 다음 달에 “왜 마진이 달라졌지”가 됩니다. 이 글은 공급가 기준으로 계산하고 현금 기준도 같이 적습니다.</p>
 
-    <h2 id="items">빠뜨리기 쉬운 6가지</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목</th><th>어떻게 나가나</th><th>빠뜨렸을 때</th></tr></thead>
-        <tbody>
-          <tr><td><b>수수료의 부가세</b></td><td>판매수수료에 10% 별도</td><td>마진이 수수료의 10%만큼 커 보임</td></tr>
-          <tr><td><b>배송비 수수료</b></td><td>고객이 낸 배송비의 3% + 부가세(3.3%)</td><td>배송비를 매출로만 계산</td></tr>
-          <tr><td><b>서비스 이용료</b></td><td>배송비 뺀 월 매출 100만 원 이상이면 월 55,000원(VAT 포함)</td><td>월 단위로만 새는 돈을 놓침</td></tr>
-          <tr><td><b>반품 회수·재입고</b></td><td>반품 건마다 회수비, 로켓그로스는 재입고비</td><td>반품률 5%만 돼도 마진이 1~2%p 줄어듦</td></tr>
-          <tr><td><b>광고비</b></td><td>광고를 거친 주문에 붙음</td><td>광고 켠 상품만 마진이 다름</td></tr>
-          <tr><td><b>내가 건 쿠폰·할인</b></td><td>최종 결제가에서 이미 깎임</td><td>정가로 판 것처럼 계산</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note">
-      <b>수수료 기준은 ‘고객이 실제로 낸 금액’입니다</b>
-      쿠팡은 정가 10,000원이어도 즉시할인쿠폰으로 7,200원에 팔렸다면 <strong>7,200원</strong>을 기준으로 수수료를 매긴다고 안내합니다.
-      그래서 마진 표의 ‘판매가’ 칸에는 정가가 아니라 <strong>할인 뒤 고객 결제금액</strong>을 넣어야 합니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 마진율의 분모</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+          <thead><tr><th>기준</th><th>분모</th><th>쓰는 자리</th></tr></thead>
+          <tbody>
+            <tr><td><b>현금 기준</b></td><td>고객 결제금액(부가세 포함)</td><td>통장에 들어온 돈과 비교, 생활비 감각</td></tr>
+            <tr><td><b>공급가 기준</b></td><td>부가세를 뺀 공급가액</td><td>부가세 신고·장부, 상품 간 비교</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">표를 만들 때 맨 위에 “분모 = 공급가액” 한 줄을 써 두면 6개월 뒤에도 헷갈리지 않습니다.</div>
     </div>
 
-    <h2 id="example">20,000원 한 건 — 끝까지 계산</h2>
-    <p>
-      가정: 판매가 20,000원(부가세 포함), 카테고리 수수료 10.9%(부가세 별도), 원가 8,000원(부가세 포함),
-      출고 택배비 3,000원, 포장비 500원, 광고비 매출의 5%, 반품 충당금 판매가의 2%, 일반과세자.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목</th><th class="num">금액</th><th>계산</th></tr></thead>
-        <tbody>
-          <tr><td>고객 결제금액</td><td class="num">20,000</td><td>부가세 포함</td></tr>
-          <tr><td>− 판매수수료</td><td class="num">2,398</td><td>20,000 × 10.9% = 2,180, + 부가세 218</td></tr>
-          <tr><td>− 상품 원가</td><td class="num">8,000</td><td>매입 단가 + 국내 운송비</td></tr>
-          <tr><td>− 출고 택배비</td><td class="num">3,000</td><td>무료배송이면 전액 내 부담</td></tr>
-          <tr><td>− 포장비</td><td class="num">500</td><td>박스·완충재·스티커</td></tr>
-          <tr><td>− 광고비</td><td class="num">1,000</td><td>매출의 5% 가정</td></tr>
-          <tr><td>− 반품 충당금</td><td class="num">400</td><td>판매가의 2% 가정(아래에서 실제값으로 바꿈)</td></tr>
-          <tr><td><b>부가세 납부 전 남는 돈</b></td><td class="num"><b>4,702</b></td><td>20,000 − 15,298</td></tr>
-          <tr><td>− 납부 예상 부가세</td><td class="num">464</td><td>매출세액 1,818 − 매입세액 1,354</td></tr>
-          <tr><td><b>순이익</b></td><td class="num"><b>4,238</b></td><td>현금 기준 21.2% · 공급가 기준 23.3%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      원가와 수수료만 뺐다면 9,602원이 남는 것처럼 보입니다. 실제로는 <b>4,238원</b>입니다.
-      차이의 절반은 부가세와 물류비, 나머지는 광고비와 반품 충당금입니다.
-      이 4,238원이 광고를 켜도 되는지 판단하는 기준선이 됩니다.
-    </p>
-    <div class="warn">
-      <b>매입세액은 ‘받은 증빙’이 있어야 빠집니다</b>
-      위 계산은 원가·택배비·광고비에 부가세가 포함되어 있고 매입세액 공제를 받는다고 가정했습니다.
-      세금계산서·현금영수증 없이 지출한 금액은 공제되지 않아 <strong>순이익이 더 줄어듭니다.</strong>
-      실제 신고 금액은 세무사와 확인하세요.
+    <h2 id="items">2. 빠뜨리기 쉬운 6가지</h2>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 빠뜨리기 쉬운 6가지</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:42%"><col style="width:34%"></colgroup>
+          <thead><tr><th>항목</th><th>어떻게 나가나</th><th>빠뜨렸을 때</th></tr></thead>
+          <tbody>
+            <tr><td><b>수수료의 부가세</b></td><td>판매수수료에 10% 별도</td><td>마진이 수수료의 10%만큼 커 보임</td></tr>
+            <tr><td><b>배송비 수수료</b></td><td>고객이 낸 배송비의 3% + 부가세(3.3%)</td><td>배송비를 매출로만 계산</td></tr>
+            <tr><td><b>서비스 이용료</b></td><td>배송비 뺀 월 매출 100만 원 이상이면 월 55,000원(VAT 포함)</td><td>월 단위로만 새는 돈을 놓침</td></tr>
+            <tr><td><b>반품 회수·재입고</b></td><td>반품 건마다 회수비, 로켓그로스는 재입고비</td><td>반품률 5%만 돼도 마진이 1~2%p 줄어듦</td></tr>
+            <tr><td><b>광고비</b></td><td>광고를 거친 주문에 붙음</td><td>광고 켠 상품만 마진이 다름</td></tr>
+            <tr><td><b>내가 건 쿠폰·할인</b></td><td>최종 결제가에서 이미 깎임</td><td>정가로 판 것처럼 계산</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <h2 id="type">판매자배송과 로켓그로스 — 같은 상품, 다른 물류</h2>
-    <p>
-      같은 상품·같은 판매가라도 <b>누가 배송하느냐</b>에 따라 빠지는 돈이 달라집니다.
-      마진표를 한 장으로 쓰고 있다면 맨 위에 이 구분부터 적어 두세요.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목</th><th>판매자배송</th><th>로켓그로스</th></tr></thead>
-        <tbody>
-          <tr><td><b>판매수수료</b></td><td>카테고리 4~10.9% + VAT</td><td>같음</td></tr>
-          <tr><td><b>물류비</b></td><td>택배비 + 포장비(내가 낸 실제 금액)</td><td>입출고비·배송비·보관비 <b>+ VAT</b></td></tr>
-          <tr><td><b>반품이 나면</b></td><td>나간 택배비 + 회수비 + 재포장</td><td>나간 배송비 + 반품 회수비 + 재입고비 <b>+ VAT</b></td></tr>
-          <tr><td><b>정산</b></td><td>주정산 70% + 월 합산 30%, 또는 월정산 100%</td><td>주정산 70% → 잔액 30%는 익익월, 또는 월정산 100%</td></tr>
-          <tr><td><b>마진표에 넣는 법</b></td><td>택배비·포장비를 <b>건당</b>으로</td><td>사이즈 구간별 물류비를 건당으로, <b>VAT 1.1을 곱해</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note">
-      <b>로켓그로스는 '물류비 4종'을 한 덩어리로 본다</b>
-      입출고비(입고·출고 포장) · 배송비(사이즈 구간) · 보관비(무료 기간이 지난 재고) · 반품 회수·재입고비입니다.
-      판매수수료와 물류비 <strong>모두 VAT가 별도</strong>라서 견적서 숫자를 그대로 마진표에 넣으면 순이익이 10% 부품려집니다.
-      한 건씩 정확히 알 수 없는 비용(보관비 등)은 월 합계를 판매 건수로 나눠 건당으로 넣습니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 수수료 기준은 ‘고객이 실제로 낸 금액’입니다</div>
+      <div class="note">
+        <b>수수료 기준은 ‘고객이 실제로 낸 금액’입니다</b>
+        쿠팡은 정가 10,000원이어도 즉시할인쿠폰으로 7,200원에 팔렸다면 <strong>7,200원</strong>을 기준으로 수수료를 매긴다고 안내합니다. 그래서 마진 표의 ‘판매가’ 칸에는 정가가 아니라 <strong>할인 뒤 고객 결제금액</strong>을 넣어야 합니다.
+      </div>
     </div>
 
-    <h2 id="ten">10줄 마진표 — 판매자배송 6줄 + 로켓그로스 4줄 (가상)</h2>
-    <p>
-      아래는 <b>이해를 돕기 위한 가상 예시</b>입니다. 판매가·원가·물류비는 모두 만들어 낸 값이고,
-      카테고리 수수료는 <b>10.8%(VAT 별도 → 실효 11.88%)</b>, 반품 충당금은 앞에서 구한 <b>건당 317원</b>,
-      광고비는 <b>광고를 거친 줄만 결제금액의 5%</b>로 두었습니다. 배송은 4번 줄만 유료(고객이 3,000원 결제)이고 나머지는 무료배송입니다.
-      부가세 납부 예상액은 줄마다 빼지 않고 <a href="#lap">합계 표</a>에서 한 번에 뺩니다(매입세액은 증빙을 받은 것으로 가정).
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>줄</th><th class="num">판매가</th><th class="num">수수료</th><th class="num">원가·택배·포장</th><th class="num">반품·광고</th><th class="num">순이익</th></tr></thead>
-        <tbody>
-          <tr><td>판매-1</td><td class="num">29,900</td><td class="num">3,552</td><td class="num">14,400</td><td class="num">1,812</td><td class="num"><b>10,136</b></td></tr>
-          <tr><td>판매-2</td><td class="num">19,800</td><td class="num">2,352</td><td class="num">11,000</td><td class="num">317</td><td class="num"><b>6,131</b></td></tr>
-          <tr><td>판매-3</td><td class="num">39,900</td><td class="num">4,740</td><td class="num">20,200</td><td class="num">2,312</td><td class="num"><b>12,648</b></td></tr>
-          <tr><td>판매-4 <span class="tag g">유료배송</span></td><td class="num">24,500</td><td class="num">3,010</td><td class="num">13,200</td><td class="num">317</td><td class="num"><b>10,973</b></td></tr>
-          <tr><td>판매-5</td><td class="num">12,900</td><td class="num">1,533</td><td class="num">8,300</td><td class="num">317</td><td class="num"><b>2,750</b></td></tr>
-          <tr><td>판매-6</td><td class="num">31,900</td><td class="num">3,790</td><td class="num">16,400</td><td class="num">1,912</td><td class="num"><b>9,798</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">
-      판매-4는 판매가 24,500원 + 고객이 낸 배송비 3,000원 = <b>결제금액 27,500원</b>입니다. 수수료 3,010원은
-      판매수수료 2,911원(<b>상품금액만</b> 기준) + 배송비 수수료 99원(고객이 낸 3,000원의 3.3%)을 더한 값입니다.
-      판매-5처럼 판매가가 12,900원이면 원가·택배·포장을 빼고 2,750원(21.3%)만 남습니다 — 택배비가 판매가의 19%를 먹는 구간입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>줄</th><th class="num">판매가</th><th class="num">수수료</th><th class="num">물류비(VAT 포함)</th><th class="num">원가·광고</th><th class="num">순이익</th></tr></thead>
-        <tbody>
-          <tr><td>로켓-1</td><td class="num">21,900</td><td class="num">2,602</td><td class="num">2,541</td><td class="num">9,295</td><td class="num"><b>7,462</b></td></tr>
-          <tr><td>로켓-2</td><td class="num">32,900</td><td class="num">3,910</td><td class="num">3,333</td><td class="num">13,000</td><td class="num"><b>12,657</b></td></tr>
-          <tr><td>로켓-3</td><td class="num">45,000</td><td class="num">5,346</td><td class="num">4,037</td><td class="num">21,250</td><td class="num"><b>14,367</b></td></tr>
-          <tr><td>로켓-4</td><td class="num">27,500</td><td class="num">3,267</td><td class="num">2,882</td><td class="num">11,875</td><td class="num"><b>9,476</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">
-      로켓-2의 물류비 3,333원은 입출고 350 + 배송 2,600 + 보관 80 = <b>3,030원에 VAT 10%</b>를 더한 값입니다.
-      견적서에 적힌 3,030원을 그대로 넣으면 이 줄 순이익이 303원 많게 나옵니다.
-    </p>
+    <h2 id="example">3. 20,000원 한 건 — 끝까지 계산</h2>
 
-    <h2 id="lap">10줄 합계 — 항목별로 어디서 빠지는지</h2>
-    <p>
-      줄별 표에서 순이익만 보면 어느 항목을 줄여야 할지 알기 어렵습니다. 10줄을 합쳐 항목별로 놓으면
-      <b>매출의 몇 %가 어디로 가는지</b>가 보입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목</th><th class="num">10줄 합계</th><th>비고</th></tr></thead>
-        <tbody>
-          <tr><td>매출(배송비 포함)</td><td class="num">289,200</td><td>판매가 286,200 + 고객 배송비 3,000</td></tr>
-          <tr><td>− 수수료(부가세 포함)</td><td class="num">34,102</td><td>판매수수료 34,003 + 배송비 수수료 99</td></tr>
-          <tr><td>− 원가</td><td class="num">114,500</td><td>매입 단가 합계</td></tr>
-          <tr><td>− 택배·물류</td><td class="num">30,293</td><td>택배 17,500 + 로켓그로스 물류 12,793(VAT 포함)</td></tr>
-          <tr><td>− 포장비</td><td class="num">2,200</td><td>박스·완충재</td></tr>
-          <tr><td>− 반품 충당금</td><td class="num">1,902</td><td>317원 × 6건(판매자배송)</td></tr>
-          <tr><td>− 광고비</td><td class="num">9,805</td><td>광고를 거친 6줄의 5%</td></tr>
-          <tr><td><b>순이익(부가세 전)</b></td><td class="num"><b>96,398</b></td><td>매출의 33.3%</td></tr>
-          <tr><td>− 납부 예상 부가세</td><td class="num">8,936</td><td>매출세액 26,291 − 매입세액 17,355</td></tr>
-          <tr><td><b>순이익(부가세 후)</b></td><td class="num"><b>87,462</b></td><td>매출의 30.2%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="warn">
-      <b>여기서 빼지 않은 것</b>
-      서비스 이용료(월 55,000원) · 반품이 실제로 발생했을 때의 회수비 · 쿠폰 할인 부담 · 무이자할부 수수료 ·
-      로켓그로스 보관비의 장기 누적분은 이 10줄에 넣지 않았습니다. 다음 절에서 하나씩 따로 계산합니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 20,000원 한 건 — 끝까지 계산</div>
+      <div class="cap" style="margin:0 0 10px"><b>가정:</b> 판매가 20,000원(부가세 포함), 카테고리 수수료 10.9%(부가세 별도), 원가 8,000원(부가세 포함), 출고 택배비 3,000원, 포장비 500원, 광고비 매출의 5%, 반품 충당금 판매가의 2%, 일반과세자.</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:32%"><col style="width:18%"><col style="width:50%"></colgroup>
+          <thead><tr><th>항목</th><th class="num">금액</th><th>계산</th></tr></thead>
+          <tbody>
+            <tr><td>고객 결제금액</td><td class="num">20,000</td><td>부가세 포함</td></tr>
+            <tr><td>− 판매수수료</td><td class="num">2,398</td><td>20,000 × 10.9% = 2,180, + 부가세 218</td></tr>
+            <tr><td>− 상품 원가</td><td class="num">8,000</td><td>매입 단가 + 국내 운송비</td></tr>
+            <tr><td>− 출고 택배비</td><td class="num">3,000</td><td>무료배송이면 전액 내 부담</td></tr>
+            <tr><td>− 포장비</td><td class="num">500</td><td>박스·완충재·스티커</td></tr>
+            <tr><td>− 광고비</td><td class="num">1,000</td><td>매출의 5% 가정</td></tr>
+            <tr><td>− 반품 충당금</td><td class="num">400</td><td>판매가의 2% 가정(아래에서 실제값으로 바꿈)</td></tr>
+            <tr><td><b>부가세 납부 전 남는 돈</b></td><td class="num"><b>4,702</b></td><td>20,000 − 15,298</td></tr>
+            <tr><td>− 납부 예상 부가세</td><td class="num">464</td><td>매출세액 1,818 − 매입세액 1,354</td></tr>
+            <tr><td><b>순이익</b></td><td class="num"><b>4,238</b></td><td>현금 기준 21.2% · 공급가 기준 23.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">가상 예시. 차이의 절반은 부가세와 물류비, 나머지는 광고비와 반품 충당금입니다.</div>
     </div>
 
-    <h2 id="gap">이 10줄에서 걸리는 3가지</h2>
-    <h3>① 로켓그로스 물류비를 VAT 없이 넣으면 순이익이 10% 부품려집니다 — 로켓-2</h3>
-    <p>
-      물류비 3,030원(VAT 별도)을 그대로 넣으면 순이익이 12,960원, VAT를 더한 3,333원을 넣으면 12,657원입니다.
-      <b>303원</b> 차이지만, 한 달 300건이면 9만 원 가까이 됩니다. 판매수수료에 VAT를 더하는 것과 <b>같은 규칙</b>을
-      물류비에도 적용해야 합니다. 정산서에서는 이 금액이 <b>풀필먼트서비스 비용</b>과 그 부가세로 나뉘어 찍힙니다.
-    </p>
-    <h3>② 반품 1건이 그 줄 순이익의 절반을 먹습니다 — 로켓-1</h3>
-    <p>
-      로켓-1이 반품되면 매출 21,900원은 사라지고, 이미 나간 배송비 1,900원 + 회수비 1,500원 + 재입고비 300원에
-      VAT를 더한 <b>4,070원</b>이 그대로 남습니다. 이 줄의 순이익 7,462원의 <b>55%</b>입니다.
-      판매자배송(판매-1)이면 나간 택배비 3,000원 + 회수비 2,500원 + 재포장 400원 = <b>5,900원</b>으로 순이익 10,136원의 <b>58%</b>.
-      그래서 반품률 5%만 돼도 건당 충당금이 300원 안팎씩 순이익을 깎습니다. <a href="#returns">반품 충당금</a>을
-      판매가의 2% 같은 어림값이 아니라 지난달 실제값으로 바꿔야 하는 이유입니다.
-    </p>
-    <h3>③ 쿠폰 3,000원 — 수수료는 356원 줄지만, 3,000원은 내가 냅니다</h3>
-    <p>
-      34,900원 상품에 내가 3,000원 쿠폰을 걸어 31,900원에 팔렸다면, 수수료는 결제금액 기준이라
-      4,146원에서 3,790원으로 <b>356원</b> 줄어듭니다. 그런데 줄어든 3,000원은 고객이 아니라 <b>내 매출</b>에서 빠진 돈입니다.
-      순이익은 2,644원 줄어듭니다(3,000 − 356). 쿠폰을 걸 때는 “수수료도 깎이니 괜찮다”가 아니라,
-      <b>할인액 × (1 − 실효 수수료율)</b>만큼 마진이 줄어든다고 보고 목표 마진을 다시 계산해야 합니다.
-    </p>
+    <p>원가와 수수료만 뺐다면 9,602원처럼 보이지만 실제는 4,238원입니다. 이 4,238원이 광고를 켜도 되는지 보는 기준선입니다.</p>
 
-    <h2 id="map">정산서 열과 마진표 열 — 어디서 가져오나</h2>
-    <p>
-      마진표를 한 번 만들어 두면, 매달은 <b>정산서 숫자로 갱신</b>만 하면 됩니다. 어느 칸을 어디서 가져오는지 정리했습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>마진표 칸</th><th>정산서에서 찾을 열</th><th>주의</th></tr></thead>
-        <tbody>
-          <tr><td>판매가</td><td>판매금액 / 결제금액</td><td>배송비가 포함된 금액인지 확인</td></tr>
-          <tr><td>수수료</td><td>판매수수료 + 그 부가세</td><td>VAT가 별도로 찍힙니다</td></tr>
-          <tr><td>배송비 수수료</td><td>배송비 수수료</td><td>고객이 낸 배송비에만 붙습니다</td></tr>
-          <tr><td>물류비(로켓그로스)</td><td>풀필먼트서비스 비용 + 부가세</td><td>입출고·배송·보관·반품이 한 덩어리</td></tr>
-          <tr><td>광고비</td><td>추가 상계금액</td><td>쓴 달에 몰려서 붙습니다</td></tr>
-          <tr><td>서비스 이용료</td><td>정산서에 없음</td><td>월 55,000원이 따로 청구됩니다</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 매입세액은 ‘받은 증빙’이 있어야 빠집니다</div>
+      <div class="warn">
+        <b>매입세액은 ‘받은 증빙’이 있어야 빠집니다</b>
+        위 계산은 원가·택배비·광고비에 부가세가 포함되어 있고 매입세액 공제를 받는다고 가정했습니다. 세금계산서·현금영수증 없이 지출한 금액은 공제되지 않아 <strong>순이익이 더 줄어듭니다.</strong> 실제 신고 금액은 세무사와 확인하세요.
+      </div>
     </div>
-    <p>
-      정산서와 마진표의 숫자가 100원 넘게 어긋나면, 대개는 <b>수수료 부가세</b>나 <b>배송비 포함 여부</b>가 원인입니다.
-      원인을 단정하지 말고 그 주문번호로 정산서 두 줄(수수료·부가세)을 나란히 놓고 보세요.
-    </p>
 
-    <h2 id="monthly">월 단위로 새는 돈 — 이용료를 건당으로</h2>
-    <p>
-      서비스 이용료 55,000원(VAT 포함)은 <b>배송비를 뺀 월 매출 100만 원 이상</b>이면 붙습니다.
-      건당 비용이 아니라 월 고정비라서 마진표에서 빠지기 쉽습니다. 판매 건수로 나눠 건당으로 넣어 두세요.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>월 판매 건수</th><th class="num">건당 부담</th><th>비고</th></tr></thead>
-        <tbody>
-          <tr><td>100건</td><td class="num">550원</td><td>매출 100만 원을 이제 넘긴 달</td></tr>
-          <tr><td>300건</td><td class="num">183원</td><td>조건을 계속 넘기는 달</td></tr>
-          <tr><td>600건</td><td class="num">92원</td><td>건당으로는 작아지지만 총액은 같음</td></tr>
-        </tbody>
-      </table>
+    <h2 id="type">4. 판매자배송과 로켓그로스 — 같은 상품, 다른 물류</h2>
+    <p>같은 상품·같은 판매가라도 누가 배송하느냐에 따라 빠지는 돈이 달라집니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 판매자배송 vs 로켓그로스</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:18%"><col style="width:41%"><col style="width:41%"></colgroup>
+          <thead><tr><th>항목</th><th>판매자배송</th><th>로켓그로스</th></tr></thead>
+          <tbody>
+            <tr><td><b>판매수수료</b></td><td>카테고리 4~10.9% + VAT</td><td>같음</td></tr>
+            <tr><td><b>물류비</b></td><td>택배비 + 포장비(내가 낸 실제 금액)</td><td>입출고비·배송비·보관비 <b>+ VAT</b></td></tr>
+            <tr><td><b>반품이 나면</b></td><td>나간 택배비 + 회수비 + 재포장</td><td>나간 배송비 + 반품 회수비 + 재입고비 <b>+ VAT</b></td></tr>
+            <tr><td><b>정산</b></td><td>주정산 70% + 월 합산 30%, 또는 월정산 100%</td><td>주정산 70% → 잔액 30%는 익익월, 또는 월정산 100%</td></tr>
+            <tr><td><b>마진표에 넣는 법</b></td><td>택배비·포장비를 <b>건당</b>으로</td><td>사이즈 구간별 물류비를 건당으로, <b>VAT 1.1을 곱해</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">마진표를 한 장으로 쓰고 있다면 맨 위에 이 구분부터 적어 두세요.</div>
     </div>
-    <p>
-      조건을 넘긴 달에만 붙으므로, 마진표에 <b>‘이용료 반영 전/후’ 두 줄</b>을 두고 넘긴 달만 후자를 보는 편이 정확합니다.
-      로켓그로스 보관비도 같은 방식으로 월 합계 ÷ 판매 건수로 넣습니다.
-    </p>
 
-    <h2 id="reverse">판매가를 거꾸로 구하는 공식</h2>
-    <p>
-      신상품 가격을 정할 때는 반대로 계산합니다. 부가세 포함 금액끼리 맞추면 식이 단순해집니다.
-    </p>
-    <pre><code>판매가 = (원가 + 건당 고정비) ÷ (1 − 실효 수수료율 − 광고비율 − 목표 마진율)
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 로켓그로스는 ‘물류비 4종’을 한 덩어리로 본다</div>
+      <div class="note">
+        <b>로켓그로스는 ‘물류비 4종’을 한 덩어리로 본다</b>
+        입출고비(입고·출고 포장) · 배송비(사이즈 구간) · 보관비(무료 기간이 지난 재고) · 반품 회수·재입고비입니다. 판매수수료와 물류비 <strong>모두 VAT가 별도</strong>라서 견적서 숫자를 그대로 마진표에 넣으면 순이익이 10% 부풀려집니다. 한 건씩 정확히 알 수 없는 비용(보관비 등)은 월 합계를 판매 건수로 나눠 건당으로 넣습니다.
+      </div>
+    </div>
+
+    <h2 id="ten">5. 10줄 마진표 — 판매자배송 6줄 + 로켓그로스 4줄 (가상)</h2>
+    <p>이해를 돕기 위한 가상 예시입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 판매자배송 6줄</div>
+      <div class="cap" style="margin:0 0 10px"><b>가정:</b> 판매가·원가·물류비는 모두 만들어 낸 값. 카테고리 수수료 10.8%(VAT 별도 → 실효 11.88%), 반품 충당금은 앞에서 구한 건당 317원, 광고비는 광고를 거친 줄만 결제금액의 5%. 배송은 4번 줄만 유료(고객이 3,000원 결제)이고 나머지는 무료배송. 부가세 납부 예상액은 줄마다 빼지 않고 <a href="#lap">합계 표</a>에서 한 번에 뺍니다(매입세액은 증빙을 받은 것으로 가정).</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:14%"><col style="width:14%"><col style="width:20%"><col style="width:15%"><col style="width:17%"></colgroup>
+          <thead><tr><th>줄</th><th class="num">판매가</th><th class="num">수수료</th><th class="num">원가·택배·포장</th><th class="num">반품·광고</th><th class="num">순이익</th></tr></thead>
+          <tbody>
+            <tr><td>판매-1</td><td class="num">29,900</td><td class="num">3,552</td><td class="num">14,400</td><td class="num">1,812</td><td class="num"><b>10,136</b></td></tr>
+            <tr><td>판매-2</td><td class="num">19,800</td><td class="num">2,352</td><td class="num">11,000</td><td class="num">317</td><td class="num"><b>6,131</b></td></tr>
+            <tr><td>판매-3</td><td class="num">39,900</td><td class="num">4,740</td><td class="num">20,200</td><td class="num">2,312</td><td class="num"><b>12,648</b></td></tr>
+            <tr><td>판매-4 <span class="tag g">유료배송</span></td><td class="num">24,500</td><td class="num">3,010</td><td class="num">13,200</td><td class="num">317</td><td class="num"><b>10,973</b></td></tr>
+            <tr><td>판매-5</td><td class="num">12,900</td><td class="num">1,533</td><td class="num">8,300</td><td class="num">317</td><td class="num"><b>2,750</b></td></tr>
+            <tr><td>판매-6</td><td class="num">31,900</td><td class="num">3,790</td><td class="num">16,400</td><td class="num">1,912</td><td class="num"><b>9,798</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">가상 예시. 판매-4는 판매가 24,500원 + 고객이 낸 배송비 3,000원 = 결제금액 27,500원입니다. 수수료 3,010원은 판매수수료 2,911원(상품금액만 기준) + 배송비 수수료 99원(고객이 낸 3,000원의 3.3%)을 더한 값입니다. 판매-5처럼 판매가가 12,900원이면 원가·택배·포장을 빼고 2,750원(21.3%)만 남습니다 — 택배비가 판매가의 19%를 먹는 구간입니다.</div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 로켓그로스 4줄</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:14%"><col style="width:14%"><col style="width:20%"><col style="width:15%"><col style="width:17%"></colgroup>
+          <thead><tr><th>줄</th><th class="num">판매가</th><th class="num">수수료</th><th class="num">물류비(VAT 포함)</th><th class="num">원가·광고</th><th class="num">순이익</th></tr></thead>
+          <tbody>
+            <tr><td>로켓-1</td><td class="num">21,900</td><td class="num">2,602</td><td class="num">2,541</td><td class="num">9,295</td><td class="num"><b>7,462</b></td></tr>
+            <tr><td>로켓-2</td><td class="num">32,900</td><td class="num">3,909</td><td class="num">3,333</td><td class="num">13,000</td><td class="num"><b>12,658</b></td></tr>
+            <tr><td>로켓-3</td><td class="num">45,000</td><td class="num">5,346</td><td class="num">4,037</td><td class="num">21,250</td><td class="num"><b>14,367</b></td></tr>
+            <tr><td>로켓-4</td><td class="num">27,500</td><td class="num">3,267</td><td class="num">2,882</td><td class="num">11,875</td><td class="num"><b>9,476</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">가상 예시. 로켓-2의 물류비 3,333원은 입출고 350 + 배송 2,600 + 보관 80 = 3,030원에 VAT 10%를 더한 값입니다. 견적서에 적힌 3,030원을 그대로 넣으면 이 줄 순이익이 303원 많게 나옵니다.</div>
+    </div>
+
+    <h2 id="lap">6. 10줄 합계 — 항목별로 어디서 빠지는지</h2>
+    <p>10줄을 합쳐 항목별로 놓으면 매출의 몇 %가 어디로 가는지가 보입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 10줄 합계 — 항목별로 어디서 빠지는지</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:34%"><col style="width:20%"><col style="width:46%"></colgroup>
+          <thead><tr><th>항목</th><th class="num">10줄 합계</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>매출(배송비 포함)</td><td class="num">289,200</td><td>판매가 286,200 + 고객 배송비 3,000</td></tr>
+            <tr><td>− 수수료(부가세 포함)</td><td class="num">34,101</td><td>판매수수료 34,002 + 배송비 수수료 99</td></tr>
+            <tr><td>− 원가</td><td class="num">114,500</td><td>매입 단가 합계</td></tr>
+            <tr><td>− 택배·물류</td><td class="num">30,293</td><td>택배 17,500 + 로켓그로스 물류 12,793(VAT 포함)</td></tr>
+            <tr><td>− 포장비</td><td class="num">2,200</td><td>박스·완충재</td></tr>
+            <tr><td>− 반품 충당금</td><td class="num">1,902</td><td>317원 × 6건(판매자배송)</td></tr>
+            <tr><td>− 광고비</td><td class="num">9,805</td><td>광고를 거친 6줄의 5%</td></tr>
+            <tr><td><b>순이익(부가세 전)</b></td><td class="num"><b>96,399</b></td><td>매출의 33.3%</td></tr>
+            <tr><td>− 납부 예상 부가세</td><td class="num">8,937</td><td>매출세액 26,291 − 매입세액 17,354</td></tr>
+            <tr><td><b>순이익(부가세 후)</b></td><td class="num"><b>87,462</b></td><td>매출의 30.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">가상 값</div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 여기서 빼지 않은 것</div>
+      <div class="warn">
+        <b>여기서 빼지 않은 것</b>
+        서비스 이용료(월 55,000원) · 반품이 실제로 발생했을 때의 회수비 · 쿠폰 할인 부담 · 무이자할부 수수료 · 로켓그로스 보관비의 장기 누적분은 이 10줄에 넣지 않았습니다. 다음 절에서 하나씩 따로 계산합니다.
+      </div>
+    </div>
+
+    <h2 id="gap">7. 이 10줄에서 걸리는 3가지</h2>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> ① 로켓그로스 물류비를 VAT 없이 넣으면 순이익이 10% 부풀려집니다 — 로켓-2</div>
+      <h3>① 로켓그로스 물류비를 VAT 없이 넣으면 순이익이 10% 부풀려집니다 — 로켓-2</h3>
+      <div class="note">
+        <b>로켓-2 — 물류비 VAT 누락</b>
+        물류비 3,030원(VAT 별도)을 그대로 넣으면 순이익이 12,961원, VAT를 더한 3,333원을 넣으면 12,658원입니다. <strong>303원</strong> 차이지만, 한 달 300건이면 9만 원 가까이 됩니다. 판매수수료에 VAT를 더하는 것과 같은 규칙을 물류비에도 적용해야 합니다. 정산서에서는 이 금액이 <b>풀필먼트서비스 비용</b>과 그 부가세로 나뉘어 찍힙니다.
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> ② 반품 1건이 그 줄 순이익의 절반을 먹습니다 — 로켓-1</div>
+      <h3>② 반품 1건이 그 줄 순이익의 절반을 먹습니다 — 로켓-1</h3>
+      <div class="note">
+        <b>로켓-1 — 반품 1건</b>
+        로켓-1이 반품되면 매출 21,900원은 사라지고, 이미 나간 배송비 1,900원 + 회수비 1,500원 + 재입고비 300원에 VAT를 더한 <strong>4,070원</strong>이 그대로 남습니다. 이 줄의 순이익 7,462원의 <strong>55%</strong>입니다. 판매자배송(판매-1)이면 나간 택배비 3,000원 + 회수비 2,500원 + 재포장 400원 = <strong>5,900원</strong>으로 순이익 10,136원의 <strong>58%</strong>. 그래서 반품률 5%만 돼도 건당 충당금이 300원 안팎씩 순이익을 깎습니다. <a href="#returns">반품 충당금</a>을 판매가의 2% 같은 어림값이 아니라 지난달 실제값으로 바꿔야 하는 이유입니다.
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> ③ 쿠폰 3,000원 — 수수료는 356원 줄지만, 3,000원은 내가 냅니다</div>
+      <h3>③ 쿠폰 3,000원 — 수수료는 356원 줄지만, 3,000원은 내가 냅니다</h3>
+      <div class="note">
+        <b>쿠폰 3,000원 — 수수료는 356원 줄지만</b>
+        34,900원 상품에 내가 3,000원 쿠폰을 걸어 31,900원에 팔렸다면, 수수료는 결제금액 기준이라 4,146원에서 3,790원으로 <strong>356원</strong> 줄어듭니다. 그런데 줄어든 3,000원은 고객이 아니라 <b>내 매출</b>에서 빠진 돈입니다. 순이익은 2,644원 줄어듭니다(3,000 − 356). 쿠폰을 걸 때는 “수수료도 깎이니 괜찮다”가 아니라, <b>할인액 × (1 − 실효 수수료율)</b>만큼 마진이 줄어든다고 보고 목표 마진을 다시 계산해야 합니다.
+      </div>
+    </div>
+
+    <h2 id="map">8. 정산서 열과 마진표 열 — 어디서 가져오나</h2>
+    <p>매달은 정산서 숫자로 갱신만 하면 됩니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 정산서 열과 마진표 열 대응</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:36%"><col style="width:40%"></colgroup>
+          <thead><tr><th>마진표 칸</th><th>정산서에서 찾을 열</th><th>주의</th></tr></thead>
+          <tbody>
+            <tr><td>판매가</td><td>판매금액 / 결제금액</td><td>배송비가 포함된 금액인지 확인</td></tr>
+            <tr><td>수수료</td><td>판매수수료 + 그 부가세</td><td>VAT가 별도로 찍힙니다</td></tr>
+            <tr><td>배송비 수수료</td><td>배송비 수수료</td><td>고객이 낸 배송비에만 붙습니다</td></tr>
+            <tr><td>물류비(로켓그로스)</td><td>풀필먼트서비스 비용 + 부가세</td><td>입출고·배송·보관·반품이 한 덩어리</td></tr>
+            <tr><td>광고비</td><td>추가 상계금액</td><td>쓴 달에 몰려서 붙습니다</td></tr>
+            <tr><td>서비스 이용료</td><td>정산서에 없음</td><td>월 55,000원이 따로 청구됩니다</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">정산서와 마진표의 숫자가 100원 넘게 어긋나면, 대개는 수수료 부가세나 배송비 포함 여부가 원인입니다. 원인을 단정하지 말고 그 주문번호로 정산서 두 줄(수수료·부가세)을 나란히 놓고 보세요.</div>
+    </div>
+
+    <h2 id="monthly">9. 월 단위로 새는 돈 — 이용료를 건당으로</h2>
+    <p>서비스 이용료 55,000원(VAT 포함)은 배송비 뺀 월 매출 100만 원 이상이면 붙습니다. 가전·컴퓨터·디지털 카테고리는 배송비 제외 월 매출 500만 원 이상이 기준입니다(쿠팡 글로벌셀러 안내). 판매 건수로 나눠 건당으로 넣습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 이용료를 건당으로</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:26%"><col style="width:22%"><col style="width:52%"></colgroup>
+          <thead><tr><th>월 판매 건수</th><th class="num">건당 부담</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>100건</td><td class="num">550원</td><td>매출 100만 원을 이제 넘긴 달</td></tr>
+            <tr><td>300건</td><td class="num">183원</td><td>조건을 계속 넘기는 달</td></tr>
+            <tr><td>600건</td><td class="num">92원</td><td>건당으로는 작아지지만 총액은 같음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">건당 비용이 아니라 월 고정비라서 마진표에서 빠지기 쉽습니다.</div>
+    </div>
+
+    <p>조건을 넘긴 달만 붙으므로 ‘이용료 반영 전/후’ 두 줄을 두고 넘긴 달은 후자를 봅니다. 보관비도 월 합계 ÷ 판매 건수로 넣습니다.</p>
+
+    <h2 id="reverse">10. 판매가를 거꾸로 구하는 공식</h2>
+    <p>신상품 가격은 거꾸로 계산합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 판매가 역산 공식</div>
+      <pre><code>판매가 = (원가 + 건당 고정비) ÷ (1 − 실효 수수료율 − 광고비율 − 목표 마진율)
 
 · 실효 수수료율 = 카테고리 요율 × 1.1   (부가세 별도인 경우. 10.9% → 11.99%)
 · 건당 고정비   = 택배비 + 포장비      (팔 때마다 정해진 금액)
 · 비율 항목     = 수수료·광고·마진     (판매가에 비례하는 금액)</code></pre>
-    <p>
-      같은 가정으로 <b>목표 마진 10%</b>를 남기려면
-      <code>(8,000 + 3,500) ÷ (1 − 0.1199 − 0.05 − 0.10) = 11,500 ÷ 0.7301 ≈ 15,750원</code>입니다.
-      15,750원에 팔면 수수료 1,888원, 광고 788원, 원가·물류 11,500원을 빼고 약 1,575원(10%)이 남습니다.
-    </p>
-    <div class="note">
-      <b>정액과 정률을 같은 칸에 넣지 마세요</b>
-      택배비처럼 정해진 금액은 <strong>분자</strong>, 수수료·광고·마진처럼 판매가에 비례하는 것은 <strong>분모(비율)</strong>에 들어갑니다.
-      택배비를 비율 칸에 넣으면 판매가가 낮게 나오고, 수수료를 분자에 넣으면 높게 나옵니다.
+      <div class="cap">부가세 포함 금액끼리 맞추면 식이 단순해집니다. 같은 가정으로 목표 마진 10%를 남기려면 <code>(8,000 + 3,500) ÷ (1 − 0.1199 − 0.05 − 0.10) = 11,500 ÷ 0.7301 ≈ 15,750원</code>입니다. 15,750원에 팔면 수수료 1,888원, 광고 788원, 원가·물류 11,500원을 빼고 약 1,575원(10%)이 남습니다.</div>
     </div>
 
-    <h2 id="returns">반품비 — ‘몇 %’가 아니라 내 숫자로</h2>
-    <p>
-      반품이 나면 매출은 사라지지만 <b>이미 나간 택배비와 포장비는 돌아오지 않습니다.</b>
-      회수 배송비까지 내 몫이면 한 건에 두 번 나가는 셈입니다.
-      충당금은 감으로 정하지 말고 지난달 반품 내역에서 뽑습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>계산</th><th class="num">값</th><th>비고</th></tr></thead>
-        <tbody>
-          <tr><td>월 판매 건수</td><td class="num">300</td><td>가정</td></tr>
-          <tr><td>반품 건수</td><td class="num">15</td><td>반품률 5%</td></tr>
-          <tr><td>반품 회수비</td><td class="num">37,500</td><td>건당 2,500원 가정</td></tr>
-          <tr><td>나갔던 택배비</td><td class="num">45,000</td><td>건당 3,000원, 회수 불가</td></tr>
-          <tr><td>재포장·검수</td><td class="num">7,500</td><td>건당 500원</td></tr>
-          <tr><td>폐기·재판매 불가</td><td class="num">5,000</td><td>1건 가정</td></tr>
-          <tr><td><b>합계 ÷ 판매 건수</b></td><td class="num"><b>317원</b></td><td>95,000 ÷ 300</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 정액과 정률을 같은 칸에 넣지 마세요</div>
+      <div class="note">
+        <b>정액과 정률을 같은 칸에 넣지 마세요</b>
+        택배비처럼 정해진 금액은 <strong>분자</strong>, 수수료·광고·마진처럼 판매가에 비례하는 것은 <strong>분모(비율)</strong>에 들어갑니다. 택배비를 비율 칸에 넣으면 판매가가 낮게 나오고, 수수료를 분자에 넣으면 높게 나옵니다.
+      </div>
     </div>
-    <p>
-      판매가의 2%로 잡아 둔 400원보다 <b>실제는 317원(1.6%)</b>이었습니다.
-      이렇게 한 달에 한 번 실제값으로 바꾸면, 반품이 많은 상품만 따로 골라 가격을 올릴지 정할 수 있습니다.
-      사이즈 교환이 잦은 상품은 충당금이 커지므로 <b>상품별로</b> 따로 두는 편이 좋습니다.
-    </p>
 
-    <h2 id="ads">광고비 — 켜기 전에 손익분기 ROAS부터</h2>
-    <p>
-      광고를 켠 뒤 보고서를 보면 이미 늦습니다. 광고 전 순이익에서 <b>본전 지점</b>을 먼저 계산합니다.
-    </p>
-    <pre><code>손익분기 ROAS = 판매가 ÷ 광고 전 순이익 × 100
+    <h2 id="returns">11. 반품비 — ‘몇 %’가 아니라 내 숫자로</h2>
+    <p>반품이 나면 매출은 사라지지만 이미 나간 택배비·포장비는 돌아오지 않습니다. 충당금은 지난달 반품 내역에서 뽑습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 반품 충당금 계산</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:34%"><col style="width:20%"><col style="width:46%"></colgroup>
+          <thead><tr><th>계산</th><th class="num">값</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>월 판매 건수</td><td class="num">300</td><td>가정</td></tr>
+            <tr><td>반품 건수</td><td class="num">15</td><td>반품률 5%</td></tr>
+            <tr><td>반품 회수비</td><td class="num">37,500</td><td>건당 2,500원 가정</td></tr>
+            <tr><td>나갔던 택배비</td><td class="num">45,000</td><td>건당 3,000원, 회수 불가</td></tr>
+            <tr><td>재포장·검수</td><td class="num">7,500</td><td>건당 500원</td></tr>
+            <tr><td>폐기·재판매 불가</td><td class="num">5,000</td><td>1건 가정</td></tr>
+            <tr><td><b>합계 ÷ 판매 건수</b></td><td class="num"><b>317원</b></td><td>95,000 ÷ 300</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">회수 배송비까지 내 몫이면 한 건에 두 번 나가는 셈이고, 사이즈 교환이 잦은 상품은 충당금이 커지므로 상품별로 따로 두는 편이 좋습니다.</div>
+    </div>
+
+    <p>판매가의 2%로 잡은 400원보다 실제는 317원(1.6%)이었습니다. 한 달에 한 번 실제값으로 바꾸면 반품 많은 상품만 가격을 올릴지 정할 수 있습니다.</p>
+
+    <h2 id="ads">12. 광고비 — 켜기 전에 손익분기 ROAS부터</h2>
+    <p>광고 전 순이익에서 본전 지점을 먼저 계산합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 손익분기 ROAS와 목표 ROAS</div>
+      <pre><code>손익분기 ROAS = 판매가 ÷ 광고 전 순이익 × 100
              = 20,000 ÷ 5,238 × 100 ≈ 382%
 
 목표 ROAS     = 판매가 ÷ (광고 전 순이익 − 목표 이익) × 100
              = 20,000 ÷ (5,238 − 2,000) × 100 ≈ 618%</code></pre>
-    <p>
-      광고 전 순이익 5,238원은 위 표의 순이익 4,238원에 광고비 1,000원을 되돌린 값입니다.
-      광고 화면의 ROAS가 <b>382%보다 낮으면 한 건 팔 때마다 손해</b>, 618%를 넘으면 건당 2,000원 이상 남습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>광고 화면의 ROAS</th><th>광고비 / 광고 매출</th><th>이 상품에서</th></tr></thead>
-        <tbody>
-          <tr><td>300%</td><td>33.3%</td><td>본전(382%) 아래 — 손해</td></tr>
-          <tr><td>500%</td><td>20.0%</td><td>건당 약 1,238원 남음</td></tr>
-          <tr><td>700%</td><td>14.3%</td><td>목표(618%) 위 — 건당 2,300원 안팎</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      광고비를 마진 표에 넣을 때는 <b>광고 매출이 전체 매출에서 차지하는 비중</b>까지 곱해야 합니다.
-      ROAS 500%(광고비 20%)라도 광고를 거친 주문이 전체의 40%라면, 전체 매출 대비 광고비는 <b>8%</b>입니다.
-      광고를 거치지 않은 주문에까지 20%를 빼면 마진이 실제보다 낮게 나옵니다.
-    </p>
-
-    <h2 id="vat">부가세 — 사업자 유형별로 식이 다릅니다</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>유형</th><th>내는 세금</th><th>마진 계산에서</th></tr></thead>
-        <tbody>
-          <tr><td>일반과세자</td><td>매출세액 − 매입세액</td><td>판매가·원가·수수료를 <b>공급가액 기준</b>으로 통일</td></tr>
-          <tr><td>간이과세자</td><td>업종별 부가가치율 × 10% (소매업 15% 기준 → 매출의 1.5% 수준)</td><td>매입세액 공제가 없어 일반과세자와 같은 식으로 비교하면 안 됨</td></tr>
-          <tr><td>면세 사업자·면세 상품</td><td>부가세 없음</td><td>부가세 칸을 0으로</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      일반과세자라면 <b>결제금액 ÷ 11</b>이 매출세액, <b>비용에 포함된 부가세</b>가 매입세액입니다.
-      위 20,000원 예시에서 매출세액 1,818원, 매입세액 1,354원, 납부 464원이었습니다.
-      간이과세자는 업종·연 매출에 따라 계산이 달라지므로, 표에 적힌 비율을 그대로 쓰지 말고 <b>세무사 확인</b>을 거치세요.
-      세금계산서 발급 여부도 과세 유형에 따라 다릅니다.
-      신고 직전에 무엇을 표로 만들어 두어야 하는지는
-      <a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-coupang-margin/vat-guide" data-goatcounter-title="부가세 신고 준비 — 1월 25일까지 만드는 표 3장">부가세 신고 준비 — 1월 25일까지 만드는 표 3장</a>에 정리했습니다.
-    </p>
-
-    <div class="tip">
-      <b>계산이 맞는지는 정산서에서 확인됩니다</b>
-      표에서 4,238원이 나왔는데 정산서·통장에서는 다르게 보인다면, 수수료 부가세나 배송비 정산 시점이 빠진 경우가 많습니다.
-      정산서와 주문 내역 <strong>앞 10줄</strong>을 보내주시면 안 맞는 줄과 차액을 먼저 대조해 드립니다(무료·1인 1회).
-      <a href="/#free10" data-goatcounter-click="guide-coupang-margin/free10-mid" data-goatcounter-title="본문 중간 — 앞 10줄 무료 대조">앞 10줄 무료 대조 →</a>
     </div>
 
-    <h2 id="channel">스마트스토어와 같이 볼 때 다른 점</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목</th><th>쿠팡</th><th>스마트스토어</th></tr></thead>
-        <tbody>
-          <tr><td>수수료 기준</td><td>최종 판매가</td><td>결제금액 (유입 경로별 요율 차이)</td></tr>
-          <tr><td>배송비</td><td>고객이 낸 배송비에 3%(+부가세)</td><td>배송비에는 주문관리(Npay) 수수료만, 판매수수료는 상품금액만</td></tr>
-          <tr><td>정산</td><td>주정산 70% + 월 합산 30% 또는 월정산 100%</td><td>주문 종료 다음 영업일</td></tr>
-          <tr><td>월 고정비</td><td>서비스 이용료 55,000원(VAT 포함, 조건 충족 시)</td><td>해당 없음</td></tr>
-        </tbody>
-      </table>
+    <p>광고 전 순이익 5,238원은 4,238원에 광고비 1,000원을 되돌린 값입니다. ROAS가 382% 아래면 한 건 팔 때마다 손해, 618%를 넘으면 건당 2,000원 이상 남습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 광고 화면의 ROAS별 결과</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:30%"><col style="width:28%"><col style="width:42%"></colgroup>
+          <thead><tr><th>광고 화면의 ROAS</th><th>광고비 / 광고 매출</th><th>이 상품에서</th></tr></thead>
+          <tbody>
+            <tr><td>300%</td><td>33.3%</td><td>본전(382%) 아래 — 손해</td></tr>
+            <tr><td>500%</td><td>20.0%</td><td>건당 약 1,238원 남음</td></tr>
+            <tr><td>700%</td><td>14.3%</td><td>목표(618%) 위 — 건당 2,400원 안팎</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">광고를 거치지 않은 주문에까지 20%를 빼면 마진이 실제보다 낮게 나옵니다.</div>
     </div>
-    <p>
-      같은 상품을 두 채널에 올렸다면 <b>같은 표에서 나란히</b> 계산하세요. 수수료율만 보고 판단하면
-      배송비 수수료·정산 주기·월 이용료에서 결론이 뒤집힙니다.
-      스마트스토어 쪽 수수료 2종의 요율·과금 대상과 29,000원 한 건 정산액 검산은
-      <a href="/guides/smartstore-fee-margin.html" data-goatcounter-click="guide-coupang-margin/fee-structure" data-goatcounter-title="스마트스토어 수수료 구조와 실제 마진 계산 — 주문관리(Npay)·판매수수료·배송비">스마트스토어 수수료 구조와 실제 마진 계산</a>에 있습니다.
-    </p>
 
-    <h2 id="check">10분 점검 순서</h2>
-    <ol class="flow">
-      <li><b>분모를 정한다</b> 표 맨 위에 ‘공급가 기준’ 또는 ‘결제금액 기준’ 한 줄을 적습니다.</li>
-      <li><b>내 카테고리 요율을 확인한다</b> 판매자센터에서 상품별 실제 수수료율을 봅니다. 외운 숫자를 쓰지 않습니다.</li>
-      <li><b>수수료에 부가세를 더한다</b> 정산서에 수수료와 부가세가 따로 찍히는지 확인합니다.</li>
-      <li><b>정액 비용을 넣는다</b> 원가·택배비·포장비를 <b>건당</b>으로 환산합니다.</li>
-      <li><b>반품 충당금을 실제값으로 바꾼다</b> 지난달 반품 회수비 합계 ÷ 판매 건수.</li>
-      <li><b>광고 전 순이익과 손익분기 ROAS를 적는다</b> 광고를 켜기 전에.</li>
-      <li><b>월 이용료를 건당으로 나눈다</b> 55,000원 ÷ 월 판매 건수. 조건 미달이면 0원.</li>
-      <li><b>판매가를 역산해 본다</b> 목표 마진을 넣고 나온 가격이 지금 가격과 얼마나 다른지 봅니다.</li>
-    </ol>
+    <p>광고비는 광고 매출 비중까지 곱해 넣습니다. ROAS 500%(광고비 20%)라도 광고 주문이 40%면 전체 매출 대비 8%입니다.</p>
 
-    <h2 id="unknown">공식 자료로 확인되지 않은 값</h2>
-    <p>
-      이 글의 숫자 중 <b>공개 자료로 요율 자체를 확인하지 못한 것</b>을 따로 적어 둡니다. 계약·카테고리·시기로 달라질 수 있어,
-      내 계정 숫자로 바꿔 보는 것이 가장 정확합니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>값</th><th>확인한 정도</th><th>내 값으로 바꾸는 법</th></tr></thead>
-        <tbody>
-          <tr><td>배송비 수수료 3%</td><td>쿠팡 글로벌셀러 안내(영문)에 3%로 적혀 있음. 국내 WING 공개 화면에서 요율 자체는 확인 못 함</td><td>정산서의 <b>배송비 수수료</b>를 고객 배송비 합계로 나눠 역산</td></tr>
-          <tr><td>로켓그로스 입출고·배송 단가</td><td>사이즈 구간·카테고리·계약에 따라 달라 공개 표로 단정 못 함</td><td>WING 요금표에서 내 상품 사이즈 단가 확인</td></tr>
-          <tr><td>보관비 무료 기간</td><td>입고 후 30일(의류·신발·액세서리 45일 프로모션) 안내. 조건 변동 가능</td><td>월 보관비 합계 ÷ 그 달 판매 건수</td></tr>
-          <tr><td>서비스 이용료 55,000원</td><td>배송비 제외 월 매출 100만 원 이상 조건으로 안내</td><td>정산서에 찍힌 실제 청구액과 조건 충족 여부 확인</td></tr>
-        </tbody>
-      </table>
+    <h2 id="vat">13. 부가세 — 사업자 유형별로 식이 다릅니다</h2>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 사업자 유형별 부가세</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+          <thead><tr><th>유형</th><th>내는 세금</th><th>마진 계산에서</th></tr></thead>
+          <tbody>
+            <tr><td><b>일반과세자</b></td><td>매출세액 − 매입세액</td><td>판매가·원가·수수료를 <b>공급가액 기준</b>으로 통일</td></tr>
+            <tr><td><b>간이과세자</b></td><td>업종별 부가가치율 × 10% (소매업 15% 기준 → 매출의 1.5% 수준)</td><td>매입세액 공제가 없어 일반과세자와 같은 식으로 비교하면 안 됨</td></tr>
+            <tr><td><b>면세 사업자·면세 상품</b></td><td>부가세 없음</td><td>부가세 칸을 0으로</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      위 네 줄을 모른 채로도 마진표는 만들 수 있습니다. 요율 칸을 <b>내 정산서에서 역산한 값</b>으로 넣으면 됩니다.
-      예를 들어 배송비 수수료가 3.3%로 역산됐다면, 그 값이 내 계정의 실제 값입니다.
-    </p>
 
-    <h2 id="free">무료로 바로 써 볼 수 있는 것</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>도구</th><th>무엇을 하는지</th><th>한계</th></tr></thead>
-        <tbody>
-          <tr><td><a href="/margin.html" data-goatcounter-click="guide-coupang-margin/free-margin" data-goatcounter-title="본문 — 마진 계산기">마진 계산기</a></td><td>판매가·원가·배송비·광고비·수수료율을 넣으면 건당 순이익과 손익분기 ROAS가 나옵니다. 수수료에 부가세 10%를 더하는 칸이 있습니다</td><td>한 건 기준. 반품·쿠폰은 직접 입력</td></tr>
-          <tr><td><a href="/#free10" data-goatcounter-click="guide-coupang-margin/free-free10" data-goatcounter-title="본문 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a></td><td>주문 내역·정산서 앞 10줄을 보내면 안 맞는 줄과 차액을 결과표 1장으로 보내 드립니다(무료·1인 1회)</td><td>10줄 밖은 계산하지 않음</td></tr>
-          <tr><td><a href="/try.html#coupang" data-goatcounter-click="guide-coupang-margin/free-try" data-goatcounter-title="본문 — 무료 체험 (쿠팡 정산)">무료 체험 (쿠팡 정산)</a></td><td>가상 샘플로 미정산·차액 의심 건을 화면에서 직접 확인</td><td>샘플 데이터. 내 파일과 구조가 다를 수 있음</td></tr>
-          <tr><td><a href="/templates/settlement-sample.xlsx" download data-goatcounter-click="guide-coupang-margin/free-xlsx" data-goatcounter-title="본문 — 정산 대조 엑셀 샘플">정산 대조 엑셀 샘플</a></td><td>판매·수수료·입금·차액을 수식으로 집계하는 양식</td><td>수식 검증용 양식. 열은 직접 맞춰야 함</td></tr>
-          <tr><td><a href="/checklist.html" data-goatcounter-click="guide-coupang-margin/free-checklist" data-goatcounter-title="본문 — 무료 체크리스트">무료 체크리스트</a></td><td>월말 주문·정산 점검 항목을 인쇄해 쓰는 양식</td><td>점검표일 뿐, 파일 대조는 직접</td></tr>
-        </tbody>
-      </table>
+    <p>일반과세자는 공급가액 기준으로 통일하고, 간이과세자는 세무사 확인을 거칩니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> 부가세 참고 — 계산이 맞는지는 정산서에서 확인됩니다</div>
+      <div class="cap" style="margin:0 0 10px">
+        일반과세자라면 결제금액 ÷ 11이 매출세액, 비용에 포함된 부가세가 매입세액입니다. 위 20,000원 예시에서 매출세액 1,818원, 매입세액 1,354원, 납부 464원이었습니다. 간이과세자는 업종·연 매출에 따라 계산이 달라지므로, 표에 적힌 비율을 그대로 쓰지 말고 세무사 확인을 거치세요. 세금계산서 발급 여부도 과세 유형에 따라 다릅니다. 신고 직전에 무엇을 표로 만들어 두어야 하는지는 <a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-coupang-margin/vat-guide" data-goatcounter-title="부가세 신고 준비 — 1월 25일까지 만드는 표 3장">부가세 신고 준비 — 1월 25일까지 만드는 표 3장</a>에 정리했습니다.
+      </div>
+      <div class="tip">
+        <b>계산이 맞는지는 정산서에서 확인됩니다</b>
+        표에서 4,238원이 나왔는데 정산서·통장에서는 다르게 보인다면, 수수료 부가세나 배송비 정산 시점이 빠진 경우가 많습니다. 정산서와 주문 내역 <strong>앞 10줄</strong>을 보내주시면 안 맞는 줄과 차액을 먼저 대조해 드립니다(무료·1인 1회).
+        <a href="/#free10" data-goatcounter-click="guide-coupang-margin/free10-mid" data-goatcounter-title="본문 중간 — 앞 10줄 무료 대조">앞 10줄 무료 대조 →</a>
+      </div>
+    </div>
+
+    <h2 id="channel">14. 스마트스토어와 같이 볼 때 다른 점</h2>
+    <p>같은 상품을 두 채널에 올렸다면 같은 표에서 나란히 계산하세요.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 25</span> 쿠팡 vs 스마트스토어</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:16%"><col style="width:42%"><col style="width:42%"></colgroup>
+          <thead><tr><th>항목</th><th>쿠팡</th><th>스마트스토어</th></tr></thead>
+          <tbody>
+            <tr><td><b>수수료 기준</b></td><td>최종 판매가</td><td>결제금액 (유입 경로별 요율 차이)</td></tr>
+            <tr><td><b>배송비</b></td><td>고객이 낸 배송비에 3%(+부가세)</td><td>배송비에는 주문관리(Npay) 수수료만, 판매수수료는 상품금액만</td></tr>
+            <tr><td><b>정산</b></td><td>주정산 70% + 월 합산 30% 또는 월정산 100%</td><td>주문 종료 다음 영업일</td></tr>
+            <tr><td><b>월 고정비</b></td><td>서비스 이용료 55,000원(VAT 포함, 조건 충족 시)</td><td>해당 없음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cap">수수료율만 보고 판단하면 배송비 수수료·정산 주기·월 이용료에서 결론이 뒤집힙니다. 스마트스토어 쪽 수수료 2종의 요율·과금 대상과 29,000원 한 건 정산액 검산은 <a href="/guides/smartstore-fee-margin.html" data-goatcounter-click="guide-coupang-margin/fee-structure" data-goatcounter-title="스마트스토어 수수료 구조와 실제 마진 계산 — 주문관리(Npay)·판매수수료·배송비">스마트스토어 수수료 구조와 실제 마진 계산</a>에 있습니다.</div>
+    </div>
+
+    <h2 id="check">17. 10분 점검 순서</h2>
+    <p>10분이면 끝나는 8단계 점검 순서입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 26</span> 10분 점검 순서</div>
+      <ol class="flow">
+        <li><b>분모를 정한다</b> 표 맨 위에 ‘공급가 기준’ 또는 ‘결제금액 기준’ 한 줄을 적습니다.</li>
+        <li><b>내 카테고리 요율을 확인한다</b> 판매자센터에서 상품별 실제 수수료율을 봅니다. 외운 숫자를 쓰지 않습니다.</li>
+        <li><b>수수료에 부가세를 더한다</b> 정산서에 수수료와 부가세가 따로 찍히는지 확인합니다.</li>
+        <li><b>정액 비용을 넣는다</b> 원가·택배비·포장비를 <b>건당</b>으로 환산합니다.</li>
+        <li><b>반품 충당금을 실제값으로 바꾼다</b> 지난달 반품 회수비 합계 ÷ 판매 건수.</li>
+        <li><b>광고 전 순이익과 손익분기 ROAS를 적는다</b> 광고를 켜기 전에.</li>
+        <li><b>월 이용료를 건당으로 나눈다</b> 55,000원 ÷ 월 판매 건수. 조건 미달이면 0원.</li>
+        <li><b>판매가를 역산해 본다</b> 목표 마진을 넣고 나온 가격이 지금 가격과 얼마나 다른지 봅니다.</li>
+      </ol>
+    </div>
+
+    <h2 id="unknown">15. 공식 자료로 확인되지 않은 값</h2>
+    <p>공개 자료로 요율 자체를 확인하지 못한 값입니다. 내 계정 숫자로 바꿔 보는 것이 가장 정확합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 27</span> 공식 자료로 확인되지 않은 값</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:42%"><col style="width:34%"></colgroup>
+          <thead><tr><th>값</th><th>확인한 정도</th><th>내 값으로 바꾸는 법</th></tr></thead>
+          <tbody>
+            <tr><td><b>배송비 수수료 3%</b></td><td>쿠팡 글로벌셀러 안내(영·일문)에 3%(VAT 별도)로 적혀 있음. 국내 WING 공개 화면에서 요율 자체는 확인 못 함(도움말 접근 차단)</td><td>정산서의 배송비 수수료를 고객 배송비 합계로 나눠 역산</td></tr>
+            <tr><td><b>로켓그로스 입출고·배송 단가</b></td><td>공개 안내에는 사이즈별 최소 금액대만 표시(입출고비 600원~1,375원~, 배송비 1,125원~3,500원~). 카테고리·판매가·계약에 따라 달라 공개 표로 단정 못 함</td><td>WING 요금표에서 내 상품 사이즈 단가 확인</td></tr>
+            <tr><td><b>보관비 무료 기간</b></td><td>입고 후 30일(의류·신발·액세서리 45일 프로모션) 안내. 조건 변동 가능</td><td>월 보관비 합계 ÷ 그 달 판매 건수</td></tr>
+            <tr><td><b>서비스 이용료 55,000원</b></td><td>배송비 제외 월 매출 100만 원 이상 조건으로 안내(가전·컴퓨터·디지털은 500만 원 이상)</td><td>정산서에 찍힌 실제 청구액과 조건 충족 여부 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p>요율 칸을 내 정산서에서 역산한 값으로 넣으면 됩니다. 배송비 수수료가 3.3%로 역산됐다면 그 값이 실제 값입니다.</p>
+
+    <h2 id="free">16. 무료로 바로 써 볼 수 있는 것</h2>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 28</span> 무료로 바로 써 볼 수 있는 것</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:24%"><col style="width:48%"><col style="width:28%"></colgroup>
+          <thead><tr><th>도구</th><th>무엇을 하는지</th><th>한계</th></tr></thead>
+          <tbody>
+            <tr><td><a href="/margin.html" data-goatcounter-click="guide-coupang-margin/free-margin" data-goatcounter-title="본문 — 마진 계산기">마진 계산기</a></td><td>판매가·원가·배송비·광고비·수수료율을 넣으면 건당 순이익과 손익분기 ROAS가 나옵니다. 수수료에 부가세 10%를 더하는 칸이 있습니다</td><td>한 건 기준. 반품·쿠폰은 직접 입력</td></tr>
+            <tr><td><a href="/#free10" data-goatcounter-click="guide-coupang-margin/free-free10" data-goatcounter-title="본문 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a></td><td>주문 내역·정산서 앞 10줄을 보내면 안 맞는 줄과 차액을 결과표 1장으로 보내 드립니다(무료·1인 1회)</td><td>10줄 밖은 계산하지 않음</td></tr>
+            <tr><td><a href="/try.html#coupang" data-goatcounter-click="guide-coupang-margin/free-try" data-goatcounter-title="본문 — 무료 체험 (쿠팡 정산)">무료 체험 (쿠팡 정산)</a></td><td>가상 샘플로 미정산·차액 의심 건을 화면에서 직접 확인</td><td>샘플 데이터. 내 파일과 구조가 다를 수 있음</td></tr>
+            <tr><td><a href="/templates/settlement-sample.xlsx" download data-goatcounter-click="guide-coupang-margin/free-xlsx" data-goatcounter-title="본문 — 정산 대조 엑셀 샘플">정산 대조 엑셀 샘플</a></td><td>판매·수수료·입금·차액을 수식으로 집계하는 양식</td><td>수식 검증용 양식. 열은 직접 맞춰야 함</td></tr>
+            <tr><td><a href="/checklist.html" data-goatcounter-click="guide-coupang-margin/free-checklist" data-goatcounter-title="본문 — 무료 체크리스트">무료 체크리스트</a></td><td>월말 주문·정산 점검 항목을 인쇄해 쓰는 양식</td><td>점검표일 뿐, 파일 대조는 직접</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <div class="cta">
-      <div class="eyebrow">무료 · 회원가입 없음</div>
+      <div class="eyebrow">무료 계산기 · 오픈 특가 · 파일 상품</div>
       <h3>내 상품 숫자로 먼저 계산해 보세요</h3>
       <p>
         판매가·원가·배송비·광고비·수수료율을 넣으면 <b>건당 순이익과 손익분기 ROAS</b>가 바로 나옵니다.
         수수료에 부가세 10%를 더하는 칸도 있습니다. 표에 숫자를 맞추는 일이 번거로우면 파일 앞 10줄만 보내주세요.
       </p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>상품</th><th class="num">가격</th><th>무엇을 받나</th><th>결제</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>정산 대조 시트</b> <span class="tag">단품</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 9,900원 · 선착순 5명</small></td>
+              <td>엑셀 1개(주문 60건·정산 80줄 대조) + 1쪽 사용설명. 매크로·설치 없음</td>
+              <td><a href="https://ctee.kr/item/store/125387" target="_blank" rel="noopener" data-goatcounter-click="guide-coupang-margin/mini-ctee" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/iZoRGdg" target="_blank" rel="noopener" data-goatcounter-click="guide-coupang-margin/mini-littly" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>마진·정산 완성본 키트</b> <span class="tag">엑셀 2종 + PDF</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 19,000원 · 선착순 5명</small></td>
+              <td>완성 엑셀 2종(주문·정산 대조 7시트·수식 500행 / 마진·ROAS 7시트·상품 80개) + 세팅 가이드 PDF 5쪽 + 체크리스트 12항목</td>
+              <td><a href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="guide-coupang-margin/kit-ctee" data-goatcounter-title="마진·정산 완성본 키트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/jdN8zW6" target="_blank" rel="noopener" data-goatcounter-click="guide-coupang-margin/kit-littly" data-goatcounter-title="마진·정산 완성본 키트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>주문·정산 자동 취합</b> <span class="tag g">세팅</span></td>
+              <td class="num">49,000원</td>
+              <td>채널 2곳 주문 파일과 정산서 1개를 한 표로 취합·대조, 차액·누락만 추출. 결과 엑셀 7시트 + 리포트 1장. 결제 확인 후 3영업일 · 범위 안 수정 1회</td>
+              <td><a href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="guide-coupang-margin/kmong-905853" data-goatcounter-title="크몽 — 주문·정산 자동 취합 49,000원">크몽</a></td>
+            </tr>
+            <tr>
+              <td><b>쿠팡 정산 대조</b> <span class="tag g">세팅</span></td>
+              <td class="num">49,000원</td>
+              <td>쿠팡 정산서 한 곳만 보고 미정산·차액·수수료 과다를 뽑음. 결제 확인 후 영업일 2일 · 범위 안 수정 1회</td>
+              <td><a href="https://kmong.com/gig/908254" target="_blank" rel="noopener" data-goatcounter-click="guide-coupang-margin/kmong-908254" data-goatcounter-title="크몽 — 쿠팡 정산 대조 49,000원">크몽</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div class="btns">
         <a class="btn p" href="/margin.html" data-goatcounter-click="guide-coupang-margin/margin-calc" data-goatcounter-title="무료 마진 계산기">무료 마진 계산기</a>
         <a class="btn s" href="/#free10" data-goatcounter-click="guide-coupang-margin/free10" data-goatcounter-title="하단 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a>
@@ -631,41 +839,52 @@ br.m{display:none}
         <a class="btn s" href="https://kmong.com/gig/908254" target="_blank" rel="noopener" data-goatcounter-click="guide-coupang-margin/kmong-cta" data-goatcounter-title="크몽 — 쿠팡 정산 대조 49,000원">정산서 수수료·차액까지 — 크몽 49,000원</a>
       </div>
       <p class="small" style="margin-top:12px">
-        마진 계산은 위 무료 도구로 끝낼 수 있습니다. 정산서에 찍힌 수수료·차액이 내 계산과 다른지 확인하는 일은
-        크몽 <b>쿠팡 정산 대조</b>(49,000원 · 결제 확인 후 영업일 2일)가 맡습니다. 로켓그로스는 그 상품의 범위가 아닙니다.
+        위 금액은 모두 부가세 포함입니다. 엑셀 상품은 크티·리틀리에서 카드 결제 후 바로 내려받고,
+        크몽 49,000원 상품은 결제 확인 후 영업일 2~3일·범위 안 수정 1회입니다.
+        쿠팡 계정 로그인 정보는 받지 않고 내려받은 파일만 다룹니다. 로켓그로스는 별도 상담입니다. 정산·세무 판단을 대신하지 않습니다.
       </p>
     </div>
 
-    <h2 id="faq">자주 묻는 질문</h2>
+    <h2 id="faq">18. 자주 묻는 질문</h2>
     <details>
       <summary>쿠팡 판매수수료는 몇 퍼센트인가요?</summary>
-      <p>쿠팡 마켓플레이스 수수료 안내는 카테고리에 따라 4~10.9%라고 안내합니다. 수수료 기준은 정가가 아니라 고객이 실제로 결제한 최종 가격입니다. 내 상품의 정확한 요율은 판매자센터(WING)의 해당 카테고리에서 확인해야 합니다.</p>
+      <p>쿠팡 마켓플레이스 수수료 안내는 카테고리에 따라 4~10.9%입니다. 기준은 정가가 아니라 고객이 실제로 결제한 최종 가격입니다. 정확한 요율은 판매자센터(WING)에서 확인하세요. <a href="#definition">→ 1절·시각자료 1</a></p>
     </details>
     <details>
       <summary>수수료에 부가세가 붙나요?</summary>
-      <p>쿠팡은 판매 수수료와 로켓그로스 물류 처리 비용의 부가세를 별도로 안내합니다. 정산서에 수수료와 그 부가세가 따로 찍히므로, 마진 계산에서는 수수료율에 1.1을 곱한 값을 쓰거나 정산서의 실제 공제액을 넣는 편이 정확합니다.</p>
+      <p>쿠팡은 판매 수수료와 로켓그로스 물류 처리 비용의 부가세를 별도로 안내합니다. 정산서에 수수료와 부가세가 따로 찍히므로 수수료율에 1.1을 곱하거나 정산서의 실제 공제액을 넣습니다. <a href="#type">→ 4절·5절·시각자료 7</a></p>
     </details>
     <details>
       <summary>마진율은 판매가로 나누나요, 부가세 뺀 금액으로 나누나요?</summary>
-      <p>둘 다 쓰이지만 섞으면 안 됩니다. 결제금액으로 나누면 현금 기준 마진율, 부가세를 뺀 공급가액으로 나누면 공급가 기준 마진율입니다. 같은 순이익이라도 분모가 달라 숫자가 10%가량 차이 납니다. 한 가지를 정해 표에 적어 두세요.</p>
+      <p>둘 다 쓰이지만 섞으면 안 됩니다. 결제금액으로 나누면 현금 기준, 부가세 뺀 공급가액으로 나누면 공급가 기준 마진율입니다. 같은 순이익이라도 분모에 따라 10%가량 차이 납니다. 한 가지를 정해 적어 두세요. <a href="#definition">→ 1절·시각자료 2</a></p>
     </details>
     <details>
       <summary>반품비는 마진에 어떻게 넣나요?</summary>
-      <p>지난달 반품 내역에서 반품 회수비와 이미 나간 택배비·포장비를 합산해 판매 건수로 나누면 건당 반품 충당금이 됩니다. 예: 월 300건 중 15건 반품, 반품 관련 비용 합계 95,000원이면 건당 약 317원입니다. 판매가의 몇 %로 고정하지 말고 내 실제 숫자로 갱신하세요.</p>
+      <p>지난달 반품 회수비와 이미 나간 택배비·포장비를 합산해 판매 건수로 나누면 건당 반품 충당금이 됩니다. 예: 월 300건 중 15건 반품, 비용 합계 95,000원이면 건당 약 317원입니다. 판매가의 몇 %로 고정하지 말고 실제 숫자로 갱신하세요. <a href="#returns">→ 11절·시각자료 20</a></p>
     </details>
     <details>
       <summary>광고 ROAS가 높으면 마진도 남나요?</summary>
-      <p>ROAS는 광고 매출 대비 광고비의 비율일 뿐, 원가·배송·반품을 반영한 순이익이 아닙니다. 광고 전 건당 순이익으로 손익분기 ROAS를 먼저 구하고, 광고 화면의 ROAS가 그보다 낮으면 팔수록 손해입니다. 광고비를 마진에 넣을 때는 광고를 거친 주문의 비중도 함께 보세요.</p>
+      <p>ROAS는 광고 매출 대비 광고비의 비율일 뿐, 원가·배송·반품을 반영한 순이익이 아닙니다. 광고 전 건당 순이익으로 손익분기 ROAS를 먼저 구하세요. 그보다 낮으면 팔수록 손해입니다. 광고비를 넣을 때는 광고 주문 비중도 함께 봅니다. <a href="#ads">→ 12절·시각자료 21·22</a></p>
     </details>
+    <details>
+      <summary>서비스 이용료 55,000원은 마진에 어떻게 넣나요?</summary>
+      <p>배송비를 뺀 월 매출 100만 원 이상이면 월 55,000원(VAT 포함)이 붙습니다. 가전·컴퓨터·디지털 카테고리는 500만 원 이상이 기준입니다(쿠팡 글로벌셀러 안내). 판매 건수로 나눠 건당으로 넣습니다 — 100건 550원, 300건 183원, 600건 92원입니다. 조건을 넘긴 달만 붙으므로 ‘이용료 반영 전/후’ 두 줄을 두고 후자를 봅니다. <a href="#monthly">→ 9절·시각자료 17</a></p>
+    </details>
+    <p class="small" style="margin-top:14px">이 글은 세무·회계 자문이 아니고 예시는 가상 값입니다. 2026-12-11·12 공개 안내 기준이며 확정 금액은 판매자센터에서 확인하세요.</p>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
+    <details class="srcbox"><summary>확인한 공개 자료 보기 (2026-12-11·12 확인 · 2026-12-20 재확인)</summary>
+<ul class="small">
       <li>쿠팡 마켓플레이스 — 판매수수료 4~10.9%·최종 판매가 기준·서비스 이용료 55,000원: <a href="https://marketplace.coupang.com/information-center/almyeon-alsurog-deo-joheun-kupang-susuryo-2" rel="nofollow noopener" target="_blank">알면 알수록 더 좋은, 쿠팡 수수료</a></li>
       <li>쿠팡 마켓플레이스 — 주정산 70%·월 합산 30%·월정산 100%: <a href="https://marketplace.coupang.com/information-center/salesnews4-20250729" rel="nofollow noopener" target="_blank">쿠팡 정산 완전 정복</a></li>
       <li>쿠팡 마켓플레이스 — 로켓그로스 비용 구성(입출고·배송·보관·반품 회수/재입고, VAT 별도): <a href="https://marketplace.coupang.com/mba/fulfillment" rel="nofollow noopener" target="_blank">배송 방법 및 로켓그로스 비교</a></li>
       <li>쿠팡 로켓그로스 판매자 교육센터 — 주정산 70%·잔액 30%(익익월)·월정산 100%, 마감 후 20영업일: <a href="/guides/coupang-rocketgrowth-settlement.html">로켓그로스 정산 가이드</a>(같은 사이트 정리판)</li>
       <li>쿠팡 글로벌 셀러 — 배송비 3% 처리 수수료: <a href="https://globalsellers.coupang.com/en/seller-university/how-much-does-selling-on-coupang-cost/" rel="nofollow noopener" target="_blank">How Much Does Selling on Coupang Cost?</a></li>
+    
+      <li>쿠팡 마켓플레이스 공식 블로그 — 즉시할인쿠폰 20% 적용 시 정가 10,000원·판매가 9,000원→고객 구매가 7,200원 기준 예시(2025-08-04): <a href="https://marketplace.coupang.com/guide-blog/guide-news6" rel="nofollow noopener" target="_blank">알면 알수록 더 좋은, 쿠팡 수수료</a></li>
+      <li>쿠팡 글로벌 셀러 — 배송비 3%(VAT 별도), 가전·컴퓨터·전자제품은 배송비 제외 월 GMV 500만 원 이상일 때 월 5만 원 서비스 이용료: <a href="https://globalsellers.coupang.com/jp/seller-university/coupang-settlement/" rel="nofollow noopener" target="_blank">決済を理解する</a></li>
     </ul>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -682,7 +901,7 @@ br.m{display:none}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
@@ -702,8 +921,6 @@ br.m{display:none}
       정책은 바뀔 수 있습니다. 계산 예시(20,000원·10.9%, 10줄 표의 판매가·원가·물류비)는 설명을 위한 가상 값이며 실제 정산·세금 금액이 아닙니다.
       세무·회계·법률 자문이 아닙니다.
     </div>
-  
-    <p class="legal" style="margin:12px 0 0;font-size:12px;opacity:.9">이 글의 엑셀 파일을 바로 쓰시려면 — <a href="https://ctee.kr/place/noofficework" target="_blank" rel="noopener" data-goatcounter-click="foot/ctee" data-goatcounter-title="엑셀 상품 — 크티 오픈 특가 5,000원~ 결제">크티 오픈 특가 5,000원~</a> · <a href="https://litt.ly/noofiice" target="_blank" rel="noopener" data-goatcounter-click="foot/littly" data-goatcounter-title="엑셀 상품 — 리틀리 결제">리틀리</a></p>
   
     <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p><p class="legal" style="margin:4px 0 0;font-size:12px;opacity:.9"><a href="/labor.html" data-goatcounter-click="foot/labor" data-goatcounter-title="근로 계산기 — 연차·주휴·퇴직금">근로 계산기(연차·주휴·퇴직금)</a></p>
   
