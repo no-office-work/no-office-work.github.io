@@ -36,9 +36,124 @@ br.m{display:none}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
 /* 표 머리글이 글자 중간에서 끊기지 않게 */
-#daycalc th,#autoconfirm th,#status7 th,#symptom th,#faqtable th{word-break:keep-all}
+table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 23편에서만: 참고 목록, 표 머리글 줄바꿈 */
+.note ul{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.65}
+.note li{margin:4px 0}
+.fig pre{margin:0}
+.note > b:not(:first-of-type),.warn > b:not(:first-of-type),.tip > b:not(:first-of-type){display:inline;margin:0;font-size:inherit;letter-spacing:0}
+article h2#free{scroll-margin-top:70px}
+article h2[id],article h3[id],article div[id]{scroll-margin-top:70px}
+@media screen and (max-width:640px){
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
+  #autoconfirm table,#symptom table,#status7 table{font-size:10.8px}
+  #autoconfirm th,#autoconfirm td,#symptom th,#symptom td,#status7 th,#status7 td{padding:5px 4px}
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -51,7 +166,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "keywords": "스마트스토어 정산일, 정산예정일, 정산기준일, 정산완료일, 정산 미확정건, 자동 구매확정, 배송비 정산, 주문후 변동금액, 혜택정산, 지급보류, 빠른정산",
       "articleSection": "셀러 정산",
       "datePublished": "2026-12-16",
-      "dateModified": "2026-12-16",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -98,26 +213,10 @@ pre{white-space:pre-wrap;word-break:break-word}
         },
         {
           "@type": "Question",
-          "name": "구매확정을 누르지 않으면 언제 정산되나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "배송추적이 되는 택배로 배송완료된 주문은 배송완료일 기준 8일 후 자동 구매확정됩니다. 퀵서비스·방문수령·직접전달처럼 배송완료를 확인할 수 없는 주문은 발송처리일 기준 28일(해외 출고는 45일)입니다. 구매확정을 연장하면 예정일부터 10일 뒤이고 최대 3회까지 가능합니다. 허위 송장 의심이나 배송추적 문제, 구매자 신고가 있으면 자동 구매확정이 무기한 연장될 수 있습니다."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "배송비는 왜 따로 늦게 들어오나요?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "배송비는 상품과 같은 줄이 아니라 구분이 배송비인 별도 줄이고, 장바구니에 여러 상품을 담은 주문은 전체 주문이 종료되어야 정산됩니다. 공식 예시처럼 A 상품이 먼저 구매확정돼도 B 상품이 구매확정된 다음 영업일에 배송비가 함께 정산됩니다. 배송비 줄에는 결제수수료만 빠지고 매출연동수수료는 붙지 않습니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "정산예정금액과 실제 입금액이 다른 이유 5가지는 무엇인가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "첫째 아직 구매확정 전이라 정산 미확정건으로 남은 돈, 둘째 전체 주문이 끝나야 정산되는 배송비, 셋째 부분취소·반품에 따른 주문후 변동금액과 정산 전·후 취소·빠른정산 회수, 넷째 구매적립·리뷰적립·스토어할인 쿠폰 같은 혜택정산과 일별공제·지급보류, 다섯째 발주 화면·정산 파일·통장이 보여주는 기준과 범위가 다른 것입니다."
           }
         },
         {
@@ -188,19 +287,16 @@ pre{white-space:pre-wrap;word-break:break-word}
   <div class="wrap">
     <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>스마트스토어 정산일</div>
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 정산 시점</div>
-    <h1>스마트스토어 정산일,<br class="m"> 정산예정금과 통장 입금액이 <br class="m">다른 이유 5가지</h1>
+    <h1>스마트스토어 정산일, <br class="m">정산예정금과 통장 입금액이 <br class="m">다른 이유 5가지</h1>
     <p class="lead">
       “분명히 구매확정됐는데 통장에는 덜 들어왔고”, “정산일이 지났는데 그 주문이 안 보입니다”.
-      계산이 틀린 게 아니라 <b>정산 시계가 언제 시작되는지(주문 종료 +1영업일)</b>와
-      <b>그날 빠지는 별도 공제</b>를 놓친 것입니다.
-      이 글은 <b>정산일 계산 → 날짜 5개 → 입금액이 다른 이유 5가지 → 상태값 7종 → 7단계 체크리스트</b> 순서입니다.
+      계산이 틀린 게 아니라 <b>정산 시계가 언제 시작되는지(주문 종료 +1영업일)</b>와 <b>그날 빠지는 별도 공제</b>를 놓친 것입니다.
+      <b>정산일 계산 → 날짜 5개 → 입금액이 다른 이유 5가지 → 상태값 7종 → 7단계 체크리스트</b> 순서입니다.
       기준은 2026-12-16에 확인한 스마트스토어·네이버페이 공개 도움말이고, 예시 금액은 전부 가상입니다.
     </p>
     <div class="meta">
-      <span>✓ 공식 도움말 2026-12-16 확인</span>
-      <span>✓ 날짜 5개 · 상태 7종</span>
-      <span>✓ 가상 예시 1일 추적</span>
-      <span>✓ 읽는 데 약 11분</span>
+      <span>✓ 공식 도움말 2026-12-16 확인 · 읽는 데 약 5분</span>
+      <span>✓ 날짜 5개 · 상태 7종 · 가상 예시 1일 추적</span>
     </div>
   </div>
 </header>
@@ -216,395 +312,526 @@ pre{white-space:pre-wrap;word-break:break-word}
     </div>
 
     <p class="lead-in">
-      정산 시기·자동 구매확정·배송비·혜택정산·빠른정산 기준은 2026-12-16에 다시 확인한
-      <b>네이버 스마트스토어 고객센터 공개 도움말</b>과 <b>네이버페이 고객센터 도움말</b>을 바탕으로 정리했습니다.
-      요율·화면·메뉴 이름은 판매자 등급과 정책에 따라 달라지고 예고 없이 바뀔 수 있으니,
-      확정 금액은 항상 <b>내 판매자센터 정산 화면</b>에서 확인하세요.
+      정산 시기·자동 구매확정·배송비·혜택정산·빠른정산 기준은 2026-12-16에 다시 확인한 네이버 스마트스토어 고객센터 공개 도움말과 네이버페이 고객센터 도움말을 바탕으로 정리했습니다.
+      요율·화면·메뉴 이름은 판매자 등급과 정책에 따라 달라지고 예고 없이 바뀔 수 있으니, 확정 금액은 항상 내 판매자센터 정산 화면에서 확인하세요.
       아래 예시 금액과 날짜는 설명을 위한 가상 값이고, 이 글은 세무·회계 자문이 아닙니다.
     </p>
 
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 스마트스토어 정산일, 먼저 볼 숫자 4개</div>
+      <div class="vgrid v4">
+        <div class="vcard"><span class="badge">① 주문 종료 → 정산</span><div class="vv">+1영업일</div><div class="vs">구매확정·반품·교환완료 다음 영업일(주말·공휴일 제외)</div></div>
+        <div class="vcard"><span class="badge">② 자동 구매확정</span><div class="vv">8일</div><div class="vs">배송완료 기준. 추적 불가 28일 · 해외 45일</div></div>
+        <div class="vcard"><span class="badge">③ 정산 기준 날짜</span><div class="vv">5개</div><div class="vs">결제·정산기준·정산예정·정산완료·세금신고</div></div>
+        <div class="vcard"><span class="badge">④ 건별 조회 기간</span><div class="vv">1개월</div><div class="vs">기간 조회 기준. 주문번호로는 제한 없음</div></div>
+      </div>
+    </div>
+
     <div class="tip">
       <b>결론 3줄</b>
-      ① 정산일은 결제일이 아니라 <strong>주문 종료(구매확정·반품완료·교환완료) 다음 1영업일</strong>입니다. 주말·공휴일을 빼면 <strong>금·토·일 확정분이 같은 월요일</strong>로 몰립니다.<br>
-      ② 정산일인데 덜 들어왔으면 금액보다 <strong>상태</strong>를 먼저 봅니다. 정산 미확정건(아직 구매확정 전), 배송비 전체 종료 대기, 정산 후 취소·빠른정산 회수, 혜택정산·지급보류.<br>
-      ③ 통장 입금액은 주문 한 건이 아니라 <strong>그 지급일의 합계</strong>입니다. 일별 정산내역의 지급액과 같은 날 통장 입금액으로 비교합니다.
+      <ul class="three">
+        <li>① 정산일은 결제일이 아니라 <strong>주문 종료(구매확정·반품완료·교환완료) 다음 1영업일</strong>입니다. 주말·공휴일을 빼면 금·토·일 확정분이 같은 월요일로 몰립니다.</li>
+        <li>② 정산일인데 덜 들어왔으면 금액보다 <strong>상태</strong>를 먼저 봅니다. 정산 미확정건(아직 구매확정 전), 배송비 전체 종료 대기, 정산 후 취소·빠른정산 회수, 혜택정산·지급보류.</li>
+        <li>③ <strong>통장 입금액은 주문 한 건이 아니라 그 지급일의 합계</strong>입니다. 일별 정산내역의 지급액과 같은 날 통장 입금액으로 비교합니다.</li>
+      </ul>
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#daycalc">1. 정산일 계산 — 주문 종료 +1영업일 (공식 기준)</a></li>
-      <li><a href="#dates">2. 날짜가 5개입니다 — 어느 날짜로 조회했는지가 첫 차이</a></li>
-      <li><a href="#five">3. 정산일인데 덜 들어왔다 — 이유 5가지</a></li>
-      <li><a href="#status">4. 상태값 7종 — 이 상태면 아직 · 안 옴 · 이미 받음</a></li>
-      <li><a href="#checklist">5. 정산일인데 덜 들어왔을 때 — 7단계 체크리스트</a></li>
-      <li><a href="#example">6. 가상 예시 — 월요일 정산일에 68,394원이 들어온 이유</a></li>
-      <li><a href="#fast">7. 빠른정산 — 집화일 기준, 제외 주문, 신청 조건</a></li>
-      <li><a href="#mistake">8. 자주 하는 실수 6가지</a></li>
-      <li><a href="#free">9. 오늘 10분 — 무료로 확인하는 순서</a></li>
-      <li><a href="#faq">10. 자주 묻는 질문</a></li>
-      <li><a href="#source">확인한 공개 자료</a></li>
+    <ul class="toc chips">
+      <li><a href="#daycalc">1 정산일 계산</a></li>
+      <li><a href="#dates">2 날짜 5개</a></li>
+      <li><a href="#five">3 입금액이 다른 이유 5가지</a></li>
+      <li><a href="#status">4 상태값 7종</a></li>
+      <li><a href="#checklist">5 7단계 체크리스트</a></li>
+      <li><a href="#example">6 가상 예시</a></li>
+      <li><a href="#fast">7 빠른정산</a></li>
+      <li><a href="#mistake">8 실수 6가지</a></li>
+      <li><a href="#free">9 무료 도구</a></li>
+      <li><a href="#faq">10 FAQ</a></li>
+      <li><a href="#source">근거 자료</a></li>
     </ul>
 
     <h2 id="daycalc">1. 정산일 계산 — 주문 종료 +1영업일 (공식 기준)</h2>
     <p>
-      스마트스토어 정산은 <b>상품주문번호 단위</b>로, 주문이 종료된 시점부터 <b>1영업일째</b>에 이뤄집니다.
-      여기서 주문 종료는 구매확정·반품완료·교환완료이고, 빠른정산 대상 주문은 구매확정 대신
-      <b>집화처리일</b>을 기준으로 삼습니다. 주말과 공휴일은 영업일에서 빠지며,
-      구매자가 어떤 결제수단을 썼는지와는 상관없이 같은 기준이 적용됩니다.
+      스마트스토어 정산은 상품주문번호 단위로, 주문이 종료된 시점부터 1영업일째에 이뤄집니다.
+      주문 종료는 구매확정·반품완료·교환완료이고, 빠른정산 대상 주문은 구매확정 대신 집화처리일을 기준으로 삼습니다.
+      주말과 공휴일은 영업일에서 빠지며, 구매자가 어떤 결제수단을 썼는지와는 상관없이 같은 기준이 적용됩니다.
+      목요일 구매확정은 금요일, 금요일 구매확정은 다음 주 월요일로 넘어갑니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>기준 시점</th><th>지급 시점</th></tr></thead>
-        <tbody>
-          <tr><td><b>일반정산</b></td><td>구매확정·반품완료·교환완료</td><td>기준일부터 <b>1영업일째</b>(주말·공휴일 제외)</td></tr>
-          <tr><td><b>빠른정산</b></td><td>집화처리일(CJ 직배송은 배송시작일)</td><td>집화일부터 <b>1영업일째</b></td></tr>
-          <tr><td><b>배송비</b></td><td>주문의 <b>모든 상품</b>이 종료된 때</td><td>전체 종료 다음 1영업일. 상품과 별도 줄</td></tr>
-          <tr><td><b>비즈월렛 출금</b></td><td>출금 신청일</td><td>신청일 이후 <b>1영업일</b> 뒤 등록 계좌 입금</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 구분별 정산 기준 시점과 지급 시점</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:18%"><col style="width:40%"><col style="width:42%"></colgroup>
+          <thead><tr><th>구분</th><th>기준 시점</th><th>지급 시점</th></tr></thead>
+          <tbody>
+            <tr><td><b>일반정산</b></td><td>구매확정·반품완료·교환완료</td><td><b>기준일부터 1영업일째</b> (주말·공휴일 제외)</td></tr>
+            <tr><td><b>빠른정산</b></td><td>집화처리일(CJ 직배송은 배송시작일)</td><td>집화일부터 1영업일째</td></tr>
+            <tr><td><b>배송비</b></td><td>주문의 모든 상품이 종료된 때</td><td>전체 종료 다음 1영업일. 상품과 별도 줄</td></tr>
+            <tr><td><b>비즈월렛 출금</b></td><td>출금 신청일</td><td>신청일 이후 1영업일 뒤 등록 계좌 입금</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <h3>요일에 따라 정산일이 어떻게 밀리는지 (가상 날짜 계산)</h3>
-    <p>
-      공식 도움말의 예시는 <b>목요일 구매확정 → 금요일 정산</b>입니다.
-      같은 규칙을 2026년 12월 둘째 주에 대면 이렇게 됩니다(12/14~15에 공휴일이 없다는 가정).
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구매확정일</th><th>정산기준일</th><th>정산예정일</th><th>메모</th></tr></thead>
-        <tbody>
-          <tr><td>목 12/10</td><td>12/10</td><td><b>금 12/11</b></td><td>공식 예시와 같은 구조(목 → 금)</td></tr>
-          <tr><td>금 12/11</td><td>12/11</td><td><b>월 12/14</b></td><td>주말 제외 → 다음 영업일</td></tr>
-          <tr><td>토 12/12</td><td>12/12</td><td><b>월 12/14</b></td><td>토요일·일요일 확정분도 월요일로 합류</td></tr>
-          <tr><td>일 12/13</td><td>12/13</td><td><b>월 12/14</b></td><td>금·토·일 확정분이 <b>같은 월요일</b> 정산에 함께 잡힘</td></tr>
-          <tr><td>월 12/14</td><td>12/14</td><td><b>화 12/15</b></td><td>월요일 구매확정은 화요일</td></tr>
-        </tbody>
-      </table>
+    <p>공식 도움말의 예시는 목요일 구매확정 → 금요일 정산입니다. 같은 규칙을 2026년 12월 둘째 주에 대면 이렇게 됩니다(12/14~15에 공휴일이 없다는 가정).</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 요일별 정산일 밀림 — 2026년 12월 둘째 주 가상 날짜</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:22%"><col style="width:22%"><col style="width:34%"></colgroup>
+          <thead><tr><th>구매확정일</th><th>정산기준일</th><th>정산예정일</th><th>메모</th></tr></thead>
+          <tbody>
+            <tr><td>목 12/10</td><td>12/10</td><td><b>금 12/11</b></td><td>공식 예시와 같은 구조(목 → 금)</td></tr>
+            <tr><td>금 12/11</td><td>12/11</td><td><b>월 12/14</b></td><td>주말 제외 → 다음 영업일</td></tr>
+            <tr><td>토 12/12</td><td>12/12</td><td><b>월 12/14</b></td><td>토요일·일요일 확정분도 월요일로 합류</td></tr>
+            <tr><td>일 12/13</td><td>12/13</td><td><b>월 12/14</b></td><td>금·토·일 확정분이 같은 월요일 정산에 함께 잡힘</td></tr>
+            <tr><td>월 12/14</td><td>12/14</td><td><b>화 12/15</b></td><td>월요일 구매확정은 화요일</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="note">
-      <b>월요일 정산 금액이 유독 큰 이유</b>
-      금요일·토요일·일요일에 구매확정된 주문이 모두 월요일 정산으로 모입니다.
-      “주말에 확정된 건이 안 들어왔다”가 아니라 <b>같은 날 한 번에 들어온 것</b>입니다.
-      반대로 월요일이 공휴일이면 화요일로 밀립니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 월요일 정산 금액이 유독 큰 이유</div>
+      <div class="note">
+        <b>월요일 정산 금액이 유독 큰 이유</b>
+        금요일·토요일·일요일에 구매확정된 주문이 모두 월요일 정산으로 모입니다.
+        “주말에 확정된 건이 안 들어왔다”가 아니라 같은 날 한 번에 들어온 것입니다.
+        반대로 월요일이 공휴일이면 화요일로 밀립니다.
+      </div>
     </div>
-    <div class="warn">
-      <b>정산일 아침에 통장에 안 보인다고 바로 누락이 아닙니다</b>
-      계좌이체 정산대금은 <strong>오전부터 순차적으로 지급</strong>되며, 많은 판매자에게 보내느라
-      이체 완료 시간이 늦어질 수 있습니다. 이체 시각은 판매자가 정할 수 없습니다.
-      통장 입금자명은 <code>스마트스토어정산</code>, 비즈월렛 출금 건은 <code>스마트스토어비즈월렛</code>으로 보입니다.
-      비즈월렛으로 받는 설정이면 출금을 신청해야 하고, 신청일 이후 1영업일에 입금됩니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 정산일 아침에 통장에 안 보인다고 바로 누락이 아닙니다</div>
+      <div class="warn">
+        <b>정산일 아침에 통장에 안 보인다고 바로 누락이 아닙니다</b>
+        계좌이체 정산대금은 오전부터 순차적으로 지급되며, 많은 판매자에게 보내느라 이체 완료 시간이 늦어질 수 있습니다.
+        이체 시각은 판매자가 정할 수 없습니다. 통장 입금자명은 <code>스마트스토어정산</code>, 비즈월렛 출금 건은 <code>스마트스토어비즈월렛</code>으로 보입니다.
+        비즈월렛으로 받는 설정이면 출금을 신청해야 하고, 신청일 이후 1영업일에 입금됩니다.
+      </div>
     </div>
-    <p>
-      정산내역 조회는 <b>기간 조회 시 최대 1개월</b>입니다. 다만 <b>주문번호나 상품주문번호로 조회하면
-      기간과 관계없이</b> 그 주문의 정산 줄을 볼 수 있으니, 오래된 주문이 의심되면 주문번호로 바로 찾습니다.
-    </p>
+
+    <p>정산내역 조회는 기간 조회 시 최대 1개월이지만, 주문번호·상품주문번호로는 기간 관계없이 그 주문의 정산 줄을 찾을 수 있습니다.</p>
 
     <h2 id="dates">2. 날짜가 5개입니다 — 어느 날짜로 조회했는지가 첫 차이</h2>
     <p>
-      “정산일인데 덜 들어왔다”의 상당수는 금액을 잘못 계산한 것이 아니라
-      <b>서로 다른 날짜를 같은 것으로 보고 비교한</b> 경우입니다.
-      건별 정산내역에는 아래 다섯 날짜가 따로 있습니다.
+      “정산일인데 덜 들어왔다”의 상당수는 금액을 잘못 계산한 것이 아니라 서로 다른 날짜를 같은 것으로 보고 비교한 경우입니다.
+      건별 정산내역에는 아래 다섯 날짜가 따로 있습니다. 정산기준일이 비어 있으면 아직 구매확정 전이고, 정산예정일·정산완료일도 함께 비어 있습니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>날짜</th><th>뜻(공식 기준)</th><th>어디에 쓰나</th></tr></thead>
-        <tbody>
-          <tr><td><b>결제일</b></td><td>구매자가 상품을 결제한 날</td><td>주문·매출장 기준. <b>정산일 계산 기준이 아님</b></td></tr>
-          <tr><td><b>정산기준일</b></td><td>구매확정일(빠른정산은 집화처리일)</td><td>정산 시계가 시작되는 날. 미확정 건은 <b>빈칸</b></td></tr>
-          <tr><td><b>정산예정일</b></td><td>정산기준일 +1영업일</td><td>정산이 완료되는 날. 시스템 오류·지급보류 시 늦어질 수 있음</td></tr>
-          <tr><td><b>정산완료일</b></td><td>정산이 실제로 진행된 날</td><td>일별 정산내역·통장 입금일과 맞출 때</td></tr>
-          <tr><td><b>세금신고기준일</b></td><td>구매확정·반품완료·교환완료일</td><td>세금계산서·부가세신고 기준. <a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-smartstore-date/vat-guide" data-goatcounter-title="부가세 신고 준비 — 매출장·매입장·증빙 분류표 3장">부가세 신고 준비 — 표 3장</a> · <a href="/guides/smartstore-vat-sales-vs-settlement.html" data-goatcounter-click="guide-smartstore-date/vat-diff-guide" data-goatcounter-title="부가세 매출 vs 정산 입금액 차이 — 홈택스 신고 전 대조할 4가지">정산 입금액과의 차이 4가지</a></td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 건별 정산내역의 날짜 5개 — 뜻과 쓰임</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:18%"><col style="width:32%"><col style="width:50%"></colgroup>
+          <thead><tr><th>날짜</th><th>뜻(공식 기준)</th><th>어디에 쓰나</th></tr></thead>
+          <tbody>
+            <tr><td><b>결제일</b></td><td>구매자가 상품을 결제한 날</td><td>주문·매출장 기준. 정산일 계산 기준이 아님</td></tr>
+            <tr><td><b>정산기준일</b></td><td>구매확정일(빠른정산은 집화처리일)</td><td>정산 시계가 시작되는 날. 미확정 건은 빈칸</td></tr>
+            <tr><td><b>정산예정일</b></td><td>정산기준일 +1영업일</td><td>정산이 완료되는 날. 시스템 오류·지급보류 시 늦어질 수 있음</td></tr>
+            <tr><td><b>정산완료일</b></td><td>정산이 실제로 진행된 날</td><td>일별 정산내역·통장 입금일과 맞출 때</td></tr>
+            <tr><td><b>세금신고기준일</b></td><td>구매확정·반품완료·교환완료일</td><td>세금계산서·부가세신고 기준. <a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-smartstore-date/vat-guide" data-goatcounter-title="부가세 신고 준비 — 매출장·매입장·증빙 분류표 3장">부가세 신고 준비 — 표 3장</a> · <a href="/guides/smartstore-vat-sales-vs-settlement.html" data-goatcounter-click="guide-smartstore-date/vat-diff-guide" data-goatcounter-title="부가세 매출 vs 정산 입금액 차이 — 홈택스 신고 전 대조할 4가지">정산 입금액과의 차이 4가지</a></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="note">
-      <b>날짜 세 칸이 비어 있으면 ‘아직’입니다</b>
-      아직 구매확정 전인 <strong>정산 미확정건</strong>은 정산기준일·정산예정일·정산완료일 세 칸이 비어 나옵니다.
-      그래서 정산예정일이나 정산완료일 기준으로 기간을 자르면 그 줄이 <b>목록에서 통째로 빠지고</b>,
-      “이번 정산에서 사라졌다”처럼 보입니다. 미확정 건은 조회기준을 <strong>결제일</strong>로 바꿔 따로 봅니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 날짜 세 칸이 비어 있으면 ‘아직’입니다</div>
+      <div class="note">
+        <b>날짜 세 칸이 비어 있으면 ‘아직’입니다</b>
+        아직 구매확정 전인 정산 미확정건은 <b>정산기준일·정산예정일·정산완료일 세 칸이 비어</b> 나옵니다.
+        그래서 정산예정일이나 정산완료일 기준으로 기간을 자르면 그 줄이 목록에서 통째로 빠지고, “이번 정산에서 사라졌다”처럼 보입니다.
+        미확정 건은 조회기준을 결제일로 바꿔 따로 봅니다.
+      </div>
     </div>
 
     <h2 id="five">3. 정산일인데 덜 들어왔다 — 이유 5가지</h2>
-    <p>
-      정산예정금액과 실제 통장 입금액이 다를 때 원인은 대부분 아래 다섯 곳 중 하나입니다.
-      위에서부터 차례로 확인하면 됩니다.
-    </p>
+    <p>정산예정금액과 실제 통장 입금액이 다를 때 원인은 대부분 아래 다섯 곳 중 하나입니다. 위에서부터 차례로 확인하면 됩니다.</p>
 
     <h3>① 아직 구매확정 전 — 정산 미확정건</h3>
     <p>
-      상태가 <b>정산 미확정건</b>이면 돈이 사라진 게 아니라 <b>정산 시계가 아직 돌지 않은</b> 것입니다.
+      상태가 정산 미확정건이면 돈이 사라진 게 아니라 정산 시계가 아직 돌지 않은 것입니다.
       구매자가 직접 구매확정을 누르지 않으면 자동 구매확정 기준에 따라 확정되고 그다음 영업일에 정산됩니다.
-      구매확정은 '배송중(교환재배송중)' 또는 '배송완료' 상태에서 가능하고,
-      미확정 건은 건별 정산내역에서 조회기준을 <b>결제일</b>로 두고 정산상태 <code>정산 미확정건</code>으로 검색해 확인합니다.
+      구매확정은 ‘배송중(교환재배송중)’ 또는 ‘배송완료’ 상태에서 가능하고, 미확정 건은 건별 정산내역에서 조회기준을 결제일로 두고 정산상태 <code>정산 미확정건</code>으로 검색해 확인합니다.
     </p>
-    <div class="tablewrap" id="autoconfirm">
-      <table>
-        <thead><tr><th>상황</th><th>자동 구매확정</th><th>비고</th></tr></thead>
-        <tbody>
-          <tr><td>배송추적 가능 + <b>배송완료</b></td><td><b>배송완료일 기준 8일 후</b></td><td>3일째 대상 선정 → 5일 내 연장·반품/교환 없으면 확정</td></tr>
-          <tr><td>배송추적 불가(퀵서비스·방문수령·직접전달·화물배송 등)</td><td><b>발송처리일 기준 28일 후</b></td><td>해외 출고지는 발송처리일 기준 45일</td></tr>
-          <tr><td>구매자가 <b>구매확정 연장</b></td><td>원래 예정일부터 <b>10일 뒤</b></td><td>최대 3회(재교환 진행 중이면 4회)</td></tr>
-          <tr><td>판매자가 <b>구매확정 요청</b></td><td>요청 후 <b>5일</b></td><td>보류 사유가 없을 때</td></tr>
-          <tr><td>e쿠폰</td><td>발송일 기준 <b>8일 후</b></td><td>발송 3일 후 대상 선정</td></tr>
-          <tr><td>예약구매·희망일배송</td><td>별도 기준</td><td>상품 유형별 도움말 확인</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 상황별 자동 구매확정 기준</div>
+      <div class="tablewrap" id="autoconfirm">
+        <table class="compact fit">
+          <colgroup><col style="width:34%"><col style="width:24%"><col style="width:42%"></colgroup>
+          <thead><tr><th>상황</th><th>자동 구매확정</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>배송추적 가능 + 배송완료</td><td><b>배송완료일 기준 8일 후</b></td><td>3일째 대상 선정 → 5일 내 연장·반품/교환 없으면 확정</td></tr>
+            <tr><td>배송추적 불가(퀵서비스·방문수령·직접전달·화물배송 등)</td><td><b>발송처리일 기준 28일 후</b></td><td>해외 출고지는 발송처리일 기준 45일</td></tr>
+            <tr><td>구매자가 구매확정 연장</td><td>원래 예정일부터 10일 뒤</td><td>최대 3회(재교환 진행 중이면 4회)</td></tr>
+            <tr><td>판매자가 구매확정 요청</td><td>요청 후 5일</td><td>보류 사유가 없을 때</td></tr>
+            <tr><td>e쿠폰</td><td>발송일 기준 8일 후</td><td>발송 3일 후 대상 선정</td></tr>
+            <tr><td>예약구매·희망일배송</td><td>별도 기준</td><td>상품 유형별 도움말 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="warn">
-      <b>자동 구매확정이 무기한 연장되는 경우</b>
-      허위 송장 사용 등 부정행위가 의심되거나, 배송추적 정보에 문제가 있거나, 구매자가 신고한 경우입니다.
-      배송추적 정보가 발생해야 할 운송장인데 자동 구매확정 예정일 5일 전까지 배송정보가 정상 확인되지 않아도 연장됩니다.
-      또 <strong>본상품과 추가상품은 구매확정이 함께 진행</strong>되어, 한쪽이 구매확정 불가 상태면 나머지도 확정되지 않습니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 자동 구매확정이 무기한 연장되는 경우</div>
+      <div class="warn">
+        <b>자동 구매확정이 무기한 연장되는 경우</b>
+        허위 송장 사용 등 부정행위가 의심되거나, 배송추적 정보에 문제가 있거나, 구매자가 신고한 경우입니다.
+        배송추적 정보가 발생해야 할 운송장인데 자동 구매확정 예정일 5일 전까지 배송정보가 정상 확인되지 않아도 연장됩니다.
+        또 본상품과 추가상품은 구매확정이 함께 진행되어, 한쪽이 구매확정 불가 상태면 나머지도 확정되지 않습니다.
+      </div>
     </div>
-    <p class="small">
-      계산 예시(가정): 12/11(금) 배송완료 → 8일째인 12/19(토) 자동 구매확정 → 다음 영업일인 12/21(월) 정산.
-      배송완료일만 보고 “원래 이번 주 정산이어야 하는데”라고 기대하면 안 되는 이유입니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 계산 예시(가정)</div>
+      <div class="note">
+        <b>계산 예시(가정)</b>
+        12/11(금) 배송완료 → 8일째인 12/19(토) 자동 구매확정 → 다음 영업일인 12/21(월) 정산.
+        배송완료일만 보고 “원래 이번 주 정산이어야 하는데”라고 기대하면 안 되는 이유입니다.
+      </div>
+    </div>
 
     <h3>② 묶음 주문의 배송비는 전체 상품이 끝나야 정산</h3>
-    <p>
-      배송비는 상품과 같은 줄이 아니라 <b>구분이 <code>배송비</code>인 별도 줄</b>입니다.
-      장바구니에 여러 상품을 담아 주문했으면 <b>모든 상품이 종료</b>되어야 배송비 줄이 생깁니다.
-      공식 예시 그대로, A 상품이 화요일에 구매확정돼도 B 상품이 목요일에 구매확정되면
-      배송비는 그다음 영업일인 금요일에야 A·B와 함께 정산됩니다.
-    </p>
-    <p>
-      배송비 줄에는 주문관리(Npay) 수수료만 빠지고 판매수수료는 붙지 않습니다.
-      예를 들어 배송비 3,000원이면 Npay 3.630% 기준 109원이 빠져 <b>2,891원</b>으로 들어옵니다(가정).
-      상품 줄만 보고 “배송비 3,000원이 안 들어왔다”고 판단하지 말고,
-      같은 주문번호로 검색해 <b>배송비 줄과 아직 끝나지 않은 상품</b>이 있는지 확인하세요.
-      수수료가 상품·배송비 어디에 각각 붙는지와 등급별 요율은
-      <a href="/guides/smartstore-fee-margin.html" data-goatcounter-click="guide-smartstore-date/fee-structure" data-goatcounter-title="스마트스토어 수수료 구조와 실제 마진 계산 — 주문관리(Npay)·판매수수료·배송비">스마트스토어 수수료 구조와 실제 마진 계산</a>에 정리했습니다.
-    </p>
+    <p>배송비는 구분이 <code>배송비</code>인 별도 줄이고, 장바구니의 모든 상품이 종료되어야 생깁니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 배송비 줄의 수수료 — Npay만 붙습니다</div>
+      <div class="note">
+        <b>배송비 줄의 수수료 — Npay만 붙습니다</b>
+        배송비는 상품과 같은 줄이 아니라 구분이 배송비인 별도 줄이고, 장바구니에 여러 상품을 담은 주문은 전체 주문이 종료되어야 정산됩니다.
+        공식 예시 그대로, A 상품이 화요일에 구매확정돼도 B 상품이 목요일에 구매확정되면 배송비는 그다음 영업일인 금요일에야 A·B와 함께 정산됩니다.
+        배송비 줄에는 주문관리(Npay) 수수료만 빠지고 판매수수료는 붙지 않습니다.
+        예를 들어 배송비 3,000원이면 Npay 3.630% 기준 109원이 빠져 2,891원으로 들어옵니다(가정).
+        상품 줄만 보고 “배송비 3,000원이 안 들어왔다”고 판단하지 말고, 같은 주문번호로 검색해 배송비 줄과 아직 끝나지 않은 상품이 있는지 확인하세요.
+        수수료가 상품·배송비 어디에 각각 붙는지와 등급별 요율은 <a href="/guides/smartstore-fee-margin.html" data-goatcounter-click="guide-smartstore-date/fee-structure" data-goatcounter-title="스마트스토어 수수료 구조와 실제 마진 계산 — 주문관리(Npay)·판매수수료·배송비">스마트스토어 수수료 구조와 실제 마진 계산</a>에 정리했습니다.
+      </div>
+    </div>
 
     <h3>③ 부분취소·반품 — 주문후 변동금액과 취소 상태</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>상황</th><th>화면에 보이는 모습</th><th>확인할 것</th></tr></thead>
-        <tbody>
-          <tr><td>구매확정 <b>전</b> 취소·반품</td><td><code>정산 전 취소건</code></td><td>정산 대상이 아님. 매출에서도 빼야 함</td></tr>
-          <tr><td>구매확정 <b>후</b> 취소·반품</td><td><code>정산 후 취소</code></td><td>원 거래는 이미 정산됐고, 다음 정산에서 차감</td></tr>
-          <tr><td>빠른정산 후 클레임</td><td><code>빠른정산 회수</code> (마이너스)</td><td>새 수수료가 아니라 먼저 받은 정산금 회수</td></tr>
-          <tr><td>조건부 무료배송 부분취소</td><td><code>주문후 변동금액</code></td><td>2026-06-25 이후 건은 건별 정산내역, 그 이전 건은 항목별 정산 내역 &gt; 일별공제/환급</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 취소·반품 상황별 화면 표시와 확인할 것</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:28%"><col style="width:26%"><col style="width:46%"></colgroup>
+          <thead><tr><th>상황</th><th>화면에 보이는 모습</th><th>확인할 것</th></tr></thead>
+          <tbody>
+            <tr><td>구매확정 전 취소·반품</td><td>정산 전 취소건</td><td>정산 대상이 아님. 매출에서도 빼야 함</td></tr>
+            <tr><td>구매확정 후 취소·반품</td><td>정산 후 취소</td><td>원 거래는 이미 정산됐고, 다음 정산에서 차감</td></tr>
+            <tr><td>빠른정산 후 클레임</td><td><b>빠른정산 회수 (마이너스)</b></td><td>새 수수료가 아니라 먼저 받은 정산금 회수</td></tr>
+            <tr><td>조건부 무료배송 부분취소</td><td>주문후 변동금액</td><td><b>2026-06-25</b> 이후 건은 건별 정산내역, 그 이전 건은 항목별 정산 내역 &gt; 일별공제/환급</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      조건부 무료배송 주문에서 일부 상품이 '구매확정 후 취소'되면, 남은 상품 결제금액이
-      무료배송 기준에 미치지 않을 때 <b>구매자 환불금에서 초기 배송비가 자동 차감</b>됩니다
-      (판매자 귀책 사유로 접수하면 차감되지 않음). 조건이 풀려서 발생한 배송비는
-      <b>취소·반품 완료일 기준 +1영업일</b>에 정산됩니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 조건부 무료배송 부분취소 — 초기 배송비 차감</div>
+      <div class="note">
+        <b>조건부 무료배송 부분취소 — 초기 배송비 차감</b>
+        조건부 무료배송 주문에서 일부 상품이 ‘구매확정 후 취소’되면, 남은 상품 결제금액이 무료배송 기준에 미치지 않을 때 구매자 환불금에서 초기 배송비가 자동 차감됩니다(판매자 귀책 사유로 접수하면 차감되지 않음).
+        조건이 풀려서 발생한 배송비는 취소·반품 완료일 기준 +1영업일에 정산됩니다.
+      </div>
+    </div>
 
     <h3>④ 다음 영업일에 빠지는 별도 공제 — 혜택정산·일별공제·지급보류</h3>
-    <p>
-      건별 정산예정금액에는 <b>판매자부담 구매적립</b>이 포함되지 않습니다(2024-08-01부터).
-      대신 <b>혜택정산</b>에서 다음 영업일 정산 금액에서 차감됩니다.
-      리뷰적립은 리뷰 작성일, 구매적립은 상품주문번호 적립 완료일 기준입니다.
-      구매확정 후 주문이 취소되거나 부적절한 리뷰로 블라인드돼 포인트가 회수되면,
-      처리일 기준 다음 영업일에 판매자에게 환급됩니다.
-    </p>
-    <ul>
-      <li><b>스토어할인 쿠폰</b> — 주문번호 내 모든 상품이 주문종료된 시점 기준 다음 영업일 정산.</li>
-      <li><b>일별공제/환급</b> — 복수구매할인 후 취소, 'Npay 지정택배사'로 반품·교환 상품을 수거해 생긴 배송운임 등은 항목별 정산 내역 &gt; 일별공제/환급에서 차감·환급됩니다.</li>
-      <li><b>네이버 할인지원금</b>(네이버 부담 쿠폰) — 건별 정산내역 &gt; 수수료 상세내역의 결제수단 항목에서 확인.</li>
-      <li><b>지급보류</b> — 항목별 정산 내역의 지급보류에서 금액과 사유를 확인. 사유가 해소되면 해제예정일에 스토어 상태·정산방식에 따라 비즈월렛 또는 계좌로 입금.</li>
-    </ul>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 판매자부담 구매적립은 혜택정산에서 다음 영업일 차감</div>
+      <div class="note">
+        <b>판매자부담 구매적립은 혜택정산에서 다음 영업일 차감</b>
+        건별 정산예정금액에는 판매자부담 구매적립이 포함되지 않습니다(<b>2024-08-01부터</b>). 대신 혜택정산에서 다음 영업일 정산 금액에서 차감됩니다.
+        리뷰적립은 리뷰 작성일, 구매적립은 상품주문번호 적립 완료일 기준입니다.
+        구매확정 후 주문이 취소되거나 부적절한 리뷰로 블라인드돼 포인트가 회수되면, 처리일 기준 다음 영업일에 판매자에게 환급됩니다.
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 혜택정산 밖의 별도 공제 4가지</div>
+      <div class="note">
+        <b>혜택정산 밖의 별도 공제 4가지</b>
+        <ul>
+          <li><b>① 스토어할인 쿠폰</b> — 주문번호 내 모든 상품이 주문종료된 시점 기준 다음 영업일 정산.</li>
+          <li><b>② 일별공제/환급</b> — 복수구매할인 후 취소, ‘Npay 지정택배사’로 반품·교환 상품을 수거해 생긴 배송운임 등은 항목별 정산 내역 &gt; 일별공제/환급에서 차감·환급됩니다.</li>
+          <li><b>③ 네이버 할인지원금(네이버 부담 쿠폰)</b> — 건별 정산내역 &gt; 수수료 상세내역의 결제수단 항목에서 확인.</li>
+          <li><b>④ 지급보류</b> — 항목별 정산 내역의 지급보류에서 금액과 사유를 확인. 사유가 해소되면 해제예정일에 스토어 상태·정산방식에 따라 비즈월렛 또는 계좌로 입금.</li>
+        </ul>
+      </div>
+    </div>
 
     <h3>⑤ 화면·기준이 다름 — 발주 화면·정산 파일·통장</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>보는 곳</th><th>무엇을 보여주나</th><th>대조할 때 주의</th></tr></thead>
-        <tbody>
-          <tr><td>판매관리 &gt; 발주(주문)확인/발송관리</td><td>주문 처리 상태 중심. 정산예정금액에 <b>배송비가 빠져</b> 있고 결제 후 <b>30분~2시간</b> 뒤 노출</td><td>대조 기준 화면이 아님. 참고만</td></tr>
-          <tr><td>정산관리 &gt; 건별 정산내역</td><td>상품주문번호별 정산예정금액·수수료·정산상태·날짜</td><td>정산예정금액은 <b>수수료가 이미 빠진 금액</b>. 여기서 수수료를 또 빼지 않음</td></tr>
-          <tr><td>일별 정산내역</td><td>지급일 단위 합계와 혜택정산·공제</td><td>통장 입금액과 맞출 때는 이 화면의 <b>지급일 합계</b></td></tr>
-          <tr><td>통장·비즈월렛</td><td>실제 입금(또는 지갑 적립)</td><td>주문 한 건 금액과 직접 비교하지 않음</td></tr>
-          <tr><td>홈 대시보드 '오늘정산'·'정산예정'</td><td>요약 금액. 갱신 시점이 서로 다르다는 정리(2차 자료)</td><td>정확한 값은 건별·일별 정산내역에서 확인</td></tr>
-        </tbody>
-      </table>
+    <p>건별 정산내역의 정산예정금액은 수수료가 이미 빠진 금액이라 여기서 수수료를 또 빼면 차액이 생깁니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 화면별로 보여주는 값이 다릅니다</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:27%"><col style="width:41%"><col style="width:32%"></colgroup>
+          <thead><tr><th>보는 곳</th><th>무엇을 보여주나</th><th>대조할 때 주의</th></tr></thead>
+          <tbody>
+            <tr><td>판매관리 &gt; 발주(주문)확인/발송관리</td><td>주문 처리 상태 중심. 정산예정금액에 배송비가 빠져 있고 결제 후 30분~2시간 뒤 노출</td><td>대조 기준 화면이 아님. 참고만</td></tr>
+            <tr><td><b>정산관리 &gt; 건별 정산내역</b></td><td>상품주문번호별 정산예정금액·수수료·정산상태·날짜</td><td><b>정산예정금액은 수수료가 이미 빠진 금액.</b> 여기서 수수료를 또 빼지 않음</td></tr>
+            <tr><td>일별 정산내역</td><td>지급일 단위 합계와 혜택정산·공제</td><td>통장 입금액과 맞출 때는 이 화면의 지급일 합계</td></tr>
+            <tr><td>통장·비즈월렛</td><td>실제 입금(또는 지갑 적립)</td><td>주문 한 건 금액과 직접 비교하지 않음</td></tr>
+            <tr><td>홈 대시보드 ‘오늘정산’·‘정산예정’</td><td>요약 금액. 갱신 시점이 서로 다르다는 정리(2차 자료)</td><td>정확한 값은 건별·일별 정산내역에서 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      <b>빠른정산을 쓰는 계정</b>이면 같은 주문이 두 번 보일 수 있습니다.
-      집화일 기준으로 이미 받은 <code>빠른 정산</code> 금액이 있고, 리뷰적립·기타비용·공제/환급 같은 나머지는
-      구매확정 후 1영업일째 일반정산으로 따로 잡힙니다. 구매확정일 때 이미 받은 금액을 또 기대하면 차이가 생깁니다.
-    </p>
-    <div class="note">
-      두 파일의 <strong>열 이름·수식·10줄 대조</strong>는 이 글에서 되풀이하지 않았습니다.
-      주문 엑셀과 건별 정산내역을 상품주문번호로 붙이는 방법은
-      <a href="/guides/smartstore-settlement-reconcile.html" data-goatcounter-click="guide-smartstore-date/reconcile-guide" data-goatcounter-title="스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표와 차액 수식">스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표와 차액 수식</a>에 있습니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 빠른정산을 쓰는 계정이면 같은 주문이 두 번 보일 수 있습니다</div>
+      <div class="note">
+        <b>빠른정산을 쓰는 계정이면 같은 주문이 두 번 보일 수 있습니다</b>
+        집화일 기준으로 이미 받은 빠른 정산 금액이 있고, 리뷰적립·기타비용·공제/환급 같은 나머지는 구매확정 후 1영업일째 일반정산으로 따로 잡힙니다.
+        구매확정일 때 이미 받은 금액을 또 기대하면 차이가 생깁니다.
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 두 파일의 열 이름·수식·10줄 대조</div>
+      <div class="note">
+        <b>두 파일의 열 이름·수식·10줄 대조</b>
+        두 파일의 열 이름·수식·10줄 대조는 이 글에서 되풀이하지 않았습니다.
+        주문 엑셀과 건별 정산내역을 상품주문번호로 붙이는 방법은 <a href="/guides/smartstore-settlement-reconcile.html" data-goatcounter-click="guide-smartstore-date/reconcile-guide" data-goatcounter-title="스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표와 차액 수식">스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표와 차액 수식</a>에 있습니다.
+      </div>
     </div>
 
     <h2 id="status">4. 상태값 7종 — 이 상태면 아직 · 안 옴 · 이미 받음</h2>
     <p>
       건별 정산내역의 상태를 읽으면 “안 들어온 건지, 안 들어올 건지, 이미 받은 건지”가 갈립니다.
       정의는 공식 도움말 기준이고, 오른쪽은 그 상태를 봤을 때 할 일입니다.
+      정산 미확정건은 기다리는 돈이고, 정산 전 취소건은 정산 대상이 아니며, 정산 후 취소와 빠른정산 회수는 다음 정산에서 차감됩니다.
     </p>
-    <div class="tablewrap" id="status7">
-      <table>
-        <thead><tr><th>정산상태</th><th>뜻(공식)</th><th>지금 할 일</th></tr></thead>
-        <tbody>
-          <tr><td><span class="tag">정산 확정건</span></td><td>미정산 및 구매확정 기준 정산완료</td><td>금액만 대조. 차이가 크면 수수료·할인 항목 확인</td></tr>
-          <tr><td><span class="tag a">정산 미확정건</span></td><td>아직 구매확정 전(빠른정산은 집화처리 전)</td><td><b>기다리는 돈</b>. 배송추적·구매확정 연장·자동 구매확정일 확인</td></tr>
-          <tr><td><span class="tag g">정산 전 취소건</span></td><td>반품완료·취소완료(빠른정산 이용 중이면 집화처리 전 취소 포함)</td><td>정산 대상 아님. 매출에서 빼기</td></tr>
-          <tr><td><span class="tag">일반정산</span></td><td>구매확정 기준 정산완료</td><td>정상. 정산기준일로 월을 나눠 기록</td></tr>
-          <tr><td><span class="tag">빠른 정산</span></td><td>집화처리일 기준 정산완료</td><td>같은 주문의 구매확정일 정산과 <b>중복으로 세지 않기</b></td></tr>
-          <tr><td><span class="tag r">빠른정산 회수</span></td><td>빠른정산 후 클레임 요청으로 빠른정산금 공제(내부기준에 따라 일반정산 대상건으로 판단된 경우 포함)</td><td>마이너스 금액의 정체 확인. 새 수수료가 아님</td></tr>
-          <tr><td><span class="tag r">정산 후 취소</span></td><td>구매확정 후 취소완료</td><td>다음 정산에서 차감. 원 거래와 짝지어 보기</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 정산상태 7종 — 뜻과 지금 할 일</div>
+      <div class="tablewrap" id="status7">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:44%"><col style="width:36%"></colgroup>
+          <thead><tr><th>정산상태</th><th>뜻(공식)</th><th>지금 할 일</th></tr></thead>
+          <tbody>
+            <tr><td><b>정산 확정건</b></td><td>미정산 및 구매확정 기준 정산완료</td><td>금액만 대조. 차이가 크면 수수료·할인 항목 확인</td></tr>
+            <tr><td><b>정산 미확정건</b></td><td>아직 구매확정 전(빠른정산은 집화처리 전)</td><td>기다리는 돈. 배송추적·구매확정 연장·자동 구매확정일 확인</td></tr>
+            <tr><td><b>정산 전 취소건</b></td><td>반품완료·취소완료(빠른정산 이용 중이면 집화처리 전 취소 포함)</td><td>정산 대상 아님. 매출에서 빼기</td></tr>
+            <tr><td><b>일반정산</b></td><td>구매확정 기준 정산완료</td><td>정상. 정산기준일로 월을 나눠 기록</td></tr>
+            <tr><td><b>빠른 정산</b></td><td>집화처리일 기준 정산완료</td><td>같은 주문의 구매확정일 정산과 중복으로 세지 않기</td></tr>
+            <tr><td><b>빠른정산 회수</b></td><td>빠른정산 후 클레임 요청으로 빠른정산금 공제(내부기준에 따라 일반정산 대상건으로 판단된 경우 포함)</td><td>마이너스 금액의 정체 확인. 새 수수료가 아님</td></tr>
+            <tr><td><b>정산 후 취소</b></td><td>구매확정 후 취소완료</td><td>다음 정산에서 차감. 원 거래와 짝지어 보기</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="warn">
-      <b>미확정과 누락은 다릅니다</b>
-      정산 미확정건은 사라진 돈이 아니라 <strong>아직 구매확정되지 않아 정산 시계가 시작되지 않은 돈</strong>입니다.
-      오래 미확정으로 남아 있으면 송장 번호·배송추적 상태를 먼저 보고,
-      자동 구매확정 무기한 연장에 걸린 건인지 확인합니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 미확정과 누락은 다릅니다</div>
+      <div class="warn">
+        <b>미확정과 누락은 다릅니다</b>
+        정산 미확정건은 사라진 돈이 아니라 아직 구매확정되지 않아 정산 시계가 시작되지 않은 돈입니다.
+        오래 미확정으로 남아 있으면 송장 번호·배송추적 상태를 먼저 보고, 자동 구매확정 무기한 연장에 걸린 건인지 확인합니다.
+      </div>
     </div>
 
     <h2 id="checklist">5. 정산일인데 덜 들어왔을 때 — 7단계 체크리스트</h2>
-    <p>
-      정산일 다음 날, “예상보다 덜 들어왔다”면 아래 순서대로만 보면 됩니다.
-      금액을 다시 계산하기 전에 <b>지급일 합계 → 주문 상태 → 별도 공제</b> 순으로 좁힙니다.
-    </p>
-    <ol class="flow">
-      <li><b>그 지급일의 일별 정산내역을 연다</b> 정산관리 &gt; 정산 내역(일별/건별) &gt; 일별 정산내역에서 통장에 찍힌 날(또는 정산예정일)의 <b>지급 대상 금액</b>을 확인합니다.</li>
-      <li><b>같은 날 통장 입금 합계와 비교한다</b> 통장에서 입금자명 <code>스마트스토어정산</code>(비즈월렛이면 <code>스마트스토어비즈월렛</code>)인 입금을 모아 합계를 냅니다. 비즈월렛 정산이면 출금 신청일 이후 1영업일이 지났는지도 봅니다.</li>
-      <li><b>차이가 나면 건별 정산내역을 그 지급일 기준으로 펼친다</b> 정산완료일(또는 정산예정일) 기준으로 그날 지급된 줄을 봅니다. 금액이 빼진 줄, 마이너스 줄, 상태가 다른 줄이 먼저 눈에 띕니다.</li>
-      <li><b>차액 후보 주문은 상품주문번호로 검색한다</b> 기간 제한 없이 그 주문의 정산 줄이 나옵니다. 정산기준일·정산예정일·정산완료일이 비어 있으면 <b>정산 미확정건</b>, 상태가 <code>정산 전 취소건</code>·<code>정산 후 취소</code>·<code>빠른정산 회수</code>인지 확인합니다.</li>
-      <li><b>배송비 줄과 남은 상품을 확인한다</b> 같은 주문번호로 검색해 구분이 <code>배송비</code>인 줄이 있는지, 그 주문에 아직 종료되지 않은 상품이 있는지 봅니다. 배송비는 전체 종료 후 다음 영업일에 별도 줄로 생깁니다.</li>
-      <li><b>항목별 정산 내역에서 별도 공제를 확인한다</b> 혜택정산(구매·리뷰적립, 스토어할인 쿠폰), 일별공제/환급(복수구매할인 취소, Npay 지정반품택배), 지급보류를 차례대로 봅니다. 여기서 설명되면 정상입니다.</li>
-      <li><b>설명되지 않는 차액만 적어 문의한다</b> 상품주문번호, 지급일, 정산기준일, 처음 본 금액과 화면 이름, 차액, 확인한 항목을 적습니다. 화면에 정산중지·지급보류 표시가 있으면 금액 대조를 멈추고 <b>표시된 사유와 해제 안내</b>부터 확인합니다.</li>
-    </ol>
+    <p>정산일 다음 날, “예상보다 덜 들어왔다”면 아래 순서대로만 보면 됩니다. 금액을 다시 계산하기 전에 지급일 합계 → 주문 상태 → 별도 공제 순으로 좁힙니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 정산일 다음 날, 7단계 체크리스트</div>
+      <div class="stepsx">
+        <div class="stepx"><b><span class="no">1</span>그 지급일의 일별 정산내역을 연다</b>정산관리 &gt; 정산 내역(일별/건별) &gt; 일별 정산내역에서 통장에 찍힌 날(또는 정산예정일)의 지급 대상 금액을 확인합니다.</div>
+        <div class="stepx"><b><span class="no">2</span>같은 날 통장 입금 합계와 비교한다</b>통장에서 입금자명 스마트스토어정산(비즈월렛이면 스마트스토어비즈월렛)인 입금을 모아 합계를 냅니다. 비즈월렛 정산이면 출금 신청일 이후 1영업일이 지났는지도 봅니다.</div>
+        <div class="stepx"><b><span class="no">3</span>건별 정산내역을 그 지급일 기준으로 펼친다</b>정산완료일(또는 정산예정일) 기준으로 그날 지급된 줄을 봅니다. 금액이 빠진 줄, 마이너스 줄, 상태가 다른 줄이 먼저 눈에 띕니다.</div>
+        <div class="stepx"><b><span class="no">4</span>차액 후보 주문은 상품주문번호로 검색한다</b>기간 제한 없이 그 주문의 정산 줄이 나옵니다. 정산기준일·정산예정일·정산완료일이 비어 있으면 정산 미확정건, 상태가 정산 전 취소건·정산 후 취소·빠른정산 회수인지 확인합니다.</div>
+        <div class="stepx"><b><span class="no">5</span>배송비 줄과 남은 상품을 확인한다</b>같은 주문번호로 검색해 구분이 배송비인 줄이 있는지, 그 주문에 아직 종료되지 않은 상품이 있는지 봅니다. 배송비는 전체 종료 후 다음 영업일에 별도 줄로 생깁니다.</div>
+        <div class="stepx"><b><span class="no">6</span>항목별 정산 내역에서 별도 공제를 확인한다</b>혜택정산(구매·리뷰적립, 스토어할인 쿠폰), 일별공제/환급(복수구매할인 취소, Npay 지정반품택배), 지급보류를 차례대로 봅니다. 여기서 설명되면 정상입니다.</div>
+        <div class="stepx"><b><span class="no">7</span>설명되지 않는 차액만 적어 문의한다</b>상품주문번호, 지급일, 정산기준일, 처음 본 금액과 화면 이름, 차액, 확인한 항목을 적습니다. 화면에 정산중지·지급보류 표시가 있으면 금액 대조를 멈추고 표시된 사유와 해제 안내부터 확인합니다.</div>
+      </div>
+    </div>
 
     <h3>차액이 보이는 모양별로 먼저 볼 곳</h3>
-    <div class="tablewrap" id="symptom">
-      <table>
-        <thead><tr><th>화면에서 보이는 모양</th><th>먼저 볼 곳</th></tr></thead>
-        <tbody>
-          <tr><td>통장이 일별 정산내역보다 적다</td><td>항목별 정산 내역의 혜택정산·일별공제/환급·지급보류. 비즈월렛 출금 신청 여부</td></tr>
-          <tr><td>주문 하나가 정산 목록에 없다</td><td>결제일 기준으로 다시 조회 → <code>정산 미확정건</code>·<code>정산 전 취소건</code>인지</td></tr>
-          <tr><td>상품은 들어왔는데 배송비만 없다</td><td>같은 주문의 다른 상품이 아직 종료되지 않았는지. 구분 <code>배송비</code> 줄</td></tr>
-          <tr><td>정산금이 예상보다 크다 / 마이너스 줄이 있다</td><td><code>빠른정산 회수</code>·<code>정산 후 취소</code>·주문후 변동금액인지</td></tr>
-          <tr><td>정산예정일이 지났는데 정산완료일이 비어 있다</td><td>지급보류 표시·사유. 시스템 오류 안내(공식 도움말)</td></tr>
-          <tr><td>같은 금액이 여러 지급일에서 계속 빠진다</td><td>금액 대조를 멈추고 정산중지·지급보류 사유 확인</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 차액이 보이는 모양별로 먼저 볼 곳</div>
+      <div class="tablewrap" id="symptom">
+        <table class="compact fit">
+          <colgroup><col style="width:44%"><col style="width:56%"></colgroup>
+          <thead><tr><th>화면에서 보이는 모양</th><th>먼저 볼 곳</th></tr></thead>
+          <tbody>
+            <tr><td>통장이 일별 정산내역보다 적다</td><td>항목별 정산 내역의 혜택정산·일별공제/환급·지급보류. 비즈월렛 출금 신청 여부</td></tr>
+            <tr><td>주문 하나가 정산 목록에 없다</td><td>결제일 기준으로 다시 조회 → 정산 미확정건 · 정산 전 취소건인지</td></tr>
+            <tr><td>상품은 들어왔는데 배송비만 없다</td><td>같은 주문의 다른 상품이 아직 종료되지 않았는지. 구분 배송비 줄</td></tr>
+            <tr><td>정산금이 예상보다 크다 / 마이너스 줄이 있다</td><td>빠른정산 회수 · 정산 후 취소 · 주문후 변동금액인지</td></tr>
+            <tr><td>정산예정일이 지났는데 정산완료일이 비어 있다</td><td>지급보류 표시·사유. 시스템 오류 안내(공식 도움말)</td></tr>
+            <tr><td><b>같은 금액이 여러 지급일에서 계속 빠진다</b></td><td><b>금액 대조를 멈추고 정산중지·지급보류 사유 확인</b></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <h2 id="example">6. 가상 예시 — 월요일 정산일에 68,394원이 들어온 이유</h2>
     <p>
-      아래는 이해를 돕기 위한 <b>가상 예시</b>입니다. 주문번호·금액·날짜는 모두 만들어 낸 값이고,
-      판매자 등급은 <b>일반(Npay 3.630%, 부가세 포함)</b>, 매출연동수수료는 <b>3%</b>,
-      원 단위 반올림, 2026-12-14(월)은 공휴일이 아니라고 가정했습니다.
+      아래는 이해를 돕기 위한 가상 예시입니다. 주문번호·금액·날짜는 모두 만들어 낸 값이고, 판매자 등급은 일반(Npay 3.630%, 부가세 포함), 매출연동수수료는 3%, 원 단위 반올림, 2026-12-14(월)은 공휴일이 아니라고 가정했습니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>주문</th><th class="num">결제금액</th><th>구매확정일</th><th>정산예정일</th><th>정산상태</th><th class="num">이번 입금</th></tr></thead>
-        <tbody>
-          <tr><td>F</td><td class="num">12,000</td><td>금 12/11</td><td>월 12/14</td><td>일반정산</td><td class="num">11,204</td></tr>
-          <tr><td>C</td><td class="num">15,000</td><td>토 12/12</td><td>월 12/14</td><td>일반정산</td><td class="num">14,005</td></tr>
-          <tr><td>A</td><td class="num">30,000</td><td>일 12/13</td><td>월 12/14</td><td>일반정산</td><td class="num">28,011</td></tr>
-          <tr><td>B</td><td class="num">20,000</td><td>일 12/13</td><td>월 12/14</td><td>일반정산</td><td class="num">18,674</td></tr>
-          <tr><td>D</td><td class="num">10,000</td><td>배송중</td><td>—</td><td><b>정산 미확정건</b></td><td class="num">—</td></tr>
-          <tr><td>C·D 배송비</td><td class="num">3,000</td><td>D 종료 후</td><td>—</td><td>배송비 대기</td><td class="num">—</td></tr>
-          <tr><td><b>합계</b></td><td class="num"><b>90,000</b></td><td></td><td></td><td></td><td class="num"><b>71,894</b></td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 월요일 정산일 가상 예시 — 주문 7줄</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:12%"><col style="width:17%"><col style="width:17%"><col style="width:17%"><col style="width:20%"><col style="width:17%"></colgroup>
+          <thead><tr><th>주문</th><th class="num">결제금액</th><th>구매확정일</th><th>정산예정일</th><th>정산상태</th><th class="num">이번 입금</th></tr></thead>
+          <tbody>
+            <tr><td>F</td><td class="num">12,000</td><td>금 12/11</td><td>월 12/14</td><td>일반정산</td><td class="num">11,204</td></tr>
+            <tr><td>C</td><td class="num">15,000</td><td>토 12/12</td><td>월 12/14</td><td>일반정산</td><td class="num">14,005</td></tr>
+            <tr><td>A</td><td class="num">30,000</td><td>일 12/13</td><td>월 12/14</td><td>일반정산</td><td class="num">28,011</td></tr>
+            <tr><td>B</td><td class="num">20,000</td><td>일 12/13</td><td>월 12/14</td><td>일반정산</td><td class="num">18,674</td></tr>
+            <tr><td>D</td><td class="num">10,000</td><td>배송중</td><td>—</td><td>정산 미확정건</td><td class="num">—</td></tr>
+            <tr><td>C·D 배송비</td><td class="num">3,000</td><td>D 종료 후</td><td>—</td><td>배송비 대기</td><td class="num">—</td></tr>
+            <tr><td><b>합계</b></td><td class="num"><b>90,000</b></td><td></td><td></td><td></td><td class="num"><b>71,894</b></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      먼저 4건의 정산예정금액을 검산하면
-      12,000 − 436(Npay) − 360(매출연동) = <b>11,204</b>,
-      15,000 − 545 − 450 = <b>14,005</b>,
-      30,000 − 1,089 − 900 = <b>28,011</b>,
-      20,000 − 726 − 600 = <b>18,674</b>입니다. 합계는 <b>71,894원</b>입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>같은 지급일(12/14)에 붙은 별도 항목</th><th class="num">금액</th><th>어디서 보나</th></tr></thead>
-        <tbody>
-          <tr><td>판매자부담 구매적립 (적립완료 12/13 → 다음 영업일 차감)</td><td class="num">−1,000</td><td>항목별 정산 내역 &gt; 혜택정산</td></tr>
-          <tr><td>Npay 지정택배사 반품 수거 배송운임</td><td class="num">−2,500</td><td>항목별 정산 내역 &gt; 일별공제/환급</td></tr>
-          <tr><td><b>통장 입금</b> (71,894 − 1,000 − 2,500)</td><td class="num"><b>68,394</b></td><td>입금자명 <code>스마트스토어정산</code></td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> 4건 정산예정금액 검산</div>
+      <pre>12,000 − 436(Npay) − 360(매출연동) = 11,204
+15,000 − 545 − 450 = 14,005
+30,000 − 1,089 − 900 = 28,011
+20,000 − 726 − 600 = 18,674
+합계 71,894원</pre>
     </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 25</span> 같은 지급일(12/14)에 붙은 별도 항목</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:54%"><col style="width:16%"><col style="width:30%"></colgroup>
+          <thead><tr><th>같은 지급일(12/14)에 붙은 별도 항목</th><th class="num">금액</th><th>어디서 보나</th></tr></thead>
+          <tbody>
+            <tr><td>판매자부담 구매적립 (적립완료 12/13 → 다음 영업일 차감)</td><td class="num">−1,000</td><td>항목별 정산 내역 &gt; 혜택정산</td></tr>
+            <tr><td>Npay 지정택배사 반품 수거 배송운임</td><td class="num">−2,500</td><td>항목별 정산 내역 &gt; 일별공제/환급</td></tr>
+            <tr><td><b>통장 입금 (71,894 − 1,000 − 2,500)</b></td><td class="num"><b>68,394</b></td><td>입금자명 스마트스토어정산</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <p>
-      정산예정금액 합계 71,894원과 통장 입금 68,394원의 차이 <b>3,500원</b>은
-      사라진 돈이 아니라 같은 지급일에 붙은 <b>혜택정산 1,000원</b>과 <b>일별공제 2,500원</b>입니다.
-      그리고 통장에 아예 없는 D 상품 10,000원은 아직 <b>정산 미확정건</b>이라 정산 시계가 돌지 않았습니다.
-      D가 구매확정되면 상품 줄 9,337원(10,000 − 363 − 300)이, 배송비 3,000원은 D 종료 후 별도 줄
-      <b>2,891원</b>(3,000 − Npay 109)으로 다음 정산에 들어옵니다.
+      정산예정금액 합계 71,894원과 통장 입금 68,394원의 차이 3,500원은 사라진 돈이 아니라 같은 지급일에 붙은 혜택정산 1,000원과 일별공제 2,500원입니다.
+      그리고 통장에 아예 없는 D 상품 10,000원은 아직 정산 미확정건이라 정산 시계가 돌지 않았습니다.
+      D가 구매확정되면 상품 줄 9,337원(10,000 − 363 − 300)이, 배송비 3,000원은 D 종료 후 별도 줄 2,891원(3,000 − Npay 109)으로 다음 정산에 들어옵니다.
     </p>
-    <div class="tip">
-      <b>이 예시에서 배우는 것</b>
-      “정산예정금액을 다 더했는데 통장이 모자라다”는 대부분 ① 같은 지급일에 붙은 <strong>혜택정산·공제</strong>를 빼지 않았거나
-      ② 아직 구매확정 전인 <strong>미확정건</strong>과 전체 종료를 기다리는 <strong>배송비</strong>를 함께 더한 경우입니다.
-      차액을 구성 항목으로 하나씩 설명할 수 있으면 정상입니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 26</span> 이 예시에서 배우는 것</div>
+      <div class="tip">
+        <b>이 예시에서 배우는 것</b>
+        “정산예정금액을 다 더했는데 통장이 모자라다”는 대부분 ① 같은 지급일에 붙은 혜택정산·공제를 빼지 않았거나 ② 아직 구매확정 전인 미확정건과 전체 종료를 기다리는 배송비를 함께 더한 경우입니다.
+        차액을 구성 항목으로 하나씩 설명할 수 있으면 정상입니다.
+      </div>
     </div>
 
     <h2 id="fast">7. 빠른정산 — 집화일 기준, 제외 주문, 신청 조건</h2>
     <p>
-      빠른정산은 구매확정을 기다리지 않고 <b>집화처리일 기준 1영업일째</b>에
-      상품 결제금액과 배송비의 정산예정금액을 먼저 지급하는 방식입니다.
-      수수료와 혜택 정산은 미리 반영되고, <b>리뷰적립·기타비용·공제와 환급</b> 같은 나머지는
-      구매확정 후 1영업일째 <b>일반정산</b>으로 따로 처리됩니다.
+      빠른정산은 구매확정을 기다리지 않고 집화처리일 기준 1영업일째에 상품 결제금액과 배송비의 정산예정금액을 먼저 지급하는 방식입니다.
+      수수료와 혜택 정산은 미리 반영되고, 리뷰적립·기타비용·공제와 환급 같은 나머지는 구매확정 후 1영업일째 일반정산으로 따로 처리됩니다.
+      빠른정산을 쓰면 같은 주문의 정산이 집화일 기준과 구매확정일 기준 두 번에 나뉘어 보입니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th>일반정산</th><th>빠른정산</th></tr></thead>
-        <tbody>
-          <tr><td>기준 시점</td><td>구매확정·반품완료·교환완료</td><td><b>집화처리일</b>(CJ 직배송은 배송시작일)</td></tr>
-          <tr><td>지급 시점</td><td>기준일 +1영업일</td><td>집화일 +1영업일</td></tr>
-          <tr><td>먼저 오는 돈</td><td>전부</td><td>상품 결제금액과 배송비의 정산예정금액(수수료·혜택 반영)</td></tr>
-          <tr><td>나중에 오는 돈</td><td>—</td><td>리뷰적립·기타비용·공제/환급 → 구매확정 후 일반정산</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 27</span> 일반정산 vs 빠른정산</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:38%"><col style="width:40%"></colgroup>
+          <thead><tr><th>구분</th><th>일반정산</th><th>빠른정산</th></tr></thead>
+          <tbody>
+            <tr><td><b>기준 시점</b></td><td>구매확정·반품완료·교환완료</td><td><b>집화처리일 (CJ 직배송은 배송시작일)</b></td></tr>
+            <tr><td><b>지급 시점</b></td><td>기준일 +1영업일</td><td><b>집화일 +1영업일</b></td></tr>
+            <tr><td><b>먼저 오는 돈</b></td><td>전부</td><td>상품 결제금액과 배송비의 정산예정금액(수수료·혜택 반영)</td></tr>
+            <tr><td><b>나중에 오는 돈</b></td><td>—</td><td>리뷰적립·기타비용·공제/환급 → 구매확정 후 일반정산</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      예를 들어 상품 결제금액 10,000원 + 배송비 100원, Npay 수수료 303원인 주문이 목요일에 집화되면
-      금요일에 <b>9,797원</b>이 먼저 들어오고, 이후 구매확정되면 리뷰적립 같은 나머지만 일반정산으로 옵니다.
-      빠른정산 자체에 따로 붙는 수수료는 없고, Npay 수수료와 판매수수료는 그대로 부과됩니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 28</span> 빠른정산 계산 예시</div>
+      <div class="note">
+        <b>빠른정산 계산 예시</b>
+        상품 결제금액 10,000원 + 배송비 100원, Npay 수수료 303원인 주문이 목요일에 집화되면 금요일에 9,797원이 먼저 들어오고, 이후 구매확정되면 리뷰적립 같은 나머지만 일반정산으로 옵니다.
+        빠른정산 자체에 따로 붙는 수수료는 없고, Npay 수수료와 판매수수료는 그대로 부과됩니다.
+      </div>
+    </div>
+
     <h3>빠른정산에서 빠지는 주문</h3>
-    <ul>
-      <li>배송추적이 안 되는 주문(직접전달·방문수령 등), 해외배송 상품, 실물 배송이 없는 e쿠폰</li>
-      <li>예약구매 상품 — 예약구매로 등록하지 않았어도 상품명·옵션명·상세설명에 예약발송이라고 안내한 상품 포함</li>
-      <li>취소·교환·반품 같은 클레임이 생긴 주문, 부정거래·비정상 거래로 판정된 주문</li>
-      <li>배송 트래킹이 되지 않아 스마트스토어가 <b>집화</b> 상태로 인식하지 못한 주문</li>
-    </ul>
-    <div class="note">
-      <b>집화일은 택배사 조회 화면과 다를 수 있습니다</b>
-      기준이 되는 날짜는 택배사 연동업체가 최초 전송한 집화 정보를 <strong>스마트스토어가 인식한 날</strong>입니다.
-      송장을 정확하게, 제때 입력하는 것이 빠른정산을 제대로 받는 첫걸음입니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 29</span> 빠른정산 대상에서 빠지는 주문</div>
+      <div class="note">
+        <b>빠른정산 대상에서 빠지는 주문</b>
+        <ul>
+          <li><b>①</b> 배송추적이 안 되는 주문(직접전달·방문수령 등), 해외배송 상품, 실물 배송이 없는 e쿠폰</li>
+          <li><b>②</b> 예약구매 상품 — 예약구매로 등록하지 않았어도 상품명·옵션명·상세설명에 예약발송이라고 안내한 상품 포함</li>
+          <li><b>③</b> 취소·교환·반품 같은 클레임이 생긴 주문, 부정거래·비정상 거래로 판정된 주문</li>
+          <li><b>④</b> 배송 트래킹이 되지 않아 스마트스토어가 집화 상태로 인식하지 못한 주문</li>
+        </ul>
+      </div>
     </div>
-    <p>
-      신청은 국내 사업자가 <code>정산관리 &gt; 빠른정산 &gt; 신청관리</code>에서
-      <b>매월 2일부터 말일까지 PC(또는 PC 버전)</b>로 하고, 사업자 단위가 아니라 <b>스토어 계정 단위</b>입니다.
-      스마트스토어에 등록된 대표자 개인 명의 휴대폰 본인인증이 필요하고(법인 명의 휴대폰 불가),
-      직전 3개월 안에 양도양수·대표자 변경 승인 이력이 있으면 신청할 수 없습니다.
-      <b>신청 완료일 다음 날</b> 집화·배송시작된 주문부터 적용됩니다.
-    </p>
-    <div class="warn">
-      <b>거래건수·반품률의 구체 숫자는 공개 도움말에 없습니다</b>
-      공식 안내에는 거래건수·반품률을 매월 1일 산정하고 내부조건을 매일 산정한다는 방식만 있고,
-      몇 건·몇 %라는 숫자는 적혀 있지 않습니다. 다른 블로그의 숫자를 내 기준으로 삼지 말고
-      <strong>내 판매자센터의 자격 상태</strong>를 확인하세요.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 30</span> 집화일은 택배사 조회 화면과 다를 수 있습니다</div>
+      <div class="note">
+        <b>집화일은 택배사 조회 화면과 다를 수 있습니다</b>
+        기준이 되는 날짜는 택배사 연동업체가 최초 전송한 집화 정보를 스마트스토어가 인식한 날입니다.
+        송장을 정확하게, 제때 입력하는 것이 빠른정산을 제대로 받는 첫걸음입니다.
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 31</span> 빠른정산 신청 조건</div>
+      <div class="note">
+        <b>빠른정산 신청 조건</b>
+        신청은 국내 사업자가 <code>정산관리 &gt; 빠른정산 &gt; 신청관리</code>에서 매월 2일부터 말일까지 PC(또는 PC 버전)로 하고, 사업자 단위가 아니라 스토어 계정 단위입니다.
+        스마트스토어에 등록된 대표자 개인 명의 휴대폰 본인인증이 필요하고(법인 명의 휴대폰 불가), 직전 3개월 안에 양도양수·대표자 변경 승인 이력이 있으면 신청할 수 없습니다.
+        신청 완료일 다음 날 집화·배송시작된 주문부터 적용됩니다.
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 32</span> 거래건수·반품률의 구체 숫자는 공개 도움말에 없습니다</div>
+      <div class="warn">
+        <b>거래건수·반품률의 구체 숫자는 공개 도움말에 없습니다</b>
+        공식 안내에는 거래건수·반품률을 매월 1일 산정하고 내부조건을 매일 산정한다는 방식만 있고, 몇 건·몇 %라는 숫자는 적혀 있지 않습니다.
+        다른 블로그의 숫자를 내 기준으로 삼지 말고 내 판매자센터의 자격 상태를 확인하세요.
+      </div>
     </div>
 
     <h2 id="mistake">8. 자주 하는 실수 6가지</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>실수</th><th>결과</th><th>바로잡는 법</th></tr></thead>
-        <tbody>
-          <tr><td>결제일 기준으로 정산일을 셈</td><td>하루~열흘 이상 어긋남</td><td>주문 종료(구매확정·반품완료·교환완료) +1영업일. 자동 확정은 배송완료·발송처리 기준</td></tr>
-          <tr><td>정산 파일의 정산예정금액에서 수수료를 또 뺌</td><td>수수료만큼 차액이 생김</td><td>정산예정금액은 수수료가 이미 빠진 값</td></tr>
-          <tr><td>상품 줄만 보고 배송비 누락이라 판단</td><td>없는 누락을 쫓음</td><td>같은 주문번호로 검색해 구분 <code>배송비</code> 줄과 남은 상품 확인</td></tr>
-          <tr><td>미확정 건을 누락으로 셈</td><td>시간을 낭비</td><td>결제일 기준 조회 → <code>정산 미확정건</code> 분리</td></tr>
-          <tr><td>통장 입금액을 주문 한 건과 비교</td><td>항상 안 맞음</td><td>같은 지급일의 합계와 비교</td></tr>
-          <tr><td>빠른정산 받은 주문을 구매확정일에 또 기대</td><td>이중 계산</td><td><code>빠른 정산</code>·<code>빠른정산 회수</code>·일반정산 잔여 항목 구분</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 33</span> 자주 하는 실수 6가지 — 결과와 바로잡는 법</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:31%"><col style="width:23%"><col style="width:46%"></colgroup>
+          <thead><tr><th>실수</th><th>결과</th><th>바로잡는 법</th></tr></thead>
+          <tbody>
+            <tr><td>① 결제일 기준으로 정산일을 셈</td><td>하루~열흘 이상 어긋남</td><td>주문 종료(구매확정·반품완료·교환완료) +1영업일. 자동 확정은 배송완료·발송처리 기준</td></tr>
+            <tr><td>② 정산 파일의 정산예정금액에서 수수료를 또 뺌</td><td>수수료만큼 차액이 생김</td><td>정산예정금액은 수수료가 이미 빠진 값</td></tr>
+            <tr><td>③ 상품 줄만 보고 배송비 누락이라 판단</td><td>없는 누락을 쫓음</td><td>같은 주문번호로 검색해 구분 배송비 줄과 남은 상품 확인</td></tr>
+            <tr><td>④ 미확정 건을 누락으로 셈</td><td>시간을 낭비</td><td>결제일 기준 조회 → 정산 미확정건 분리</td></tr>
+            <tr><td>⑤ 통장 입금액을 주문 한 건과 비교</td><td>항상 안 맞음</td><td>같은 지급일의 합계와 비교</td></tr>
+            <tr><td>⑥ 빠른정산 받은 주문을 구매확정일에 또 기대</td><td>이중 계산</td><td>빠른 정산 · 빠른정산 회수 · 일반정산 잔여 항목 구분</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
+
 
     <h2 id="free">9. 오늘 10분 — 무료로 확인하는 순서</h2>
     <p>
@@ -673,39 +900,33 @@ pre{white-space:pre-wrap;word-break:break-word}
     <h2 id="faq">10. 자주 묻는 질문</h2>
     <details>
       <summary>스마트스토어 정산일은 결제일부터 며칠 뒤인가요?</summary>
-      <p>결제일이 아니라 주문이 종료된 날(구매확정·반품완료·교환완료)부터 1영업일째입니다. 주말과 공휴일은 빼고 셉니다. 빠른정산 대상 주문은 구매확정 대신 집화처리일을 기준으로 1영업일째 지급됩니다. 구매자의 결제수단과 상관없이 같은 기준이 적용됩니다.</p>
+      <p>결제일이 아니라 주문이 종료된 날(구매확정·반품완료·교환완료)부터 1영업일째입니다. 주말과 공휴일은 빼고 셉니다. 빠른정산 대상 주문은 구매확정 대신 집화처리일을 기준으로 1영업일째 지급됩니다. 구매자의 결제수단과 상관없이 같은 기준이 적용됩니다. <a href="#daycalc">→ 1절·시각자료 2</a></p>
     </details>
     <details>
       <summary>금요일에 구매확정되면 정산은 언제 들어오나요?</summary>
-      <p>주말을 빼고 다음 영업일인 월요일이 정산예정일입니다. 토요일·일요일에 구매확정된 주문도 다음 영업일인 월요일로 오기 때문에 금·토·일 확정분이 같은 월요일 정산에 함께 잡힙니다. 월요일이 공휴일이면 그다음 영업일로 넘어가고, 계좌이체는 오전부터 순차적으로 지급됩니다.</p>
+      <p>주말을 빼고 다음 영업일인 월요일이 정산예정일입니다. 토요일·일요일에 구매확정된 주문도 다음 영업일인 월요일로 오기 때문에 금·토·일 확정분이 같은 월요일 정산에 함께 잡힙니다. 월요일이 공휴일이면 그다음 영업일로 넘어가고, 계좌이체는 오전부터 순차적으로 지급됩니다. <a href="#daycalc">→ 1절·시각자료 3~5</a></p>
     </details>
     <details>
       <summary>정산일인데 통장에 덜 들어왔어요. 무엇부터 보나요?</summary>
-      <p>통장 입금액은 주문 한 건이 아니라 같은 지급일의 합계입니다. 먼저 일별 정산내역에서 그 지급일의 지급 대상 금액을 보고 같은 날 통장의 스마트스토어정산 입금 합계와 비교하세요. 차이가 나면 건별 정산내역에서 상품주문번호로 상태와 정산기준일·정산예정일·정산완료일을 확인합니다. 정산 미확정건, 정산 전 취소건, 정산 후 취소, 빠른정산 회수가 있는지부터 봅니다.</p>
-    </details>
-    <details>
-      <summary>구매확정을 누르지 않으면 언제 정산되나요?</summary>
-      <p>배송추적이 되는 택배로 배송완료된 주문은 배송완료일 기준 8일 후 자동 구매확정됩니다. 퀵서비스·방문수령·직접전달처럼 배송완료를 확인할 수 없는 주문은 발송처리일 기준 28일(해외 출고는 45일)입니다. 구매확정을 연장하면 예정일부터 10일 뒤이고 최대 3회까지 가능합니다. 허위 송장 의심이나 배송추적 문제, 구매자 신고가 있으면 자동 구매확정이 무기한 연장될 수 있습니다.</p>
+      <p>통장 입금액은 주문 한 건이 아니라 같은 지급일의 합계입니다. 먼저 일별 정산내역에서 그 지급일의 지급 대상 금액을 보고 같은 날 통장의 스마트스토어정산 입금 합계와 비교하세요. 차이가 나면 건별 정산내역에서 상품주문번호로 상태와 정산기준일·정산예정일·정산완료일을 확인합니다. 정산 미확정건, 정산 전 취소건, 정산 후 취소, 빠른정산 회수가 있는지부터 봅니다. <a href="#checklist">→ 5절·시각자료 21</a></p>
     </details>
     <details>
       <summary>배송비는 왜 따로 늦게 들어오나요?</summary>
-      <p>배송비는 상품과 같은 줄이 아니라 구분이 배송비인 별도 줄이고, 장바구니에 여러 상품을 담은 주문은 전체 주문이 종료되어야 정산됩니다. 공식 예시처럼 A 상품이 먼저 구매확정돼도 B 상품이 구매확정된 다음 영업일에 배송비가 함께 정산됩니다. 배송비 줄에는 결제수수료만 빠지고 매출연동수수료는 붙지 않습니다.</p>
-    </details>
-    <details>
-      <summary>정산예정금액과 실제 입금액이 다른 이유 5가지는 무엇인가요?</summary>
-      <p>첫째 아직 구매확정 전이라 정산 미확정건으로 남은 돈, 둘째 전체 주문이 끝나야 정산되는 배송비, 셋째 부분취소·반품에 따른 주문후 변동금액과 정산 전·후 취소·빠른정산 회수, 넷째 구매적립·리뷰적립·스토어할인 쿠폰 같은 혜택정산과 일별공제·지급보류, 다섯째 발주 화면·정산 파일·통장이 보여주는 기준과 범위가 다른 것입니다.</p>
+      <p>배송비는 상품과 같은 줄이 아니라 구분이 배송비인 별도 줄이고, 장바구니에 여러 상품을 담은 주문은 전체 주문이 종료되어야 정산됩니다. 공식 예시처럼 A 상품이 먼저 구매확정돼도 B 상품이 구매확정된 다음 영업일에 배송비가 함께 정산됩니다. 배송비 줄에는 결제수수료만 빠지고 매출연동수수료는 붙지 않습니다. <a href="#five">→ 3절 ②·시각자료 11</a></p>
     </details>
     <details>
       <summary>빠른정산을 쓰면 구매확정 전에 다 받을 수 있나요?</summary>
-      <p>빠른정산은 집화처리일 기준 1영업일째에 상품 결제금액과 배송비의 정산예정금액을 먼저 지급하는 방식입니다. 리뷰적립·기타비용·공제와 환급은 구매확정 후 1영업일째 일반정산으로 남습니다. 배송추적 불가, 해외배송, e쿠폰, 예약구매, 클레임 주문 등은 빠른정산 대상에서 빠집니다. 신청은 국내 사업자가 매월 2일부터 말일까지 PC에서 스토어 계정별로 하고 대표자 개인 명의 휴대폰 인증이 필요합니다.</p>
+      <p>빠른정산은 집화처리일 기준 1영업일째에 상품 결제금액과 배송비의 정산예정금액을 먼저 지급하는 방식입니다. 리뷰적립·기타비용·공제와 환급은 구매확정 후 1영업일째 일반정산으로 남습니다. 배송추적 불가, 해외배송, e쿠폰, 예약구매, 클레임 주문 등은 빠른정산 대상에서 빠집니다. 신청은 국내 사업자가 매월 2일부터 말일까지 PC에서 스토어 계정별로 하고 대표자 개인 명의 휴대폰 인증이 필요합니다. <a href="#fast">→ 7절·시각자료 27~31</a></p>
     </details>
     <details>
       <summary>정산이 아예 멈춘 것 같습니다. 어디를 보나요?</summary>
-      <p>화면에 정산중지나 지급보류 표시가 있는지 먼저 봅니다. 항목별 정산 내역의 지급보류에서 금액과 사유를 확인할 수 있고, 사유가 해소되면 해제예정일에 스토어 상태와 정산방식에 따라 비즈월렛이나 계좌로 입금됩니다. 정산계좌 해지·거래중지나 고객정보확인제도 미이행 같은 사유도 공식 도움말에 안내되어 있으니, 표시된 사유 문구를 우선으로 하고 해제 방법은 판매자센터 안내를 따르세요.</p>
+      <p>화면에 정산중지나 지급보류 표시가 있는지 먼저 봅니다. 항목별 정산 내역의 지급보류에서 금액과 사유를 확인할 수 있고, 사유가 해소되면 해제예정일에 스토어 상태와 정산방식에 따라 비즈월렛이나 계좌로 입금됩니다. 정산계좌 해지·거래중지나 고객정보확인제도 미이행 같은 사유도 공식 도움말에 안내되어 있으니, 표시된 사유 문구를 우선으로 하고 해제 방법은 판매자센터 안내를 따르세요. <a href="#checklist">→ 3절 ④·5절·시각자료 15·22</a></p>
     </details>
+    <p class="small" style="margin-top:14px">이 글은 법률·세무 자문이 아니고, 예시 금액은 가상 값입니다. 2026-12-16에 확인한 스마트스토어·네이버페이 공개 도움말을 정리한 것이고, 2026-12-20에 다시 확인했습니다. 확정 금액은 항상 내 판매자센터 정산 화면에서 확인하세요.</p>
 
     <h2 id="source">확인한 공개 자료</h2>
-    <ul class="small">
+    <details class="srcbox"><summary>근거 자료·공개 안내 보기 (2026-12-16 확인 · 2026-12-20 재확인)</summary>
+<ul class="small">
       <li>스마트스토어 고객센터 — 정산금액 입금 시기(주문 종료 +1영업일, 배송비 전체 종료, 입금자명, 비즈월렛 출금 1영업일): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=4121" rel="nofollow noopener" target="_blank">faqId=4121</a></li>
       <li>스마트스토어 고객센터 — 정산 시기·정산내역 조회방법(구매확정 다음 영업일 예시, 배송비 예시): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3630" rel="nofollow noopener" target="_blank">faqId=3630</a></li>
       <li>스마트스토어 고객센터 — 모든 주문건에 대한 정산내역 확인 방법(날짜 5개 정의·정산 상태 7종·조회기간): <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3604" rel="nofollow noopener" target="_blank">faqId=3604</a></li>
@@ -719,6 +940,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       <li>네이버페이 고객센터 — 자동구매확정 기준(배송완료 8일, 추적 불가 28일·해외 45일, 연장 10일, e쿠폰 8일): <a href="https://help.pay.naver.com/faq/content.help?faqId=10748" rel="nofollow noopener" target="_blank">faqId=10748</a></li>
       <li>참고(2차 정리) — 정산 미확정건 조회 순서·빠른정산 신청 조건: <a href="https://doreve.co.kr/insight/smartstore-settlement-date-fast-settlement/" rel="nofollow noopener" target="_blank">DOREVE Insight</a>, <a href="https://sajangmarketing.com/guide/quick-settlement.html" rel="nofollow noopener" target="_blank">사장님 마케팅 교실</a>, <a href="https://blog.ccfmedu.co.kr/smartstore-settlement-date-guide" rel="nofollow noopener" target="_blank">CCFM 블로그</a></li>
     </ul>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -735,7 +957,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
