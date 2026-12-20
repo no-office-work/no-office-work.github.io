@@ -26,6 +26,141 @@
 <meta name="twitter:description" content="1,330행 자동 점검에서 확인필요 50건·확인이 필요한 차액 158,492원(차액 12건 32,600 + 정산서에만 있는 4건 125,892). 매달 반복되는 실수 3가지와 점검 순서.">
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <link rel="stylesheet" href="guide.css">
+<style>
+/* 제목 줄바꿈을 고르게 — 390px에서 마지막 줄에 한 단어만 남는 것을 막는다 */
+header.hero h1{text-wrap:balance}
+br.m{display:none}
+@media(max-width:640px){br.m{display:inline}}
+/* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
+.toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
+/* 표 머리글이 글자 중간에서 끊기지 않게 */
+table th{word-break:keep-all}
+pre{white-space:pre-wrap;word-break:break-word}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 30편 — 원문에 style 블록이 없어 공용 STYLE + EXTRA를 head에 넣는다 */
+.fig .note,.fig .warn,.fig .tip{margin:0}
+.fig .tablewrap{margin:0}
+.fig .kpis{margin:0}
+.fig .steps{margin:0}
+.fig ol.flow{margin:0}
+.fig h3{margin:0 0 10px}
+.fig ul{margin:0}
+.fig .vgrid{margin:0}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+article [id]{scroll-margin-top:70px}
+pre{white-space:pre-wrap;word-break:break-word}
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.2px}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:5px 3px;word-break:keep-all;overflow-wrap:anywhere}
+  .tablewrap table.compact td.num{white-space:nowrap;word-break:keep-all}
+  .tablewrap .tag{white-space:normal;word-break:keep-all;font-size:10.5px;padding:1px 5px}
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,7 +170,7 @@
       "headline": "쇼핑몰 주문·정산 엑셀 합칠 때 가장 많이 틀리는 3가지와 자동 점검법",
       "description": "스마트스토어·쿠팡·자사몰 주문 파일을 합쳐 정산표를 만들 때 반복되는 3가지 실수와 자동 점검 절차.",
       "datePublished": "2026-12-09",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -144,14 +279,11 @@
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 주문·정산</div>
     <h1>쇼핑몰 주문·정산 엑셀 합칠 때<br>가장 많이 틀리는 3가지와 자동 점검법</h1>
     <p class="lead">
-      매달 같은 파일을 열고, 같은 자리에서 멈춥니다. 채널마다 열 이름이 다르고, 취소·반품이 섞여 있고,
-      정산서와의 총 합계는 비슷해 보입니다. 이 글은 <b>합치는 순서</b>와 <b>어디를 자동으로 걸러야 하는지</b>를
-      실제로 돌려 본 결과와 함께 정리했습니다.
+      매달 같은 파일을 열고, 같은 자리에서 멈춥니다. 채널마다 열 이름이 다르고, 취소·반품이 섞여 있고, 정산서와의 총 합계는 비슷해 보입니다. 이 글은 <b>합치는 순서</b>와 <b>어디를 자동으로 걸러야 하는지</b>를 실제로 돌려 본 결과와 함께 정리했습니다.
     </p>
     <div class="meta">
-      <span>✓ 2026-12-09 실행 기록</span>
-      <span>✓ 가상 데이터 1,330행</span>
-      <span>✓ 읽는 데 약 9분</span>
+      <span>✓ 2026-12-09 실행 기록 · 가상 데이터 1,330행</span>
+      <span>✓ 읽는 데 약 4분</span>
     </div>
   </div>
 </header>
@@ -159,307 +291,325 @@
 <article>
   <div class="wrap">
 
-    <div class="kpis">
-      <div class="kpi"><div class="l">합친 원본</div><div class="v">1,330<small> 행</small></div><div class="n">스마트스토어 760 · 쿠팡 373 · 자사몰 197</div></div>
-      <div class="kpi"><div class="l">정리 실행 시간</div><div class="v">0.14<small> 초</small></div><div class="n">실측 (파일 읽기~결과 저장)</div></div>
-      <div class="kpi"><div class="l">확인이 필요한 행</div><div class="v">50<small> 건</small></div><div class="n">전체의 3.8%만 사람이 봄</div></div>
-      <div class="kpi"><div class="l">확인이 필요한 차액</div><div class="v">158,492<small> 원</small></div><div class="n">차액 12건 32,600 + 정산서에만 있는 주문 4건 125,892</div></div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 주문·정산 엑셀 점검, 먼저 볼 숫자 4개</div>
+      <div class="kpis">
+        <div class="kpi"><div class="l">합친 원본</div><div class="v">1,330<small> 행</small></div><div class="n">스마트스토어 760 · 쿠팡 373 · 자사몰 197</div></div>
+        <div class="kpi"><div class="l">정리 실행 시간</div><div class="v">0.14<small> 초</small></div><div class="n">실측 (파일 읽기~결과 저장)</div></div>
+        <div class="kpi"><div class="l">확인이 필요한 행</div><div class="v">50<small> 건</small></div><div class="n">전체의 3.8%만 사람이 봄</div></div>
+        <div class="kpi"><div class="l">확인이 필요한 차액</div><div class="v">158,492<small> 원</small></div><div class="n">차액 12건 32,600 + 정산서에만 있는 주문 4건 125,892</div></div>
+      </div>
     </div>
 
     <p class="lead-in">
-      아래 수치는 전부 <b>가상 주문 데이터</b>로 실제 스크립트를 돌려 자동 기록한 값입니다. 대표님 매장의 숫자와는 다르고,
-      절감 시간을 보장하는 값도 아닙니다. 다만 <b>어떤 종류의 오류가 얼마나 나오는지</b>는 실제와 비슷한 분포를 따릅니다.
+      아래 수치는 전부 <b>가상 주문 데이터</b>로 실제 스크립트를 돌려 자동 기록한 값입니다. 대표님 매장의 숫자와 다르고, 절감 시간을 보장하는 값도 아닙니다. 다만 어떤 종류의 오류가 얼마나 나오는지의 분포는 실제와 비슷합니다.
     </p>
 
     <h2>결론부터: 3가지 실수</h2>
-    <p>
-      주문 파일을 합치는 일은 크게 세 단계입니다. 합치고, 계산하고, 정산서와 맞춘다.
-      매달 틀리는 자리도 이 셋에 하나씩 있습니다.
-      그 앞에 <b>파일이 열리지 않거나 합계가 안 나오는 단계</b>가 하나 더 있는데(비밀번호·한글 깨짐·긴 주문번호·텍스트 숫자),
-      그 5가지는 <a href="/guides/seller-settlement-excel-errors.html" data-goatcounter-click="guide-excel-settlement/body-file-errors" data-goatcounter-title="내부 — 정산 엑셀 5가지 오류">정산 엑셀 5가지 오류</a>에서 먼저 정리했습니다.
-    </p>
-    <div class="steps">
-      <div class="st"><div class="n">실수 1</div><div class="t">중복·취소·반품을<br>나누지 않고 합계부터</div><div class="d">재다운로드로 같은 주문이 두 줄, 취소·반품이 매출에 섞입니다. 매출이 부풀고 마진이 틀어집니다.</div></div>
-      <div class="st"><div class="n">실수 2</div><div class="t">배송비·상품코드를<br>눈으로 넘김</div><div class="d">배송비 빈칸이 0원으로 처리되고, 옵션명이 붙은 상품명이 원가표와 연결되지 않습니다.</div></div>
-      <div class="st"><div class="n">실수 3</div><div class="t">정산 대조를<br>합계로만 함</div><div class="d">총액이 비슷하면 넘어갑니다. 행 단위로 보면 1,000~4,900원씩 빠진 건이 남습니다.</div></div>
+    <p>합치는 일은 합치고, 계산하고, 정산서와 맞추는 세 단계입니다. 매달 틀리는 자리도 셋에 하나씩 있습니다. 그 앞에 파일이 열리지 않거나 합계가 안 나오는 단계가 하나 더 있는데(비밀번호·한글 깨짐·긴 주문번호·텍스트 숫자), 그 5가지는 「정산 엑셀 5가지 오류」에서 먼저 정리했습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 실수 3가지 — 합치기·계산·대조</div>
+      <div class="steps">
+        <div class="st"><div class="n">실수 1</div><div class="t">중복·취소·반품을 나누지 않고 합계부터</div><div class="d">재다운로드로 같은 주문이 두 줄, 취소·반품이 매출에 섞입니다. 매출이 부풀고 마진이 틀어집니다.</div></div>
+        <div class="st"><div class="n">실수 2</div><div class="t">배송비·상품코드를 눈으로 넘김</div><div class="d">배송비 빈칸이 0원으로 처리되고, 옵션명이 붙은 상품명이 원가표와 연결되지 않습니다.</div></div>
+        <div class="st"><div class="n">실수 3</div><div class="t">정산 대조를 합계로만 함</div><div class="d">총액이 비슷하면 넘어갑니다. 행 단위로 보면 1,000~4,900원씩 빠진 건이 남습니다.</div></div>
+      </div>
+      <p class="cap">먼저 볼 글: <a href="/guides/seller-settlement-excel-errors.html" data-goatcounter-click="guide-excel-settlement/body-file-errors" data-goatcounter-title="내부 — 정산 엑셀 5가지 오류">정산 엑셀 5가지 오류</a></p>
     </div>
 
-    <div class="tip">
-      <b>시간을 줄이는 핵심</b>
-      1,330행을 다 읽는 시간을 줄이는 게 아니라, <strong>사람이 볼 행을 50건으로 좁히는 것</strong>이 핵심입니다.
-      자동 점검은 “다 맞다”고 말해 주는 게 아니라 <strong>“여기 50개만 보세요”</strong>라고 알려 주는 도구입니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 시간을 줄이는 핵심</div>
+      <div class="tip">
+        <b>시간을 줄이는 핵심</b>
+        1,330행을 다 읽는 시간을 줄이는 게 아니라, <strong>사람이 볼 행을 50건으로 좁히는 것</strong>이 핵심입니다. 자동 점검은 “다 맞다”고 말해 주는 게 아니라 <strong>“여기 50개만 보세요”</strong>라고 알려 주는 도구입니다.
+      </div>
     </div>
 
     <h2 id="m1">실수 1 — 합치기 전에 중복·취소·반품을 정리하지 않는다</h2>
     <h3>증상</h3>
-    <ul>
-      <li>같은 주문번호가 두 줄로 들어와 있습니다. 대개 <b>같은 기간을 두 번 내려받았거나</b>, 채널 파일을 복사·붙여넣는 과정에서 생깁니다.</li>
-      <li>취소·반품 주문이 결제완료 행과 함께 남아 있어 매출이 실제보다 큽니다.</li>
-      <li>상태값이 채널마다 다릅니다. 스마트스토어는 <code>배송완료</code>, 쿠팡은 <code>DELIVERED</code>, 자사몰은 <code>4</code>처럼 숫자일 수도 있습니다.</li>
-    </ul>
-    <h3>이번 실행에서 나온 값</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구분</th><th class="num">행</th><th>처리</th></tr></thead>
-        <tbody>
-          <tr><td>합친 원본</td><td class="num">1,330</td><td>3개 채널 주문 파일 3개(스마트스토어·쿠팡·자사몰)</td></tr>
-          <tr><td>완전 중복 제거</td><td class="num">−9</td><td>주문번호·상품·금액이 모두 같은 행</td></tr>
-          <tr><td>정리된 행</td><td class="num">1,321</td><td>이후 계산 기준</td></tr>
-          <tr><td>취소</td><td class="num">86</td><td>매출에서 제외, 별도 시트</td></tr>
-          <tr><td>반품</td><td class="num">69</td><td>매출에서 제외, 별도 시트</td></tr>
-          <tr><td><b>집계 대상 주문</b></td><td class="num"><b>1,166</b></td><td>매출·마진 계산에 쓰는 행</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 증상 3가지</div>
+      <div class="vgrid v3">
+        <div class="vcard"><span class="badge">① 같은 주문번호가 두 줄</span><div class="vs">같은 주문번호가 두 줄로 들어와 있습니다. 대개 같은 기간을 두 번 내려받았거나, 채널 파일을 복사·붙여넣는 과정에서 생깁니다.</div></div>
+        <div class="vcard"><span class="badge">② 취소·반품이 그대로</span><div class="vs">취소·반품 주문이 결제완료 행과 함께 남아 있어 매출이 실제보다 큽니다.</div></div>
+        <div class="vcard"><span class="badge">③ 상태값이 채널마다</span><div class="vs">상태값이 채널마다 다릅니다. 스마트스토어는 <code>배송완료</code>, 쿠팡은 <code>DELIVERED</code>, 자사몰은 <code>4</code>처럼 숫자일 수도 있습니다.</div></div>
+      </div>
     </div>
+
+    <h3>이번 실행에서 나온 값</h3>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 중복·취소·반품 정리 결과 — 행·처리</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:26%"><col style="width:14%"><col style="width:60%"></colgroup>
+          <thead><tr><th>구분</th><th class="num">행</th><th>처리</th></tr></thead>
+          <tbody>
+            <tr><td>합친 원본</td><td class="num">1,330</td><td>3개 채널 주문 파일 3개(스마트스토어·쿠팡·자사몰)</td></tr>
+            <tr><td>완전 중복 제거</td><td class="num">−9</td><td>주문번호·상품·금액이 모두 같은 행</td></tr>
+            <tr><td>정리된 행</td><td class="num">1,321</td><td>이후 계산 기준</td></tr>
+            <tr><td>취소</td><td class="num">86</td><td>매출에서 제외, 별도 시트</td></tr>
+            <tr><td>반품</td><td class="num">69</td><td>매출에서 제외, 별도 시트</td></tr>
+            <tr><td><b>집계 대상 주문</b></td><td class="num"><b>1,166</b></td><td>매출·마진 계산에 쓰는 행</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <h3>어떻게 확인하나 (엑셀)</h3>
-    <p>
-      주문번호가 <code>A</code>열 2행부터 1,331행까지 있다면, 중복을 뺀 고유 주문 수는 아래 식으로 나옵니다.
-      전체 행 수와 이 값의 차이가 곧 중복 행 수입니다.
-    </p>
-    <pre><code>=COUNTA(A2:A1331)
+    <p>주문번호가 <code>A</code>열 2~1,331행에 있다면 고유 주문 수는 아래 식으로 셉니다. 전체 행 수와의 차이가 중복 행 수입니다.</p>
+<pre><code>=COUNTA(A2:A1331)
 =SUMPRODUCT((A2:A1331&lt;&gt;"")/COUNTIF(A2:A1331,A2:A1331&amp;""))   ← 고유 주문 수</code></pre>
-    <p>
-      더 간단한 방법은 <b>데이터 → 중복된 항목 제거</b>입니다. 다만 지우기 전에 <b>어떤 행이 지워지는지 먼저 눈으로 확인</b>하세요.
-      같은 주문번호인데 금액이 다른 행은 중복이 아니라 <b>부분 취소·추가 결제</b>일 수 있습니다. 이건 지우면 안 되고, 확인 대상으로 빼야 합니다.
-    </p>
-    <div class="note">
-      <b>규칙으로 정해 두면 매달 고민이 줄어듭니다</b>
-      “주문번호+상품코드+결제금액이 모두 같으면 중복” / “상태가 취소·반품이면 매출에서 제외” /
-      “같은 주문번호인데 금액이 다르면 확인 필요”. 이 세 줄을 문서에 적어 두는 것만으로 담당자가 바뀌어도 결과가 같아집니다.
+    <p>더 간단한 방법은 데이터 → 중복된 항목 제거입니다. 다만 지우기 전에 어떤 행이 지워지는지 눈으로 확인하세요. 같은 주문번호인데 금액이 다르면 부분 취소·추가 결제일 수 있어 지우지 말고 확인 대상으로 뺍니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 규칙으로 정해 두면 매달 고민이 줄어듭니다</div>
+      <div class="note">
+        <b>규칙으로 정해 두면 매달 고민이 줄어듭니다</b>
+        “주문번호+상품코드+결제금액이 모두 같으면 중복” / “상태가 취소·반품이면 매출에서 제외” / “같은 주문번호인데 금액이 다르면 확인 필요”. 이 세 줄을 문서에 적어 두는 것만으로 담당자가 바뀌어도 결과가 같아집니다.
+      </div>
     </div>
 
     <h2 id="m2">실수 2 — 배송비·상품코드·상품명 매칭을 눈으로 넘긴다</h2>
-    <p>
-      이 부분이 가장 조용합니다. 오류가 나도 화면이 멈추지 않고, 합계도 그럴듯하게 나옵니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>오류 종류</th><th class="num">건수</th><th>실제로 벌어지는 일</th></tr></thead>
-        <tbody>
-          <tr><td>배송비 누락</td><td class="num">18</td><td>배송비 칸이 비어 있어 0원으로 계산. 매출이 그만큼 적게 잡힘</td></tr>
-          <tr><td>상품 코드 미매칭</td><td class="num">3</td><td>상품명에 옵션·대괄호가 붙어 원가표와 연결 실패</td></tr>
-          <tr><td>결제금액 0원</td><td class="num">1</td><td>0원 주문이 매출 0으로 정상 집계됨</td></tr>
-          <tr><td>판매가 이상</td><td class="num">1</td><td>시세 대비 크게 벗어난 단가가 그대로 마진에 반영</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h3>상품명이 아니라 코드로 맞춘다</h3>
-    <p>
-      채널마다 상품명이 다릅니다. 같은 물건이 <code>스테인리스 텀블러 500ml</code>, <code>스테인리스 텀블러 500ml (실버)</code>,
-      <code>[B-202] 텀블러 500 실버</code>로 들어옵니다. 사람은 같은 물건인 걸 알지만 <code>VLOOKUP</code>은 모릅니다.
-    </p>
-    <p>
-      그래서 <b>상품명 별칭표</b>를 하나 둡니다. 원본 상품명 → 상품코드로 바꿔 주는 두 열짜리 파일입니다.
-      별칭표에 없는 이름이 나오면 계산하지 말고 <b>미매칭 목록</b>으로 빼서 사장님이 코드를 붙이게 합니다.
-      이번 실행에서는 3건이 여기로 빠졌고, 그 3건의 매출 47,700원은 “미매칭”으로 따로 표시했습니다.
-    </p>
-    <pre><code>=IFERROR(VLOOKUP(E2, 별칭표!A:B, 2, FALSE), "미매칭")   ← 정확 일치(FALSE) 필수</code></pre>
-    <h3>빈칸은 0이 아니라 “모름”이다</h3>
-    <p>
-      배송비 빈칸을 0으로 채우면 계산은 되지만 사실은 아닙니다. 무료배송일 수도 있고, 입력이 빠진 것일 수도 있습니다.
-      빈칸은 <code>COUNTBLANK</code>로 먼저 세고, 계산에서는 <b>“확인 필요”</b>로 남기세요.
-    </p>
-    <pre><code>=COUNTBLANK(F2:F1331)                        ← 배송비 빈칸 수
-=IF(F2="","확인 필요",F2)                     ← 계산용 임시값</code></pre>
+    <p>이 부분이 가장 조용합니다. 오류가 나도 화면이 멈추지 않고, 합계도 그럴듯하게 나옵니다.</p>
 
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 실수 2에서 나온 오류 — 종류·건수·실제로 벌어지는 일</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:11%"><col style="width:67%"></colgroup>
+          <thead><tr><th>오류 종류</th><th class="num">건수</th><th>실제로 벌어지는 일</th></tr></thead>
+          <tbody>
+            <tr><td><b>배송비 누락</b></td><td class="num">18</td><td>배송비 칸이 비어 있어 0원으로 계산. 매출이 그만큼 적게 잡힘</td></tr>
+            <tr><td><b>상품 코드 미매칭</b></td><td class="num">3</td><td>상품명에 옵션·대괄호가 붙어 원가표와 연결 실패</td></tr>
+            <tr><td><b>결제금액 0원</b></td><td class="num">1</td><td>0원 주문이 매출 0으로 정상 집계됨</td></tr>
+            <tr><td><b>판매가 이상</b></td><td class="num">1</td><td>시세 대비 크게 벗어난 단가가 그대로 마진에 반영</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3>상품명이 아니라 코드로 맞춘다</h3>
+    <p>같은 물건도 채널마다 상품명이 다릅니다. <code>스테인리스 텀블러 500ml</code>, <code>스테인리스 텀블러 500ml (실버)</code>, <code>[B-202] 텀블러 500 실버</code>처럼 들어오면 사람은 알지만 <code>VLOOKUP</code>은 모릅니다.</p>
+    <p>그래서 원본 상품명 → 상품코드로 바꿔 주는 두 열짜리 상품명 별칭표를 둡니다. 없는 이름은 계산하지 말고 미매칭 목록으로 빼 사장님이 코드를 붙입니다. 이번 실행에서는 3건, 매출 47,700원이 “미매칭”으로 빠졌습니다.</p>
+<pre><code>=IFERROR(VLOOKUP(E2, 별칭표!A:B, 2, FALSE), "미매칭")   ← 정확 일치(FALSE) 필수</code></pre>
+    <h3>빈칸은 0이 아니라 “모름”이다</h3>
+    <p>배송비 빈칸을 0으로 채우면 계산은 되지만 사실은 아닙니다. 무료배송일 수도, 입력이 빠진 것일 수도 있습니다. <code>COUNTBLANK</code>로 먼저 세고 계산에서는 “확인 필요”로 남깁니다.</p>
+<pre><code>=COUNTBLANK(F2:F1331)                        ← 배송비 빈칸 수
+=IF(F2="","확인 필요",F2)                     ← 계산용 임시값</code></pre>
     <h2 id="m3">실수 3 — 정산서 대조를 ‘합계’로만 한다</h2>
-    <p>
-      정산서와 주문 합계를 비교해 “비슷하네” 하고 넘어가는 경우가 많습니다. 그런데 총액이 맞아도
-      <b>행 하나에서 빠지고 다른 행에서 더해지면</b> 합계는 맞습니다. 실제로 이번 대조에서는 이렇게 나왔습니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목</th><th class="num">건수</th><th>의미</th></tr></thead>
-        <tbody>
-          <tr><td>정산 차액</td><td class="num">12</td><td>정산예정금이 기대값보다 1,000~4,900원 적음. 합계 <b>32,600원</b></td></tr>
-          <tr><td>정산 누락</td><td class="num">11</td><td>배송완료인데 정산서에 행이 없음 (건수만 집계)</td></tr>
-          <tr><td>정산만 있음</td><td class="num">4</td><td>주문 파일에는 없는데 정산서에만 있음. 합계 <b>125,892원</b></td></tr>
-          <tr><td>대조한 정산 행</td><td class="num">896</td><td>스마트스토어·쿠팡 정산서</td></tr>
-        </tbody>
-      </table>
+    <p>총액이 비슷하면 넘어가기 쉽습니다. 그러나 행 하나에서 빠지고 다른 행에서 더해지면 합계는 맞습니다. 이번 대조 결과입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 정산서 대조 결과 — 항목·건수·의미</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:11%"><col style="width:69%"></colgroup>
+          <thead><tr><th>항목</th><th class="num">건수</th><th>의미</th></tr></thead>
+          <tbody>
+            <tr><td><b>정산 차액</b></td><td class="num">12</td><td>정산예정금이 기대값보다 1,000~4,900원 적음. 합계 <b>32,600원</b></td></tr>
+            <tr><td><b>정산 누락</b></td><td class="num">11</td><td>배송완료인데 정산서에 행이 없음 (건수만 집계)</td></tr>
+            <tr><td><b>정산만 있음</b></td><td class="num">4</td><td>주문 파일에는 없는데 정산서에만 있음. 합계 <b>125,892원</b></td></tr>
+            <tr><td><b>대조한 정산 행</b></td><td class="num">896</td><td>스마트스토어·쿠팡 정산서</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="small">
-      위 표에서 <b>차액 12건 32,600원</b>과 <b>정산서에만 있는 주문 4건 125,892원</b>을 더한 158,492원을 사이트에서는 ‘확인이 필요한 차액’으로 부릅니다.
-      두 가지는 원인이 달라서(금액이 어긋난 줄 / 주문표에 없는 정산) 한 값으로 묶어 “12건에서 찾은 차액”이라고 말하지 않습니다.
-      정산 누락 11건은 정산서에 금액이 없어 <b>금액을 계산하지 않고 건수만</b> 남겼습니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 확인이 필요한 차액 = 158,492원</div>
+      <p class="cap" style="margin:0">위 표에서 차액 12건 32,600원과 정산서에만 있는 주문 4건 125,892원을 더한 <b>158,492원</b>을 사이트에서는 ‘확인이 필요한 차액’으로 부릅니다. 두 가지는 원인이 달라서(금액이 어긋난 줄 / 주문표에 없는 정산) 한 값으로 묶어 “12건에서 찾은 차액”이라고 말하지 않습니다. 정산 누락 11건은 정산서에 금액이 없어 금액을 계산하지 않고 건수만 남겼습니다.</p>
+    </div>
+
     <h3>행 단위로 맞추는 순서</h3>
-    <ol class="flow">
-      <li><b>키를 정한다</b> 주문번호 하나로는 부족합니다. 같은 주문에 상품이 여러 개면 행이 나뉘기 때문입니다. <code>주문번호 + 상품코드</code>를 키로 씁니다.</li>
-      <li><b>기대 정산금을 계산한다</b> 결제금액 − 채널 수수료 − 쿠폰·포인트 부담. 수수료율은 채널·카테고리마다 다르므로 <b>요율표 파일</b>에서 읽습니다.</li>
-      <li><b>정산서와 붙인다</b> 왼쪽 조인(left join)으로 붙여서, 주문은 있는데 정산이 없는 행(누락)과 그 반대(정산만 있음)를 모두 남깁니다.</li>
-      <li><b>허용 오차를 정한다</b> 반올림·부가세 계산 차이로 10원 안쪽은 정상입니다. 10원을 넘으면 차액으로 표시합니다.</li>
-      <li><b>차액만 사람이 본다</b> 이번 실행에서는 896행 중 12건. 12건이면 하나씩 열어 보는 데 5분이면 됩니다.</li>
-    </ol>
-    <div class="warn">
-      <b>요율을 추정해서 채우지 마세요</b>
-      이번 데모에서는 스마트스토어 5.63%, 쿠팡 10.80%, 자사몰 PG 3.30%를 <strong>예시 값</strong>으로 넣었습니다.
-      실제 매장은 카테고리·등급·결제수단에 따라 다릅니다. 실제 요율표 없이 계산하면 차액이 “없는 것처럼” 보이는
-      가장 위험한 결과가 나옵니다. 요율표가 없으면 <strong>차액을 계산하지 말고 확인 대상으로</strong> 두세요.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 행 단위로 맞추는 순서</div>
+      <ol class="flow">
+        <li><b>키를 정한다</b> 주문번호 하나로는 부족합니다. 같은 주문에 상품이 여러 개면 행이 나뉘기 때문입니다. <code>주문번호 + 상품코드</code>를 키로 씁니다.</li>
+        <li><b>기대 정산금을 계산한다</b> 결제금액 − 채널 수수료 − 쿠폰·포인트 부담. 수수료율은 채널·카테고리마다 다르므로 요율표 파일에서 읽습니다.</li>
+        <li><b>정산서와 붙인다</b> 왼쪽 조인(left join)으로 붙여서, 주문은 있는데 정산이 없는 행(누락)과 그 반대(정산만 있음)를 모두 남깁니다.</li>
+        <li><b>허용 오차를 정한다</b> 반올림·부가세 계산 차이로 10원 안쪽은 정상입니다. 10원을 넘으면 차액으로 표시합니다.</li>
+        <li><b>차액만 사람이 본다</b> 이번 실행에서는 896행 중 12건. 12건이면 하나씩 열어 보는 데 5분이면 됩니다.</li>
+      </ol>
     </div>
-    <p class="small">
-      요율표에는 <b>‘부가세 포함/별도’ 열</b>을 하나 더 두세요. 스마트스토어·쿠팡은 공지 요율이 부가세 제외(×1.1)지만,
-      <b>11번가 서비스이용료(7~13%)는 공지 자체가 부가세 포함</b>이라 1.1을 곱하면 오히려 차액이 생깁니다.
-      정산서 수수료를 판매가로 나눈 역산값이 공지 요율과 같으면 포함, 1.1배면 별도입니다.
-      부가세 신고 전에 만들 표와 수식은
-      <a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-excel-settlement/vat-guide" data-goatcounter-title="부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장">부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장</a>에 정리했습니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 요율을 추정해서 채우지 마세요</div>
+      <div class="warn">
+        <b>요율을 추정해서 채우지 마세요</b>
+        이번 데모에서는 스마트스토어 5.63%, 쿠팡 10.80%, 자사몰 PG 3.30%를 <strong>예시 값</strong>으로 넣었습니다. 실제 매장은 카테고리·등급·결제수단에 따라 다릅니다. 실제 요율표 없이 계산하면 차액이 “없는 것처럼” 보이는 가장 위험한 결과가 나옵니다. 요율표가 없으면 <strong>차액을 계산하지 말고 확인 대상으로</strong> 두세요.
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 요율표에는 ‘부가세 포함/별도’ 열을 하나 더 두세요</div>
+      <p class="cap" style="margin:0">스마트스토어 판매수수료는 공지 요율이 부가세 제외(소수점 셋째 자리 올림 표기)이고 정산에는 부가세 포함 요율(2.73%→3%)이 빠지며, <b>Npay 수수료</b>(1.947~3.630%)는 공지 자체가 부가세 포함입니다. 쿠팡 판매수수료도 부가세 별도(10.8%→11.88%)입니다. <b>11번가 서비스이용료(7~13%)는 공지 자체가 부가세 포함</b>이라 1.1을 곱하면 오히려 차액이 생깁니다. 정산서 수수료를 판매가로 나눈 역산값이 공지 요율과 같으면 포함, 1.1배면 별도입니다. 부가세 신고 전에 만들 표와 수식은 <a href="/guides/vat-filing-prep.html" data-goatcounter-click="guide-excel-settlement/vat-guide" data-goatcounter-title="부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장">부가세 신고 준비 — 셀러가 1월 25일까지 만드는 표 3장</a>에 정리했습니다.</p>
+    </div>
 
     <h2 id="ten">정산서 10줄로 먼저 해보기 — 실제로 걸리는 3줄 (가상 예시)</h2>
-    <p>
-      파일 전체를 대조하기 전에 <b>정산서 10줄</b>만으로도 위 세 가지 실수는 그대로 드러납니다.
-      아래는 쿠팡 <b>판매자배송</b> 정산서 10줄을 가정한 <b>가상 예시</b>입니다. 주문번호·금액은 모두 만들어 낸 값이고,
-      수수료율은 이 글의 다른 계산과 같이 <b>10.8%</b>(예시 값)를 썼습니다. 반올림은 원 단위입니다.
-    </p>
-    <p class="small">
-      기대 정산금 = 결제금액 − (결제금액 × 10.8%) &nbsp;·&nbsp; 차액 = 정산서 지급액 − 기대 정산금.
-      10원 안쪽 차이는 반올림으로 보고 <b>일치</b>로 적었습니다.
-    </p>
-    <div class="tablewrap" id="tenrows">
-      <table>
-        <thead><tr><th>줄</th><th class="num">결제금액</th><th class="num">기대 정산금</th><th class="num">정산서 지급액</th><th class="num">차액</th><th>판정</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td class="num">32,900</td><td class="num">29,347</td><td class="num">29,347</td><td class="num">0</td><td>일치</td></tr>
-          <tr><td>2</td><td class="num">18,900</td><td class="num">16,859</td><td class="num">16,859</td><td class="num">0</td><td>일치</td></tr>
-          <tr><td>3</td><td class="num">24,000</td><td class="num">21,408</td><td class="num">21,408</td><td class="num">0</td><td>일치</td></tr>
-          <tr><td>4</td><td class="num">45,000</td><td class="num">40,140</td><td class="num">40,140</td><td class="num">0</td><td>일치</td></tr>
-          <tr><td>5</td><td class="num">29,800</td><td class="num">26,582</td><td class="num">26,582</td><td class="num">0</td><td>일치</td></tr>
-          <tr><td>6</td><td class="num">12,400</td><td class="num">11,061</td><td class="num">11,061</td><td class="num">0</td><td>일치</td></tr>
-          <tr><td>7</td><td class="num">39,900</td><td class="num">35,591</td><td class="num">32,591</td><td class="num">−3,000</td><td><b>차액</b></td></tr>
-          <tr><td>8</td><td class="num">21,000</td><td class="num">18,732</td><td class="num">18,116</td><td class="num">−616</td><td><b>수수료 과다</b></td></tr>
-          <tr><td>9</td><td class="num">8,900</td><td class="num">7,939</td><td class="num">7,939</td><td class="num">0</td><td>일치</td></tr>
-          <tr><td>10</td><td class="num">24,000</td><td class="num">21,408</td><td class="num">0</td><td class="num">−21,408</td><td><b>미정산</b></td></tr>
-          <tr><td><b>합계</b></td><td class="num"><b>256,800</b></td><td class="num"><b>229,067</b></td><td class="num"><b>204,043</b></td><td class="num"><b>−25,024</b></td><td></td></tr>
-        </tbody>
-      </table>
+    <p>정산서 10줄만으로도 위 세 가지 실수는 그대로 드러납니다. 쿠팡 판매자배송 정산서 10줄을 가정한 가상 예시이고, 주문번호·금액은 모두 만들어 낸 값입니다. 수수료율은 10.8%(예시 값), 반올림은 원 단위입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 기대 정산금·차액</div>
+      <div class="note">
+        <b>기대 정산금·차액</b>
+        기대 정산금 = 결제금액 − (결제금액 × <b>10.8%</b>) · 차액 = 정산서 지급액 − 기대 정산금. <b>10원</b> 안쪽 차이는 반올림으로 보고 <code>일치</code>로 적었습니다.
+      </div>
     </div>
-    <p class="small">
-      10줄 합계 <b>256,800원</b> · 기대 정산금 <b>229,067원</b> · 정산서 <b>204,043원</b> → 차액 <b>−25,024원</b>.
-      이 안에서 <b>미정산 1줄 21,408원</b>, <b>차액 1줄 3,000원</b>, <b>수수료 과다 1줄 616원</b>이 나옵니다.
-      나머지 7줄은 10원 안쪽 차이도 없이 맞았습니다.
-    </p>
-    <p>
-      중요한 건 <b>합계가 크게 틀리지 않았다는 점</b>입니다. 256,800원을 결제한 10줄의 합계 차액은 25,024원(9.7%)이고,
-      이걸 “이번 달은 대충 맞네”로 넘기면 3줄이 그대로 지나갑니다. 사람이 볼 것은 <b>표의 마지막 열이 ‘일치’가 아닌 줄</b>뿐입니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 정산서 10줄 — 실제로 걸리는 3줄 (가상 예시)</div>
+      <div class="tablewrap" id="tenrows">
+        <table class="compact fit">
+          <colgroup><col style="width:8%"><col style="width:18%"><col style="width:19%"><col style="width:21%"><col style="width:16%"><col style="width:18%"></colgroup>
+          <thead><tr><th>줄</th><th class="num">결제금액</th><th class="num">기대 정산금</th><th class="num">정산서 지급액</th><th class="num">차액</th><th>판정</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="num">32,900</td><td class="num">29,347</td><td class="num">29,347</td><td class="num">0</td><td><span class="tag">일치</span></td></tr>
+            <tr><td>2</td><td class="num">18,900</td><td class="num">16,859</td><td class="num">16,859</td><td class="num">0</td><td><span class="tag">일치</span></td></tr>
+            <tr><td>3</td><td class="num">24,000</td><td class="num">21,408</td><td class="num">21,408</td><td class="num">0</td><td><span class="tag">일치</span></td></tr>
+            <tr><td>4</td><td class="num">45,000</td><td class="num">40,140</td><td class="num">40,140</td><td class="num">0</td><td><span class="tag">일치</span></td></tr>
+            <tr><td>5</td><td class="num">29,800</td><td class="num">26,582</td><td class="num">26,582</td><td class="num">0</td><td><span class="tag">일치</span></td></tr>
+            <tr><td>6</td><td class="num">12,400</td><td class="num">11,061</td><td class="num">11,061</td><td class="num">0</td><td><span class="tag">일치</span></td></tr>
+            <tr><td>7</td><td class="num">39,900</td><td class="num">35,591</td><td class="num">32,591</td><td class="num"><b>−3,000</b></td><td><span class="tag a">차액</span></td></tr>
+            <tr><td>8</td><td class="num">21,000</td><td class="num">18,732</td><td class="num">18,116</td><td class="num"><b>−616</b></td><td><span class="tag a">수수료 과다</span></td></tr>
+            <tr><td>9</td><td class="num">8,900</td><td class="num">7,939</td><td class="num">7,939</td><td class="num">0</td><td><span class="tag">일치</span></td></tr>
+            <tr><td>10</td><td class="num">24,000</td><td class="num">21,408</td><td class="num">0</td><td class="num"><b>−21,408</b></td><td><span class="tag r">미정산</span></td></tr>
+            <tr><td><b>합계</b></td><td class="num"><b>256,800</b></td><td class="num"><b>229,067</b></td><td class="num"><b>204,043</b></td><td class="num"><b>−25,024</b></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">10줄 합계 <b>256,800원</b> · 기대 정산금 <b>229,067원</b> · 정산서 <b>204,043원</b> → 차액 <b>−25,024원</b>. 이 안에서 <b>미정산 1줄 21,408원</b>, <b>차액 1줄 3,000원</b>, <b>수수료 과다 1줄 616원</b>이 나옵니다. 나머지 7줄은 10원 안쪽 차이도 없이 맞았습니다.</p>
+      <p class="cap">중요한 건 합계가 크게 틀리지 않았다는 점입니다. 256,800원을 결제한 10줄의 합계 차액은 25,024원(9.7%)이고, 이걸 “이번 달은 대충 맞네”로 넘기면 3줄이 그대로 지나갑니다. 사람이 볼 것은 표의 마지막 열이 ‘일치’가 아닌 줄뿐입니다.</p>
+    </div>
 
     <h3>① 정산서에 줄이 아예 없습니다 — 10번 줄 24,000원</h3>
-    <p>
-      기대 정산금이 21,408원인데 정산서에 그 주문이 없습니다. 여기서 “안 들어왔다”고 바로 단정하지 않습니다.
-      <b>배송중·배송완료</b>면 아직 정산 전일 수 있고, <b>구매확정</b> 뒤 정산 주기에 들어가야 줄이 생깁니다.
-      주문 상태와 배송완료일을 먼저 확인하고, 배송완료 뒤 정산 주기가 지났는데도 줄이 없으면 그때 <b>미정산</b>으로 확정합니다.
-    </p>
+    <p>기대 정산금 21,408원인데 정산서에 그 주문이 없습니다. “안 들어왔다”고 단정하지 않습니다. 배송중·배송완료면 아직 정산 전일 수 있고, 구매확정 뒤 정산 주기에 들어가야 줄이 생깁니다. 배송완료 뒤 정산 주기가 지났는데도 줄이 없으면 그때 미정산으로 확정합니다.</p>
 
     <h3>② 배송비 3,000원이 정산서에 안 잡혔습니다 — 7번 줄 39,900원</h3>
-    <p>
-      결제금액 39,900원(상품 36,900 + 배송비 3,000) 기준 기대 정산금은 35,591원인데 32,591원이 들어왔습니다. 차액 3,000원이 딱 배송비입니다.
-      채널에 따라 배송비가 <b>상품과 다른 줄</b>로 내려오는 경우가 있어, 같은 주문번호로 정산서를 한 번 더 검색해 <b>배송비 줄이 따로 있는지</b> 봅니다.
-      따로 있으면 두 줄을 더해서 맞추고, 없으면 그 주문만 문의 대상으로 적습니다.
-    </p>
+    <p>결제금액 39,900원(상품 36,900 + 배송비 3,000) 기준 기대 정산금 35,591원인데 32,591원이 들어왔습니다. 차액 3,000원이 딱 배송비입니다. 배송비가 상품과 다른 줄로 내려오는 경우가 있어 같은 주문번호로 한 번 더 검색합니다. 따로 있으면 두 줄을 더해 맞추고, 없으면 그 주문만 문의 대상으로 적습니다.</p>
 
     <h3>③ 한 줄만 수수료율이 다릅니다 — 8번 줄 21,000원</h3>
-    <p>
-      기대 18,732원(수수료 2,268원)인데 18,116원이 들어왔습니다. 실제로 빠진 수수료 2,884원을 결제금액으로 나누면 <b>13.7%</b>로,
-      이 글에서 쓴 10.8%보다 <b>2.9%p</b> 높습니다. 이 616원은 오류일 수도, 아닐 수도 있어서 순서대로 확인합니다.
-    </p>
-    <div class="note">
-      <b>616원이 나온 이유를 좁히는 순서</b>
-      ① 그 주문의 결제일이 <strong>내 요율 적용 기간</strong> 밖인지(등급·카테고리 변경 전 결제분) → ② <strong>무이자할부 수수료</strong>가 따로 붙었는지 →
-      ③ <strong>다른 판매수수료</strong>(브랜드스토어·라이브 등)가 섞였는지 → ④ 셋 다 아니면 그 줄만 주문번호와 함께 문의.
-      ④까지 가서야 “수수료 과다”로 확정하는 이유는, ①~③이면 정상 계산이기 때문입니다.
+    <p>기대 18,732원(수수료 2,268원)인데 18,116원이 들어왔습니다. 실제 빠진 수수료 2,884원을 결제금액으로 나누면 13.7%로, 10.8%보다 2.9%p 높습니다. 이 616원은 오류일 수도, 아닐 수도 있어 순서대로 확인합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 616원이 나온 이유를 좁히는 순서</div>
+      <div class="note">
+        <b>616원이 나온 이유를 좁히는 순서</b>
+        ① 그 주문의 결제일이 내 요율 적용 기간 밖인지(등급·카테고리 변경 전 결제분) → ② 무이자할부 수수료가 따로 붙었는지 → ③ 다른 판매수수료(브랜드스토어·라이브 등)가 섞였는지 → ④ 셋 다 아니면 그 줄만 주문번호와 함께 문의. ④까지 가서야 “수수료 과다”로 확정하는 이유는, ①~③이면 정상 계산이기 때문입니다.
+      </div>
     </div>
 
     <h3>같은 10줄에 그대로 쓰는 수식</h3>
-    <p class="small">
-      위 표를 엑셀에 옮겼을 때를 가정합니다. 머리글 1행, 데이터 2~11행, 합계 12행.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>열</th><th>수식</th><th>설명</th></tr></thead>
-        <tbody>
-          <tr><td>기대 정산금</td><td><code>=ROUND(B2*(1-0.108),0)</code></td><td>요율은 코드에 박지 말고 별도 셀(예: <code>$H$1</code>)을 참조</td></tr>
-          <tr><td>차액</td><td><code>=D2-C2</code></td><td>정산서 − 기대. 음수면 덜 들어온 줄</td></tr>
-          <tr><td>판정</td><td><code>=IF(D2=0,"미정산",IF(ABS(E2)&lt;=10,"일치",IF(E2&lt;0,"차액","과지급")))</code></td><td>10원 허용 오차</td></tr>
-          <tr><td>수수료 역산</td><td><code>=IFERROR((B2-D2)/B2,"")</code></td><td>표시 형식을 백분율로. 13.7%처럼 요율과 다른 줄이 걸림</td></tr>
-          <tr><td>미정산 합계</td><td><code>=SUMIF($F$2:$F$11,"미정산",$C$2:$C$11)</code></td><td>이 예시에서는 21,408원</td></tr>
-          <tr><td>차액 합계</td><td><code>=SUMPRODUCT(($F$2:$F$11="차액")*$E$2:$E$11)</code></td><td>이 예시에서는 −3,000원</td></tr>
-        </tbody>
-      </table>
+    <p>위 표를 엑셀에 옮겼을 때를 가정합니다. 머리글 1행, 데이터 2~11행, 합계 12행.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 같은 10줄에 그대로 쓰는 수식 — 열·수식·설명</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:17%"><col style="width:43%"><col style="width:40%"></colgroup>
+          <thead><tr><th>열</th><th>수식</th><th>설명</th></tr></thead>
+          <tbody>
+            <tr><td><b>기대 정산금</b></td><td><code>=ROUND(B2*(1-0.108),0)</code></td><td>요율은 코드에 박지 말고 별도 셀(예: <code>$H$1</code>)을 참조</td></tr>
+            <tr><td><b>차액</b></td><td><code>=D2-C2</code></td><td>정산서 − 기대. 음수면 덜 들어온 줄</td></tr>
+            <tr><td><b>판정</b></td><td><code>=IF(D2=0,"미정산",IF(ABS(E2)&lt;=10,"일치",IF(E2&lt;0,"차액","과지급")))</code></td><td>10원 허용 오차</td></tr>
+            <tr><td><b>수수료 역산</b></td><td><code>=IFERROR((B2-D2)/B2,"")</code></td><td>표시 형식을 백분율로. 13.7%처럼 요율과 다른 줄이 걸림</td></tr>
+            <tr><td><b>미정산 합계</b></td><td><code>=SUMIF($F$2:$F$11,"미정산",$C$2:$C$11)</code></td><td>이 예시에서는 21,408원</td></tr>
+            <tr><td><b>차액 합계</b></td><td><code>=SUMPRODUCT(($F$2:$F$11="차액")*$E$2:$E$11)</code></td><td>이 예시에서는 −3,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <div class="tip">
-      <b>내 정산서 10줄을 그대로 보내주시면</b>
-      같은 방식으로 걸린 줄만 짚어 드립니다. 정산서와 주문내역을 <strong>머리글 포함 10줄</strong>만 잘라 보내면 되고,
-      이름·연락처·주소는 지우셔도 됩니다. 파일 전체를 보낼 필요도, 채널 로그인 정보를 줄 필요도 없습니다(무료·1인 1회·영업일 하루).
-      <a href="/#free10" data-goatcounter-click="guide-excel-settlement/free10-mid" data-goatcounter-title="본문 중간 — 앞 10줄 무료 대조">앞 10줄 무료 대조 →</a>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 내 정산서 10줄을 그대로 보내주시면</div>
+      <div class="tip">
+        <b>내 정산서 10줄을 그대로 보내주시면</b>
+        같은 방식으로 걸린 줄만 짚어 드립니다. 정산서와 주문내역을 <b>머리글 포함 10줄</b>만 잘라 보내면 되고, 이름·연락처·주소는 지우셔도 됩니다. 파일 전체를 보낼 필요도, 채널 로그인 정보를 줄 필요도 없습니다(무료·1인 1회·영업일 하루). <a href="/#free10" data-goatcounter-click="guide-excel-settlement/free10-mid" data-goatcounter-title="본문 중간 — 앞 10줄 무료 대조">앞 10줄 무료 대조 →</a>
+      </div>
     </div>
 
-        <div class="note">
-      <b>채널이 둘 이상이면</b>
-      이 글은 한 채널 안에서 주문·정산을 합치는 법입니다. 스마트스토어·쿠팡·배달앱처럼 <b>채널이 둘 이상</b>이면 기준일·수수료 표기·할인 주체·유보금이 서로 달라, 공통 열을 정한 장부가 먼저 필요합니다. <a href="/guides/multi-channel-settlement-ledger.html" data-goatcounter-click="guide-excel-settlement/multi-ledger" data-goatcounter-title="채널 2개 이상 — 통합 정산 장부">스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 →</a>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 채널이 둘 이상이면</div>
+      <div class="note">
+        <b>채널이 둘 이상이면</b>
+        이 글은 한 채널 안에서 주문·정산을 합치는 법입니다. 스마트스토어·쿠팡·배달앱처럼 <b>채널이 둘 이상</b>이면 기준일·수수료 표기·할인 주체·유보금이 서로 달라, 공통 열을 정한 장부가 먼저 필요합니다. <a href="/guides/multi-channel-settlement-ledger.html" data-goatcounter-click="guide-excel-settlement/multi-ledger" data-goatcounter-title="채널 2개 이상 — 통합 정산 장부">스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 →</a>
+      </div>
     </div>
 
-<h2 id="auto">자동 점검 6단계</h2>
+    <h2 id="auto">자동 점검 6단계</h2>
     <p>매달 반복할 거라면 아래 순서를 그대로 고정해 두는 게 좋습니다. 순서를 바꾸면 앞 단계 오류가 뒤에서 다른 문제로 보입니다.</p>
-    <ol class="flow">
-      <li><b>원본은 읽기만 한다</b> 다운로드한 파일은 그대로 두고, 작업은 사본이나 새 파일에서 합니다. 원본을 고치면 다음 달 비교가 안 됩니다.</li>
-      <li><b>채널별 열 매핑표를 만든다</b> 주문번호·상태·상품코드·수량·결제금액·배송비·주문일곱 개를 채널마다 어느 열인지 적어 둡니다. 이 표만 있으면 새 채널이 늘어도 같은 방식으로 붙일 수 있습니다.</li>
-      <li><b>상태를 표준화하고 중복을 뺀다</b> 상태는 <code>배송완료 / 취소 / 반품 / 교환 / 결제완료</code> 다섯 개로 통일합니다.</li>
-      <li><b>상품명을 코드로 바꾼다</b> 별칭표로 매칭하고, 안 되는 건은 미매칭 목록으로 뺍니다. 원가표와 조인해 마진을 계산합니다.</li>
-      <li><b>정산서와 행 단위로 대조한다</b> 키는 주문번호+상품코드, 허용 오차 10원. 네 가지(차액·누락·정산만 있음·미매칭)를 모두 남깁니다.</li>
-      <li><b>확인 필요 목록만 출력한다</b> 심각도 순으로 정렬합니다. 이번 실행의 50건은 <b>높음 18건</b>(정산 누락 11·차액 3,000원 이상 6·0원 결제 1)과 <b>보통 32건</b>(배송비 18·차액 3,000원 미만 6·정산만 있음 4·코드 미매칭 3·판매가 이상 1)으로 나뉘었습니다.</li>
-    </ol>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 자동 점검 6단계</div>
+      <ol class="flow">
+        <li><b>원본은 읽기만 한다</b> 다운로드한 파일은 그대로 두고, 작업은 사본이나 새 파일에서 합니다. 원본을 고치면 다음 달 비교가 안 됩니다.</li>
+        <li><b>채널별 열 매핑표를 만든다</b> 주문번호·상태·상품코드·수량·결제금액·배송비·주문일곱 개를 채널마다 어느 열인지 적어 둡니다. 이 표만 있으면 새 채널이 늘어도 같은 방식으로 붙일 수 있습니다.</li>
+        <li><b>상태를 표준화하고 중복을 뺀다</b> 상태는 배송완료 / 취소 / 반품 / 교환 / 결제완료 다섯 개로 통일합니다.</li>
+        <li><b>상품명을 코드로 바꾼다</b> 별칭표로 매칭하고, 안 되는 건은 미매칭 목록으로 뺍니다. 원가표와 조인해 마진을 계산합니다.</li>
+        <li><b>정산서와 행 단위로 대조한다</b> 키는 주문번호+상품코드, 허용 오차 10원. 네 가지(차액·누락·정산만 있음·미매칭)를 모두 남깁니다.</li>
+        <li><b>확인 필요 목록만 출력한다</b> 심각도 순으로 정렬합니다. 이번 실행의 50건은 높음 18건(정산 누락 11·차액 3,000원 이상 6·0원 결제 1)과 보통 32건(배송비 18·차액 3,000원 미만 6·정산만 있음 4·코드 미매칭 3·판매가 이상 1)으로 나뉘었습니다.</li>
+      </ol>
+    </div>
 
     <h3>결과물은 3개면 충분합니다</h3>
-    <ul>
-      <li><b>정리된 엑셀</b> — 채널별·상품별·일별 요약, 취소·반품 별도 시트, 확인필요 시트</li>
-      <li><b>1장 리포트</b> — 이번 달 매출·마진·예상 정산금과 확인필요 건수만</li>
-      <li><b>확인필요 목록</b> — 주문번호와 사유가 한 줄씩, 심각도 순</li>
-    </ul>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 결과물 3개</div>
+      <div class="vgrid v3">
+        <div class="vcard"><span class="badge">① 정리된 엑셀</span><div class="vs">채널별·상품별·일별 요약, 취소·반품 별도 시트, 확인필요 시트</div></div>
+        <div class="vcard"><span class="badge">② 1장 리포트</span><div class="vs">이번 달 매출·마진·예상 정산금과 확인필요 건수만</div></div>
+        <div class="vcard"><span class="badge">③ 확인필요 목록</span><div class="vs">주문번호와 사유가 한 줄씩, 심각도 순</div></div>
+      </div>
+    </div>
 
     <h2 id="manual">오늘 엑셀만으로 해볼 수 있는 것</h2>
     <p>자동화를 붙이기 전에, 손으로 하던 사람이 먼저 바꿔야 하는 습관이 있습니다.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>지금 하는 일</th><th>바꿀 것</th><th>도구</th></tr></thead>
-        <tbody>
-          <tr><td>파일을 열어 복사·붙여넣기</td><td>폴더에 넣고 <b>새로 고침</b>만 누르기</td><td>파워쿼리(데이터 → 데이터 가져오기 → 폴더)</td></tr>
-          <tr><td>중복을 찾아 지우기</td><td>지우기 전에 <b>개수부터 세기</b></td><td><code>SUMPRODUCT</code>·<code>COUNTIF</code></td></tr>
-          <tr><td>배송비 빈칸을 0으로 채우기</td><td>빈칸 수를 세고 <b>확인 필요</b>로 표시</td><td><code>COUNTBLANK</code>·조건부 서식</td></tr>
-          <tr><td>합계끼리 비교</td><td>행 단위로 붙여 <b>차액만</b> 보기</td><td><code>XLOOKUP</code>·피벗</td></tr>
-          <tr><td>정산서를 눈으로 대조</td><td>키(주문번호+상품코드)로 조인</td><td>파워쿼리 병합</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      파워쿼리는 <b>한 번 만들어 두면 다음 달에 새로 고침 한 번</b>으로 끝납니다. 다만 조건 분기(취소·반품·차액 허용 오차)가
-      많아지면 수식이 길어지고, 실수도 늘어납니다. 그 지점부터는 스크립트가 편합니다.
-    </p>
 
-    <div class="note">
-      <b>바로 써 볼 파일 (무료)</b>
-      이 글의 3가지 실수를 표 하나에서 확인하는 <strong>셀러 정산 대조 샘플 엑셀</strong>(가상 20건, xlsx)을 올려 두었습니다.
-      채널별 판매·수수료·입금액 차액과 확인 필요 건수를 <code>SUMIFS</code>·<code>COUNTIFS</code>로 집계합니다.
-      <a href="/templates/settlement-sample.xlsx" download data-goatcounter-click="guide-excel-settlement/xlsx-note" data-goatcounter-title="본문 — 엑셀 파일 받기">엑셀 파일 받기 →</a><br><br>
-      <strong>이 파일의 위치를 분명히 해 두겠습니다.</strong> 무료 파일은 <strong>11컬럼으로 맞춘 수식 검증용 양식</strong>입니다.
-      스마트스토어 내려받기(주문·정산 파일이 따로 나옵니다)·쿠팡 Wing 원본은 컬럼 구성·날짜·금액 표기가 달라서,
-      이 표에 넣으려면 매번 복사하고 열을 맞추는 작업이 남습니다.
-      <strong>그 원본 파일을 그대로 넣으면 자동으로 취합하고 정산 차액까지 추출하는 것이 49,000원 맞춤 세팅</strong>이고,
-      이것이 무료 파일과 유료 세팅의 차이입니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 지금 하는 일 → 바꿀 것 → 도구</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:30%"><col style="width:35%"><col style="width:35%"></colgroup>
+          <thead><tr><th>지금 하는 일</th><th>바꿀 것</th><th>도구</th></tr></thead>
+          <tbody>
+            <tr><td>파일을 열어 복사·붙여넣기</td><td>폴더에 넣고 <b>새로 고침</b>만 누르기</td><td>파워쿼리(데이터 → 데이터 가져오기 → 폴더)</td></tr>
+            <tr><td>중복을 찾아 지우기</td><td>지우기 전에 <b>개수부터 세기</b></td><td><code>SUMPRODUCT</code>·<code>COUNTIF</code></td></tr>
+            <tr><td>배송비 빈칸을 0으로 채우기</td><td>빈칸 수를 세고 <b>확인 필요</b>로 표시</td><td><code>COUNTBLANK</code>·조건부 서식</td></tr>
+            <tr><td>합계끼리 비교</td><td>행 단위로 붙여 <b>차액만</b> 보기</td><td><code>XLOOKUP</code>·피벗</td></tr>
+            <tr><td>정산서를 눈으로 대조</td><td>키(주문번호+상품코드)로 조인</td><td>파워쿼리 병합</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p>파워쿼리는 한 번 만들어 두면 다음 달에 새로 고침 한 번으로 끝납니다. 다만 조건 분기(취소·반품·차액 허용 오차)가 많아지면 수식이 길어지고, 실수도 늘어납니다. 그 지점부터는 스크립트가 편합니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 바로 써 볼 파일 (무료)</div>
+      <div class="note">
+        <b>바로 써 볼 파일 (무료)</b>
+        이 글의 3가지 실수를 표 하나에서 확인하는 <strong>셀러 정산 대조 샘플 엑셀</strong>(가상 20건, xlsx)을 올려 두었습니다. 채널별 판매·수수료·입금액 차액과 확인 필요 건수를 <code>SUMIFS</code>·<code>COUNTIFS</code>로 집계합니다. <a href="/templates/settlement-sample.xlsx" download data-goatcounter-click="guide-excel-settlement/xlsx-note" data-goatcounter-title="본문 — 엑셀 파일 받기">엑셀 파일 받기 →</a><br><br>
+        <strong>이 파일의 위치를 분명히 해 두겠습니다.</strong> 무료 파일은 <strong>11컬럼으로 맞춘 수식 검증용 양식</strong>입니다. 스마트스토어 내려받기(주문·정산 파일이 따로 나옵니다)·쿠팡 Wing 원본은 컬럼 구성·날짜·금액 표기가 달라서, 이 표에 넣으려면 매번 복사하고 열을 맞추는 작업이 남습니다. <strong>그 원본 파일을 그대로 넣으면 자동으로 취합하고 정산 차액까지 추출하는 것이 49,000원 맞춤 세팅</strong>이고, 이것이 무료 파일과 유료 세팅의 차이입니다.
+      </div>
     </div>
 
     <h2 id="limit">자동화해도 줄지 않는 시간</h2>
-    <p>정직하게 적습니다. 자동화가 없애 주는 건 <b>전체를 훑는 시간</b>입니다. 아래는 남습니다.</p>
-    <ul>
-      <li>확인필요 50건을 하나씩 판단하는 시간 (이번 실행 기준 5~10분)</li>
-      <li>요율표·원가표가 바뀌었는지 확인하는 시간 (월 1회)</li>
-      <li>새 상품이 늘었을 때 별칭표에 코드를 추가하는 시간</li>
-      <li>정산서가 늦게 올 때 기다리는 시간 (도구로 줄일 수 없음)</li>
-    </ul>
-    <p class="muted">
-      데모 1의 수작업 40분은 6단계 표준 절차를 사람이 직접 할 때를 가정한 <b>추정치</b>이고, 자동 실행 0.14초는 <b>실측치</b>입니다.
-      두 값을 같은 표에 섞어 “40분이 0.14초가 됐다”고 말하지 않습니다. 실제로는 <b>40분 → 점검·판단 10분 안팎</b>이 현실적인 모습입니다.
-    </p>
+    <p>정직하게 적습니다. 자동화가 없애 주는 건 전체를 훑는 시간입니다. 아래는 남습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 자동화해도 줄지 않는 시간</div>
+      <ul>
+        <li>확인필요 50건을 하나씩 판단하는 시간 (이번 실행 기준 5~10분)</li>
+        <li>요율표·원가표가 바뀌었는지 확인하는 시간 (월 1회)</li>
+        <li>새 상품이 늘었을 때 별칭표에 코드를 추가하는 시간</li>
+        <li>정산서가 늦게 올 때 기다리는 시간 (도구로 줄일 수 없음)</li>
+      </ul>
+      <p class="cap">데모 1의 수작업 40분은 6단계 표준 절차를 사람이 직접 할 때를 가정한 <b>추정치</b>이고, 자동 실행 0.14초는 <b>실측치</b>입니다. 두 값을 같은 표에 섞어 “40분이 0.14초가 됐다”고 말하지 않습니다. 실제로는 <b>40분 → 점검·판단 10분 안팎</b>이 현실적인 모습입니다.</p>
+    </div>
+
 
     <h2 id="faq">자주 묻는 질문</h2>
     <details>
@@ -485,10 +635,36 @@
       <a class="rcard" href="/margin.html" data-goatcounter-click="guide-excel-settlement/margin-calc" data-goatcounter-title="무료 계산기 — 수수료·배송비 반영"><div class="k">무료 계산기</div><div class="t">수수료·배송비 넣은 건당 순이익 계산</div></a>
       <a class="rcard" href="/diagnose.html" data-goatcounter-click="guide-excel-settlement/diagnose" data-goatcounter-title="무료 진단 — 내 파일 1개"><div class="k">무료 진단</div><div class="t">내 파일 1개로 1쪽 진단</div></a>
     </div>
-    <div class="cta">
-      <div class="eyebrow">무료 · 회원가입 없음</div>
+
+    <div class="cta" id="free">
+      <div class="eyebrow">무료 · 회원가입 없음 · 오픈 특가</div>
       <h3>이 글의 점검 순서를 그대로 따라 해보기</h3>
-      <p>정산서 10줄만 있으면 이 글의 3가지를 바로 확인할 수 있습니다. 중복 주문·취소·반품·배송비 누락·정산 차액 6개 항목은 인쇄용 체크리스트로 만들었습니다.</p>
+      <p>정산서 10줄만 있으면 이 글의 3가지를 바로 확인할 수 있습니다. 중복 주문·취소·반품·배송비 누락·정산 차액 6개 항목은 인쇄용 체크리스트로 만들었습니다. 양식만 먼저 써 보시려면 오픈 특가 5,000원 파일 상품(정산 대조 시트·완성본 키트)부터 시작할 수 있습니다.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>상품</th><th class="num">가격</th><th>무엇을 받나</th><th>결제</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>정산 대조 시트</b> <span class="tag">단품</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 9,900원 · 선착순 5명</small></td>
+              <td>엑셀 1개(주문 60건·정산 80줄 대조) + 1쪽 사용설명. 매크로·설치 없음</td>
+              <td><a href="https://ctee.kr/item/store/125387" target="_blank" rel="noopener" data-goatcounter-click="guide-excel-settlement/mini-ctee" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/iZoRGdg" target="_blank" rel="noopener" data-goatcounter-click="guide-excel-settlement/mini-littly" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>마진·정산 완성본 키트</b> <span class="tag">엑셀 2종 + PDF</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 19,000원 · 선착순 5명</small></td>
+              <td>완성 엑셀 2종(주문·정산 대조 7시트·수식 500행 / 마진·ROAS 7시트·상품 80개) + 세팅 가이드 PDF 5쪽 + 체크리스트 12항목</td>
+              <td><a href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="guide-excel-settlement/kit-ctee" data-goatcounter-title="마진·정산 완성본 키트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/jdN8zW6" target="_blank" rel="noopener" data-goatcounter-click="guide-excel-settlement/kit-littly" data-goatcounter-title="마진·정산 완성본 키트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>주문·정산 자동 취합</b> <span class="tag g">세팅</span></td>
+              <td class="num">49,000원</td>
+              <td>채널 2곳 주문 파일과 정산서 1개를 한 표로 취합·대조, 차액·누락만 추출. 결과 엑셀 7시트 + 리포트 1장. 결제 확인 후 3영업일 · 범위 안 수정 1회</td>
+              <td><a href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="guide-excel-settlement/kmong-905853-row" data-goatcounter-title="크몽 — 주문·정산 자동 취합 49,000원">크몽</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div class="btns">
         <a class="btn p" href="/#free10" data-goatcounter-click="guide-excel-settlement/free10-cta" data-goatcounter-title="하단 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a>
         <a class="btn s" href="/checklist.html" data-goatcounter-click="guide-excel-settlement/checklist-cta" data-goatcounter-title="하단 — 무료 6항목 체크리스트">무료 6항목 체크리스트 보기</a>
@@ -496,6 +672,7 @@
         <a class="btn s" href="/templates/settlement-sample.xlsx" download data-goatcounter-click="guide-excel-settlement/xlsx" data-goatcounter-title="정산 대조 엑셀 받기">정산 대조 엑셀 받기</a>
         <a class="btn s" href="/diagnose.html" data-goatcounter-click="guide-excel-settlement/diagnose-cta" data-goatcounter-title="하단 — 1분 셀프 진단">1분 셀프 진단하기</a>
       </div>
+      <p class="small" style="margin-top:12px">위 금액은 모두 부가세 포함입니다. 엑셀 상품은 크티·리틀리에서 카드 결제 후 바로 내려받고, 크몽 49,000원 상품은 결제 확인 후 3영업일·범위 안 수정 1회입니다. 원본은 복사본으로만 다루고, 개인정보는 가린 표본으로 먼저 확인합니다.</p>
     </div>
 
     <div class="related">
@@ -513,7 +690,7 @@
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
@@ -532,7 +709,6 @@
       실제 스크립트를 실행해 자동 기록한 값입니다. 채널 수수료율은 데모용 예시 값이며 실제 요율과 다릅니다.
       대표님 매장의 절감 효과나 오류 건수를 보장하지 않습니다.
     </div>
-  
     <p class="legal" style="margin:12px 0 0;font-size:12px;opacity:.9">이 글의 엑셀 파일을 바로 쓰시려면 — <a href="https://ctee.kr/place/noofficework" target="_blank" rel="noopener" data-goatcounter-click="foot/ctee" data-goatcounter-title="엑셀 상품 — 크티 오픈 특가 5,000원~ 결제">크티 오픈 특가 5,000원~</a> · <a href="https://litt.ly/noofiice" target="_blank" rel="noopener" data-goatcounter-click="foot/littly" data-goatcounter-title="엑셀 상품 — 리틀리 결제">리틀리</a></p>
   
     <p class="legal" style="margin:12px 0 0;font-size:12.5px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p><p class="legal" style="margin:4px 0 0;font-size:12px;opacity:.9"><a href="/labor.html" data-goatcounter-click="foot/labor" data-goatcounter-title="근로 계산기 — 연차·주휴·퇴직금">근로 계산기(연차·주휴·퇴직금)</a></p>
