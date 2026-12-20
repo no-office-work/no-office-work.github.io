@@ -27,16 +27,123 @@
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <link rel="stylesheet" href="guide.css">
 <style>
+/* 제목 줄바꿈을 고르게 — 390px에서 마지막 줄에 한 단어만 남는 것을 막는다 */
+header.hero h1{text-wrap:balance}
+br.m{display:none}
+@media(max-width:640px){br.m{display:inline}}
+/* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
 .toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
 .toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
+/* 표 머리글이 글자 중간에서 끊기지 않게 */
+table th{word-break:keep-all}
 pre{white-space:pre-wrap;word-break:break-word}
-.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 8px}
-.cmp .c{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
-/* 단계 카드 — 제목(굵게)과 설명을 줄로 나눈다 */
-.st b{display:block;font-size:14.5px;letter-spacing:-.2px;margin-bottom:4px}
-.st span{display:block;font-size:12.5px;color:var(--mut);line-height:1.62}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 48편에서만: .cmp 비교 카드·스텝(.steps .st b/span)·fig 안 상자 정리·모바일 표 */
+.steps .st b{display:block;font-size:14.5px;letter-spacing:-.2px;margin-bottom:4px}
+.steps .st span{display:block;font-size:12.5px;color:var(--mut);line-height:1.62}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.cmp .c{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card);min-width:0}
 .cmp .h{font-size:14.5px;font-weight:800;letter-spacing:-.2px;line-height:1.4}
 .cmp .p{font-size:12.5px;color:var(--mut);margin:5px 0 0}
 .cmp .p b{color:var(--ink);font-size:15px;letter-spacing:-.3px}
@@ -44,7 +151,26 @@ pre{white-space:pre-wrap;word-break:break-word}
 .cmp dt{color:var(--mut);font-weight:700;white-space:nowrap}
 .cmp dd{margin:0;color:var(--ink2)}
 @media(max-width:760px){.cmp{grid-template-columns:1fr}}
+.fig .note,.fig .warn,.fig .tip{margin:0}
+.fig pre{margin:0}
+.fig .cmp{margin:0}
+.fig .tablewrap{margin:0}
+.fig h3{margin:0 0 10px;font-size:15.5px;line-height:1.45}
+@media screen{
+  .steps .st b{color:var(--ink)}
+  .cmp .c{background:var(--card);border-color:var(--line)}
+}
 @media print{.cmp .c{background:#fff!important;border-color:#e6eaf0}.st b,.st span{color:#0b1220}}
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.2px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:5px 3px;word-break:keep-all;overflow-wrap:anywhere}
+  .tablewrap table.compact td.num{white-space:nowrap;word-break:keep-all}
+  .tablewrap .tag{white-space:normal;word-break:keep-all;font-size:10.5px;padding:1px 5px}
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
+article div#free,article h2[id]{scroll-margin-top:70px}
 </style>
 <script type="application/ld+json">
 {
@@ -55,7 +181,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       "headline": "견적서·거래명세서·발주서 양식 — 복사해 고쳐 쓰다 틀리는 자리 4곳과 수식 6개",
       "description": "견적서·거래명세서·발주서를 복사해 고쳐 쓰면서 생기는 사고 4곳(지난 견적 잔여물, 번호 중복, 부가세 반올림, 합계 범위·인쇄 잘림)과 이를 막는 수식 6개, A4 세로 1장 인쇄 설정, 무료 양식 3종과 유료 세팅의 차이를 실제 파일을 재계산해 확인한 내용으로 정리한다.",
       "datePublished": "2026-12-15",
-      "dateModified": "2026-12-15",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -115,6 +241,14 @@ pre{white-space:pre-wrap;word-break:break-word}
             "@type": "Answer",
             "text": "값은 계산됩니다. 다만 A4 인쇄 여백과 1페이지에 맞춤은 엑셀에서 설정한 값이라, 구글시트에서는 인쇄 미리보기에서 한 번 더 확인해야 합니다. 미리보기에서 마지막 줄이 잘리면 배율을 95%로 낮춰 보세요."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "수식은 어느 엑셀 버전에서 열리나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "표준 함수만 써서 엑셀 2016 이상과 구글시트에서 열립니다. 동적 배열(FILTER·XLOOKUP·LET)은 쓰지 않았습니다."
+          }
         }
       ]
     }
@@ -144,10 +278,10 @@ pre{white-space:pre-wrap;word-break:break-word}
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 사무 문서</div>
     <h1>견적서·거래명세서·발주서<br>복사해 고쳐 쓰다 틀리는 자리 4곳</h1>
     <p class="lead">
-      견적서는 매주 여러 장 쓰는데, 지난 파일을 복사해서 쓰다 보면 <b>지난 고객 이름이 남아 나가고</b>,
-      번호는 어제 것과 같고, 부가세는 계산기로 다시 두드리고, 인쇄하면 마지막 줄이 잘립니다.
-      이 글은 그 <b>사고가 나는 자리 4곳</b>과, 그걸 막는 <b>수식 6개</b>,
-      <b>A4 세로 1장</b>에 맞추는 인쇄 설정, 무료 양식과 세팅의 차이를 실제 파일을 돌려 확인한 내용으로 적었습니다.
+      견적서는 매주 여러 장 씁니다. 지난 파일을 복사하면 <b>지난 고객 이름이 남고</b>,
+      번호는 어제와 같고, 부가세는 계산기로 다시 두드리고, 인쇄하면 마지막 줄이 잘립니다.
+      이 글은 <b>사고가 나는 자리 4곳</b>, 막는 <b>수식 6개</b>, <b>A4 세로 1장</b> 인쇄 설정,
+      무료 양식과 세팅의 차이를 실제 파일로 확인한 내용입니다.
     </p>
     <div class="meta">
       <span>✓ 무료 양식 3종 실제 재계산 11회</span>
@@ -161,21 +295,18 @@ pre{white-space:pre-wrap;word-break:break-word}
 <article>
   <div class="wrap">
 
-    <div class="kpis">
-      <div class="kpi"><div class="l">「견적서 양식」</div><div class="v">12,710</div><div class="n">PC 9,280 + 모바일 3,430 (2026-12-15 실측)</div></div>
-      <div class="kpi"><div class="l">「거래명세서 양식」</div><div class="v">8,620</div><div class="n">PC 6,360 + 모바일 2,260</div></div>
-      <div class="kpi"><div class="l">「발주서 양식」</div><div class="v">1,800</div><div class="n">PC 1,520 + 모바일 280</div></div>
-      <div class="kpi"><div class="l">무료 양식 3종</div><div class="v">0<small>원</small></div><div class="n">매크로 없음 · A4 1장 · 품목 20행</div></div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 견적서·거래명세서·발주서 양식, 먼저 볼 숫자 4개</div>
+      <div class="kpis" style="margin:0">
+        <div class="kpi"><div class="l">「견적서 양식」</div><div class="v">12,710</div><div class="n">PC 9,280 + 모바일 3,430 (2026-12-15 실측)</div></div>
+        <div class="kpi"><div class="l">「거래명세서 양식」</div><div class="v">8,620</div><div class="n">PC 6,360 + 모바일 2,260</div></div>
+        <div class="kpi"><div class="l">「발주서 양식」</div><div class="v">1,800</div><div class="n">PC 1,520 + 모바일 280</div></div>
+        <div class="kpi"><div class="l">무료 양식 3종</div><div class="v">0<small>원</small></div><div class="n">매크로 없음 · A4 1장 · 품목 20행</div></div>
+      </div>
+      <p class="cap">앞의 세 숫자는 <b>네이버 검색광고 키워드도구로 2026-12-15에 직접 조회한 월간 검색수</b>입니다(PC + 모바일 합계, 절대 검색량). 세 키워드를 더하면 한 달 <b>약 23,130회</b>입니다. 검색이 이렇게 남아 있는데도 정작 문서를 쓰는 사람은 <b>표준 양식 하나 제대로 못 받는 경우</b>가 많습니다 — 무료로 돌아다니는 양식은 대개 인쇄 배치가 깨져 있거나, 계산 칸이 아예 없습니다.</p>
     </div>
 
-    <p class="lead-in">
-      앞의 세 숫자는 <b>네이버 검색광고 키워드도구로 2026-12-15에 직접 조회한 월간 검색수</b>입니다
-      (PC + 모바일 합계, 절대 검색량). 세 키워드를 더하면 한 달 <b>약 23,130회</b>입니다.
-      검색이 이렇게 남아 있는데도 정작 문서를 쓰는 사람은 <b>표준 양식 하나 제대로 못 받는 경우</b>가 많습니다 —
-      무료로 돌아다니는 양식은 대개 인쇄 배치가 깨져 있거나, 계산 칸이 아예 없습니다.
-    </p>
-
-    <ul class="toc">
+    <ul class="toc chips">
       <li><a href="#accident">① 사고는 네 곳에서 납니다</a></li>
       <li><a href="#design">② 그래서 칸을 이렇게 나눴습니다</a></li>
       <li><a href="#formula">③ 그걸 막는 수식 6개</a></li>
@@ -189,57 +320,72 @@ pre{white-space:pre-wrap;word-break:break-word}
 
     <div class="tip">
       <b>결론 3줄</b>
-      <strong>1.</strong> 사고는 계산이 아니라 <strong>복사</strong>에서 납니다. 지난 값이 남고, 번호가 겹치고, 합계 범위가 한 줄 모자랍니다.
-      <strong>2.</strong> 해법은 세 가지입니다 — <strong>계산 칸은 수식으로</strong>, <strong>번호는 날짜+이력으로</strong>, <strong>인쇄는 영역·배율을 파일에 고정</strong>.
-      <strong>3.</strong> 무료 양식 3종에 이 세 가지를 다 넣었습니다. 회사 양식 모양이 달라 손이 안 가면 그때 세팅(29,000원~)으로 가시면 됩니다.
+      <strong>1.</strong> 사고는 계산이 아니라 <strong>복사</strong>에서 납니다. 지난 값이 남고, 번호가 겹치고, 합계 범위가 한 줄 모자랍니다.<br>
+      <strong>2.</strong> 해법은 셋입니다 — <strong>계산 칸은 수식으로</strong>, <strong>번호는 날짜+이력으로</strong>, <strong>인쇄는 영역·배율을 파일에 고정</strong>.<br>
+      <strong>3.</strong> 무료 양식 3종에 셋 다 넣었습니다. 회사 양식 모양이 달라 손이 안 가면 세팅(29,000원~)으로 가시면 됩니다.
     </div>
 
     <h2 id="accident">① 사고는 네 곳에서 납니다</h2>
     <p>
-      견적서를 “지난 파일 복사 → 이름만 바꾸기”로 쓰는 분들이 실제로 겪는 일입니다. 네 가지 모두
-      <b>계산 실력의 문제가 아니라 파일 구조의 문제</b>입니다.
+      견적서를 “지난 파일 복사 → 이름만 바꾸기”로 쓰는 분들이 실제로 겪는 사고 네 가지입니다.
+      모두 <b>계산 실력이 아니라 파일 구조의 문제</b>입니다.
     </p>
 
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>사고</th><th>실제로 벌어지는 일</th><th>막는 칸</th></tr></thead>
-        <tbody>
-          <tr><td><b>지난 견적 잔여물</b></td><td>품목 3개 중 2개만 지우고 보내서, 지난 손님의 품목이 한 줄 남아 나갑니다. 단가도 함께 남습니다.</td><td>빈 행은 <b>번호·금액이 비어 있게</b>(수식이 빈칸 반환), 합계는 빈 행을 0으로 계산</td></tr>
-          <tr><td><b>번호 중복</b></td><td>2026-12-15-01을 쓰고 다음 날 또 -01. 거래처에서 “같은 번호로 두 장 왔다”는 연락이 옵니다.</td><td><b>날짜 + 이력</b>을 함께 보는 번호 수식</td></tr>
-          <tr><td><b>부가세 반올림</b></td><td>줄마다 세액을 손으로 반올림해 더하면 합계와 1~3원씩 어긋납니다. 상대가 계산기로 검산하면 바로 보입니다.</td><td>줄 세액 <b>ROUND(공급가액×0.1, 0)</b>, 합계는 <b>줄 세액의 합</b></td></tr>
-          <tr><td><b>합계 범위·인쇄 잘림</b></td><td>행을 추가했는데 SUM 범위가 늘어난 행을 안 잡거나, 마지막 비고 줄이 페이지 밖으로 나갑니다.</td><td>합계는 <b>첫 행~마지막 행 고정</b>, 인쇄는 <b>영역 + 1페이지 맞춤</b></td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 사고 4곳 — 실제로 벌어지는 일·막는 칸</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:19%"><col style="width:47%"><col style="width:34%"></colgroup>
+          <thead><tr><th>사고</th><th>실제로 벌어지는 일</th><th>막는 칸</th></tr></thead>
+          <tbody>
+            <tr><td><b>지난 견적 잔여물</b></td><td>품목 3개 중 2개만 지우고 보내서, 지난 손님의 품목이 한 줄 남아 나갑니다. 단가도 함께 남습니다.</td><td>빈 행은 <b>번호·금액이 비어 있게</b>(수식이 빈칸 반환), 합계는 빈 행을 0으로 계산</td></tr>
+            <tr><td><b>번호 중복</b></td><td>2026-12-15-01을 쓰고 다음 날 또 -01. 거래처에서 “같은 번호로 두 장 왔다”는 연락이 옵니다.</td><td><b>날짜 + 이력</b>을 함께 보는 번호 수식</td></tr>
+            <tr><td><b>부가세 반올림</b></td><td>줄마다 세액을 손으로 반올림해 더하면 합계와 1~3원씩 어긋납니다. 상대가 계산기로 검산하면 바로 보입니다.</td><td>줄 세액 <b>ROUND(공급가액×0.1, 0)</b>, 합계는 <b>줄 세액의 합</b></td></tr>
+            <tr><td><b>합계 범위·인쇄 잘림</b></td><td>행을 추가했는데 SUM 범위가 늘어난 행을 안 잡거나, 마지막 비고 줄이 페이지 밖으로 나갑니다.</td><td>합계는 <b>첫 행~마지막 행 고정</b>, 인쇄는 <b>영역 + 1페이지 맞춤</b></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <div class="warn">
-      <b>번호가 겹치는 이유는 하나입니다</b>
-      파일 이름을 <code>견적서_최종_최종2</code>처럼 관리하면, 어느 번호까지 썼는지 파일 안에 남지 않습니다.
-      번호를 <strong>문서 안에서</strong> 만들고, 발행한 것을 <strong>이력 시트에 한 줄씩</strong> 남겨야 다음 번호가 이어집니다.
-      세 파일 모두 <code>3_이력</code> 시트가 그 역할을 합니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 번호가 겹치는 이유는 하나입니다</div>
+      <div class="warn">
+        <b>번호가 겹치는 이유는 하나입니다</b>
+        파일 이름을 <code>견적서_최종_최종2</code>처럼 관리하면, 어느 번호까지 썼는지 파일 안에 남지 않습니다.
+        번호를 <strong>문서 안에서</strong> 만들고, 발행한 것을 <strong>이력 시트에 한 줄씩</strong> 남겨야 다음 번호가 이어집니다.
+        세 파일 모두 <code>3_이력</code> 시트가 그 역할을 합니다.
+      </div>
     </div>
 
     <h2 id="design">② 그래서 칸을 이렇게 나눴습니다</h2>
     <p>
-      세 양식 모두 <b>시트 3장</b>입니다. 인쇄용 서식 1장, 옆에 이력 1장, 그리고 처음 쓰는 사람을 위한 안내 1장입니다.
-      서식에서 <b>노란 칸은 사람이 적는 곳</b>, <b>회색 칸은 수식이 채우는 곳</b>입니다.
+      세 양식 모두 <b>시트 3장</b> — 인쇄용 서식 1장, 옆에 이력 1장, 처음 쓰는 사람을 위한 안내 1장입니다.
+      서식에서 <b>노란 칸은 사람이, 회색 칸은 수식이</b> 채웁니다.
     </p>
 
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>문서</th><th>사람이 적는 칸</th><th>수식이 채우는 칸</th></tr></thead>
-        <tbody>
-          <tr><td><b>견적서</b></td><td>수신처·담당자·견적일, 공급자 6칸, 품목·규격·수량·단가(20행)</td><td>품번, 공급가액, 세액, 합계, 총 금액, <b>견적번호</b>, 유효기간(견적일+15일)</td></tr>
-          <tr><td><b>거래명세서</b></td><td>공급자·공급받는자 사업자 정보, 작성일, 월일·품목·수량·단가, 일금(한글)</td><td>금액, 세액, 합계, 총 금액, <b>명세서번호</b>, 이력의 <b>발행·미수 금액</b></td></tr>
-          <tr><td><b>발주서</b></td><td>발주처·공급처, 발주일·납기일, 납품장소, 품명·수량·단가, 특기사항</td><td>품번, 금액, 세액, 합계, 총 금액, <b>발주번호</b>, <b>납기까지 남은 날</b>, 납기 지난 미입고 건수</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 양식별 사람이 적는 칸·수식이 채우는 칸</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:15%"><col style="width:44%"><col style="width:41%"></colgroup>
+          <thead><tr><th>문서</th><th>사람이 적는 칸</th><th>수식이 채우는 칸</th></tr></thead>
+          <tbody>
+            <tr><td><b>견적서</b></td><td>수신처·담당자·견적일, 공급자 6칸, 품목·규격·수량·단가(20행)</td><td>품번, 공급가액, 세액, 합계, 총 금액, <b>견적번호</b>, 유효기간(견적일+15일)</td></tr>
+            <tr><td><b>거래명세서</b></td><td>공급자·공급받는자 사업자 정보, 작성일, 월일·품목·수량·단가, 일금(한글)</td><td>금액, 세액, 합계, 총 금액, <b>명세서번호</b>, 이력의 <b>발행·미수 금액</b></td></tr>
+            <tr><td><b>발주서</b></td><td>발주처·공급처, 발주일·납기일, 납품장소, 품명·수량·단가, 특기사항</td><td>품번, 금액, 세액, 합계, 총 금액, <b>발주번호</b>, <b>납기까지 남은 날</b>, 납기 지난 미입고 건수</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <p class="muted">
-      품목은 20행입니다. 20행이면 대부분의 견적·납품 한 장이 들어가고, 행을 더 복사해도 수식이 같이 복사됩니다.
-      거래명세서에는 <b>인쇄·청구·영수</b> 칸이, 발주서에는 <b>발주자 서명</b> 자리가 들어 있습니다(인쇄 후 날인).
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 품목 20행과 서명 자리</div>
+      <div class="note">
+        <b>품목 20행과 서명 자리</b>
+        품목은 20행입니다. 20행이면 대부분의 견적·납품 한 장이 들어가고, 행을 더 복사해도 수식이 같이 복사됩니다.
+        거래명세서에는 <b>인쇄·청구·영수</b> 칸이, 발주서에는 <b>발주자 서명</b> 자리가 들어 있습니다(인쇄 후 날인).
+      </div>
+    </div>
 
     <h2 id="formula">③ 그걸 막는 수식 6개</h2>
     <p>
@@ -247,54 +393,56 @@ pre{white-space:pre-wrap;word-break:break-word}
       동적 배열(FILTER·XLOOKUP·LET)은 쓰지 않았습니다 — 회사 PC의 엑셀 버전을 모르는 상태에서 배포하는 파일에는 위험합니다.
     </p>
 
-    <h3>1) 줄 금액 — 수량 × 단가</h3>
-    <pre><code>=IF(OR($D17="",$E17=""),"",ROUND($D17*$E17,0))</code></pre>
-    <p>
-      둘 중 하나라도 비면 <b>빈칸</b>을 돌려줍니다. 이게 없으면 빈 행에 <code>0</code>이 찍혀서
-      “0원짜리 품목”이 인쇄됩니다. <code>ROUND(…,0)</code>는 원 단위 미만을 없애서 합계가 어긋나지 않게 합니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 1) 줄 금액 — 수량 × 단가</div>
+      <h3>1) 줄 금액 — 수량 × 단가</h3>
+      <pre><code>=IF(OR($D17="",$E17=""),"",ROUND($D17*$E17,0))</code></pre>
+      <p>둘 중 하나라도 비면 <b>빈칸</b>을 돌려줍니다. 이게 없으면 빈 행에 <code>0</code>이 찍혀서 “0원짜리 품목”이 인쇄됩니다. <code>ROUND(…,0)</code>는 원 단위 미만을 없애서 합계가 어긋나지 않게 합니다.</p>
+    </div>
 
-    <h3>2) 줄 세액 — 공급가액의 10%</h3>
-    <pre><code>=IF($F17="","",ROUND($F17*0.1,0))</code></pre>
-    <p>
-      세액은 <b>줄 단위로 먼저 반올림</b>합니다. 전체 합계에 한 번만 10%를 곱하면 줄 세액을 더한 값과 1~3원 차이가 나고,
-      그 차이가 상대방 검산에서 먼저 발견됩니다. 부가세율이 다른 거래(면세·영세율·간이과세)는 이 수식을 지우고 직접 적으세요 — 판단은 세무대리인 몫입니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 2) 줄 세액 — 공급가액의 10%</div>
+      <h3>2) 줄 세액 — 공급가액의 10%</h3>
+      <pre><code>=IF($F17="","",ROUND($F17*0.1,0))</code></pre>
+      <p>세액은 <b>줄 단위로 먼저 반올림</b>합니다. 전체 합계에 한 번만 10%를 곱하면 줄 세액을 더한 값과 1~3원 차이가 나고, 그 차이가 상대방 검산에서 먼저 발견됩니다. 부가세율이 다른 거래(면세·영세율·간이과세)는 이 수식을 지우고 직접 적으세요 — 판단은 세무대리인 몫입니다.</p>
+    </div>
 
-    <h3>3) 합계 — 빈 양식에 0이 찍히지 않게</h3>
-    <pre><code>=IF(COUNT(F17:F36)=0,"",SUM(F17:F36))</code></pre>
-    <p>
-      그냥 <code>SUM</code>만 쓰면 <b>빈 서식을 인쇄했을 때 합계·총액에 0원이 찍힙니다</b>. 처음 받은 파일을 그대로 인쇄해 보는 사람에게는
-      이게 첫인상이 됩니다. <code>COUNT</code>로 “값이 하나라도 있는지”를 먼저 보고 없으면 빈칸을 돌려줍니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 3) 합계 — 빈 양식에 0이 찍히지 않게</div>
+      <h3>3) 합계 — 빈 양식에 0이 찍히지 않게</h3>
+      <pre><code>=IF(COUNT(F17:F36)=0,"",SUM(F17:F36))</code></pre>
+      <p>그냥 <code>SUM</code>만 쓰면 <b>빈 서식을 인쇄했을 때 합계·총액에 0원이 찍힙니다</b>. 처음 받은 파일을 그대로 인쇄해 보는 사람에게는 이게 첫인상이 됩니다. <code>COUNT</code>로 “값이 하나라도 있는지”를 먼저 보고 없으면 빈칸을 돌려줍니다.</p>
+    </div>
 
-    <h3>4) 문서번호 — 날짜 + 이력의 순번</h3>
-    <pre><code>="Q-"&amp;TEXT($G$5,"YYYYMMDD")&amp;"-"&amp;TEXT(COUNTIFS('3_견적이력'!$C$8:$C$207,$G$5)+1,"00")</code></pre>
-    <p>
-      견적일(<code>G5</code>)이 비면 빈칸, 있으면 <code>Q-20261215-01</code>이 됩니다.
-      순번은 <b>이력 시트에서 같은 날짜가 몇 줄인지</b> 세어 +1 한 값입니다. 그래서 발행 후 이력에 한 줄 적는 것이 규칙이고,
-      같은 날 두 번째 장은 자동으로 <code>-02</code>가 됩니다. 거래명세서는 <code>S-</code>, 발주서는 <code>PO-</code>로 접두사만 다릅니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 4) 문서번호 — 날짜 + 이력의 순번</div>
+      <h3>4) 문서번호 — 날짜 + 이력의 순번</h3>
+      <pre><code>="Q-"&amp;TEXT($G$5,"YYYYMMDD")&amp;"-"&amp;TEXT(COUNTIFS('3_견적이력'!$C$8:$C$207,$G$5)+1,"00")</code></pre>
+      <p>견적일(<code>G5</code>)이 비면 빈칸, 있으면 <code>Q-20261215-01</code>이 됩니다. 순번은 <b>이력 시트에서 같은 날짜가 몇 줄인지</b> 세어 +1 한 값입니다. 그래서 발행 후 이력에 한 줄 적는 것이 규칙이고, 같은 날 두 번째 장은 자동으로 <code>-02</code>가 됩니다. 거래명세서는 <code>S-</code>, 발주서는 <code>PO-</code>로 접두사만 다릅니다.</p>
+    </div>
 
-    <h3>5) 유효기간 — 견적일 + 15일</h3>
-    <pre><code>=IF($G$5="","",$G$5+15)</code></pre>
-    <p>
-      견적서에 “15일간 유효”라고 적어 두고 날짜를 손으로 계산하면 틀립니다. 엑셀은 날짜를 숫자로 다루므로 <b>그냥 +15</b>면 됩니다.
-      발주서의 납기 D-day도 같은 원리입니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 5) 유효기간 — 견적일 + 15일</div>
+      <h3>5) 유효기간 — 견적일 + 15일</h3>
+      <pre><code>=IF($G$5="","",$G$5+15)</code></pre>
+      <p>견적서에 “15일간 유효”라고 적어 두고 날짜를 손으로 계산하면 틀립니다. 엑셀은 날짜를 숫자로 다루므로 <b>그냥 +15</b>면 됩니다. 발주서의 납기 D-day도 같은 원리입니다.</p>
+    </div>
 
-    <h3>6) 납기까지 남은 날 — 오늘 기준</h3>
-    <pre><code>=IF($C$6="","",IF($C$6-TODAY()&lt;0,"납기 "&amp;TEXT(TODAY()-$C$6,"0")&amp;"일 지남",
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 6) 납기까지 남은 날 — 오늘 기준</div>
+      <h3>6) 납기까지 남은 날 — 오늘 기준</h3>
+      <pre><code>=IF($C$6="","",IF($C$6-TODAY()&lt;0,"납기 "&amp;TEXT(TODAY()-$C$6,"0")&amp;"일 지남",
  IF($C$6-TODAY()=0,"오늘 납기","납기까지 "&amp;TEXT($C$6-TODAY(),"0")&amp;"일")))</code></pre>
-    <p>
-      파일을 열 때마다 다시 계산되므로, 발주서를 열어 보는 순간 <b>“납기까지 3일”</b> 또는 <b>“납기 2일 지남”</b>이 보입니다.
-      발주 이력 시트의 <b>납기 지난 미입고</b> 숫자도 같은 방식(COUNTIFS + TODAY)으로 셉니다.
-    </p>
+      <p>파일을 열 때마다 다시 계산되므로, 발주서를 열어 보는 순간 <b>“납기까지 3일”</b> 또는 <b>“납기 2일 지남”</b>이 보입니다. 발주 이력 시트의 <b>납기 지난 미입고</b> 숫자도 같은 방식(COUNTIFS + TODAY)으로 셉니다.</p>
+    </div>
 
-    <div class="note">
-      <b>수식을 넣을 때 흔한 실수 둘</b>
-      첫째, <strong>합계 범위가 행 추가를 못 따라가는 것</strong> — 행을 복사하면 수식은 따라오지만 <code>SUM(F17:F36)</code>은 그대로입니다.
-      둘째, <strong>병합 셀에 수식</strong> — 병합하면 왼쪽 위 셀에만 값이 들어갑니다. 합계를 병합 칸 가운데에 넣으려다 실패하는 이유입니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 수식을 넣을 때 흔한 실수 둘</div>
+      <div class="note">
+        <b>수식을 넣을 때 흔한 실수 둘</b>
+        첫째, <strong>합계 범위가 행 추가를 못 따라가는 것</strong> — 행을 복사하면 수식은 따라오지만 <code>SUM(F17:F36)</code>은 그대로입니다.
+        둘째, <strong>병합 셀에 수식</strong> — 병합하면 왼쪽 위 셀에만 값이 들어갑니다. 합계를 병합 칸 가운데에 넣으려다 실패하는 이유입니다.
+      </div>
     </div>
 
     <h2 id="print">④ A4 세로 1장 — 인쇄 설정 5개</h2>
@@ -303,31 +451,42 @@ pre{white-space:pre-wrap;word-break:break-word}
       직접 만드실 때도 이 다섯 개만 확인하면 “한 장에 안 들어가서 두 장째에 서명 칸만 나오는” 일을 막을 수 있습니다.
     </p>
 
-    <div class="steps">
-      <div class="st"><b>1. 용지 A4 · 세로</b><span>견적서·명세서·발주서는 세로가 기본입니다. 가로로 돌리면 품목 칸이 남지만 서명·합계 배치가 어색해집니다.</span></div>
-      <div class="st"><b>2. 배율 ‘1페이지에 맞춤’</b><span>너비 1, 높이 1. 품목이 늘어도 자동으로 줄여 한 장에 넣습니다.</span></div>
-      <div class="st"><b>3. 인쇄 영역</b><span>서식 시트만 영역으로 잡습니다. 안내 시트와 200행짜리 이력이 같이 인쇄되는 사고를 막습니다.</span></div>
-      <div class="st"><b>4. 여백 10mm</b><span>표 폭을 여백 안으로 계산해야 합니다. 아래 계산을 참고하세요.</span></div>
-      <div class="st"><b>5. 가로 가운데</b><span>여백이 좌우로 다르면 인쇄 후 파일에 꽂을 때 삐뚤어 보입니다.</span></div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 인쇄 설정 5개</div>
+      <div class="steps">
+        <div class="st"><b>1. 용지 A4 · 세로</b><span>견적서·명세서·발주서는 세로가 기본입니다. 가로로 돌리면 품목 칸이 남지만 서명·합계 배치가 어색해집니다.</span></div>
+        <div class="st"><b>2. 배율 ‘1페이지에 맞춤’</b><span>너비 1, 높이 1. 품목이 늘어도 자동으로 줄여 한 장에 넣습니다.</span></div>
+        <div class="st"><b>3. 인쇄 영역</b><span>서식 시트만 영역으로 잡습니다. 안내 시트와 200행짜리 이력이 같이 인쇄되는 사고를 막습니다.</span></div>
+        <div class="st"><b>4. 여백 10mm</b><span>표 폭을 여백 안으로 계산해야 합니다. 아래 계산을 참고하세요.</span></div>
+        <div class="st"><b>5. 가로 가운데</b><span>여백이 좌우로 다르면 인쇄 후 파일에 꽂을 때 삐뚤어 보입니다.</span></div>
+      </div>
     </div>
 
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목</th><th>무료 양식 값</th><th>계산</th></tr></thead>
-        <tbody>
-          <tr><td>용지</td><td>A4 (210 × 297mm)</td><td><b>세로</b>, 1페이지 맞춤(너비 1 · 높이 1)</td></tr>
-          <tr><td>좌우 여백</td><td>0.4인치 ≈ 10.2mm</td><td>인쇄 가능 폭 = 210 − 20.4 = <b>약 190mm</b></td></tr>
-          <tr><td>표 폭</td><td>8열 합계 89자</td><td>1자 ≈ 2.06mm → <b>약 184mm</b> (여유 6mm)</td></tr>
-          <tr><td>인쇄 영역</td><td>견적서 A1:H44 · 명세서 A1:H49 · 발주서 A1:H47</td><td>안내·이력 시트는 인쇄에서 제외</td></tr>
-          <tr><td>세로 길이</td><td>26~49행</td><td>A4 세로 1장 안에 들어갑니다(맞춤 배율이 보정)</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> A4 세로 1장 — 무료 양식 값과 계산</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:16%"><col style="width:36%"><col style="width:48%"></colgroup>
+          <thead><tr><th>항목</th><th>무료 양식 값</th><th>계산</th></tr></thead>
+          <tbody>
+            <tr><td>용지</td><td>A4 (210 × 297mm)</td><td><b>세로</b>, 1페이지 맞춤(너비 1 · 높이 1)</td></tr>
+            <tr><td>좌우 여백</td><td>0.4인치 ≈ 10.2mm</td><td>인쇄 가능 폭 = 210 − 20.4 = <b>약 190mm</b></td></tr>
+            <tr><td>표 폭</td><td>8열 합계 89자</td><td>1자 ≈ 2.06mm → <b>약 184mm</b> (여유 6mm)</td></tr>
+            <tr><td>인쇄 영역</td><td>견적서 A1:H44 · 명세서 A1:H49 · 발주서 A1:H47</td><td>안내·이력 시트는 인쇄에서 제외</td></tr>
+            <tr><td>세로 길이</td><td>26~49행</td><td>A4 세로 1장 안에 들어갑니다(맞춤 배율이 보정)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <p>
-      <b>프린터마다 1~2mm 다릅니다.</b> 처음 한 번은 인쇄 미리보기에서 맨 아래 회색 문구까지 보이는지 확인하세요.
-      잘리면 배율을 95%로 한 번 낮추면 대개 해결됩니다. PDF로 남길 때는 파일 이름을 <b>문서번호 그대로</b> 쓰는 게 나중에 찾기 가장 빠릅니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 프린터마다 1~2mm 다릅니다</div>
+      <div class="note">
+        <b>프린터마다 1~2mm 다릅니다.</b>
+        처음 한 번은 인쇄 미리보기에서 맨 아래 회색 문구까지 보이는지 확인하세요. 잘리면 배율을 95%로 한 번 낮추면 대개 해결됩니다.
+        PDF로 남길 때는 파일 이름을 <b>문서번호 그대로</b> 쓰는 게 나중에 찾기 가장 빠릅니다.
+      </div>
+    </div>
 
     <h2 id="pick">⑤ 무료 양식 vs 1종 세팅 vs 2종 연동</h2>
     <p>
@@ -335,115 +494,166 @@ pre{white-space:pre-wrap;word-break:break-word}
       그때는 지금 쓰는 파일을 그대로 두고 수식만 넣는 편이 빠릅니다.
     </p>
 
-    <div class="cmp">
-      <div class="c">
-        <div class="h">무료 양식 3종</div>
-        <div class="p"><b>0원</b> · 바로 내려받기</div>
-        <dl>
-          <dt>받는 것</dt><dd>견적서·거래명세서·발주서 xlsx 3종</dd>
-          <dt>양식</dt><dd>표준 배치(수정 불가 범위 아님 — 직접 고쳐도 됨)</dd>
-          <dt>자동</dt><dd>금액·세액·합계·총액·번호·D-day</dd>
-          <dt>기간</dt><dd>즉시</dd>
-        </dl>
-      </div>
-      <div class="c">
-        <div class="h">1종 세팅</div>
-        <div class="p"><b>29,000원</b> · 2영업일</div>
-        <dl>
-          <dt>받는 것</dt><dd>우리 양식 1종 + 수식·번호·이력</dd>
-          <dt>양식</dt><dd>배치·로고·도장 자리 그대로</dd>
-          <dt>추가</dt><dd>A4 1장 맞춤, 수정 1회, 14일 하자 수정</dd>
-          <dt>한계</dt><dd>다른 문서와 연동 없음</dd>
-        </dl>
-      </div>
-      <div class="c">
-        <div class="h">2종 연동</div>
-        <div class="p"><b>49,000원</b> · 3영업일</div>
-        <dl>
-          <dt>받는 것</dt><dd>1종 세팅 + 견적서→명세서 연결</dd>
-          <dt>양식</dt><dd>두 문서의 칸을 맞춰 둡니다</dd>
-          <dt>추가</dt><dd>품목 목록 30개, PDF 일괄 저장, 통화 1회</dd>
-          <dt>한계</dt><dd>세금계산서 발행·자동 발송 없음</dd>
-        </dl>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 무료 양식 3종 · 1종 세팅 · 2종 연동</div>
+      <div class="cmp">
+        <div class="c">
+          <div class="h">무료 양식 3종</div>
+          <div class="p"><b>0원</b> · 바로 내려받기</div>
+          <dl>
+            <dt>받는 것</dt><dd>견적서·거래명세서·발주서 xlsx 3종</dd>
+            <dt>양식</dt><dd>표준 배치(수정 불가 범위 아님 — 직접 고쳐도 됨)</dd>
+            <dt>자동</dt><dd>금액·세액·합계·총액·번호·D-day</dd>
+            <dt>기간</dt><dd>즉시</dd>
+          </dl>
+        </div>
+        <div class="c">
+          <div class="h">1종 세팅</div>
+          <div class="p"><b>29,000원</b> · 2영업일</div>
+          <dl>
+            <dt>받는 것</dt><dd>우리 양식 1종 + 수식·번호·이력</dd>
+            <dt>양식</dt><dd>배치·로고·도장 자리 그대로</dd>
+            <dt>추가</dt><dd>A4 1장 맞춤, 수정 1회, 14일 하자 수정</dd>
+            <dt>한계</dt><dd>다른 문서와 연동 없음</dd>
+          </dl>
+        </div>
+        <div class="c">
+          <div class="h">2종 연동</div>
+          <div class="p"><b>49,000원</b> · 3영업일</div>
+          <dl>
+            <dt>받는 것</dt><dd>1종 세팅 + 견적서→명세서 연결</dd>
+            <dt>양식</dt><dd>두 문서의 칸을 맞춰 둡니다</dd>
+            <dt>추가</dt><dd>품목 목록 30개, PDF 일괄 저장, 통화 1회</dd>
+            <dt>한계</dt><dd>세금계산서 발행·자동 발송 없음</dd>
+          </dl>
+        </div>
       </div>
     </div>
 
-    <p class="muted">
-      금액은 모두 부가세 포함입니다. 발주서까지 3종으로 잇는 옵션은 +20,000원, 거래처가 준 발주서 양식에 수식만 넣는 작업은 +15,000원입니다.
-      유료 세팅은 메일 상담으로 범위를 정한 뒤 크몽에서 카드·간편결제로 결제하고, 증빙은 현금영수증(지출증빙)을 발행합니다.
-      직전연도 공급대가 4,800만원 미만 간이과세자라 <b>세금계산서 발급 대상이 아니고</b>, 간이과세자 발행분은 부가세 매입세액공제가 되지 않습니다.
-    </p>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 금액·결제·증빙</div>
+      <div class="note">
+        <b>금액·결제·증빙</b>
+        금액은 모두 부가세 포함입니다. 발주서까지 3종으로 잇는 옵션은 +20,000원, 거래처가 준 발주서 양식에 수식만 넣는 작업은 +15,000원입니다.
+        유료 세팅은 메일 상담으로 범위를 정한 뒤 크몽에서 카드·간편결제로 결제하고, 증빙은 현금영수증(지출증빙)을 발행합니다.
+        직전연도 공급대가 4,800만원 미만 간이과세자라 <b>세금계산서 발급 대상이 아니고</b>(영수증 발급 기간), 이 기간에 발행한 영수증·카드전표·현금영수증은 부가세 매입세액공제 대상이 아닙니다(부가가치세법 §46③3호·§39①2호). 세금계산서 발급 대상 간이과세자(직전연도 공급대가 4,800만원 이상)의 세금계산서는 공제됩니다. 거래명세서는 세금계산서가 아니어서 거래명세서만으로는 매입세액을 공제받을 수 없습니다(부가가치세법 §32·§39①2호).
+      </div>
+    </div>
 
-    <div class="tip">
-      <b>크몽에서 같은 일이 얼마인지도 봤습니다</b>
-      2026-12-15 공개 화면 기준으로 견적서 자동화 상품은 3단 구성으로 <strong>20,000 / 60,000 / 120,000원</strong>,
-      <strong>30,000 / 60,000 / 100,000원</strong>, <strong>45,000 / 89,000 / 130,000원</strong>(PDF 일괄 생성),
-      <strong>70,000 / 150,000 / 350,000원</strong>이었습니다(관찰값, 판매자·시점에 따라 다릅니다).
-      상품 설명에 공통으로 적힌 고통은 같습니다 — “복사해서 고쳐 쓰다 실수”. 차이는 <strong>1단계 가격과 수정 횟수</strong>입니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 크몽에서 같은 일이 얼마인지도 봤습니다</div>
+      <div class="tip">
+        <b>크몽에서 같은 일이 얼마인지도 봤습니다</b>
+        2026-12-15 공개 화면 기준으로 견적서 자동화 상품은 3단 구성으로 <strong>20,000 / 60,000 / 120,000원</strong>,
+        <strong>30,000 / 60,000 / 100,000원</strong>, <strong>45,000 / 89,000 / 130,000원</strong>(PDF 일괄 생성),
+        <strong>70,000 / 150,000 / 350,000원</strong>이었습니다(관찰값, 판매자·시점에 따라 다릅니다).
+        상품 설명에 공통으로 적힌 고통은 같습니다 — “복사해서 고쳐 쓰다 실수”. 차이는 <strong>1단계 가격과 수정 횟수</strong>입니다.
+      </div>
     </div>
 
     <h2 id="scope">⑥ 하지 않는 것</h2>
     <p>
       문서 양식은 <b>세금</b>과 붙어 있어서, 되는 것보다 안 되는 것을 먼저 적는 편이 안전합니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>요청</th><th>저희 답</th><th>대신</th></tr></thead>
-        <tbody>
-          <tr><td>세금계산서 발행·홈택스 전송</td><td><b>하지 않습니다.</b> 양식에 그 기능이 없습니다.</td><td>홈택스에서 발행, 이 파일은 앞단 기록</td></tr>
-          <tr><td>면세·영세율·간이과세 판단</td><td>세액은 10%로 계산할 뿐, <b>판단은 하지 않습니다</b></td><td>세액 칸 직접 수정 + 세무대리인 확인</td></tr>
-          <tr><td>전자서명·도장 자동</td><td>서명·도장은 인쇄 후 날인</td><td>도장 이미지를 붙이는 자리는 유료 세팅에서 만듭니다</td></tr>
-          <tr><td>매크로·자동 실행</td><td>넣지 않습니다(보안 경고·차단 때문)</td><td>수식으로 계산, 반복 작업은 별도 상담</td></tr>
-          <tr><td>거래처 시스템 자동 로그인</td><td>만들지 않습니다</td><td>파일로 주고받는 범위까지</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 하지 않는 것 — 요청·저희 답·대신</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:23%"><col style="width:34%"><col style="width:43%"></colgroup>
+          <thead><tr><th>요청</th><th>저희 답</th><th>대신</th></tr></thead>
+          <tbody>
+            <tr><td>세금계산서 발행·홈택스 전송</td><td><b>하지 않습니다.</b> 양식에 그 기능이 없습니다.</td><td>홈택스에서 발행, 이 파일은 앞단 기록</td></tr>
+            <tr><td>면세·영세율·간이과세 판단</td><td>세액은 10%로 계산할 뿐, <b>판단은 하지 않습니다</b></td><td>세액 칸 직접 수정 + 세무대리인 확인</td></tr>
+            <tr><td>전자서명·도장 자동</td><td>서명·도장은 인쇄 후 날인</td><td>도장 이미지를 붙이는 자리는 유료 세팅에서 만듭니다</td></tr>
+            <tr><td>매크로·자동 실행</td><td>넣지 않습니다(보안 경고·차단 때문)</td><td>수식으로 계산, 반복 작업은 별도 상담</td></tr>
+            <tr><td>거래처 시스템 자동 로그인</td><td>만들지 않습니다</td><td>파일로 주고받는 범위까지</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <h2 id="ten">⑦ 오늘 10분 — 첫 견적 1장</h2>
-    <div class="steps">
-      <div class="st"><b>1분. 받는다</b><span>견적서 파일을 내려받아 엽니다. 매크로가 없어 보안 경고가 뜨지 않습니다.</span></div>
-      <div class="st"><b>3분. 회사 정보 6칸</b><span>상호·사업자번호·대표·연락처·주소·계좌. 이건 한 번만 적으면 계속 씁니다.</span></div>
-      <div class="st"><b>3분. 품목</b><span>품목·규격·수량·단가만. 공급가액·세액은 손대지 않습니다.</span></div>
-      <div class="st"><b>2분. 견적일</b><span>날짜를 넣으면 번호와 유효기간이 붙습니다.</span></div>
-      <div class="st"><b>1분. 인쇄·PDF</b><span>미리보기에서 마지막 줄까지 보이는지 확인하고 저장합니다.</span></div>
-      <div class="st"><b>발행 후. 이력 1줄</b><span>견적일·고객·금액·상태를 적습니다. 다음 번호가 여기서 나옵니다.</span></div>
+    <p>첫 견적 1장은 10분이면 끝납니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 오늘 10분 — 첫 견적 1장</div>
+      <div class="steps">
+        <div class="st"><b>1분. 받는다</b><span>견적서 파일을 내려받아 엽니다. 매크로가 없어 보안 경고가 뜨지 않습니다.</span></div>
+        <div class="st"><b>3분. 회사 정보 6칸</b><span>상호·사업자번호·대표·연락처·주소·계좌. 이건 한 번만 적으면 계속 씁니다.</span></div>
+        <div class="st"><b>3분. 품목</b><span>품목·규격·수량·단가만. 공급가액·세액은 손대지 않습니다.</span></div>
+        <div class="st"><b>2분. 견적일</b><span>날짜를 넣으면 번호와 유효기간이 붙습니다.</span></div>
+        <div class="st"><b>1분. 인쇄·PDF</b><span>미리보기에서 마지막 줄까지 보이는지 확인하고 저장합니다.</span></div>
+        <div class="st"><b>발행 후. 이력 1줄</b><span>견적일·고객·금액·상태를 적습니다. 다음 번호가 여기서 나옵니다.</span></div>
+      </div>
     </div>
 
     <h2 id="faq">⑧ 자주 묻는 질문</h2>
-
-    <details open>
+    <details>
       <summary>무료 양식과 유료 세팅은 무엇이 다른가요?</summary>
       <p>무료는 칸 배치가 정해진 표준 양식이고, 유료는 지금 쓰는 우리 양식의 배치·로고·도장 자리를 그대로 둔 채 수식과 번호만 넣는 작업입니다. 1종 세팅 29,000원(2영업일), 견적서+거래명세서 연동 49,000원(3영업일)이고 무료 3종은 0원입니다.</p>
     </details>
-
     <details>
       <summary>이 양식으로 세금계산서도 발행되나요?</summary>
       <p>안 됩니다. 이 양식은 견적서·거래명세서·발주서이고 세금계산서 발행과 국세청 홈택스 전송 기능은 넣지 않았습니다. 세금계산서는 홈택스에서 발행하고, 이 파일은 그 앞단의 견적·납품·발주 기록으로 씁니다.</p>
     </details>
-
     <details>
       <summary>부가세 10%로 그냥 계산하면 무엇이 틀어지나요?</summary>
       <p>면세·영세율·간이과세 거래에 10%가 그대로 들어가면 세액이 실제와 달라집니다. 그런 거래는 세액 칸의 수식을 지우고 직접 적는 편이 안전하고, 세율 판단은 세무대리인에게 확인해야 합니다. 저희는 계산식까지만 넣습니다.</p>
     </details>
-
     <details>
       <summary>문서번호가 겹치지 않게 하려면 어떻게 하나요?</summary>
       <p>번호는 날짜와 이력 시트를 함께 봅니다. 같은 날짜의 이력이 몇 줄인지 세어 다음 순번을 붙이는 방식이라, 발행할 때마다 이력에 한 줄 적는 것이 규칙입니다. 이력에 적지 않고 같은 날 두 장을 만들면 번호가 같아집니다.</p>
     </details>
-
     <details>
       <summary>엑셀 없이 구글시트만 써도 되나요?</summary>
       <p>값은 계산됩니다. 다만 A4 인쇄 여백과 1페이지에 맞춤은 엑셀에서 설정한 값이라, 구글시트에서는 인쇄 미리보기에서 한 번 더 확인해야 합니다. 미리보기에서 마지막 줄이 잘리면 배율을 95%로 낮춰 보세요.</p>
     </details>
+    <details>
+      <summary>수식은 어느 엑셀 버전에서 열리나요?</summary>
+      <p>표준 함수만 써서 엑셀 2016 이상과 구글시트에서 열립니다. 동적 배열(FILTER·XLOOKUP·LET)은 쓰지 않았습니다.</p>
+    </details>
 
-    <div class="cta">
-      <div class="eyebrow">무료 · 회원가입 없음</div>
-      <h3>무료 양식 3종 — 견적서·거래명세서·발주서</h3>
+    <div class="cta" id="free">
+      <div class="eyebrow">무료 양식 · 오픈 특가 · 세팅</div>
+      <h3>무료 양식 3종은 0원, 한 파일 3종 세트는 오픈 특가 5,000원</h3>
       <p>
         이 글에 적은 수식이 <b>이미 들어 있는 파일</b>입니다. 매크로 없음, A4 세로 1장, 품목 20행,
-        회사 정보 칸은 비어 있고 수식만 있습니다. 우리 양식 모양이 달라 손이 안 가면
-        <b>1종 29,000원 · 2종 연동 49,000원</b> 세팅으로 지금 쓰는 양식 그대로 수식만 넣어 드립니다.
+        회사 정보 칸은 비어 있고 수식만 있습니다. 무료 양식 3종은 0원이고, 견적서·거래명세서·발주서와 일금(한글)을
+        한 파일로 이은 <b>한 파일 3종 세트</b>가 오픈 특가 5,000원(정가 9,900원 · 선착순 5명)입니다.
+        우리 양식 모양이 달라 손이 안 가면 <b>1종 29,000원 · 2종 연동 49,000원</b> 세팅으로 지금 쓰는 양식 그대로 수식만 넣어 드립니다.
       </p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>상품</th><th class="num">가격</th><th>무엇을 받나</th><th>결제</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>한 파일 3종 세트</b> <span class="tag">단품</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 9,900원 · 선착순 5명</small></td>
+              <td>견적서·거래명세서·발주서와 일금(한글) 자동 계산이 한 파일에. 매크로·설치 없음</td>
+              <td><a href="https://ctee.kr/item/store/127179" target="_blank" rel="noopener" data-goatcounter-click="guide-forms/kit-ctee" data-goatcounter-title="한 파일 3종 세트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/fa8KPfn" target="_blank" rel="noopener" data-goatcounter-click="guide-forms/kit-littly" data-goatcounter-title="한 파일 3종 세트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>정산 대조 시트</b> <span class="tag">단품</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 9,900원 · 선착순 5명</small></td>
+              <td>엑셀 1개(주문 60건·정산 80줄 대조) + 1쪽 사용설명. 매크로·설치 없음</td>
+              <td><a href="https://ctee.kr/item/store/125387" target="_blank" rel="noopener" data-goatcounter-click="guide-forms/mini-ctee" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/iZoRGdg" target="_blank" rel="noopener" data-goatcounter-click="guide-forms/mini-littly" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>1종 세팅</b> <span class="tag g">세팅</span></td>
+              <td class="num">29,000원</td>
+              <td>우리 양식 1종 + 수식·번호·이력. A4 1장 맞춤·수정 1회·14일 하자 수정. 2영업일</td>
+              <td><a href="mailto:212000@naver.com?subject=%5B%EA%B2%AC%EC%A0%81%EC%84%9C%20%EC%84%B8%ED%8C%85%5D%201%EC%A2%85%20%EC%84%B8%ED%8C%85%20%EB%AC%B8%EC%9D%98" data-goatcounter-click="guide-forms/setup1-mail" data-goatcounter-title="1종 세팅 29,000원 — 메일 문의">메일 문의</a></td>
+            </tr>
+            <tr>
+              <td><b>2종 연동</b> <span class="tag g">세팅</span></td>
+              <td class="num">49,000원</td>
+              <td>1종 세팅 + 견적서→거래명세서 연결, 품목 목록 30개·PDF 일괄 저장·통화 1회. 3영업일</td>
+              <td><a href="mailto:212000@naver.com?subject=%5B%EA%B2%AC%EC%A0%81%EC%84%9C%20%EC%84%B8%ED%8C%85%5D%202%EC%A2%85%20%EC%97%B0%EB%8F%99%20%EB%AC%B8%EC%9D%98" data-goatcounter-click="guide-forms/setup2-mail" data-goatcounter-title="2종 연동 49,000원 — 메일 문의">메일 문의</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div class="btns">
         <a class="btn p" href="/forms.html" data-goatcounter-click="guide-forms/cta-forms" data-goatcounter-title="하단 — 무료 양식 3종 받기">무료 양식 3종 받기</a>
         <a class="btn s" href="/templates/quotation-template.xlsx" download data-goatcounter-click="guide-forms/cta-quote" data-goatcounter-title="하단 — 견적서 양식 바로 받기">견적서만 먼저 받기</a>
@@ -453,25 +663,34 @@ pre{white-space:pre-wrap;word-break:break-word}
       <p class="small" style="margin-top:12px">
         세팅 문의는 <b>메일</b>로 받습니다 — 양식 파일이 없어도 되고, 업종과 지금 겪는 문제 한 줄만 적어 주시면 됩니다.
         영업일 하루 안에 되는 것과 안 되는 것을 나눠 답장드립니다.
+        위 금액은 모두 부가세 포함입니다. 발주서까지 3종으로 잇는 옵션은 +20,000원, 거래처가 준 발주서 양식에 수식만 넣는 작업은 +15,000원입니다.
+        엑셀 상품은 크티·리틀리에서 카드 결제 후 바로 내려받고, 유료 세팅은 메일 상담으로 범위를 정한 뒤 크몽에서 카드·간편결제로 결제합니다. 증빙은 현금영수증(지출증빙)을 발행합니다.
       </p>
     </div>
 
-    <h2 id="sources">⑨ 확인한 것과 확인하지 못한 것</h2>
-    <p>
-      <b>확인한 것</b> — ① 검색수는 네이버 검색광고 키워드도구로 2026-12-15에 조회한 월간 검색수(PC+모바일)입니다.
-      ② 무료 양식 3종은 빈 상태와 값을 넣은 사본(합계 11회 재계산)으로 다시 계산해 수식 오류 0건을 확인했고,
-      같은 값을 파이썬으로 따로 계산해 공급가액·세액·합계·총액·번호·납기 D-day가 일치하는지 대조했습니다.
-      ③ 인쇄 설정(용지·방향·맞춤·영역·여백)은 파일에 저장된 값을 직접 읽어 확인했습니다.
-      ④ 크몽 견적서 상품 가격은 2026-12-15 공개 화면에서 본 값입니다.
-    </p>
-    <p>
-      <b>확인하지 못한 것</b> — 크몽 상품의 실제 판매량·수정 처리 속도, 그리고 경쟁 상품의 내부 수식 구성은 볼 수 없습니다.
-      검색수는 <b>절대 검색량</b>이지만, 그 검색이 무료 양식을 찾는 것인지 유료 세팅을 찾는 것인지는 나눠 볼 수 없습니다.
-    </p>
-    <p class="small">
-      이 글은 일반 정보이며 세무·회계·법률 자문이 아닙니다. 부가세율·공제 조건은 사업 형태와 거래에 따라 다르니
-      세무대리인과 홈택스 안내로 확인하세요. 계산 예시에 쓰인 값은 설명을 위한 것입니다.
-    </p>
+        <h2 id="sources">⑨ 확인한 것과 확인하지 못한 것</h2>
+    <p>확인한 것, 확인하지 못한 것, 일반 정보 안내입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 확인한 것 · 확인하지 못한 것 · 일반 정보 안내</div>
+      <div class="note">
+        <b>확인한 것</b>
+        ① 검색수는 네이버 검색광고 키워드도구로 2026-12-15에 조회한 월간 검색수(PC+모바일)입니다.
+        ② 무료 양식 3종은 빈 상태와 값을 넣은 사본(합계 11회 재계산)으로 다시 계산해 수식 오류 0건을 확인했고, 같은 값을 파이썬으로 따로 계산해 공급가액·세액·합계·총액·번호·납기 D-day가 일치하는지 대조했습니다(2026-12-20 재확인 — xlsx 수식 셀·인쇄 설정 다시 확인).
+        ③ 인쇄 설정(용지·방향·맞춤·영역·여백)은 파일에 저장된 값을 직접 읽어 확인했습니다.
+        ④ 크몽 견적서 상품 가격은 2026-12-15 공개 화면에서 본 값입니다.
+        ⑤ 세법 근거는 국가법령정보센터에서 2026-12-20 재확인 — 부가가치세법(시행 2026-01-02, 법률 제21065호) §30·§32·§36·§36조의2·§39①2호·§46③3호, 부가가치세법 시행령(시행 2026-04-01, 대통령령 제36133호) §68·§73⑩·§73조의2.
+      </div>
+      <div class="note" style="margin-top:10px">
+        <b>확인하지 못한 것</b>
+        크몽 상품의 실제 판매량·수정 처리 속도, 그리고 경쟁 상품의 내부 수식 구성은 볼 수 없습니다.
+        검색수는 <b>절대 검색량</b>이지만, 그 검색이 무료 양식을 찾는 것인지 유료 세팅을 찾는 것인지는 나눠 볼 수 없습니다.
+      </div>
+      <div class="note" style="margin-top:10px">
+        <b>일반 정보 안내</b>
+        이 글은 일반 정보이며 세무·회계·법률 자문이 아닙니다. 부가세율·공제 조건은 사업 형태와 거래에 따라 다르니 세무대리인과 홈택스 안내로 확인하세요. 계산 예시에 쓰인 값은 설명을 위한 것입니다.
+      </div>
+    </div>
 
     <div class="related">
       <div class="h">이어서 볼 글</div>
@@ -485,7 +704,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">

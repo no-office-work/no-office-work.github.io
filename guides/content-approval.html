@@ -27,10 +27,136 @@
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <link rel="stylesheet" href="guide.css">
 <style>
+/* 제목 줄바꿈을 고르게 — 390px에서 마지막 줄에 한 단어만 남는 것을 막는다 */
+header.hero h1{text-wrap:balance}
+br.m{display:none}
+@media(max-width:640px){br.m{display:inline}}
+/* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
 .toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
-.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
+/* 표 머리글이 글자 중간에서 끊기지 않게 */
+table th{word-break:keep-all}
+pre{white-space:pre-wrap;word-break:break-word}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 42편에서만: fig 안 상자 정리·모바일 표·스텝 */
+.fig .note,.fig .warn,.fig .tip{margin:0}
+.fig .tablewrap{margin:0}
+.fig .steps{margin:0}
+.fig .rgrid{margin:0}
+.fig ol.flow{margin:0}
+.fig h3{margin:0 0 10px;font-size:15.5px;line-height:1.45}
+.fig .vgrid + .note{margin-top:12px}
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.2px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:5px 3px;word-break:keep-all;overflow-wrap:anywhere}
+  .tablewrap table.compact td.num{white-space:nowrap;word-break:keep-all}
+  .tablewrap .tag{white-space:normal;word-break:keep-all;font-size:10.5px;padding:1px 5px}
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+}
+article h2[id]{scroll-margin-top:70px}
 </style>
 <script type="application/ld+json">
 {
@@ -41,7 +167,7 @@
       "headline": "블로그·인스타 원고 검수, 카톡 대신 승인 대시보드로 끝내는 5단계",
       "description": "원고 생성, 자동 점검, 사람 승인, 예약, 발행 확인으로 이어지는 콘텐츠 승인 흐름과 기록 설계.",
       "datePublished": "2026-12-09",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -92,6 +218,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "원고ID, 채널, 버전, 점검 결과, 승인자, 승인 시각, 반려 사유, 예약 시각, 게시물 ID와 URL, 발행 확인 시각입니다. 이 중 버전·승인자·승인 시각·반려 사유 네 가지가 카톡에 남지 않는 정보입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자동 점검은 어떤 항목을 보나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "금지어 검사, 과장·보장 표현, 채널 글자수, 대가성 문구, 연락처·계좌 노출, 가격 선두 배치 6가지입니다. 데모 화면에서는 해시태그 개수까지 7번째 참고 항목으로 함께 봅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "발행 완료는 언제 찍나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "사람이 게시물 ID·URL을 확인한 뒤에만 찍습니다. 도구가 “성공”이라고 말한 것과 실제로 게시물이 있는 것은 다르기 때문입니다. 확인 기록이 없는 원고는 다시 예약하지 않고 먼저 게시물을 찾습니다."
           }
         }
       ]
@@ -152,7 +294,7 @@
     <p class="lead">
       카톡으로 원고를 보내고 “좋아요” 한 줄로 끝내면, 일주일 뒤에 <b>어느 파일이 최종인지</b> 아무도 모릅니다.
       반려한 이유도 사라지고, 같은 지적을 다음 원고에서 또 합니다.
-      이 글은 승인 기록이 남는 5단계와, 그 안에서 자동으로 걸러야 할 6가지를 정리했습니다.
+      이 글은 승인 기록이 남는 <b>5단계</b>와, 그 안에서 자동으로 걸러야 할 <b>6가지</b>를 정리했습니다.
     </p>
     <div class="meta">
       <span>✓ 데모 2 화면으로 직접 확인 가능</span>
@@ -167,7 +309,7 @@
   <div class="wrap">
 
     <h2 id="toc" style="margin-top:8px">목차</h2>
-    <ul class="toc">
+    <ul class="toc chips">
       <li><a href="#why">1. 카톡 승인의 문제는 ‘속도’가 아니라 ‘기록’입니다</a></li>
       <li><a href="#flow">2. 5단계 — 자동과 사람의 경계</a></li>
       <li><a href="#check6">3. 2단계 — 자동으로 걸러야 할 6가지</a></li>
@@ -181,264 +323,372 @@
       <li><a href="#faq">11. 자주 묻는 질문</a></li>
     </ul>
 
-    <h2 id="why" style="margin-top:8px">1. 카톡 승인의 문제는 ‘속도’가 아니라 ‘기록’입니다</h2>
+    <h2 id="why">1. 카톡 승인의 문제는 ‘속도’가 아니라 ‘기록’입니다</h2>
     <p>카톡이 빠른 건 사실입니다. 문제는 그다음입니다.</p>
-    <ul>
-      <li>원고 파일이 <code>최종.hwp</code>, <code>최종2.hwp</code>, <code>진짜최종.hwp</code>로 늘어납니다.</li>
-      <li>“좋아요”라고 했는데 <b>어느 문장을 보고</b> 한 말인지 남지 않습니다.</li>
-      <li>반려 사유가 대화에 묻혀, 다음 원고에서 같은 지적을 반복합니다.</li>
-      <li>발행이 됐는지 확인하려면 플랫폼에 다시 들어가 봐야 합니다.</li>
-    </ul>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>확인하려는 것</th><th>카톡</th><th>승인 대시보드</th></tr></thead>
-        <tbody>
-          <tr><td>지금 최종 버전</td><td>파일명과 대화를 뒤짐</td><td>상태 열에 <b>승인 대기 / 승인 / 발행</b></td></tr>
-          <tr><td>누가 언제 승인했나</td><td>대화를 스크롤</td><td>승인자·시각이 행에 남음</td></tr>
-          <tr><td>왜 반려했나</td><td>기억에 의존</td><td>반려 사유가 원고에 붙음</td></tr>
-          <tr><td>예약 시각</td><td>따로 메모</td><td>예약 시각 열</td></tr>
-          <tr><td>실제 발행됐나</td><td>플랫폼에 직접 들어가 확인</td><td>게시물 ID·URL과 확인 시각</td></tr>
-          <tr><td>다음에 같은 실수 줄이기</td><td>어려움</td><td>반려 사유를 모아 점검 규칙에 추가</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 카톡 승인에서 남지 않는 것</div>
+      <div class="vgrid v2">
+        <div class="vcard"><span class="badge">파일</span><div class="vs">원고 파일이 <code>최종.hwp</code>, <code>최종2.hwp</code>, <code>진짜최종.hwp</code>로 늘어납니다.</div></div>
+        <div class="vcard"><span class="badge">승인</span><div class="vs">“좋아요”라고 했는데 <b>어느 문장을 보고</b> 한 말인지 남지 않습니다.</div></div>
+        <div class="vcard"><span class="badge">반려</span><div class="vs">반려 사유가 대화에 묻혀, 다음 원고에서 같은 지적을 반복합니다.</div></div>
+        <div class="vcard"><span class="badge">발행</span><div class="vs">발행이 됐는지 확인하려면 플랫폼에 다시 들어가 봐야 합니다.</div></div>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 확인하려는 것 — 카톡 vs 승인 대시보드</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:33%"><col style="width:45%"></colgroup>
+          <thead><tr><th>확인하려는 것</th><th>카톡</th><th>승인 대시보드</th></tr></thead>
+          <tbody>
+            <tr><td>지금 최종 버전</td><td>파일명과 대화를 뒤짐</td><td>상태 열에 <b>승인 대기 / 승인 / 발행</b></td></tr>
+            <tr><td>누가 언제 승인했나</td><td>대화를 스크롤</td><td>승인자·시각이 행에 남음</td></tr>
+            <tr><td>왜 반려했나</td><td>기억에 의존</td><td>반려 사유가 원고에 붙음</td></tr>
+            <tr><td>예약 시각</td><td>따로 메모</td><td>예약 시각 열</td></tr>
+            <tr><td>실제 발행됐나</td><td>플랫폼에 직접 들어가 확인</td><td>게시물 ID·URL과 확인 시각</td></tr>
+            <tr><td>다음에 같은 실수 줄이기</td><td>어려움</td><td>반려 사유를 모아 점검 규칙에 추가</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <h2 id="flow">2. 5단계 — 자동과 사람의 경계</h2>
-    <div class="steps">
-      <div class="st"><div class="n">STEP 1</div><div class="t">원고 생성</div><div class="d">채널별 템플릿과 프롬프트로 초안. 말투·길이·구조를 맞춤</div></div>
-      <div class="st"><div class="n">STEP 2</div><div class="t">자동 점검</div><div class="d">금지어·과장 표현·글자수·대가성 문구·연락처 노출</div></div>
-      <div class="st" style="background:rgba(74,222,128,.10);border-color:rgba(74,222,128,.30)"><div class="n" style="color:var(--teal2)">STEP 3</div><div class="t" style="color:var(--teal2)">사람 승인</div><div class="d">읽고 승인 / 수정 요청 / 반려. 사유를 남김</div></div>
-      <div class="st"><div class="n">STEP 4</div><div class="t">예약</div><div class="d">승인된 원고만 정해진 시각에 대기열 등록</div></div>
-      <div class="st"><div class="n">STEP 5</div><div class="t">발행 확인</div><div class="d">게시물 ID·URL을 다시 확인해 기록</div></div>
+    <p>각 단계에서 자동과 사람이 하는 일이 다릅니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 5단계 — 자동과 사람의 경계</div>
+      <div class="steps">
+        <div class="st"><div class="n">STEP 1</div><div class="t">원고 생성</div><div class="d">채널별 템플릿과 프롬프트로 초안. 말투·길이·구조를 맞춤</div></div>
+        <div class="st"><div class="n">STEP 2</div><div class="t">자동 점검</div><div class="d">금지어·과장 표현·글자수·대가성 문구·연락처 노출</div></div>
+        <div class="st" style="background:rgba(74,222,128,.10);border-color:rgba(74,222,128,.30)"><div class="n" style="color:var(--teal2)">STEP 3</div><div class="t" style="color:var(--teal2)">사람 승인</div><div class="d">읽고 승인 / 수정 요청 / 반려. 사유를 남김</div></div>
+        <div class="st"><div class="n">STEP 4</div><div class="t">예약</div><div class="d">승인된 원고만 정해진 시각에 대기열 등록</div></div>
+        <div class="st"><div class="n">STEP 5</div><div class="t">발행 확인</div><div class="d">게시물 ID·URL을 다시 확인해 기록</div></div>
+      </div>
     </div>
 
-    <h3>단계별로 누가 무엇을 하는가</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>단계</th><th>자동이 하는 일</th><th>사람이 하는 일</th><th>남기는 기록</th></tr></thead>
-        <tbody>
-          <tr><td>1. 원고 생성</td><td>템플릿·프롬프트로 초안 작성</td><td>템플릿과 말투를 정해 둠</td><td>원고ID, 버전, 생성 시각</td></tr>
-          <tr><td>2. 자동 점검</td><td>6가지 항목 검사, 걸린 곳 표시</td><td>규칙을 정하고 예외를 판단</td><td>점검 결과, 걸린 항목</td></tr>
-          <tr><td>3. 사람 승인</td><td><b>아무것도 하지 않음</b></td><td>읽고 승인·수정·반려</td><td>승인자, 시각, 반려 사유</td></tr>
-          <tr><td>4. 예약</td><td>승인된 원고만 대기열에 등록</td><td>발행 시각을 정함</td><td>예약 시각, 상태</td></tr>
-          <tr><td>5. 발행 확인</td><td>게시물 주소를 다시 열어 확인</td><td>실패했을 때 대응</td><td>게시물 ID, URL, 확인 시각</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 단계별로 누가 무엇을 하는가</div>
+      <h3>단계별로 누가 무엇을 하는가</h3>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:15%"><col style="width:28%"><col style="width:27%"><col style="width:30%"></colgroup>
+          <thead><tr><th>단계</th><th>자동이 하는 일</th><th>사람이 하는 일</th><th>남기는 기록</th></tr></thead>
+          <tbody>
+            <tr><td>1. 원고 생성</td><td>템플릿·프롬프트로 초안 작성</td><td>템플릿과 말투를 정해 둠</td><td>원고ID, 버전, 생성 시각</td></tr>
+            <tr><td>2. 자동 점검</td><td>6가지 항목 검사, 걸린 곳 표시</td><td>규칙을 정하고 예외를 판단</td><td>점검 결과, 걸린 항목</td></tr>
+            <tr><td>3. 사람 승인</td><td><b>아무것도 하지 않음</b></td><td>읽고 승인·수정·반려</td><td>승인자, 시각, 반려 사유</td></tr>
+            <tr><td>4. 예약</td><td>승인된 원고만 대기열에 등록</td><td>발행 시각을 정함</td><td>예약 시각, 상태</td></tr>
+            <tr><td>5. 발행 확인</td><td>게시물 주소를 다시 열어 확인</td><td>실패했을 때 대응</td><td>게시물 ID, URL, 확인 시각</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="tip">
-      <b>핵심은 3단계에 있습니다</b>
-      2단계를 아무리 정교하게 만들어도, 점검을 통과했다는 이유로 자동 발행되면 사람이 읽지 않습니다.
-      <strong>승인 기록이 없으면 4단계로 넘어가지 않게</strong> 만드는 것이 이 구조의 전부입니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 핵심은 3단계에 있습니다</div>
+      <div class="tip">
+        <b>핵심은 3단계에 있습니다</b>
+        2단계를 아무리 정교하게 만들어도, 점검을 통과했다는 이유로 자동 발행되면 사람이 읽지 않습니다.
+        <strong>승인 기록이 없으면 4단계로 넘어가지 않게</strong> 만드는 것이 이 구조의 전부입니다.
+      </div>
     </div>
 
     <h2 id="check6">3. 2단계 — 자동으로 걸러야 할 6가지</h2>
     <p>원고를 다 읽기 전에 기계가 먼저 볼 수 있는 항목입니다. 데모 2의 대시보드에서 실제로 동작합니다.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>점검 항목</th><th>무엇을 잡나</th><th>걸리면</th></tr></thead>
-        <tbody>
-          <tr><td><b>금지어 검사</b></td><td>플랫폼·광고 심의에서 문제 되는 표현</td><td>수정 필요 표시</td></tr>
-          <tr><td><b>과장·보장 표현</b></td><td>최저가, 100%, 완벽, 무조건, 부작용 없음, 완치, 전액 환불 보장, 1위</td><td>사실과 다르게 읽힐 수 있음</td></tr>
-          <tr><td><b>채널 글자수</b></td><td>채널별 권장 범위 (아래 표)</td><td>주의 표시</td></tr>
-          <tr><td><b>대가성 문구</b></td><td>협찬·제공받은 글에 문구가 들어 있는지</td><td>없으면 확인 필요</td></tr>
-          <tr><td><b>연락처·계좌 노출</b></td><td>전화번호·계좌 형태의 숫자</td><td>확인 필요</td></tr>
-          <tr><td><b>가격 선두 배치</b></td><td>첫 문장이 가격·할인으로 시작하는지</td><td>주의 (상황을 먼저 쓰는 규칙)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="muted">
-      데모 화면에서는 여기에 <b>해시태그 개수</b>까지 7번째 참고 항목으로 함께 봅니다. 블로그는 자유, 인스타·스레드는 3~12개를 권장으로 표시합니다.
-    </p>
 
-    <h3>채널별 글자수 기준 (데모 2 설정값)</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>채널</th><th class="num">권장 최소</th><th class="num">권장 최대</th><th>비고</th></tr></thead>
-        <tbody>
-          <tr><td>네이버 블로그</td><td class="num">250자</td><td class="num">2,500자</td><td>공백 제외 기준</td></tr>
-          <tr><td>인스타그램</td><td class="num">120자</td><td class="num">2,200자</td><td>첫 두 줄이 접혀 보임</td></tr>
-          <tr><td>스레드</td><td class="num">80자</td><td class="num">500자</td><td>타래로 나눌 때는 편당</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note">
-      <b>글자수는 ‘규격’이지 ‘품질’이 아닙니다</b>
-      2,500자를 채웠다고 좋은 글이 되지 않습니다. 이 점검은 <strong>너무 짧아 정보가 빠졌거나, 잘려서 나갈 원고</strong>를
-      걸러 주는 용도입니다. 품질 판단은 3단계 사람이 합니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 자동 점검 6가지 — 무엇을 잡나·걸리면</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:48%"><col style="width:30%"></colgroup>
+          <thead><tr><th>점검 항목</th><th>무엇을 잡나</th><th>걸리면</th></tr></thead>
+          <tbody>
+            <tr><td><b>금지어 검사</b></td><td>플랫폼·광고 심의에서 문제 되는 표현</td><td>수정 필요 표시</td></tr>
+            <tr><td><b>과장·보장 표현</b></td><td>최저가, 100%, 완벽, 무조건, 부작용 없음, 완치, 전액 환불 보장, 1위</td><td>사실과 다르게 읽힐 수 있음</td></tr>
+            <tr><td><b>채널 글자수</b></td><td>채널별 권장 범위 (아래 표)</td><td>주의 표시</td></tr>
+            <tr><td><b>대가성 문구</b></td><td>협찬·제공받은 글에 문구가 들어 있는지</td><td>없으면 확인 필요</td></tr>
+            <tr><td><b>연락처·계좌 노출</b></td><td>전화번호·계좌 형태의 숫자</td><td>확인 필요</td></tr>
+            <tr><td><b>가격 선두 배치</b></td><td>첫 문장이 가격·할인으로 시작하는지</td><td>주의 (상황을 먼저 쓰는 규칙)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <h3>데모에서 실제로 걸린 예</h3>
-    <ul>
-      <li>첫 문장이 <b>“특가 12,900원부터”</b>로 시작한 스레드 원고 → 가격 선두 배치에 걸림</li>
-      <li>본문에 <b>“최저가 12,900원부터”</b>가 들어간 스레드 원고 → 과장·보장 표현에 걸림</li>
-      <li><b>“100% 만족”</b>, <b>“완벽한 제품”</b>이 들어간 사용기 → 반려, 사유 “과장 광고로 읽힐 수 있어 수정 필요”</li>
-      <li>협찬 원고에 <b>“이 제품은 업체에서 제공받아 사용했습니다”</b>가 본문 첫 문단 끝에 있음 → 통과 (해시태그 사이에 묻으면 사람이 확인)</li>
-    </ul>
-    <div class="note">
-      <b>규칙 점검의 한계도 그대로 보입니다</b>
-      반려된 사용기 원고는 “완벽한 제품은 <strong>아닙니다</strong>”, “100% 만족할 제품을 찾는다면”처럼
-      <strong>부정문</strong>이었습니다. 글자만 보고 걸러 내는 방식은 이런 문장도 잡습니다.
-      그래서 점검 결과는 ‘반려 사유’가 아니라 <strong>‘사람이 볼 이유’</strong>로 쓰고, 최종 판단은 3단계에서 합니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 7번째 참고 항목 — 해시태그 개수</div>
+      <div class="note">
+        <b>7번째 참고 항목 — 해시태그 개수</b>
+        데모 화면에서는 여기에 <b>해시태그 개수</b>까지 7번째 참고 항목으로 함께 봅니다.
+        블로그는 자유, 인스타·스레드는 3~12개를 권장으로 표시합니다.
+      </div>
     </div>
-    <p class="muted">모두 가상 원고이며, 데모 대시보드에서 직접 눌러 확인할 수 있습니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 채널별 글자수 기준 (데모 2 설정값)</div>
+      <h3>채널별 글자수 기준 (데모 2 설정값)</h3>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:26%"><col style="width:18%"><col style="width:18%"><col style="width:38%"></colgroup>
+          <thead><tr><th>채널</th><th class="num">권장 최소</th><th class="num">권장 최대</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>네이버 블로그</td><td class="num">250자</td><td class="num">2,500자</td><td>공백 제외 기준</td></tr>
+            <tr><td>인스타그램</td><td class="num">120자</td><td class="num">2,200자</td><td>첫 두 줄이 접혀 보임</td></tr>
+            <tr><td>스레드</td><td class="num">80자</td><td class="num">500자</td><td>타래로 나눌 때는 편당</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 글자수는 ‘규격’이지 ‘품질’이 아닙니다</div>
+      <div class="note">
+        <b>글자수는 ‘규격’이지 ‘품질’이 아닙니다</b>
+        2,500자를 채웠다고 좋은 글이 되지 않습니다. 이 점검은 <strong>너무 짧아 정보가 빠졌거나, 잘려서 나갈 원고</strong>를 걸러 주는 용도입니다.
+        품질 판단은 3단계 사람이 합니다.
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 데모에서 실제로 걸린 예</div>
+      <h3>데모에서 실제로 걸린 예</h3>
+      <div class="vgrid v2">
+        <div class="vcard warnc"><div class="vs">첫 문장이 <b>“특가 12,900원부터”</b>로 시작한 스레드 원고 → 가격 선두 배치에 걸림</div></div>
+        <div class="vcard warnc"><div class="vs">본문에 <b>“최저가 12,900원부터”</b>가 들어간 스레드 원고 → 과장·보장 표현에 걸림</div></div>
+        <div class="vcard bad"><div class="vs"><b>“100% 만족”</b>, <b>“완벽한 제품”</b>이 들어간 사용기 → 반려, 사유 “과장 광고로 읽힐 수 있어 수정 필요”</div></div>
+        <div class="vcard ok"><div class="vs">협찬 원고에 <b>“이 제품은 업체에서 제공받아 사용했습니다”</b>가 본문 첫 문단 끝에 있음 → 통과 (해시태그 사이에 묻으면 사람이 확인)</div></div>
+      </div>
+      <p class="cap">모두 가상 원고이며, 데모 대시보드에서 직접 눌러 확인할 수 있습니다.</p>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 규칙 점검의 한계도 그대로 보입니다</div>
+      <div class="note">
+        <b>규칙 점검의 한계도 그대로 보입니다</b>
+        반려된 사용기 원고는 “완벽한 제품은 <strong>아닙니다</strong>”, “100% 만족할 제품을 찾는다면”처럼 <strong>부정문</strong>이었습니다.
+        글자만 보고 걸러 내는 방식은 이런 문장도 잡습니다. 그래서 점검 결과는 ‘반려 사유’가 아니라 <strong>‘사람이 볼 이유’</strong>로 쓰고, 최종 판단은 3단계에서 합니다.
+      </div>
+    </div>
 
     <h2 id="log">4. 실전 예시 — 원고 11건이 남긴 기록 13행</h2>
-    <p>
-      승인 흐름은 말로 하면 다 비슷해 보입니다. 차이는 <b>표에 무엇이 남는가</b>입니다.
-      아래는 데모 2의 <b>가상 원고 11건</b>을 12월 8일~13일 승인 흐름에 넣어 돌린 기록입니다.
-      결과는 <b>발행 확인 9건 · 반려 3건(그중 2건은 수정해 다시 올라와 통과) · 오늘 저녁 예약 1건</b>입니다.
-      원고 11건이 13행이 된 이유는 재상정 2건이 각각 한 줄씩 더 남았기 때문입니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>원고 · 채널</th><th>자동 점검</th><th>사람의 판정</th><th>예약 → 발행 확인</th></tr></thead>
-        <tbody>
-          <tr><td>B-1208-01 · 블로그 v1</td><td>주의 1</td><td><span class="tag">승인</span></td><td>12-09 07:30 → 07:32</td></tr>
-          <tr><td>I-1208-02 · 인스타 v2</td><td>확인 1</td><td><span class="tag">승인</span></td><td>12-09 19:00 → 19:05</td></tr>
-          <tr><td>T-1208-03 · 스레드 v1</td><td>주의 2 · 가격 선두</td><td><span class="tag r">반려</span> 첫 문장이 가격</td><td>—</td></tr>
-          <tr><td>T-1208-03 · 스레드 v2</td><td>주의 0</td><td><span class="tag">승인</span> 재상정</td><td>12-10 08:00 → 08:04</td></tr>
-          <tr><td>B-1209-04 · 블로그 v3</td><td>확인 2 · 과장</td><td><span class="tag">승인</span></td><td>12-10 07:30 → <b>12:10</b></td></tr>
-          <tr><td>I-1209-05 · 인스타 v1</td><td>확인 1 · 대가성 없음</td><td><span class="tag r">반려</span> 협찬 표기 누락</td><td>—</td></tr>
-          <tr><td>I-1209-05 · 인스타 v2</td><td>주의 0</td><td><span class="tag">승인</span> 재상정</td><td>12-10 20:00 → 20:02</td></tr>
-          <tr><td>S-1210-06 · 스레드 v1</td><td>주의 1</td><td><span class="tag">승인</span></td><td>12-11 09:00 → 09:03</td></tr>
-          <tr><td>B-1211-07 · 블로그 v1</td><td>주의 1 · 부정문</td><td><span class="tag">승인</span> 사람이 판단</td><td>12-12 07:30 → 07:33</td></tr>
-          <tr><td>I-1211-08 · 인스타 v1</td><td>확인 1 · 번호 형태</td><td><span class="tag r">반려</span> 연락처 노출</td><td>—</td></tr>
-          <tr><td>S-1212-09 · 스레드 v1</td><td>주의 0</td><td><span class="tag">승인</span></td><td>12-12 21:00 → 21:02</td></tr>
-          <tr><td>B-1212-10 · 블로그 v1</td><td>확인 1</td><td><span class="tag">승인</span></td><td>12-13 07:30 → 07:32</td></tr>
-          <tr><td>I-1213-11 · 인스타 v1</td><td>주의 0 · 확인 1</td><td><span class="tag a">승인 대기</span></td><td>12-13 19:00 → —</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">원고ID·시각·판정은 전부 설명을 위한 <b>가상 값</b>입니다. 같은 규칙을 우리 채널에 그대로 옮길 수 있는지는 10장의 무료 확인에서 봅니다.</p>
-    <div class="note">
-      <b>가장 위험한 줄은 5번입니다</b>
-      예약 시각(12-10 07:30)이 지났는데 발행 확인 칸이 비어 있었습니다. 자동화는 “실패”라고 말하지 않았고,
-      다시 예약하는 버튼이 있었다면 같은 원고가 두 번 올라갔을 것입니다. 사람이 12:10에 게시물을 열어 보니
-      <strong>07:31에 이미 발행돼 있었습니다</strong> — 발행 실패가 아니라 <strong>확인 기록의 누락</strong>이었습니다.
-      그래서 규칙을 하나 더 붙였습니다. <strong>확인 기록이 없는 원고는 다시 예약하지 않고, 먼저 게시물을 찾습니다.</strong>
+    <p>승인 흐름은 말로 하면 비슷해 보입니다. 차이는 <b>표에 무엇이 남는가</b>입니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 원고 11건이 남긴 기록 13행 (가상)</div>
+      <p class="small">
+        데모 2의 <b>가상 원고 11건</b>을 12월 8일~13일 승인 흐름에 넣어 돌린 기록입니다.
+        결과는 <b>발행 확인 9건 · 반려 3건(그중 2건은 수정해 다시 올라와 통과) · 오늘 저녁 예약 1건</b>입니다.
+        원고 11건이 13행이 된 이유는 재상정 2건이 각각 한 줄씩 더 남았기 때문입니다.
+      </p>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:30%"><col style="width:20%"><col style="width:26%"><col style="width:24%"></colgroup>
+          <thead><tr><th>원고 · 채널</th><th>자동 점검</th><th>사람의 판정</th><th>예약 → 발행 확인</th></tr></thead>
+          <tbody>
+            <tr><td>B-1208-01 · 블로그 v1</td><td>주의 1</td><td><span class="tag">승인</span></td><td>12-09 07:30 → 07:32</td></tr>
+            <tr><td>I-1208-02 · 인스타 v2</td><td>확인 1</td><td><span class="tag">승인</span></td><td>12-09 19:00 → 19:05</td></tr>
+            <tr><td>T-1208-03 · 스레드 v1</td><td>주의 2 · 가격 선두</td><td><span class="tag r">반려</span> 첫 문장이 가격</td><td>—</td></tr>
+            <tr><td>T-1208-03 · 스레드 v2</td><td>주의 0</td><td><span class="tag">승인</span> 재상정</td><td>12-10 08:00 → 08:04</td></tr>
+            <tr><td>B-1209-04 · 블로그 v3</td><td>확인 2 · 과장</td><td><span class="tag">승인</span></td><td>12-10 07:30 → <b>12:10</b></td></tr>
+            <tr><td>I-1209-05 · 인스타 v1</td><td>확인 1 · 대가성 없음</td><td><span class="tag r">반려</span> 협찬 표기 누락</td><td>—</td></tr>
+            <tr><td>I-1209-05 · 인스타 v2</td><td>주의 0</td><td><span class="tag">승인</span> 재상정</td><td>12-10 20:00 → 20:02</td></tr>
+            <tr><td>S-1210-06 · 스레드 v1</td><td>주의 1</td><td><span class="tag">승인</span></td><td>12-11 09:00 → 09:03</td></tr>
+            <tr><td>B-1211-07 · 블로그 v1</td><td>주의 1 · 부정문</td><td><span class="tag">승인</span> 사람이 판단</td><td>12-12 07:30 → 07:33</td></tr>
+            <tr><td>I-1211-08 · 인스타 v1</td><td>확인 1 · 번호 형태</td><td><span class="tag r">반려</span> 연락처 노출</td><td>—</td></tr>
+            <tr><td>S-1212-09 · 스레드 v1</td><td>주의 0</td><td><span class="tag">승인</span></td><td>12-12 21:00 → 21:02</td></tr>
+            <tr><td>B-1212-10 · 블로그 v1</td><td>확인 1</td><td><span class="tag">승인</span></td><td>12-13 07:30 → 07:32</td></tr>
+            <tr><td>I-1213-11 · 인스타 v1</td><td>주의 0 · 확인 1</td><td><span class="tag a">승인 대기</span></td><td>12-13 19:00 → —</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">원고ID·시각·판정은 전부 설명을 위한 <b>가상 값</b>입니다. 같은 규칙을 우리 채널에 그대로 옮길 수 있는지는 10장의 무료 확인에서 봅니다.</p>
     </div>
 
-    <h3>승인 버튼을 누르기 전에 사람이 보는 5가지</h3>
-    <p>자동 점검 6가지와 별개로, 사람이 읽어야 하는 항목입니다. 이 다섯 가지를 통과하지 못하면 승인 대신 반려를 찍습니다.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>확인 항목</th><th>왜 기계가 못 하나</th><th>표에 남는 값</th></tr></thead>
-        <tbody>
-          <tr><td><b>사실관계</b> — 날짜·가격·수량·상호</td><td>문장 속 숫자가 실제와 맞는지는 원본 자료와 대조해야 압니다</td><td>승인 시각, 반려 사유</td></tr>
-          <tr><td><b>가격·할인 표기</b></td><td>“12,900원부터”가 실제 조건과 맞는지 규칙은 모릅니다</td><td>점검 결과(가격 선두)</td></tr>
-          <tr><td><b>효능·보장 표현</b></td><td>“완벽하지는 않습니다” 같은 부정문은 규칙에 걸리지만 문제가 없습니다</td><td>반려 사유 또는 승인 메모</td></tr>
-          <tr><td><b>협찬·대가성</b></td><td>표기가 본문 어디에 있는지, 문장이 충분한지는 읽어야 판단됩니다</td><td>점검 결과(대가성)</td></tr>
-          <tr><td><b>버전</b></td><td>수정본이 맞는지, 반려 사유가 반영됐는지는 두 파일을 겹쳐 봐야 압니다</td><td>버전 열</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 가장 위험한 줄은 5번입니다</div>
+      <div class="note">
+        <b>가장 위험한 줄은 5번입니다</b>
+        예약 시각(12-10 07:30)이 지났는데 발행 확인 칸이 비어 있었습니다. 자동화는 “실패”라고 말하지 않았고, 다시 예약하는 버튼이 있었다면 같은 원고가 두 번 올라갔을 것입니다.
+        사람이 12:10에 게시물을 열어 보니 <strong>07:31에 이미 발행돼 있었습니다</strong> — 발행 실패가 아니라 <strong>확인 기록의 누락</strong>이었습니다.
+        그래서 규칙을 하나 더 붙였습니다. <strong>확인 기록이 없는 원고는 다시 예약하지 않고, 먼저 게시물을 찾습니다.</strong>
+      </div>
     </div>
-    <div class="tip">
-      <b>우리 업무에서는 어디까지 자동인지</b>
-      이 표를 우리 채널·담당자·반려 규칙에 맞추려면, 원고 3~5건과 지금 쓰는 표(있으면)를 보내 주시면 됩니다.
-      자동 점검으로 넘길 구간과 계속 사람이 볼 구간을 나눠 1쪽으로 정리해 드립니다.
-      <a href="/diagnose.html" data-goatcounter-click="guide-content-approval/diagnose-mid" data-goatcounter-title="무료 진단 1장 — 원고 승인 포함">무료 진단 1쪽 신청 →</a>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 승인 버튼을 누르기 전에 사람이 보는 5가지</div>
+      <h3>승인 버튼을 누르기 전에 사람이 보는 5가지</h3>
+      <p>자동 점검 6가지와 별개로, 사람이 읽어야 하는 항목입니다. 이 다섯 가지를 통과하지 못하면 승인 대신 반려를 찍습니다.</p>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:22%"><col style="width:48%"><col style="width:30%"></colgroup>
+          <thead><tr><th>확인 항목</th><th>왜 기계가 못 하나</th><th>표에 남는 값</th></tr></thead>
+          <tbody>
+            <tr><td><b>사실관계</b> — 날짜·가격·수량·상호</td><td>문장 속 숫자가 실제와 맞는지는 원본 자료와 대조해야 압니다</td><td>승인 시각, 반려 사유</td></tr>
+            <tr><td><b>가격·할인 표기</b></td><td>“12,900원부터”가 실제 조건과 맞는지 규칙은 모릅니다</td><td>점검 결과(가격 선두)</td></tr>
+            <tr><td><b>효능·보장 표현</b></td><td>“완벽하지는 않습니다” 같은 부정문은 규칙에 걸리지만 문제가 없습니다</td><td>반려 사유 또는 승인 메모</td></tr>
+            <tr><td><b>협찬·대가성</b></td><td>표기가 본문 어디에 있는지, 문장이 충분한지는 읽어야 판단됩니다</td><td>점검 결과(대가성)</td></tr>
+            <tr><td><b>버전</b></td><td>수정본이 맞는지, 반려 사유가 반영됐는지는 두 파일을 겹쳐 봐야 압니다</td><td>버전 열</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 우리 업무에서는 어디까지 자동인지</div>
+      <div class="tip">
+        <b>우리 업무에서는 어디까지 자동인지</b>
+        이 표를 우리 채널·담당자·반려 규칙에 맞추려면, 원고 3~5건과 지금 쓰는 표(있으면)를 보내 주시면 됩니다.
+        자동 점검으로 넘길 구간과 계속 사람이 볼 구간을 나눠 1쪽으로 정리해 드립니다 —
+        <a href="/diagnose.html" data-goatcounter-click="guide-content-approval/diagnose-mid" data-goatcounter-title="무료 진단 1장 — 원고 승인 포함">무료 진단 1쪽 신청 →</a>
+      </div>
     </div>
 
     <h2 id="fields">5. 3단계 — 승인 기록에 남길 항목</h2>
     <p>“승인”이라는 단어 하나로는 부족합니다. 아래 열이 있으면 나중에 문제가 생겼을 때 확인할 수 있습니다.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>열</th><th>예</th><th>왜 필요한가</th></tr></thead>
-        <tbody>
-          <tr><td>원고ID</td><td>B-2026-1209-03</td><td>대화에서 이 번호로 이야기할 수 있음</td></tr>
-          <tr><td>채널</td><td>인스타그램</td><td>채널별 규격·예약 시각이 다름</td></tr>
-          <tr><td><b>버전</b></td><td>v3</td><td>수정 후 다시 승인받았는지 확인</td></tr>
-          <tr><td>점검 결과</td><td>주의 2건 · 확인 1건</td><td>승인자가 무엇을 보고 승인했는지</td></tr>
-          <tr><td><b>승인자·승인 시각</b></td><td>대표 / 12-09 07:50</td><td>책임 소재가 아니라 <b>기록</b></td></tr>
-          <tr><td><b>반려 사유</b></td><td>“100%” 표현 수정</td><td>다음 원고에서 같은 지적을 줄임</td></tr>
-          <tr><td>예약 시각</td><td>12-10 07:30</td><td>대기열 순서 확인</td></tr>
-          <tr><td>게시물 ID·URL</td><td>…/p/Cxxxx</td><td>“발행됐다”를 실제 산출물로 확인</td></tr>
-          <tr><td>발행 확인 시각</td><td>12-10 07:32</td><td>실패·지연을 잡아냄</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 승인 기록에 남길 항목 9개 열</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:18%"><col style="width:26%"><col style="width:56%"></colgroup>
+          <thead><tr><th>열</th><th>예</th><th>왜 필요한가</th></tr></thead>
+          <tbody>
+            <tr><td>원고ID</td><td>B-2026-1209-03</td><td>대화에서 이 번호로 이야기할 수 있음</td></tr>
+            <tr><td>채널</td><td>인스타그램</td><td>채널별 규격·예약 시각이 다름</td></tr>
+            <tr><td><b>버전</b></td><td>v3</td><td>수정 후 다시 승인받았는지 확인</td></tr>
+            <tr><td>점검 결과</td><td>주의 2건 · 확인 1건</td><td>승인자가 무엇을 보고 승인했는지</td></tr>
+            <tr><td><b>승인자·승인 시각</b></td><td>대표 / 12-09 07:50</td><td>책임 소재가 아니라 <b>기록</b></td></tr>
+            <tr><td><b>반려 사유</b></td><td>“100%” 표현 수정</td><td>다음 원고에서 같은 지적을 줄임</td></tr>
+            <tr><td>예약 시각</td><td>12-10 07:30</td><td>대기열 순서 확인</td></tr>
+            <tr><td>게시물 ID·URL</td><td>…/p/Cxxxx</td><td>“발행됐다”를 실제 산출물로 확인</td></tr>
+            <tr><td>발행 확인 시각</td><td>12-10 07:32</td><td>실패·지연을 잡아냄</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <h3>상태 전이는 네 가지로 충분합니다</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>상태</th><th>의미</th><th>다음에 가능한 것</th></tr></thead>
-        <tbody>
-          <tr><td><span class="tag g">검토 대기</span></td><td>초안·점검 완료, 사람 확인 전</td><td>승인 · 수정 요청 · 반려</td></tr>
-          <tr><td><span class="tag">승인 · 예약</span></td><td>사람이 읽고 승인함</td><td>예약 시각 등록 → 발행</td></tr>
-          <tr><td><span class="tag">발행 완료</span></td><td>게시물 ID·URL 확인됨</td><td>끝 (수정은 새 버전으로)</td></tr>
-          <tr><td><span class="tag r">반려</span></td><td>사유가 적힌 채 되돌림</td><td>원고 수정 → 새 버전으로 재상정</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 상태 전이는 네 가지로 충분합니다</div>
+      <h3>상태 전이는 네 가지로 충분합니다</h3>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:20%"><col style="width:42%"><col style="width:38%"></colgroup>
+          <thead><tr><th>상태</th><th>의미</th><th>다음에 가능한 것</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag g">검토 대기</span></td><td>초안·점검 완료, 사람 확인 전</td><td>승인 · 수정 요청 · 반려</td></tr>
+            <tr><td><span class="tag">승인 · 예약</span></td><td>사람이 읽고 승인함</td><td>예약 시각 등록 → 발행</td></tr>
+            <tr><td><span class="tag">발행 완료</span></td><td>게시물 ID·URL 확인됨</td><td>끝 (수정은 새 버전으로)</td></tr>
+            <tr><td><span class="tag r">반려</span></td><td>사유가 적힌 채 되돌림</td><td>원고 수정 → 새 버전으로 재상정</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      중요한 규칙 두 가지. <b>반려에는 사유가 필수</b>이고, <b>발행 완료는 사람이 게시물을 확인한 뒤에만</b> 찍습니다.
-      도구가 “성공”이라고 말한 것과 실제로 게시물이 있는 것은 다릅니다. 로그만 보고 발행됐다고 보고하면,
-      나중에 아무것도 없는 걸 발견하게 됩니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 중요한 규칙 두 가지</div>
+      <div class="warn">
+        <b>중요한 규칙 두 가지</b>
+        <b>반려에는 사유가 필수</b>이고, <b>발행 완료는 사람이 게시물을 확인한 뒤에만</b> 찍습니다. 도구가 “성공”이라고 말한 것과 실제로 게시물이 있는 것은 다릅니다.
+        로그만 보고 발행됐다고 보고하면, 나중에 아무것도 없는 걸 발견하게 됩니다.
+      </div>
+    </div>
 
     <h2 id="publish">6. 5단계 — 발행 확인은 ‘게시물’로 합니다</h2>
     <p>예약 발행을 걸어 두면 끝난 것처럼 느껴지지만, 실제로는 세 가지가 어긋날 수 있습니다.</p>
-    <ul>
-      <li>예약 시각이 지났는데 <b>게시물이 안 올라감</b> (플랫폼 오류·임시저장)</li>
-      <li>올라갔는데 <b>이미지가 빠지거나 잘림</b></li>
-      <li>올라갔는데 <b>다른 버전</b>이 발행됨 (수정 전 원고)</li>
-    </ul>
-    <p>
-      그래서 발행 확인은 <b>게시물 URL을 열어 ID를 기록</b>하는 방식으로 합니다. 실패하면 그 사실을 메일이나 카톡으로
-      알리고, 다시 예약하지 않고 사람이 판단하게 합니다. 같은 원고를 두 번 발행하는 사고가 여기서 많이 납니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 어긋날 수 있는 세 가지 · 발행 확인은 게시물로</div>
+      <div class="vgrid v3">
+        <div class="vcard bad"><div class="vs">예약 시각이 지났는데 <b>게시물이 안 올라감</b> (플랫폼 오류·임시저장)</div></div>
+        <div class="vcard warnc"><div class="vs">올라갔는데 <b>이미지가 빠지거나 잘림</b></div></div>
+        <div class="vcard warnc"><div class="vs">올라갔는데 <b>다른 버전</b>이 발행됨 (수정 전 원고)</div></div>
+      </div>
+      <div class="note" style="margin-top:12px">
+        <b>발행 확인은 게시물로</b>
+        그래서 발행 확인은 <b>게시물 URL을 열어 ID를 기록</b>하는 방식으로 합니다. 실패하면 그 사실을 메일이나 카톡으로 알리고,
+        다시 예약하지 않고 사람이 판단하게 합니다. 같은 원고를 두 번 발행하는 사고가 여기서 많이 납니다.
+      </div>
+    </div>
 
     <h2 id="build">7. 무엇으로 만들까 — 구글시트 · 노션 · 자체 화면</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>방법</th><th>비용</th><th>난이도</th><th>잘 맞는 경우</th></tr></thead>
-        <tbody>
-          <tr><td>구글시트 + 간단한 스크립트</td><td>무료</td><td>낮음</td><td>승인자가 1~2명, 원고가 하루 1~3건</td></tr>
-          <tr><td>노션 데이터베이스</td><td>무료 개인 플랜</td><td>낮음</td><td>원고와 참고 자료를 같이 보고 싶을 때</td></tr>
-          <tr><td>자체 HTML 대시보드</td><td>무료 (정적 파일)</td><td>중간</td><td>버튼 하나로 승인·반려, 이력이 바로 보이는 화면</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 20</span> 무엇으로 만들까 — 방법·비용·난이도·잘 맞는 경우</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:26%"><col style="width:16%"><col style="width:13%"><col style="width:45%"></colgroup>
+          <thead><tr><th>방법</th><th>비용</th><th>난이도</th><th>잘 맞는 경우</th></tr></thead>
+          <tbody>
+            <tr><td>구글시트 + 간단한 스크립트</td><td>무료</td><td>낮음</td><td>승인자가 1~2명, 원고가 하루 1~3건</td></tr>
+            <tr><td>노션 데이터베이스</td><td>무료 개인 플랜</td><td>낮음</td><td>원고와 참고 자료를 같이 보고 싶을 때</td></tr>
+            <tr><td>자체 HTML 대시보드</td><td>무료 (정적 파일)</td><td>중간</td><td>버튼 하나로 승인·반려, 이력이 바로 보이는 화면</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">구글시트와 Apps Script는 Google 계정(소비자 계정)으로 무료로 쓸 수 있고, 소비자 계정 할당량은 스크립트 실행 1회 6분·트리거 총 실행 90분/일·동시 실행 사용자당 30개(스크립트당 1,000개)·트리거 사용자·스크립트당 20개입니다(Google for Developers 「Quotas for Google Services」 2026-12-20 재확인, Workspace 계정은 트리거 총 실행 6시간/일). 노션 무료 요금제는 개인용 $0(좌석당·월)입니다(Notion 요금제 2026-12-20 확인).</p>
     </div>
-    <p>
-      <a href="/demo2-content-dashboard.html" data-goatcounter-click="guide-content-approval/demo2-mid" data-goatcounter-title="데모 2 — 승인 대시보드">데모 2</a>는 세 번째 형태입니다. 원고 카드를 고르면 점검 결과와 승인·수정 요청·반려 버튼이 나오고,
-      처리 이력에 누가 언제 무엇을 했는지 남습니다. 외부 라이브러리나 서버 없이 브라우저에서만 동작합니다.
-    </p>
-    <p class="muted">데모는 실제 발행을 하지 않습니다. 승인 흐름과 기록이 어떻게 남는지만 보여 줍니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 21</span> 데모 2는 세 번째 형태</div>
+      <div class="note">
+        <b>데모 2는 세 번째 형태</b>
+        <a href="/demo2-content-dashboard.html" data-goatcounter-click="guide-content-approval/demo2-mid" data-goatcounter-title="데모 2 — 승인 대시보드">데모 2</a>는 세 번째 형태입니다.
+        원고 카드를 고르면 점검 결과와 승인·수정 요청·반려 버튼이 나오고, 처리 이력에 누가 언제 무엇을 했는지 남습니다.
+        외부 라이브러리나 서버 없이 브라우저에서만 동작합니다(HTML 한 장·인라인 스크립트, 2026-12-20 확인).
+      </div>
+      <p class="cap">데모는 실제 발행을 하지 않습니다. 승인 흐름과 기록이 어떻게 남는지만 보여 줍니다.</p>
+    </div>
 
     <h2 id="never">8. 하지 않는 것 — 계정을 걸고 하는 자동화</h2>
-    <div class="warn">
-      <b>이 네 가지는 만들지 않습니다</b>
-      로그인 우회(아이디·비밀번호를 넣어 자동 로그인), 무단 자동 게시, 매크로성 대량 게시, 타인 계정·콘텐츠 대량 수집.
-      플랫폼 약관에 어긋나는 경우가 많고, 걸리면 계정 제한으로 돌아옵니다. 계정이 한 번 제한되면
-      그동안 쌓은 글과 팔로워가 같이 멈춥니다. <strong>플랫폼이 공식으로 주는 예약 발행 기능</strong>을 쓰는 것과는 다릅니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 22</span> 이 네 가지는 만들지 않습니다</div>
+      <div class="warn">
+        <b>이 네 가지는 만들지 않습니다</b>
+        로그인 우회(아이디·비밀번호를 넣어 자동 로그인), 무단 자동 게시, 매크로성 대량 게시, 타인 계정·콘텐츠 대량 수집.
+        플랫폼 약관에 어긋나는 경우가 많고, 걸리면 계정 제한으로 돌아옵니다. 계정이 한 번 제한되면 그동안 쌓은 글과 팔로워가 같이 멈춥니다.
+        <strong>플랫폼이 공식으로 주는 예약 발행 기능</strong>을 쓰는 것과는 다릅니다.
+      </div>
     </div>
 
     <h2 id="week">9. 일주일 안에 만드는 순서</h2>
-    <ol class="flow">
-      <li><b>1일 — 원고 템플릿 1개</b> 가장 자주 쓰는 채널 하나만. 구조(도입·본문 3개·마무리)와 말투를 정합니다.</li>
-      <li><b>2일 — 점검 규칙 6개</b> 금지어 목록, 채널 글자수, 대가성 문구 위치를 정합니다. 처음엔 10개 단어로 충분합니다.</li>
-      <li><b>3일 — 승인 표</b> 위의 9개 열을 만들고, 상태 네 가지만 넣습니다. 버튼이 없어도 상태 열만 있으면 됩니다.</li>
-      <li><b>4일 — 예약 대기열</b> 승인된 원고만 예약 시각을 넣을 수 있게 합니다. 승인 전 원고는 시각 칸을 잠급니다.</li>
-      <li><b>5일 — 발행 확인</b> 발행 후 게시물 URL을 붙이는 칸과, 확인하지 않은 원고를 알려 주는 목록을 만듭니다.</li>
-      <li><b>6~7일 — 실제 원고 3건으로 시험</b> 일부러 반려할 원고, 걸림 표현이 있는 원고, 정상 원고를 넣어 봅니다.</li>
-    </ol>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 23</span> 일주일 안에 만드는 순서</div>
+      <ol class="flow">
+        <li><b>1일 — 원고 템플릿 1개</b> 가장 자주 쓰는 채널 하나만. 구조(도입·본문 3개·마무리)와 말투를 정합니다.</li>
+        <li><b>2일 — 점검 규칙 6개</b> 금지어 목록, 채널 글자수, 대가성 문구 위치를 정합니다. 처음엔 10개 단어로 충분합니다.</li>
+        <li><b>3일 — 승인 표</b> 위의 9개 열을 만들고, 상태 네 가지만 넣습니다. 버튼이 없어도 상태 열만 있으면 됩니다.</li>
+        <li><b>4일 — 예약 대기열</b> 승인된 원고만 예약 시각을 넣을 수 있게 합니다. 승인 전 원고는 시각 칸을 잠급니다.</li>
+        <li><b>5일 — 발행 확인</b> 발행 후 게시물 URL을 붙이는 칸과, 확인하지 않은 원고를 알려 주는 목록을 만듭니다.</li>
+        <li><b>6~7일 — 실제 원고 3건으로 시험</b> 일부러 반려할 원고, 걸림 표현이 있는 원고, 정상 원고를 넣어 봅니다.</li>
+      </ol>
+    </div>
 
     <h2 id="free">10. 무료로 먼저 확인하는 순서</h2>
-    <p>
-      승인 흐름을 만들기 전에, 지금 어디까지 자동으로 넘길 수 있는지부터 확인하세요. 아래 네 가지는 결제 없이 열립니다.
-    </p>
-    <div class="rgrid" style="margin-bottom:18px">
-      <a class="rcard" href="/demo2-content-dashboard.html" data-goatcounter-click="guide-content-approval/demo2" data-goatcounter-title="데모 2 — 승인 대시보드 직접 만져 보기"><div class="k">무료 데모</div><div class="t">승인 대시보드 직접 만져 보기</div></a>
-      <a class="rcard" href="/diagnose.html" data-goatcounter-click="guide-content-approval/diagnose" data-goatcounter-title="무료 진단 — 내 업무 1쪽"><div class="k">무료 진단</div><div class="t">원고 승인 포함, 내 업무 1쪽 진단</div></a>
-      <a class="rcard" href="/checklist.html" data-goatcounter-click="guide-content-approval/checklist" data-goatcounter-title="무료 체크리스트 6항목"><div class="k">무료 체크리스트</div><div class="t">월말 주문·정산 6항목 점검표</div></a>
-      <a class="rcard" href="/office.html" data-goatcounter-click="guide-content-approval/office" data-goatcounter-title="사무·소상공인 안내 — 예약·안내·보고"><div class="k">사무·소상공인</div><div class="t">예약·안내·보고를 같은 방식으로 (1단계 49,000원)</div></a>
+    <p>승인 흐름을 만들기 전에, 지금 어디까지 자동으로 넘길 수 있는지부터 확인하세요. 아래 네 가지는 결제 없이 열립니다.</p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 24</span> 무료로 먼저 확인하는 네 가지</div>
+      <div class="rgrid">
+        <a class="rcard" href="/demo2-content-dashboard.html" data-goatcounter-click="guide-content-approval/demo2" data-goatcounter-title="데모 2 — 승인 대시보드 직접 만져 보기"><div class="k">무료 데모</div><div class="t">승인 대시보드 직접 만져 보기</div></a>
+        <a class="rcard" href="/diagnose.html" data-goatcounter-click="guide-content-approval/diagnose" data-goatcounter-title="무료 진단 — 내 업무 1쪽"><div class="k">무료 진단</div><div class="t">원고 승인 포함, 내 업무 1쪽 진단</div></a>
+        <a class="rcard" href="/checklist.html" data-goatcounter-click="guide-content-approval/checklist" data-goatcounter-title="무료 체크리스트 6항목"><div class="k">무료 체크리스트</div><div class="t">월말 주문·정산 6항목 점검표</div></a>
+        <a class="rcard" href="/office.html" data-goatcounter-click="guide-content-approval/office" data-goatcounter-title="사무·소상공인 안내 — 예약·안내·보고"><div class="k">사무·소상공인</div><div class="t">예약·안내·보고를 같은 방식으로 (1단계 49,000원)</div></a>
+      </div>
     </div>
-    <p>
-      원고 검수 쪽은 <b>진단 1쪽</b>이 가장 빠릅니다. 원고 3~5건과 지금 쓰는 표(있으면)를 보내면
-      자동 점검으로 넘길 구간과 계속 사람이 볼 구간을 나눠 드립니다. 승인 화면을 먼저 눌러 보고 싶으면 데모 2에서 그대로 해 보세요(가상 데이터).
-      <a href="/#free10" data-goatcounter-click="guide-content-approval/free10" data-goatcounter-title="앞 10줄 무료 대조 — 정산서 기준">앞 10줄 무료 대조</a>는 정산서 기준으로 열려 있습니다 —
-      원고 검수는 그 창구가 아니라 위 진단·데모로 확인합니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 25</span> 진단 1쪽이 가장 빠릅니다</div>
+      <div class="note">
+        <b>진단 1쪽이 가장 빠릅니다</b>
+        원고 검수 쪽은 <b>진단 1쪽</b>이 가장 빠릅니다. 원고 3~5건과 지금 쓰는 표(있으면)를 보내면 자동 점검으로 넘길 구간과 계속 사람이 볼 구간을 나눠 드립니다.
+        승인 화면을 먼저 눌러 보고 싶으면 데모 2에서 그대로 해 보세요(가상 데이터).
+        <a href="/#free10" data-goatcounter-click="guide-content-approval/free10" data-goatcounter-title="앞 10줄 무료 대조 — 정산서 기준">앞 10줄 무료 대조</a>는 정산서 기준으로 열려 있습니다 — 원고 검수는 그 창구가 아니라 위 진단·데모로 확인합니다.
+      </div>
+    </div>
+
 
     <h2 id="faq">11. 자주 묻는 질문</h2>
     <details>
@@ -457,6 +707,14 @@
       <summary>승인 기록은 어떤 항목을 남겨야 하나요?</summary>
       <p>원고ID, 채널, 버전, 점검 결과, 승인자, 승인 시각, 반려 사유, 예약 시각, 게시물 ID와 URL, 발행 확인 시각입니다. 이 중 버전·승인자·승인 시각·반려 사유 네 가지가 카톡에 남지 않는 정보입니다.</p>
     </details>
+    <details>
+      <summary>자동 점검은 어떤 항목을 보나요?</summary>
+      <p>금지어 검사, 과장·보장 표현, 채널 글자수, 대가성 문구, 연락처·계좌 노출, 가격 선두 배치 6가지입니다. 데모 화면에서는 해시태그 개수까지 7번째 참고 항목으로 함께 봅니다.</p>
+    </details>
+    <details>
+      <summary>발행 완료는 언제 찍나요?</summary>
+      <p>사람이 게시물 ID·URL을 확인한 뒤에만 찍습니다. 도구가 “성공”이라고 말한 것과 실제로 게시물이 있는 것은 다르기 때문입니다. 확인 기록이 없는 원고는 다시 예약하지 않고 먼저 게시물을 찾습니다.</p>
+    </details>
 
     <div class="rgrid" style="margin-bottom:18px">
       <a class="rcard" href="/demo2-content-dashboard.html"><div class="k">무료 데모</div><div class="t">승인 대시보드 직접 만져 보기</div></a>
@@ -464,9 +722,34 @@
       <a class="rcard" href="/checklist.html"><div class="k">무료 체크리스트</div><div class="t">월말 주문·정산 6항목 점검표</div></a>
     </div>
     <div class="cta">
-      <div class="eyebrow">무료 · 회원가입 없음</div>
+      <div class="eyebrow">무료 · 회원가입 없음 · 오픈 특가</div>
       <h3>원고 검수 전에, 매달 새는 돈부터 확인하세요</h3>
-      <p>주문·정산 6항목 체크리스트와 자동화 가능 구간 진단표를 인쇄용으로 만들었습니다. 콘텐츠 자동화 범위도 함께 진단합니다.</p>
+      <p>주문·정산 6항목 체크리스트와 자동화 가능 구간 진단표를 인쇄용으로 만들었습니다. 콘텐츠 자동화 범위도 함께 진단합니다. 파일 상품이 먼저 필요하면 아래 오픈 특가 5,000원 상품부터 시작할 수 있습니다.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>상품</th><th class="num">가격</th><th>무엇을 받나</th><th>결제</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>정산 대조 시트</b> <span class="tag">단품</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 9,900원 · 선착순 5명</small></td>
+              <td>엑셀 1개(주문 60건·정산 80줄 대조) + 1쪽 사용설명. 매크로·설치 없음</td>
+              <td><a href="https://ctee.kr/item/store/125387" target="_blank" rel="noopener" data-goatcounter-click="guide-content-approval/mini-ctee" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/iZoRGdg" target="_blank" rel="noopener" data-goatcounter-click="guide-content-approval/mini-littly" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>마진·정산 완성본 키트</b> <span class="tag">엑셀 2종 + PDF</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 19,000원 · 선착순 5명</small></td>
+              <td>완성 엑셀 2종(주문·정산 대조 7시트·수식 500행 / 마진·ROAS 7시트·상품 80개) + 세팅 가이드 PDF 5쪽 + 체크리스트 12항목</td>
+              <td><a href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="guide-content-approval/kit-ctee" data-goatcounter-title="마진·정산 완성본 키트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/jdN8zW6" target="_blank" rel="noopener" data-goatcounter-click="guide-content-approval/kit-littly" data-goatcounter-title="마진·정산 완성본 키트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>예약·일일보고 자동화</b> <span class="tag g">세팅</span></td>
+              <td class="num">1단계 49,000원</td>
+              <td>예약·문의 표(창구 2곳, 최근 1개월 약 100건)를 매일 정리. 3영업일 · 범위 안 수정 1회. 2단계 99,000원·3단계 190,000원~는 상담으로 진행</td>
+              <td><a href="https://kmong.com/gig/908279" target="_blank" rel="noopener" data-goatcounter-click="guide-content-approval/kmong-908279-row" data-goatcounter-title="크몽 — 예약·일일보고 자동화 1단계 49,000원">크몽</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div class="btns">
         <a class="btn p" href="/checklist.html" data-goatcounter-click="guide-content-approval/checklist-cta" data-goatcounter-title="무료 6항목 체크리스트 보기">무료 6항목 체크리스트 보기</a>
         <a class="btn s" href="/demo2-content-dashboard.html" data-goatcounter-click="guide-content-approval/demo2-cta" data-goatcounter-title="승인 대시보드 보기">승인 대시보드 보기</a>
@@ -475,6 +758,11 @@
       <p class="small" style="margin:14px 0 0">
         <a href="/office.html" data-goatcounter-click="guide-content-approval/office-cta" data-goatcounter-title="사무·소상공인 자동화 안내">사무·소상공인 자동화 안내(1단계 49,000원~)</a> ·
         <a href="/#free10" data-goatcounter-click="guide-content-approval/free10-cta" data-goatcounter-title="앞 10줄 무료 대조(정산서 기준)">앞 10줄 무료 대조(정산서 기준)</a>
+      </p>
+      <p class="small" style="margin-top:12px">
+        위 금액은 모두 부가세 포함입니다. 엑셀 상품은 크티·리틀리에서 카드 결제 후 바로 내려받고,
+        예약·일일보고 자동화는 크몽 1단계 49,000원 상품으로 결제 확인 후 3영업일·범위 안 수정 1회입니다.
+        원고 검수·승인 운영을 대신 맡는 상품은 없습니다.
       </p>
     </div>
 
@@ -490,7 +778,7 @@
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
