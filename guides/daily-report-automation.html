@@ -27,11 +27,132 @@
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <link rel="stylesheet" href="guide.css">
 <style>
+/* 제목 줄바꿈을 고르게 — 390px에서 마지막 줄에 한 단어만 남는 것을 막는다 */
+header.hero h1{text-wrap:balance}
+br.m{display:none}
+@media(max-width:640px){br.m{display:inline}}
+/* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
 .toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
-.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
-/* 2026-12-12 무료 10줄 — 받으시는 결과표 미리보기 (#free10) · index/try/seller와 같은 2단 콤팩트 */
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
+/* 표 머리글이 글자 중간에서 끊기지 않게 */
+table th{word-break:keep-all}
+pre{white-space:pre-wrap;word-break:break-word}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 40편(일일보고)에서만: 5칸 스텝·fig 안 상자·f10prev·모바일 표·CTA 표 */
+.stepsx.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:760px){.stepsx.s5{grid-template-columns:1fr}}
+.fig .note,.fig .warn,.fig .tip{margin:0}
+.fig .stepsx + .note,.fig .stepsx + .tablewrap{margin-top:12px}
+.fig pre{margin:0}
+.fig h3{margin:0 0 10px;font-size:15.5px;line-height:1.45}
+.fig .tablewrap{margin:0}
+.fig .vgrid .vcard .vl{font-size:12px;color:var(--brand)}
+.fig .vgrid .vcard .vs{font-size:12.5px}
+.fig .f10prev{margin:0;border:0;padding:0;background:none}
+.fig .f10prev-shot{border:1px solid var(--line)}
+
+/* 무료 10줄 — 받으시는 결과표 미리보기 (#free10) */
 .f10prev{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:center;
   margin:0 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px 22px}
 .f10prev-k{margin:0;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--brand)}
@@ -65,6 +186,16 @@
   .f10prev ul{margin-top:9px}
 }
 @media print{.f10prev{display:none!important}}
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.2px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:5px 3px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+  .fig .stepsx{grid-template-columns:1fr}
+}
+article h2[id],article div#free{scroll-margin-top:70px}
 </style>
 <script type="application/ld+json">
 {
@@ -75,7 +206,7 @@
       "headline": "지점·담당자 일일 마감 보고, 1장으로 자동 취합하는 구조 (엑셀·구글시트)",
       "description": "여러 지점·담당자가 보낸 일일 마감 보고를 원본·취합표·보고서 3층으로 합치고 검증하는 절차.",
       "datePublished": "2026-12-10",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -125,7 +256,7 @@
           "name": "자동 실행이 실패하면 알 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "실행 로그와 실패 알림을 함께 만드는 것이 원칙입니다. 알림이 없으면 실패를 며칠 뒤에 발견하게 됩니다. 실행 한도(스크립트 6분, 트리거 하루 90분, 메일 하루 100명)를 넘겨도 실패하므로 함께 확인해야 합니다."
+            "text": "실행 로그와 실패 알림을 함께 만드는 것이 원칙입니다. 알림이 없으면 실패를 며칠 뒤에 발견하게 됩니다. 실행 한도(스크립트 6분, 트리거 하루 90분, 메일 하루 100명 — 일반 계정 기준)를 넘겨도 실패하므로 함께 확인해야 합니다."
           }
         },
         {
@@ -134,6 +265,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "카카오톡 자동 전송은 하지 않습니다. 보고서는 메일 첨부나 시트 링크로 보내는 방식이 안정적입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3층 구조는 왜 나눠야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보고서를 손으로 만들지 않고 원본(지점)·취합표·보고서 세 층으로 나누면 고칠 때 어디를 봐야 하는지가 정해집니다. 숫자가 이상하면 취합표를 보고, 보고서 양식이 마음에 안 들면 3층만 고칩니다. 한 파일에 다 넣으면 어느 칸이 계산이고 어느 칸이 입력인지 아무도 모르게 됩니다."
           }
         }
       ]
@@ -190,15 +329,12 @@
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 사무·보고</div>
     <h1>지점 3~10곳의 마감 보고를<br>한 장으로 합치는 구조</h1>
     <p class="lead">
-      매일 저녁 파일 여러 개를 열어 복사하고, 열 이름을 맞추고, 합계를 다시 세고 있다면 문제는 사람이 아니라
-      <b>파일 구조</b>입니다. 이 글은 <b>원본 → 취합표 → 보고 1장</b>의 3층으로 나누고,
-      빠진 지점·중복·합계 불일치를 표가 먼저 알려 주게 만드는 방법을 다룹니다.
+      매일 저녁 파일 여러 개를 열어 복사하고, 열 이름을 맞추고, 합계를 다시 세고 있다면 문제는 사람이 아니라 <b>파일 구조</b>입니다.
+      <b>원본 → 취합표 → 보고 1장</b>의 3층으로 나누고, 빠진 지점·중복·합계 불일치를 표가 먼저 알려 주게 만드는 방법을 다룹니다.
     </p>
     <div class="meta">
-      <span>✓ 2026-12-12 실전 예시 1일치</span>
-      <span>✓ 3층 구조 + 검증 수식</span>
-      <span>✓ 파워쿼리·구글시트 양쪽</span>
-      <span>✓ 읽는 데 약 8분</span>
+      <span>✓ 2026-12-12 실전 예시 1일치 · 3층 구조 + 검증 수식</span>
+      <span>✓ 파워쿼리·구글시트 양쪽 · 읽는 데 약 4분</span>
     </div>
   </div>
 </header>
@@ -208,315 +344,374 @@
 
     <div class="tip">
       <b>결론 3줄</b>
-      ① 보고서를 손으로 만들지 말고, <strong>원본(지점) · 취합표 · 보고서</strong> 세 층으로 나눕니다. 손대는 곳은 원본뿐입니다.<br>
-      ② 지점에 요구할 것은 딱 다섯 가지 — <strong>파일명·머리글·날짜 형식·빈칸 대신 0·한 파일에 하루</strong>입니다.<br>
+      ① 보고서를 손으로 만들지 말고 <strong>원본(지점) · 취합표 · 보고서</strong> 세 층으로 나눕니다. 손대는 곳은 원본뿐입니다.<br>
+      ② 지점에 요구할 것은 <strong>파일명·머리글·날짜 형식·빈칸 대신 0·한 파일에 하루</strong> 다섯 가지입니다.<br>
       ③ 보고서에는 <strong>기준일 셀 하나</strong>만 두고, 모든 숫자를 그 셀에서 계산합니다. 날짜를 여러 군데 적으면 반드시 하나가 틀립니다.
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#why">1. 취합이 매일 늦어지는 이유는 세 가지뿐</a></li>
-      <li><a href="#layer">2. 3층 구조 — 원본 · 취합표 · 보고서</a></li>
-      <li><a href="#rule">3. 지점에 요구할 규칙 5개</a></li>
-      <li><a href="#merge">4. 파일 여러 개를 한 번에 붙이는 법</a></li>
-      <li><a href="#check">5. 취합표에서 먼저 잡아야 할 3가지</a></li>
-      <li><a href="#report">6. 보고 1장 — 여섯 블록으로 끝내기</a></li>
-      <li><a href="#sample">7. 실전 예시 — 5개 지점, 하루치</a></li>
-      <li><a href="#auto">8. 정해진 시각에 자동으로 돌리기</a></li>
-      <li><a href="#human">9. 그래도 사람이 확인할 3가지</a></li>
-      <li><a href="#free10">10. 보고 숫자와 정산서가 어긋날 때 — 앞 10줄 무료 대조</a></li>
-      <li><a href="#free">11. 무료 진단과 상품 안내</a></li>
-      <li><a href="#faq">12. 자주 묻는 질문</a></li>
+    <ul class="toc chips">
+      <li><a href="#why">1 세 가지 이유</a></li>
+      <li><a href="#layer">2 3층 구조</a></li>
+      <li><a href="#rule">3 규칙 5개</a></li>
+      <li><a href="#merge">4 한 번에 붙이기</a></li>
+      <li><a href="#check">5 잡아야 할 3가지</a></li>
+      <li><a href="#report">6 보고 1장 여섯 블록</a></li>
+      <li><a href="#sample">7 5개 지점 하루치</a></li>
+      <li><a href="#auto">8 자동 실행</a></li>
+      <li><a href="#human">9 사람이 확인할 3가지</a></li>
+      <li><a href="#free10">10 앞 10줄 무료 대조</a></li>
+      <li><a href="#free">11 무료 진단·상품</a></li>
+      <li><a href="#faq">12 자주 묻는 질문</a></li>
       <li><a href="#source">출처</a></li>
     </ul>
 
     <h2 id="why">1. 취합이 매일 늦어지는 이유는 세 가지뿐</h2>
     <p>
-      “지점 파일이 제각각이라서”라는 말로 뭉뚱그리기 쉽지만, 실제로 손이 가는 지점은 세 가지입니다.
-      이 셋을 하나씩 없애면 취합 시간의 대부분이 사라집니다.
-    </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>증상</th><th>원인</th><th>없애는 방법</th></tr></thead>
-        <tbody>
-          <tr><td>복사·붙여넣기 반복</td><td>파일이 여러 개로 나뉘어 있음</td><td>폴더 단위로 한 번에 읽는 기능(파워쿼리·IMPORTRANGE)</td></tr>
-          <tr><td>열 이름이 달라 다시 고침</td><td>머리글이 지점마다 다름</td><td>머리글 5개만 고정, 나머지는 취합표에서 정리</td></tr>
-          <tr><td>합계가 안 맞아 다시 셈</td><td>보고서에 숫자를 손으로 적음</td><td>보고서는 전부 수식, 입력은 원본에만</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      반대로 말하면, <b>보고서에 숫자를 직접 적는 순간</b> 그 보고서는 매일 손이 필요한 문서가 됩니다.
-      “어제 값에서 오늘 값으로 고치는” 방식은 하루 이틀은 통하지만, 담당자가 바뀌면 바로 끊깁니다.
+      “지점 파일이 제각각”이라는 말로 뭉뚱그리기 쉽지만, 손이 가는 지점은 세 가지입니다.
+      이 셋을 없애면 취합 시간의 대부분이 사라지고, <b>보고서에 숫자를 직접 적는 순간</b> 그 보고서는 매일 손이 필요한 문서가 됩니다.
     </p>
 
-    <h2 id="layer">2. 3층 구조 — 원본 · 취합표 · 보고서</h2>
-    <div class="steps">
-      <div class="st"><div class="n">1층 · 원본</div><div class="t">지점이 보내는 파일</div><div class="d">지점이 직접 적는 유일한 곳. 하루 한 줄, 정해진 머리글.</div></div>
-      <div class="st"><div class="n">2층 · 취합표</div><div class="t">한 표로 합친 곳</div><div class="d">여러 파일을 읽어 한 표로. 빠진 곳·중복·금액 불일치를 표시.</div></div>
-      <div class="st"><div class="n">3층 · 보고서</div><div class="t">대표님이 보는 1장</div><div class="d">취합표에서 계산만. 입력 칸은 기준일 하나뿐.</div></div>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 취합이 늦어지는 세 가지 — 증상·원인·없애는 방법</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:26%"><col style="width:30%"><col style="width:44%"></colgroup>
+          <thead><tr><th>증상</th><th>원인</th><th>없애는 방법</th></tr></thead>
+          <tbody>
+            <tr><td>복사·붙여넣기 반복</td><td>파일이 여러 개로 나뉘어 있음</td><td>폴더 단위로 한 번에 읽는 기능(파워쿼리·IMPORTRANGE)</td></tr>
+            <tr><td>열 이름이 달라 다시 고침</td><td>머리글이 지점마다 다름</td><td>머리글 5개만 고정, 나머지는 취합표에서 정리</td></tr>
+            <tr><td>합계가 안 맞아 다시 셈</td><td>보고서에 숫자를 손으로 적음</td><td>보고서는 전부 수식, 입력은 원본에만</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">“어제 값에서 오늘 값으로 고치는” 방식은 하루 이틀은 통하지만, 담당자가 바뀌면 바로 끊깁니다.</p>
     </div>
+
+    <h2 id="layer">2. 3층 구조 — 원본 · 취합표 · 보고서</h2>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 3층 구조 — 원본 · 취합표 · 보고서</div>
+      <div class="stepsx s3">
+        <div class="stepx"><b><span class="no">1</span>1층 · 원본 — 지점이 보내는 파일</b>지점이 직접 적는 유일한 곳. 하루 한 줄, 정해진 머리글.</div>
+        <div class="stepx"><b><span class="no">2</span>2층 · 취합표 — 한 표로 합친 곳</b>여러 파일을 읽어 한 표로. 빠진 곳·중복·금액 불일치를 표시.</div>
+        <div class="stepx"><b><span class="no">3</span>3층 · 보고서 — 대표님이 보는 1장</b>취합표에서 계산만. 입력 칸은 기준일 하나뿐.</div>
+      </div>
+    </div>
+
     <p>
-      층을 나누는 이유는 <b>고칠 때 어디를 봐야 하는지</b>가 정해지기 때문입니다. 숫자가 이상하면 취합표를 보고,
-      보고서 양식이 마음에 안 들면 3층만 고칩니다. 한 파일에 다 넣으면 어느 칸이 계산이고 어느 칸이 입력인지 아무도 모르게 됩니다.
+      층을 나누면 <b>고칠 때 어디를 봐야 하는지</b>가 정해집니다. 숫자가 이상하면 취합표를 보고, 보고서 양식이 마음에 안 들면 3층만 고칩니다.
+      한 파일에 다 넣으면 어느 칸이 계산이고 어느 칸이 입력인지 아무도 모르게 됩니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>층</th><th>누가 쓰나</th><th>무엇을 넣나</th><th>절대 하지 말 것</th></tr></thead>
-        <tbody>
-          <tr><td>원본</td><td>지점 담당자</td><td>날짜·지점·담당·항목·값</td><td>셀 병합, 색으로 표시, 빈칸 남기기</td></tr>
-          <tr><td>취합표</td><td>자동</td><td>원본 전부 + 검증 열</td><td>사람이 직접 고치기</td></tr>
-          <tr><td>보고서</td><td>대표님·관리자</td><td>기준일 하나 + 수식</td><td>숫자 손으로 입력</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 층별 역할 — 누가 쓰나·무엇을 넣나·절대 하지 말 것</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:14%"><col style="width:20%"><col style="width:34%"><col style="width:32%"></colgroup>
+          <thead><tr><th>층</th><th>누가 쓰나</th><th>무엇을 넣나</th><th>절대 하지 말 것</th></tr></thead>
+          <tbody>
+            <tr><td><b>원본</b></td><td>지점 담당자</td><td>날짜·지점·담당·항목·값</td><td>셀 병합, 색으로 표시, 빈칸 남기기</td></tr>
+            <tr><td><b>취합표</b></td><td>자동</td><td>원본 전부 + 검증 열</td><td>사람이 직접 고치기</td></tr>
+            <tr><td><b>보고서</b></td><td>대표님·관리자</td><td>기준일 하나 + 수식</td><td>숫자 손으로 입력</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <h2 id="rule">3. 지점에 요구할 규칙 5개</h2>
     <p>
-      양식을 전부 통일하자고 하면 반발이 나옵니다. 대신 아래 다섯 가지만 지키게 하면, 나머지는 취합 단계에서 흡수할 수 있습니다.
+      양식을 전부 통일하자고 하면 반발이 나옵니다. 아래 다섯 가지만 지키게 하면 나머지는 취합 단계에서 흡수됩니다.
       각 규칙은 “안 지켰을 때 무엇이 깨지는지”를 함께 알려 주는 것이 효과적입니다.
     </p>
-    <ol class="flow">
-      <li><b>파일명은 <code>2026-12-10_지점명.xlsx</code></b> — 날짜가 앞에 와야 정렬이 됩니다. 날짜가 없으면 나중에 언제 파일인지 알 수 없습니다.</li>
-      <li><b>머리글은 5개만</b> — 날짜·지점·담당·항목·값. 항목 이름은 정해진 목록에서 고르게 합니다(예: 예약, 방문, 취소, 매출).</li>
-      <li><b>날짜는 날짜 형식으로</b> — <code>12/10</code>, <code>12월 10일</code>, <code>2026.12.10</code>이 섞이면 기간 조건이 먹지 않습니다.</li>
-      <li><b>빈칸 대신 0</b> — 빈칸은 “0”인지 “아직 안 적음”인지 구분되지 않습니다. 0을 적으면 사흘 뒤 보면 바로 알 수 있습니다.</li>
-      <li><b>한 파일에 하루</b> — 하루치를 한 파일에 모으면 같은 날짜가 두 파일에 나뉘어 중복 계산되는 일이 없습니다.</li>
-    </ol>
-    <div class="note">
-      <b>규칙을 알려 줄 때 같이 보내면 좋은 것</b>
-      빈 양식 파일 하나와, 채워진 예시 한 줄. “이렇게만 적어 주세요”가 “양식을 통일해 주세요”보다 훨씬 빨리 정착합니다.
-      규칙이 5개를 넘어가면 지켜지지 않습니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 지점에 요구할 규칙 5개</div>
+      <div class="stepsx s5">
+        <div class="stepx"><b><span class="no">1</span>파일명은 <code>2026-12-10_지점명.xlsx</code></b>날짜가 앞에 와야 정렬이 됩니다. 날짜가 없으면 나중에 언제 파일인지 알 수 없습니다.</div>
+        <div class="stepx"><b><span class="no">2</span>머리글은 5개만</b>날짜·지점·담당·항목·값. 항목 이름은 정해진 목록에서 고르게 합니다(예: 예약, 방문, 취소, 매출).</div>
+        <div class="stepx"><b><span class="no">3</span>날짜는 날짜 형식으로</b><code>12/10</code>, <code>12월 10일</code>, <code>2026.12.10</code>이 섞이면 기간 조건이 먹지 않습니다.</div>
+        <div class="stepx"><b><span class="no">4</span>빈칸 대신 0</b>빈칸은 “0”인지 “아직 안 적음”인지 구분되지 않습니다. 0을 적으면 사흘 뒤 보면 바로 알 수 있습니다.</div>
+        <div class="stepx"><b><span class="no">5</span>한 파일에 하루</b>하루치를 한 파일에 모으면 같은 날짜가 두 파일에 나뉘어 중복 계산되는 일이 없습니다.</div>
+      </div>
+      <div class="note" style="margin-top:12px">
+        <b>규칙을 알려 줄 때 같이 보내면 좋은 것</b>
+        빈 양식 파일 하나와 채워진 예시 한 줄. “이렇게만 적어 주세요”가 “양식을 통일해 주세요”보다 훨씬 빨리 정착합니다. 규칙이 5개를 넘어가면 지켜지지 않습니다.
+      </div>
     </div>
 
     <h2 id="merge">4. 파일 여러 개를 한 번에 붙이는 법</h2>
-    <h3>엑셀 — 파워쿼리로 폴더 읽기 (엑셀 2016 이상)</h3>
-    <ol class="flow">
-      <li><b>폴더 하나를 정합니다.</b> 지점 파일은 전부 이 폴더에만 넣습니다. 다른 파일이 섞이면 오류가 납니다.</li>
-      <li><b>데이터 → 데이터 가져오기 → 파일에서 → 폴더에서</b>를 고르고 그 폴더를 지정합니다.</li>
-      <li><b>‘결합’ → ‘데이터 변환’</b>을 선택하면, 파일마다 있는 표를 하나로 합치는 쿼리가 자동으로 만들어집니다.</li>
-      <li><b>머리글 행을 1로</b> 맞추고, 필요 없는 열(빈 열·메모 열)을 지웁니다.</li>
-      <li><b>닫기 및 로드</b>로 취합표 시트에 붙입니다. 다음부터는 <b>새로 고침</b> 한 번이면 새 파일까지 읽습니다.</li>
-    </ol>
-    <p class="small">
-      파워쿼리는 파일을 <b>복사해서 붙이는 대신 읽어 옵니다.</b> 원본을 고치면 새로 고침으로 반영되고, 원본이 지워지면 그 행이 사라집니다.
-      그래서 “원본은 지우지 않는다”를 규칙에 넣어야 합니다.
-    </p>
-    <h3>구글시트 — 파일이 흩어져 있을 때</h3>
-    <p>
-      시트가 여러 개로 나뉘어 있으면 <code>IMPORTRANGE</code>로 각 시트의 범위를 가져와 <code>{ }</code>로 이어 붙입니다.
-      파일이 많아지면 <code>IMPORTRANGE</code>가 느려지므로, <b>5개를 넘으면 한 파일 안에 시트를 나누는 편</b>이 낫습니다.
-    </p>
-    <pre><code>=QUERY({IMPORTRANGE("시트주소1","A2:E"); IMPORTRANGE("시트주소2","A2:E")},
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 엑셀 — 파워쿼리로 폴더 읽기</div>
+      <h3>엑셀 — 파워쿼리로 폴더 읽기 (엑셀 2016 이상)</h3>
+      <div class="stepsx s5">
+        <div class="stepx"><b><span class="no">1</span>폴더 하나를 정합니다</b>지점 파일은 전부 이 폴더에만 넣습니다. 다른 파일이 섞이면 오류가 납니다.</div>
+        <div class="stepx"><b><span class="no">2</span>데이터 → 데이터 가져오기 → 파일에서 → 폴더에서</b>를 고르고 그 폴더를 지정합니다.</div>
+        <div class="stepx"><b><span class="no">3</span>‘결합’ → ‘데이터 변환’</b>(또는 ‘데이터 결합 및 변환’)을 선택하면 파일마다 있는 표를 하나로 합치는 쿼리가 자동으로 만들어집니다.</div>
+        <div class="stepx"><b><span class="no">4</span>머리글 행을 1로</b> 맞추고, 필요 없는 열(빈 열·메모 열)을 지웁니다.</div>
+        <div class="stepx"><b><span class="no">5</span>닫기 및 로드</b>로 취합표 시트에 붙입니다. 다음부터는 <b>새로 고침</b> 한 번이면 새 파일까지 읽습니다.</div>
+      </div>
+      <p class="cap">파워쿼리는 파일을 복사해서 붙이는 대신 읽어 옵니다. 원본을 고치면 새로 고침으로 반영되고, 원본이 지워지면 그 행이 사라집니다. 그래서 “원본은 지우지 않는다”를 규칙에 넣어야 합니다.</p>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 구글시트 — 파일이 흩어져 있을 때</div>
+      <h3>구글시트 — 파일이 흩어져 있을 때</h3>
+      <p>
+        시트가 여러 개로 나뉘어 있으면 <code>IMPORTRANGE</code>로 각 시트의 범위를 가져와 <code>{ }</code>로 이어 붙입니다.
+        파일이 많아지면 <code>IMPORTRANGE</code>가 느려지므로, <b>5개를 넘으면 한 파일 안에 시트를 나누는 편</b>이 낫습니다.
+      </p>
+      <pre><code>=QUERY({IMPORTRANGE("시트주소1","A2:E"); IMPORTRANGE("시트주소2","A2:E")},
        "select * where Col1 is not null", 0)</code></pre>
-    <p class="small">
-      첫 사용 때 한 번 <b>액세스 허용</b>을 눌러야 값이 들어옵니다. 허용하지 않으면 #REF!가 뜨고, 이 오류는 수식이 아니라 권한 문제입니다.
-    </p>
+      <p class="cap">첫 사용 때 한 번 <b>액세스 허용</b>을 눌러야 값이 들어옵니다. 허용하지 않으면 #REF!가 뜨고, 이 오류는 수식이 아니라 권한 문제입니다.</p>
+    </div>
 
     <h2 id="check">5. 취합표에서 먼저 잡아야 할 3가지</h2>
     <p>
-      합치는 것보다 <b>빠진 것을 찾는 일</b>이 더 중요합니다. 세 개의 검증 열만 있으면, 보고서를 만들기 전에 문제를 알 수 있습니다.
+      합치는 것보다 <b>빠진 것을 찾는 일</b>이 더 중요합니다. 세 개의 검증 열만 있으면 보고서를 만들기 전에 문제를 알 수 있습니다.
     </p>
-    <h3>① 빠진 지점 — 오늘 파일을 안 보낸 곳</h3>
-    <pre><code>지점목록 A2:A6 (전화, 강남, 수원, 대전, 부산)
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 빠진 지점 — 오늘 파일을 안 보낸 곳</div>
+      <h3>① 빠진 지점 — 오늘 파일을 안 보낸 곳</h3>
+      <pre><code>지점목록 A2:A6 (전화, 강남, 수원, 대전, 부산)
 오늘 제출 건수  =COUNTIFS(취합표!$B:$B, A2, 취합표!$A:$A, $기준일)
 판정            =IF(COUNTIFS(취합표!$B:$B,A2,취합표!$A:$A,$기준일)=0,"미제출","")</code></pre>
-    <p>
-      지점 목록을 <b>따로 적어 두는 것</b>이 핵심입니다. 취합표에 있는 지점만 세면, 파일을 안 보낸 지점은 아예 목록에 없어서
-      “빠졌다”는 사실 자체가 보이지 않습니다.
-    </p>
-    <h3>② 중복 — 같은 지점·같은 날짜가 두 번</h3>
-    <pre><code>=IF(COUNTIFS($B$2:$B2,$B2,$A$2:$A2,$A2,$C$2:$C2,$C2)&gt;1,"중복","")</code></pre>
-    <p>
-      지점·날짜·담당까지 같으면 중복으로 봅니다. 지점·날짜만 보면 담당이 둘인 지점에서 정상 입력을 중복으로 잡습니다.
-    </p>
-    <h3>③ 합계 불일치 — 보고서와 취합표가 다른 날</h3>
-    <pre><code>보고서 합계  =SUMIFS(취합표!$E:$E, 취합표!$A:$A, $기준일, 취합표!$D:$D, "매출")
+      <p class="cap">지점 목록을 <b>따로 적어 두는 것</b>이 핵심입니다. 취합표에 있는 지점만 세면, 파일을 안 보낸 지점은 아예 목록에 없어서 “빠졌다”는 사실 자체가 보이지 않습니다.</p>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 중복 — 같은 지점·같은 날짜가 두 번</div>
+      <h3>② 중복 — 같은 지점·같은 날짜가 두 번</h3>
+      <pre><code>=IF(COUNTIFS($B$2:$B2,$B2,$A$2:$A2,$A2,$C$2:$C2,$C2)&gt;1,"중복","")</code></pre>
+      <p class="cap">지점·날짜·담당까지 같으면 중복으로 봅니다. 지점·날짜만 보면 담당이 둘인 지점에서 정상 입력을 중복으로 잡습니다.</p>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> 합계 불일치 — 보고서와 취합표가 다른 날</div>
+      <h3>③ 합계 불일치 — 보고서와 취합표가 다른 날</h3>
+      <pre><code>보고서 합계  =SUMIFS(취합표!$E:$E, 취합표!$A:$A, $기준일, 취합표!$D:$D, "매출")
 대조         =IF(ROUND(보고서합계-취합합계,0)=0,"일치","차이 "&amp;TEXT(보고서합계-취합합계,"#,##0"))</code></pre>
-    <p>
-      불일치는 대개 <b>원본이 두 번 들어갔거나, 한 지점이 두 파일로 나뉘어 들어온 경우</b>입니다.
-      위의 두 검증으로 대부분 잡히고, 남는 차이는 반올림·단위(원/천 원) 차이입니다.
-    </p>
-    <div class="warn">
-      <b>검증 열도 ‘사람이 읽는 값’입니다</b>
-      검증 결과가 “미제출”이면, 표가 알아서 파일을 가져오지는 않습니다. 그 지점에 연락하는 일은 사람이 해야 합니다.
-      자동화가 줄여 주는 것은 <strong>찾는 시간</strong>이고, <strong>독촉하는 일</strong>은 줄지 않습니다.
-      취합하기 전에 <b>원본 숫자 자체가 정산서와 맞는지</b>부터 보려면
-      <a href="/#free10" data-goatcounter-click="guide-daily-report/free10-mid" data-goatcounter-title="앞 10줄 무료 대조">앞 10줄 무료 대조(무료)</a>가 먼저입니다.
+      <p>불일치는 대개 <b>원본이 두 번 들어갔거나, 한 지점이 두 파일로 나뉘어 들어온 경우</b>입니다. 위의 두 검증으로 대부분 잡히고, 남는 차이는 반올림·단위(원/천 원) 차이입니다.</p>
+      <div class="warn">
+        <b>검증 열도 ‘사람이 읽는 값’입니다</b>
+        검증 결과가 “미제출”이면 표가 알아서 파일을 가져오지는 않습니다. 그 지점에 연락하는 일은 사람이 해야 합니다.
+        자동화가 줄여 주는 것은 <strong>찾는 시간</strong>이고 <strong>독촉하는 일</strong>은 줄지 않습니다.
+        취합하기 전에 <b>원본 숫자 자체가 정산서와 맞는지</b>부터 보려면
+        <a href="/#free10" data-goatcounter-click="guide-daily-report/free10-mid" data-goatcounter-title="앞 10줄 무료 대조">앞 10줄 무료 대조(무료)</a>가 먼저입니다.
+      </div>
     </div>
 
     <h2 id="report">6. 보고 1장 — 여섯 블록으로 끝내기</h2>
     <p>
-      일일 마감 보고는 길게 쓰면 아무도 안 읽습니다. 아래 여섯 블록이면 “오늘 어땠는지”와 “내일 뭘 해야 하는지”가 다 들어갑니다.
+      일일 마감 보고는 길게 쓰면 아무도 안 읽습니다. 여섯 블록이면 “오늘 어땠는지”와 “내일 뭘 해야 하는지”가 다 들어갑니다.
+      <b>기준일</b>은 반드시 셀 하나입니다 — 수식 곳곳에 <code>TODAY()</code>를 직접 쓰면 자정을 넘겨 파일을 열었을 때 블록마다 다른 날짜로 계산됩니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>블록</th><th>보여 줄 것</th><th>수식 예</th></tr></thead>
-        <tbody>
-          <tr><td>① 오늘 현황</td><td>전체·완료·남음·취소·대기</td><td><code>COUNTIFS(날짜범위,"&gt;="&amp;$기준일, 날짜범위,"&lt;"&amp;$기준일+1, 상태,"완료")</code></td></tr>
-          <tr><td>② 안내·발송</td><td>대상·발송완료·미발송</td><td><code>COUNTIFS(예약일범위,"&gt;="&amp;$기준일, 예약일범위,"&lt;"&amp;$기준일+3)</code></td></tr>
-          <tr><td>③ 창구별</td><td>전화·카톡·예약·방문·DM</td><td><code>COUNTIFS(창구범위,$B21, 날짜범위,"&gt;="&amp;$기준일, 날짜범위,"&lt;"&amp;$기준일+1)</code></td></tr>
-          <tr><td>④ 담당별</td><td>담당마다 오늘·완료·대기</td><td>③과 같은 조건에서 기준 열만 담당으로</td></tr>
-          <tr><td>⑤ 주간·월간</td><td>이번 주·다음 주·이번 달</td><td><code>COUNTIFS(날짜,"&gt;="&amp;(기준일-WEEKDAY(기준일,2)+1), 날짜,"&lt;"&amp;(기준일-WEEKDAY(기준일,2)+1)+7)</code></td></tr>
-          <tr><td>⑥ 사람이 볼 것</td><td>대기·미발송·중복 건수</td><td>각 검증 열의 합계</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 보고 1장 — 여섯 블록과 수식 예</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:17%"><col style="width:27%"><col style="width:56%"></colgroup>
+          <thead><tr><th>블록</th><th>보여 줄 것</th><th>수식 예</th></tr></thead>
+          <tbody>
+            <tr><td><b>① 오늘 현황</b></td><td>전체·완료·남음·취소·대기</td><td><code>COUNTIFS(날짜범위,"&gt;="&amp;$기준일, 날짜범위,"&lt;"&amp;$기준일+1, 상태,"완료")</code></td></tr>
+            <tr><td><b>② 안내·발송</b></td><td>대상·발송완료·미발송</td><td><code>COUNTIFS(예약일범위,"&gt;="&amp;$기준일, 예약일범위,"&lt;"&amp;$기준일+3)</code></td></tr>
+            <tr><td><b>③ 창구별</b></td><td>전화·카톡·예약·방문·DM</td><td><code>COUNTIFS(창구범위,$B21, 날짜범위,"&gt;="&amp;$기준일, 날짜범위,"&lt;"&amp;$기준일+1)</code></td></tr>
+            <tr><td><b>④ 담당별</b></td><td>담당마다 오늘·완료·대기</td><td>③과 같은 조건에서 기준 열만 담당으로</td></tr>
+            <tr><td><b>⑤ 주간·월간</b></td><td>이번 주·다음 주·이번 달</td><td><code>COUNTIFS(날짜,"&gt;="&amp;(기준일-WEEKDAY(기준일,2)+1), 날짜,"&lt;"&amp;(기준일-WEEKDAY(기준일,2)+1)+7)</code></td></tr>
+            <tr><td><b>⑥ 사람이 볼 것</b></td><td>대기·미발송·중복 건수</td><td>각 검증 열의 합계</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      여기서 <b>기준일</b>은 반드시 셀 하나입니다. 수식 곳곳에 <code>TODAY()</code>를 직접 쓰면,
-      자정을 넘겨 파일을 열었을 때 블록마다 다른 날짜로 계산되는 일이 생깁니다.
-      기준일을 <b>한 번 계산해서 그 셀만 참조</b>하면 그런 어긋남이 없습니다.
-    </p>
-    <pre><code>기준일        =TODAY()
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 기준일 셀 하나로 고정하는 수식</div>
+      <pre><code>기준일        =TODAY()
 표시용 문구   ="기준일 "&amp;TEXT($기준일,"yyyy-mm-dd")&amp;" ("&amp;CHOOSE(WEEKDAY($기준일),"일","월","화","수","목","금","토")&amp;")"</code></pre>
-    <p>
-      보고서 상단에 이 문구를 하나 넣어 두면, 파일을 언제 열어도 <b>어느 날 기준 숫자인지</b>가 함께 찍힙니다.
-      메일로 보낼 때도 제목에 이 날짜를 넣으면 “어제 보고서를 오늘 보낸 것”인지 바로 구분됩니다.
-    </p>
+      <p class="cap">보고서 상단에 이 문구를 하나 넣어 두면, 파일을 언제 열어도 <b>어느 날 기준 숫자인지</b>가 함께 찍힙니다. 기준일을 한 번 계산해 그 셀만 참조하면 자정을 넘길 때의 어긋남이 없습니다. 메일로 보낼 때도 제목에 이 날짜를 넣으면 “어제 보고서를 오늘 보낸 것”인지 바로 구분됩니다.</p>
+    </div>
 
     <h2 id="sample">7. 실전 예시 — 5개 지점, 하루치</h2>
     <p>
       지점 5곳(전화·강남·수원·대전·부산)의 하루치를 이 구조로 돌렸을 때 보고서에 찍히는 값입니다.
-      날짜·지점·숫자는 전부 가상이지만, 아래 표의 합계는 실제로 더해 맞춘 값입니다.
+      날짜·지점·숫자는 전부 <b>가상</b>이지만, 아래 표의 합계는 실제로 더해 맞춘 값입니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>블록</th><th>이 날의 값 (가상)</th><th>표에서 걸린 것</th><th>사람이 할 일</th></tr></thead>
-        <tbody>
-          <tr><td>① 오늘 현황</td><td>원본 134행 = 완료 104 · 대기 24 · 취소 6</td><td>없음</td><td>—</td></tr>
-          <tr><td>② 안내·발송</td><td>대상 19 · 발송완료 16 · 미발송 3</td><td>미발송 3</td><td>오늘 안에 3건 발송</td></tr>
-          <tr><td>③ 창구별</td><td>전화 47 · 카톡 38 · 예약 29 · 방문 14 · DM 6</td><td>창구 칸이 비어 있던 6줄</td><td>원본 항목에 ‘기타’를 넣어 빈칸을 없앰</td></tr>
-          <tr><td>④ 담당별</td><td>김 52 · 이 41 · 박 27 · 최 14</td><td>박 담당 27 — 전일 41에서 −34%</td><td>휴무·인수인계 중 무엇인지 확인</td></tr>
-          <tr><td>⑤ 주간</td><td>월~목 712 (181·196·201·134)</td><td>전주 같은 4일 774에서 −8%</td><td>광고 중단·휴무 중 원인 하나</td></tr>
-          <tr><td>⑥ 사람이 볼 것</td><td>미제출 1(부산) · 중복 1(수원) · 합계 차이 0원</td><td>미제출·중복</td><td>부산 연락, 수원 1줄 삭제</td></tr>
-          <tr><td>매출</td><td>3,140,000원 (전일 2,980,000원)</td><td>+5.4% — 급증 아님</td><td>—</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 실전 예시 — 5개 지점 하루치(가상 값)</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:15%"><col style="width:29%"><col style="width:26%"><col style="width:30%"></colgroup>
+          <thead><tr><th>블록</th><th>이 날의 값 (가상)</th><th>표에서 걸린 것</th><th>사람이 할 일</th></tr></thead>
+          <tbody>
+            <tr><td><b>① 오늘 현황</b></td><td>원본 134행 = 완료 104 · 대기 24 · 취소 6</td><td>없음</td><td>—</td></tr>
+            <tr><td><b>② 안내·발송</b></td><td>대상 19 · 발송완료 16 · 미발송 3</td><td>미발송 3</td><td>오늘 안에 3건 발송</td></tr>
+            <tr><td><b>③ 창구별</b></td><td>전화 47 · 카톡 38 · 예약 29 · 방문 14 · DM 6</td><td>창구 칸이 비어 있던 6줄</td><td>원본 항목에 ‘기타’를 넣어 빈칸을 없앰</td></tr>
+            <tr><td><b>④ 담당별</b></td><td>김 52 · 이 41 · 박 27 · 최 14</td><td>박 담당 27 — 전일 41에서 −34%</td><td>휴무·인수인계 중 무엇인지 확인</td></tr>
+            <tr><td><b>⑤ 주간</b></td><td>월~목 712 (181·196·201·134)</td><td>전주 같은 4일 774에서 −8%</td><td>광고 중단·휴무 중 원인 하나</td></tr>
+            <tr><td><b>⑥ 사람이 볼 것</b></td><td>미제출 1(부산) · 중복 1(수원) · 합계 차이 0원</td><td>미제출·중복</td><td>부산 연락, 수원 1줄 삭제</td></tr>
+            <tr><td><b>매출</b></td><td>3,140,000원 (전일 2,980,000원)</td><td>+5.4% — 급증 아님</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>
-      ①~⑥과 매출은 모두 취합표에서 계산된 값입니다. 사람이 손으로 더한 칸은 없고,
-      <b>사람이 한 일은 마지막 열 세 가지</b>입니다. 나머지는 표가 먼저 알려 줍니다.
-    </p>
-    <div class="note">
-      <b>빈칸 6줄을 ‘DM’으로 임시 분류한 이유</b>
-      창구 칸이 비면 그 행이 어느 창구에도 잡히지 않아 합계에서 조용히 빠집니다. 임시로 한 곳에 몰아 두면 총계는 맞고,
-      “6줄이 비어 있다”는 사실이 숫자로 남습니다. 다음 날 원본 항목에 ‘기타’를 넣어 빈칸이 다시 생기지 않게 하는 것이 순서입니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 빈칸 6줄을 ‘DM’으로 임시 분류한 이유</div>
+      <div class="note">
+        <b>빈칸 6줄을 ‘DM’으로 임시 분류한 이유</b>
+        창구 칸이 비면 그 행이 어느 창구에도 잡히지 않아 합계에서 조용히 빠집니다. 임시로 한 곳에 몰아 두면 총계는 맞고,
+        “6줄이 비어 있다”는 사실이 숫자로 남습니다. 다음 날 원본 항목에 ‘기타’를 넣어 빈칸이 다시 생기지 않게 하는 것이 순서입니다.
+      </div>
+      <p class="cap">①~⑥과 매출은 모두 취합표에서 계산된 값입니다. 사람이 손으로 더한 칸은 없고 <b>사람이 한 일은 마지막 열 세 가지</b>입니다. 나머지는 표가 먼저 알려 줍니다. 이 표가 알려 주지 않는 것 — <b>원본 숫자 자체가 맞는지</b>입니다. 오늘 매출 3,140,000원이 정산서와 맞는지는 일일 보고서로 알 수 없고, 그 확인은 10장에서 다룹니다.</p>
     </div>
-    <p>
-      이 표가 알려 주지 않는 것이 하나 있습니다 — <b>원본 숫자 자체가 맞는지</b>입니다.
-      오늘 매출 3,140,000원이 정산서와 맞는지는 일일 보고서로 알 수 없습니다. 그 확인은 10장에서 다룹니다.
-    </p>
 
     <h2 id="auto">8. 정해진 시각에 자동으로 돌리기</h2>
     <p>
       여기까지 하면 <b>파일을 열고 새로 고침</b>만 하면 보고서가 나옵니다. 마지막 단계는 그 열고 새로 고침하는 일을 없애는 것입니다.
     </p>
-    <ol class="flow">
-      <li><b>한 번 손으로 끝까지 돌려 봅니다.</b> 자동화는 손으로 되는 일만 자동으로 할 수 있습니다.</li>
-      <li><b>실행 시각을 정합니다.</b> 지점 마감 시각 +30분이 안전합니다. 마감 직후에 돌리면 늦게 보낸 파일이 빠집니다.</li>
-      <li><b>트리거를 겁니다.</b> 구글시트는 앱스크립트의 시간 기반 트리거, 엑셀은 작업 스케줄러나 별도 실행 파일이 필요합니다.</li>
-      <li><b>실패 알림과 실행 로그를 붙입니다.</b> 성공·실패·처리 행 수를 한 줄씩 남깁니다.</li>
-      <li><b>3일 연속 결과를 비교합니다.</b> 숫자가 갑자기 0이 되면 파일 경로나 머리글이 바뀐 것입니다.</li>
-    </ol>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>한도 (구글 앱스크립트)</th><th>값</th><th>실무에서 걸리는 순간</th></tr></thead>
-        <tbody>
-          <tr><td>스크립트 1회 실행 시간</td><td>6분</td><td>파일이 수십 개로 늘어 처리 시간이 길어질 때</td></tr>
-          <tr><td>트리거 총 실행 시간</td><td>하루 90분</td><td>10분마다 도는 트리거를 여러 개 걸었을 때</td></tr>
-          <tr><td>메일 발송</td><td>하루 100명</td><td>수신자를 전 직원으로 넣었을 때</td></tr>
-          <tr><td>동시 실행</td><td>스크립트 1개당 30개</td><td>여러 트리거가 같은 시간에 몰릴 때</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 자동 실행 5단계와 Google Apps Script 실행 한도</div>
+      <div class="stepsx s5">
+        <div class="stepx"><b><span class="no">1</span>한 번 손으로 끝까지 돌려 봅니다</b>자동화는 손으로 되는 일만 자동으로 할 수 있습니다.</div>
+        <div class="stepx"><b><span class="no">2</span>실행 시각을 정합니다</b>지점 마감 시각 <b>+30분</b>이 안전합니다. 마감 직후에 돌리면 늦게 보낸 파일이 빠집니다.</div>
+        <div class="stepx"><b><span class="no">3</span>트리거를 겁니다</b>구글시트는 앱스크립트 시간 기반 트리거, 엑셀은 작업 스케줄러나 별도 실행 파일이 필요합니다.</div>
+        <div class="stepx"><b><span class="no">4</span>실패 알림과 실행 로그를 붙입니다</b>성공·실패·처리 행 수를 한 줄씩 남깁니다.</div>
+        <div class="stepx"><b><span class="no">5</span>3일 연속 결과를 비교합니다</b>숫자가 갑자기 0이 되면 파일 경로나 머리글이 바뀐 것입니다.</div>
+      </div>
+      <div class="tablewrap" style="margin-top:12px">
+        <table class="compact fit">
+          <colgroup><col style="width:26%"><col style="width:26%"><col style="width:48%"></colgroup>
+          <thead><tr><th>한도 (Google 앱스크립트)</th><th>값</th><th>실무에서 걸리는 순간</th></tr></thead>
+          <tbody>
+            <tr><td>스크립트 1회 실행 시간</td><td>6분</td><td>파일이 수십 개로 늘어 처리 시간이 길어질 때</td></tr>
+            <tr><td>트리거 총 실행 시간</td><td>하루 90분 (Workspace 6시간)</td><td>10분마다 도는 트리거를 여러 개 걸었을 때</td></tr>
+            <tr><td>메일 발송</td><td>하루 100명 (Workspace 1,500명)</td><td>수신자를 전 직원으로 넣었을 때</td></tr>
+            <tr><td>동시 실행</td><td>사용자당 30개 (스크립트당 1,000개)</td><td>여러 트리거가 같은 시간에 몰릴 때</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">한도 값은 Google Apps Script 공식 ‘할당량’ 문서 기준입니다(2026-12-20 재확인 · 문서 최종 수정 2026-04-23 UTC). 계정 종류(일반·Workspace)에 따라 값이 다를 수 있으니 걸기 전에 공식 문서에서 한 번 확인하세요. 트리거는 사용자당·스크립트당 20개까지 등록할 수 있습니다. 정기 실행 설정 절차는 <a href="/guides/apps-script-trigger.html" data-goatcounter-click="guide-daily-report/apps-script-guide" data-goatcounter-title="정기 실행 설정 절차 가이드">PC를 꺼 둬도 매일 아침 정산표가 메일로 오게</a>에 단계별로 정리해 두었습니다.</p>
     </div>
-    <p class="small">
-      한도 값은 Google Apps Script 공식 ‘할당량’ 문서 기준입니다(2026-12-10 열람). 계정 종류(무료·Workspace)에 따라 값이 다를 수 있으니,
-      걸기 전에 공식 문서에서 한 번 확인하세요. 정기 실행 설정 절차는
-      <a href="/guides/apps-script-trigger.html" data-goatcounter-click="guide-daily-report/apps-script-guide" data-goatcounter-title="정기 실행 설정 절차 가이드">PC를 꺼 둬도 매일 아침 정산표가 메일로 오게</a>에 단계별로 정리해 두었습니다.
-    </p>
 
     <h2 id="human">9. 그래도 사람이 확인할 3가지</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>확인할 것</th><th>왜 자동으로 못 하나</th><th>확인 시점</th></tr></thead>
-        <tbody>
-          <tr><td>빠진 지점에 연락</td><td>파일을 대신 보낼 수 없음</td><td>보고서가 나온 직후</td></tr>
-          <tr><td>숫자가 갑자기 튄 이유</td><td>이벤트·휴무·오입력 중 무엇인지 판단이 필요</td><td>전일 대비 30% 이상 차이 날 때</td></tr>
-          <tr><td>보고서를 누구에게 보낼지</td><td>인사·조직 판단</td><td>월 1회 점검</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 그래도 사람이 확인할 3가지 — 왜 자동으로 못 하나·확인 시점</div>
+      <div class="tablewrap">
+        <table class="compact fit">
+          <colgroup><col style="width:27%"><col style="width:43%"><col style="width:30%"></colgroup>
+          <thead><tr><th>확인할 것</th><th>왜 자동으로 못 하나</th><th>확인 시점</th></tr></thead>
+          <tbody>
+            <tr><td><b>빠진 지점에 연락</b></td><td>파일을 대신 보낼 수 없음</td><td>보고서가 나온 직후</td></tr>
+            <tr><td><b>숫자가 갑자기 튄 이유</b></td><td>이벤트·휴무·오입력 중 무엇인지 판단이 필요</td><td>전일 대비 30% 이상 차이 날 때</td></tr>
+            <tr><td><b>보고서를 누구에게 보낼지</b></td><td>인사·조직 판단</td><td>월 1회 점검</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
+
     <p>
-      자동 취합은 <b>세는 일</b>을 없애 줍니다. <b>판단하는 일</b>은 남습니다. 그래서 보고서에는 판단에 필요한 숫자
-      (전일 대비, 미제출 지점 수, 대기 건수)를 같이 넣는 편이 좋습니다.
+      자동 취합은 <b>세는 일</b>을 없애 줍니다. <b>판단하는 일</b>은 남습니다. 그래서 보고서에는 판단에 필요한 숫자(전일 대비, 미제출 지점 수, 대기 건수)를 같이 넣는 편이 좋습니다.
     </p>
 
     <h2 id="free10">10. 보고 숫자와 정산서가 어긋날 때 — 앞 10줄 무료 대조</h2>
     <p>
-      자동 취합은 <b>취합한 값을 정확히 배달</b>합니다. 원본이 정산서와 어긋나 있으면 매일 틀린 숫자가 정확히 배달됩니다.
-      보고서를 자동으로 돌리기 전에 원본이 맞는지부터 보는 이유입니다.
+      자동 취합은 <b>취합한 값을 정확히 배달</b>합니다. 원본이 정산서와 어긋나 있으면 매일 틀린 숫자가 정확히 배달됩니다 — 보고서를 자동으로 돌리기 전에 원본이 맞는지부터 보는 이유입니다.
     </p>
-    <ul>
-      <li><b>보내는 것</b> — 정산서·주문 내역의 <b>앞 10줄만</b>, 이름·연락처·주소를 가린 사본. 계산에 쓰는 값은 주문번호·결제금액·정산일·입금액·수수료 다섯 가지입니다.</li>
-      <li><b>받는 것</b> — 줄마다 맞는지, 틀렸으면 차이 금액·이유·확인할 화면을 적은 1쪽. 문제가 없으면 “이 10줄에서는 특이사항 없음”이라고 먼저 말합니다.</li>
-      <li><b>비용·기간</b> — 무료, 영업일 하루, 1인 1회. 고객이 결과를 수령(인수)한 뒤 7일 이내에 보내주신 파일을 파기합니다.</li>
-    </ul>
-    <div class="f10prev">
-      <div>
-        <p class="f10prev-k">무료 10줄 대조 <span>· 영업일 하루 · 1인 1회</span></p>
-        <h3>받으시는 결과표 1쪽 — 차이 나는 줄만</h3>
-        <ul>
-          <li>맞지 않는 줄만 — 미정산 · 차액 · 수수료 차이</li>
-          <li>줄마다 차이 금액과 이유 한 줄, 확인할 화면 위치까지</li>
-          <li>앞 10줄 전체 표(일치한 줄 포함)와 계산 기준</li>
-        </ul>
-        <p class="f10prev-note">보고서가 매일 같은 시각에 나가도, 원본이 틀리면 매일 같은 오류가 정확히 배달됩니다. 10줄로 먼저 확인합니다.</p>
-        <p class="f10prev-links">
-          <a class="tlink" href="/#free10" data-goatcounter-click="guide-daily-report/free10" data-goatcounter-title="앞 10줄 무료 대조 신청">앞 10줄 무료 대조 신청하기 →</a>
-          <a class="tlink sub" href="/img/free10/sample-free10-report.webp" target="_blank" rel="noopener" data-goatcounter-click="guide-daily-report/free10-sample-full" data-goatcounter-title="무료 10줄 결과표 — 전체 이미지">결과표 전체 크게 보기</a>
-        </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 앞 10줄 무료 대조 — 보내는 것·받는 것·비용</div>
+      <div class="vgrid v3">
+        <div class="vcard"><div class="vl">보내는 것</div><div class="vs">정산서·주문 내역의 <b>앞 10줄만</b>, 이름·연락처·주소를 가린 사본. 계산에 쓰는 값은 주문번호·결제금액·정산일·입금액·수수료 다섯 가지입니다.</div></div>
+        <div class="vcard"><div class="vl">받는 것</div><div class="vs">줄마다 맞는지, 틀렸으면 차이 금액·이유·확인할 화면을 적은 1쪽. 문제가 없으면 “이 10줄에서는 특이사항 없음”이라고 먼저 말합니다.</div></div>
+        <div class="vcard"><div class="vl">비용·기간</div><div class="vs">무료, 영업일 하루, 1인 1회. 고객이 결과를 수령(인수)한 뒤 7일 이내에 보내주신 파일을 파기합니다.</div></div>
       </div>
-      <a class="f10prev-shot" href="/img/free10/sample-free10-report.webp" target="_blank" rel="noopener"
-         data-goatcounter-click="guide-daily-report/free10-sample-preview" data-goatcounter-title="무료 10줄 결과표 샘플 — 크게 보기" aria-label="무료 10줄 대조 결과표 샘플 — 원본 크기로 새 창에서 보기">
-        <div class="shotbar"><span class="dot"></span><span class="dot"></span>
-          &nbsp;무료 10줄 대조 결과표 — 1쪽 (가상 데이터)</div>
-        <img src="/img/free10/sample-free10-report-thumb.webp" width="1000" height="871"
-             alt="무료 10줄 대조 결과표 샘플: 구매확정 판매금액 196,500원, 기대 지급액 128,142원, 정산서 지급액 103,471원, 확인 필요 3건(미정산 1·차액 1·수수료 차이 1). 그 아래에 미정산 21,054원·차액 3,000원·수수료 과다 616원 줄이 주문번호·상품명·판매금액·차이·판정과 함께 나옵니다." loading="lazy">
-        <span class="zoom">크게 보기</span>
-      </a>
     </div>
-    <p class="small">결과표는 <b>가상 데이터</b>로 만든 시범 대조입니다. 실제 파일에서는 채널·주문번호·금액이 다르게 나옵니다.</p>
-    <p>
-      <b>정기 자동 실행 상품(190,000원)</b>에도 같은 방식의 무료 시범 실행을 적어 두었습니다 — 지금 돌리는 파일의 앞 10줄로 트리거·알림을 걸어 돌린 결과를 먼저 보여 드립니다.
-      <a href="https://kmong.com/gig/905887" target="_blank" rel="noopener" data-goatcounter-click="guide-daily-report/kmong" data-goatcounter-title="크몽 상품 — 정기 자동 실행 190,000원~">크몽에서 범위·조건 보기 →</a>
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 무료 10줄 대조 — 받으시는 결과표 1쪽</div>
+      <div class="f10prev">
+        <div>
+          <p class="f10prev-k">무료 10줄 대조 <span>· 영업일 하루 · 1인 1회</span></p>
+          <h3>받으시는 결과표 1쪽 — 차이 나는 줄만</h3>
+          <ul>
+            <li>맞지 않는 줄만 — 미정산 · 차액 · 수수료 차이</li>
+            <li>줄마다 차이 금액과 이유 한 줄, 확인할 화면 위치까지</li>
+            <li>앞 10줄 전체 표(일치한 줄 포함)와 계산 기준</li>
+          </ul>
+          <p class="f10prev-note">보고서가 매일 같은 시각에 나가도, 원본이 틀리면 매일 같은 오류가 정확히 배달됩니다. 10줄로 먼저 확인합니다.</p>
+          <p class="f10prev-links">
+            <a class="tlink" href="/#free10" data-goatcounter-click="guide-daily-report/free10" data-goatcounter-title="앞 10줄 무료 대조 신청">앞 10줄 무료 대조 신청하기 →</a>
+            <a class="tlink sub" href="/img/free10/sample-free10-report.webp" target="_blank" rel="noopener" data-goatcounter-click="guide-daily-report/free10-sample-full" data-goatcounter-title="무료 10줄 결과표 — 전체 이미지">결과표 전체 크게 보기</a>
+          </p>
+        </div>
+        <a class="f10prev-shot" href="/img/free10/sample-free10-report.webp" target="_blank" rel="noopener"
+           data-goatcounter-click="guide-daily-report/free10-sample-preview" data-goatcounter-title="무료 10줄 결과표 샘플 — 크게 보기" aria-label="무료 10줄 대조 결과표 샘플 — 원본 크기로 새 창에서 보기">
+          <div class="shotbar"><span class="dot"></span><span class="dot"></span>
+            &nbsp;무료 10줄 대조 결과표 — 1쪽 (가상 데이터)</div>
+          <img src="/img/free10/sample-free10-report-thumb.webp" width="1000" height="871"
+               alt="무료 10줄 대조 결과표 샘플: 구매확정 판매금액 196,500원, 기대 지급액 128,142원, 정산서 지급액 103,471원, 확인 필요 3건(미정산 1·차액 1·수수료 차이 1). 그 아래에 미정산 21,054원·차액 3,000원·수수료 과다 616원 줄이 주문번호·상품명·판매금액·차이·판정과 함께 나옵니다." loading="lazy">
+          <span class="zoom">크게 보기</span>
+        </a>
+      </div>
+      <p class="cap">결과표는 <b>가상 데이터</b>로 만든 시범 대조입니다. 실제 파일에서는 채널·주문번호·금액이 다르게 나옵니다. <b>정기 자동 실행 상품(190,000원)</b>에도 같은 방식의 무료 시범 실행을 적어 두었습니다 — 지금 돌리는 파일의 앞 10줄로 트리거·알림을 걸어 돌린 결과를 먼저 보여 드립니다. <a href="https://kmong.com/gig/905887" target="_blank" rel="noopener" data-goatcounter-click="guide-daily-report/kmong" data-goatcounter-title="크몽 상품 — 정기 자동 실행 190,000원~">크몽에서 범위·조건 보기 →</a></p>
+    </div>
 
     <h2 id="free">11. 무료 진단과 상품 안내</h2>
     <p>
-      지금 쓰는 파일 한 개로 “어디까지 자동이 되는지”를 먼저 확인할 수 있습니다. 진단은 무료이고,
-      안 되는 부분은 안 된다고 먼저 말씀드립니다.
+      지금 쓰는 파일 한 개로 “어디까지 자동이 되는지”를 먼저 확인할 수 있습니다. 진단은 무료이고, 안 되는 부분은 안 된다고 먼저 말씀드립니다.
     </p>
-    <div class="rgrid" style="margin-bottom:18px">
-      <a class="rcard" href="/try.html#orders" data-goatcounter-click="guide-daily-report/try" data-goatcounter-title="내 파일로 취합·누락 확인"><div class="k">무료 체험</div><div class="t">내 파일로 취합·누락 확인</div></a>
-      <a class="rcard" href="/diagnose.html" data-goatcounter-click="guide-daily-report/diagnose" data-goatcounter-title="내 파일 1개로 1쪽 진단"><div class="k">무료 진단</div><div class="t">내 파일 1개로 1쪽 진단</div></a>
-      <a class="rcard" href="/templates/office-sample.xlsx" download data-goatcounter-click="guide-daily-report/xlsx" data-goatcounter-title="일일 마감 보고 양식 포함 (xlsx)"><div class="k">무료 샘플</div><div class="t">일일 마감 보고 양식 포함 (xlsx)</div></a>
-      <a class="rcard" href="/office.html" data-goatcounter-click="guide-daily-report/office" data-goatcounter-title="4가지 업무와 3단계 가격"><div class="k">사무·소상공인</div><div class="t">4가지 업무와 3단계 가격</div></a>
-    </div>
 
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 무료 진단과 체험 — 네 가지 무료 도구</div>
+      <div class="rgrid" style="margin-bottom:0">
+        <a class="rcard" href="/try.html#orders" data-goatcounter-click="guide-daily-report/try" data-goatcounter-title="내 파일로 취합·누락 확인"><div class="k">무료 체험</div><div class="t">내 파일로 취합·누락 확인</div></a>
+        <a class="rcard" href="/diagnose.html" data-goatcounter-click="guide-daily-report/diagnose" data-goatcounter-title="내 파일 1개로 1쪽 진단"><div class="k">무료 진단</div><div class="t">내 파일 1개로 1쪽 진단</div></a>
+        <a class="rcard" href="/templates/office-sample.xlsx" download data-goatcounter-click="guide-daily-report/xlsx" data-goatcounter-title="일일 마감 보고 양식 포함 (xlsx)"><div class="k">무료 샘플</div><div class="t">일일 마감 보고 양식 포함 (xlsx)</div></a>
+        <a class="rcard" href="/office.html" data-goatcounter-click="guide-daily-report/office" data-goatcounter-title="4가지 업무와 3단계 가격"><div class="k">사무·소상공인</div><div class="t">4가지 업무와 3단계 가격</div></a>
+      </div>
+    </div>
     <div class="cta">
-      <div class="eyebrow">상품 안내 · 부가세 포함</div>
+      <div class="eyebrow">무료 진단 · 오픈 특가 · 파일 상품</div>
       <h3>취합표와 보고서를 우리 항목에 맞춰 만든다면</h3>
       <p>
         지점·담당자가 보낸 파일을 한 표로 합치는 것까지가 <b>1단계 49,000원</b>(3영업일),
         보고 양식과 빠진 곳 표시까지가 <b>2단계 99,000원</b>, 정해진 시각 자동 실행과 실패 알림이 <b>3단계 190,000원~</b>입니다.
+        양식만 먼저 써 보시려면 오픈 특가 5,000원 파일 상품(정산 대조 시트·완성본 키트)부터 시작할 수 있습니다.
       </p>
       <div class="tablewrap">
         <table>
-          <thead><tr><th>단계</th><th class="num">가격</th><th>되는 것</th><th class="num">기간</th></tr></thead>
+          <thead><tr><th>상품</th><th class="num">가격</th><th>무엇을 받나</th><th>결제</th></tr></thead>
           <tbody>
-            <tr><td>1단계</td><td class="num">49,000원</td><td>여러 파일 → 한 표, 열 이름·날짜 형식 통일, 중복 표시</td><td class="num">3영업일</td></tr>
-            <tr><td>2단계</td><td class="num">99,000원</td><td>1단계 + 빠진 지점 표시 + 일일·주간 보고 양식</td><td class="num">5영업일</td></tr>
-            <tr><td>3단계</td><td class="num">190,000원~</td><td>2단계 + 정해진 시각 자동 실행, 실패 알림·실행 로그</td><td class="num">5영업일</td></tr>
+            <tr>
+              <td><b>정산 대조 시트</b> <span class="tag">단품</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 9,900원 · 선착순 5명</small></td>
+              <td>엑셀 1개(주문 60건·정산 80줄 대조) + 1쪽 사용설명. 매크로·설치 없음</td>
+              <td><a href="https://ctee.kr/item/store/125387" target="_blank" rel="noopener" data-goatcounter-click="guide-daily-report/mini-ctee" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/iZoRGdg" target="_blank" rel="noopener" data-goatcounter-click="guide-daily-report/mini-littly" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>마진·정산 완성본 키트</b> <span class="tag">엑셀 2종 + PDF</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 19,000원 · 선착순 5명</small></td>
+              <td>완성 엑셀 2종(주문·정산 대조 7시트·수식 500행 / 마진·ROAS 7시트·상품 80개) + 세팅 가이드 PDF 5쪽 + 체크리스트 12항목</td>
+              <td><a href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="guide-daily-report/kit-ctee" data-goatcounter-title="마진·정산 완성본 키트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/jdN8zW6" target="_blank" rel="noopener" data-goatcounter-click="guide-daily-report/kit-littly" data-goatcounter-title="마진·정산 완성본 키트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>예약·일일보고 자동화</b> <span class="tag g">세팅</span></td>
+              <td class="num">1단계 49,000원</td>
+              <td>예약·문의 표(창구 2곳, 최근 1개월 약 100건)를 매일 정리. 3영업일 · 범위 안 수정 1회. 2단계 99,000원·3단계 190,000원~는 상담으로 진행</td>
+              <td><a href="https://kmong.com/gig/908279" target="_blank" rel="noopener" data-goatcounter-click="guide-daily-report/kmong-908279-row" data-goatcounter-title="크몽 — 예약·일일보고 자동화 1단계 49,000원">크몽</a></td>
+            </tr>
+            <tr>
+              <td><b>주문·정산 자동 취합</b> <span class="tag g">세팅</span></td>
+              <td class="num">49,000원</td>
+              <td>채널 2곳 주문 파일과 정산서 1개를 한 표로 취합·대조, 차액·누락만 추출. 결과 엑셀 7시트 + 리포트 1장. 결제 확인 후 3영업일 · 범위 안 수정 1회</td>
+              <td><a href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="guide-daily-report/kmong-905853-row" data-goatcounter-title="크몽 — 주문·정산 자동 취합 49,000원">크몽</a></td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -530,6 +725,7 @@
         <a class="btn s" href="mailto:212000@naver.com?subject=%5B%EC%9D%BC%EC%9D%BC%20%EB%A7%88%EA%B0%90%20%EB%B3%B4%EA%B3%A0%20%EC%B7%A8%ED%95%A9%5D%20%EB%AC%B8%EC%9D%98" data-goatcounter-click="guide-daily-report/mail" data-goatcounter-title="일일 마감 보고 취합 문의 메일">메일로 문의</a>
       </div>
       <p class="small" style="margin-top:12px">
+        위 금액은 모두 부가세 포함입니다. 오픈 특가 5,000원 파일 상품은 크티·리틀리에서 카드 결제 후 바로 내려받습니다.
         크몽에 등록된 것은 <b>1단계 49,000원</b>입니다. 2단계(99,000원)는 메일로 상담해 범위를 정하고,
         정기 실행은 별도 상품(190,000원)으로 결제합니다. 보고서 자동화에서도 알림톡·문자 자동 발송은 하지 않습니다 — 발송은 사람이 확인하고 누릅니다.
       </p>
@@ -550,21 +746,27 @@
     </details>
     <details>
       <summary>자동 실행이 실패하면 알 수 있나요?</summary>
-      <p>실행 로그와 실패 알림을 함께 만드는 것이 원칙입니다. 알림이 없으면 실패를 며칠 뒤에 발견하게 됩니다. 실행 한도(스크립트 6분, 트리거 하루 90분, 메일 하루 100명)를 넘겨도 실패하므로 함께 확인해야 합니다.</p>
+      <p>실행 로그와 실패 알림을 함께 만드는 것이 원칙입니다. 알림이 없으면 실패를 며칠 뒤에 발견하게 됩니다. 실행 한도(스크립트 6분, 트리거 하루 90분, 메일 하루 100명 — 일반 계정 기준)를 넘겨도 실패하므로 함께 확인해야 합니다.</p>
     </details>
     <details>
       <summary>보고서를 카톡으로 보내 주나요?</summary>
       <p>카카오톡 자동 전송은 하지 않습니다. 보고서는 메일 첨부나 시트 링크로 보내는 방식이 안정적입니다.</p>
     </details>
+    <details>
+      <summary>3층 구조는 왜 나눠야 하나요?</summary>
+      <p>보고서를 손으로 만들지 않고 원본(지점)·취합표·보고서 세 층으로 나누면 고칠 때 어디를 봐야 하는지가 정해집니다. 숫자가 이상하면 취합표를 보고, 보고서 양식이 마음에 안 들면 3층만 고칩니다. 한 파일에 다 넣으면 어느 칸이 계산이고 어느 칸이 입력인지 아무도 모르게 됩니다.</p>
+    </details>
 
     <h2 id="source">출처</h2>
-    <ul class="small">
-      <li>Microsoft 지원 — 폴더에 있는 파일 결합(파워쿼리) https://support.microsoft.com/ko-kr/office/폴더에-있는-파일-결합-8dd6fc6e-14dc-45b9-b3b2-3bc3e2e0f0a0 (2026-12-10 열람)</li>
-      <li>Microsoft 지원 — COUNTIFS·SUMIFS 함수 https://support.microsoft.com/ko-kr/office/sumifs-함수-169b8c99-c05c-4483-a712-1697a653039b (2026-12-10 열람)</li>
-      <li>Google 스프레드시트 도움말 — IMPORTRANGE https://support.google.com/docs/answer/3093340 (2026-12-10 열람)</li>
-      <li>Google Apps Script — 할당량(Quotas) https://developers.google.com/apps-script/guides/services/quotas?hl=ko (스크립트 6분·트리거 90분·메일 100명, 2026-12-10 열람)</li>
-      <li>Google Apps Script — 시간 기반 트리거 https://developers.google.com/apps-script/guides/triggers/installable?hl=ko (2026-12-10 열람)</li>
+    <details class="srcbox"><summary>확인한 공개 자료 보기 (2026-12-10 열람 · 2026-12-20 재확인)</summary>
+      <ul class="small">
+      <li>Microsoft 지원 — 여러 파일이 있는 폴더에서 데이터 가져오기(파워 쿼리) https://support.microsoft.com/ko-kr/excel/import-data-from-a-folder-with-multiple-files-power-query (2026-12-10 열람 · 2026-12-20 재확인)</li>
+      <li>Microsoft 지원 — COUNTIFS·SUMIFS 함수 https://support.microsoft.com/ko-kr/office/sumifs-함수-169b8c99-c05c-4483-a712-1697a653039b (2026-12-10 열람 · 2026-12-20 재확인)</li>
+      <li>Google 스프레드시트 도움말 — IMPORTRANGE·QUERY https://support.google.com/docs/answer/3093340 · https://support.google.com/docs/answer/3093343 (2026-12-10 열람 · 2026-12-20 재확인)</li>
+      <li>Google Apps Script — 할당량(Quotas) https://developers.google.com/apps-script/guides/services/quotas?hl=ko (스크립트 6분·트리거 90분/일(Workspace 6시간/일)·메일 100명/일(Workspace 1,500명/일)·동시 실행 사용자당 30개·스크립트당 1,000개·트리거 20개/사용자/스크립트, 2026-12-10 열람 · 문서 최종 수정 2026-04-23 UTC · 2026-12-20 재확인)</li>
+      <li>Google Apps Script — 시간 기반 트리거 https://developers.google.com/apps-script/guides/triggers/installable?hl=ko (2026-12-10 열람 · 2026-12-20 재확인)</li>
     </ul>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -577,7 +779,7 @@
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
