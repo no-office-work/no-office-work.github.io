@@ -27,10 +27,141 @@
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <link rel="stylesheet" href="guide.css">
 <style>
+/* 제목 줄바꿈을 고르게 — 390px에서 마지막 줄에 한 단어만 남는 것을 막는다 */
+header.hero h1{text-wrap:balance}
+br.m{display:none}
+@media(max-width:640px){br.m{display:inline}}
+/* 이 글에서만 쓰는 목차 상자 — 공통 CSS는 건드리지 않는다 */
 .toc{list-style:none;margin:0 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
-.toc li{margin:5px 0;font-size:14px;line-height:1.55}
+.toc li{margin:5px 0;font-size:14px;line-height:1.55;list-style:none}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+/* 칩형 목차 — 단문 개편(2026-12-19) */
+.toc.chips{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
+.toc.chips li{margin:0;font-size:13px;line-height:1.3}
+.toc.chips a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;color:var(--ink2)}
+.toc.chips a:hover{border-color:var(--teal2);color:var(--teal2);text-decoration:none}
+/* 표 머리글이 글자 중간에서 끊기지 않게 */
+table th{word-break:keep-all}
+pre{white-space:pre-wrap;word-break:break-word}
+/* 결론 상자 안의 줄 */
+.three{margin:0;padding-left:18px}
+.three li{margin:6px 0}
+/* 좁은 화면에서 열이 많은 표가 컨테이너를 넘지 않게 — 이 글의 넓은 표만 글자·여백을 줄인다 */
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.5px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:6px 4px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+}
+.note b.inl,.warn b.inl,.tip b.inl{display:inline;margin:0;font-size:inherit}
+/* ── 단문 개편 시각자료 (이 글에서만) ───────────────────────────── */
+.fig{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 22px;background:var(--card,#fff)}
+.fig .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:12px;line-height:1.4}
+.fig .fn{font-size:11px;font-weight:800;color:var(--teal2);border:1px solid currentColor;border-radius:999px;padding:1px 8px;letter-spacing:.02em;white-space:nowrap}
+.fig .cap{font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0}
+.vgrid{display:grid;gap:10px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.v3,.v4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2,.v3{grid-template-columns:1fr}}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);min-width:0}
+.vcard .vl{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.02em;line-height:1.45}
+.vcard .vv{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:3px;color:var(--ink)}
+.vcard .vs{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:5px}
+.vcard .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.vcard.ok{background:rgba(13,138,125,.08);border-color:rgba(13,138,125,.32)}
+.vcard.ok .vv{color:var(--teal2)}
+.vcard.bad{background:#fdf2f2;border-color:#f6d5d5}
+.vcard.bad .vv{color:var(--red)}
+.vcard.warnc{background:#fffbeb;border-color:#fde68a}
+.vcard.warnc .vv{color:var(--amber)}
+.vcard ul{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.55}
+.vcard li{margin:3px 0}
+.vcard p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--ink2);margin:0;line-height:1.45}
+.gauge{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.gauge .seg{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center}
+.gauge .a{background:rgba(74,222,128,.22)}
+.gauge .b{background:rgba(230,191,114,.24)}
+.gauge .c{background:rgba(120,160,255,.2)}
+.stepsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepsx.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepsx.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.stepsx,.stepsx.s3,.stepsx.s2{grid-template-columns:1fr}}
+.stepx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card,#fff);position:relative;font-size:12.5px;line-height:1.55;min-width:0}
+.stepx b{display:block;font-size:12px;color:var(--teal2);margin-bottom:2px}
+.stepx .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);color:var(--teal2);font-size:11px;font-weight:800;margin-right:4px;vertical-align:middle}
+.ox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card,#fff)}
+.ox .x{font-size:13.5px;color:var(--mut);text-decoration:line-through;line-height:1.5}
+.ox .o{font-size:13.5px;color:var(--ink);line-height:1.6;margin-top:5px}
+.ox .o b{color:var(--teal2)}
+.ox .mk{font-weight:800;margin-right:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.tl li:first-child{border-top:0}
+.tl .d{font-weight:800;color:var(--teal2);font-size:12.5px}
+.tl .hot{color:var(--amber);font-weight:800}
+.tl .hotd{color:var(--amber)}
+.tl .task{color:var(--ink2)}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
+.decomp .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13px;line-height:1.45}
+.decomp .row .big{font-size:16px;font-weight:800;white-space:nowrap}
+.decomp .row.total{background:rgba(13,138,125,.1);border-color:rgba(13,138,125,.35)}
+.decomp .row.minus{background:var(--soft)}
+.decomp .row.cut{background:#fdf2f2;border-color:#f6d5d5}
+.srcbox{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0 24px;background:var(--soft)}
+.srcbox summary{padding:12px 0;font-size:14px}
+.srcbox ul{margin:0 0 8px}
+.imgcap{font-size:11.5px;color:var(--mut);margin-top:6px}
+@media screen{
+  .fig{background:var(--card);border-color:var(--line)}
+  .vcard{background:var(--card2,#11161b);border-color:var(--line)}
+  .vcard .badge{background:#1a2129;border-color:#29323c;color:var(--ink2)}
+  .vcard.ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .vcard.ok .vv{color:var(--brand)}
+  .vcard.bad{background:#1b1315;border-color:#3a2427}
+  .vcard.bad .vv{color:#e7b9b9}
+  .vcard.warnc{background:var(--amber-bg);border-color:var(--amber-line)}
+  .vcard.warnc .vv{color:var(--amber)}
+  .toc{background:var(--soft);border-color:var(--line)}
+  .toc.chips a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+  .toc.chips a:hover{border-color:var(--brand);color:var(--brand)}
+  .stepx{background:var(--card);border-color:var(--line)}
+  .ox{background:var(--card);border-color:var(--line)}
+  .decomp .row.cut{background:#1b1315;border-color:#3a2427}
+  .decomp .row.total{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+  .srcbox{background:var(--soft);border-color:var(--line)}
+}
+@media print{
+  .fig,.vcard,.stepx,.ox,.gauge{border-color:#cfd8e3!important}
+  .vcard,.stepx,.ox{background:#fff!important}
+}
+
+/* 32편(택배 청구서)에서만: 스텝·fig 안 상자·모바일 표·CTA 표 */
+.stepsx.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:760px){.stepsx.s5{grid-template-columns:1fr}}
+.fig .note,.fig .warn,.fig .tip{margin:0}
+.fig .stepsx + .note,.fig .stepsx + .tablewrap{margin-top:12px}
+.fig pre{margin:0}
+.fig h3{margin:0 0 10px;font-size:15.5px;line-height:1.45}
+.fig .tablewrap{margin:0}
+.fig .vgrid .vcard .vl{font-size:12px;color:var(--brand)}
+.fig .vgrid .vcard .vs{font-size:13px}
+.fig ol.flow{margin:0}
+.fig .rgrid{margin-bottom:0}
+.fig > p:last-child{margin-bottom:0}
+@media screen and (max-width:640px){
+  .tablewrap table.compact{font-size:11.2px;table-layout:fixed}
+  .tablewrap table.compact th,.tablewrap table.compact td{padding:5px 3px;word-break:break-all}
+  .tablewrap table.compact td.num,.tablewrap table.compact th.num{white-space:normal}
+  .cta .tablewrap table{font-size:10.8px}
+  .cta .tablewrap table th,.cta .tablewrap table td{padding:5px 4px}
+  .cta .tablewrap table td.num,.cta .tablewrap table th.num{white-space:normal}
+  .fig .stepsx{grid-template-columns:1fr}
+}
+article h2[id],article div#free{scroll-margin-top:70px}
 </style>
 <script type="application/ld+json">
 {
@@ -41,7 +172,7 @@
       "headline": "택배 청구서에서 먼저 볼 3가지 — 규격 구간·복수물품 할인·도서산간",
       "description": "공개 요금표 기준으로 택배 청구서의 규격 구간·복수물품 할인·도서산간 추가비를 대조하는 순서.",
       "datePublished": "2026-12-10",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-20",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "ko-KR",
       "author": {
@@ -67,7 +198,7 @@
           "name": "청구서에 규격 코드가 없으면 어떻게 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "주문별로 포장 후 세 변 합과 중량을 재서 구간을 다시 계산해야 합니다. 전 건을 다 할 필요는 없고, 경계값(80·100·120·160cm, 3·5·10·20kg)에 가까운 건부터 30건 정도 표본으로 대조하면 차이의 경향이 보입니다."
+            "text": "포장 후 세 변 합과 중량을 재서 구간을 다시 계산합니다. 경계값(80·100·120·160cm, 3·5·10·20kg)에 가까운 건부터 30건 정도 표본으로 대조하면 경향이 보입니다."
           }
         },
         {
@@ -75,7 +206,7 @@
           "name": "복수물품 할인은 어떤 기준인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "공개된 할인표에는 박스 수 기준으로 2~3박스 10%, 4~5박스 15%, 6박스 이상 20%로 안내된 사례가 있습니다. 계약 요율에는 다르게 적용될 수 있으므로, 내 계약서·요율표에 적힌 기준을 먼저 확인해야 합니다."
+            "text": "공개 할인표에는 2~3박스 10%, 4~5박스 15%, 6박스 이상 20% 사례가 있습니다. 계약 요율은 다를 수 있으니 내 계약서·요율표 기준을 먼저 확인하세요."
           }
         },
         {
@@ -83,7 +214,7 @@
           "name": "제주는 요금표 금액에 항공료를 또 더하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "대개 더하지 않습니다. 요금표에 제주권 행이 따로 있으면 그 금액을 씁니다. 항공료·도선료가 별도 항목으로 안내되는 서비스인지 먼저 확인하고, 같은 금액을 두 번 더하지 않도록 주의해야 합니다."
+            "text": "대개 더하지 않습니다. 제주권 행이 따로 있으면 그 금액을 쓰고, 항공료·도선료가 별도 항목인 서비스인지 먼저 확인하세요. 같은 금액을 두 번 더하지 말아야 합니다."
           }
         },
         {
@@ -91,7 +222,7 @@
           "name": "이 글의 금액으로 우리 원가를 계산해도 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "안 됩니다. 글의 금액은 공개된 표준요금이고, 실제 원가는 계약 단가입니다. 구조를 이해하고 청구서를 대조하는 기준으로만 쓰고, 원가 계산은 계약서·요율표로 하세요."
+            "text": "안 됩니다. 글의 금액은 공개 표준요금이고 실제 원가는 계약 단가입니다. 구조 이해와 청구서 대조에만 쓰고, 원가 계산은 계약서·요율표로 하세요."
           }
         },
         {
@@ -99,7 +230,7 @@
           "name": "청구서 금액이 맞는지 업체에 물어봐도 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "됩니다. 다만 “왜 이 금액인가”보다 “이 행의 구간 판정 근거와 할인 적용 여부를 알려 달라”고 구체적으로 묻는 편이 답을 받기 쉽습니다. 표본 30건의 결과를 표로 정리해 보내면 대화가 빨라집니다."
+            "text": "됩니다. “왜 이 금액인가”보다 “이 행의 구간 판정 근거와 할인 적용 여부”를 구체적으로 묻는 편이 답을 받기 쉽습니다. 표본 30건 결과를 표로 정리해 보내면 좋습니다."
           }
         }
       ]
@@ -156,15 +287,13 @@
     <div class="eyebrow" style="margin-top:12px">실전 가이드 · 물류·택배비</div>
     <h1>택배 청구서를 받으면<br>먼저 볼 세 줄</h1>
     <p class="lead">
-      청구서 금액이 “지난달보다 늘었다”는 느낌만으로는 아무것도 확인할 수 없습니다.
-      이 글은 청구서 한 장에서 <b>규격 구간 · 복수물품 할인 · 도서산간</b> 세 항목만 골라,
-      공개 요금표와 어떤 순서로 대조하는지 다룹니다.
+      청구서 금액이 “지난달보다 늘었다”는 느낌만으로는 확인할 수 없습니다.
+      <b>규격 구간 · 복수물품 할인 · 도서산간</b> 세 항목만 골라 공개 요금표와 대조하는 순서입니다.
       <b>절감액을 약속하는 글이 아니라, 받은 요율표대로 청구됐는지 확인하는 절차</b>입니다.
     </p>
     <div class="meta">
-      <span>✓ 공개 요금표 기준</span>
-      <span>✓ 계산 예시 2건</span>
-      <span>✓ 읽는 데 약 6분</span>
+      <span>✓ 공개 요금표 기준 · 계산 예시 2건</span>
+      <span>✓ 읽는 데 약 4분</span>
     </div>
   </div>
 </header>
@@ -174,251 +303,316 @@
 
     <div class="tip">
       <b>결론 3줄</b>
-      ① 규격은 <strong>세 변 합(가로+세로+높이)</strong>과 <strong>중량</strong> 중 <strong>비싼 구간</strong>으로 정해집니다. 중량만 보면 구간을 놓칩니다.<br>
-      ② 한 주문이 <strong>박스 2개 이상</strong>이면 복수물품 할인 대상입니다. 청구서에 이 할인이 빠지는 경우가 있습니다.<br>
-      ③ <strong>제주·도서산간</strong>은 요금표에 이미 들어 있는 경우가 많습니다. 같은 금액을 두 번 더하지 않도록 <strong>어느 표의 금액인지</strong> 먼저 확인합니다.
+      ① 규격은 <strong>세 변 합(가로+세로+높이)</strong>과 <strong>중량</strong> 중 <strong>비싼 구간</strong>으로 정해집니다. 중량만 보면 놓칩니다.<br>
+      ② 박스 2개 이상 주문은 <strong>복수물품 할인</strong> 대상입니다. 청구서에 이 할인이 빠질 때가 있습니다.<br>
+      ③ <strong>제주·도서산간</strong>은 요금표에 포함된 경우가 많습니다. 같은 금액을 두 번 더하지 않도록 <strong>어느 표의 금액인지</strong> 먼저 확인합니다.
     </div>
 
     <h2 id="toc" style="margin-top:26px">목차</h2>
-    <ul class="toc">
-      <li><a href="#structure">1. 청구서 한 장의 구조</a></li>
-      <li><a href="#size">2. ① 규격 구간 — 세 변 합과 중량 중 큰 값</a></li>
-      <li><a href="#multi">3. ② 복수물품 할인 — 박스가 2개 이상일 때</a></li>
-      <li><a href="#island">4. ③ 도서산간 — 제주·섬 추가비</a></li>
-      <li><a href="#sample">5. 표본 30건으로 대조하는 3단계</a></li>
-      <li><a href="#example">6. 계산 예시 2건</a></li>
-      <li><a href="#pattern">7. 청구서에서 자주 보이는 다섯 가지</a></li>
-      <li><a href="#check">8. 내 청구서 점검 체크리스트</a></li>
-      <li><a href="#free">9. 무료 도구</a></li>
-      <li><a href="#faq">10. 자주 묻는 질문</a></li>
+    <ul class="toc chips">
+      <li><a href="#structure">1 구조</a></li>
+      <li><a href="#size">2 규격 구간</a></li>
+      <li><a href="#multi">3 복수물품 할인</a></li>
+      <li><a href="#island">4 도서산간</a></li>
+      <li><a href="#sample">5 표본 30건</a></li>
+      <li><a href="#example">6 계산 예시 2건</a></li>
+      <li><a href="#pattern">7 자주 보이는 5가지</a></li>
+      <li><a href="#check">8 체크리스트</a></li>
+      <li><a href="#free">9 무료 도구</a></li>
+      <li><a href="#faq">10 FAQ</a></li>
       <li><a href="#source">출처</a></li>
     </ul>
 
     <h2 id="structure">1. 청구서 한 장의 구조</h2>
     <p>
-      택배 청구서는 대개 네 부분으로 나뉩니다. 문제는 <b>어느 부분이 계약 단가이고 어느 부분이 추가요금인지</b>가
-      청구서마다 다르게 표기된다는 점입니다. 그래서 금액을 보기 전에 항목 이름부터 확인해야 합니다.
+      청구서는 보통 네 부분으로 나뉩니다. 계약 단가와 추가요금의 표기가 청구서마다 다르니, 금액보다 항목 이름부터 확인하세요.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>구간</th><th>들어 있는 것</th><th>확인할 것</th></tr></thead>
-        <tbody>
-          <tr><td>기본운임</td><td>규격·권역으로 정해진 운임 × 건수</td><td>내 요율표의 구간 경계와 청구서의 구간 경계가 같은가</td></tr>
-          <tr><td>추가운임</td><td>도서산간(도선료·항공료), 하역·포장, 예약 배송 등</td><td>요금표에 이미 포함된 금액을 또 더하지 않았는가</td></tr>
-          <tr><td>할인</td><td>복수물품 할인, 물량 할인, 프로모션</td><td>박스 2개 이상 주문에 할인이 적용됐는가</td></tr>
-          <tr><td>반품·회수</td><td>반품 운임, 재배송 운임</td><td>부담 주체와 청구 금액이 맞는가</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 1</span> 청구서 한 장의 4구간</div>
+      <div class="tablewrap">
+        <table class="compact">
+          <colgroup><col style="width:18%"><col style="width:36%"><col style="width:46%"></colgroup>
+          <thead><tr><th>구간</th><th>들어 있는 것</th><th>확인할 것</th></tr></thead>
+          <tbody>
+            <tr><td><b>기본운임</b></td><td>규격·권역으로 정해진 운임 × 건수</td><td>내 요율표의 구간 경계와 청구서의 구간 경계가 같은가</td></tr>
+            <tr><td><b>추가운임</b></td><td>도서산간(도선료·항공료), 하역·포장, 예약 배송 등</td><td>요금표에 이미 포함된 금액을 또 더하지 않았는가</td></tr>
+            <tr><td><b>할인</b></td><td>복수물품 할인, 물량 할인, 프로모션</td><td>박스 2개 이상 주문에 할인이 적용됐는가</td></tr>
+            <tr><td><b>반품·회수</b></td><td>반품 운임, 재배송 운임</td><td>부담 주체와 청구 금액이 맞는가</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 2</span> 계약 단가는 공개되지 않습니다</div>
+      <div class="note">
+        <b>계약 단가는 공개되지 않습니다</b>
+        국내 택배의 계약 단가·표준 요율표는 공표된 것이 없습니다. 그래서 이 글의 금액은 <strong>공개된 표준요금</strong>이고, 내 원가와는 다릅니다.
+        이 글의 목적은 “비싸다”를 판정하는 것이 아니라 <strong>“받은 요율표대로 계산됐는가”</strong>를 확인하는 것입니다.
+      </div>
+    </div>
+
     <p>
-      여기서 <b>기본운임</b>만 보면 “단가가 올랐나?”라는 질문밖에 못 합니다. 실제로 금액이 흔들리는 곳은
-      <b>구간 판정</b>과 <b>할인 적용</b>입니다. 같은 계약 단가를 쓰고 있어도 이 두 가지에서 행마다 금액이 달라집니다.
+      기본운임만 보면 “단가가 올랐나?”라는 질문밖에 못 합니다. 금액이 흔들리는 곳은 구간 판정과 할인 적용입니다.
     </p>
-    <div class="note">
-      <b>계약 단가는 공개되지 않습니다</b>
-      국내 택배의 계약 단가·표준 요율표는 공표된 것이 없습니다. 그래서 이 글의 금액은 <strong>공개된 표준요금</strong>이고,
-      내 원가와는 다릅니다. 이 글의 목적은 “비싸다”를 판정하는 것이 아니라 <strong>“받은 요율표대로 계산됐는가”</strong>를 확인하는 것입니다.
-    </div>
 
     <h2 id="size">2. ① 규격 구간 — 세 변 합과 중량 중 큰 값</h2>
     <p>
-      국내 택배는 무게만으로 요금이 정해지지 않습니다. <b>가로+세로+높이(세 변 합)</b>와 <b>중량</b>을 각각 구간으로 나누고,
-      <b>둘 중 높은(비싼) 구간</b>을 적용합니다. 우체국은 “중량·크기 중 높은 단계를 기준으로 요금을 적용한다”고,
-      경동택배는 “부피·중량 중 큰 값”이라고 안내합니다.
+      무게만으로 요금이 정해지지 않습니다. <b>가로+세로+높이(세 변 합)</b>와 <b>중량</b>을 각각 구간으로 나누고, <b>둘 중 높은(비싼) 구간</b>을 적용합니다.
+      우체국은 “중량/크기 중 큰 값을 기준으로 다음 단계의 요금을 적용합니다”, 경동택배는 “부피운임과 무게운임 중 높은 운임이 적용됩니다”라고 안내합니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>택배사</th><th>규격 구간(세 변 합 · 중량)</th><th>제한</th><th>안내 문구</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>한진 일반택배</td>
-            <td>초소형 80cm·3kg / 소형 100cm·5kg / 중형 120cm·15kg / 대형 160cm·20kg</td>
-            <td>최장변 120cm, 20kg 이하</td>
-            <td>“세 변(가로+세로+높이)의 길이 합”</td>
-          </tr>
-          <tr>
-            <td>우체국 소포(방문접수)</td>
-            <td>5kg·80cm / 5~10kg·80~100cm / 10~20kg·100~120cm / 20~30kg·120~160cm</td>
-            <td>최대 30kg, 한 변 100cm 이내, 최소 세 변 합 35cm</td>
-            <td>“중량/크기 중 큰 값을 기준하여 요금 적용”</td>
-          </tr>
-          <tr>
-            <td>경동택배</td>
-            <td>표준운임표의 부피·중량 구간</td>
-            <td>요금표 참조</td>
-            <td>“부피·중량 중 큰 값”</td>
-          </tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 3</span> 택배사별 규격 구간 — 세 변 합·중량·제한·안내 문구</div>
+      <div class="tablewrap">
+        <table class="compact">
+          <colgroup><col style="width:18%"><col style="width:34%"><col style="width:22%"><col style="width:26%"></colgroup>
+          <thead><tr><th>택배사</th><th>규격 구간(세 변 합 · 중량)</th><th>제한</th><th>안내 문구</th></tr></thead>
+          <tbody>
+            <tr><td><b>한진 일반택배</b></td><td>초소형 80cm·3kg / 소형 100cm·5kg / 중형 120cm·15kg / 대형 160cm·20kg</td><td>최장변 120cm, 20kg 이하</td><td>“세 변(가로+세로+높이)의 길이 합”</td></tr>
+            <tr><td><b>우체국 소포(방문접수)</b></td><td>5kg·80cm / 5~10kg·80~100cm / 10~20kg·100~120cm / 20~30kg·120~160cm</td><td>최대 30kg, 한 변 100cm 이내, 최소 세 변 합 35cm</td><td>“중량/크기 중 큰 값을 기준으로 다음 단계의 요금을 적용합니다”</td></tr>
+            <tr><td><b>경동택배</b></td><td>표준운임표의 부피·중량 구간</td><td>요금표 참조</td><td>“부피운임과 무게운임 중 높은 운임이 적용됩니다”</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">한진 일반택배 공개 요금표는 소형·중형 운임이 같은 금액 칸입니다. 금액이 갈리는 경계는 초소형(80cm·3kg)과 대형(160cm·20kg)입니다.</p>
     </div>
-    <p>
-      청구서에서 확인할 것은 세 가지입니다.
-    </p>
-    <ol class="flow">
-      <li><b>구간 경계가 내 요율표와 같은가</b> — 계약에 따라 100cm·5kg 같은 경계가 다를 수 있습니다.</li>
-      <li><b>청구서에 규격(구간 코드)이 찍혀 오는가</b> — 없다면 표본으로 직접 재서 계산해야 합니다.</li>
-      <li><b>경계값에 걸친 건이 상위로 잡히지 않았는가</b> — 세 변 합 118cm, 121cm처럼 경계에 붙은 건이 먼저 확인 대상입니다.</li>
-    </ol>
-    <div class="warn">
-      <b>포장을 끝낸 뒤에 재야 합니다</b>
-      완충재를 더 넣거나 박스를 한 겹 더 씌우면 구간이 한 단계 올라갑니다.
-      상품 페이지에 적어 둔 상자 크기로 계산하면 실제 접수 규격과 달라집니다.
-      <strong>같은 저울로, 포장 완료 상태에서</strong> 재는 것이 유일한 기준입니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 4</span> 청구서에서 확인할 세 가지</div>
+      <div class="stepsx s3">
+        <div class="stepx"><b><span class="no">1</span>구간 경계가 내 요율표와 같은가</b>계약에 따라 100cm·5kg 같은 경계가 다를 수 있습니다.</div>
+        <div class="stepx"><b><span class="no">2</span>청구서에 규격(구간 코드)이 찍혀 오는가</b>없다면 표본으로 직접 재서 계산해야 합니다.</div>
+        <div class="stepx"><b><span class="no">3</span>경계값에 걸친 건이 상위로 잡히지 않았는가</b>세 변 합 118cm, 121cm처럼 경계에 붙은 건이 먼저 확인 대상입니다.</div>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 5</span> 포장을 끝낸 뒤에 재야 합니다</div>
+      <div class="warn">
+        <b>포장을 끝낸 뒤에 재야 합니다</b>
+        완충재를 더 넣거나 박스를 한 겹 더 씌우면 구간이 한 단계 올라갑니다.
+        상품 페이지에 적어 둔 상자 크기로 계산하면 실제 접수 규격과 달라집니다.
+        <strong>같은 저울로, 포장 완료 상태에서</strong> 재는 것이 유일한 기준입니다.
+      </div>
     </div>
 
     <h2 id="multi">3. ② 복수물품 할인 — 박스가 2개 이상일 때</h2>
     <p>
-      한 주문이 여러 박스로 나가는 경우, 박스 수에 따라 운임 할인이 붙는 요율 체계가 있습니다.
-      공개된 할인표에는 <b>2~3박스 10%, 4~5박스 15%, 6박스 이상 20%</b>로 안내된 사례가 있습니다.
-      문제는 이 할인이 <b>자동으로 붙지 않는 경우</b>입니다.
+      여러 박스로 나가는 주문에는 박스 수에 따라 운임 할인이 붙는 요율 체계가 있습니다(2~3박스 10%, 4~5박스 15%, 6박스 이상 20% 사례).
+      문제는 이 할인이 자동으로 붙지 않는 경우입니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>상황</th><th>할인이 빠지기 쉬운 이유</th><th>확인 방법</th></tr></thead>
-        <tbody>
-          <tr><td>같은 주문을 2회에 나눠 접수</td><td>시스템에서 다른 주문으로 보임</td><td>주문번호로 묶어 박스 수를 다시 셈</td></tr>
-          <tr><td>합포장이 아닌 개별 포장</td><td>박스 수 기준이 적용되지 않음</td><td>요율표의 ‘복수물품’ 정의 확인</td></tr>
-          <tr><td>할인 항목이 청구서에 없음</td><td>할인란 자체가 비어 있음</td><td>총액이 기본운임 합과 같은지 비교</td></tr>
-          <tr><td>계약에 할인 조항이 없음</td><td>요율표에 없는 할인은 적용되지 않음</td><td>계약서·요율표에서 조항 확인</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 6</span> 복수물품 할인이 빠지기 쉬운 네 가지 상황</div>
+      <div class="tablewrap">
+        <table class="compact">
+          <colgroup><col style="width:32%"><col style="width:30%"><col style="width:38%"></colgroup>
+          <thead><tr><th>상황</th><th>할인이 빠지기 쉬운 이유</th><th>확인 방법</th></tr></thead>
+          <tbody>
+            <tr><td><b>같은 주문을 2회에 나눠 접수</b></td><td>시스템에서 다른 주문으로 보임</td><td>주문번호로 묶어 박스 수를 다시 셈</td></tr>
+            <tr><td><b>합포장이 아닌 개별 포장</b></td><td>박스 수 기준이 적용되지 않음</td><td>요율표의 ‘복수물품’ 정의 확인</td></tr>
+            <tr><td><b>할인 항목이 청구서에 없음</b></td><td>할인란 자체가 비어 있음</td><td>총액이 기본운임 합과 같은지 비교</td></tr>
+            <tr><td><b>계약에 할인 조항이 없음</b></td><td>요율표에 없는 할인은 적용되지 않음</td><td>계약서·요율표에서 조항 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
+
     <p>
-      확인은 간단합니다. <b>기본운임 합계 × 10%</b>를 계산해 보고, 청구서의 할인란에 그 금액이 있는지 봅니다.
-      없으면 왜 없는지를 요율표의 정의로 확인합니다. 할인 조항이 없는 계약이라면, 이 항목은 “빠진 것”이 아니라 “없는 것”입니다.
+      기본운임 합계 × 10%가 청구서 할인란에 있는지 봅니다. 없으면 요율표 정의로 확인합니다.
+      할인 조항이 없는 계약이면 “빠진 것”이 아니라 “없는 것”입니다.
     </p>
-    <div class="tip">
-      <b>박스 수를 셀 때 기준</b>
-      고객이 받은 택배 개수가 아니라, <strong>운송장이 몇 장 발행됐는지</strong>로 셉니다.
-      한 주문에 운송장 두 장이면 박스 두 개이고, 합포장으로 한 장이면 한 개입니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 7</span> 박스 수를 셀 때 기준</div>
+      <div class="tip">
+        <b>박스 수를 셀 때 기준</b>
+        고객이 받은 택배 개수가 아니라, <strong>운송장이 몇 장 발행됐는지</strong>로 셉니다.
+        한 주문에 운송장 두 장이면 박스 두 개이고, 합포장으로 한 장이면 한 개입니다.
+      </div>
     </div>
 
     <h2 id="island">4. ③ 도서산간 — 제주·섬 추가비</h2>
     <p>
-      제주와 섬 지역은 권역이 달라 기본요금이 올라가고, 서비스에 따라 항공료·도선료가 별도 항목으로 붙습니다.
-      여기서 가장 흔한 실수는 <b>같은 돈을 두 번 더하는 것</b>입니다.
+      제주와 섬 지역은 권역이 달라 기본요금이 올라가고, 서비스에 따라 항공료·도선료가 별도로 붙습니다.
+      가장 흔한 실수는 <b>같은 돈을 두 번 더하는 것</b>입니다.
     </p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>항목</th><th>뜻</th><th>안내된 금액(공개 요금안내)</th><th>붙는 경우</th></tr></thead>
-        <tbody>
-          <tr><td><b>제주권 요금</b></td><td>제주로 가는 기본운임 행</td><td>한진 일반택배 기준 8,000~10,000원(규격별)</td><td>요금표의 제주권 행을 그대로 적용</td></tr>
-          <tr><td><b>항공료</b></td><td>항공편으로 넘어가는 구간 비용</td><td>3,000원</td><td>추가요금이 별도 표기된 서비스</td></tr>
-          <tr><td><b>도선료</b></td><td>섬 지역 선편 운임</td><td>박스당 5,000원</td><td>도서지역으로 보낼 때</td></tr>
-          <tr><td>포장비·하역료</td><td>요청에 의한 실비</td><td>실비 정산</td><td>포장을 맡기거나 하역이 필요할 때</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 8</span> 도서산간 추가비 — 항목·뜻·안내된 금액·붙는 경우</div>
+      <div class="tablewrap">
+        <table class="compact">
+          <colgroup><col style="width:20%"><col style="width:26%"><col style="width:28%"><col style="width:26%"></colgroup>
+          <thead><tr><th>항목</th><th>뜻</th><th>안내된 금액(공개 요금안내)</th><th>붙는 경우</th></tr></thead>
+          <tbody>
+            <tr><td><b>제주권 요금</b></td><td>제주로 가는 기본운임 행</td><td>한진 일반택배 기준 8,000~10,000원(규격별)</td><td>요금표의 제주권 행을 그대로 적용</td></tr>
+            <tr><td><b>항공료</b></td><td>항공편으로 넘어가는 구간 비용</td><td>3,000원</td><td>추가요금이 별도 표기된 서비스</td></tr>
+            <tr><td><b>도선료</b></td><td>섬 지역 선편 운임</td><td>박스당 5,000원</td><td>도서지역으로 보낼 때</td></tr>
+            <tr><td>포장비·하역료</td><td>요청에 의한 실비</td><td>실비 정산</td><td>포장을 맡기거나 하역이 필요할 때</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
+
     <p>
-      택배사마다 표기 방식이 다릅니다. 어떤 곳은 요금표에 <b>“제주권역(항공료 포함)”</b>이라고 적고,
-      어떤 곳은 기본요금과 추가요금을 나눠 안내합니다. 그래서 청구서를 볼 때는
-      <b>금액이 어느 표에서 나왔는지</b>를 먼저 확인해야 합니다.
+      택배사마다 표기가 다릅니다. “제주권역(항공료 포함)”으로 적기도 하고, 기본요금과 추가요금을 나눠 안내하기도 합니다.
+      금액이 어느 표에서 나왔는지 먼저 확인하세요.
     </p>
-    <div class="warn">
-      <b>“제주권 9,000원 + 항공료 3,000원”이 항상 맞는 것은 아닙니다</b>
-      요금표에 제주권 행이 따로 있으면 그 금액을 쓰고, 항공료는 <strong>추가요금이 별도로 안내된 서비스</strong>에서만 더합니다.
-      표와 안내를 겹쳐 더하면 실제 접수 금액보다 크게 계산되어, 있지도 않은 차액을 찾게 됩니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 9</span> “제주권 9,000원 + 항공료 3,000원”이 항상 맞는 것은 아닙니다</div>
+      <div class="warn">
+        <b>“제주권 9,000원 + 항공료 3,000원”이 항상 맞는 것은 아닙니다</b>
+        요금표에 제주권 행이 따로 있으면 그 금액을 쓰고, 항공료는 <strong>추가요금이 별도로 안내된 서비스</strong>에서만 더합니다.
+        표와 안내를 겹쳐 더하면 실제 접수 금액보다 크게 계산되어, 있지도 않은 차액을 찾게 됩니다.
+      </div>
     </div>
-    <p>
-      반대로 <b>고객에게 받은 배송비</b>와 <b>실제 청구된 추가비</b>는 따로 봐야 합니다.
-      판매자가 설정한 제주 추가배송비가 실제 발생한 항공료·도선료보다 낮으면, 그 차액은 매 주문마다 판매자가 부담합니다.
-      이건 청구서 오류가 아니라 <b>배송비 설정</b>의 문제이므로, 확인하는 항목이 다릅니다.
-    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 10</span> 청구서 오류가 아니라 배송비 설정의 문제</div>
+      <div class="vgrid v2">
+        <div class="vcard bad">
+          <div class="vl">✗ 청구서 오류가 아닙니다</div>
+          <div class="vs">판매자가 설정한 제주 추가배송비가 실제 발생한 항공료·도선료보다 낮으면, 그 차액은 매 주문마다 판매자가 부담합니다.</div>
+        </div>
+        <div class="vcard ok">
+          <div class="vl">✓ 따로 볼 것</div>
+          <div class="vs">고객에게 받은 배송비와 실제 청구된 추가비 — 배송비 설정의 문제이므로 확인하는 항목이 다릅니다.</div>
+        </div>
+      </div>
+    </div>
 
     <h2 id="sample">5. 표본 30건으로 대조하는 3단계</h2>
     <p>
-      청구서 전체를 행마다 검산하는 것은 현실적으로 어렵습니다. 대신 <b>표본</b>으로 경향을 먼저 봅니다.
-    </p>
-    <ol class="flow">
-      <li><b>표본을 뽑습니다(30건).</b> 무작위 20건 + 경계값에 붙은 건 5건 + 제주·도서 5건. 경계와 지역을 일부러 섞는 것이 핵심입니다.</li>
-      <li><b>세 항목만 다시 계산합니다.</b> 규격(세 변 합·중량) → 권역(동일·타·제주) → 추가요금·할인. 다른 항목은 이번에는 보지 않습니다.</li>
-      <li><b>차이를 유형으로 적습니다.</b> “규격 상위 적용 4건”, “복수물품 할인 없음 6건”, “제주 추가비 이중 1건”처럼 <b>건수와 유형</b>으로 정리합니다.</li>
-    </ol>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>표본 결과 예시(가상)</th><th>건수</th><th>다음에 할 일</th></tr></thead>
-        <tbody>
-          <tr><td>규격이 요율표보다 한 단계 위로 적용</td><td>4 / 30</td><td>포장 규격을 줄일 수 있는 상품인지 확인</td></tr>
-          <tr><td>박스 2개 이상인데 할인 없음</td><td>6 / 30</td><td>요율표의 복수물품 조항 확인 → 문의</td></tr>
-          <tr><td>제주 추가비가 두 번 더해짐</td><td>1 / 30</td><td>해당 행만 정정 요청(전체 재계산 아님)</td></tr>
-          <tr><td>차이 없음</td><td>19 / 30</td><td>—</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">
-      위 숫자는 설명을 위한 가상 값입니다. 표본 결과는 “청구서가 틀렸다”는 증명이 아니라,
-      <b>어디를 더 볼지 정하는 지도</b>입니다.
+      청구서 전체를 행마다 검산하기는 어렵습니다. 표본으로 경향을 먼저 봅니다.
     </p>
 
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 11</span> 표본 30건으로 대조하는 3단계</div>
+      <div class="stepsx s3">
+        <div class="stepx"><b><span class="no">1</span>표본을 뽑습니다(30건)</b>무작위 20건 + 경계값에 붙은 건 5건 + 제주·도서 5건. 경계와 지역을 일부러 섞는 것이 핵심입니다.</div>
+        <div class="stepx"><b><span class="no">2</span>세 항목만 다시 계산합니다</b>규격(세 변 합·중량) → 권역(동일·타·제주) → 추가요금·할인. 다른 항목은 이번에는 보지 않습니다.</div>
+        <div class="stepx"><b><span class="no">3</span>차이를 유형으로 적습니다</b>“규격 상위 적용 4건”, “복수물품 할인 없음 6건”, “제주 추가비 이중 1건”처럼 건수와 유형으로 정리합니다.</div>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 12</span> 표본 결과 예시(가상)</div>
+      <div class="tablewrap">
+        <table class="compact">
+          <colgroup><col style="width:46%"><col style="width:16%"><col style="width:38%"></colgroup>
+          <thead><tr><th>표본 결과 예시(가상)</th><th>건수</th><th>다음에 할 일</th></tr></thead>
+          <tbody>
+            <tr><td>규격이 요율표보다 한 단계 위로 적용</td><td>4 / 30</td><td>포장 규격을 줄일 수 있는 상품인지 확인</td></tr>
+            <tr><td>박스 2개 이상인데 할인 없음</td><td>6 / 30</td><td>요율표의 복수물품 조항 확인 → 문의</td></tr>
+            <tr><td>제주 추가비가 두 번 더해짐</td><td>1 / 30</td><td>해당 행만 정정 요청(전체 재계산 아님)</td></tr>
+            <tr><td>차이 없음</td><td>19 / 30</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">위 숫자는 설명을 위한 가상 값입니다. 표본 결과는 “청구서가 틀렸다”는 증명이 아니라 <b>어디를 더 볼지 정하는 지도</b>입니다.</p>
+    </div>
+
     <h2 id="example">6. 계산 예시 2건</h2>
-    <p>아래는 한진 일반택배 <b>표준요금표</b>를 기준으로 구조를 보여 주는 예시입니다. 실제 접수 금액은 계약 조건에 따라 다릅니다.</p>
-    <h3>예시 A — 세 변 합 118cm · 4kg, 서울 → 부산</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>판정</th><th>계산</th><th>결과</th></tr></thead>
-        <tbody>
-          <tr><td>크기 구간</td><td>118cm → 120cm 이하</td><td>중형</td></tr>
-          <tr><td>중량 구간</td><td>4kg → 5kg 이하</td><td>소형</td></tr>
-          <tr><td><b>적용</b></td><td>둘 중 높은 구간</td><td><b>중형 · 타권역 7,000원</b></td></tr>
-          <tr><td>중량만 봤다면</td><td>소형 · 6,000원</td><td>1,000원 차이</td></tr>
-        </tbody>
-      </table>
+    <p>
+      아래는 한진 일반택배 <b>표준요금표</b>를 기준으로 구조를 보여 주는 예시입니다. 실제 접수 금액은 계약 조건에 따라 다릅니다.
+    </p>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 13</span> 예시 A — 세 변 합 82cm · 2.5kg, 서울 → 부산</div>
+      <h3>예시 A — 세 변 합 82cm · 2.5kg, 서울 → 부산</h3>
+      <div class="tablewrap">
+        <table class="compact">
+          <colgroup><col style="width:26%"><col style="width:40%"><col style="width:34%"></colgroup>
+          <thead><tr><th>판정</th><th>계산</th><th>결과</th></tr></thead>
+          <tbody>
+            <tr><td>크기 구간</td><td>82cm → 100cm 이하</td><td>소형</td></tr>
+            <tr><td>중량 구간</td><td>2.5kg → 3kg 이하</td><td>초소형</td></tr>
+            <tr><td><b>적용</b></td><td>둘 중 높은 구간</td><td><b>소형 · 타권역 7,000원</b></td></tr>
+            <tr><td>중량만 봤다면</td><td>초소형 · 6,000원</td><td>1,000원 차이</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <h3>예시 B — 같은 상자, 서울 → 제주</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>판정</th><th>계산</th><th>결과</th></tr></thead>
-        <tbody>
-          <tr><td>규격</td><td>중형</td><td>중형</td></tr>
-          <tr><td>권역</td><td>제주권 행</td><td>9,000원</td></tr>
-          <tr><td>추가</td><td>별도 항공료 안내가 있는 서비스인지 확인</td><td>없으면 추가 없음</td></tr>
-        </tbody>
-      </table>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 14</span> 예시 B — 같은 상자, 서울 → 제주</div>
+      <h3>예시 B — 같은 상자, 서울 → 제주</h3>
+      <div class="tablewrap">
+        <table class="compact">
+          <colgroup><col style="width:26%"><col style="width:44%"><col style="width:30%"></colgroup>
+          <thead><tr><th>판정</th><th>계산</th><th>결과</th></tr></thead>
+          <tbody>
+            <tr><td>규격</td><td>소형</td><td>소형</td></tr>
+            <tr><td>권역</td><td>제주권 행</td><td>9,000원</td></tr>
+            <tr><td>추가</td><td>별도 항공료 안내가 있는 서비스인지 확인</td><td>없으면 추가 없음</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="tip">
-      <b>한 줄로 정리하면</b>
-      <code>청구액 = max(크기 구간, 중량 구간) 운임 + 권역 차액 + 별도 추가요금(해당 시) − 할인</code><br>
-      이 순서를 시트에 그대로 넣어 두면, 청구서를 받을 때마다 같은 기준으로 대조할 수 있습니다.
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 15</span> 한 줄로 정리하면</div>
+      <div class="tip">
+        <b>한 줄로 정리하면</b>
+        <code>청구액 = max(크기 구간, 중량 구간) 운임 + 권역 차액 + 별도 추가요금(해당 시) − 할인</code><br>
+        이 순서를 시트에 그대로 넣어 두면, 청구서를 받을 때마다 같은 기준으로 대조할 수 있습니다.
+      </div>
     </div>
 
     <h2 id="pattern">7. 청구서에서 자주 보이는 다섯 가지</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>보이는 모습</th><th>실제로 일어난 일</th><th>확인 방법</th></tr></thead>
-        <tbody>
-          <tr><td>같은 상품인데 행마다 금액이 다름</td><td>포장 크기·중량이 달라 구간이 갈림</td><td>그 주문의 포장 상태와 세 변 합 확인</td></tr>
-          <tr><td>월 중순부터 단가가 올라감</td><td>요율 개정 또는 구간 재적용</td><td>개정 안내문·요율표 날짜 확인</td></tr>
-          <tr><td>제주 주문만 유독 비쌈</td><td>제주권 + 추가요금 + 회수 실패</td><td>요금표 행과 추가요금 항목을 따로 확인</td></tr>
-          <tr><td>할인란이 비어 있음</td><td>복수물품 할인 미적용</td><td>운송장 수와 요율표 조항 확인</td></tr>
-          <tr><td>건수는 맞는데 총액이 다름</td><td>반품·회수 운임이 섞여 있음</td><td>반품 행을 분리해 합계 재계산</td></tr>
-        </tbody>
-      </table>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 16</span> 청구서에서 자주 보이는 다섯 가지 — 보이는 모습·실제로 일어난 일·확인 방법</div>
+      <div class="tablewrap">
+        <table class="compact">
+          <colgroup><col style="width:31%"><col style="width:34%"><col style="width:35%"></colgroup>
+          <thead><tr><th>보이는 모습</th><th>실제로 일어난 일</th><th>확인 방법</th></tr></thead>
+          <tbody>
+            <tr><td><b>같은 상품인데 행마다 금액이 다름</b></td><td>포장 크기·중량이 달라 구간이 갈림</td><td>그 주문의 포장 상태와 세 변 합 확인</td></tr>
+            <tr><td><b>월 중순부터 단가가 올라감</b></td><td>요율 개정 또는 구간 재적용</td><td>개정 안내문·요율표 날짜 확인</td></tr>
+            <tr><td><b>제주 주문만 유독 비쌈</b></td><td>제주권 + 추가요금 + 회수 실패</td><td>요금표 행과 추가요금 항목을 따로 확인</td></tr>
+            <tr><td><b>할인란이 비어 있음</b></td><td>복수물품 할인 미적용</td><td>운송장 수와 요율표 조항 확인</td></tr>
+            <tr><td><b>건수는 맞는데 총액이 다름</b></td><td>반품·회수 운임이 섞여 있음</td><td>반품 행을 분리해 합계 재계산</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
     <p>
-      다섯 가지 중 <b>“단가가 올랐다”</b>는 판단은 대개 틀립니다. 요율이 그대로여도 구간·할인·추가요금에서 금액이 달라지기 때문입니다.
-      반대로 요율이 실제로 바뀐 경우에는 <b>개정 안내문에 날짜와 적용 범위</b>가 적혀 있습니다.
+      “단가가 올랐다”는 판단은 대개 틀립니다. 요율이 그대로여도 구간·할인·추가요금에서 금액이 달라집니다.
+      요율이 바뀌었다면 개정 안내문에 날짜와 적용 범위가 적혀 있습니다.
     </p>
 
     <h2 id="check">8. 내 청구서 점검 체크리스트</h2>
-    <ol class="flow">
-      <li><b>요율표와 청구서의 구간 경계가 같은가</b> — 80·100·120·160cm, 3·5·10·20kg.</li>
-      <li><b>규격 코드가 청구서에 찍혀 오는가</b> — 없으면 표본 30건으로 직접 계산.</li>
-      <li><b>경계값에 붙은 건을 따로 봤는가</b> — 118·119cm, 4.8kg 같은 건.</li>
-      <li><b>박스 2개 이상 주문에 할인이 적용됐는가</b> — 운송장 수 기준으로 확인.</li>
-      <li><b>제주·도서산간 추가비가 두 번 더해지지 않았는가</b> — 요금표 행과 추가요금 항목 분리.</li>
-      <li><b>고객에게 받은 배송비와 실제 청구액을 비교했는가</b> — 차액은 설정 문제인지 청구 문제인지 구분.</li>
-    </ol>
-    <div class="note">
-      <b>점검은 한 달에 한 번이면 충분합니다</b>
-      매일 청구서를 들여다보면 시간이 더 듭니다. 월 1회, 표본 30건으로 위 여섯 줄만 확인해도
-      “이번 달이 왜 늘었나”에 답할 수 있습니다.
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 17</span> 내 청구서 점검 체크리스트</div>
+      <div class="stepsx s3">
+        <div class="stepx"><b><span class="no">1</span>요율표와 청구서의 구간 경계가 같은가</b>80·100·120·160cm, 3·5·10·20kg</div>
+        <div class="stepx"><b><span class="no">2</span>규격 코드가 청구서에 찍혀 오는가</b>없으면 표본 30건으로 직접 계산</div>
+        <div class="stepx"><b><span class="no">3</span>경계값에 붙은 건을 따로 봤는가</b>118·119cm, 4.8kg 같은 건</div>
+        <div class="stepx"><b><span class="no">4</span>박스 2개 이상 주문에 할인이 적용됐는가</b>운송장 수 기준으로 확인</div>
+        <div class="stepx"><b><span class="no">5</span>제주·도서산간 추가비가 두 번 더해지지 않았는가</b>요금표 행과 추가요금 항목 분리</div>
+        <div class="stepx"><b><span class="no">6</span>고객에게 받은 배송비와 실제 청구액을 비교했는가</b>차액은 설정 문제인지 청구 문제인지 구분</div>
+      </div>
     </div>
 
-    <div class="tip">
-      <b>청구서 다음은 정산서입니다</b>
-      청구서는 <strong>내 요율표</strong>와 맞추는 일이고, 정산서는 <strong>플랫폼이 계산한 금액</strong>과 맞추는 일입니다.
-      같은 방식으로 표본만 떼어 보려면 주문·정산 파일의 <strong>앞 10줄</strong>이면 충분합니다 —
-      <a href="/#free10" data-goatcounter-click="guide-parcel-invoice/free10-mid" data-goatcounter-title="앞 10줄 무료 대조">무료로 대조 받기 →</a>
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 18</span> 점검은 한 달에 한 번이면 충분합니다</div>
+      <div class="note">
+        <b>점검은 한 달에 한 번이면 충분합니다</b>
+        매일 청구서를 들여다보면 시간이 더 듭니다. 월 1회, 표본 30건으로 위 여섯 줄만 확인해도 “이번 달이 왜 늘었나”에 답할 수 있습니다.
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fh"><span class="fn">시각자료 19</span> 청구서 다음은 정산서입니다</div>
+      <div class="tip">
+        <b>청구서 다음은 정산서입니다</b>
+        청구서는 <strong>내 요율표</strong>와 맞추는 일이고, 정산서는 <strong>플랫폼이 계산한 금액</strong>과 맞추는 일입니다.
+        같은 방식으로 표본만 떼어 보려면 주문·정산 파일의 <strong>앞 10줄</strong>이면 충분합니다 —
+        <a href="/#free10" data-goatcounter-click="guide-parcel-invoice/free10-mid" data-goatcounter-title="앞 10줄 무료 대조">무료로 대조 받기 →</a>
+      </div>
     </div>
 
     <h2 id="free">무료 도구</h2>
@@ -442,36 +636,91 @@
     <h2 id="faq">10. 자주 묻는 질문</h2>
     <details>
       <summary>청구서에 규격 코드가 없으면 어떻게 하나요?</summary>
-      <p>주문별로 포장 후 세 변 합과 중량을 재서 구간을 다시 계산해야 합니다. 전 건을 다 할 필요는 없고, 경계값(80·100·120·160cm, 3·5·10·20kg)에 가까운 건부터 30건 정도 표본으로 대조하면 차이의 경향이 보입니다.</p>
+      <p>포장 후 세 변 합과 중량을 재서 구간을 다시 계산합니다. 경계값(80·100·120·160cm, 3·5·10·20kg)에 가까운 건부터 30건 정도 표본으로 대조하면 경향이 보입니다.</p>
     </details>
     <details>
       <summary>복수물품 할인은 어떤 기준인가요?</summary>
-      <p>공개된 할인표에는 박스 수 기준으로 2~3박스 10%, 4~5박스 15%, 6박스 이상 20%로 안내된 사례가 있습니다. 계약 요율에는 다르게 적용될 수 있으므로, 내 계약서·요율표에 적힌 기준을 먼저 확인해야 합니다.</p>
+      <p>공개 할인표에는 2~3박스 10%, 4~5박스 15%, 6박스 이상 20% 사례가 있습니다. 계약 요율은 다를 수 있으니 내 계약서·요율표 기준을 먼저 확인하세요.</p>
     </details>
     <details>
       <summary>제주는 요금표 금액에 항공료를 또 더하나요?</summary>
-      <p>대개 더하지 않습니다. 요금표에 제주권 행이 따로 있으면 그 금액을 씁니다. 항공료·도선료가 별도 항목으로 안내되는 서비스인지 먼저 확인하고, 같은 금액을 두 번 더하지 않도록 주의해야 합니다.</p>
+      <p>대개 더하지 않습니다. 제주권 행이 따로 있으면 그 금액을 쓰고, 항공료·도선료가 별도 항목인 서비스인지 먼저 확인하세요. 같은 금액을 두 번 더하지 말아야 합니다.</p>
     </details>
     <details>
       <summary>이 글의 금액으로 우리 원가를 계산해도 되나요?</summary>
-      <p>안 됩니다. 글의 금액은 공개된 표준요금이고, 실제 원가는 계약 단가입니다. 구조를 이해하고 청구서를 대조하는 기준으로만 쓰고, 원가 계산은 계약서·요율표로 하세요.</p>
+      <p>안 됩니다. 글의 금액은 공개 표준요금이고 실제 원가는 계약 단가입니다. 구조 이해와 청구서 대조에만 쓰고, 원가 계산은 계약서·요율표로 하세요.</p>
     </details>
     <details>
       <summary>청구서 금액이 맞는지 업체에 물어봐도 되나요?</summary>
-      <p>됩니다. 다만 “왜 이 금액인가”보다 <b>“이 행의 구간 판정 근거와 할인 적용 여부를 알려 달라”</b>고 구체적으로 묻는 편이 답을 받기 쉽습니다. 표본 30건의 결과를 표로 정리해 보내면 대화가 빨라집니다.</p>
+      <p>됩니다. “왜 이 금액인가”보다 “이 행의 구간 판정 근거와 할인 적용 여부”를 구체적으로 묻는 편이 답을 받기 쉽습니다. 표본 30건 결과를 표로 정리해 보내면 좋습니다.</p>
     </details>
 
+    <div class="cta">
+      <div class="eyebrow">무료 대조 · 오픈 특가 · 파일 상품</div>
+      <h3>택배비·정산 누수를 파일로 대조한다면</h3>
+      <p>
+        택배비·물류 진단 상품은 운영하지 않습니다. 대신 쿠팡·스마트스토어 정산서·주문 내역 <b>앞 10줄</b>만 보내주시면
+        안 맞는 줄과 차액을 결과표 1쪽으로 보내 드립니다(무료·1인 1회·영업일 하루).
+        청구서에서 잡은 구간·할인 차액과 함께 정산서에서 빠진 금액도 확인해 보시려면 아래 상품을 참고하세요.
+      </p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>상품</th><th class="num">가격</th><th>무엇을 받나</th><th>결제</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>정산 대조 시트</b> <span class="tag">단품</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 9,900원 · 선착순 5명</small></td>
+              <td>엑셀 1개(주문 60건·정산 80줄 대조) + 1쪽 사용설명. 매크로·설치 없음</td>
+              <td><a href="https://ctee.kr/item/store/125387" target="_blank" rel="noopener" data-goatcounter-click="guide-parcel-invoice/mini-ctee" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/iZoRGdg" target="_blank" rel="noopener" data-goatcounter-click="guide-parcel-invoice/mini-littly" data-goatcounter-title="정산 대조 시트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>마진·정산 완성본 키트</b> <span class="tag">엑셀 2종 + PDF</span></td>
+              <td class="num">오픈 특가 5,000원<br><small>정가 19,000원 · 선착순 5명</small></td>
+              <td>완성 엑셀 2종(주문·정산 대조 7시트·수식 500행 / 마진·ROAS 7시트·상품 80개) + 세팅 가이드 PDF 5쪽 + 체크리스트 12항목</td>
+              <td><a href="https://ctee.kr/item/store/125391" target="_blank" rel="noopener" data-goatcounter-click="guide-parcel-invoice/kit-ctee" data-goatcounter-title="마진·정산 완성본 키트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice/sale/jdN8zW6" target="_blank" rel="noopener" data-goatcounter-click="guide-parcel-invoice/kit-littly" data-goatcounter-title="마진·정산 완성본 키트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a></td>
+            </tr>
+            <tr>
+              <td><b>주문·정산 자동 취합</b> <span class="tag g">세팅</span></td>
+              <td class="num">49,000원</td>
+              <td>채널 2곳 주문 파일과 정산서 1개를 한 표로 취합·대조, 차액·누락만 추출. 결과 엑셀 7시트 + 리포트 1장. 결제 확인 후 3영업일 · 범위 안 수정 1회</td>
+              <td><a href="https://kmong.com/gig/905853" target="_blank" rel="noopener" data-goatcounter-click="guide-parcel-invoice/kmong-905853-row" data-goatcounter-title="크몽 — 주문·정산 자동 취합 49,000원">크몽</a></td>
+            </tr>
+            <tr>
+              <td><b>쿠팡 정산 대조</b> <span class="tag g">세팅</span></td>
+              <td class="num">49,000원</td>
+              <td>쿠팡 정산서 한 곳만 보고 미정산·차액·수수료 과다를 뽑음. 결제 확인 후 영업일 2일 · 범위 안 수정 1회</td>
+              <td><a href="https://kmong.com/gig/908254" target="_blank" rel="noopener" data-goatcounter-click="guide-parcel-invoice/kmong-908254-row" data-goatcounter-title="크몽 — 쿠팡 정산 대조 49,000원">크몽</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btns">
+        <a class="btn p" href="/#free10" data-goatcounter-click="guide-parcel-invoice/cta-free10" data-goatcounter-title="하단 — 앞 10줄 무료 대조">앞 10줄 무료 대조</a>
+        <a class="btn s" href="/try.html#orders" data-goatcounter-click="guide-parcel-invoice/cta-try" data-goatcounter-title="하단 — 내 파일로 무료 체험">내 파일로 무료 체험</a>
+        <a class="btn s" href="/diagnose.html" data-goatcounter-click="guide-parcel-invoice/cta-diagnose" data-goatcounter-title="하단 — 무료 진단 시작">무료 진단 시작</a>
+        <a class="btn s" href="/checklist.html" data-goatcounter-click="guide-parcel-invoice/cta-checklist" data-goatcounter-title="하단 — 무료 6항목 체크리스트">무료 체크리스트</a>
+        <a class="btn s" href="/guides/parcel-return-loss.html" data-goatcounter-click="guide-parcel-invoice/cta-return" data-goatcounter-title="하단 — 반품·교환 왕복 택배비 가이드">반품 가이드 보기</a>
+      </div>
+      <p class="small" style="margin-top:12px">
+        위 금액은 모두 부가세 포함입니다. 오픈 특가 5,000원 파일 상품은 크티·리틀리에서 카드 결제 후 바로 내려받고,
+        크몽 49,000원 상품은 결제 확인 후 영업일 2~3일·범위 안 수정 1회입니다.
+        택배비·물류 진단 상품은 운영하지 않습니다 — 이 글의 요금은 2026-12-10 확인 표준요금입니다(2026-12-20 재확인).
+      </p>
+    </div>
+
     <h2 id="source">출처</h2>
-    <ul class="small">
-      <li>한진 택배 요금안내(일반택배 요금표·도선료·항공료) https://www.hanjin.com/kor/CMS/Contents/Contents.do?mCode=MN130 (2026-12-10 열람)</li>
-      <li>우체국 소포 요금안내(중량·크기 중 높은 단계 적용, 방문접수 요금표) https://www.koreapost.go.kr/kpost/subIndex/201.do · https://parcel.epost.go.kr/parcel/use_guide/charge_1.jsp (2026-12-10 열람)</li>
-      <li>경동택배 표준운임(부피·중량 중 큰 값) https://kdexp.com/service/charge/package_standard.do (2026-12-10 열람)</li>
-      <li>롯데글로벌로지스 택배요금 안내(제주권역 항공료 포함 표기) https://www.lotteglogis.com/home/reservation/feeinfo/write (2026-12-10 열람)</li>
+    <details class="srcbox"><summary>확인한 공개 자료 보기 (2026-12-10 열람 · 2026-12-20 재확인)</summary>
+      <ul class="small">
+      <li>한진 택배 요금안내(일반택배 요금표·도선료·항공료) https://www.hanjin.com/kor/CMS/Contents/Contents.do?mCode=MN130 (2026-12-10 열람 · 2026-12-20 재확인)</li>
+      <li>우체국 소포 요금안내(중량/크기 중 큰 값을 기준으로 다음 단계 적용, 방문접수 요금표) https://www.koreapost.go.kr/kpost/subIndex/201.do · https://parcel.epost.go.kr/parcel/use_guide/charge_1.jsp (2026-12-10 열람 · 2026-12-20 재확인)</li>
+      <li>경동택배 표준운임(부피운임과 무게운임 중 높은 운임 적용) https://kdexp.com/service/charge/package_standard.do (2026-12-10 열람 · 2026-12-20 재확인)</li>
+      <li>롯데글로벌로지스 택배요금 안내(제주권역 항공료 포함 표기) https://www.lotteglogis.com/home/reservation/feeinfo/write (2026-12-10 열람 · 2026-12-20 재확인)</li>
     </ul>
     <p class="small">
-      요금표는 예고 없이 바뀝니다. 위 금액은 2026-12-10에 각사 공개 페이지에서 확인한 <b>표준요금</b>이며,
+      요금표는 예고 없이 바뀝니다. 위 금액은 2026-12-10에 각사 공개 페이지에서 확인하고 2026-12-20에 다시 확인한 <b>표준요금</b>이며,
       실제 접수 금액과 다를 수 있습니다. 이 글은 특정 금액이나 절감 효과를 보장하지 않습니다.
     </p>
+    </details>
 
     <div class="related">
       <div class="h">실전 가이드 더 보기</div>
@@ -483,7 +732,7 @@
       </div>
     </div>
   </div>
-</article>
+  </article>
 
 <footer>
   <div class="wrap">
