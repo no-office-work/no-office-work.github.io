@@ -52,7 +52,7 @@ pre{white-space:pre-wrap}
       "headline": "True net margin and break-even ROAS — after platform fees, shipping and returns",
       "description": "Break-even ROAS = 1 ÷ contribution margin. A worked calculation for Etsy, Shopify and Amazon, which costs belong in the margin, and why a 2.4× ROAS can still lose money.",
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-22",
       "image": "https://no-office-work.github.io/og-image.png",
       "inLanguage": "en-US",
       "author": {
@@ -144,7 +144,7 @@ pre{white-space:pre-wrap}
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://no-office-work.github.io/"
+      "item": "https://no-office-work.github.io/en.html"
     },
     {
       "@type": "ListItem",
@@ -249,7 +249,7 @@ pre{white-space:pre-wrap}
           </tr>
           <tr>
             <td><b>Contribution margin</b></td>
-            <td>Product cost, shipping and fulfilment, packaging, payment and platform fees, returns allowance</td>
+            <td>Product cost, shipping and fulfillment, packaging, payment and platform fees, returns allowance</td>
             <td><b>The ad floor.</b> This is the money an order leaves before ad spend, and it is what break-even ROAS is built from.</td>
           </tr>
           <tr>
@@ -269,7 +269,7 @@ pre{white-space:pre-wrap}
     <h2 id="formula">2. The formula, and what each part means</h2>
 <pre><code>contribution per order = revenue per order
                        − product cost
-                       − shipping and fulfilment you pay
+                       − shipping and fulfillment you pay
                        − packaging
                        − platform and payment fees
                        − returns allowance
@@ -322,7 +322,7 @@ break-even CPA         = contribution per order</code></pre>
         <tbody>
           <tr><td>Revenue per order</td><td>Your order export: item price less discounts, plus shipping charged, excluding sales tax</td><td>Using the list price during a sale</td></tr>
           <tr><td>Product cost</td><td>Supplier invoice, landed (including freight and duty where you pay it)</td><td>Using last year's cost after a price rise</td></tr>
-          <tr><td>Shipping and fulfilment</td><td>Carrier or 3PL invoice per order</td><td>Counting only the shipping you charged the buyer</td></tr>
+          <tr><td>Shipping and fulfillment</td><td>Carrier or 3PL invoice per order</td><td>Counting only the shipping you charged the buyer</td></tr>
           <tr><td>Packaging</td><td>Supplier invoice, per unit</td><td>Left out because it feels small — it is about 1–2% of price on many products</td></tr>
           <tr><td>Platform and payment fees</td><td>The payout or settlement report: Etsy 6.5% + 3% + $0.25; Shopify 2.9% + $0.30; Amazon referral 15% plus FBA; eBay 13.6% + per-order fee</td><td>Forgetting the fixed per-order part on small orders</td></tr>
           <tr><td>Returns allowance</td><td>Your refund report: refunded revenue + unrecovered shipping, divided by revenue</td><td>Assuming zero because "we rarely get returns"</td></tr>
@@ -395,7 +395,7 @@ break-even CPA         = contribution per order</code></pre>
         <tbody>
           <tr><td>Revenue per order</td><td class="num">$29.99</td></tr>
           <tr><td>Referral fee 15%</td><td class="num">−$4.50</td></tr>
-          <tr><td>FBA fulfilment fee</td><td class="num">−$5.12</td></tr>
+          <tr><td>FBA fulfillment fee</td><td class="num">−$5.12</td></tr>
           <tr><td>Product cost</td><td class="num">−$7.20</td></tr>
           <tr><td>Inbound freight per unit</td><td class="num">−$0.40</td></tr>
           <tr><td>Storage per unit</td><td class="num">−$0.15</td></tr>
@@ -408,14 +408,14 @@ break-even CPA         = contribution per order</code></pre>
     </div>
     <p>
       Amazon reports ACoS instead of ROAS: ACoS = 1 ÷ ROAS, so a 2.77× floor is the same statement as a 36% ACoS
-      ceiling. If a campaign sits at 45% ACoS on this product, it is 9 points below break-even — that is, it is
-      paying you nothing and charging you for the pleasure.
+      ceiling. If a campaign sits at 45% ACoS on this product, it is 9 points above the 36.1% break-even ACoS
+      ceiling — that is, it is paying you nothing and charging you for the pleasure.
     </p>
 
     <h2 id="returns">5. Returns: the cost most calculations leave out</h2>
     <p>
       A return costs more than the refund. You lose the outbound label, the packaging, part of the processing fee
-      (platform terms vary), and the labour on both ends, and the unit comes back as open-box stock. Leaving all of
+      (platform terms vary), and the labor on both ends, and the unit comes back as open-box stock. Leaving all of
       that at zero is the single most common reason a "profitable" product is not.
     </p>
     <p>
@@ -439,7 +439,7 @@ break-even CPA         = contribution per order</code></pre>
                               + (1 − refund rate) × 0</code></pre>
     <p>
       In example A, a 4% rate on a $48 order is a $1.92 allowance. It looks small — until you notice that it is
-      nearly 9% of the $21.57 contribution, and that ignoring it would have put the ad floor at 2.05× instead of
+      nearly 9% of the $21.57 contribution, and that ignoring it would have put the ad floor at 2.04× instead of
       2.23×. That gap is a campaign that looks fine and quietly loses money.
     </p>
 
@@ -465,9 +465,10 @@ break-even CPA         = contribution per order</code></pre>
     </p>
     <div class="tip">
       <b>Maximum discount, in one line</b>
-      The deepest discount you can give and still clear zero on an order is the contribution itself. On example A
-      that is $21.57 of a $48 order — about 45%. Anything deeper needs a shipping, packaging or product-cost saving
-      to go with it.
+      With the fixed costs held flat and the percentage fees recalculated, as in the table above, example A's
+      contribution reaches zero at a revenue of about $23.06 — a discount of $24.94, or about 52%. If the
+      percentage fees are held flat instead, the ceiling is the contribution itself: $21.57 of $48, about 45%.
+      Anything deeper needs a shipping, packaging or product-cost saving to go with it.
     </div>
 
     <h2 id="blended">7. Blended ROAS hides the product that loses money</h2>
@@ -592,12 +593,12 @@ break-even CPA         = contribution per order</code></pre>
 
     <h2 id="source">Sources</h2>
     <ul class="small">
-      <li>Break-even ROAS = 1 ÷ contribution margin, and which costs belong in it — worked explanations from several calculators and agencies: https://www.productmetrics.io/break-even-roas-calculator · https://www.circlify.ai/blog/break-even-roas · https://blufire.com.au/resources/glossary/break-even-roas (checked 2026-12-11)</li>
-      <li>NRF and Happy Returns — 2025 Retail Returns Landscape (19.3% of online sales returned in 2025, 15.8% of all retail sales, 9% of returns fraudulent) https://nrf.com/research/2025-retail-returns-landscape (checked 2026-12-11)</li>
-      <li>Etsy Help — fees and taxes (6.5% transaction fee, $0.20 listing, payment processing by country) https://help.etsy.com/hc/en-us/articles/115014483627 (checked 2026-12-11)</li>
-      <li>Shopify — pricing and card rates (US online 2.9% + 30¢ on Basic; lower on higher plans; +1% international) https://www.shopify.com/pricing (checked 2026-12-11)</li>
-      <li>Amazon settlement report — referral fee and FBA fee as their own lines: https://www.myprofit.co/guides/amazon-settlement-report-explained (checked 2026-12-11)</li>
-      <li>eBay — store selling fees (13.6% up to $7,500 per item, 2.35% above; $0.30/$0.40 per order) https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4809 (checked 2026-12-11)</li>
+      <li>Break-even ROAS = 1 ÷ contribution margin, and which costs belong in it — worked explanations from several calculators and agencies: <a href="https://www.productmetrics.io/break-even-roas-calculator" rel="noopener">https://www.productmetrics.io/break-even-roas-calculator</a> · <a href="https://www.circlify.ai/blog/break-even-roas" rel="noopener">https://www.circlify.ai/blog/break-even-roas</a> · <a href="https://blufire.com.au/resources/glossary/break-even-roas" rel="noopener">https://blufire.com.au/resources/glossary/break-even-roas</a> (checked 2026-12-11)</li>
+      <li>NRF and Happy Returns — 2025 Retail Returns Landscape (19.3% of online sales returned in 2025, 15.8% of all retail sales, 9% of returns fraudulent) <a href="https://nrf.com/research/2025-retail-returns-landscape" rel="noopener">https://nrf.com/research/2025-retail-returns-landscape</a> (checked 2026-12-11)</li>
+      <li>Etsy Help — fees and taxes (6.5% transaction fee, $0.20 listing, payment processing by country) <a href="https://help.etsy.com/hc/en-us/articles/115014483627" rel="noopener">https://help.etsy.com/hc/en-us/articles/115014483627</a> (checked 2026-12-11)</li>
+      <li>Shopify — pricing and card rates (US online 2.9% + $0.30 on Basic; lower on higher plans; +1% international) <a href="https://www.shopify.com/pricing" rel="noopener">https://www.shopify.com/pricing</a> (checked 2026-12-11)</li>
+      <li>Amazon settlement report — referral fee and FBA fee as their own lines: <a href="https://www.myprofit.co/guides/amazon-settlement-report-explained" rel="noopener">https://www.myprofit.co/guides/amazon-settlement-report-explained</a> (checked 2026-12-11)</li>
+      <li>eBay — store selling fees (13.6% up to $7,500 per item, 2.35% above; $0.30/$0.40 per order) <a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4809" rel="noopener">https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4809</a> (checked 2026-12-11)</li>
     </ul>
     <p class="small">
       Rates shown are published US rates as of 2026-12-11 and may change without notice. Every product, price and
@@ -624,7 +625,7 @@ break-even CPA         = contribution per order</code></pre>
       <span>no-office-work</span>
       <span>Wooa · Business Registration No. 738-05-03771</span>
       <span>Contact <a href="mailto:212000@naver.com">212000@naver.com</a></span>
-      <span>Mail-order sales report exempt (simplified tax payer)</span>
+      <span>Mail-order sales business report exempt (simplified taxpayer)</span>
       <span>Address 서울특별시 영등포구 도신로29길 28 103동 2201호 (영등포동, 영등포푸르지오)</span>
       <span>Phone <a href="tel:+821079328656">010-7932-8656</a></span>
     </div>
