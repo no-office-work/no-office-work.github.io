@@ -1035,6 +1035,55 @@ var CALC = (function () {
     var months = monthsBetween(hire, base);
     var workDays = daysBetween(hire, base);
     out.years = years; out.months = months; out.workDays = workDays = workDays === null ? 0 : workDays;
+    var entOf = function (y) {
+      var addl = y >= 3 ? Math.floor((y - 1) / 2) : 0;
+      return Math.min(15 + addl, MAX_LEAVE_DAYS);
+    };
+
+    /* 회계연도 기준 — 2026-12-22: 기준일(오늘)이 아니라 회계연도 시작일 시점의 근속으로 그 해 연차를 정한다.
+       예전에는 기준일이 입사 1주년을 넘기면 같은 회계연도 안에서도 1일→15일로 바뀌었고,
+       중간 입사 비례 분기는 한 번도 실행되지 않았다. */
+    if (mode === "fy") {
+      var fyStartMonth = parseInt(o.fyStartMonth, 10);
+      if (!(fyStartMonth >= 1 && fyStartMonth <= 12)) fyStartMonth = 1;
+      var fyStart = new Date(Date.UTC(base.getUTCFullYear(), fyStartMonth - 1, 1));
+      if (fyStart > base) fyStart = new Date(Date.UTC(base.getUTCFullYear() - 1, fyStartMonth - 1, 1));
+      var fyEnd = addDays(addMonths(fyStart, 12), -1);
+      var fyTotal = daysBetween(fyStart, fyEnd) + 1;      /* 회계연도 전체 일수(365·366) */
+      var fyYears = fullYears(hire, fyStart);
+      var fEnt = entOf(fyYears);
+      out.entitlement = fEnt;
+      out.nextDate = toISO(addDays(fyEnd, 1));
+      out.basisNote = "회계연도 기준(" + toISO(fyStart) + "~" + toISO(fyEnd) + ") — 회계연도 시작일에 1년 이상 재직했으면 그 해 연차 전부, 1년 미만이면 1개월 개근 1일(최대 11일)과 1년이 된 뒤 남은 기간의 비례분을 더합니다. 1년 미만 부여 방식·소수점 처리는 회사 규정에 따릅니다.";
+      if (hire <= fyStart && fyYears >= 1) {
+        /* 시작일부터 재직 & 1년 이상 — 그 해 연차가 전부 발생합니다. 기준일(오늘)까지의 경과일로 깎지 않습니다. */
+        out.fyDays = fyTotal;
+        out.accrue = fEnt;
+        out.accrueCeil = fEnt;
+        out.formula = fEnt + "일 (회계연도 " + toISO(fyStart) + "~" + toISO(fyEnd) + " 시작일부터 재직 — 전부 발생)";
+        return finish();
+      }
+      /* 1년 미만 기간 — 1개월 개근 1일(§60②). 회계연도 안에서 1년이 되는 날까지 완료한 개월 수, 최대 11일 */
+      var anniv1 = anniversary(hire, 1);
+      var uStart = hire > fyStart ? hire : fyStart;
+      var uEnd = anniv1 <= fyEnd ? anniv1 : addDays(fyEnd, 1);
+      var underMonths = anniv1 > uStart ? monthsBetween(uStart, uEnd) : 0;
+      if (underMonths > 11) underMonths = 11;
+      var totalAcc = underMonths;
+      var parts = [underMonths + "일 (1년 미만 " + underMonths + "개월 × 1일)"];
+      if (anniv1 <= fyEnd) {
+        /* 1년이 된 뒤 회계연도 끝까지 남은 기간 — 그 해 연차의 비례분 */
+        var remDays = daysBetween(anniv1, fyEnd) + 1;
+        var prorated = fEnt * remDays / fyTotal;
+        totalAcc += prorated;
+        parts.push("+ " + fEnt + "일 × " + remDays + "일 ÷ " + fyTotal + "일 = " + (Math.round(prorated * 100) / 100) + "일 (1년 이후 남은 기간 비례)");
+      }
+      out.fyDays = Math.max(0, daysBetween(uStart, uEnd));
+      out.accrue = Math.round(totalAcc * 100) / 100;
+      out.accrueCeil = Math.ceil(totalAcc * 10) / 10;
+      out.formula = parts.join(" ");
+      return finish();
+    }
 
     if (years < 1) {
       /* 1년 미만: 1개월 개근 시 1일, 최대 11일 */
@@ -1043,53 +1092,21 @@ var CALC = (function () {
       out.accrue = d1;
       out.accrueCeil = d1;
       out.formula = "1개월 개근 시 1일 → " + months + "개월 × 1일 (최대 11일)";
-      out.basisNote = "1년 미만 근로자(§60②). 회계연도 기준이어도 1년 미만은 월 단위로 부여합니다.";
+      out.basisNote = "1년 미만 근로자(§60②) — 1개월 개근 시 1일, 최대 11일입니다.";
       out.nextDate = toISO(anniversary(hire, 1));
       return finish();
     }
 
     var addl = years >= 3 ? Math.floor((years - 1) / 2) : 0;
-    var ent = Math.min(15 + addl, MAX_LEAVE_DAYS);
+    var ent = entOf(years);
     out.entitlement = ent;
-
-    if (mode === "hire") {
-      out.accrue = ent;
-      out.accrueCeil = ent;
-      out.formula = years >= 3
-        ? "15일 + 가산 " + addl + "일 = " + ent + "일 (근속 " + years + "년)"
-        : "15일 (근속 " + years + "년)";
-      out.basisNote = "입사일 기준: " + toISO(anniversary(hire, years)) + "에 발생한 연차입니다.";
-      out.nextDate = toISO(anniversary(hire, years + 1));
-    } else {
-      var fyStartMonth = parseInt(o.fyStartMonth, 10);
-      if (!(fyStartMonth >= 1 && fyStartMonth <= 12)) fyStartMonth = 1;
-      var fyStart = new Date(Date.UTC(base.getUTCFullYear(), fyStartMonth - 1, 1));
-      if (fyStart > base) fyStart = new Date(Date.UTC(base.getUTCFullYear() - 1, fyStartMonth - 1, 1));
-      var fyEnd = addDays(addMonths(fyStart, 12), -1);
-      var fyTotal = daysBetween(fyStart, fyEnd) + 1;      /* 회계연도 전체 일수(365·366) */
-      var fromStart = hire <= fyStart;                  /* 회계연도 시작일부터 재직 */
-      var ratio, fyDays;
-      if (fromStart) {
-        /* 시작일부터 재직한 근로자는 그 해 연차가 전부 발생합니다. 기준일(오늘)까지의 경과일로 깎지 않습니다. */
-        fyDays = fyTotal;
-        ratio = 1;
-      } else {
-        /* 회계연도 중간 입사 — 그 해 남은 기간(입사일~연도 끝)을 포함 일수로 비례 계산. 분자·분모 모두 '일수' 기준 */
-        var toEnd = base > fyEnd ? fyEnd : base;
-        var worked = daysBetween(hire, toEnd);
-        fyDays = Math.max(0, (worked === null ? 0 : worked) + 1);
-        ratio = fyTotal > 0 ? fyDays / fyTotal : 0;
-        if (ratio > 1) ratio = 1;
-      }
-      out.fyDays = fyDays;
-      out.accrue = Math.round(ent * ratio * 100) / 100;
-      out.accrueCeil = Math.ceil(ent * ratio * 10) / 10;
-      out.formula = ratio === 1
-        ? ent + "일 (회계연도 " + toISO(fyStart) + "~" + toISO(fyEnd) + " 시작일부터 재직 — 전부 발생)"
-        : ent + "일 × (" + fyDays + "일 ÷ " + fyTotal + "일) = " + out.accrue + "일";
-      out.basisNote = "회계연도 기준(" + toISO(fyStart) + "~" + toISO(fyEnd) + ") — 시작일부터 재직했으면 그 해 연차 전부, 중간에 입사했으면 남은 기간 비례로 발생합니다. 소수점 처리(올림·버림)는 회사 규정에 따릅니다.";
-      out.nextDate = toISO(addDays(fyEnd, 1));
-    }
+    out.accrue = ent;
+    out.accrueCeil = ent;
+    out.formula = years >= 3
+      ? "15일 + 가산 " + addl + "일 = " + ent + "일 (근속 " + years + "년)"
+      : "15일 (근속 " + years + "년)";
+    out.basisNote = "입사일 기준: " + toISO(anniversary(hire, years)) + "에 발생한 연차입니다.";
+    out.nextDate = toISO(anniversary(hire, years + 1));
     return finish();
 
     function finish() { out.valid = true; return out; }
@@ -1231,7 +1248,10 @@ var CALC = (function () {
   var $ = function (id) { return document.getElementById(id); };
   var num = function (el) {
     if (!el) return NaN;
-    var v = String(el.value).replace(/[^0-9.]/g, "");
+    var raw = String(el.value);
+    /* 2026-12-22: '1E+05'가 '105'로 읽혀 연차수당 28원이 나왔다 — 지수 표기는 숫자로 읽지 않는다 */
+    if (/[eE]/.test(raw)) return NaN;
+    var v = raw.replace(/[^0-9.]/g, "");
     if (v === "" || v === ".") return NaN;
     return parseFloat(v);
   };
@@ -1252,6 +1272,8 @@ var CALC = (function () {
       (function (el) {
         el.addEventListener("input", function () {
           var caretEnd = el.selectionStart === el.value.length;
+          /* 지수 표기(1E+05)는 그대로 둔다 — 여기서 지우면 '105'가 돼 금액이 조용히 틀어진다 */
+          if (/[eE][-+]?\d/.test(el.value)) return;
           var raw = el.value.replace(/[^0-9.]/g, "");
           var parts = raw.split(".");
           var intp = parts[0];
@@ -1367,7 +1389,8 @@ var CALC = (function () {
     html += row("미사용 연차", r.unusedDays, "일");
     html += "</div>";
     if (r.basis === "ordinary") {
-      html += noteHTML("info", "시간 단위 연차(반차 등) 참고 · 1시간 <b>" + fmt(r.hourlyOneHourPay) + "원</b> · 반차(4h) <b>" + fmt(r.halfDayPay) + "원</b>");
+      var halfH = Math.round(dailyHours * 5) / 10;   /* 반차 = 1일 소정근로시간의 절반 */
+      html += noteHTML("info", "시간 단위 연차(반차 등) 참고 · 1시간 <b>" + fmt(r.hourlyOneHourPay) + "원</b> · 반차(" + halfH + "h) <b>" + fmt(r.halfDayPay) + "원</b>");
     }
     box.innerHTML = html;
 

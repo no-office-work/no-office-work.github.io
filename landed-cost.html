@@ -588,6 +588,16 @@
             </select>
             <div class="hint">Korea Customs may apply the simplified tariff rate (간이세율) to personal-use mail and parcels. It is an all-in rate that already covers VAT and internal taxes, so no 10% VAT is added. Ask KCS or your carrier which rate applies.</div>
           </div>
+          <div class="field" id="krSimpWrap" hidden>
+            <label for="krSimpCat">Simplified tariff rate category</label>
+            <select id="krSimpCat" data-goatcounter-click="landedcalc-kr-simpcat" data-goatcounter-title="Korea — simplified tariff category">
+              <option value="15" selected>15% — general goods</option>
+              <option value="18">18% — clothing, shoes, textiles</option>
+              <option value="19">19% — fur</option>
+              <option value="custom">Custom all-in rate — use the Duty rate % field above</option>
+            </select>
+            <div class="hint">The simplified rate (간이세율) is an all-in rate: 15% general · 18% clothing, shoes and textiles · 19% fur. The category rate replaces the Duty rate % field unless you pick Custom.</div>
+          </div>
           <label class="check"><input type="checkbox" id="personalUse" checked data-goatcounter-click="landedcalc-kr-personal" data-goatcounter-title="Korea — personal use"> <span><b>Personal use</b> (자가사용) — goods for sale are taxable at any value.</span></label>
           <label class="check" style="margin-top:8px"><input type="checkbox" id="usOriginExpress" data-goatcounter-click="landedcalc-kr-usexpress" data-goatcounter-title="Korea — US-origin express consignment ($200)"> <span><b>US-origin express consignment (KORUS $200 limit)</b> — only US-origin goods sent by express; EMS/mail stays at $150.</span></label>
         </div>
@@ -1266,8 +1276,14 @@
     } else {
       inp.krRateMode = $("krRateMode").value;
       inp.rateMode = inp.krRateMode;
+      inp.krSimpCat = $("krSimpCat") ? $("krSimpCat").value : "15";
       inp.personalUse = $("personalUse").checked;
       inp.usOriginExpress = $("usOriginExpress").checked;
+      /* 2026-12-22: Simplified tariff rate를 골라도 기본 8% MFN 값이 그대로 all-in 요율로 쓰였다.
+         간이세율 고시 요율(15/18/19%)을 적용하고, Custom일 때만 위 Duty rate % 입력을 쓴다. */
+      if (inp.krRateMode === "simplified" && inp.krSimpCat !== "custom") {
+        inp.dutyRate = clamp(num(inp.krSimpCat, 15), 0, 100) / 100;
+      }
     }
     var retailRaw = $("retail").value.trim();
     inp.retail = retailRaw === "" ? null : clamp(num(retailRaw, 0), 0, 9999999.99);
@@ -1290,10 +1306,12 @@
     var landedCost = r2(res.landed - reclaim);
     var totalAfterRec = r2(res.total - reclaim);
     var perUnit = r2(landedCost / inp.units);
+    /* 2026-12-22: 고정비는 '주문당' 비용인데 units>1일 때도 단위당 하한·기여에서 그대로 빠져 주문 1건이 3배로 빠졌다 */
+    var fixedPerUnit = inp.units > 1 ? r2(inp.fixedFee / inp.units) : inp.fixedFee;
     var floor = null, contrib = null;
     if (inp.retail !== null && inp.retail > 0) {
-      floor = LC.priceFloor(perUnit, inp.feeRate, inp.targetMargin, inp.outbound, inp.fixedFee);
-      contrib = LC.contribution(inp.retail, perUnit, inp.feeRate, inp.outbound, inp.fixedFee);
+      floor = LC.priceFloor(perUnit, inp.feeRate, inp.targetMargin, inp.outbound, fixedPerUnit);
+      contrib = LC.contribution(inp.retail, perUnit, inp.feeRate, inp.outbound, fixedPerUnit);
     }
     return { res: res, reclaim: reclaim, landedCost: landedCost, totalAfterRec: totalAfterRec,
              perUnit: perUnit, floor: floor, contrib: contrib };
@@ -1313,11 +1331,13 @@
       var ns = n === 1 ? "item type" : "item types";
       if (r.dutyMode === "flat3") {
         badge.classList.add("warn"); badge.textContent = "€150 duty exemption ended 1 Jul 2026";
-        text.innerHTML = "This parcel: <b>€3 × " + n + " " + ns + " = " + money("€", r.duty) + "</b> temporary duty (to 1 Jul 2028) + <b>€2 × " + n + " = " + money("€", r.uhf) + "</b> Union handling fee.";
+        text.innerHTML = "This parcel: <b>€3 × " + n + " " + ns + " = " + money("€", r.duty) + "</b> temporary duty (to 1 Jul 2028) + " +
+          (inp.uhf ? "<b>€2 × " + n + " " + ns + " = " + money("€", r.uhf) + "</b> Union handling fee." : "<b>Union handling fee excluded</b> (unchecked).");
         note.innerHTML = "<b>Item type ≠ unit.</b> 5 T-shirts = 1 item (€3); a T-shirt + a watch = 2 items (€6). " + (inp.ioss ? "IOSS: VAT is collected at checkout on sales up to €150." : "No IOSS: import VAT is due at the border on customs value + duty + UHF.");
       } else {
         badge.classList.add("warn"); badge.textContent = "Over €150 — the normal tariff applies";
-        text.innerHTML = "Customs duty at <b>" + pctStr(inp.dutyRate) + "</b> on the customs value (" + money("€", r.customsValue) + ") + <b>€2 × " + n + " = " + money("€", r.uhf) + "</b> Union handling fee. The €2 fee applies at any value.";
+        text.innerHTML = "Customs duty at <b>" + pctStr(inp.dutyRate) + "</b> on the customs value (" + money("€", r.customsValue) + ")" +
+          (inp.uhf ? " + <b>€2 × " + n + " " + ns + " = " + money("€", r.uhf) + "</b> Union handling fee. The €2 fee applies at any value." : ". Union handling fee excluded (unchecked).");
         note.innerHTML = "<b>IOSS cannot be used above €150</b> — import VAT is due at the border on customs value + duty + UHF.";
       }
     } else if (inp.dest === "UK") {
@@ -1337,12 +1357,16 @@
         text.innerHTML = "Goods value <b>" + money("$", inp.goods) + "</b> is at or under the <b>$" + r.threshold + "</b> line. Duty and VAT: <b>$0.00</b>.";
         note.innerHTML = "Under the line today. <b>One cent over taxes the whole customs value</b>, international shipping included.";
       } else {
-        badge.classList.add("warn"); badge.textContent = "Over the line — duty and VAT on the whole value";
-        var why = inp.personalUse ? "personal use" : "goods for sale — no exemption at any value";
+        badge.classList.add("warn");
+        /* 2026-12-22: 개인 사용이 아니면 금액과 무관하게 과세라, $150 미만인데도 "over the $150 line"로 적혔다 */
+        badge.textContent = inp.personalUse ? "Over the line — duty and VAT on the whole value" : "Goods for sale — taxable at any value";
+        var lead = inp.personalUse
+          ? "Goods value <b>" + money("$", inp.goods) + "</b> is over the <b>$" + r.threshold + "</b> line (personal use). "
+          : "Goods value <b>" + money("$", inp.goods) + "</b> is " + (inp.goods > r.threshold ? "over" : "below") + " the <b>$" + r.threshold + "</b> line, but goods for sale are not exempt at any value. ";
         if (inp.krRateMode === "simplified") {
-          text.innerHTML = "Goods value <b>" + money("$", inp.goods) + "</b> is over the <b>$" + r.threshold + "</b> line (" + why + "). Simplified tariff rate (all-in) applied on the whole customs value — no separate 10% VAT.";
+          text.innerHTML = lead + "Simplified tariff rate (all-in) applied on the whole customs value — no separate 10% VAT.";
         } else {
-          text.innerHTML = "Goods value <b>" + money("$", inp.goods) + "</b> is over the <b>$" + r.threshold + "</b> line (" + why + "). Duty and <b>10% VAT</b> apply to the whole customs value, including international shipping and insurance.";
+          text.innerHTML = lead + "Duty and <b>10% VAT</b> apply to the whole customs value, including international shipping and insurance.";
         }
         note.innerHTML = "List clearance excludes foods, cosmetics, health supplements, medicines, alcohol and tobacco — those are taxed even below $150.";
       }
@@ -1459,10 +1483,17 @@
     } else {
       lo = LC.krLanded(Object.assign({}, inp, { goods: t, rateMode: inp.krRateMode }));
       hi = LC.krLanded(Object.assign({}, inp, { goods: t + 0.01, rateMode: inp.krRateMode }));
-      text = "One cent over the line. At $" + t.toFixed(2) + " the parcel is duty and VAT exempt. At $" + (t + 0.01).toFixed(2) + " the border charge is " + money(sym, hi.addedAtBorder) + " on the whole customs value.";
-      rows.push(rowHtml("At $" + t.toFixed(2) + " — exempt · duty $0.00 · VAT $0.00", money(sym, lo.addedAtBorder)));
-      rows.push(rowHtml("At $" + (t + 0.01).toFixed(2) + " — duty " + money(sym, hi.duty) + " · VAT " + money(sym, hi.importVat), money(sym, hi.addedAtBorder)));
-      note = "Over the line, duty and VAT apply to the whole customs value including international shipping and insurance.";
+      if (inp.personalUse) {
+        text = "One cent over the line. At $" + t.toFixed(2) + " the parcel is duty and VAT exempt. At $" + (t + 0.01).toFixed(2) + " the border charge is " + money(sym, hi.addedAtBorder) + " on the whole customs value.";
+        rows.push(rowHtml("At $" + t.toFixed(2) + " — exempt · duty $0.00 · VAT $0.00", money(sym, lo.addedAtBorder)));
+        rows.push(rowHtml("At $" + (t + 0.01).toFixed(2) + " — duty " + money(sym, hi.duty) + " · VAT " + money(sym, hi.importVat), money(sym, hi.addedAtBorder)));
+        note = "Over the line, duty and VAT apply to the whole customs value including international shipping and insurance.";
+      } else {
+        /* 2026-12-22: 판매용(personalUse=false)은 한도가 적용되지 않는데도 "exempt $0.00"로 적혔다 */
+        text = "Goods for sale — no exemption at $" + t.toFixed(2) + " or any value. At " + money(sym, inp.goods) + " the border charge is " + money(sym, out.res.addedAtBorder) + " on the whole customs value.";
+        rows.push(rowHtml("At " + money(sym, inp.goods) + " — duty " + money(sym, out.res.duty) + " · VAT " + money(sym, out.res.importVat), money(sym, out.res.addedAtBorder)));
+        note = "The de minimis line does not apply to goods for sale — duty and VAT are charged at any value on the whole customs value including international shipping and insurance.";
+      }
     }
     $("dText").textContent = text;
     $("dRows").innerHTML = rows.join("");
@@ -1478,21 +1509,22 @@
     card.hidden = false;
     var sym = DEST[inp.dest].sym, floor = out.floor, c = out.contrib;
     $("eFloor").textContent = money(sym, floor);
-    $("eText").textContent = "Price floor for a " + pctStr(inp.targetMargin) + " contribution margin at " + pctStr(inp.feeRate) + " fees — landed cost per unit " + money(sym, out.perUnit) + (inp.outbound > 0 ? " + outbound " + money(sym, inp.outbound) : "") + (inp.fixedFee > 0 ? " + fixed " + money(sym, inp.fixedFee) : "") + ".";
+    var fixedUnit = inp.units > 1 ? r2(inp.fixedFee / inp.units) : inp.fixedFee;
+    $("eText").textContent = "Price floor for a " + pctStr(inp.targetMargin) + " contribution margin at " + pctStr(inp.feeRate) + " fees — landed cost per unit " + money(sym, out.perUnit) + (inp.outbound > 0 ? " + outbound " + money(sym, inp.outbound) : "") + (inp.fixedFee > 0 ? " + fixed " + money(sym, fixedUnit) + (inp.units > 1 ? " (" + money(sym, inp.fixedFee) + " per order ÷ " + inp.units + " units)" : "") : "") + ".";
     var fees = r2(inp.retail * inp.feeRate);
     var rows = [];
     rows.push(rowHtml("Retail price", money(sym, inp.retail)));
     rows.push(rowHtml("Marketplace + payment fees · " + pctStr(inp.feeRate), "−" + money(sym, fees)));
     rows.push(rowHtml("Landed cost per unit", "−" + money(sym, out.perUnit)));
     if (inp.outbound > 0) rows.push(rowHtml("Outbound shipping", "−" + money(sym, inp.outbound)));
-    if (inp.fixedFee > 0) rows.push(rowHtml("Fixed cost per order", "−" + money(sym, inp.fixedFee)));
+    if (inp.fixedFee > 0) rows.push(rowHtml(inp.units > 1 ? "Fixed cost per order · " + money(sym, inp.fixedFee) + " ÷ " + inp.units + " units" : "Fixed cost per order", "−" + money(sym, fixedUnit)));
     rows.push(rowHtml("Contribution · margin", money(sym, c.contribution) + " · " + c.marginPct.toFixed(2) + "%", "total"));
     $("eRows").innerHTML = rows.join("");
     var v = $("eVerdict"); v.className = "status";
     if (c.contribution < 0) { v.classList.add("bad"); v.textContent = "Below cost — every order loses money."; }
     else if (inp.retail < floor) { v.classList.add("warn"); v.textContent = "Below your price floor — you need " + money(sym, floor) + " at this margin and fee rate."; }
     else { v.classList.add("ok"); v.textContent = "Clears the floor — " + money(sym, r2(inp.retail - floor)) + " above the minimum."; }
-    $("eNote").innerHTML = "Price floor = (landed cost per unit + outbound shipping + fixed per-order cost) ÷ (1 − fee rate − target margin). Contribution = retail × (1 − fee rate) − landed cost per unit − outbound − fixed.";
+    $("eNote").innerHTML = "Price floor = (landed cost per unit + outbound shipping + fixed per-order cost ÷ units) ÷ (1 − fee rate − target margin). Contribution = retail × (1 − fee rate) − landed cost per unit − outbound − fixed per-order cost ÷ units.";
     if (!floorSeen) { floorSeen = true; gc("landedcalc-floor", "Price floor shown"); }
   }
 
@@ -1541,8 +1573,16 @@
   }
   function renderCTA(inp, out) {
     var r = out.res, msg, ids = ["prodTpc"];
-    var pressure = !!(out.contrib && (out.contrib.contribution < 0 || inp.retail < out.floor || out.perUnit >= 0.30 * inp.retail));
-    if (pressure) {
+    /* 2026-12-22: perUnit >= 30% of retail 조건은 정상 마진에도 켜져 "Clears the floor"와 동시에
+       "Margin pressure"를 띄웠다. 기여이익이 음수이거나 가격이 하한 미만(목표 마진 미달)일 때만 띄운다. */
+    var pressure = !!(out.contrib && (out.contrib.contribution < 0 ||
+      (out.floor !== null && inp.retail < out.floor) ||
+      out.contrib.marginPct < inp.targetMargin * 100));
+    if (out.contrib && out.floor === null) {
+      /* 수수료율 + 목표 마진이 100% 이상이면 하한을 만들 수 없다(예전에는 $0.00로 찍혔다) */
+      ids = ["prodTpc", "prodFree10"];
+      msg = "<b>Fee + target margin is 100% or more.</b> Lower one — a price floor cannot be calculated from a " + pctStr(inp.feeRate) + " fee rate and a " + pctStr(inp.targetMargin) + " target margin.";
+    } else if (pressure) {
       ids = ["prodTpc", "prodFree10"];
       msg = "<b>Margin pressure.</b> Your floor is " + money(DEST[inp.dest].sym, out.floor) + " at a " + pctStr(inp.targetMargin) + " margin. Below it, every order pays you less — start with the $9 True Profit Calculator and send ten rows for the free audit.";
     } else if (inp.dest === "US") {
@@ -1599,6 +1639,12 @@
     var inp = read();
     var out = compute(inp);
     var r = out.res, sym = DEST[inp.dest].sym;
+    $("krSimpWrap").hidden = !(inp.dest === "KR" && inp.krRateMode === "simplified");
+    if (inp.dest === "KR") {
+      $("dutyHint").textContent = (inp.krRateMode === "simplified" && inp.krSimpCat !== "custom")
+        ? "Simplified mode uses the all-in category rate picked below (15% · 18% · 19%) instead of this field."
+        : "From Korea Customs. With the basic rate, 10% VAT is added on top; simplified rate mode treats the rate as all-in.";
+    }
     $("sumLabel").textContent = DEST[inp.dest].label;
     $("sumAmount").textContent = money(sym, out.landedCost);
     var sub = "Goods " + money(sym, inp.goods) + " · " + inp.units + " unit" + (inp.units === 1 ? "" : "s") + " · " + (inp.dest === "US" ? "added at the border " : "border + fees ") + money(sym, r.addedAtBorder);

@@ -625,7 +625,7 @@ html{scroll-padding-top:84px}
     </p>
     <div class="cta" style="margin-top:18px">
       <div class="txt muted" style="font-size:13px">
-        무료 정산 대조 엑셀은 가상 주문 20건이 든 <b>3시트·14컬럼 통합 양식</b>입니다. 차액·확인필요 건수를 수식으로 집계합니다.
+        무료 정산 대조 엑셀은 가상 주문 200건이 든 <b>3시트·14컬럼 통합 양식</b>입니다. 차액·확인필요 건수를 수식으로 집계합니다.
       </div>
       <div class="btns" style="margin-top:0">
         <a class="btn p" href="templates/settlement-sample.xlsx" download data-goatcounter-click="margin/xlsx" data-goatcounter-title="무료 정산 대조 엑셀 받기">무료 정산 대조 엑셀 받기</a>
@@ -776,7 +776,7 @@ html{scroll-padding-top:84px}
       <span>소재지 <b>서울특별시 영등포구 도신로29길 28 103동 2201호 (영등포동, 영등포푸르지오)</b></span>
       <span>전화 <a href="tel:01079328656">010-7932-8656</a></span>
     </div>
-    <div>표시된 금액은 부가세 포함 금액입니다. 결제는 크몽·리틀리·크티에서 카드·간편결제로 하고, 증빙은 현금영수증(지출증빙)을 발행합니다. 직전연도 공급대가 4,800만원 미만 간이과세자라 세금계산서 발급 대상이 아닙니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
+    <div>표시된 금액은 부가세 포함 금액입니다. 결제는 크몽·리틀리·크티에서 카드·간편결제로 하고, 현금영수증(지출증빙)은 리틀리·크티 결제 건은 우아가 발행하고, 크몽 결제 건은 크몽이 결제 화면에서 발행합니다(사후 발급은 결제 후 5일 이내 크몽 고객센터 1544-6254, 카드 결제는 카드 전표). 직전연도 공급대가 4,800만원 미만 간이과세자라 세금계산서 발급 대상이 아닙니다. 상품·납기·환불 조건은 계약서로 확정합니다.</div>
     <div class="demo-note">
       <b>계산 결과에 대하여</b> — 이 페이지의 결과는 방문자가 입력한 값에 대한 단순 산수이고, 실제 매장의 수익·수수료·부가세를 보장하지 않습니다.
       수수료 요율은 2026-12 기준 공개된 일반적인 값을 참고값으로 넣어 둔 것이며, 카테고리·계약·결제수단에 따라 달라집니다. 세무 자문이 아닙니다.
@@ -819,7 +819,10 @@ html{scroll-padding-top:84px}
   function num(id) {
     var el = $(id);
     if (!el) return 0;
-    var raw = String(el.value).replace(/[^0-9.\-]/g, "");
+    var txt = String(el.value);
+    /* 2026-12-22: '1E+05'는 예전에 E·+를 지워 '105'로 읽혔다 — 지수 표기는 0(읽지 못함)으로 둔다 */
+    if (/[eE]/.test(txt)) return 0;
+    var raw = txt.replace(/[^0-9.\-]/g, "");
     var n = parseFloat(raw);
     return isFinite(n) && n > 0 ? n : 0;
   }
@@ -919,15 +922,16 @@ html{scroll-padding-top:84px}
     $("shipFeeRow").style.display = feeShip > 0 ? "" : "none";
     $("svcRow").style.display = svcPer > 0 ? "" : "none";
 
-    setHTML("rProfit", won(profit) + "<small></small>");
-    $("rProfit").className = "big" + (profit < 0 ? " neg" : "");
-    setText("rProfitNote", profit < 0
-      ? "한 건 팔 때마다 " + won(-profit) + "씩 손해"
-      : "한 건 팔 때 실제로 남는 돈");
+    /* 2026-12-22: 판매가가 비어 있으면(매출 0원) 순이익이 음수로 나와 "손해" 문구가 떴다 */
+    setHTML("rProfit", revenue <= 0 ? "—" : won(profit) + "<small></small>");
+    $("rProfit").className = "big" + (revenue > 0 && profit < 0 ? " neg" : "");
+    setText("rProfitNote", revenue <= 0
+      ? "판매가를 넣으면 바로 계산됩니다"
+      : (profit < 0 ? "한 건 팔 때마다 " + won(-profit) + "씩 손해" : "한 건 팔 때 실제로 남는 돈"));
 
     setHTML("rMargin", pct(margin));
     setHTML("rNet", won(net));
-    setHTML("rBEAd", won(beAd));
+    setHTML("rBEAd", revenue <= 0 ? "—" : won(beAd));
     setHTML("rBERoas", beAd > 0 ? pct(beRoas) : "—");
     setHTML("rUnits", units === null ? "—" : units.toLocaleString("ko-KR") + "<small> 건</small>");
     setHTML("rMonthRev", units === null ? "—" : won(pay * units));
@@ -948,7 +952,7 @@ html{scroll-padding-top:84px}
     setText("netNote", "정산 지급액 " + won(net) + " — 결제금액에서 수수료 " + won(fee) +
       "을 뺀 통장 입금액입니다(부가세 포함). 부가세 신고는 매출 " + won(revenue) + " 기준입니다." +
       (svcOn && unitsN === 0 ? " 월 고정비는 월 예상 판매 건수를 넣어야 반영됩니다." :
-       (svcOn && svcTotal === 0 && unitsN > 0 ? " 월 상품 판매금액(배송비 제외 · 표시 판매가 기준) " + won(monthGoods) + "원이 100만 원 미만이라 서비스 이용료는 붙지 않았습니다." : "")));
+       (svcOn && svcTotal === 0 && unitsN > 0 ? " 월 상품 판매금액(배송비 제외 · 표시 판매가 기준) " + won(monthGoods) + "이 100만 원 미만이라 서비스 이용료는 붙지 않았습니다." : "")));
 
     setText("costVatNote", mode === "simple"
       ? "간이과세는 매입세액 공제가 없어 상품 원가 " + won(costRaw) + "을 그대로 반영합니다."

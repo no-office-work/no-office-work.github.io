@@ -545,7 +545,7 @@ html{scroll-padding-top:84px}
       <div class="row">
         <label class="muted" for="rateIn1" style="margin:0">수수료율 직접 입력 (%)</label>
         <input id="rateIn1" type="number" min="0" max="60" step="0.01" inputmode="decimal" placeholder="비우면 자동" style="width:auto;min-width:150px">
-        <span class="tiny" style="margin:0">카테고리 요율이 가정값과 다르면(예: 가전 7.8%, 패션 10.5%) 내 요율을 넣으세요. 넣으면 <b>이 요율 하나로</b> 계산합니다 — 스마트스토어는 Npay까지 더한 실효 요율(예: 4.95% 영세 · 6.63% 일반)을 넣으세요.</span>
+        <span class="tiny" style="margin:0">카테고리 요율이 가정값과 다르면(예: 가전 7.8%, 패션 10.5%) 내 요율을 넣으세요. 넣으면 <b>이 요율 하나로</b> 계산합니다. 스마트스토어는 상품금액과 배송비에 Npay까지 더한 실효 요율(예: 4.95% 영세 · 6.63% 일반)을 한 번에 넣으세요.</span>
       </div>
 
       <div class="secrow"><h3>확인이 필요한 행</h3><span class="muted" id="flagCount1"></span></div>
@@ -629,7 +629,7 @@ html{scroll-padding-top:84px}
       <div class="res-list" id="list2"></div>
     </div>
 
-    <p class="fineprint">가중치 키워드 규칙이라 같은 문장은 항상 같은 결과, 비용은 0원입니다. 비꼬는 표현처럼 약한 건은 <b>사람 확인</b>으로 빼고, 의료·대출처럼 단정하면 안 되는 문의는 초안을 만들지 않습니다.</p>
+    <p class="fineprint">가중치 키워드 규칙이라 같은 문장은 항상 같은 결과, 비용은 0원입니다. 비꼬는 표현처럼 약한 건은 <b>사람 확인</b>으로 빼고, 의료·대출처럼 단정하면 안 되는 문의는 자동 초안 대신 고정 안내문만 보여 주고 사람 확인으로 뺍니다.</p>
   </section>
 
   <!-- ══════════════════ 탭 3 ══════════════════ -->
@@ -782,7 +782,7 @@ html{scroll-padding-top:84px}
       <details class="map">
         <summary>판정별 전체 목록 — 일치·제외 줄까지</summary>
         <div class="body">
-          <p class="muted" style="margin:0 0 8px">판정 순서는 <b>제외 → 미정산 → 수수료 과다·과소 → 차액 → 일치</b>입니다.</p>
+          <p class="muted" style="margin:0 0 8px">판정 순서는 <b>미정산 → 수수료 과다·과소 → 차액 → 일치(100%) → 일치 → 제외</b>입니다.</p>
           <div class="tblwrap" id="tbl4all"></div>
         </div>
       </details>
@@ -894,7 +894,7 @@ html{scroll-padding-top:84px}
 
     <p class="fineprint">
       단품 오픈 특가 5,000원(정가 9,900원 · 선착순 5명)(<a href="https://ctee.kr/place/noofficework" target="_blank" rel="noopener" data-goatcounter-click="try/mini-ctee" data-goatcounter-title="단품 시트 오픈 특가 5,000원 — 크티에서 결제">크티</a> · <a href="https://litt.ly/noofiice" target="_blank" rel="noopener" data-goatcounter-click="try/mini-littly" data-goatcounter-title="단품 시트 오픈 특가 5,000원 — 리틀리에서 결제">리틀리</a>) · 재고 59,000원 · 쿠팡 정산 49,000원(<a href="https://kmong.com/gig/908254" target="_blank" rel="noopener" data-goatcounter-click="try/kmong-pay" data-goatcounter-title="쿠팡 정산 대조 49,000원 — 크몽 결제">크몽 결제</a>)도 있습니다.
-      직전연도 공급대가 4,800만원 미만 간이과세자라 세금계산서 발급 대상이 아니고, 현금영수증(지출증빙)을 결제 확인 후 발행합니다.
+      직전연도 공급대가 4,800만원 미만 간이과세자라 세금계산서 발급 대상이 아닙니다. 현금영수증(지출증빙)은 리틀리·크티 결제 건은 우아가 발행하고, 크몽 결제 건은 크몽이 결제 화면에서 발행합니다(사후 발급은 결제 후 5일 이내 크몽 고객센터 1544-6254, 카드 결제는 카드 전표).
     </p>
   </div>
 </section>
@@ -1129,7 +1129,7 @@ html{scroll-padding-top:84px}
       ch: '',
       tab: '⑤ 채널 혼합',
       full: '3채널 혼합 한 파일',
-      what: '스마트스토어·쿠팡·11번가 주문을 한 표에 붙여 놓은 모양입니다. 날짜 형식(2026.11.10 / 2026/11/11 / 20261112)과 금액 표기(39900 / "19,800" / 17500원)가 섞여 있고, 재다운로드로 같은 행이 두 번 들어간 경우도 넣었습니다.',
+      what: '스마트스토어·쿠팡·11번가 주문을 한 표에 붙여 놓은 모양입니다. 날짜 형식(2026.11.10 / 2026/11/11 / 20261112)과 금액 표기(39900원 / "19,800")가 섞여 있고, 재다운로드로 같은 행이 두 번 들어간 경우도 넣었습니다.',
       csv: [
         '주문번호,주문일,채널,상품명,수량,주문금액,정산금액,상태',
         '20261110-3001,2026.11.10,스마트스토어,E-501 무선 미니 가습기,1,32900,30719,배송완료',
@@ -1297,8 +1297,11 @@ html{scroll-padding-top:84px}
     }
     var base = rec.amount * (1 - rec.rate);
     /* 금액 열이 상품금액만이면 고객이 낸 배송비를 따로 더한다. 11번가·자사몰은
-       정산서 구조상 배송비가 따로 오므로 더하지 않는다. */
+       정산서 구조상 배송비가 따로 오므로 더하지 않는다.
+       2026-12-22: 스마트스토어는 직접 입력·파일 수수료율 경로에서 배송비가 빠져
+       배송비가 붙은 줄이 전부 가짜 차액이 됐다. 배송비에도 같은 실효 요율을 적용해 더한다. */
     if (!amtHasShip && /쿠팡/.test(rec.channel)) base += rec.ship * (1 - 0.033);
+    else if (!amtHasShip && isSmartstore(rec.channel)) base += rec.ship * (1 - rec.rate);
     return Math.round(base);
   }
   function pctOf(r){
@@ -1355,7 +1358,7 @@ html{scroll-padding-top:84px}
 
       var feeRaw = toNum(get(r,'fee'));
       if (!isNaN(feeRaw)){
-        if (feeIsRate){ rec.feeRate = Math.min(0.6, Math.max(0, feeRaw > 1 ? feeRaw / 100 : feeRaw)); rec.rateSrc = '파일 수수료율'; }
+        if (feeIsRate){ rec.feeRate = Math.min(0.6, Math.max(0, feeRaw >= 1 ? feeRaw / 100 : feeRaw)); rec.rateSrc = '파일 수수료율'; }
         else if (amt > 0){ rec.feeRate = Math.min(0.6, Math.max(0, feeRaw / amt)); rec.rateSrc = '파일 수수료금액'; }
       }
       if (S1.rateOverride !== null){ rec.rate = S1.rateOverride; rec.rateSrc = '직접 입력'; }
@@ -1612,7 +1615,7 @@ html{scroll-padding-top:84px}
     else ch.push('<span class="chip">정산금액 열 없음 — 합계만 계산</span>');
     if (o.feeHeader) ch.push('<span class="chip">수수료 근거 <b>' + (o.feeIsRate ? '파일 수수료율' : '파일 수수료금액') + '</b></span>');
     else if (o.rateOverride !== null) ch.push('<span class="chip">수수료 근거 <b>직접 입력 ' + pctOf(o.rateOverride) + '%</b></span>');
-    else if (o.hasNpay) ch.push('<span class="chip">수수료 근거 <b>판매 3% + Npay ' + NPAY.rate + '%</b>' + (S1.chOverride ? ' (선택값)' : (S1.chDetected ? ' — ' + esc(S1.chDetected) + '으로 스마트스토어 인식' : '')) + '</span>');
+    else if (o.hasNpay) ch.push('<span class="chip">수수료 근거 <b>판매 3% + Npay ' + NPAY.rate + '%</b>' + (S1.chOverride ? ' (선택값)' : (S1.chDetected ? ' — ' + esc(S1.chDetected) + (/열$/.test(S1.chDetected) ? '로' : '으로') + ' 스마트스토어 인식' : '')) + '</span>');
     else if (S1.chOverride) ch.push('<span class="chip">수수료 근거 <b>선택값 — ' + esc(S1.chOverride) + '</b></span>');
     else ch.push('<span class="chip">수수료 근거 <b>채널 가정값</b></span>');
     $('#chips1').innerHTML = ch.join('');
@@ -2102,11 +2105,12 @@ html{scroll-padding-top:84px}
 
   function runClassify(){
     var raw = $('#ta2').value || '';
-    var lines = raw.split('\n').map(function(l){ return l.replace(/^\s*(?:\d+[.)]|[-*•])\s*/, '').trim(); })
+    /* 2026-12-22: 줄머리 목록기호는 뒤에 공백이 있을 때만 지운다 — '2026.12.22'·'3.5만원'의 날짜·소수를 자르지 않게 */
+    var lines = raw.split('\n').map(function(l){ return l.replace(/^\s*(?:\d{1,3}[.)]\s+|[-*•]\s+)/, '').trim(); })
       .filter(function(l){ return l.length > 0; });
     var at = [];
     if (!lines.length){
-      $('#msg2').innerHTML = '<div class="note err" style="margin-top:14px"><b>문의 문장이 없습니다.</b> 한 줄에 한 건씩 붙여 넣거나 <b>샘플 10건 불러오기</b>를 눌러 주세요.</div>';
+      $('#msg2').innerHTML = '<div class="note err" style="margin-top:14px"><b>문의 문장이 없습니다.</b> 한 줄에 한 건씩 붙여 넣거나 <b>샘플 10건</b>을 눌러 주세요.</div>';
       $('#sum2').classList.add('hidden');
       return;
     }
@@ -2118,6 +2122,7 @@ html{scroll-padding-top:84px}
     var items = lines.map(function(text){
       var c = classify(text, IND);
       var p = priorityOf(text, c.label, IND);
+      if (c.guessed) p.why = p.why.map(function(w){ return w === '상품·사용 문의 기본' ? '규칙 미해당' : w; });
       var d, label = c.label;
       if (c.guessed){
         label = '유형 미확정';
@@ -2248,7 +2253,9 @@ html{scroll-padding-top:84px}
      예전에는 25:99를 01:00로 보정해 잘못된 예약이 정상처럼 보였다. */
   function clock3Detail(s){
     s = String(s == null ? '' : s);
-    var m = s.match(/(\d{1,2})\s*[:시]\s*(\d{1,2})?/);
+    /* 2026-12-22: '2시 2026-12-22'에서 연도 앞자리 '20'을 분으로 읽던 문제.
+       ':' 표기는 그대로 분까지 읽고, '시' 표기는 분이 숫자 경계일 때만 분으로 읽는다('2시 30분'·'2시 30'은 읽고 '시 2026'은 0분). */
+    var m = s.match(/(\d{1,2})\s*:\s*(\d{1,2})/) || s.match(/(\d{1,2})\s*시(?:\s*(\d{1,2})(?!\d)\s*분?)?/);
     if (!m) return null;
     var h = +m[1], mi = m[2] ? +m[2] : 0;
     if (h > 23 || mi > 59) return { bad: true, h: h, mi: mi, raw: m[0] };
@@ -2272,15 +2279,22 @@ html{scroll-padding-top:84px}
   function parseDt3Detail(v, baseISO){
     var s = String(v == null ? '' : v).trim();
     if (!s) return { ok: false, reason: '' };
-    var y, mo, d, m = s.match(/(\d{4})\s*[-.\/년]\s*(\d{1,2})\s*[-.\/월]\s*(\d{1,2})/);
+    var bISO = String(baseISO || today());
+    var y, mo, d, noYear = false, m = s.match(/(\d{4})\s*[-.\/년]\s*(\d{1,2})\s*[-.\/월]\s*(\d{1,2})/);
     if (m){ y = +m[1]; mo = +m[2]; d = +m[3]; }
     else {
-      m = s.match(/(\d{1,2})\s*[-.\/]\s*(\d{1,2})/);
+      /* 2026-12-22: '12월 24일'처럼 연도 없이 쓰는 한국어 표기도 읽는다 */
+      m = s.match(/(\d{1,2})\s*[-.\/]\s*(\d{1,2})/) || s.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
       if (!m) return { ok: false, reason: '날짜 형식이 아닙니다' };
-      y = +(String(baseISO || today()).slice(0, 4)); mo = +m[1]; d = +m[2];
+      y = +bISO.slice(0, 4); mo = +m[1]; d = +m[2]; noYear = true;
     }
     if (!(mo >= 1 && mo <= 12)) return { ok: false, reason: '월이 1~12 범위 밖입니다(' + mo + '월)' };
     if (!(d >= 1 && d <= 31)) return { ok: false, reason: '일이 1~31 범위 밖입니다(' + d + '일)' };
+    if (noYear){
+      /* 연도가 없으면 기준일과 가장 가까운 해로 본다 — 12월에 적은 '1/5'는 내년 예약 */
+      var bm = baseMs(bISO);
+      if (bm !== null && Date.UTC(y, mo - 1, d) - bm < -183 * 86400000) y += 1;
+    }
     var dim = daysInMonth3(y, mo);
     if (d > dim) return { ok: false, reason: y + '년 ' + mo + '월은 ' + dim + '일까지만 있습니다(' + mo + '/' + d + ')' };
     var c = clock3Detail(s);
@@ -2369,7 +2383,8 @@ html{scroll-padding-top:84px}
         rs.push({ code: 'far', group: '기간 밖(D+3~)', text: 'D+' + r.diff + ' — 기준일+2일까지만 뽑습니다' });
       }
       var st = String(r.status || '').replace(/\s/g, '');
-      var stOk = /확정|변경/.test(st) && !/취소/.test(st);
+      /* 2026-12-22: '미확정'·'확정예정'을 '확정'으로 잡아 보낼 대상에 넣던 문제 — 부정 상태를 먼저 뺀다 */
+      var stOk = /확정|변경/.test(st) && !/취소|미확정|확정예정|변경예정|보류|대기/.test(st);
       if (!stOk){
         rs.push({ code: 'status', group: st ? '상태 ' + st : '상태 빈칸',
           text: st ? '상태가 ‘' + r.status + '’ — 확정·변경만 대상' : '상태 칸이 비었습니다(확정·변경만 대상)' });
@@ -2625,7 +2640,7 @@ html{scroll-padding-top:84px}
     },
     {
       key: 'clinic', full: '의원·한의원 — 예약 15건',
-      desc: '진료·상담 예약입니다. 예약 변경과 내원완료·노쇼가 섞여 있고, 접수 담당이 다르게 적힌 같은 건(중복)도 들어 있습니다.',
+      desc: '진료·상담 예약입니다. 예약 변경과 내원완료·노쇼가 섞여 있고, 접수 창구가 다르게 적힌 같은 건(중복)도 들어 있습니다.',
       rows: [
         { rec: -2, off: 0, time: '09:30', name: '김○○', phone: '010-****-2101', item: '어깨 통증 상담', chan: '전화', staff: '실장', status: '확정', sent: '미발송' },
         { rec: -3, off: 0, time: '11:00', name: '박○○', phone: '010-****-2212', item: '한약 상담(소화)', chan: '방문', staff: '원장', status: '변경', sent: '미발송', memo: '오전으로 당김' },
@@ -2753,7 +2768,7 @@ html{scroll-padding-top:84px}
     '주방용품': 10.8, '생활용품': 7.8, '가전/디지털': 7.8, '패션': 10.5,
     '뷰티': 9.6, '출산/유아': 10.0, '문구/사무용품': 10.8, '기타': 10.8
   };
-  var WHY_ORDER4 = { '미정산': 1, '수수료 과다': 2, '수수료 과소': 3, '차액': 4, '일치(100%)': 5, '일치': 6, '제외': 7 };
+  var WHY_ORDER4 = { '금액 읽기 실패': 0, '미정산': 1, '수수료 과다': 2, '수수료 과소': 3, '차액': 4, '일치(100%)': 5, '일치': 6, '제외': 7 };
   var SVC4 = { base: 1000000, fee: 55000 };
 
   var S4 = {
@@ -2772,7 +2787,11 @@ html{scroll-padding-top:84px}
     var s = String(v).trim();
     if (!s) return 0;
     var neg = /^\(.*\)$/.test(s);
-    s = s.replace(/[\u20a9\uc6d0\s,]/g, '').replace(/[^0-9.\-]/g, '');
+    s = s.replace(/[\u20a9\uc6d0\s,]/g, '');
+    /* 지수 표기(1E+05)는 금액으로 읽지 않는다(2026-12-22) — 탭1 toNum과 같은 방어.
+       예전에는 E·+를 지워 '105'로 읽어 수수료·판정이 조용히 틀어졌다. */
+    if (/[eE]/.test(s)) return NaN;
+    s = s.replace(/[^0-9.\-]/g, '');
     if (!s || s === '-' || s === '.') return 0;
     var n = parseFloat(s);
     if (!isFinite(n)) return 0;
@@ -2957,13 +2976,17 @@ html{scroll-padding-top:84px}
     t.slice(hi + 1).forEach(function(r){
       var no = String(r[c.no] === undefined ? '' : r[c.no]).trim();
       if (!no) return;
+      var amtRaw = c.amt >= 0 ? String(r[c.amt] === undefined ? '' : r[c.amt]).trim() : '';
+      var amtVal = num4(amtRaw);
+      var shipVal = c.ship >= 0 ? num4(r[c.ship]) : 0;
       rows.push({
         no: no,
         d: c.d >= 0 ? String(r[c.d] || '').trim() : '',
         p: c.p >= 0 ? String(r[c.p] || '').trim() : '',
         c: c.cat >= 0 ? String(r[c.cat] || '').trim() : '',
-        amt: num4(r[c.amt]),
-        ship: c.ship >= 0 ? num4(r[c.ship]) : 0,
+        amt: isNaN(amtVal) ? 0 : amtVal,
+        amtBad: isNaN(amtVal) ? amtRaw : '',
+        ship: isNaN(shipVal) ? 0 : shipVal,
         st: c.st >= 0 ? (String(r[c.st] || '').trim() || '구매확정') : '구매확정'
       });
     });
@@ -2983,15 +3006,18 @@ html{scroll-padding-top:84px}
     t.slice(hi + 1).forEach(function(r){
       var no = String(r[c.no] === undefined ? '' : r[c.no]).trim();
       if (!no) return;
+      var paidRaw = String(r[c.paid] === undefined ? '' : r[c.paid]).trim();
+      var paidVal = num4(paidRaw);
       rows.push({
         no: no,
         d: '', kind: '',
-        amt: c.amt >= 0 ? num4(r[c.amt]) : 0,
-        fee: c.fee >= 0 ? num4(r[c.fee]) : 0,
-        feeVat: c.feeVat >= 0 ? num4(r[c.feeVat]) : 0,
-        sf: c.sf >= 0 ? num4(r[c.sf]) : 0,
-        adj: c.adj >= 0 ? num4(r[c.adj]) : 0,
-        paid: num4(r[c.paid])
+        amt: c.amt >= 0 ? (num4(r[c.amt]) || 0) : 0,
+        fee: c.fee >= 0 ? (num4(r[c.fee]) || 0) : 0,
+        feeVat: c.feeVat >= 0 ? (num4(r[c.feeVat]) || 0) : 0,
+        sf: c.sf >= 0 ? (num4(r[c.sf]) || 0) : 0,
+        adj: c.adj >= 0 ? (num4(r[c.adj]) || 0) : 0,
+        paid: isNaN(paidVal) ? 0 : paidVal,
+        paidBad: isNaN(paidVal) ? paidRaw : ''
       });
     });
     return { rows: rows, table: t, headerRow: hi,
@@ -3028,9 +3054,10 @@ html{scroll-padding-top:84px}
     S4.sr.forEach(function(r){
       var no = String(r.no || '').trim();
       if (!no) return;
-      var a = agg[no] || (agg[no] = { paid: 0, fee: 0, feeVat: 0, sf: 0, adj: 0, rows: 0 });
+      var a = agg[no] || (agg[no] = { paid: 0, fee: 0, feeVat: 0, sf: 0, adj: 0, rows: 0, paidBad: '' });
       a.paid += num4(r.paid); a.fee += num4(r.fee); a.feeVat += num4(r.feeVat);
       a.sf += num4(r.sf); a.adj += num4(r.adj); a.rows++;
+      if (r.paidBad) a.paidBad = r.paidBad;
     });
     var ratio = S4.mode === 'monthly' ? 1 : 0.7;
     var vat = S4.cfg.vat / 100, shipR = S4.cfg.shipFee / 100;
@@ -3046,16 +3073,17 @@ html{scroll-padding-top:84px}
       var amt = num4(o.amt), ship = num4(o.ship);
       var fee = xround4(amt * rate), feeVat = xround4(fee * vat), sf = xround4(ship * shipR);
       var base = amt + ship - fee - feeVat - sf;
-      var a = agg[String(o.no).trim()] || { paid: 0, fee: 0, feeVat: 0, sf: 0, adj: 0, rows: 0 };
+      var a = agg[String(o.no).trim()] || { paid: 0, fee: 0, feeVat: 0, sf: 0, adj: 0, rows: 0, paidBad: '' };
       var payExp = xround4(base * ratio) - a.adj;
       var paid = a.paid, feeAct = a.fee, feeVatAct = a.feeVat, sfAct = a.sf;
       var feeExp = fee + feeVat + sf;
       var feeActTotal = feeAct + feeVatAct + sfAct;
       var payDiff = null, feeDiff = null, why;
+      var badRaw = o.amtBad || a.paidBad || '';
 
-      if (st !== '구매확정'){
-        why = '제외';
-        /* 구매확정 전 상태(배송중·배송완료·결제완료 등)도 대상에서 빠진다 — 취소·반품과 나눠 센다(2026-12-19) */
+      if (badRaw){
+        why = '금액 읽기 실패';
+      } else if (st !== '구매확정'){
         if (/취소|반품|환불/.test(st)) exclCancel++; else exclUnconfirmed++;
       } else {
         if (a.rows) settledN++;
@@ -3075,7 +3103,7 @@ html{scroll-padding-top:84px}
         fee: fee, feeVat: feeVat, sf: sf, base: base,
         paid: paid, feeAct: feeAct, feeVatAct: feeVatAct, sfAct: sfAct,
         feeActTotal: feeActTotal, feeExp: feeExp, payExp: payExp,
-        payDiff: payDiff, feeDiff: feeDiff,
+        payDiff: payDiff, feeDiff: feeDiff, badRaw: badRaw,
         applied: (st === '구매확정' && amt > 0) ? ((feeAct + feeVatAct) / (1 + vat) / amt) : null,
         why: why, check: (why !== '일치' && why !== '일치(100%)' && why !== '제외')
       });
@@ -3088,18 +3116,19 @@ html{scroll-padding-top:84px}
       amt: 0, base: 0, paid: 0,
       miss: 0, missAmt: 0, diff: 0, diffAmt: 0,
       feeOver: 0, feeOverAmt: 0, feeUnder: 0, ok: 0, open: 0,
-      feeAct: 0, feeVatAct: 0, sfAct: 0
+      feeAct: 0, feeVatAct: 0, sfAct: 0, bad: 0
     };
     buy.forEach(function(r){
       sum.amt += r.amt; sum.base += r.base; sum.paid += r.paid;
       sum.feeAct += r.feeAct; sum.feeVatAct += r.feeVatAct; sum.sfAct += r.sfAct;
-      if (r.why === '미정산'){ sum.miss++; sum.missAmt += r.base; }
+      if (r.why === '금액 읽기 실패'){ sum.bad++; }
+      else if (r.why === '미정산'){ sum.miss++; sum.missAmt += r.base; }
       else if (r.why === '차액'){ sum.diff++; sum.diffAmt += r.payDiff; }
       else if (r.why === '수수료 과다'){ sum.feeOver++; sum.feeOverAmt += r.feeDiff; }
       else if (r.why === '수수료 과소'){ sum.feeUnder++; }
       else { sum.ok++; }
     });
-    sum.open = sum.miss + sum.diff + sum.feeOver + sum.feeUnder;
+    sum.open = sum.miss + sum.diff + sum.feeOver + sum.feeUnder + sum.bad;
     sum.svc = sum.amt >= SVC4.base ? SVC4.fee : 0;
 
     var flags = rows.filter(function(r){ return r.check; });
@@ -3114,7 +3143,7 @@ html{scroll-padding-top:84px}
 
   /* ── 화면 ── */
   function whyClass4(w){
-    if (w === '미정산') return 's1';
+    if (w === '미정산' || w === '금액 읽기 실패') return 's1';
     if (w === '차액' || w === '수수료 과다') return 's2';
     return 's3';
   }
@@ -3127,7 +3156,7 @@ html{scroll-padding-top:84px}
       var tds = '';
       tds += '<td data-label="주문번호">' + esc(r.no) + '</td>';
       tds += '<td data-label="카테고리">' + esc(r.c || '—') + (r.known === false ? ' <span class="muted">(기타 적용)</span>' : '') + '</td>';
-      tds += '<td class="num" data-label="판매금액">' + fmt(r.amt) + '</td>';
+      tds += '<td class="num" data-label="판매금액">' + (r.badRaw ? esc(r.badRaw) : fmt(r.amt)) + '</td>';
       if (full) tds += '<td class="num" data-label="기대 정산대상">' + fmt(r.base) + '</td>';
       tds += '<td class="num" data-label="기대 지급">' + (r.st === '구매확정' ? fmt(r.payExp) : '—') + '</td>';
       tds += '<td class="num" data-label="실제 지급">' + (r.paid ? fmt(r.paid) : '없음') + '</td>';
@@ -3137,7 +3166,7 @@ html{scroll-padding-top:84px}
       tds += '<td class="num" data-label="지급 차액">' + (r.st === '구매확정' ? signed4(r.payDiff) : '—') + '</td>';
       tds += '<td class="num" data-label="수수료 차이">' + (r.st === '구매확정' && r.why !== '미정산' ? signed4(r.feeDiff) : '—') + '</td>';
       if (full) tds += '<td class="num" data-label="적용 요율">' + (r.applied === null ? '—' : (r.applied * 100).toFixed(2) + '%') + '</td>';
-      tds += '<td class="whycell" data-label="판정"><span class="why ' + whyClass4(r.why) + '">' + esc(r.why) + '</span></td>';
+      tds += '<td class="whycell" data-label="판정"><span class="why ' + whyClass4(r.why) + '">' + esc(r.why) + '</span>' + (r.badRaw ? ' <span class="muted">(' + esc(r.badRaw) + ' · 지수 표기)</span>' : '') + '</td>';
       return '<tr>' + tds + '</tr>';
     }).join('');
     return '<table><thead><tr>' + head.map(function(x){ return '<th>' + x + '</th>'; }).join('') +
@@ -3153,11 +3182,18 @@ html{scroll-padding-top:84px}
     if (!S4.sr.length){
       msg += '<div class="note" style="margin-top:12px"><b>정산서에서 읽은 행이 0건입니다.</b> 정산 전이면 모든 구매확정 주문이 미정산으로 보입니다. 정산서 파일을 올리거나 샘플로 먼저 확인해 보세요.</div>';
     }
-    var mism = s.diff + s.feeOver + s.feeUnder;
+    /* 2026-12-22: 주정산 70%로 고른 채 100% 월정산 정산서를 넣으면 줄들이 '일치(100%)'로 빠져
+       mism에 잡히지 않아 안내가 뜨지 않았다. 주정산일 때는 일치(100%) 건수도 불일치로 센다. */
+    var ok100 = 0;
+    o.rows.forEach(function(r){ if (r.why === '일치(100%)') ok100++; });
+    var mism = s.diff + s.feeOver + s.feeUnder + (S4.mode === 'weekly' ? ok100 : 0);
     if (o.settledN >= 3 && mism >= o.settledN - 1){
       msg += '<div class="note" style="margin-top:12px"><b>정산서가 있는 줄이 거의 전부 ‘차액’입니다.</b> 내 계정의 정산 방식이 지금 선택한 것과 다를 수 있습니다. ' +
-        (S4.mode === 'weekly' ? '월정산(100%)이면 30%가 늘 모자라 보입니다.' : '주정산(70%)이면 30%를 기대한 것이라 늘 남아 보입니다.') +
+        (S4.mode === 'weekly' ? '월정산(100%)이면 기대(70%)보다 30% 더 들어옵니다.' : '주정산(70%)이면 기대(100%)보다 30% 모자라 보입니다.') +
         ' 쿠팡 윙 <b>정산현황</b>을 확인해 위 정산 방식을 바꿔 보세요.</div>';
+    }
+    if (s.bad){
+      msg += '<div class="note err" style="margin-top:12px"><b>금액 읽기 실패 ' + fmt(s.bad) + '건.</b> 지수 표기(예: 1E+05)라 금액을 읽지 못했습니다. 엑셀에서 열 폭을 넓혀 다시 저장하세요.</div>';
     }
     $('#msg4').innerHTML = msg;
 
@@ -3173,7 +3209,7 @@ html{scroll-padding-top:84px}
       '<div class="kpi hl"><div class="l">실제 지급액 합계</div><div class="v">' + fmt(s.paid) + '<small>원</small></div>' +
         '<div class="n">아직 안 들어온 돈 ' + fmt(s.base - s.paid) + '원 (미정산 + 주정산 잔액 + 차액)</div></div>' +
       '<div class="kpi warn"><div class="l">확인 필요</div><div class="v">' + fmt(s.open) + '<small>건</small></div>' +
-        '<div class="n">미정산 ' + fmt(s.miss) + ' · 차액 ' + fmt(s.diff) + ' · 수수료 ' + fmt(s.feeOver + s.feeUnder) + '</div>' +
+        '<div class="n">미정산 ' + fmt(s.miss) + ' · 차액 ' + fmt(s.diff) + ' · 수수료 ' + fmt(s.feeOver + s.feeUnder) + (s.bad ? ' · 금액 읽기 실패 ' + fmt(s.bad) : '') + '</div>' +
         '<div class="kbar"><i style="width:' + Math.round(s.open / Math.max(1, s.buy) * 100) + '%"></i></div></div>';
 
     var ch = [];
