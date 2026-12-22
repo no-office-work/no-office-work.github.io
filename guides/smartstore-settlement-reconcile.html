@@ -8,22 +8,22 @@
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<title>스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표, 10줄 예시, 차액 수식</title>
-<meta name="description" content="스마트스토어센터에서 주문 엑셀과 건별 정산내역을 꺼내는 경로, 두 파일의 핵심 열 8개 매칭 표. 결제수수료(Npay 1.947~3.630%)와 매출연동수수료(3%)가 두 줄인 이유, 배송비 별도 줄, 10줄에서 걸리는 3가지, 검산 수식까지.">
+<title>스마트스토어 정산 대조 — 정산내역·주문내역 핵심 열 8개, 차액 수식</title>
+<meta name="description" content="스마트스토어센터에서 주문 엑셀과 건별 정산내역을 꺼내 열 8개를 맞추는 대조표. 100원 넘는 차액만 남기는 XLOOKUP·SUMIFS 수식과 10줄 예시, 앞 10줄 무료 대조까지.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/smartstore-settlement-reconcile.html">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="업무 자동화 세팅">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표와 차액 수식">
-<meta property="og:description" content="정산예정금액에 수수료가 이미 빠져 있습니다. 열 8개를 맞추고, 배송비 줄과 주문후 변동금액을 더해, 100원 넘는 차액만 남기는 순서.">
+<meta property="og:title" content="스마트스토어 정산 대조 — 정산내역·주문내역 핵심 열 8개, 차액 수식">
+<meta property="og:description" content="스마트스토어센터에서 주문 엑셀과 건별 정산내역을 꺼내 열 8개를 맞추는 대조표. 100원 넘는 차액만 남기는 XLOOKUP·SUMIFS 수식과 10줄 예시, 앞 10줄 무료 대조까지.">
 <meta property="og:image" content="https://no-office-work.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://no-office-work.github.io/guides/smartstore-settlement-reconcile.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="스마트스토어 정산내역·주문내역 대조 — 열 맞추기 표와 차액 수식">
-<meta name="twitter:description" content="두 파일 꺼내는 경로 · 열 8개 매칭 · 10줄 가상 예시 3사례 · XLOOKUP/SUMIFS 검산.">
+<meta name="twitter:title" content="스마트스토어 정산 대조 — 정산내역·주문내역 핵심 열 8개, 차액 수식">
+<meta name="twitter:description" content="스마트스토어센터에서 주문 엑셀과 건별 정산내역을 꺼내 열 8개를 맞추는 대조표. 100원 넘는 차액만 남기는 XLOOKUP·SUMIFS 수식과 10줄 예시, 앞 10줄 무료 대조까지.">
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <link rel="stylesheet" href="guide.css">
 <style>

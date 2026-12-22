@@ -8,22 +8,22 @@
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<title>쿠팡 정산서·주문내역서 대조 — 열 맞추기 표와 차액 수식, 10줄 예시</title>
-<meta name="description" content="쿠팡 정산이 계산과 다를 때 보는 순서. WING 정산내역서·주문내역서 열 7개 매칭 표, XLOOKUP으로 주문별 입금액 맞추기, 100원 넘는 차액만 남기는 FILTER 수식, 10줄 예시에서 걸리는 3가지. 주정산 70%·이용료 55,000원 포함.">
+<title>쿠팡 정산 대조 — 정산서·주문내역서 열 7개와 100원 넘는 차액 수식</title>
+<meta name="description" content="쿠팡 정산이 계산과 다를 때 보는 순서. 정산내역서·주문내역서 열 7개 매칭 표와 XLOOKUP·FILTER 수식, 정산서 10줄 예시에서 걸리는 누락·이중차감·반올림 3가지.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/coupang-settlement-check.html">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="업무 자동화 세팅">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="쿠팡 정산서·주문내역서 대조 — 열 맞추기 표와 차액 수식">
-<meta property="og:description" content="정산내역서와 주문내역서의 열 7개를 맞추고, 100원 넘는 차액만 남기는 수식. 정산서 10줄 가상 예시로 누락·이중차감·반올림 3가지를 짚습니다.">
+<meta property="og:title" content="쿠팡 정산 대조 — 정산서·주문내역서 열 7개와 100원 넘는 차액 수식">
+<meta property="og:description" content="쿠팡 정산이 계산과 다를 때 보는 순서. 정산내역서·주문내역서 열 7개 매칭 표와 XLOOKUP·FILTER 수식, 정산서 10줄 예시에서 걸리는 누락·이중차감·반올림 3가지.">
 <meta property="og:image" content="https://no-office-work.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://no-office-work.github.io/guides/coupang-settlement-check.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="쿠팡 정산서·주문내역서 대조 — 열 맞추기 표와 차액 수식">
-<meta name="twitter:description" content="열 7개 매칭 표 · XLOOKUP/VLOOKUP · 100원 이상 차액 필터 · 정산서 10줄 가상 예시 3사례.">
+<meta name="twitter:title" content="쿠팡 정산 대조 — 정산서·주문내역서 열 7개와 100원 넘는 차액 수식">
+<meta name="twitter:description" content="쿠팡 정산이 계산과 다를 때 보는 순서. 정산내역서·주문내역서 열 7개 매칭 표와 XLOOKUP·FILTER 수식, 정산서 10줄 예시에서 걸리는 누락·이중차감·반올림 3가지.">
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <link rel="stylesheet" href="guide.css">
 <style>
