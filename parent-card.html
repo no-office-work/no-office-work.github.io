@@ -103,7 +103,7 @@
   /* ── HERO: 불 꺼진 거실 ── */
   .hero{position:relative;height:150vh;height:150svh}
   .hero-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;color:var(--ghost)}
-  .hero-media{position:absolute;z-index:0;left:0;bottom:0;width:204%;transform:translateX(-19%);pointer-events:none;
+  .hero-media{position:absolute;z-index:0;left:0;bottom:0;width:204%;transform:translateX(-19%);pointer-events:none;will-change:opacity;
     -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.5) 8%,#000 24%,#000 86%,rgba(0,0,0,.45) 95%,transparent 100%);
     mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.5) 8%,#000 24%,#000 86%,rgba(0,0,0,.45) 95%,transparent 100%);
   }
@@ -130,9 +130,9 @@
   @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 
   /* ── 스크롤 스토리텔링 (어둠) ── */
-  .steps{position:relative;z-index:2;padding:8svh 22px 10svh;display:flex;flex-direction:column;gap:0}
+  .steps{position:relative;z-index:2;padding:22svh 22px 10svh;display:flex;flex-direction:column;gap:0}
   .step-block{min-height:64svh;display:flex;align-items:center;will-change:transform}
-  .step-block.step-scene{flex-direction:column;justify-content:center;gap:26px}
+  .step-block.step-scene{flex-direction:column;justify-content:center;gap:16svh}
   .step-scene .scene2{width:calc(100% + 44px);margin:0 -22px;overflow:hidden;pointer-events:none}
   .step-scene .scene2 img{display:block;width:100%;height:auto;transform:scale(1.04);will-change:transform;
     -webkit-mask-image:
@@ -291,9 +291,9 @@
     .hero-copy{margin:auto 0;padding:0 clamp(24px,4.2vw,60px) 60px;max-width:760px}
     .hero h1{font-size:clamp(36px,3.2vw,46px);line-height:1.34;margin-bottom:20px}
     .lead{font-size:16px;margin-bottom:30px}
-    .steps{padding:8vh 24px 12vh;gap:0}
+    .steps{padding:16vh 24px 12vh;gap:0}
     .step-block{min-height:58vh}
-    .step-block.step-scene{min-height:72vh;gap:34px}
+    .step-block.step-scene{min-height:72vh;gap:10vh}
     .step-scene .scene2{width:min(720px,100%);margin:0 auto}
     .step-line{font-size:clamp(28px,2.5vw,38px)}
     .dawn{height:150vh}
@@ -350,16 +350,17 @@
 
 <section class="steps" id="steps" aria-label="오늘의 밤">
   <div class="step-block step-scene" data-parallax>
-    <figure class="scene2 reveal" aria-hidden="true">
-      <img id="scene2-img" data-parallax-img src="img/parent-card-scene2.png" alt="" width="1344" height="756" loading="lazy" decoding="async">
-    </figure>
-    <div class="step-inner reveal" style="--d:120ms">
+    <div class="step-inner reveal">
       <span class="step-no" aria-hidden="true">01</span>
       <p class="step-line">
-        <span class="mask"><span class="mline">오늘도 목소리가 커졌던 게</span></span>
-        <span class="mask" style="--d:160ms"><span class="mline">자꾸 마음에 걸리나요.</span></span>
+        <span class="mask"><span class="mline">오늘도 아이에게</span></span>
+        <span class="mask" style="--d:160ms"><span class="mline">목소리가 커졌던 게</span></span>
+        <span class="mask" style="--d:320ms"><span class="mline">자꾸 마음에 걸리나요.</span></span>
       </p>
     </div>
+    <figure class="scene2 reveal" style="--d:150ms" aria-hidden="true">
+      <img id="scene2-img" data-parallax-img src="img/parent-card-scene2.png" alt="" width="1344" height="756" loading="lazy" decoding="async">
+    </figure>
   </div>
   <div class="step-block" data-parallax>
     <div class="step-inner reveal">
@@ -890,6 +891,8 @@
   var bar = document.getElementById('progress-bar');
   var hero = document.getElementById('top');
   var heroImg = document.getElementById('hero-img');
+  var heroMedia = document.querySelector('.hero-media');
+  var heroVeil = document.querySelector('.hero-veil');
   var heroCopy = document.getElementById('hero-copy');
   var heroTop = document.querySelector('.hero-top');
   var steps = document.getElementById('steps');
@@ -934,6 +937,9 @@
       if (dawnInner) dawnInner.style.setProperty('--on', '1');
       if (dawnText) dawnText.style.opacity = '1';
       heroImg.style.transform = '';
+      heroImg.style.filter = '';
+      if (heroMedia) heroMedia.style.opacity = '';
+      if (heroVeil) heroVeil.style.opacity = '';
       heroCopy.style.opacity = '';
       heroCopy.style.transform = '';
       if (heroTop) heroTop.style.opacity = '';
@@ -980,6 +986,11 @@
 
     var hp = clamp01(y / heroSticky);
     heroImg.style.transform = 'translate3d(0,' + (-hp * 22).toFixed(1) + 'px,0) scale(' + (1.05 + hp * 0.09).toFixed(4) + ')';
+    /* 위 거실 사진은 스크롤에 따라 밝기를 낮추며 어둠 속으로 완전히 사라진다 */
+    var imgFade = 1 - smooth(0.18, 0.78, hp);
+    heroImg.style.filter = 'brightness(' + (1 - 0.7 * smooth(0.12, 0.78, hp)).toFixed(3) + ')';
+    if (heroMedia) heroMedia.style.opacity = imgFade.toFixed(3);
+    if (heroVeil) heroVeil.style.opacity = imgFade.toFixed(3);
     var fade = 1 - smooth(0.12, 0.72, hp);
     heroCopy.style.opacity = fade.toFixed(3);
     heroCopy.style.transform = 'translate3d(0,' + (-hp * 46).toFixed(1) + 'px,0)';
