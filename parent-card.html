@@ -175,25 +175,6 @@
   footer .notice{margin:0 0 12px;font-size:11.5px;color:rgba(214,193,165,.58)}
   footer .privacy{margin:0;font-size:11px;font-weight:300;line-height:1.75;color:rgba(214,193,165,.42)}
 
-  /* modal */
-  .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:18px}
-  .modal[hidden]{display:none}
-  .modal-bg{position:absolute;inset:0;background:rgba(8,7,6,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-  .dialog{position:relative;width:100%;max-width:420px;max-height:88vh;overflow-y:auto;padding:26px 22px 22px;border-radius:22px;border:1px solid var(--amber-line);background:#1F1B18;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-  .dialog .step{margin-bottom:8px}
-  .dialog h2{margin:0 0 10px;font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.4;color:var(--ivory)}
-  .dialog p{margin:0 0 12px;font-size:13.5px;font-weight:300;line-height:1.8;color:var(--body)}
-  .dialog p b{font-weight:600;color:var(--ivory)}
-  .mprice{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px}
-  .mprice b{font-size:20px;font-weight:800;color:var(--ivory);letter-spacing:-.03em}
-  .mprice s{font-size:12.5px;color:rgba(214,193,165,.55)}
-  .mprice small{font-size:11.5px;color:var(--mute)}
-  .dialog .fine{margin:12px 0 14px;font-size:11px;line-height:1.65;color:rgba(214,193,165,.55);text-align:center}
-  .dialog .fine a{color:rgba(234,204,164,.85)}
-  .dialog .btn + .btn{margin-top:8px}
-  .x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(246,239,229,.04);color:var(--text);font-size:18px;line-height:1;display:grid;place-items:center}
-  body.modal-open{overflow:hidden}
-
   @media (min-width:720px){
     .wrap{padding:0 24px 56px}
     .top{padding-top:26px}
@@ -313,8 +294,8 @@
       </div>
     </details>
 
-    <button type="button" id="paid-btn" class="btn primary wide" data-goatcounter-click="parent-card-pay-click" data-goatcounter-title="오픈 이벤트 1,000원 — 맞춤 편지 신청 안내 열기">오픈 이벤트 1,000원 맞춤 편지 신청하기</button>
-    <p class="hint">지금은 오픈 첫 테스트 중이라 결제 링크 연결 전입니다. 버튼을 누르면 먼저 안내를 보여 드려요.</p>
+    <a id="paid-btn" class="btn primary wide" href="https://litt.ly/noofiice/sale/6jOljgH" target="_blank" rel="noopener" data-goatcounter-click="parent-card-pay-click" data-goatcounter-title="오픈 이벤트 1,000원 — 맞춤 편지 신청 (리틀리 결제)">오픈 이벤트 1,000원 맞춤 편지 신청하기</a>
+    <p class="hint">리틀리 안전 결제 페이지로 이동 · 결제 시 오늘 순간·원하는 톤·이메일만 적으면 끝</p>
   </section>
 
   <footer>
@@ -322,22 +303,6 @@
     <p class="notice">AI가 입력 내용을 바탕으로 초안을 작성하고 운영 원칙에 맞춰 보내드리는 디지털 편지입니다. 의료·심리상담이 아니며, 위기 상황에서는 자살예방상담전화 109로 연락해 주세요.</p>
     <p class="privacy">입력한 한 줄은 브라우저 안에서만 카드에 반영되며 서버로 전송되지 않습니다. 방문 수 집계 — 페이지 조회수와 익명 클릭·선택 이벤트를 셉니다(GoatCounter — 쿠키 없음, 개인 식별 정보 저장 안 함). 입력한 한 줄은 전송하지 않습니다.</p>
   </footer>
-</div>
-
-<!-- 1,000원 신청 안내 모달 (실결제 연동 전 · 정직 안내) -->
-<div class="modal" id="paid-modal" hidden>
-  <div class="modal-bg" data-close="1"></div>
-  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" tabindex="-1">
-    <button class="x" type="button" id="modal-x" aria-label="닫기">×</button>
-    <p class="step">오픈 첫 테스트</p>
-    <h2 id="modal-title">지금은 오픈 첫 테스트 중입니다</h2>
-    <p class="mprice"><span class="evt">오픈 이벤트</span> <b>1,000원</b> <s>정가 2,900원</s> <small>단건 · 구독 아님</small></p>
-    <p id="modal-desc">아직 1,000원 결제 링크를 연결하는 중이라, 지금 이 화면에서는 <b>결제가 진행되지 않습니다.</b> 링크가 열리면 이 버튼으로 바로 결제하실 수 있어요.</p>
-    <p>바로 받아 보시겠다면 <b>메일로 알림·신청</b>을 남겨 주세요. 오늘의 순간과 듣고 싶은 말을 적어 보내 주시면, 결제 링크가 열리는 대로 순서대로 안내드립니다.</p>
-    <a class="btn primary wide" id="modal-mail" href="mailto:212000@naver.com?subject=%5B%EC%9C%A1%ED%87%B4%20%ED%9B%84%203%EB%B6%84%20%C2%B7%20%EB%82%B4%20%ED%8E%B8%20%EC%B9%B4%EB%93%9C%5D%20%EC%98%A4%ED%94%88%20%EC%95%8C%EB%A6%BC%C2%B7%EC%8B%A0%EC%B2%AD&body=1)%20%EC%98%A4%EB%8A%98%20%EC%A0%9C%EC%9D%BC%20%EB%AC%B4%EA%B1%B0%EC%9B%A0%EB%8D%98%20%EC%88%9C%EA%B0%84%20(%EC%95%84%EC%9D%B4%ED%95%9C%ED%85%8C%20%EB%B2%84%EB%9F%AD%20%2F%20%EB%B0%B0%EC%9A%B0%EC%9E%90%EB%9E%91%20%EB%83%89%EC%A0%84%20%2F%20%EB%82%B4%20%EC%8B%9C%EA%B0%84%200%EB%B6%84%20%2F%20%EC%9D%B4%EC%9C%A0%20%EC%97%86%EC%9D%B4%20%EC%A7%80%EC%B9%A8)%3A%20%0A2)%20%EC%A7%80%EA%B8%88%20%EB%93%A3%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EB%A7%90%20(%EB%AC%B4%EC%A1%B0%EA%B1%B4%20%EB%82%B4%20%ED%8E%B8%20%2F%20%EB%8B%B4%EB%8B%B4%ED%95%9C%20%ED%98%84%EC%8B%A4%20%EC%9D%B8%EC%A0%95%20%2F%20%EB%82%B4%EC%9D%BC%20%EB%B2%84%ED%8B%B8%20%ED%95%9C%20%EC%A4%84)%3A%20%0A3)%20(%EC%84%A0%ED%83%9D)%20%EC%98%A4%EB%8A%98%20%EC%9E%88%EC%97%88%EB%8D%98%20%EC%9D%BC%20%ED%95%9C%20%EC%A4%84%3A%20" data-goatcounter-click="parent-card-mail-request" data-goatcounter-title="오픈 알림·신청 — 메일 앱 열기">메일로 알림·신청 남기기 <small>메일 앱이 열립니다</small></a>
-    <p class="fine">이 안내 창은 어떤 정보도 수집하지 않습니다. 메일 앱이 열려야만 메일이 전송됩니다.<br>문의 <a href="mailto:212000@naver.com">212000@naver.com</a></p>
-    <button class="btn ghost wide" type="button" id="modal-close">닫기</button>
-  </div>
 </div>
 
 <script>
@@ -686,28 +651,6 @@
     syncGen();
     try{ $('try').scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){ $('try').scrollIntoView(); }
     painBtns[0].focus({ preventScroll: true });
-  });
-
-  /* ── 1,000원 신청 안내 모달 ── */
-  var modal = $('paid-modal'), paidBtn = $('paid-btn'), dialog = modal.querySelector('.dialog');
-  var lastFocus = null;
-  function openModal(){
-    lastFocus = document.activeElement;
-    modal.hidden = false;
-    document.body.classList.add('modal-open');
-    try{ dialog.focus({ preventScroll: true }); }catch(e){ dialog.focus(); }
-  }
-  function closeModal(){
-    modal.hidden = true;
-    document.body.classList.remove('modal-open');
-    if (lastFocus && lastFocus.focus) { try{ lastFocus.focus({ preventScroll: true }); }catch(e){} }
-  }
-  paidBtn.addEventListener('click', openModal);
-  modal.addEventListener('click', function(e){
-    if (e.target.closest('[data-close]') || e.target.id === 'modal-x' || e.target.id === 'modal-close') closeModal();
-  });
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && !modal.hidden) closeModal();
   });
 
   syncGen();
