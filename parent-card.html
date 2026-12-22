@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0C121B">
 <title>육퇴 후 3분, 내 편 카드 — 가입 없이 10초 무료 한 줄 카드 · 오픈 이벤트 1,000원</title>
-<meta name="description" content="불 꺼진 거실, TV 불빛만 번지던 밤. 아이는 겨우 잠들었는데 내 마음만 아직 안 잤어요. 가입·결제 없이 10초, 오늘 제일 무거웠던 순간과 듣고 싶은 말을 고르면 폰 잠금화면에 저장할 내 편 카드를 무료로 만들어 드립니다. 오픈 이벤트 1,000원(정가 2,900원) 맞춤 편지도 준비되어 있습니다.">
+<meta name="description" content="아이가 겨우 잠든 밤, 오늘도 혼자 버티느라 애썼어요. TV 불빛만 번지는 이 밤, 가입·결제 없이 10초, 오늘 제일 무거웠던 순간과 듣고 싶은 말을 고르면 폰 잠금화면에 저장할 내 편 카드를 무료로 만들어 드립니다. 오픈 이벤트 1,000원(정가 2,900원) 맞춤 편지도 준비되어 있습니다.">
 <link rel="canonical" href="https://no-office-work.github.io/parent-card.html">
 <link rel="icon" href="/favicon.ico">
 
@@ -13,17 +13,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="육퇴 후 3분 · 내 편 카드">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="육퇴 후 3분 · 내 편 카드 — 불 꺼진 거실, TV 불빛만 번지던 밤">
-<meta property="og:description" content="아이는 겨우 잠들었는데, 내 마음만 아직 안 잤어요. 가입 없이 10초 무료 한 줄 카드 · 오픈 이벤트 1,000원 (정가 2,900원).">
+<meta property="og:title" content="육퇴 후 3분 · 내 편 카드 — 아이가 겨우 잠든 밤, 오늘도 혼자 버티느라 애썼어요">
+<meta property="og:description" content="TV 불빛만 번지는 이 밤, 여기선 잠깐 내려놔도 돼요. 가입 없이 10초 무료 한 줄 카드 · 오픈 이벤트 1,000원 (정가 2,900원).">
 <meta property="og:image" content="https://no-office-work.github.io/img/parent-card-og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="육퇴 후 3분 · 내 편 카드 — 불 꺼진 거실, TV 불빛만 번지던 밤. 가입 없이 10초 무료 한 줄 카드">
+<meta property="og:image:alt" content="육퇴 후 3분 · 내 편 카드 — 아이가 겨우 잠든 밤, 오늘도 혼자 버티느라 애썼어요. 가입 없이 10초 무료 한 줄 카드">
 <meta property="og:url" content="https://no-office-work.github.io/parent-card.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="육퇴 후 3분, 내 편 카드 — 불 꺼진 거실, TV 불빛만 번지던 밤">
-<meta name="twitter:description" content="아이는 겨우 잠들었는데, 내 마음만 아직 안 잤어요. 가입 없이 10초 무료 한 줄 카드 · 오픈 이벤트 1,000원 (정가 2,900원).">
+<meta name="twitter:title" content="육퇴 후 3분, 내 편 카드 — 아이가 겨우 잠든 밤, 오늘도 혼자 버티느라 애썼어요">
+<meta name="twitter:description" content="TV 불빛만 번지는 이 밤, 여기선 잠깐 내려놔도 돼요. 가입 없이 10초 무료 한 줄 카드 · 오픈 이벤트 1,000원 (정가 2,900원).">
 <meta name="twitter:image" content="https://no-office-work.github.io/img/parent-card-og.png">
 
 <!-- 한글 웹폰트 Pretendard(가변·다이나믹 서브셋) -->
@@ -132,6 +132,18 @@
   /* ── 스크롤 스토리텔링 (어둠) ── */
   .steps{position:relative;z-index:2;padding:8svh 22px 10svh;display:flex;flex-direction:column;gap:0}
   .step-block{min-height:64svh;display:flex;align-items:center;will-change:transform}
+  .step-block.step-scene{flex-direction:column;justify-content:center;gap:26px}
+  .step-scene .scene2{width:calc(100% + 44px);margin:0 -22px;overflow:hidden;pointer-events:none}
+  .step-scene .scene2 img{display:block;width:100%;height:auto;transform:scale(1.04);will-change:transform;
+    -webkit-mask-image:
+      linear-gradient(180deg,transparent 0%,rgba(0,0,0,.55) 9%,#000 22%,#000 80%,rgba(0,0,0,.5) 92%,transparent 100%),
+      linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 7%,#000 18%,#000 82%,rgba(0,0,0,.55) 93%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:
+      linear-gradient(180deg,transparent 0%,rgba(0,0,0,.55) 9%,#000 22%,#000 80%,rgba(0,0,0,.5) 92%,transparent 100%),
+      linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 7%,#000 18%,#000 82%,rgba(0,0,0,.55) 93%,transparent 100%);
+    mask-composite:intersect;
+  }
   .step-inner{width:100%;max-width:620px;margin:0 auto;padding-left:20px;border-left:1px solid rgba(230,213,182,.26)}
   .step-no{display:block;margin:0 0 14px;font-size:11.5px;font-weight:600;letter-spacing:.3em;color:rgba(230,213,182,.66)}
   .step-line{margin:0;font-size:clamp(23px,6.2vw,34px);font-weight:700;line-height:1.5;letter-spacing:-.03em;color:#F2EDE3}
@@ -253,9 +265,10 @@
   .js .hero-copy .eyebrow,.js .hero-copy h1 .hline,.js .hero-copy .lead,.js .hero-copy .hero-cta{animation:heroIn 1.05s var(--ease) both}
   .js .hero-copy .eyebrow{animation-delay:.15s}
   .js .hero-copy h1 .hline:nth-child(1){animation-delay:.28s}
-  .js .hero-copy h1 .hline:nth-child(2){animation-delay:.42s}
-  .js .hero-copy .lead{animation-delay:.60s}
-  .js .hero-copy .hero-cta{animation-delay:.74s}
+  .js .hero-copy h1 .hline:nth-child(2){animation-delay:.40s}
+  .js .hero-copy h1 .hline:nth-child(3){animation-delay:.52s}
+  .js .hero-copy .lead{animation-delay:.66s}
+  .js .hero-copy .hero-cta{animation-delay:.78s}
   @keyframes heroIn{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
 
   /* 스크립트가 꺼져 있을 때 대체 배경(색온도 스크립트 미동작 대비) */
@@ -280,6 +293,8 @@
     .lead{font-size:16px;margin-bottom:30px}
     .steps{padding:8vh 24px 12vh;gap:0}
     .step-block{min-height:58vh}
+    .step-block.step-scene{min-height:72vh;gap:34px}
+    .step-scene .scene2{width:min(720px,100%);margin:0 auto}
     .step-line{font-size:clamp(28px,2.5vw,38px)}
     .dawn{height:150vh}
     .wrap{padding:0 20px 12px}
@@ -326,16 +341,19 @@
     </div>
     <div class="hero-copy" id="hero-copy">
       <p class="eyebrow">불 꺼진 거실, 새벽 1시</p>
-      <h1><span class="hline">불 꺼진 거실,</span><span class="hline dim"><span class="tw">TV 불빛만</span> 번지던 밤.</span></h1>
-      <p class="lead">아이는 겨우 잠들었는데, 내 마음만 아직 안 잤어요.</p>
+      <h1><span class="hline">아이가 겨우 잠든 밤,</span><span class="hline dim">오늘도 혼자 버티느라</span><span class="hline"><span class="tw">애썼어요.</span></span></h1>
+      <p class="lead">TV 불빛만 번지는 이 밤, 여기선 잠깐 내려놔도 돼요.</p>
       <a class="hero-cta" href="#steps" data-goatcounter-click="parent-card-hero-cta" data-goatcounter-title="첫 화면 — 천천히 내려보기"><span>천천히 내려보기</span><span class="arr" aria-hidden="true">↓</span></a>
     </div>
   </div>
 </header>
 
 <section class="steps" id="steps" aria-label="오늘의 밤">
-  <div class="step-block" data-parallax>
-    <div class="step-inner reveal">
+  <div class="step-block step-scene" data-parallax>
+    <figure class="scene2 reveal" aria-hidden="true">
+      <img id="scene2-img" data-parallax-img src="img/parent-card-scene2.png" alt="" width="1344" height="756" loading="lazy" decoding="async">
+    </figure>
+    <div class="step-inner reveal" style="--d:120ms">
       <span class="step-no" aria-hidden="true">01</span>
       <p class="step-line">
         <span class="mask"><span class="mline">오늘도 목소리가 커졌던 게</span></span>
@@ -878,6 +896,7 @@
   var dawnText = document.getElementById('dawn-text');
   var dawnInner = document.querySelector('.dawn-inner');
   var blocks = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+  var sceneImgs = Array.prototype.slice.call(document.querySelectorAll('[data-parallax-img]'));
   var trySec = document.getElementById('try');
   if (!sky || !bar || !hero || !heroImg || !heroCopy || !steps || !trySec) return;
 
@@ -919,6 +938,7 @@
       heroCopy.style.transform = '';
       if (heroTop) heroTop.style.opacity = '';
       blocks.forEach(function(el){ el.style.transform = ''; });
+      sceneImgs.forEach(function(el){ el.style.transform = ''; });
     }
   }
 
@@ -970,6 +990,8 @@
       if (r.bottom < -100 || r.top > vh + 100) continue;
       var c = (r.top + r.height / 2 - vh / 2) / vh;
       el.style.transform = 'translate3d(0,' + (-c * 26).toFixed(1) + 'px,0)';
+      var sImg = el.querySelector('[data-parallax-img]');
+      if (sImg){ sImg.style.transform = 'translate3d(0,' + (-c * 18).toFixed(1) + 'px,0) scale(1.05)'; }
     }
   }
   function schedule(){ if (!ticking){ ticking = true; window.requestAnimationFrame(update); } }
