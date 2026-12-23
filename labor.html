@@ -1068,9 +1068,15 @@ var CALC = (function () {
       var uStart = hire > fyStart ? hire : fyStart;
       var uEnd = anniv1 <= fyEnd ? anniv1 : addDays(fyEnd, 1);
       var underMonths = anniv1 > uStart ? monthsBetween(uStart, uEnd) : 0;
-      if (underMonths > 11) underMonths = 11;
+      /* 1년 미만 월차(§60②)는 입사일부터 1년이 되는 날까지 전체가 최대 11일이다.
+         회계연도가 입사 1년 안에 걸치면 앞 회계연도에 이미 준 월차를 빼고 남은 한도만 준다(2026-12-24).
+         예: 입사 2025-07-01이면 2025 회계연도에 6일을 이미 받았으므로 2026 회계연도 1년 미만분은 최대 5일. */
+      var priorMonths = hire < fyStart ? monthsBetween(hire, fyStart) : 0;
+      if (priorMonths > 11) priorMonths = 11;
+      var underCap = 11 - priorMonths;
+      if (underMonths > underCap) underMonths = underCap;
       var totalAcc = underMonths;
-      var parts = [underMonths + "일 (1년 미만 " + underMonths + "개월 × 1일)"];
+      var parts = [underMonths + "일 (1년 미만 " + underMonths + "개월 × 1일" + (priorMonths > 0 ? " · 1년 미만 전체 상한 11일에서 앞 회계연도분 " + priorMonths + "일 제외" : "") + ")"];
       if (anniv1 <= fyEnd) {
         /* 1년이 된 뒤 회계연도 끝까지 남은 기간 — 그 해 연차의 비례분 */
         var remDays = daysBetween(anniv1, fyEnd) + 1;
@@ -1635,10 +1641,15 @@ var CALC = (function () {
      그대로 남아 퇴직금이 과다 계산됐다. 직접 고치거나 비우면 사용자가 정한 값(빈 칸 = 평균임금만)을 쓴다. */
   var ordManual = false;
   function syncOrd() {
-    if (ordManual) return;
     var mb = document.querySelector('.mode[data-sevmode][aria-pressed="true"]');
     var mode = mb ? mb.getAttribute("data-sevmode") : "monthly";
-    if (mode !== "monthly") return;
+    if (mode !== "monthly") {
+      /* 3개월 총액 직접 입력에서는 월 통상임금 비교칸을 비운다(2026-12-24).
+         예전에는 기본값 3,200,000원이 그대로 남아 평균임금보다 큰 통상임금으로 과다 계산됐다. */
+      if (!ordManual) $("sv-ord").value = "";
+      return;
+    }
+    if (ordManual) return;
     var b = num($("sv-base")), a = num($("sv-allow"));
     var sum = (isFinite(b) ? b : 0) + (isFinite(a) ? a : 0);
     $("sv-ord").value = sum > 0 ? CALC.comma(sum) : "";
