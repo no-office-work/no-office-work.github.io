@@ -8,24 +8,25 @@
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<title>Landed Cost &amp; De Minimis Calculator 2026 (Free) — US/EU/UK/Korea</title>
+<title>Landed Cost &amp; De Minimis Calculator (Free) — US/EU/UK/Korea</title>
 <meta name="description" content="Free 2026 landed cost calculator for the US, EU, UK and Korea: duty, Section 301, EU €3/item duty, €2/item fee, CBP fees, import VAT and your price floor.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://no-office-work.github.io/landed-cost.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="no-office-work">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Landed Cost &amp; De Minimis Calculator 2026 (Free) — US/EU/UK/Korea">
-<meta property="og:description" content="US de minimis suspended, EU €3/item + €2 handling fee, UK £135, Korea $150/$200 — duty, import VAT, CBP fees and the price floor, in your browser.">
+<meta property="og:title" content="Landed Cost &amp; De Minimis Calculator (Free) — US/EU/UK/Korea">
+<meta property="og:description" content="Free 2026 landed cost calculator for the US, EU, UK and Korea: duty, Section 301, EU €3/item duty, €2/item fee, CBP fees, import VAT and your price floor.">
 <meta property="og:image" content="https://no-office-work.github.io/img/en/og-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="no-office-work — Payout Reconciler and True Profit Calculator for Etsy &amp; Shopify sellers">
 <meta property="og:url" content="https://no-office-work.github.io/landed-cost.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Landed Cost &amp; De Minimis Calculator 2026 (Free)">
-<meta name="twitter:description" content="What does your parcel cost after duty, VAT and the 2026 de minimis changes? US, EU, UK and Korea rules in one free calculator.">
+<meta name="twitter:title" content="Landed Cost &amp; De Minimis Calculator (Free) — US/EU/UK/Korea">
+<meta name="twitter:description" content="Free 2026 landed cost calculator for the US, EU, UK and Korea: duty, Section 301, EU €3/item duty, €2/item fee, CBP fees, import VAT and your price floor.">
 <meta name="twitter:image" content="https://no-office-work.github.io/img/en/og-en.png">
+<meta name="twitter:image:alt" content="no-office-work — Payout Reconciler and True Profit Calculator for Etsy &amp; Shopify sellers">
 <meta name="theme-color" content="#0b0d10">
 <style>
   /* All-black theme — same colour tokens as index.html · labor.html · vat-type.html
@@ -913,7 +914,7 @@
       <p class="tiny">Public pages only · no login, CAPTCHA or app-only data · sites whose terms or robots.txt say no (Coupang and Naver Shopping among them) are not collected · one scheduled run a day, not real-time — runs can start a few minutes to tens of minutes late · a real 10–20-row sample comes before you pay · DIY Python kit (Python 3.10+ and a short config edit) or a custom build.</p>
       <div class="btns">
         <a class="btn primary sm" href="mailto:212000@naver.com?subject=%5BWeb%20data%5D%20Public-page%20price%20watch%20%E2%80%94%20free%20sample" data-goatcounter-click="landedcalc/webdata-sample" data-goatcounter-title="Web data — request a free public-page price-watch sample">Request a free 10–20-row sample</a>
-        <a class="btn ghost sm" href="webdata.html#en" data-goatcounter-click="landedcalc/webdata-more" data-goatcounter-title="Web data — public-page watch details">How the watch works →</a>
+        <a class="btn ghost sm" href="webdata.html#en" data-goatcounter-click="landedcalc/webdata-more" data-goatcounter-title="Web data — public-page watch details (Korean page, English section)">How the watch works → (Korean page, English section)</a>
       </div>
     </div>
 
@@ -1587,34 +1588,34 @@
       msg = "<b>Fee + target margin is 100% or more.</b> Lower one — a price floor cannot be calculated from a " + pctStr(inp.feeRate) + " fee rate and a " + pctStr(inp.targetMargin) + " target margin.";
     } else if (pressure) {
       ids = ["prodTpc", "prodFree10"];
-      msg = "<b>Margin pressure.</b> Your floor is " + money(DEST[inp.dest].sym, out.floor) + " at a " + pctStr(inp.targetMargin) + " margin. Below it, every order pays you less — start with the $9 True Profit Calculator and send ten rows for the free audit.";
+      msg = "<b>Margin pressure.</b> Your floor is " + money(DEST[inp.dest].sym, out.floor) + " at a " + pctStr(inp.targetMargin) + " margin. Below it, every order pays you less — send ten rows for the free audit now, and plan on the $9 True Profit Calculator when checkout opens.";
     } else if (inp.dest === "US") {
       if (r.addedAtBorder / (inp.goods || 1) >= 0.25 || inp.s232Rate > 0) {
         ids = ["prodTpc", "prodBoth"];
-        msg = "<b>High duty stack.</b> Duty is now a cost you price for, not a fee you absorb — and the rate can change again. Use the $9 True Profit Calculator, or the $24 bundle for the month's payouts too.";
+        msg = "<b>High duty stack.</b> Duty is now a cost you price for, not a fee you absorb — and the rate can change again. Plan on the $9 True Profit Calculator when checkout opens, or the $24 bundle for the month's payouts too.";
       } else {
-        msg = "<b>There is no $800 line to split under.</b> Put the duty in the cost line before you re-price — the $9 True Profit Calculator takes landed cost as the product-cost line.";
+        msg = "<b>There is no $800 line to split under.</b> Put the duty in the cost line before you re-price — the $9 True Profit Calculator (when checkout opens) takes landed cost as the product-cost line.";
       }
     } else if (inp.dest === "EU") {
       if (r.dutyMode === "flat3") {
-        msg = "<b>€3 is per item type, not per parcel.</b> Put the duty in the product-cost line with the $9 True Profit Calculator — and read §4 of the guide for the item-type rule.";
+        msg = "<b>€3 is per item type, not per parcel.</b> Put the duty in the product-cost line with the $9 True Profit Calculator when checkout opens — and read §4 of the guide for the item-type rule.";
       } else {
         ids = ["prodTpc", "prodBoth", "prodFree10"];
-        msg = "<b>Over €150 the normal tariff is back and the €2 handling fee stays.</b> The $9 True Profit Calculator prices it; the $24 bundle handles the month's payouts too.";
+        msg = "<b>Over €150 the normal tariff is back and the €2 handling fee stays.</b> The $9 True Profit Calculator (when checkout opens) prices it; the $24 bundle handles the month's payouts too.";
       }
     } else if (inp.dest === "UK") {
       if (r.regime === "lvi_135") {
         ids = ["prodFree10"];
         msg = "<b>£135 still stands — until October 2028.</b> Read the guide and build the change into your next price list; the 10-row audit is free if you want a second pair of eyes.";
       } else {
-        msg = "<b>Duty raises the VAT base too.</b> Put the full landed cost in the cost line — the $9 True Profit Calculator.";
+        msg = "<b>Duty raises the VAT base too.</b> Put the full landed cost in the cost line — the $9 True Profit Calculator (when checkout opens).";
       }
     } else {
       if (r.exempt) {
         ids = ["prodFree10"];
         msg = "<b>Under the line today.</b> One cent over taxes the whole customs value — read §6 of the guide before your next order.";
       } else {
-        msg = "<b>Over the line, duty and VAT apply to the whole customs value, shipping included.</b> Use the $9 True Profit Calculator; the Korean customs calculator is at /customs.html.";
+        msg = "<b>Over the line, duty and VAT apply to the whole customs value, shipping included.</b> Use the $9 True Profit Calculator when checkout opens; the Korean customs calculator is at /customs.html.";
       }
     }
     setRec(ids);
