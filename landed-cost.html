@@ -205,6 +205,11 @@
   .ulnotes li{margin:4px 0}
   .ulnotes b{color:var(--ink)}
 
+  /* one-line workbook link under result card F (GoatCounter event: wb_landed_parcel) */
+  .wbcta{margin:2px 2px 0;font-size:13px;line-height:1.6}
+  .wbcta a{color:var(--brand);font-weight:800;text-decoration:none;border-bottom:1px solid var(--brand-line)}
+  .wbcta a:hover{border-bottom-color:var(--brand)}
+
   /* desktop sticky summary bar */
   .dbar{display:none}
   @media(min-width:921px){
@@ -298,7 +303,7 @@
   }
 
   @media print{
-    nav,.hero,.destbar,.mbar,.toast,section.next,section.faqsec,section.band,footer,.ractions,.dbar{display:none!important}
+    nav,.hero,.destbar,.mbar,.toast,section.next,section.faqsec,section.band,footer,.ractions,.dbar,.wbcta{display:none!important}
     body{background:#fff!important;color:#000!important;padding:0!important;font-size:11px}
     .calc{padding:0}
     .calcgrid{display:block}
@@ -721,6 +726,10 @@
           <h2><span class="rn">F</span> Watch-outs</h2>
           <ul class="ulnotes" id="watchList"></ul>
         </section>
+
+        <p class="wbcta" id="wbCta">
+          <a href="en.html#landed-cost-workbook" data-goatcounter-click="wb_landed_parcel" data-goatcounter-title="Landed Cost 2026 Workbook — $9 (result card F)">Keep this parcel in the workbook — $9 →</a>
+        </p>
       </div>
     </div>
   </div>
