@@ -8,22 +8,22 @@
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<title>스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 — 1월 부가세·결산 전 한 시트로 합치기</title>
-<meta name="description" content="스마트스토어·쿠팡·배민 정산을 한 장부로 합치는 공통 12열 설계와 채널별 열 매핑. 17,050,000원과 통장 12,350,000원의 차이 4,700,000원을 닫는 수식 5개.">
+<title>스마트스토어·쿠팡·배달앱 정산 통합 장부 — 1월 부가세 전 한 시트로</title>
+<meta name="description" content="스마트스토어·쿠팡·배민 정산을 한 장부로 합치는 공통 12열 설계와 채널별 열 매핑. 17,050,000원과 12,350,000원의 차이 4,700,000원을 닫는 수식 5개.">
 <link rel="canonical" href="https://no-office-work.github.io/guides/multi-channel-settlement-ledger.html">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="업무 자동화 세팅">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 — 1월 부가세·결산 전 한 시트로 합치기">
-<meta property="og:description" content="스마트스토어·쿠팡·배민 정산을 한 장부로 합치는 공통 12열 설계와 채널별 열 매핑. 17,050,000원과 통장 12,350,000원의 차이 4,700,000원을 닫는 수식 5개.">
+<meta property="og:title" content="스마트스토어·쿠팡·배달앱 정산 통합 장부 — 1월 부가세 전 한 시트로">
+<meta property="og:description" content="스마트스토어·쿠팡·배민 정산을 한 장부로 합치는 공통 12열 설계와 채널별 열 매핑. 17,050,000원과 12,350,000원의 차이 4,700,000원을 닫는 수식 5개.">
 <meta property="og:image" content="https://no-office-work.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://no-office-work.github.io/guides/multi-channel-settlement-ledger.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="스마트스토어·쿠팡·배달앱 정산 통합 엑셀 장부 — 1월 부가세·결산 전 한 시트로 합치기">
-<meta name="twitter:description" content="스마트스토어·쿠팡·배민 정산을 한 장부로 합치는 공통 12열 설계와 채널별 열 매핑. 17,050,000원과 통장 12,350,000원의 차이 4,700,000원을 닫는 수식 5개.">
+<meta name="twitter:title" content="스마트스토어·쿠팡·배달앱 정산 통합 장부 — 1월 부가세 전 한 시트로">
+<meta name="twitter:description" content="스마트스토어·쿠팡·배민 정산을 한 장부로 합치는 공통 12열 설계와 채널별 열 매핑. 17,050,000원과 12,350,000원의 차이 4,700,000원을 닫는 수식 5개.">
 <meta name="twitter:image" content="https://no-office-work.github.io/og-image.png">
 <link rel="stylesheet" href="guide.css">
 <style>
@@ -286,6 +286,14 @@ pre{white-space:pre-wrap;word-break:break-word}
   </div>
 </nav>
 
+<aside class="topcta" aria-label="무료 체험·오픈 특가">
+  <div class="topcta-in">
+    <span><b>정산 대조, 내 파일로 먼저 확인</b> — 무료 체험기(설치·회원가입 없음)</span>
+    <a class="tp1" href="/try.html#orders" data-goatcounter-click="guide-multi-ledger/top-try" data-goatcounter-title="상단 1줄 — 무료 체험기로 내 파일 대조">무료 체험기 →</a>
+    <a class="tp2" href="https://ctee.kr/item/store/125387" target="_blank" rel="noopener" data-goatcounter-click="guide-multi-ledger/top-sale" data-goatcounter-title="상단 1줄 — 정산 대조 시트 오픈 특가 5,000원">정산 대조 시트 오픈 특가 5,000원</a>
+  </div>
+</aside>
+
 <header class="hero">
   <div class="wrap">
     <div class="crumbs"><a href="/">홈</a><span>›</span><a href="/guides/">실전 가이드</a><span>›</span>정산 통합 장부</div>
@@ -398,7 +406,7 @@ pre{white-space:pre-wrap;word-break:break-word}
       <div class="fh"><span class="fn">시각자료 4</span> 할인은 이 차이에 나타나지 않습니다 — 그래서 더 위험합니다</div>
       <div class="warn"><b>할인은 이 차이에 나타나지 않습니다 — 그래서 더 위험합니다</b>플랫폼이 부담한 할인은 이미 고객 결제액에서 빠져 있고, 내가 부담한 할인도 마찬가지입니다. 총매출과 통장 양쪽에서 같이 작아지므로 차액이 0원이 됩니다. 그래서 할인은 “안 맞는 숫자”로 잡히지 않고 매출이 작아진 채로 조용히 지나갑니다. 어느 채널이 할인을 어디에 넣었는지는 4절 매핑표에서 확인하세요.</div>
     </div>
-    <p>충돌은 네 가지뿐이고, 하나씩 장부의 열로 흡수합니다. 기준일·수수료 표기·할인 주체·유보와 이월이 다르면 같은 12월 매출이라도 통장에는 일부만 들어옵니다. 네 충돌을 장부에서 흡수하면 총매출과 통장의 차이는 설명 가능한 세 덩어리로 남습니다. 할인은 양쪽에서 같이 빠져 차액이 0원이 되므로, 매핑표에서 채널별 위치를 확인해야 합니다.</p>
+    <p>충돌은 네 가지뿐이고, 하나씩 장부의 열로 흡수합니다. 기준일·수수료 표기·할인 주체·유보와 이월이 다르면 같은 12월 매출이라도 통장에는 일부만 들어옵니다. 네 충돌을 장부에서 흡수하면 총매출과 통장의 차이는 설명 가능한 세 덩어리로 남습니다. 할인은 양쪽에서 같이 빠져 차액이 0원이 되므로, 매핑표에서 채널별 위치를 확인해야 합니다. 해외 채널(쇼피 등)은 정산 주기와 지급 경로가 또 달라 별도 대사가 필요합니다 — <a href="/guides/smartstore-settlement-reconcile.html#shopee">쇼피 정산 대사(주간 구매확정·페이오니아 입금)</a>.</p>
 
     <h2 id="columns">2. 한 장부의 설계 — 공통 12열과 조건부 1열</h2>
     <p>장부는 “주문 1줄”이 아니라 정산 라인 1줄입니다. 스마트스토어는 상품주문 줄과 배송비 줄이 따로 내려오고, 쿠팡은 주정산 70%와 월정산 30%가 다른 회차에 들어오며, 배민은 주문번호 없이 일자×주문유형 합계로 옵니다.</p>
